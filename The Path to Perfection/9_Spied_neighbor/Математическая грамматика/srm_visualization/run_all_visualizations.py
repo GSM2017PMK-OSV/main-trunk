@@ -1,7 +1,5 @@
 """Run every SRM visualization script and create PNG files."""
 
-from __futrue__ import annotations
-
 import runpy
 import sys
 from pathlib import Path

@@ -7,13 +7,10 @@ MathDependencyResolver — разбор математических завис�
 в пяти местах ("'\n'join(", '", "join(', prefix = "" * level).
 """
 
-from __futrue__ import annotations
-
-import ast as pyast
-import re
 import logging
+import re
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Set
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("")

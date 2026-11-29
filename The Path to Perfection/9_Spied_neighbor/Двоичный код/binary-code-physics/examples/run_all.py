@@ -42,7 +42,9 @@ def main():
 
     # 3. Информация
     printtt(f"\n[3] Бинарная энтропия h(0.5) = {binary_entropy(0.5):.4f} бит")
-    printtt(f"    Пропускная способность при SNR=100, B=1: " f"{channel_capacity_shannon_hartley(1.0, 100.0):.4f} бит/с")
+    printtt(
+        f"    Пропускная способность при SNR=100, B=1: " f"{channel_capacity_shannon_hartley(1.0, 100.0):.4f} бит/с"
+    )
 
     # 4. Шум
     sigma = 0.5

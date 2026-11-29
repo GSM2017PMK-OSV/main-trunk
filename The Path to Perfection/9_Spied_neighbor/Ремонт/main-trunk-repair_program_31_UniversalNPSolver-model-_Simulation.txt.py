@@ -1,22 +1,24 @@
 # Исходный блок: UniversalNPSolver-model-/Simulation.txt
 # Source: UniversalNPSolver-model-/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from scipy.optimize import minimize, differential_evolution
-from sklearn.ensemble import GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
-from sklearn.preprocessing import StandardScaler
-import time
-import json
-import os
-import logging
 import hashlib
+import json
+import logging
 import multiprocessing as mp
+import os
+import time
 from datetime import datetime
+
+import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
+from mpl_toolkits.mplot3d import Axes3D
+from scipy.optimize import differential_evolution, minimize
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPRegressor
+from sklearn.preprocessing import StandardScaler
+
 try:
     import plotly.graph_objects as go
 except ImportError:  # необязательная зависимость
@@ -127,7 +129,6 @@ class UniversalNPSolver:
         """Инициализация ML моделей на основе имеющихся знаний"""
         # Здесь должна быть логика загрузки предобученных моделей
         # В демо-версии просто инициализируем "пустые" модели
-        pass
     
     def geometric_encoder(self, problem):
         """Преобразование задачи в геометрическую модель с улучшенной параметризацией"""

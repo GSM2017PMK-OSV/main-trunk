@@ -9,8 +9,6 @@
 - измерение — выбор одной реализованной истории.
 """
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass, field
 
 import numpy as np

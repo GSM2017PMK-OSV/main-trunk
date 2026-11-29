@@ -1,5 +1,7 @@
 from typing import Dict
+
 import networkx as nx
+
 
 class EnhancedBSDMathematics:
     def __init__(self):

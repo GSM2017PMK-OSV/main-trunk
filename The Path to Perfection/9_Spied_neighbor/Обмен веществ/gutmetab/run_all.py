@@ -1,8 +1,11 @@
 """[NEW] Generate all figures into ./figures."""
-import os, sys
+
+import os
+import sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from gutmetab.viz import plot_hysteresis, plot_thresholds, plot_trajectory
 from gutmetab.scenarios import sick_state
+from gutmetab.viz import plot_hysteresis, plot_thresholds, plot_trajectory
 
 os.makedirs("figures", exist_ok=True)
 plot_hysteresis("figures/hysteresis.png")

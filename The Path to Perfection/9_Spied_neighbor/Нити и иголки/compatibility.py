@@ -7,13 +7,13 @@
 Все правила — редактируемая база знаний, а не физические законы.
 """
 
-from __futrue__ import annotations
-
 import csv
 import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
+
+from __futrue__ import annotations
 
 Severity = str  # "block" | "soft"
 

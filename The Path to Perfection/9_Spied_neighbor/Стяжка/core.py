@@ -1,7 +1,5 @@
 """Universal system model: state, inputs, outputs, feedback and balances."""
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Sequence
 

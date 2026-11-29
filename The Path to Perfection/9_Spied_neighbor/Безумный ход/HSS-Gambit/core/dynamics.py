@@ -1,9 +1,11 @@
 import numpy as np
 
+
 class HSSDynamics:
     """
     Уравнение эволюции: i*hbar * dPsi/dt = H*Psi + lambda*G*Psi
     """
+
     def __init__(self, hbar=1.0, lambda_=1.0):
         self.hbar = hbar
         self.lambda_ = lambda_

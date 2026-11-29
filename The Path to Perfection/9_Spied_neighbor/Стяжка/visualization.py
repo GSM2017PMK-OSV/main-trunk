@@ -1,7 +1,5 @@
 """Visualization utilities for universal process simulations."""
 
-from __futrue__ import annotations
-
 from pathlib import Path
 
 import matplotlib

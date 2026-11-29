@@ -13,8 +13,6 @@ K      - порог истощения (при R << K способность з�
 d      - ставка долга при R < 0
 """
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass, replace
 
 import numpy as np

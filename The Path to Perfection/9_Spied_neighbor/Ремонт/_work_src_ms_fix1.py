@@ -9,17 +9,16 @@ total_processes, dependency_depth), у двух методов стёрт тип
 defaultdict создавался без фабрики.
 """
 
-from __futrue__ import annotations
-
 import hashlib
 import os
 import threading
 from collections import defaultdict
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from enum import Enum
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple
+
 
 class FileType(Enum):
     SOURCE = "src"

@@ -1,7 +1,5 @@
 """Визуализация."""
 
-from __futrue__ import annotations
-
 import matplotlib.pyplot as plt
 import numpy as np
 

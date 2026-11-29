@@ -1,9 +1,11 @@
 import numpy as np
 
+
 class BrokenEvaluator:
     """
     Функция оценки, которая ломается при "ходе из ниоткуда".
     """
+
     def __init__(self, base_value=0.0):
         self.base_value = base_value
 

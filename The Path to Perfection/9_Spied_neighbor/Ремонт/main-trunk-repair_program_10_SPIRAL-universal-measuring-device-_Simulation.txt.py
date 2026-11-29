@@ -1,25 +1,28 @@
 # Исходный блок: SPIRAL-universal-measuring-device-/Simulation.txt
 # Source: SPIRAL-universal-measuring-device-/Simulation.txt
+import sqlite3
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-from sklearn.svm import SVR
 from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.mixtrue import GaussianMixtrue
-import sqlite3
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.neural_network import MLPRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.svm import SVR
+
 try:
     import psycopg2
 except ImportError:  # необязательная зависимость
     psycopg2 = None  # нужен пакет psycopg2
 from datetime import datetime
+
 try:
     import pytz
 except ImportError:  # необязательная зависимость
@@ -29,12 +32,12 @@ try:
 except ImportError:  # необязательная зависимость
     tf = None  # нужен пакет tensorflow
 try:
-    from tensorflow.keras.models import Sequential, Model
+    from tensorflow.keras.models import Model, Sequential
 except ImportError:  # необязательная зависимость
     Sequential = None  # нужен пакет tensorflow
     Model = None  # нужен пакет tensorflow
 try:
-    from tensorflow.keras.layers import Dense, LSTM, GRU, Input, concatenate
+    from tensorflow.keras.layers import GRU, LSTM, Dense, Input, concatenate
 except ImportError:  # необязательная зависимость
     Dense = None  # нужен пакет tensorflow
     LSTM = None  # нужен пакет tensorflow
@@ -78,15 +81,16 @@ try:
     import dash_bootstrap_components as dbc
 except ImportError:  # необязательная зависимость
     dbc = None  # нужен пакет dash_bootstrap_components
+import json
+import logging
 import warnings
+from typing import Dict, List, Optional, Tuple, Union
+
 import genetic_algorithm as ga  # Импорт модуля генетического алгоритма
-from scipy.optimize import minimize
+import joblib
 import requests
 from bs4 import BeautifulSoup
-import json
-import joblib
-from typing import Dict, List, Optional, Union, Tuple
-import logging
+from scipy.optimize import minimize
 
 # Настройка логирования
 logging.basicConfig(level=logging.INFO,

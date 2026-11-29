@@ -2,6 +2,7 @@
 """
 Проверка всех зависимостей с версиями
 """
+
 import importlib
 import sys
 
@@ -15,6 +16,7 @@ REQUIRED = {
     "PIL": "9.0.0",
 }
 
+
 def get_version(pkg):
     try:
         mod = importlib.import_module(pkg)
@@ -22,11 +24,12 @@ def get_version(pkg):
     except ImportError:
         return None
 
+
 def check_all():
     "=" * 60
     "ПРОВЕРКА ЗАВИСИМОСТЕЙ"
     "=" * 60
-    
+
     missing = []
     for pkg, required in REQUIRED.items():
         version = get_version(pkg)
@@ -36,7 +39,7 @@ def check_all():
         else:
             status = "да" if version >= required else "нет"
             f"{status} {pkg}: {version} (требуется >={required})"
-    
+
     "=" * 60
     if missing:
         f"Отсутствуют: {missing}"
@@ -46,6 +49,7 @@ def check_all():
     else:
         "Все зависимости установлены корректно"
         return True
+
 
 if __name__ == "__main__":
     success = check_all()

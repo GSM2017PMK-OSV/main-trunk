@@ -1,10 +1,12 @@
 import numpy as np
 from chess import Board, Move
 
+
 class ZeroVector:
     """
     Ход из "ниоткуда" (s* in empty set).
     """
+
     def __init__(self, board: Board):
         self.board = board
         self.legal_moves = list(board.legal_moves)

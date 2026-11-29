@@ -22,7 +22,6 @@ batch_fix.py — пакетный механический ремонт репо
 Не чинится (только отчёт): EMPTY_BODY, NO_NAME, TRUNCATED, ROOK —
 там вырезаны имена и тела, восстановление было бы угадыванием.
 """
-from __futrue__ import annotations
 
 import argparse
 import ast
@@ -122,13 +121,13 @@ def fix_spell(src: str) -> tuple[str, int]:
                 fixed = fixed.replace(bad, good)
             if fixed == tok.string:
                 continue
-            out.append(src[src_line_offset(src, last):src_line_offset(src, tok.start)])
+            out.append(src[src_line_offset(src, last) : src_line_offset(src, tok.start)])
             out.append(fixed)
             last = tok.end
             n += 1
     if not n:
         return src, 0
-    out.append(src[src_line_offset(src, last):])
+    out.append(src[src_line_offset(src, last) :])
     return "".join(out), n
 
 
@@ -150,28 +149,64 @@ def src_line_offset(src: str, pos: tuple[int, int]) -> int:
 
 def fix_dots(src: str) -> tuple[str, int]:
     n = 0
+
     # "...".join(  /  '...'join(  -> добавляем точку
     def repl_join(m: re.Match) -> str:
         nonlocal n
         q, body = m.group(1), m.group(2)
         n += 1
         return f"{q}{body}{q}.join("
+
     src = re.sub(r"""(['"])([^'"\n]*)\1\s*join\(""", repl_join, src)
+
     # f"...encode(" и "..."encode("
     def repl_enc(m: re.Match) -> str:
         nonlocal n
         n += 1
-        return f'{m.group(1)}.encode('
+        return f"{m.group(1)}.encode("
+
     src = re.sub(r"""(['"])\s*encode\(""", repl_enc, src)
     # '', join( со склейкой — '...,.join(' остаток после первого правила
     src = re.sub(r"""(['"])([^'"\n]*)\1\.join\(""", r"\1\2\1.join(", src)
     return src, n
 
 
-KW = {"try", "else", "finally", "except", "elif", "if", "for", "while", "with",
-      "class", "def", "return", "pass", "break", "continue", "raise", "import",
-      "from", "yield", "global", "nonlocal", "assert", "del", "lambda", "async",
-      "await", "match", "case", "and", "or", "not", "in", "is", "as"}
+KW = {
+    "try",
+    "else",
+    "finally",
+    "except",
+    "elif",
+    "if",
+    "for",
+    "while",
+    "with",
+    "class",
+    "def",
+    "return",
+    "pass",
+    "break",
+    "continue",
+    "raise",
+    "import",
+    "from",
+    "yield",
+    "global",
+    "nonlocal",
+    "assert",
+    "del",
+    "lambda",
+    "async",
+    "await",
+    "match",
+    "case",
+    "and",
+    "or",
+    "not",
+    "in",
+    "is",
+    "as",
+}
 
 
 def _indent(line: str) -> int:
@@ -222,15 +257,24 @@ def fix_types(src: str) -> tuple[str, int]:
     return src, n
 
 
-GENERICS = ("List", "Dict", "Set", "Tuple", "Optional", "Callable",
-            "Iterable", "Sequence", "Mapping", "FrozenSet", "Type")
+GENERICS = (
+    "List",
+    "Dict",
+    "Set",
+    "Tuple",
+    "Optional",
+    "Callable",
+    "Iterable",
+    "Sequence",
+    "Mapping",
+    "FrozenSet",
+    "Type",
+)
 
 # Только подписка известного дженерика: List[] -> List[Any].
 # Литералы [] и [Any] в коде не затрагиваются.
-RE_EMPTY_SUB = re.compile(
-    r"\b(" + "|".join(GENERICS) + r")\s*\[\s*\]")
-RE_LEAD_EMPTY = re.compile(
-    r"\b(" + "|".join(GENERICS) + r")\s*\[\s*,")
+RE_EMPTY_SUB = re.compile(r"\b(" + "|".join(GENERICS) + r")\s*\[\s*\]")
+RE_LEAD_EMPTY = re.compile(r"\b(" + "|".join(GENERICS) + r")\s*\[\s*,")
 
 
 def fix_empty_subscripts(src: str) -> tuple[str, int]:
@@ -254,8 +298,7 @@ def fix_empty_subscripts(src: str) -> tuple[str, int]:
     return src, n
 
 
-RE_EMPTY_MAIN = re.compile(
-    r"""(if\s+__name__\s*==\s*['"]__main__['"]\s*:\s*)$""", re.M)
+RE_EMPTY_MAIN = re.compile(r"""(if\s+__name__\s*==\s*['"]__main__['"]\s*:\s*)$""", re.M)
 
 
 def fix_empty_main(src: str) -> tuple[str, int]:
@@ -265,7 +308,7 @@ def fix_empty_main(src: str) -> tuple[str, int]:
     for i, line in enumerate(lines):
         if not RE_EMPTY_MAIN.search(line):
             continue
-        rest = [l for l in lines[i + 1:] if l.strip()]
+        rest = [l for l in lines[i + 1 :] if l.strip()]
         body_indent = _indent(line) + 4
         if not rest or _indent(rest[0]) < body_indent:
             lines.insert(i + 1, " " * body_indent + "pass")
@@ -288,7 +331,7 @@ def fix_missing_dataclass(src: str) -> tuple[str, int]:
         m = re.match(r"^(\s*)class\s+([A-Za-z_]\w*)\s*(?:\(([^)]*)\))?\s*:\s*$", line)
         if not m:
             continue
-        if m.group(3):          # есть базовый класс — не наш случай
+        if m.group(3):  # есть базовый класс — не наш случай
             continue
         base_indent = len(m.group(1))
         body_indent = None
@@ -460,10 +503,12 @@ def pick_base(path: Path, prefer_backup: bool) -> tuple[str, str]:
     bak = Path(str(path) + ".backup")
     if prefer_backup and bak.exists():
         b = bak.read_text(encoding="utf-8", errors="replace")
+
         # .backup как база, если он парсится, а оригинал нет — или если он короче
         # по числу маркеров порчи
         def damage(s: str) -> int:
             return len(RE_SPELL.findall(s)) + len(re.findall(r"""['"]\s*join\(""", s))
+
         if (parses(b) and not parses(orig)) or damage(b) < damage(orig):
             return b, "backup"
     return orig, "orig"
@@ -471,9 +516,11 @@ def pick_base(path: Path, prefer_backup: bool) -> tuple[str, str]:
 
 def run(src_dir: Path, out_dir: Path, prefer_backup: bool, report_path: Path | None) -> int:
     files = sorted(src_dir.rglob("*.py"))
-    files = [f for f in files
-             if not any(p in f.parts for p in (".git", "__pycache__", "node_modules",
-                                               "venv", ".venv", "dist", "build"))]
+    files = [
+        f
+        for f in files
+        if not any(p in f.parts for p in (".git", "__pycache__", "node_modules", "venv", ".venv", "dist", "build"))
+    ]
     summary = Counter()
     rows = []
     for f in files:
@@ -492,13 +539,13 @@ def run(src_dir: Path, out_dir: Path, prefer_backup: bool, report_path: Path | N
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(fixed, encoding="utf-8")
         summary[cls] += 1
-        rows.append({"path": str(rel), "class": cls, "base": origin,
-                     "fixes": stats, "parses": parses(fixed)})
+        rows.append({"path": str(rel), "class": cls, "base": origin, "fixes": stats, "parses": parses(fixed)})
 
     if report_path:
-        report_path.write_text(json.dumps(
-            {"total": len(files), "summary": dict(summary), "files": rows},
-            ensure_ascii=False, indent=2), encoding="utf-8")
+        report_path.write_text(
+            json.dumps({"total": len(files), "summary": dict(summary), "files": rows}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
     for k, v in summary.most_common():
         printt(f"{k:8} {v}")
     manual = [r["path"] for r in rows if r["class"] == "MANUAL"]
@@ -516,8 +563,9 @@ def main() -> int:
     ap.add_argument("--prefer-backup", action="store_true")
     ap.add_argument("--report")
     a = ap.parse_args()
-    return run(Path(a.src).resolve(), Path(a.out).resolve(), a.prefer_backup,
-               Path(a.report).resolve() if a.report else None)
+    return run(
+        Path(a.src).resolve(), Path(a.out).resolve(), a.prefer_backup, Path(a.report).resolve() if a.report else None
+    )
 
 
 if __name__ == "__main__":

@@ -1,7 +1,5 @@
 """Mohr-Coulomb fractrue, dilatancy, Griffith energy criterion and cable-tie model."""
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass
 
 import numpy as np

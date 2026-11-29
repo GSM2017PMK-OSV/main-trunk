@@ -1,15 +1,16 @@
 import numpy as np
-from scipy.spatial.distance import cdist
+
 
 class LatentManifold:
     """
     Латентное пространство M = T^2 (тор).
     Представляет пространство состояний, где каждый ход - это точка на торе.
     """
+
     def __init__(self, n_points=1000):
         self.n_points = n_points
-        self.theta = np.linspace(0, 2*np.pi, n_points)
-        self.phi = np.linspace(0, 2*np.pi, n_points)
+        self.theta = np.linspace(0, 2 * np.pi, n_points)
+        self.phi = np.linspace(0, 2 * np.pi, n_points)
         self.Theta, self.Phi = np.meshgrid(self.theta, self.phi)
         # Тор в 3D
         self.X = (1 + 0.3 * np.cos(self.Phi)) * np.cos(self.Theta)
@@ -19,8 +20,7 @@ class LatentManifold:
     def project(self, state):
         """Проекция состояния на тор (кодирование)"""
         # state - вектор признаков; возвращаем (theta, phi)
-        return np.array([np.arctan2(state[1], state[0]),
-                         np.arctan2(state[3], state[2])])
+        return np.array([np.arctan2(state[1], state[0]), np.arctan2(state[3], state[2])])
 
     def geodesic(self, p1, p2):
         """Геодезическая линия на торе (кратчайший путь через 'дырку')"""

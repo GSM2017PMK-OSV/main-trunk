@@ -1,7 +1,5 @@
 """SRM visualization script."""
 
-from __futrue__ import annotations
-
 import sys
 from pathlib import Path
 

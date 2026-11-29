@@ -1,27 +1,27 @@
 # Исходный блок: TPK---model/искажение черный дыры.txt
 # Source: TPK---model/искажение черный дыры.txt
 import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.colors import hsv_to_rgb
+
 
 def black_hole_effect(x, y, bh_x, bh_y, bh_radius, frequency):
     """Рассчитывает искажения света от черной дыры"""
     dx, dy = x - bh_x, y - bh_y
     r = np.sqrt(dx**2 + dy**2)
     angle = np.arctan2(dy, dx)
-    
+
     # Гравитационное линзирование
     distortion = bh_radius**2 / (r + 1e-10)
     new_r = r + distortion
-    
+
     # Частотные сдвиги
-    blueshift = np.exp(-0.5*(r/bh_radius)**2)
-    redshift = 1.0 - np.exp(-r/(2*bh_radius))
-    
+    blueshift = np.exp(-0.5 * (r / bh_radius) ** 2)
+    redshift = 1.0 - np.exp(-r / (2 * bh_radius))
+
     # Взаимодействие с 185 ГГц
-    freq_factor = np.sin(2*np.pi*frequency*r/1e9)
-    
-    return new_r*np.cos(angle) + bh_x, new_r*np.sin(angle) + bh_y, blueshift, redshift, freq_factor
+    freq_factor = np.sin(2 * np.pi * frequency * r / 1e9)
+
+    return new_r * np.cos(angle) + bh_x, new_r * np.sin(angle) + bh_y, blueshift, redshift, freq_factor
+
 
 # Параметры визуализации
 size = 1000

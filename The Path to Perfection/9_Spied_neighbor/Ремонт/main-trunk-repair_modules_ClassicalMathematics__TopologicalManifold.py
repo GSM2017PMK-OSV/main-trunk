@@ -1,11 +1,9 @@
-from typing import Any
-from typing import Dict
-from typing import List
-from pathlib import Path
-from typing import Set
-from dataclasses import dataclass
-from collections import defaultdict
 import hashlib
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, List, Set
+
 
 @dataclass
 class TopologicalManifold:
@@ -55,7 +53,7 @@ class PoincareRepositorySystem:
 
     def _file_dimension(self, file_path: Path) -> Any:
         stat = file_path.stat()
-        return (stat.st_size % 7)
+        return stat.st_size % 7
 
     def _simplex_hash(self, file_path: Path) -> str:
         content = file_path.read_bytes()

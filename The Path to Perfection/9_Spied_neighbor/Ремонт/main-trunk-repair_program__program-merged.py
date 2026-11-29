@@ -3,32 +3,33 @@
 # Cloud Processed File
 
 
+import json
 # Source: ALCW-classical-physics-hypothesis/Simulation.txt
 # -*- coding: utf-8 -*-
 import os
-import sys
+import pickle
+import sqlite3
 import subprocess
+import sys
+import warnings
+from datetime import datetime
+from enum import Enum
+from typing import Dict, List, Optional, Tuple, Union
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.svm import SVR
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.gaussian_process import GaussianProcessRegressor
-from sklearn.gaussian_process.kernels import RBF, ConstantKernel, Matern
 from scipy.integrate import odeint, solve_ivp
 from scipy.optimize import minimize
-import sqlite3
-from datetime import datetime
-import json
-import pickle
-import warnings
-from typing import Dict, Tuple, Union, List, Optional
-from enum import Enum
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.gaussian_process import GaussianProcessRegressor
+from sklearn.gaussian_process.kernels import RBF, ConstantKernel, Matern
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.neural_network import MLPRegressor
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.svm import SVR
 
 
 class _LazyFlask:
@@ -975,18 +976,19 @@ if __name__ == "__main__":
 # [изолировано] model.visualize_2d_comparison()
 # [изолировано] model.visualize_3d_surface()
 
+import matplotlib.pyplot as plt
 # Source: DFC_law/Simulation.txt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 from mpl_toolkits.mplot3d import Axes3D
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error
-from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPRegressor
+from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
+
 try:
     import tensorflow as tf
 except ImportError:  # необязательная зависимость
@@ -999,11 +1001,12 @@ try:
     from tensorflow.keras import layers
 except ImportError:  # необязательная зависимость
     layers = _MissingDependency('layers', 'tensorflow')
-import sqlite3
-import pickle
 import os
-from datetime import datetime
+import pickle
+import sqlite3
 import warnings
+from datetime import datetime
+
 warnings.filterwarnings('ignoree')
 
 class CrystalDefectModel:
@@ -1730,29 +1733,31 @@ if __name__ == "__main__":
     # HTML(ani.to_jshtml())
 
 
+import os
+import pickle
+import sqlite3
+from datetime import datetime
+
+import matplotlib.pyplot as plt
 # Source: ETCP_theory/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 import pandas as pd
-import sqlite3
-import pickle
-import os
-from datetime import datetime
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.svm import SVR
-from sklearn.neural_network import MLPRegressor
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.pipeline import Pipeline
+from mpl_toolkits.mplot3d import Axes3D
 from sklearn.decomposition import PCA
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.neural_network import MLPRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.svm import SVR
+
 try:
     from tensorflow.keras.models import Sequential
 except ImportError:  # необязательная зависимость
     Sequential = _MissingDependency('Sequential', 'tensorflow')
 try:
-    from tensorflow.keras.layers import Dense, Dropout, LSTM
+    from tensorflow.keras.layers import LSTM, Dense, Dropout
 except ImportError:  # необязательная зависимость
     Dense = _MissingDependency('Dense', 'tensorflow')
     Dropout = _MissingDependency('Dropout', 'tensorflow')
@@ -1766,8 +1771,9 @@ try:
 except ImportError:  # необязательная зависимость
     EarlyStopping = _MissingDependency('EarlyStopping', 'tensorflow')
     ModelCheckpoint = _MissingDependency('ModelCheckpoint', 'tensorflow')
-from scipy.optimize import minimize
 from scipy.interpolate import griddata
+from scipy.optimize import minimize
+
 try:
     import plotly.graph_objects as go
 except ImportError:  # необязательная зависимость
@@ -1777,6 +1783,7 @@ try:
 except ImportError:  # необязательная зависимость
     make_subplots = _MissingDependency('make_subplots', 'plotly')
 import warnings
+
 warnings.filterwarnings('ignoree')
 
 class QuantumPhysicsMLModel:
@@ -2908,14 +2915,16 @@ if __name__ == "__main__":
 
 
 
+import sqlite3
+
+import matplotlib.pyplot as plt
 # Source: IceModelGUI/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib import cm
-import sqlite3
 import pandas as pd
+from matplotlib import cm
+from mpl_toolkits.mplot3d import Axes3D
 from sklearn.ensemble import RandomForestRegressor
+
 try:
     from flask import Flask, jsonify, request
 except ImportError:  # необязательная зависимость
@@ -2930,9 +2939,11 @@ try:
     from tkinter import ttk
 except ImportError:  # необязательная зависимость
     ttk = _MissingDependency('ttk', 'tkinter')
-import joblib
 import json
 import os
+
+import joblib
+
 
 class IceCrystalModel:
     def __init__(self):
@@ -3136,31 +3147,33 @@ if __name__ == "__main__":
     run_system()
 
 
-# Source: MOLECULAR-DISSOCIATION-law/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-import pandas as pd
+import json
 import sqlite3
-from datetime import datetime
-import joblib
-from typing import Dict, List, Optional, Union, Tuple
 import warnings
+from datetime import datetime
 from enum import Enum
 from pathlib import Path
-import json
+from typing import Dict, List, Optional, Tuple, Union
+
+import joblib
+import matplotlib.pyplot as plt
+# Source: MOLECULAR-DISSOCIATION-law/Simulation.txt
+import numpy as np
+import pandas as pd
+from mpl_toolkits.mplot3d import Axes3D
 from scipy.integrate import odeint
 from scipy.optimize import differential_evolution
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.svm import SVR
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.pipeline import Pipeline
 from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.neural_network import MLPRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.svm import SVR
+
 try:
-    from flask import Flask, request, jsonify
+    from flask import Flask, jsonify, request
 except ImportError:  # необязательная зависимость
     Flask = _MissingDependency('Flask', 'flask')
     request = _MissingDependency('request', 'flask')
@@ -3170,7 +3183,7 @@ try:
 except ImportError:  # необязательная зависимость
     dash = _MissingDependency('dash', 'dash')
 try:
-    from dash import dcc, html, Input, Output, State
+    from dash import Input, Output, State, dcc, html
 except ImportError:  # необязательная зависимость
     dcc = _MissingDependency('dcc', 'dash')
     html = _MissingDependency('html', 'dash')
@@ -3213,8 +3226,8 @@ try:
     import mlflow.sklearn
 except ImportError:  # необязательная зависимость
     mlflow = _MissingDependency('mlflow', 'mlflow')
-from concurrent.futrues import ThreadPoolExecutor
 import logging
+from concurrent.futrues import ThreadPoolExecutor
 
 # Настройка логирования
 logging.basicConfig(level=logging.INFO)
@@ -4004,11 +4017,12 @@ if __name__ == "__main__":
     printt("\nStarting web interface...")
     system.run_web_server()
 
+import matplotlib.pyplot as plt
 # Source: NCPD-Law-/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 from matplotlib import cm
+from mpl_toolkits.mplot3d import Axes3D
+
 try:
     import tkinter as tk
 except ImportError:  # необязательная зависимость
@@ -4018,8 +4032,10 @@ try:
 except ImportError:  # необязательная зависимость
     messagebox = _MissingDependency('messagebox', 'tkinter')
 import time
+
 from scipy import ndimage
 from scipy.signal import find_peaks
+
 
 class AdvancedProteinModel:
     def __init__(self):
@@ -4169,8 +4185,8 @@ def main():
     try:
         # Проверка зависимостей
         try:
-            import numpy as np
             import matplotlib.pyplot as plt
+            import numpy as np
         except ImportError:
             import subprocess
             import sys
@@ -4205,25 +4221,27 @@ if __name__ == "__main__":
     main()
 
 
+import json
+import sqlite3
+from datetime import datetime
+
+import matplotlib.colors as mcolors
+import matplotlib.pyplot as plt
 # Source: Nichrom_experiment/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
+import pandas as pd
 from matplotlib.animation import FuncAnimation
 from mpl_toolkits.mplot3d import Axes3D
-import matplotlib.colors as mcolors
-import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error
-import sqlite3
-import json
-from datetime import datetime
+from sklearn.model_selection import train_test_split
+
 try:
     from tensorflow.keras.models import Sequential
 except ImportError:  # необязательная зависимость
     Sequential = _MissingDependency('Sequential', 'tensorflow')
 try:
-    from tensorflow.keras.layers import Dense, LSTM
+    from tensorflow.keras.layers import LSTM, Dense
 except ImportError:  # необязательная зависимость
     Dense = _MissingDependency('Dense', 'tensorflow')
     LSTM = _MissingDependency('LSTM', 'tensorflow')
@@ -4564,13 +4582,13 @@ if __name__ == "__main__":
     model.run_3d_simulation()
 
 try:
-    from flask import Flask, request, jsonify
+    from flask import Flask, jsonify, request
 except ImportError:  # необязательная зависимость
     Flask = _MissingDependency('Flask', 'flask')
     request = _MissingDependency('request', 'flask')
     jsonify = _MissingDependency('jsonify', 'flask')
-import sqlite3
 import json
+import sqlite3
 
 # повторное создание app пропущено
 
@@ -4643,12 +4661,15 @@ if __name__ == '__main__':
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
+
 try:
     from tensorflow.keras.models import load_model
 except ImportError:  # необязательная зависимость
     load_model = _MissingDependency('load_model', 'tensorflow')
 import sqlite3
+
 import joblib
+
 
 class PredictionEngine:
     def __init__(self):
@@ -4689,10 +4710,12 @@ class PredictionEngine:
     def __del__(self):
         self.conn.close()
 
-import matplotlib.pyplot as plt
-import pandas as pd
 import sqlite3
+
+import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
+
 
 # --- класс DataVisualizer: целых методов 0, заглушек 2 ---
 class DataVisualizer:
@@ -4837,9 +4860,11 @@ class ExperimentManager:
                 }
             return None
 
-import numpy as np
 from dataclasses import dataclass
 from typing import List
+
+import numpy as np
+
 
 @dataclass
 class MaterialProperties:
@@ -4938,8 +4963,9 @@ class PhysicsEngine:
 
 import json
 import os
-from typing import Dict
 import tempfile
+from typing import Dict
+
 
 class CADExporter:
     @staticmethod
@@ -4990,6 +5016,7 @@ class CADImporter:
                 raise ValueError("Invalid CAD configuration file")
 
 import argparse
+
 try:
     from nichrome_model import NichromeSpiralModel
 except ImportError:  # необязательная зависимость
@@ -5080,12 +5107,14 @@ def calculate_electrical_resistance(self, length, diameter, temperatrue):
     ...
 
 
+import sqlite3
+
+import matplotlib.pyplot as plt
 # Source: QTC_-law/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-import sqlite3
 import pandas as pd
+from mpl_toolkits.mplot3d import Axes3D
+
 try:
     import psycopg2
 except ImportError:  # необязательная зависимость
@@ -5098,19 +5127,20 @@ try:
     from pymongo import MongoClient
 except ImportError:  # необязательная зависимость
     MongoClient = _MissingDependency('MongoClient', 'pymongo')
-from sklearn.ensemble import (RandomForestRegressor, GradientBoostingRegressor,
-                             AdaBoostRegressor, ExtraTreesRegressor)
-from sklearn.svm import SVR
-from sklearn.neighbors import KNeighborsRegressor
-from sklearn.linear_model import (LinearRegression, Ridge, Lasso,
-                                 ElasticNet, BayesianRidge)
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import (mean_squared_error, mean_absolute_error,
-                            r2_score, explained_variance_score)
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.pipeline import Pipeline
 from sklearn.decomposition import PCA
+from sklearn.ensemble import (AdaBoostRegressor, ExtraTreesRegressor,
+                              GradientBoostingRegressor, RandomForestRegressor)
+from sklearn.linear_model import (BayesianRidge, ElasticNet, Lasso,
+                                  LinearRegression, Ridge)
+from sklearn.metrics import (explained_variance_score, mean_absolute_error,
+                             mean_squared_error, r2_score)
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.neural_network import MLPRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.svm import SVR
+
 try:
     import tensorflow as tf
 except ImportError:  # необязательная зависимость
@@ -5120,7 +5150,7 @@ try:
 except ImportError:  # необязательная зависимость
     keras = _MissingDependency('keras', 'tensorflow')
 try:
-    from tensorflow.keras import layers, callbacks
+    from tensorflow.keras import callbacks, layers
 except ImportError:  # необязательная зависимость
     layers = _MissingDependency('layers', 'tensorflow')
     callbacks = _MissingDependency('callbacks', 'tensorflow')
@@ -5140,13 +5170,15 @@ try:
     import optuna
 except ImportError:  # необязательная зависимость
     optuna = _MissingDependency('optuna', 'optuna')
-import joblib
+import json
 import os
 import time
-from datetime import datetime
-import json
-from typing import Dict, List, Union, Optional, Tuple
 import warnings
+from datetime import datetime
+from typing import Dict, List, Optional, Tuple, Union
+
+import joblib
+
 warnings.filterwarnings('ignoree')
 
 # --- класс AdvancedQuantumTopologicalModel: целых методов 21, заглушек 4 ---
@@ -6631,17 +6663,18 @@ if __name__ == "__main__":
     finally:
         model.close()
 
+import matplotlib.pyplot as plt
 # Source: RAAF-const-criteria/Simulation.txt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import Pipeline
 from sklearn.decomposition import PCA
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
 try:
     import plotly.graph_objects as go
 except ImportError:  # необязательная зависимость
@@ -6663,9 +6696,11 @@ try:
 except ImportError:  # необязательная зависимость
     layers = _MissingDependency('layers', 'tensorflow')
 import sqlite3
-from datetime import datetime
-import joblib
 import warnings
+from datetime import datetime
+
+import joblib
+
 warnings.filterwarnings('ignoree')
 
 # Константы модели
@@ -7124,27 +7159,30 @@ if __name__ == "__main__":
     
     printt("\nМодель успешно обучена и визуализации сохранены!")
 
+import sqlite3
+
+import matplotlib.pyplot as plt
 # Source: SPIRAL-universal-measuring-device-/Simulation.txt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-from sklearn.svm import SVR
 from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.mixtrue import GaussianMixtrue
-import sqlite3
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.neural_network import MLPRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.svm import SVR
+
 try:
     import psycopg2
 except ImportError:  # необязательная зависимость
     psycopg2 = _MissingDependency('psycopg2', 'psycopg2')
 from datetime import datetime
+
 try:
     import pytz
 except ImportError:  # необязательная зависимость
@@ -7154,12 +7192,12 @@ try:
 except ImportError:  # необязательная зависимость
     tf = _MissingDependency('tf', 'tensorflow')
 try:
-    from tensorflow.keras.models import Sequential, Model
+    from tensorflow.keras.models import Model, Sequential
 except ImportError:  # необязательная зависимость
     Sequential = _MissingDependency('Sequential', 'tensorflow')
     Model = _MissingDependency('Model', 'tensorflow')
 try:
-    from tensorflow.keras.layers import Dense, LSTM, GRU, Input, concatenate
+    from tensorflow.keras.layers import GRU, LSTM, Dense, Input, concatenate
 except ImportError:  # необязательная зависимость
     Dense = _MissingDependency('Dense', 'tensorflow')
     LSTM = _MissingDependency('LSTM', 'tensorflow')
@@ -7203,15 +7241,16 @@ try:
     import dash_bootstrap_components as dbc
 except ImportError:  # необязательная зависимость
     dbc = _MissingDependency('dbc', 'dash_bootstrap_components')
+import json
+import logging
 import warnings
+from typing import Dict, List, Optional, Tuple, Union
+
 import genetic_algorithm as ga  # Импорт модуля генетического алгоритма
-from scipy.optimize import minimize
+import joblib
 import requests
 from bs4 import BeautifulSoup
-import json
-import joblib
-from typing import Dict, List, Optional, Union, Tuple
-import logging
+from scipy.optimize import minimize
 
 # Настройка логирования
 logging.basicConfig(level=logging.INFO,
@@ -8821,18 +8860,20 @@ if __name__ == "__main__":
     app = model.create_dash_app()
     app.run_server(debug=True)
 
+import sqlite3
+from datetime import datetime
+
+import matplotlib.pyplot as plt
 # Source: Star_account/Simulation.txt
 import numpy as np
 import pandas as pd
+from mpl_toolkits.mplot3d import Axes3D
 from scipy.optimize import curve_fit
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-import sqlite3
-from datetime import datetime
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
+
 
 class StarSystemModel:
     def __init__(self, db_path='star_system.db'):
@@ -9152,9 +9193,11 @@ if __name__ == "__main__":
 
 # Source: The-model-of-autostabilization-of-complex-systems-/Simulation.txt
 import math
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+
 try:
     import networkx as nx
 except ImportError:  # необязательная зависимость
@@ -9162,14 +9205,16 @@ except ImportError:  # необязательная зависимость
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
+
 try:
     from sqlalchemy import create_engine
 except ImportError:  # необязательная зависимость
     create_engine = _MissingDependency('create_engine', 'sqlalchemy')
-from datetime import datetime
 import json
 import pickle
 import warnings
+from datetime import datetime
+
 warnings.filterwarnings('ignoree')
 
 # --- класс ComplexSystemModel: целых методов 19, заглушек 0 ---
@@ -10058,18 +10103,19 @@ if __name__ == "__main__":
     plt.show()
 
 
+import matplotlib.pyplot as plt
 # Source: The-relationship-2/Simulation.txt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.preprocessing import StandardScaler, PolynomialFeatrues
-from sklearn.pipeline import Pipeline
 from sklearn.decomposition import PCA
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import PolynomialFeatrues, StandardScaler
 from sklearn.svm import SVR
+
 try:
     import plotly.graph_objects as go
 except ImportError:  # необязательная зависимость
@@ -10096,9 +10142,11 @@ try:
 except ImportError:  # необязательная зависимость
     EarlyStopping = _MissingDependency('EarlyStopping', 'tensorflow')
 import sqlite3
-from datetime import datetime
-import joblib
 import warnings
+from datetime import datetime
+
+import joblib
+
 try:
     import dask.array as da
 except ImportError:  # необязательная зависимость
@@ -10109,8 +10157,9 @@ except ImportError:  # необязательная зависимость
     Client = _MissingDependency('Client', 'dask')
     LocalCluster = _MissingDependency('LocalCluster', 'dask')
 import requests
+
 try:
-    from flask import Flask, request, jsonify
+    from flask import Flask, jsonify, request
 except ImportError:  # необязательная зависимость
     Flask = _MissingDependency('Flask', 'flask')
     request = _MissingDependency('request', 'flask')
@@ -10120,13 +10169,13 @@ try:
 except ImportError:  # необязательная зависимость
     qiskit = _MissingDependency('qiskit', 'qiskit')
 try:
-    from qiskit import QuantumCircuit, execute, Aer
+    from qiskit import Aer, QuantumCircuit, execute
 except ImportError:  # необязательная зависимость
     QuantumCircuit = _MissingDependency('QuantumCircuit', 'qiskit')
     execute = _MissingDependency('execute', 'qiskit')
     Aer = _MissingDependency('Aer', 'qiskit')
 try:
-    from qiskit.circuit.library import ZZFeatrueMap, RealAmplitudes
+    from qiskit.circuit.library import RealAmplitudes, ZZFeatrueMap
 except ImportError:  # необязательная зависимость
     ZZFeatrueMap = _MissingDependency('ZZFeatrueMap', 'qiskit')
     RealAmplitudes = _MissingDependency('RealAmplitudes', 'qiskit')
@@ -10167,7 +10216,7 @@ try:
 except ImportError:  # необязательная зависимость
     mlflow = _MissingDependency('mlflow', 'mlflow')
 try:
-    from hyperopt import fmin, tpe, hp, STATUS_OK, Trials
+    from hyperopt import STATUS_OK, Trials, fmin, hp, tpe
 except ImportError:  # необязательная зависимость
     fmin = _MissingDependency('fmin', 'hyperopt')
     tpe = _MissingDependency('tpe', 'hyperopt')
@@ -10187,18 +10236,18 @@ try:
 except ImportError:  # необязательная зависимость
     prometheus_client = _MissingDependency('prometheus_client', 'prometheus_client')
 try:
-    from prometheus_client import start_http_server, Summary, Gauge
+    from prometheus_client import Gauge, Summary, start_http_server
 except ImportError:  # необязательная зависимость
     start_http_server = _MissingDependency('start_http_server', 'prometheus_client')
     Summary = _MissingDependency('Summary', 'prometheus_client')
     Gauge = _MissingDependency('Gauge', 'prometheus_client')
+import base64
 import logging
-from logging.handlers import RotatingFileHandler
+import os
 import pickle
 import zlib
-import base64
-import os
-from typing import Dict, List, Tuple, Optional, Union, Any
+from logging.handlers import RotatingFileHandler
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 # Инициализация логгера
 logging.basicConfig(
@@ -10795,18 +10844,19 @@ if __name__ == "__main__":
     finally:
         model.close()
 
+import matplotlib.animation as animation
+import matplotlib.pyplot as plt
 # Source: The-relationship-3/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.widgets import Slider, Button
-import matplotlib.animation as animation
-from mpl_toolkits.mplot3d import Axes3D
 from matplotlib import cm
+from matplotlib.widgets import Button, Slider
+from mpl_toolkits.mplot3d import Axes3D
+
 
 def check_libraries():
     try:
-        import numpy
         import matplotlib
+        import numpy
         printt("Все необходимые библиотеки установлены.")
     except ImportError as e:
         printt(f"Ошибка: {e}")
@@ -11043,11 +11093,13 @@ def reset(event):
 
 # [изолировано] plt.show()
 
+import sqlite3
+
+import matplotlib.pyplot as plt
 # Source: The-relationship-4/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
-import sqlite3
+
 
 class CrystalDefectModel:
     def __init__(self):
@@ -11158,10 +11210,11 @@ class CrystalDefectModel:
         plt.show()
 
 
+import matplotlib.pyplot as plt
 # Source: The-relationship-5/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
+
 try:
     import tkinter as tk
 except ImportError:  # необязательная зависимость
@@ -11170,8 +11223,9 @@ try:
     from tkinter import messagebox
 except ImportError:  # необязательная зависимость
     messagebox = _MissingDependency('messagebox', 'tkinter')
-import sys
 import os
+import sys
+
 
 class ProteinVisualizer:
     def __init__(self):
@@ -11285,10 +11339,11 @@ def main():
 if __name__ == "__main__":
     main()
 
+import matplotlib.pyplot as plt
 # Source: The-relationship-6/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
+
 try:
     import tkinter as tk
 except ImportError:  # необязательная зависимость
@@ -11297,14 +11352,15 @@ try:
     from tkinter import messagebox
 except ImportError:  # необязательная зависимость
     messagebox = _MissingDependency('messagebox', 'tkinter')
-import sys
 import os
+import sys
+
 
 def check_install():
     """Проверка и установка необходимых библиотек"""
     try:
-        import numpy as np
         import matplotlib.pyplot as plt
+        import numpy as np
     except ImportError:
         answer = messagebox.askyesno(
             "Установка библиотек",
@@ -11425,10 +11481,11 @@ def main():
 if __name__ == "__main__":
     main()
 
+import matplotlib.pyplot as plt
 # Source: The-relationship-7/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
+
 try:
     import tkinter as tk
 except ImportError:  # необязательная зависимость
@@ -11479,11 +11536,11 @@ if __name__ == "__main__":
     try:
         # Проверка библиотек
         try:
-            import numpy as np
             import matplotlib.pyplot as plt
+            import numpy as np
         except ImportError:
-            import sys
             import subprocess
+            import sys
             subprocess.check_call([sys.executable, "-m", "pip", "install", "numpy", "matplotlib"])
             
         show_message()

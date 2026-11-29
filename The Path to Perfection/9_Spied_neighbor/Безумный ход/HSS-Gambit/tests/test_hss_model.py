@@ -1,8 +1,8 @@
-import pytest
-import numpy as np
 import chess
-from hss_gambit.models.hss_model import HSSModel
+import numpy as np
 from hss_gambit.core.manifold import LatentManifold
+from hss_gambit.models.hss_model import HSSModel
+
 
 def test_manifold_projection():
     manifold = LatentManifold()
@@ -10,19 +10,24 @@ def test_manifold_projection():
     p = manifold.project(state)
     assert len(p) == 2
 
+
 def test_glitch_operator():
     from hss_gambit.core.operator import CognitiveGlitchOperator
+
     legal = [chess.Move.from_uci("e2e4")]
     op = CognitiveGlitchOperator(legal)
     assert op(chess.Move.from_uci("e2e4")) == 1.0
     assert np.isinf(op(chess.Move.from_uci("e2e5")))
 
+
 def test_zero_vector():
     from hss_gambit.chess.zero_vector import ZeroVector
+
     board = chess.Board()
     zv = ZeroVector(board)
     glitch_move = zv.find_glitch_move()
     assert glitch_move is not None
+
 
 def test_tensor_determinant():
     board = chess.Board()

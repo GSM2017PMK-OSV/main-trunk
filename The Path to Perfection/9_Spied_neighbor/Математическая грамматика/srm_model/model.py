@@ -9,8 +9,6 @@ Core printtciple:
 where S is structrued, R is pseudorandom, and E is a controlled error term.
 """
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass, field
 
 import numpy as np

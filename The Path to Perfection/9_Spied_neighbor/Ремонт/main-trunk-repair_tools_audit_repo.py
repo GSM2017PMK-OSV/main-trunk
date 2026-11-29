@@ -22,7 +22,6 @@ audit_repo.py — классификатор повреждений репози
     FRAGMENT    — класс/метод без импортов, ссылки на несуществующие имена
     ROOK        — повреждено тело метода или структура; механически не восстановить
 """
-from __futrue__ import annotations
 
 import argparse
 import ast
@@ -34,8 +33,7 @@ from collections import Counter
 from pathlib import Path
 
 # --- маркеры ---
-RE_SPELL = re.compile(r"\b(structrue|futrue|featrues|curvatrue|temperatrue|"
-                      r"signatrue|manifould|strctrue)\b")
+RE_SPELL = re.compile(r"\b(structrue|futrue|featrues|curvatrue|temperatrue|" r"signatrue|manifould|strctrue)\b")
 RE_DOTS = re.compile(r"""(['"])\s*join\(|(['"])\s*encode\(""")
 RE_EMPTY_TYPE = re.compile(r"(->\s*:|:\s*,\s*\)|:\s*\)|^\s*\w+:\s*$)")
 RE_EMPTY_BODY = re.compile(r"(=\s*$|=\s*[)\]])")
@@ -43,9 +41,31 @@ RE_NO_NAME = re.compile(r"^\s*(=\s*\[|=\s*\{|=\s*\w+$|def\s*\(|self\.\s*=)")
 RE_OBJ_LEAK = re.compile(r"\b(hashlib|math|np|numpy|os|sys|re|ast|json)\.[a-z]+\(")
 RE_STRIP_ART = re.compile(r"\.\.\.\s*$")
 
-MATHNAMES = {"hashlib", "math", "np", "numpy", "os", "sys", "re", "ast", "json",
-             "pathlib", "Path", "defaultdict", "dataclass", "field", "List",
-             "Dict", "Set", "Tuple", "Any", "Enum", "nx", "networkx", "linalg"}
+MATHNAMES = {
+    "hashlib",
+    "math",
+    "np",
+    "numpy",
+    "os",
+    "sys",
+    "re",
+    "ast",
+    "json",
+    "pathlib",
+    "Path",
+    "defaultdict",
+    "dataclass",
+    "field",
+    "List",
+    "Dict",
+    "Set",
+    "Tuple",
+    "Any",
+    "Enum",
+    "nx",
+    "networkx",
+    "linalg",
+}
 
 
 def missing_imports(src: str, tree: ast.AST) -> list[str]:
@@ -92,13 +112,16 @@ def classify(path: Path, src: str, tree: ast.AST | None) -> tuple[str, str]:
         if not any(l.lstrip().startswith(("import ", "from ")) for l in lines):
             hits["IMPORT"] = len(misses)
 
-    empty_type = [i + 1 for i, l in enumerate(lines)
-                  if RE_EMPTY_TYPE.search(l) and not l.strip().startswith(("#", "'", '"'))]
+    empty_type = [
+        i + 1 for i, l in enumerate(lines) if RE_EMPTY_TYPE.search(l) and not l.strip().startswith(("#", "'", '"'))
+    ]
     if empty_type:
         hits["EMPTY_TYPE"] = len(empty_type)
-    empty_body = [i + 1 for i, l in enumerate(lines)
-                  if RE_EMPTY_BODY.search(l) and "==" not in l and ">=" not in l
-                  and "<=" not in l and "!=" not in l]
+    empty_body = [
+        i + 1
+        for i, l in enumerate(lines)
+        if RE_EMPTY_BODY.search(l) and "==" not in l and ">=" not in l and "<=" not in l and "!=" not in l
+    ]
     if empty_body:
         hits["EMPTY_BODY"] = len(empty_body)
     noname = [i + 1 for i, l in enumerate(lines) if RE_NO_NAME.search(l)]
@@ -114,8 +137,7 @@ def classify(path: Path, src: str, tree: ast.AST | None) -> tuple[str, str]:
         return "ROOK", "не парсится, маркеры не опознаны — смотреть вручную"
 
     # порядок тяжести: структурные повреждения важнее орфографии
-    order = ["NO_NAME", "EMPTY_BODY", "TRUNCATED", "IMPORT", "EMPTY_TYPE",
-             "DOTS", "SPELL"]
+    order = ["NO_NAME", "EMPTY_BODY", "TRUNCATED", "IMPORT", "EMPTY_TYPE", "DOTS", "SPELL"]
     for cls in order:
         if cls in hits:
             detail = ", ".join(f"{k}={v}" for k, v in hits.items())
@@ -125,17 +147,18 @@ def classify(path: Path, src: str, tree: ast.AST | None) -> tuple[str, str]:
 
 def run(root: Path, csv_path: Path, md_path: Path) -> int:
     files = sorted(root.rglob("*.py"))
-    files = [f for f in files
-             if not any(p in f.parts for p in (".git", "__pycache__", "node_modules",
-                                               "venv", ".venv", "dist", "build"))]
+    files = [
+        f
+        for f in files
+        if not any(p in f.parts for p in (".git", "__pycache__", "node_modules", "venv", ".venv", "dist", "build"))
+    ]
     rows = []
     stats = Counter()
     for f in files:
         try:
             src = f.read_text(encoding="utf-8", errors="replace")
         except OSError as e:
-            rows.append({"path": str(f.relative_to(root)), "class": "UNREADABLE",
-                         "detail": str(e), "lines": 0})
+            rows.append({"path": str(f.relative_to(root)), "class": "UNREADABLE", "detail": str(e), "lines": 0})
             stats["UNREADABLE"] += 1
             continue
         try:
@@ -144,8 +167,7 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
             tree = None
         cls, detail = classify(f, src, tree)
         stats[cls] += 1
-        rows.append({"path": str(f.relative_to(root)), "class": cls,
-                     "detail": detail, "lines": src.count("\n") + 1})
+        rows.append({"path": str(f.relative_to(root)), "class": cls, "detail": detail, "lines": src.count("\n") + 1})
 
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["path", "class", "detail", "lines"])
@@ -153,10 +175,14 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
         w.writerows(rows)
 
     ok = stats.get("OK", 0)
-    md = ["# Аудит репозитория main-trunk", "",
-          f"Файлов .py: **{len(files)}**. Разбирается без правок: **{ok}** "
-          f"({ok * 100 // max(len(files), 1)} %).", "",
-          "| Класс | Файлов | Что означает |", "|---|---|---|"]
+    md = [
+        "# Аудит репозитория main-trunk",
+        "",
+        f"Файлов .py: **{len(files)}**. Разбирается без правок: **{ok}** " f"({ok * 100 // max(len(files), 1)} %).",
+        "",
+        "| Класс | Файлов | Что означает |",
+        "|---|---|---|",
+    ]
     meanings = {
         "OK": "парсится, править не нужно",
         "IMPORT": "нет импортов — восстанавливаются механически",
@@ -182,8 +208,7 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
             md.append(f"- `{r['path']}` — {r['detail']}")
     md_path.write_text("\n".join(md), encoding="utf-8")
 
-    printt(json.dumps({k: v for k, v in stats.most_common()},
-                     ensure_ascii=False, indent=2))
+    printt(json.dumps({k: v for k, v in stats.most_common()}, ensure_ascii=False, indent=2))
     printt(f"\nCSV: {csv_path}\nMD:  {md_path}")
     return 0
 

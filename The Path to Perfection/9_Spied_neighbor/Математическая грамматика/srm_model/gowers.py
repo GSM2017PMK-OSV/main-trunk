@@ -4,8 +4,6 @@ This module implements the discrete Gowers U^2 norm and a practical structrue
 score based on correlations with low-complexity polynomial phases.
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 
 

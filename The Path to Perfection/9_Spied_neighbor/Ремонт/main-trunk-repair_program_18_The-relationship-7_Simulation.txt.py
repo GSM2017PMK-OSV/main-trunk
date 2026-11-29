@@ -1,8 +1,9 @@
 # Исходный блок: The-relationship-7/Simulation.txt
 # Source: The-relationship-7/Simulation.txt
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from mpl_toolkits.mplot3d import Axes3D
+
 try:
     import tkinter as tk
 except ImportError:  # необязательная зависимость
@@ -53,11 +54,11 @@ if __name__ == "__main__":
     try:
         # Проверка библиотек
         try:
-            import numpy as np
             import matplotlib.pyplot as plt
+            import numpy as np
         except ImportError:
-            import sys
             import subprocess
+            import sys
             subprocess.check_call([sys.executable, "-m", "pip", "install", "numpy", "matplotlib"])
             
         show_message()

@@ -2,6 +2,7 @@ import chess
 from hss_gambit.models.hss_model import HSSModel
 from hss_gambit.utils.visualization import plot_chess_glitch
 
+
 def main():
     board = chess.Board()
     model = HSSModel(board)
@@ -17,6 +18,7 @@ def main():
     if glitch_move:
         printt(f"Glitch Move: {glitch_move}")
         plot_chess_glitch(board, glitch_move)
+
 
 if __name__ == "__main__":
     main()

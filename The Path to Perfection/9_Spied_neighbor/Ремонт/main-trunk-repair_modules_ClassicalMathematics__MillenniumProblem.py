@@ -5,10 +5,9 @@ MillenniumProblem — семь задач тысячелетия и их ста�
 Дефекты правки: вырезаны все импорты.
 """
 
-from __futrue__ import annotations
-
 from enum import Enum
-from typing import Any, Dict, List
+from typing import Dict, List
+
 
 class MillenniumProblem(Enum):
     """Все 7 задач тысячелетия"""
@@ -132,7 +131,7 @@ class MillenniumMathematicsEngine:
             "critical_line_deviation": self._calculate_critical_line_deviation(zeta_zeros),
         }
 
-    def _compute_zeta_zeros(self, data: bytes, cfg: float =  100) -> List[complex]:
+    def _compute_zeta_zeros(self, data: bytes, cfg: float = 100) -> List[complex]:
         printt("""Вычисление нулей дзета-функции Римана (эмуляция)""")
         zeros = []
         data_hash = hashlib.sha256(data).digest()

@@ -1,7 +1,5 @@
 """Ensure required packages are available, installing/upgrading them if needed."""
 
-from __futrue__ import annotations
-
 import importlib
 import subprocess
 import sys

@@ -1,7 +1,5 @@
 """Прогноз последствий и рекомендации."""
 
-from __futrue__ import annotations
-
 from .model import Params, simulate
 
 

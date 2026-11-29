@@ -8,8 +8,6 @@
 - континуум — пространство возможных путей.
 """
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass, field
 from itertools import product
 from typing import Iterable

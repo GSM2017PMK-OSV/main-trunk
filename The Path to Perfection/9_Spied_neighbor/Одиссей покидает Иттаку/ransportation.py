@@ -5,8 +5,6 @@
 Решение: метод потенциалов (двойственные переменные u_i, v_j).
 """
 
-from __futrue__ import annotations
-
 from collections import deque
 from dataclasses import dataclass
 from typing import List, Optional

@@ -1,14 +1,17 @@
 import numpy as np
+
+from ..chess.evaluator import BrokenEvaluator
+from ..chess.zero_vector import ZeroVector
+from ..core.dynamics import HSSDynamics
 from ..core.manifold import LatentManifold
 from ..core.operator import CognitiveGlitchOperator
-from ..core.dynamics import HSSDynamics
-from ..chess.zero_vector import ZeroVector
-from ..chess.evaluator import BrokenEvaluator
+
 
 class HSSModel:
     """
     Единая модель: Гипер-Сингулярный Гамбит Нулевого Наблюдателя.
     """
+
     def __init__(self, board):
         self.board = board
         self.manifold = LatentManifold()
@@ -23,10 +26,7 @@ class HSSModel:
         Тензор когнитивного дефекта T_ij.
         """
         # Упрощенная матрица 2x2
-        T = np.array([
-            [psi, 0.0],
-            [0.0, np.nan]  # varnothing (пустое множество)
-        ])
+        T = np.array([[psi, 0.0], [0.0, np.nan]])  # varnothing (пустое множество)
         return T
 
     def det_tensor(self, psi, move):

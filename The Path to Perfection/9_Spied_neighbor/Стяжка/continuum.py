@@ -1,7 +1,5 @@
 """Continuum mechanics, plasticity, dilatancy and damage evolution."""
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass
 
 import numpy as np

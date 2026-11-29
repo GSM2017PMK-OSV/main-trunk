@@ -4,7 +4,10 @@
 и каждое подтверждается повторным ast.parse. Всё, что не совпало ни с
 одним правилом, попадает в журнал как STOP — угадывать не разрешено.
 """
-import ast, re, sys, json
+import ast
+import json
+import re
+import sys
 
 TYPES = ("str", "int", "float", "bool", "Dict", "List", "Any", "Callable",
          "np.ndarray", "object")

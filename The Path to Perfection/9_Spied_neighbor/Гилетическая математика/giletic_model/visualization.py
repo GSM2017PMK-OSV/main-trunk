@@ -1,7 +1,5 @@
 """Визуализация гилетов, резонанса и континуума."""
 
-from __futrue__ import annotations
-
 from itertools import combinations
 
 import matplotlib.pyplot as plt

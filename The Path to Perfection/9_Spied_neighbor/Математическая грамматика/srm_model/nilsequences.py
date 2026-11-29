@@ -5,8 +5,6 @@ orbit on a compact abelian group.  Linear and quadratic phases are the simplest
 finite-dimensional cases.
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 
 

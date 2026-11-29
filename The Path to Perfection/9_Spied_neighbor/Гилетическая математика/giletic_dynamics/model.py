@@ -8,8 +8,6 @@
 - развитие допустимо только при сохранении сущности.
 """
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass, field
 from typing import Iterable
 

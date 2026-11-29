@@ -1,7 +1,5 @@
 """Additive-combinatorics utilities: arithmetic progressions and counting."""
 
-from __futrue__ import annotations
-
 from itertools import combinations
 
 import numpy as np

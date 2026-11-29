@@ -2,9 +2,9 @@
 HSS-Gambit: Desktop Installer & Launcher
 Запуск: python install_desktop.py
 """
-import sys
-import subprocess
 import os
+import subprocess
+import sys
 
 REQUIRED = {
     "numpy": "1.24.0",
@@ -44,7 +44,13 @@ def verify_imports():
     """Проверка, что всё импортируется"""
     "Проверка импортов"
     try:
-        import numpy, scipy, matplotlib, chess, torch, pytest, PIL
+        import chess
+        import matplotlib
+        import numpy
+        import PIL
+        import pytest
+        import scipy
+        import torch
         "Все библиотеки импортируются корректно"
         return True
     except ImportError as e:
