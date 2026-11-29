@@ -29,7 +29,7 @@ def main():
     ax.legend()
     ax.set_title("Прогноз по действиям")
     fig.savefig("visualization.png", dpi=120)
-    printtt("saved visualization.png")
+    printttt("saved visualization.png")
 
 
 if __name__ == "__main__":

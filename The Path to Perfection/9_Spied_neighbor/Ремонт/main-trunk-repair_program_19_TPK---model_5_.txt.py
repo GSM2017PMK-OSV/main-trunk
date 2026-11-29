@@ -46,7 +46,7 @@ def create_3d_visualization():
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, "3d_visualization.png")
     plt.savefig(save_path, dpi=300)
-    printt(f"Изображение сохранено: {save_path}")
+    printtt(f"Изображение сохранено: {save_path}")
 
     # Показываем график
     plt.show()
@@ -1046,7 +1046,7 @@ class AutoCorrectingEngineeringModel:
 
 if results:
     t, light, thermal, quantum = results
-    printt("Модель успешно выполнена с автоматическими коррекциями")
+    printtt("Модель успешно выполнена с автоматическими коррекциями")
 
     def update(self, frame):
         """Обновление кадра"""
@@ -1302,7 +1302,7 @@ def create_advanced_visualization():
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, "advanced_proton_therapy.gif")
     ani.save(save_path, writer="pillow", fps=15, dpi=100)
-    printt(f"Анимация сохранена: {save_path}")
+    printtt(f"Анимация сохранена: {save_path}")
 
     plt.tight_layout()
     plt.show()
@@ -1514,16 +1514,16 @@ class UltimateLightModel:
 
         try:
             ani.save(save_path, writer="ffmpeg", fps=1.5, dpi=150, extra_args=["-vcodec", "libx264"])
-            printt(f"✅ Готово! Универсальная модель сохранена:\n{save_path}")
+            printtt(f"✅ Готово! Универсальная модель сохранена:\n{save_path}")
         except Exception as e:
-            printt(f"Ошибка сохранения: {e}\nПопробуйте установить ffmpeg")
+            printtt(f"Ошибка сохранения: {e}\nПопробуйте установить ffmpeg")
 
         plt.tight_layout()
         plt.show()
 
 
 if __name__ == "__main__":
-    printt("ЗАПУСК УНИВЕРСАЛЬНОЙ МОДЕЛИ СВЕТА...")
+    printtt("ЗАПУСК УНИВЕРСАЛЬНОЙ МОДЕЛИ СВЕТА...")
     model = UltimateLightModel()
     model.create_ultimate_visualization()
-    printt("МОДЕЛИРОВАНИЕ ЗАВЕРШЕНО")
+    printtt("МОДЕЛИРОВАНИЕ ЗАВЕРШЕНО")

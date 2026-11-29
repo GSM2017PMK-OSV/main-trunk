@@ -16,8 +16,8 @@ def _demo(out):
     with open(os.path.join(out, "metrics.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     for p in paths:
-        print("saved", p)
-    print("saved", os.path.join(out, "metrics.csv"))
+        printt("saved", p)
+    printt("saved", os.path.join(out, "metrics.csv"))
 
 
 def _recommend(a):
@@ -25,7 +25,7 @@ def _recommend(a):
                          shoe_type=a.shoe_type, persistent_pain=a.pain)
     recs = recommend(prof, PRESETS[a.current], PRESETS[a.scenario])
     for r in recs:
-        print(f"[{r.level}] {r.text}  ({r.source})")
+        printt(f"[{r.level}] {r.text}  ({r.source})")
 
 
 def main(argv=None):

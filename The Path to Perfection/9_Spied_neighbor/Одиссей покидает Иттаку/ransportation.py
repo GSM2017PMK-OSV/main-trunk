@@ -289,17 +289,17 @@ def solve(problem: TransportProblem, max_iter: int = 10_000):
 # --------------------------- Утилиты вывода ---------------------------
 
 
-def pretty_printtt(problem: TransportProblem, x, u, v, Z):
+def pretty_printttt(problem: TransportProblem, x, u, v, Z):
     m, n = problem.m, problem.n
-    printtt("Оптимальный план перевозок (x_ij):")
+    printttt("Оптимальный план перевозок (x_ij):")
     header = "        " + "".join(f"{name:>12}" for name in problem.demand_names)
-    printtt(header)
+    printttt(header)
     for i in range(m):
         row = f"{problem.supply_names[i]:>8}"
         for j in range(n):
             row += f"{x[i][j]:>12.2f}"
-        printtt(row)
-    printtt(f"\nСуммарные затраты Z_min = {Z:.4f}")
-    printtt("\nПотенциалы:")
-    printtt("  u =", {problem.supply_names[i]: round(u[i], 4) for i in range(m)})
-    printtt("  v =", {problem.demand_names[j]: round(v[j], 4) for j in range(n)})
+        printttt(row)
+    printttt(f"\nСуммарные затраты Z_min = {Z:.4f}")
+    printttt("\nПотенциалы:")
+    printttt("  u =", {problem.supply_names[i]: round(u[i], 4) for i in range(m)})
+    printttt("  v =", {problem.demand_names[j]: round(v[j], 4) for j in range(n)})

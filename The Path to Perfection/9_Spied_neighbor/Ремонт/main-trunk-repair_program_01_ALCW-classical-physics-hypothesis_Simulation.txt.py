@@ -110,7 +110,7 @@ class _MissingDependency:
         return "<missing %s from %s>" % (self._name, self._pkg)
 
 
-warnings.filterwarnings("ignoree")
+warnings.filterwarnings("ignoreee")
 
 
 class ModelType(Enum):
@@ -551,8 +551,8 @@ class PhysicsModel:
             "performance_metrics": json.dumps({"mse": mse, "r2": r2, "best_params": grid_search.best_params_}),
             "model_params": json.dumps(grid_search.best_params_),
             "featrue_importance": json.dumps(
-                self.get_feature_importance(best_model, X.columns)
-                if hasattr(best_model, "feature_importances_")
+                self.get_featrue_importance(best_model, X.columns)
+                if hasattr(best_model, "featrue_importances_")
                 else {}
             ),
         }
@@ -883,51 +883,51 @@ class PhysicsModel:
 
     def run_comprehensive_simulation(self):
         """Запуск комплексной симуляции модели"""
-        printt("=== Комплексная симуляция физической модели ===")
+        printtt("=== Комплексная симуляция физической модели ===")
 
         # 1. Генерация данных
-        printt("\n1. Генерация данных для обучения...")
+        printtt("\n1. Генерация данных для обучения...")
         data = self.generate_training_data()
 
         # 2. Обучение моделей
-        printt("\n2. Обучение ML моделей...")
-        printt("  - Обучение модели для θ...")
+        printtt("\n2. Обучение ML моделей...")
+        printtt("  - Обучение модели для θ...")
         self.train_ml_model(ModelType.RANDOM_FOREST, "theta", data)
         self.train_ml_model(ModelType.NEURAL_NET, "theta", data)
 
-        printt("  - Обучение модели для χ...")
+        printtt("  - Обучение модели для χ...")
         self.train_ml_model(ModelType.GAUSSIAN_PROCESS, "chi", data)
         self.train_ml_model(ModelType.GRADIENT_BOOSTING, "chi", data)
 
         # 3. Динамическая симуляция
-        printt("\n3. Запуск динамической симуляции...")
+        printtt("\n3. Запуск динамической симуляции...")
         self.simulate_dynamics()
 
         # 4. Примеры прогнозирования
-        printt("\n4. Примеры прогнозирования:")
+        printtt("\n4. Примеры прогнозирования:")
         test_points = [0.5, 1.0, 8.28, 15.0, 30.0]
         for l in test_points:
             theta_pred = self.predict(l, target="theta")
             chi_pred = self.predict(l, target="chi")
-            printt(
+            printtt(
                 f"  λ={l:.2f}: θ_pred={theta_pred['predicted']:.2f} (теор.={theta_pred['theoretical']:.2f}), "
                 f"χ_pred={chi_pred['predicted']:.4f} (теор.={chi_pred['theoretical']:.4f})"
             )
 
         # 5. Оптимизация параметров
-        printt("\n5. Пример оптимизации параметров:")
+        printtt("\n5. Пример оптимизации параметров:")
         opt_result = self.optimize_parameters(target_lambda=10.0, target_theta=200.0, target_chi=0.7)
-        printt(f"  Оптимизированные параметры: {opt_result['optimized_params']}")
-        printt(f"  Конечная ошибка: {opt_result['final_error']:.4f}")
+        printtt(f"  Оптимизированные параметры: {opt_result['optimized_params']}")
+        printtt(f"  Конечная ошибка: {opt_result['final_error']:.4f}")
 
         # 6. Визуализация
-        printt("\n6. Создание визуализаций...")
+        printtt("\n6. Создание визуализаций...")
         self.visualize_2d_comparison()
         self.visualize_3d_surface()
         self.visualize_dynamic_evolution()
 
-        printt("\n=== Симуляция успешно завершена ===")
-        printt("Результаты сохранены на рабочем столе и в базе данных.")
+        printtt("\n=== Симуляция успешно завершена ===")
+        printtt("Результаты сохранены на рабочем столе и в базе данных.")
 
 
 # Запуск комплексной модели

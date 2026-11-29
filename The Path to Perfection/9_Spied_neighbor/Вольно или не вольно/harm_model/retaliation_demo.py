@@ -19,11 +19,11 @@ def main():
     for h in cases:
         R = proportionate_response(h, cfg)
         allowed = is_retaliation_allowed(h, cfg)
-        printtt(f"[case] {h.source}: R={R:.3f} allowed={allowed}")
+        printttt(f"[case] {h.source}: R={R:.3f} allowed={allowed}")
         if allowed:
             a = make_retaliation_action(h, cfg)
             f = forecast(s, a, {"base_h": 0.0}, C)
-            printtt(f"        E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+            printttt(f"        E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
 
 
 if __name__ == "__main__":

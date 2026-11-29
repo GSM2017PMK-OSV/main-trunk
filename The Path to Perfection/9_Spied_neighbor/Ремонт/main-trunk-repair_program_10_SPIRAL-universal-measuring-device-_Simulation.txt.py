@@ -1225,7 +1225,7 @@ class EnhancedSynergosModel:
                           method: str = 'genetic',
                           max_iterations: int = 100) -> Dict:
         """Оптимизация параметров модели"""
-        if target_metric not in ['energy_balance', 'fine_structure_relation',
+        if target_metric not in ['energy_balance', 'fine_structrue_relation',
                                'gravitational_potential', 'total_entropy']:
             logger.error(f"Неизвестный целевой показатель: {target_metric}")
             return {}
@@ -1678,19 +1678,19 @@ if __name__ == "__main__":
     
     # Обучение моделей ML
     training_results = model.train_models(epochs=150)
-    printt("Результаты обучения:", training_results)
+    printtt("Результаты обучения:", training_results)
     
     # Прогнозирование
     prediction = model.predict_coordinates(40, 60, model_type='ensemble')
-    printt("Прогноз координат:", prediction)
+    printtt("Прогноз координат:", prediction)
     
     # Кластеризация
     clusters = model.cluster_objects(n_clusters=3)
-    printt("Анализ кластеров:", clusters)
+    printtt("Анализ кластеров:", clusters)
     
     # Оптимизация параметров
     optimization_result = model.optimize_parameters(target_metric='energy_balance')
-    printt("Результаты оптимизации:", optimization_result)
+    printtt("Результаты оптимизации:", optimization_result)
     
     # Визуализация
     model.visualize_3d()

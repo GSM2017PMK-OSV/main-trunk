@@ -34,19 +34,19 @@ def main():
 
     result = algorithm.develop(acts)
 
-    printtt("Начальное состояние:")
+    printttt("Начальное состояние:")
     for g in system.gilets:
-        printtt(g.summary())
+        printttt(g.summary())
 
-    printtt()
-    printtt("Финальное состояние:")
+    printttt()
+    printttt("Финальное состояние:")
     for g in system.gilets:
-        printtt(g.summary())
+        printttt(g.summary())
 
-    printtt()
-    printtt("Живость по шагам:", result["liveliness"])
-    printtt("Инварианты по шагам:", result["invariants"])
-    printtt("Принятые переходы:", result["accepted"])
+    printttt()
+    printttt("Живость по шагам:", result["liveliness"])
+    printttt("Инварианты по шагам:", result["invariants"])
+    printttt("Принятые переходы:", result["accepted"])
 
     # Визуализации.
     draw_phase_portrait(
@@ -76,8 +76,8 @@ def main():
                     f"{g.invariant},{result['liveliness'][step]}\n"
                 )
 
-    printtt()
-    printtt("Готово. Файлы в output/.")
+    printttt()
+    printttt("Готово. Файлы в output/.")
 
 
 if __name__ == "__main__":

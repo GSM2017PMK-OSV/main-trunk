@@ -55,8 +55,8 @@ def main() -> None:
     path = OUTPUT_DIR / "04_compressed_sensing.png"
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    printtt(f"Saved: {path}")
-    printtt(f"Relative recovery error: {result['relative_error']:.4f}")
+    printttt(f"Saved: {path}")
+    printttt(f"Relative recovery error: {result['relative_error']:.4f}")
 
 
 if __name__ == "__main__":

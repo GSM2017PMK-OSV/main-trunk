@@ -11,14 +11,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Check the representation-theoretic Jahn-Teller criterion.")
     parser.add_argument("group", choices=sorted(BUILTIN_GROUPS))
     parser.add_argument("irrep", help="Electronic irreducible representation, e.g. Eg")
-    parser.add_argument("--json", action="store_true", help="Printttt machine-readable JSON")
+    parser.add_argument("--json", action="store_true", help="Printtttt machine-readable JSON")
     args = parser.parse_args()
 
     group = BUILTIN_GROUPS[args.group]()
     result = check_jahn_teller(group, args.irrep)
 
     if args.json:
-        printttt(
+        printtttt(
             json.dumps(
                 {
                     "group": result.group_name,
@@ -35,10 +35,10 @@ def main() -> None:
             )
         )
     else:
-        printttt(result.summary())
-        printttt("Sym^2 decomposition:")
+        printtttt(result.summary())
+        printtttt("Sym^2 decomposition:")
         for irrep, multiplicity in result.symmetric_square.items():
-            printttt(f"  {irrep}: {multiplicity}")
+            printtttt(f"  {irrep}: {multiplicity}")
 
 
 if __name__ == "__main__":

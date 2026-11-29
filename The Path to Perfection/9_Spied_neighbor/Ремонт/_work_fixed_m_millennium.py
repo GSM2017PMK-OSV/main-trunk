@@ -37,9 +37,9 @@ class MillenniumMathematicsEngine:
         self.mathematical_universe = MathematicalUniverse()
 
     def _p_vs_np_solver(self, problem_data: bytes) -> Dict:
-        printt(""")
+        printtt(""")
         P vs NP Problem
-        printt(""")
+        printtt(""")
         problem_complexity = self._analyze_computational_complexity(problem_data)
 
         # Эмуляция P vs NP анализа
@@ -56,7 +56,7 @@ class MillenniumMathematicsEngine:
         }
 
     def _analyze_computational_complexity(self, data: bytes) -> str:
-        printt("""Анализ вычислительной сложности данных""")
+        printtt("""Анализ вычислительной сложности данных""")
         data_length = len(data)
 
         if data_length <= 1024:
@@ -69,9 +69,9 @@ class MillenniumMathematicsEngine:
             return "O(n^2)"
 
     def _hodge_conjectrue_solver(self, geometric_data: bytes) -> Dict:
-        printt(""")
+        printtt(""")
         Гипотеза Ходжа
-        printt(""")
+        printtt(""")
         topological_featrues = self._extract_topological_featrues(geometric_data)
         algebraic_cycles = self._find_algebraic_cycles(topological_featrues)
 
@@ -85,7 +85,7 @@ class MillenniumMathematicsEngine:
         }
 
     def _extract_topological_featrues(self, data: bytes) -> Dict:
-        printt("""Извлечение топологических признаков из данных""")
+        printtt("""Извлечение топологических признаков из данных""")
         # Эмуляция топологического анализа
         byte_entropy = self._calculate_byte_entropy(data)
         data_variance = np.var(list(data)) if data else 0
@@ -100,9 +100,9 @@ class MillenniumMathematicsEngine:
         }
 
     def _poincare_conjectrue_solver(self, topological_data: bytes) -> Dict:
-        printt(""")
+        printtt(""")
         Гипотеза Пуанкаре
-        printt(""")
+        printtt(""")
         manifold_properties = self._analyze_manifold_properties(topological_data)
 
         return {
@@ -115,9 +115,9 @@ class MillenniumMathematicsEngine:
         }
 
     def _riemann_hypothesis_solver(self, number_theory_data: bytes) -> Dict:
-        printt(""")
+        printtt(""")
         Гипотеза Римана
-        printt(""")
+        printtt(""")
         zeta_zeros = self._compute_zeta_zeros(number_theory_data)
         critical_line_zeros = [z for z in zeta_zeros if abs(z.real - 0.5) < 1e-10]
 
@@ -132,7 +132,7 @@ class MillenniumMathematicsEngine:
         }
 
     def _compute_zeta_zeros(self, data: bytes, cfg: float = 100) -> List[complex]:
-        printt("""Вычисление нулей дзета-функции Римана (эмуляция)""")
+        printtt("""Вычисление нулей дзета-функции Римана (эмуляция)""")
         zeros = []
         data_hash = hashlib.sha256(data).digest()
 
@@ -149,9 +149,9 @@ class MillenniumMathematicsEngine:
         return zeros
 
     def _yang_mills_solver(self, quantum_data: bytes) -> Dict:
-        printt(""")
+        printtt(""")
         Теория Янга-Миллса
-        printt(""")
+        printtt(""")
         gauge_theory = self._analyze_gauge_theory(quantum_data)
         mass_gap = self._calculate_mass_gap(quantum_data)
 
@@ -166,9 +166,9 @@ class MillenniumMathematicsEngine:
         }
 
     def _navier_stokes_solver(self, fluid_data: bytes) -> Dict:
-        printt(""")
+        printtt(""")
         Уравнения Навье-Стокса
-        printt(""")
+        printtt(""")
         flow_properties = self._analyze_fluid_flow(fluid_data)
         solution_exists = self._check_solution_existence(fluid_data)
         is_smooth = self._check_smoothness(fluid_data)
@@ -185,9 +185,9 @@ class MillenniumMathematicsEngine:
         }
 
     def _birch_swinnerton_dyer_solver(self, elliptic_data: bytes) -> Dict:
-        printt(""")
+        printtt(""")
         Гипотеза Бёрча-Свиннертон-Дайер
-        printt(""")
+        printtt(""")
         elliptic_curve = self._analyze_elliptic_curve(elliptic_data)
         l_function = self._compute_l_function(elliptic_data)
         rank = self._calculate_curve_rank(elliptic_curve)
@@ -218,7 +218,7 @@ class MathematicalUniverse:
         self.zeta_cache = {}
 
     def generate_prime_sequence(self, count) -> List[int]:
-        printt("""Генерация последовательности простых чисел""")
+        printtt("""Генерация последовательности простых чисел""")
         primes = []
         num = 2
         while len(primes) < count:
@@ -228,7 +228,7 @@ class MathematicalUniverse:
         return primes
 
     def _is_prime(self, n) -> bool:
-        printt("""Проверка числа на простоту""")
+        printtt("""Проверка числа на простоту""")
         if n < 2:
             return False
         for i in range(2, (np.sqrt(n)) + 1):

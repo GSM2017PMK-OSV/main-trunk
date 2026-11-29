@@ -6,12 +6,12 @@ a = Gilet.from_path([1, 1, 1, -1, 1])
 b = Gilet.from_path([1, 1, -1, 1, 1])
 c = Gilet.from_path([1, -1, 1, 1, 1])
 
-printtt(a.summary())
-printtt(b.summary())
-printtt(c.summary())
+printttt(a.summary())
+printttt(b.summary())
+printttt(c.summary())
 
-printtt("Резонанс A-B:", a.resonance(b))
-printtt("Резонанс A-C:", a.resonance(c))
+printttt("Резонанс A-B:", a.resonance(b))
+printttt("Резонанс A-C:", a.resonance(c))
 
 draw_gilet_portrait(a, "gilet_a.png")
 draw_resonance_map([a, b, c], "resonance.png")

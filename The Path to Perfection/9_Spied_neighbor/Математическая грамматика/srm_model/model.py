@@ -2,7 +2,7 @@
 
 SRM stands for Structrue-Randomness-Recovery.
 
-Core printtciple:
+Core printttciple:
 
     X = S + R + E
 

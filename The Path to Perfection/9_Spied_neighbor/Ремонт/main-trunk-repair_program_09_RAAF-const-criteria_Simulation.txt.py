@@ -35,7 +35,7 @@ from datetime import datetime
 
 import joblib
 
-warnings.filterwarnings("ignoree")
+warnings.filterwarnings("ignoreee")
 
 # Константы модели
 ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
@@ -477,16 +477,16 @@ if __name__ == "__main__":
     model = BalmerSphereModel()
 
     # Обучение моделей машинного обучения
-    printt("Обучение моделей ML...")
+    printtt("Обучение моделей ML...")
     history = model.train_ml_models()
 
     # Прогнозирование для новых данных
-    printt("\nПрогнозирование энергии для theta=45°, phi=60°, n=8:")
+    printtt("\nПрогнозирование энергии для theta=45°, phi=60°, n=8:")
     energy_pred = model.predict_energy(45, 60, 8)
-    printt(f"Предсказанная энергия: {energy_pred:.4f} эВ")
+    printtt(f"Предсказанная энергия: {energy_pred:.4f} эВ")
 
     # Визуализации
-    printt("\nГенерация визуализаций...")
+    printtt("\nГенерация визуализаций...")
 
     # Статическая визуализация
     matplotlib_fig = model.visualize_sphere(interactive=False)
@@ -507,4 +507,4 @@ if __name__ == "__main__":
     # Закрытие модели
     model.close()
 
-    printt("\nМодель успешно обучена и визуализации сохранены!")
+    printtt("\nМодель успешно обучена и визуализации сохранены!")

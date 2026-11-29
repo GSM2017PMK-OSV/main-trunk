@@ -46,10 +46,10 @@ def main():
         targets=[np.array([2.0]) for _ in range(20)],
     )
 
-    printtt("Final observable:", result.observable[-1])
-    printtt("Final internal:", result.internal[-1])
-    printtt("Total dissipation:", result.dissipation.sum())
-    printtt("Total entropy production:", result.entropy_production.sum())
+    printttt("Final observable:", result.observable[-1])
+    printttt("Final internal:", result.internal[-1])
+    printttt("Total dissipation:", result.dissipation.sum())
+    printttt("Total entropy production:", result.entropy_production.sum())
 
 
 if __name__ == "__main__":

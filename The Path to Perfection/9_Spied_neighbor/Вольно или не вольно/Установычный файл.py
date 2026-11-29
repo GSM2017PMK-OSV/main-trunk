@@ -32,7 +32,7 @@ requires-python = ">=3.9"
 dependencies = ["numpy>=1.24","scipy>=1.10","matplotlib>=3.7","pytest>=7.4"]
 """
 
-FILES[".gitignoreee"] = "__pycache__/\n*.pyc\n.venv/\n*.png\n*.jsonl\n.pytest_cache/\nlogs/\nexports/\n"
+FILES[".gitignoreeee"] = "__pycache__/\n*.pyc\n.venv/\n*.png\n*.jsonl\n.pytest_cache/\nlogs/\nexports/\n"
 
 FILES["config.json"] = """{
   "u_min": 0.2,
@@ -449,17 +449,17 @@ NEED = ["harm_model/core.py","harm_model/database.py","harm_model/retaliation.py
         "cli.py","run_demo.py","run_ext_demo.py","plot_trajectory.py","config.json"]
 def main():
     ok = True
-    printtt("[health] Python:", sys.version.split()[0])
+    printttt("[health] Python:", sys.version.split()[0])
     for m in REQ:
         try:
             mod = importlib.import_module(m)
-            printtt(f"[health] {m}: OK {getattr(mod,'__version__','?')}")
+            printttt(f"[health] {m}: OK {getattr(mod,'__version__','?')}")
         except Exception as e:
-            ok = False; printtt(f"[health] {m}: FAIL {e}")
+            ok = False; printttt(f"[health] {m}: FAIL {e}")
     for p in NEED:
-        if not Path(p).exists(): ok = False; printtt(f"[health] missing: {p}")
-        else: printtt(f"[health] file OK: {p}")
-    printtt("[health]", "OK" if ok else "PROBLEMS")
+        if not Path(p).exists(): ok = False; printttt(f"[health] missing: {p}")
+        else: printttt(f"[health] file OK: {p}")
+    printttt("[health]", "OK" if ok else "PROBLEMS")
     return 0 if ok else 1
 if __name__ == "__main__":
     sys.exit(main())
@@ -492,32 +492,32 @@ def main():
     cfg = cfgmod.load() if os.path.exists("config.json") else {}
     u_min = args.u_min if args.u_min is not None else cfg.get("u_min", 0.2)
     kb = KnowledgeBase()
-    if args.kb: printtt("[cli] K records:", load_auto(kb, args.kb))
+    if args.kb: printttt("[cli] K records:", load_auto(kb, args.kb))
     s = State(x={"situation":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=kb, Q={"world":1.0})
     C = Constraints(delta_max=cfg.get("delta_max",1.0),
                     hard_bounds={"eps": tuple(cfg.get("eps_bounds",[0.0,1.0]))})
     actions = default_actions(); tr = Trajectory(args.log)
     for t in range(args.steps):
-        printtt(f"\\n--- шаг {t} --- theta={ {k:round(v,3) for k,v in s.theta.items()} }")
+        printttt(f"\\n--- шаг {t} --- theta={ {k:round(v,3) for k,v in s.theta.items()} }")
         try: delta = parse_delta(input("Delta (k=v,...): ").strip())
-        except Exception as e: printtt("Delta error:", e); continue
+        except Exception as e: printttt("Delta error:", e); continue
         try: s_mod = Modify(s, delta, C)
-        except Exception as e: printtt("Modify error:", e); continue
+        except Exception as e: printttt("Modify error:", e); continue
         voi = value_of_information(s, actions[0], delta, C, u_min)
-        printtt(f"VoI(ask)={voi:.4f}")
+        printttt(f"VoI(ask)={voi:.4f}")
         try: a = choose_action(s, actions, delta, C, u_min=u_min)
-        except RuntimeError as e: printtt("A_safe пусто ->", e); a = actions[0]
+        except RuntimeError as e: printttt("A_safe пусто ->", e); a = actions[0]
         f = forecast(s, a, delta, C)
-        printtt(f"a*={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+        printttt(f"a*={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
         tr.add(t, s, a.name, delta, f)
         raw = input("Наблюдение (k=v,...): ").strip()
         if raw:
             try: s = Correct(s, a, delta, parse_delta(raw), C)
-            except Exception as e: printtt("Correct error:", e)
+            except Exception as e: printttt("Correct error:", e)
         else: s = s_mod
     tr.close()
-    if args.export: export_model(s, args.export); printtt("exported:", args.export)
-    printtt("log:", args.log)
+    if args.export: export_model(s, args.export); printttt("exported:", args.export)
+    printttt("log:", args.log)
 if __name__ == "__main__":
     main()
 """
@@ -534,9 +534,9 @@ def main():
                Action("wait", lambda st: st, 0.05, 0.3)]
     a = choose_action(s, actions, {"base_h":0.0}, C, u_min=0.2)
     f = forecast(s, a, {"base_h":0.0}, C)
-    printtt(f"[demo] a*={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+    printttt(f"[demo] a*={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
     s2 = Correct(s, a, {"base_h":0.0}, {"base_h":0.4}, C)
-    printtt("[demo] after correction base_h =", round(s2.theta["base_h"],3))
+    printttt("[demo] after correction base_h =", round(s2.theta["base_h"],3))
 if __name__ == "__main__":
     main()
 """
@@ -547,7 +547,7 @@ from harm_model.database import KnowledgeBase
 from harm_model.ingest import load_auto
 from harm_model.trajectory import Trajectory
 def main():
-    kb = KnowledgeBase(); n = load_auto(kb, "data/kb_example.csv"); printtt("[demo] K records:", n)
+    kb = KnowledgeBase(); n = load_auto(kb, "data/kb_example.csv"); printttt("[demo] K records:", n)
     s = State(x={"s":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=kb, Q={"w":1.0})
     C = Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
     actions = [Action("ask", lambda st: st, 0.1, 0.8),
@@ -557,7 +557,7 @@ def main():
     for t in range(3):
         a = choose_action(s, actions, delta, C, u_min=0.2)
         f = forecast(s, a, delta, C); tr.add(t, s, a.name, delta, f)
-        printtt(f"[demo] t={t} a={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+        printttt(f"[demo] t={t} a={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
         s = Correct(s, a, delta, {"base_h":0.45}, C)
     tr.close()
 if __name__ == "__main__":
@@ -585,7 +585,7 @@ def main():
     ax.bar([i+0.2 for i in idx], eu, width=0.4, label="E[u]")
     ax.set_xticks(list(idx)); ax.set_xticklabels(names); ax.legend()
     ax.set_title("Прогноз по действиям"); fig.savefig("visualization.png", dpi=120)
-    printtt("saved visualization.png")
+    printttt("saved visualization.png")
 if __name__ == "__main__":
     main()
 """
@@ -595,7 +595,7 @@ import sys, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from harm_model.trajectory import load
 def main(path="trajectory.jsonl"):
     recs = load(path)
-    if not recs: printtt("[plot] пусто"); return
+    if not recs: printttt("[plot] пусто"); return
     ts = [r["t"] for r in recs]; eh = [r["forecast"]["Eh"] for r in recs]
     eu = [r["forecast"]["Eu"] for r in recs]
     keys = sorted({k for r in recs for k in r["theta"]})
@@ -604,7 +604,7 @@ def main(path="trajectory.jsonl"):
     ax[0].set_title("E[h], E[u]"); ax[0].legend(); ax[0].set_xlabel("t")
     for k in keys: ax[1].plot(ts, [r["theta"].get(k,0) for r in recs], ".-", label=k)
     ax[1].set_title("theta"); ax[1].legend(); ax[1].set_xlabel("t")
-    fig.tight_layout(); fig.savefig("trajectory.png", dpi=120); printtt("[plot] saved trajectory.png")
+    fig.tight_layout(); fig.savefig("trajectory.png", dpi=120); printttt("[plot] saved trajectory.png")
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv)>1 else "trajectory.jsonl")
 """
@@ -625,7 +625,7 @@ def main():
     for name, d in res.items():
         ax.plot(range(len(d["Eh"])), d["Eh"], "o-", label=f"{name} E[h]")
     ax.legend(); ax.set_title("Сравнение стратегий по E[h]"); ax.set_xlabel("t")
-    fig.savefig("compare.png", dpi=120); printtt("saved compare.png")
+    fig.savefig("compare.png", dpi=120); printttt("saved compare.png")
 if __name__ == "__main__":
     main()
 """
@@ -639,7 +639,7 @@ def main():
     s = State(x={"a":1.0}, theta={"base_h":0.5}, K=kb, Q={"w":1.0})
     export_model(s, "model_export.json")
     s2 = import_model("model_export.json")
-    printtt("[export] theta match:", s.theta == s2.theta, "K size:", len(s2.K.records))
+    printttt("[export] theta match:", s.theta == s2.theta, "K size:", len(s2.K.records))
 if __name__ == "__main__":
     main()
 """
@@ -650,7 +650,7 @@ def main():
     kb = KnowledgeBase()
     kb.add(Record(id="1", kind="rule", value="A"))
     kb.add(Record(id="1", kind="rule", value="B"))
-    printtt("[conflicts]", [(a.value,b.value) for a,b in kb.conflicts()])
+    printttt("[conflicts]", [(a.value,b.value) for a,b in kb.conflicts()])
 if __name__ == "__main__":
     main()
 """
@@ -672,10 +672,10 @@ def main():
     C = Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
     for h in cases:
         R = proportionate_response(h, cfg); allowed = is_retaliation_allowed(h, cfg)
-        printtt(f"[case] {h.source}: R={R:.3f} allowed={allowed}")
+        printttt(f"[case] {h.source}: R={R:.3f} allowed={allowed}")
         if allowed:
             a = make_retaliation_action(h, cfg); f = forecast(s, a, {"base_h":0.0}, C)
-            printtt(f"        E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+            printttt(f"        E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
 if __name__ == "__main__":
     main()
 """
@@ -694,14 +694,14 @@ def main():
     ds = DeescalationState(); registry = {}
     e1 = HarmEvent(source="A", h_in=0.5); registry["e1"] = e1
     R1, why1 = handle_harm(s, ds, dcfg, rcfg, e1, registry)
-    printtt(f"[1] primary A: R={R1:.3f} ({why1}) I_hat(A)={ds.get('A'):.3f}")
+    printttt(f"[1] primary A: R={R1:.3f} ({why1}) I_hat(A)={ds.get('A'):.3f}")
     e2 = HarmEvent(source="A", h_in=0.3, is_retaliation=True, parent_id="e1"); registry["e2"] = e2
     R2, why2 = handle_harm(s, ds, dcfg, rcfg, e2, registry)
-    printtt(f"[2] retaliation-on-retaliation: R={R2:.3f} ({why2})")
+    printttt(f"[2] retaliation-on-retaliation: R={R2:.3f} ({why2})")
     e3 = HarmEvent(source="A", h_in=0.4); registry["e3"] = e3
     R3, why3 = handle_harm(s, ds, dcfg, rcfg, e3, registry)
-    printtt(f"[3] second primary A: R={R3:.3f} ({why3}) I_hat(A)={ds.get('A'):.3f}")
-    printtt("[demo] K size:", len(s.K.records))
+    printttt(f"[3] second primary A: R={R3:.3f} ({why3}) I_hat(A)={ds.get('A'):.3f}")
+    printttt("[demo] K size:", len(s.K.records))
 if __name__ == "__main__":
     main()
 """
@@ -720,16 +720,16 @@ def main():
     actions = [make_protective_action("guard", mitigation=0.7, cost_h=0.05),
                make_protective_action("evade", mitigation=0.4, cost_h=0.02),
                make_protective_action("confront", mitigation=0.1, cost_h=0.25)]
-    printtt("[protection] выбор защитного действия:")
+    printttt("[protection] выбор защитного действия:")
     try:
         a = choose_protective_action(s, actions, {"base_h":0.0}, C, pcfg)
         fh = futrue_harm(s, a, {"base_h":0.0}, C, pcfg)
-        printt(f"  a* = {a.name}  E[h_futrue] = {fh:.3f}")
-    except RuntimeError as e: printtt("  ", e)
-    printtt("\\n[retaliation] для сравнения:")
+        printtt(f"  a* = {a.name}  E[h_futrue] = {fh:.3f}")
+    except RuntimeError as e: printttt("  ", e)
+    printttt("\\n[retaliation] для сравнения:")
     h = Harm(h_in=0.5, I=1.0, C=1.0, v=1.0, source="A")
-    printtt(f"  R = {proportionate_response(h, rcfg):.3f}")
-    printtt("\\n[note]", protection_vs_retaliation_note())
+    printttt(f"  R = {proportionate_response(h, rcfg):.3f}")
+    printttt("\\n[note]", protection_vs_retaliation_note())
 if __name__ == "__main__":
     main()
 """
@@ -993,7 +993,7 @@ CRITICAL_FILES = [
 
 
 def log(msg, logfile=None):
-    printtt(msg)
+    printttt(msg)
     if logfile:
         try:
             with open(logfile, "a", encoding="utf-8") as f:
@@ -1157,7 +1157,7 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception:
-        traceback.printtt_exc()
+        traceback.printttt_exc()
         # даже при неожиданной ошибке — попробуем написать, куда смотреть
-        printtt("\n[all] Неожиданная ошибка. Смотрите bootstrap.log рядом с этим скриптом.")
+        printttt("\n[all] Неожиданная ошибка. Смотрите bootstrap.log рядом с этим скриптом.")
         sys.exit(1)

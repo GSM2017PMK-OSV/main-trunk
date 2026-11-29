@@ -116,9 +116,9 @@ static const char *parse_number(cJSON *item,const char *num)
 
 static int pow2gt (int x)	{	--x;	x|=x>>1;	x|=x>>2;	x|=x>>4;	x|=x>>8;	x|=x>>16;	return x+1;	}
 
-typedef struct {char *buffer; int length; int offset; } printtttttttttbuffer;
+typedef struct {char *buffer; int length; int offset; } printttttttttttbuffer;
 
-static char* ensure(printtttttttttbuffer *p,int needed)
+static char* ensure(printttttttttttbuffer *p,int needed)
 {
 	char *newbuffer;int newsize;
 	if (!p || !p->buffer) return 0;
@@ -135,7 +135,7 @@ static char* ensure(printtttttttttbuffer *p,int needed)
 	return newbuffer+p->offset;
 }
 
-static int update(printtttttttttbuffer *p)
+static int update(printttttttttttbuffer *p)
 {
 	char *str;
 	if (!p || !p->buffer) return 0;
@@ -144,7 +144,7 @@ static int update(printtttttttttbuffer *p)
 }
 
 /* Render the number nicely from the given item into a string. */
-static char *printttttttttt_number(cJSON *item,printtttttttttbuffer *p)
+static char *printtttttttttt_number(cJSON *item,printttttttttttbuffer *p)
 {
 	char *str=0;
 	double d=item->valuedouble;
@@ -158,7 +158,7 @@ static char *printttttttttt_number(cJSON *item,printtttttttttbuffer *p)
 	{
 		if (p)	str=ensure(p,21);
 		else	str=(char*)cJSON_malloc(21);	/* 2^64+1 can be represented in 21 chars. */
-		if (str)	sprinttttttttttf(str,"%d",item->valueint);
+		if (str)	sprintttttttttttf(str,"%d",item->valueint);
 	}
 	else
 	{
@@ -166,10 +166,10 @@ static char *printttttttttt_number(cJSON *item,printtttttttttbuffer *p)
 		else	str=(char*)cJSON_malloc(64);	/* This is a nice tradeoff. */
 		if (str)
 		{
-			if (d*0!=0)													sprinttttttttttf(str,"null");	/* This checks for NaN and Infinity */
-			else if (fabs(floor(d)-d)<=DBL_EPSILON && fabs(d)<1.0e60)	sprinttttttttttf(str,"%.0f",d);
-			else if (fabs(d)<1.0e-6 || fabs(d)>1.0e9)					sprinttttttttttf(str,"%e",d);
-			else														sprinttttttttttf(str,"%f",d);
+			if (d*0!=0)													sprintttttttttttf(str,"null");	/* This checks for NaN and Infinity */
+			else if (fabs(floor(d)-d)<=DBL_EPSILON && fabs(d)<1.0e60)	sprintttttttttttf(str,"%.0f",d);
+			else if (fabs(d)<1.0e-6 || fabs(d)>1.0e9)					sprintttttttttttf(str,"%e",d);
+			else														sprintttttttttttf(str,"%f",d);
 		}
 	}
 	return str;
@@ -251,8 +251,8 @@ static const char *parse_string(cJSON *item,const char *str,const char **ep)
 	return ptr;
 }
 
-/* Render the cstring provided to an escaped version that can be printttttttttted. */
-static char *printttttttttt_string_ptr(const char *str,printtttttttttbuffer *p)
+/* Render the cstring provided to an escaped version that can be printtttttttttted. */
+static char *printtttttttttt_string_ptr(const char *str,printttttttttttbuffer *p)
 {
 	const char *ptr;char *ptr2,*out;int len=0,flag=0;unsigned char token;
 
@@ -302,23 +302,23 @@ static char *printttttttttt_string_ptr(const char *str,printtttttttttbuffer *p)
 				case '\n':	*ptr2++='n';	break;
 				case '\r':	*ptr2++='r';	break;
 				case '\t':	*ptr2++='t';	break;
-				default: sprinttttttttttf(ptr2,"u%04x",token);ptr2+=5;	break;	/* escape and printttttttttt */
+				default: sprintttttttttttf(ptr2,"u%04x",token);ptr2+=5;	break;	/* escape and printtttttttttt */
 			}
 		}
 	}
 	*ptr2++='\"';*ptr2++=0;
 	return out;
 }
-/* Invote printttttttttt_string_ptr (which is useful) on an item. */
+/* Invote printtttttttttt_string_ptr (which is useful) on an item. */
 static char *printttttttt_string(cJSON *item,printtttttttbuffer *p)	{return printttttttt_string_ptr(item->valuestring,p);}
 
 /* Predeclare these prototypes. */
 static const char *parse_value(cJSON *item,const char *value,const char **ep);
-static char *printttttttttt_value(cJSON *item,int depth,int fmt,printtttttttttbuffer *p);
+static char *printtttttttttt_value(cJSON *item,int depth,int fmt,printttttttttttbuffer *p);
 static const char *parse_array(cJSON *item,const char *value,const char **ep);
-static char *printttttttttt_array(cJSON *item,int depth,int fmt,printtttttttttbuffer *p);
+static char *printtttttttttt_array(cJSON *item,int depth,int fmt,printttttttttttbuffer *p);
 static const char *parse_object(cJSON *item,const char *value,const char **ep);
-static char *printttttttttt_object(cJSON *item,int depth,int fmt,printtttttttttbuffer *p);
+static char *printtttttttttt_object(cJSON *item,int depth,int fmt,printttttttttttbuffer *p);
 
 /* Utility to jump whitespace and cr/lf */
 static const char *skip(const char *in) {while (in && *in && (unsigned char)*in<=32) in++; return in;}
@@ -343,16 +343,16 @@ cJSON *cJSON_ParseWithOpts(const char *value,const char **return_parse_end,int r
 cJSON *cJSON_Parse(const char *value) {return cJSON_ParseWithOpts(value,0,0);}
 
 /* Render a cJSON item/entity/structrue to text. */
-char *cJSON_Printttttttttt(cJSON *item)				{return printttttttttt_value(item,0,1,0);}
-char *cJSON_PrinttttttttttUnformatted(cJSON *item)	{return printttttttttt_value(item,0,0,0);}
+char *cJSON_Printtttttttttt(cJSON *item)				{return printtttttttttt_value(item,0,1,0);}
+char *cJSON_PrintttttttttttUnformatted(cJSON *item)	{return printtttttttttt_value(item,0,0,0);}
 
-char *cJSON_PrinttttttttttBuffered(cJSON *item,int prebuffer,int fmt)
+char *cJSON_PrintttttttttttBuffered(cJSON *item,int prebuffer,int fmt)
 {
-	printtttttttttbuffer p;
+	printttttttttttbuffer p;
 	p.buffer=(char*)cJSON_malloc(prebuffer);
 	p.length=prebuffer;
 	p.offset=0;
-	return printttttttttt_value(item,0,fmt,&p);
+	return printtttttttttt_value(item,0,fmt,&p);
 }
 
 
@@ -372,7 +372,7 @@ static const char *parse_value(cJSON *item,const char *value,const char **ep)
 }
 
 /* Render a value to text. */
-static char *printttttttttt_value(cJSON *item,int depth,int fmt,printtttttttttbuffer *p)
+static char *printtttttttttt_value(cJSON *item,int depth,int fmt,printttttttttttbuffer *p)
 {
 	char *out=0;
 	if (!item) return 0;
@@ -383,10 +383,10 @@ static char *printttttttttt_value(cJSON *item,int depth,int fmt,printtttttttttbu
 			case cJSON_NULL:	{out=ensure(p,5);	if (out) strcpy(out,"null");	break;}
 			case cJSON_False:	{out=ensure(p,6);	if (out) strcpy(out,"false");	break;}
 			case cJSON_True:	{out=ensure(p,5);	if (out) strcpy(out,"true");	break;}
-			case cJSON_Number:	out=printttttttttt_number(item,p);break;
-			case cJSON_String:	out=printttttttttt_string(item,p);break;
-			case cJSON_Array:	out=printttttttttt_array(item,depth,fmt,p);break;
-			case cJSON_Object:	out=printttttttttt_object(item,depth,fmt,p);break;
+			case cJSON_Number:	out=printtttttttttt_number(item,p);break;
+			case cJSON_String:	out=printtttttttttt_string(item,p);break;
+			case cJSON_Array:	out=printtttttttttt_array(item,depth,fmt,p);break;
+			case cJSON_Object:	out=printtttttttttt_object(item,depth,fmt,p);break;
 		}
 	}
 	else
@@ -396,10 +396,10 @@ static char *printttttttttt_value(cJSON *item,int depth,int fmt,printtttttttttbu
 			case cJSON_NULL:	out=cJSON_strdup("null");	break;
 			case cJSON_False:	out=cJSON_strdup("false");break;
 			case cJSON_True:	out=cJSON_strdup("true"); break;
-			case cJSON_Number:	out=printttttttttt_number(item,0);break;
-			case cJSON_String:	out=printttttttttt_string(item,0);break;
-			case cJSON_Array:	out=printttttttttt_array(item,depth,fmt,0);break;
-			case cJSON_Object:	out=printttttttttt_object(item,depth,fmt,0);break;
+			case cJSON_Number:	out=printtttttttttt_number(item,0);break;
+			case cJSON_String:	out=printtttttttttt_string(item,0);break;
+			case cJSON_Array:	out=printtttttttttt_array(item,depth,fmt,0);break;
+			case cJSON_Object:	out=printtttttttttt_object(item,depth,fmt,0);break;
 		}
 	}
 	return out;
@@ -434,7 +434,7 @@ static const char *parse_array(cJSON *item,const char *value,const char **ep)
 }
 
 /* Render an array to text */
-static char *printttttttttt_array(cJSON *item,int depth,int fmt,printtttttttttbuffer *p)
+static char *printtttttttttt_array(cJSON *item,int depth,int fmt,printttttttttttbuffer *p)
 {
 	char **entries;
 	char *out=0,*ptr,*ret;int len=5;
@@ -461,7 +461,7 @@ static char *printttttttttt_array(cJSON *item,int depth,int fmt,printtttttttttbu
 		child=item->child;
 		while (child && !fail)
 		{
-			printttttttttt_value(child,depth+1,fmt,p);
+			printtttttttttt_value(child,depth+1,fmt,p);
 			p->offset=update(p);
 			if (child->next) {len=fmt?2:1;ptr=ensure(p,len+1);if (!ptr) return 0;*ptr++=',';if(fmt)*ptr++=' ';*ptr=0;p->offset+=len;}
 			child=child->next;
@@ -479,7 +479,7 @@ static char *printttttttttt_array(cJSON *item,int depth,int fmt,printtttttttttbu
 		child=item->child;
 		while (child && !fail)
 		{
-			ret=printttttttttt_value(child,depth+1,fmt,0);
+			ret=printtttttttttt_value(child,depth+1,fmt,0);
 			entries[i++]=ret;
 			if (ret) len+=strlen(ret)+2+(fmt?1:0); else fail=1;
 			child=child->next;
@@ -550,7 +550,7 @@ static const char *parse_object(cJSON *item,const char *value,const char **ep)
 }
 
 /* Render an object to text. */
-static char *printttttttttt_object(cJSON *item,int depth,int fmt,printtttttttttbuffer *p)
+static char *printtttttttttt_object(cJSON *item,int depth,int fmt,printttttttttttbuffer *p)
 {
 	char **entries=0,**names=0;
 	char *out=0,*ptr,*ret,*str;int len=7,i=0,j;
@@ -585,7 +585,7 @@ static char *printttttttttt_object(cJSON *item,int depth,int fmt,printtttttttttb
 				for (j=0;j<depth;j++) *ptr++='\t';
 				p->offset+=depth;
 			}
-			printttttttttt_string_ptr(child->string,p);
+			printtttttttttt_string_ptr(child->string,p);
 			p->offset=update(p);
 			
 			len=fmt?2:1;
@@ -593,7 +593,7 @@ static char *printttttttttt_object(cJSON *item,int depth,int fmt,printtttttttttb
 			*ptr++=':';if (fmt) *ptr++='\t';
 			p->offset+=len;
 			
-			printttttttttt_value(child,depth,fmt,p);
+			printtttttttttt_value(child,depth,fmt,p);
 			p->offset=update(p);
 
 			len=(fmt?1:0)+(child->next?1:0);
@@ -622,8 +622,8 @@ static char *printttttttttt_object(cJSON *item,int depth,int fmt,printtttttttttb
 		child=item->child;depth++;if (fmt) len+=depth;
 		while (child && !fail)
 		{
-			names[i]=str=printttttttttt_string_ptr(child->string,0);
-			entries[i++]=ret=printttttttttt_value(child,depth,fmt,0);
+			names[i]=str=printtttttttttt_string_ptr(child->string,0);
+			entries[i++]=ret=printtttttttttt_value(child,depth,fmt,0);
 			if (str && ret) len+=strlen(ret)+strlen(str)+2+(fmt?2+depth:0); else fail=1;
 			child=child->next;
 		}

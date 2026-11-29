@@ -9,8 +9,8 @@ paths = [
 qc = QuantumComputer(paths)
 qc.prepare_uniform()
 
-printtt(qc.state.summary())
+printttt(qc.state.summary())
 
 qc.interfere(target_value=1)
 
-printtt(qc.state.summary())
+printttt(qc.state.summary())

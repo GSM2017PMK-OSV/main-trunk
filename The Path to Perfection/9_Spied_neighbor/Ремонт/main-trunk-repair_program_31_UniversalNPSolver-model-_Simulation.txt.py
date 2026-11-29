@@ -418,25 +418,25 @@ class UniversalNPSolver:
         """Переобучение ML моделей на новых данных"""
         # В реальной системе здесь было бы извлечение признаков и обучение
         # Для демо - просто логируем
-        printt(f"Переобучение моделей на {len(solutions)} примерах...")
+        printtt(f"Переобучение моделей на {len(solutions)} примерах...")
     
     def full_cycle(self, problem):
         """Полный цикл решения задачи"""
-        printt(f"\n{'='*40}")
-        printt(f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
-        printt(f"{'='*40}")
+        printtt(f"\n{'='*40}")
+        printtt(f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
+        printtt(f"{'='*40}")
         
         # Шаг 1: Геометрическое кодирование
         start_time = time.time()
         topology = self.geometric_encoder(problem)
         encode_time = time.time() - start_time
-        printt(f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
+        printtt(f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
         
         # Шаг 2: Физическое решение
         start_time = time.time()
         solution = self.physical_solver(topology)
         solve_time = time.time() - start_time
-        printt(f"Физическое решение найдено за {solve_time:.4f} сек")
+        printtt(f"Физическое решение найдено за {solve_time:.4f} сек")
         
         # Шаг 3: Верификация
         start_time = time.time()
@@ -444,12 +444,12 @@ class UniversalNPSolver:
         verify_time = time.time() - start_time
         
         if verification_passed:
-            printt(f"Верификация пройдена успешно за {verify_time:.4f} сек")
+            printtt(f"Верификация пройдена успешно за {verify_time:.4f} сек")
         else:
-            printt(f"Верификация выявила ошибки за {verify_time:.4f} сек")
+            printtt(f"Верификация выявила ошибки за {verify_time:.4f} сек")
             for point, data in report.items():
                 status = "ПРОЙДЕНА" if data['passed'] else "ОШИБКА"
-                printt(f" - {point}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
+                printtt(f" - {point}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
         
         # Шаг 4: Визуализация
         np_points = self.identify_np_points(topology, [])
@@ -559,7 +559,7 @@ class UniversalNPSolver:
     def update_solution_history(self, record):
         """Обновление истории решений"""
         df = pd.read_csv(self.solution_history)
-        df = pd.concat([df, pd.DataFrame([record])], ignoree_index=True)
+        df = pd.concat([df, pd.DataFrame([record])], ignoreee_index=True)
         df.to_csv(self.solution_history, index=False)
     
     def adapt_parameters(self, problem):

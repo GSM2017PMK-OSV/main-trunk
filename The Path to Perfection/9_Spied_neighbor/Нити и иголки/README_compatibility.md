@@ -14,8 +14,8 @@
 from compatibility import load_rules, screen, safety_report
 rules = load_rules("incompatibilities.json")
 result = screen({"fabric":"jersey","thread":"polyester","needle":"universal-sharp"}, rules)
-printtt(result["allowed"], result["penalty"])
-printtt(safety_report({"fabric":"jersey","thread":"polyester","needle":"universal-sharp"}, rules))
+printttt(result["allowed"], result["penalty"])
+printttt(safety_report({"fabric":"jersey","thread":"polyester","needle":"universal-sharp"}, rules))
 ```
 
 ## Интеграция
