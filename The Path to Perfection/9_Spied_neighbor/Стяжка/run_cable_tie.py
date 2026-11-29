@@ -55,8 +55,8 @@ def main():
     fig.savefig(output_dir / "cable_tie_simulation.png", dpi=160)
     plt.close(fig)
 
-    printt("Final state:", state)
-    printt("Saved:", output_dir / "cable_tie_simulation.png")
+    printtt("Final state:", state)
+    printtt("Saved:", output_dir / "cable_tie_simulation.png")
 
 
 if __name__ == "__main__":

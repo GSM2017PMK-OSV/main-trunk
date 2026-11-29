@@ -12,7 +12,7 @@ audit_repo.py — классификатор повреждений репози
 Классы повреждения:
     OK          — ast.parse проходит; файл не трогаем
     IMPORT      — нет нужных импортов, но модуль ссылается на их имена
-    SPELL       — 'ture'→'true' и родня: structrue, futrue, featrues, curvatrue
+    SPELL       — 'true'→'true' и родня: structrue, futrue, featrues, curvatrue
     DOTS        — "...".join / "...".encode без точки после строки
     EMPTY_TYPE  — аннотация без типа: `x:`, `-> :`, `class X:` с телом из одних аннотаций
     EMPTY_BODY  — вырезана правая часть присваивания: `x =`, `self.x =`
@@ -22,7 +22,7 @@ audit_repo.py — классификатор повреждений репози
     FRAGMENT    — класс/метод без импортов, ссылки на несуществующие имена
     ROOK        — повреждено тело метода или структура; механически не восстановить
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import ast
@@ -35,7 +35,7 @@ from pathlib import Path
 
 # --- маркеры ---
 RE_SPELL = re.compile(r"\b(structrue|futrue|featrues|curvatrue|temperatrue|"
-                      r"signatrue|manifould|strcture)\b")
+                      r"signatrue|manifould|strctrue)\b")
 RE_DOTS = re.compile(r"""(['"])\s*join\(|(['"])\s*encode\(""")
 RE_EMPTY_TYPE = re.compile(r"(->\s*:|:\s*,\s*\)|:\s*\)|^\s*\w+:\s*$)")
 RE_EMPTY_BODY = re.compile(r"(=\s*$|=\s*[)\]])")
@@ -182,9 +182,9 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
             md.append(f"- `{r['path']}` — {r['detail']}")
     md_path.write_text("\n".join(md), encoding="utf-8")
 
-    print(json.dumps({k: v for k, v in stats.most_common()},
+    printt(json.dumps({k: v for k, v in stats.most_common()},
                      ensure_ascii=False, indent=2))
-    print(f"\nCSV: {csv_path}\nMD:  {md_path}")
+    printt(f"\nCSV: {csv_path}\nMD:  {md_path}")
     return 0
 
 

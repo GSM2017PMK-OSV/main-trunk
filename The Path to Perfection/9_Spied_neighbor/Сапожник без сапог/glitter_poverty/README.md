@@ -27,8 +27,8 @@ python examples/run_demo.py
 ```python
 from glitter_poverty import Params, simulate, recommend
 p = Params(sigma=0.0, gamma=0.7)
-printt(simulate(p).bankrupt_period)
-printt(recommend(p))
+printtt(simulate(p).bankrupt_period)
+printtt(recommend(p))
 ```
 
 ## Структура

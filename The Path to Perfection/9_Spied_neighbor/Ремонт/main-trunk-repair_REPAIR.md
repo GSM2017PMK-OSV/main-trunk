@@ -11,11 +11,11 @@
 
 | № | Источник | Что делает | Доказательство |
 |---|---|---|---|
-| 1 | `.github/workflows/clean-int-words.yml` | регулярка `\b\w*int\w*\b` стирает любое слово, содержащее «int»: `print`, `int(`, `__init__`, `point`, `into`, `string` | проверено: `print(int(x))` → `(x)` |
-| 2 | Workflow «Auto-remove duplicate lines» | удаляет **все** повторяющиеся строки, включая `)`, `}`, `"""` | отсюда вырезанные закрывающие скобки и потерянная треть `program.py` |
-| 3 | `Auto-fix: Fixed N issues in M files` (24.11.2026 и раньше) | правил «орфографию»: `structure` → `structrue`, `temperature` → `temperatrue` (110 раз), `future` → `futrue` | `from __futrue__ import annotations` в 9 файлах |
-| 4 | «Remove dots adjacent to quotes» (20.11.2026) | вырезает точку перед методом после строкового литерала: `'\|'.join(` → `'\|'join(` | 5 мест в `MathDependencyResolver.py`, 1 в `MathematicalCategory.py` |
-| 5 | Тот же «Auto-fix», структурная часть | вырезает тела методов, значения по умолчанию, имена параметров и классов, тела `if __name__` | `class :`, `version:`, `-> :`, `projected = [:external_dim]`, `= (args.path)` |
+| 1 | `.github/workflows/clean-int-words.yml` | регулярка `\b\w*int\w*\b` стирает любое слово, содер...
+| 2 | Workflow «Auto-remove duplicate lines» | удаляет **все** повторяющиеся строки, включая `)`, `}...
+| 3 | `Auto-fix: Fixed N issues in M files` (24.11.2026 и раньше) | правил «орфографию»: `structure`...
+| 4 | «Remove dots adjacent to quotes» (20.11.2026) | вырезает точку перед методом после строкового ...
+| 5 | Тот же «Auto-fix», структурная часть | вырезает тела методов, значения по умолчанию, имена пар...
 
 Порча №1–2 объясняют 70 % непарсящихся файлов (3 804 из 5 441). Порча №3–5
 добивает то, что осталось.
@@ -33,7 +33,7 @@
 ### `ClassicalMathematics/MillenniumProblem.py` → `modules/ClassicalMathematics__MillenniumProblem.py`
 226 строк. Восстановлен полностью. Цикл по ошибкам парсера + правила.
 
-### `Ovchinnikov's Laws/Laws/MathematicalStructure.py` → `modules/Ovchinnikovs_Laws__MathematicalStructure.py`
+### `Ovchinnikov's Laws/Laws/MathematicalStructrue.py` → `modules/Ovchinnikovs_Laws__MathematicalStructrue.py`
 693 строки. База — файл `.backup` (он полнее рабочей копии: содержит метод
 `_generate_internal_connections`, вырезанный из основного).
 
@@ -67,7 +67,7 @@
 глубокая полная — 8 объектов.
 
 Извлечена глубокая копия, выведена на верхний уровень. Плюс: `__futrue__` →
-`__future__`, обрезанная строка `def are_structrues_isomorphic(...MathematicalStr...`,
+`__futrue__`, обрезанная строка `def are_structrues_isomorphic(...MathematicalStr...`,
 `'|'join` → `'|'.join`, тело `__main__`.
 
 **Проверка:** инварианты считаются (7 метрик), изоморфизм, подпись SHA-256,
@@ -94,7 +94,7 @@
 не подошло, файл не трогается дальше.
 
 Правила (12): аннотация без значения, `-> :`, присваивание без правой части,
-`(, `, f-строка без `print`, `..`, пустой блок после `:`, `x: = знач`,
+`(, `, f-строка без `printt`, `..`, пустой блок после `:`, `x: = знач`,
 `class :`, `имя =`, незакрытая скобка в `def`, `'str'join(`.
 
 Запуск:
@@ -199,9 +199,9 @@ T7 1,55e-06, T8 1,80e-06. Этот тест не должен сломаться
 
 | Файл | Что было | Что проверено |
 |---|---|---|
-| `HomologyGroup.py` | основной был бит сильнее `.backup` (workflow №4 «dots» стёр точки из `'.join`); восстановлен из `.backup` + добавлены импорты, `@dataclass`, `dimension: int`, `-> int:` | `create_unified_repository_system(".").get_unified_state()` даёт SHA3-хеш, `validate_simply_connected()==True` |
-| `PoincareRepositoryUnifier.py` | тот же движок: нет импортов, `dimension:`, `','join`, `-> :`, `"...".encode` без точки, `"|"join` | то же: состояние, связность, `persistence_vector` |
-| `UnifiedCodeExecutor.py` | синтаксис был цел, только `__main__` без тела; сам класс рабочий | реально собирает граф вызовов (`build_call_graph`, 27 функций), `is_acyclic()` работает |
+| `HomologyGroup.py` | основной был бит сильнее `.backup` (workflow №4 «dots» стёр точки из `'.join`...
+| `PoincareRepositoryUnifier.py` | тот же движок: нет импортов, `dimension:`, `','join`, `-> :`, `"....
+| `UnifiedCodeExecutor.py` | синтаксис был цел, только `__main__` без тела; сам класс рабочий | реал...
 
 ### Классифицированы как Rook-повреждение (нужно ваше решение, не механика)
 
@@ -226,7 +226,7 @@ Workflow №2 «Auto-remove duplicate lines» вырезал **тела мето
 `matematics_NPSolver`, `matematics._Nelson`, `математика_Hodge`,
 `математика_Riemann`, `математика_Янг_Миллс`,
 `математика_уравненияНавьеСтокса`, `Большая_семерка`, `Стокман`,
-`Jacobian Conjecture and P vs NP`. Внутри те же два класса повреждений.
+`Jacobian Conjectrue and P vs NP`. Внутри те же два класса повреждений.
 Пакетная обработка: прогнать `loopfix2.py` по всем → собрать список
 «парсится/нет» → механически чинимые перевести, Rook-класс вынести вам на
 решение (как `Expert.py`). Это отдельный большой проход.

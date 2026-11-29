@@ -7,7 +7,7 @@ MathDependencyResolver — разбор математических завис�
 в пяти местах ("'\n'join(", '", "join(', prefix = "" * level).
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import ast as pyast
 import re

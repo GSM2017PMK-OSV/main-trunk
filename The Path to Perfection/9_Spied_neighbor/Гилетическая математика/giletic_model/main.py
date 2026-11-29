@@ -13,14 +13,14 @@ def main():
     g2 = Gilet.from_path([1, 1, -1, 1, 1])
     g3 = Gilet.from_path([1, -1, 1, 1, 1])
 
-    printt("Гилет 1:", g1.summary())
-    printt("Гилет 2:", g2.summary())
-    printt("Гилет 3:", g3.summary())
+    printtt("Гилет 1:", g1.summary())
+    printtt("Гилет 2:", g2.summary())
+    printtt("Гилет 3:", g3.summary())
 
-    printt()
-    printt("Резонанс G1-G2:", round(g1.resonance(g2), 3))
-    printt("Резонанс G1-G3:", round(g1.resonance(g3), 3))
-    printt("Резонанс G2-G3:", round(g2.resonance(g3), 3))
+    printtt()
+    printtt("Резонанс G1-G2:", round(g1.resonance(g2), 3))
+    printtt("Резонанс G1-G3:", round(g1.resonance(g3), 3))
+    printtt("Резонанс G2-G3:", round(g2.resonance(g3), 3))
 
     draw_gilet_portrait(g1, "output/gilet_portrait.png")
     draw_resonance_map([g1, g2, g3], "output/resonance_map.png")
@@ -33,9 +33,9 @@ def main():
     with open("output/test_report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
-    printt()
-    printt("Тесты завершены.")
-    printt("Файлы сохранены в папке output/.")
+    printtt()
+    printtt("Тесты завершены.")
+    printtt("Файлы сохранены в папке output/.")
 
 
 if __name__ == "__main__":

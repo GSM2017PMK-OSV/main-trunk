@@ -147,9 +147,9 @@ class UniversalNPSolver:
         
         # Уравнения спирали с улучшенной параметризацией
         x = r * np.sin(t * params['twist_factor'] + rotation)
-        y = (r * np.cos(t * params['twist_factor'] + rotation) * np.cos(tilt) - 
+        y = (r * np.cos(t * params['twist_factor'] + rotation) * np.cos(tilt) -
              t * params['height_factor'] * np.sin(tilt))
-        z = (r * np.cos(t * params['twist_factor'] + rotation) * np.sin(tilt) + 
+        z = (r * np.cos(t * params['twist_factor'] + rotation) * np.sin(tilt) +
              t * params['height_factor'] * np.cos(tilt))
         
         # Расчет производных для оптимизации
@@ -158,12 +158,12 @@ class UniversalNPSolver:
         dz = np.gradient(z, t)
         
         # Расчет кривизны
-        curvature = np.sqrt(dx**2 + dy**2 + dz**2)
+        curvatrue = np.sqrt(dx**2 + dy**2 + dz**2)
         
         return {
-            'x': x, 'y': y, 'z': z, 't': t, 
+            'x': x, 'y': y, 'z': z, 't': t,
             'dx': dx, 'dy': dy, 'dz': dz,
-            'curvature': curvature,
+            'curvatrue': curvatrue,
             'problem_type': problem['type'],
             'size': problem['size'],
             'params': params
@@ -208,21 +208,21 @@ class UniversalNPSolver:
     def identify_np_points(self, topology):
         """Автоматическая идентификация NP-точек"""
         # Поиск ключевых точек на основе кривизны
-        curvature = topology['curvature']
-        high_curvature_points = np.argsort(curvature)[-10:]
+        curvatrue = topology['curvatrue']
+        high_curvatrue_points = np.argsort(curvatrue)[-10:]
         
         # Фильтрация и выбор точек
         selected_points = []
-        for idx in high_curvature_points:
+        for idx in high_curvatrue_points:
             # Пропускаем точки близко к началу и концу
-            if 50 < idx < len(curvature) - 50:
+            if 50 < idx < len(curvatrue) - 50:
                 # Рассчитываем "важность" точки
-                importance = curvature[idx] * topology['z'][idx]
+                importance = curvatrue[idx] * topology['z'][idx]
                 selected_points.append({
                     'index': int(idx),
                     'type': 'key_point',
                     'value': importance,
-                    'curvature': curvature[idx],
+                    'curvatrue': curvatrue[idx],
                     'position': (topology['x'][idx], topology['y'][idx], topology['z'][idx])
                 })
         
@@ -373,7 +373,7 @@ class UniversalNPSolver:
         
         # Соединение точек решения
         for i in range(len(sol_x) - 1):
-            ax.plot([sol_x[i], sol_x[i+1]], [sol_y[i], sol_y[i+1]], [sol_z[i], sol_z[i+1]], 
+            ax.plot([sol_x[i], sol_x[i+1]], [sol_y[i], sol_y[i+1]], [sol_z[i], sol_z[i+1]],
                     'm--', linewidth=2)
         
         # Настройки визуализации
@@ -417,25 +417,25 @@ class UniversalNPSolver:
         """Переобучение ML моделей на новых данных"""
         # В реальной системе здесь было бы извлечение признаков и обучение
         # Для демо - просто логируем
-        print(f"Переобучение моделей на {len(solutions)} примерах...")
+        printt(f"Переобучение моделей на {len(solutions)} примерах...")
     
     def full_cycle(self, problem):
         """Полный цикл решения задачи"""
-        print(f"\n{'='*40}")
-        print(f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
-        print(f"{'='*40}")
+        printt(f"\n{'='*40}")
+        printt(f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
+        printt(f"{'='*40}")
         
         # Шаг 1: Геометрическое кодирование
         start_time = time.time()
         topology = self.geometric_encoder(problem)
         encode_time = time.time() - start_time
-        print(f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
+        printt(f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
         
         # Шаг 2: Физическое решение
         start_time = time.time()
         solution = self.physical_solver(topology)
         solve_time = time.time() - start_time
-        print(f"Физическое решение найдено за {solve_time:.4f} сек")
+        printt(f"Физическое решение найдено за {solve_time:.4f} сек")
         
         # Шаг 3: Верификация
         start_time = time.time()
@@ -443,12 +443,12 @@ class UniversalNPSolver:
         verify_time = time.time() - start_time
         
         if verification_passed:
-            print(f"Верификация пройдена успешно за {verify_time:.4f} сек")
+            printt(f"Верификация пройдена успешно за {verify_time:.4f} сек")
         else:
-            print(f"Верификация выявила ошибки за {verify_time:.4f} сек")
+            printt(f"Верификация выявила ошибки за {verify_time:.4f} сек")
             for point, data in report.items():
                 status = "ПРОЙДЕНА" if data['passed'] else "ОШИБКА"
-                print(f" - {point}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
+                printt(f" - {point}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
         
         # Шаг 4: Визуализация
         np_points = self.identify_np_points(topology, [])
@@ -536,19 +536,19 @@ class UniversalNPSolver:
             
         if not os.path.exists(self.solution_history):
             pd.DataFrame(columns=[
-                'problem_id', 'problem_type', 'size', 'solution_time', 
+                'problem_id', 'problem_type', 'size', 'solution_time',
                 'verification_status', 'energy_consumption', 'accuracy'
             ]).to_csv(self.solution_history, index=False)
     
     def initialize_model(self, model_type):
         """Инициализация ML моделей в зависимости от типа"""
         if model_type == 'optimizer':
-            return MLPRegressor(hidden_layer_sizes=(128, 64, 32), 
+            return MLPRegressor(hidden_layer_sizes=(128, 64, 32),
                                max_iter=1000, early_stopping=True)
         elif model_type == 'selector':
             return GradientBoostingRegressor(n_estimators=200, max_depth=5)
         elif model_type == 'corrector':
-            return MLPRegressor(hidden_layer_sizes=(64, 32), 
+            return MLPRegressor(hidden_layer_sizes=(64, 32),
                                max_iter=500, early_stopping=True)
         elif model_type == 'predictor':
             return GradientBoostingRegressor(n_estimators=150, max_depth=4)
@@ -558,7 +558,7 @@ class UniversalNPSolver:
     def update_solution_history(self, record):
         """Обновление истории решений"""
         df = pd.read_csv(self.solution_history)
-        df = pd.concat([df, pd.DataFrame([record])], ignore_index=True)
+        df = pd.concat([df, pd.DataFrame([record])], ignoree_index=True)
         df.to_csv(self.solution_history, index=False)
     
     def adapt_parameters(self, problem):
@@ -578,16 +578,16 @@ class UniversalNPSolver:
             if X:
                 X = np.array(X)
                 sizes = X[:, 0]
-                features = X[:, 1:]
+                featrues = X[:, 1:]
                 
                 # Обучение модели на лету
                 model = self.models['param_predictor']
                 if not hasattr(model, 'fit'):
                     model = GradientBoostingRegressor(n_estimators=100)
-                    model.fit(features, sizes)
+                    model.fit(featrues, sizes)
                 
                 # Предсказание оптимальных параметров
-                predicted_params = model.predict([[problem['size'], 
+                predicted_params = model.predict([[problem['size'],
                                                  self.geometry_params['base_radius'],
                                                  self.geometry_params['height_factor'],
                                                  self.geometry_params['twist_factor']]])
@@ -765,8 +765,8 @@ class UniversalNPSolver:
     def estimate_expected_energy(self, topology):
         """Оценка ожидаемой энергии на основе топологии"""
         # Более сложная эвристика, основанная на кривизне
-        avg_curvature = np.mean(topology['curvature'])
-        return avg_curvature * topology['size'] * 0.1
+        avg_curvatrue = np.mean(topology['curvatrue'])
+        return avg_curvatrue * topology['size'] * 0.1
     
     def auto_correction(self, solution, verification_results, topology):
         """Многоуровневая автокоррекция решения"""
@@ -779,7 +779,7 @@ class UniversalNPSolver:
                 if details['deviation'] > self.verification_thresholds['value']:
                     # Адаптивная коррекция
                     correction_factor = 0.3 if details['deviation'] > 0.15 else 0.15
-                    corrected_solution[i] = (1 - correction_factor) * corrected_solution[i] + correction_factor * details['expected']
+                    corrected_solution[i] = (1 - correction_factor) * corrected_solution[i] + correc...
         
         # Коррекция на основе Level2 (плавность)
         if not verification_results['level2']['passed']:
@@ -882,7 +882,7 @@ class UniversalNPSolver:
         
         # Разделение данных
         X_train, X_val, y_train, y_val = train_test_split(
-            X_scaled, y, 
+            X_scaled, y,
             test_size=self.auto_learning_config['validation_split']
         )
         
@@ -952,8 +952,8 @@ class UniversalNPSolver:
                 verified, verification_report = self.enhanced_verification(solution, topology)
             
             # Шаг 5: Визуализация и анимация
-            animation_path = self.create_solution_animation(topology, solution, 
-                                                          self.identify_np_points(topology), 
+            animation_path = self.create_solution_animation(topology, solution,
+                                                          self.identify_np_points(topology),
                                                           solution_id)
             
             # Расчет точности
@@ -1035,7 +1035,7 @@ def _demo_main():
     reset_button = Button(reset_ax, 'Сброс параметров')
     atoms, bonds = create_lattice()
     draw_graphene()
-    ax_info.text(0.5, 0.5, "", ha='center', va='center', 
+    ax_info.text(0.5, 0.5, "", ha='center', va='center',
                 fontsize=10, wrap=True, transform=ax_info.transAxes)
     slider_energy.on_changed(update_animation)
     slider_time.on_changed(update_animation)

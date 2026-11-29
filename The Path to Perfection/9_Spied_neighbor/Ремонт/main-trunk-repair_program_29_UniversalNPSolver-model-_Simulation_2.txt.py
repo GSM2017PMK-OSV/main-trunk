@@ -39,7 +39,7 @@ def generate_sample_df():
 
 # Основная функция анализа
 def perform_analysis():
-    print("Выполнение анализа данных...")
+    printt("Выполнение анализа данных...")
     
     # Пытаемся загрузить реальные данные
     try:
@@ -47,7 +47,7 @@ def perform_analysis():
             data = json.load(f)
             df = pd.DataFrame(data['solutions']).T
     except:
-        print("Файл данных не найден, использую тестовые данные")
+        printt("Файл данных не найден, использую тестовые данные")
         df = generate_sample_df()
     
     # 1. Основные графики
@@ -78,7 +78,7 @@ def perform_analysis():
     
     # График 3: Энергопотребление
     scatter = axes[1,0].scatter(
-        df['size'], df['energy_consumption'], 
+        df['size'], df['energy_consumption'],
         c=df['accuracy'], cmap='viridis',
         s=df['solution_time']/10, alpha=0.7
     )
@@ -99,14 +99,14 @@ def perform_analysis():
     main_plot_path = os.path.join(_DATA_DIR, 'np_solver_viz/main_analysis.png')
     plt.savefig(main_plot_path, dpi=150)
     plt.close()
-    print(f"Основные графики сохранены: {main_plot_path}")
+    printt(f"Основные графики сохранены: {main_plot_path}")
     
     # 2. Дополнительные графики
     plt.figure(figsize=(12, 6))
     
     # График точности от времени
     plt.subplot(1, 2, 1)
-    sns.regplot(x='solution_time', y='accuracy', data=df, 
+    sns.regplot(x='solution_time', y='accuracy', data=df,
                 scatter_kws={'alpha':0.5}, line_kws={'color':'red'})
     plt.title('Точность от времени решения')
     plt.xlabel('Время решения (сек)')
@@ -123,7 +123,7 @@ def perform_analysis():
     extra_plot_path = os.path.join(_DATA_DIR, 'np_solver_viz/extra_analysis.png')
     plt.savefig(extra_plot_path, dpi=150)
     plt.close()
-    print(f"Дополнительные графики сохранены: {extra_plot_path}")
+    printt(f"Дополнительные графики сохранены: {extra_plot_path}")
 
 if __name__ == "__main__":
     perform_analysis()

@@ -19,17 +19,17 @@ def main():
         make_protective_action("evade", mitigation=0.4, cost_h=0.02),
         make_protective_action("confront", mitigation=0.1, cost_h=0.25),
     ]
-    printt("[protection] выбор защитного действия:")
+    printtt("[protection] выбор защитного действия:")
     try:
         a = choose_protective_action(s, actions, {"base_h": 0.0}, C, pcfg)
         fh = futrue_harm(s, a, {"base_h": 0.0}, C, pcfg)
-        print(f"  a* = {a.name}  E[h_futrue] = {fh:.3f}")
+        printt(f"  a* = {a.name}  E[h_futrue] = {fh:.3f}")
     except RuntimeError as e:
-        printt("  ", e)
-    printt("\n[retaliation] для сравнения:")
+        printtt("  ", e)
+    printtt("\n[retaliation] для сравнения:")
     h = Harm(h_in=0.5, I=1.0, C=1.0, v=1.0, source="A")
-    printt(f"  R = {proportionate_response(h, rcfg):.3f}")
-    printt("\n[note]", protection_vs_retaliation_note())
+    printtt(f"  R = {proportionate_response(h, rcfg):.3f}")
+    printtt("\n[note]", protection_vs_retaliation_note())
 
 
 if __name__ == "__main__":

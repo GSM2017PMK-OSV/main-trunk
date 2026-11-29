@@ -124,7 +124,7 @@ class UniversalMathematics:
         return float((symmetry + simplicity + harmony) / 3.0)
 
 
-def are_structures_isomorphic(s1: MathematicalStructrue, s2: MathematicalStructrue, tol: float = 1e-6) -> bool:
+def are_structrues_isomorphic(s1: MathematicalStructrue, s2: MathematicalStructrue, tol: float = 1e-6) -> bool:
     k1 = set(s1.invariants.keys())
     k2 = set(s2.invariants.keys())
     if k1 != k2:
@@ -135,14 +135,14 @@ def are_structures_isomorphic(s1: MathematicalStructrue, s2: MathematicalStructr
     return True
 
 
-def signature_of_structure(s: MathematicalStructrue) -> str:
+def signatrue_of_structrue(s: MathematicalStructrue) -> str:
     payload = '|'.join(sorted(f"{k}:{v}" for k, v in s.invariants.items()))
     return hashlib.sha256(payload.encode('utf-8')).hexdigest()
 
 
 __all__ = [
     'MathematicalCategory', 'UniversalProof', 'MathematicalStructrue', 'UniversalMathematics',
-    'are_structures_isomorphic', 'signature_of_structure'
+    'are_structrues_isomorphic', 'signatrue_of_structrue'
 ]
 
 
@@ -171,4 +171,4 @@ def demonstrate_universal_mathematics() -> Dict[str, Any]:
 
 
 if __name__ == '__main__':
-    print(demonstrate_universal_mathematics())
+    printt(demonstrate_universal_mathematics())

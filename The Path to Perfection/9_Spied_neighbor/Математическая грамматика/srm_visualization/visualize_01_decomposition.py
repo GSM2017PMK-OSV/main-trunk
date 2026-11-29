@@ -65,7 +65,7 @@ def main() -> None:
     path = OUTPUT_DIR / "01_decomposition.png"
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    printt(f"Saved: {path}")
+    printtt(f"Saved: {path}")
 
 
 if __name__ == "__main__":

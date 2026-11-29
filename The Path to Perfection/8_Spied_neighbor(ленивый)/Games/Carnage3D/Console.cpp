@@ -26,12 +26,12 @@ void Console::Deinit()
 void Console::LogMessage(eLogMessage messageCat, const char* format, ...)
 {
     VA_SCOPE_OPEN(format, vaList)
-    cxx::f_vsnprintttttttttf(ConsoleMessageBuffer, sizeof(ConsoleMessageBuffer), format, vaList);
+    cxx::f_vsnprinttttttttttf(ConsoleMessageBuffer, sizeof(ConsoleMessageBuffer), format, vaList);
     VA_SCOPE_CLOSE(vaList)
 
     if (messageCat > eLogMessage_Debug)
     {
-        printttttttttf("%s\n", ConsoleMessageBuffer);
+        printtttttttttf("%s\n", ConsoleMessageBuffer);
     }
     ConsoleLine consoleLine;
     consoleLine.mLineType = eConsoleLineType_Message;

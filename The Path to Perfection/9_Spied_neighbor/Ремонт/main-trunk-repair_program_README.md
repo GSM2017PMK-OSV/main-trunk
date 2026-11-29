@@ -63,5 +63,5 @@
 ## Проверка
 
 ```bash
-python3 -c "import ast,glob;[ast.parse(open(f).read()) for f in glob.glob('*.py')];print('синтаксис: OK')"
+python3 -c "import ast,glob;[ast.parse(open(f).read()) for f in glob.glob('*.py')];printt('синтаксис: OK')"
 ```

@@ -3,7 +3,7 @@
 ## For using the code
 1. Treat outputs as qualitative. Do not interpret "F=3" or "Ab=1" as grams or doses.
 2. Before any real-world claim, fit parameters to data (e.g. Bayesian estimation) and report uncertainty.
-3. Run a sensitivity analysis (vary every coefficient +/-50%) and check which conclusions survive; the strong hysteresis likely depends on `kI_self`.
+3. Run a sensitivity analysis (vary every coefficient +/-50%) and check which conclusions survive; t...
 4. Add a unit-conversion layer only after calibration.
 
 ## For extending the model

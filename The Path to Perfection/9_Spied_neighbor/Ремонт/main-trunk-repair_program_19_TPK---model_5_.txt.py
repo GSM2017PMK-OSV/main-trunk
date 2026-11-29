@@ -35,7 +35,7 @@ def create_3d_visualization():
     
     # Добавляем точки в особых местах
     special_points = [0, 125, 250, 375, 499]  # Индексы особых точек
-    ax.scatter(x[special_points], y[special_points], z[special_points], 
+    ax.scatter(x[special_points], y[special_points], z[special_points],
                c='red', s=100, label='Ключевые точки')
     
     # Настройки графика
@@ -49,7 +49,7 @@ def create_3d_visualization():
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, '3d_visualization.png')
     plt.savefig(save_path, dpi=300)
-    print(f"Изображение сохранено: {save_path}")
+    printt(f"Изображение сохранено: {save_path}")
     
     # Показываем график
     plt.show()
@@ -276,7 +276,7 @@ class MLModelManager:
         for model_type in self.config.ml_models:
             try:
                 models[model_type] = MLModelFactory.create_model(
-                    model_type, 
+                    model_type,
                     input_shape=(10,)  # Example shape
                 )
             except Exception as e:
@@ -586,7 +586,7 @@ class QuantumLightSystem:
         """Run complete system optimization"""
         # Genetic optimization
         genetic_params = self.genetic_optimizer.optimize(
-            physics_data, 
+            physics_data,
             ml_data
         )
         
@@ -627,8 +627,8 @@ async def main():
         
         # Save visualization
         results['visualization']['animation'].save(
-            "quantum_simulation.mp4", 
-            writer='ffmpeg', 
+            "quantum_simulation.mp4",
+            writer='ffmpeg',
             fps=30,
             dpi=300
         )
@@ -1101,7 +1101,7 @@ class AutoCorrectingEngineeringModel:
 
 if results:
     t, light, thermal, quantum = results
-    print("Модель успешно выполнена с автоматическими коррекциями")
+    printt("Модель успешно выполнена с автоматическими коррекциями")
 
     def update(self, frame):
         """Обновление кадра"""
@@ -1320,8 +1320,8 @@ def create_advanced_visualization():
         # Ключевые точки
         for i, point in enumerate(model.key_points):
             if frame >= point["index"] and frame < point["index"]+5:
-                key_scatters[i]._offsets3d = ([trajectory[point["index"],0]], 
-                                            [trajectory[point["index"],1]], 
+                key_scatters[i]._offsets3d = ([trajectory[point["index"],0]],
+                                            [trajectory[point["index"],1]],
                                             [trajectory[point["index"],2]])
         
         # Обновление информации
@@ -1342,7 +1342,7 @@ def create_advanced_visualization():
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, 'advanced_proton_therapy.gif')
     ani.save(save_path, writer='pillow', fps=15, dpi=100)
-    print(f"Анимация сохранена: {save_path}")
+    printt(f"Анимация сохранена: {save_path}")
     
     plt.tight_layout()
     plt.show()
@@ -1387,7 +1387,7 @@ class UltimateLightModel:
         self.gamma_const = 1.41
         
         # 8. Параметры из созданных в сессии моделей (3 файла)
-        self.temperature_params = [273.15, 237.6, 230, 89.2, 67.8]
+        self.temperatrue_params = [273.15, 237.6, 230, 89.2, 67.8]
         self.light_heat_balance = 100
         self.quantum_phases = 13
         
@@ -1450,7 +1450,7 @@ class UltimateLightModel:
         points.append((np.cos(self.pi_10/1e5), np.sin(self.pi_10/1e5), 1.41))
         
         # 8-13. Температурные точки
-        for i, temp in enumerate(self.temperature_params[:6]):
+        for i, temp in enumerate(self.temperatrue_params[:6]):
             x = np.cos(i * np.pi/3) * temp/300
             y = np.sin(i * np.pi/3) * temp/300
             points.append((x, y, 0))
@@ -1466,7 +1466,7 @@ class UltimateLightModel:
         quantum = np.cos(2*np.pi*self.freq_185GHz*t/1e10)
         thermal = np.exp(-(np.sqrt(x**2 + y**2) - self.light_heat_balance/20)**2)
         
-        return (proton * spiral * blackhole * quantum * thermal * 
+        return (proton * spiral * blackhole * quantum * thermal *
                 (1 + 0.1*np.sin(self.rotation_angle*t)))
 
     def create_ultimate_visualization(self):
@@ -1532,7 +1532,7 @@ class UltimateLightModel:
                 f"Время: {t:.2f}π\n"
                 f"Резонанс 185 ГГц: {np.sin(self.freq_185GHz*t/1e10):.3f}\n"
                 f"Энергия протона: {self.proton_energy*np.cos(t):.1f} МэВ\n"
-                f"Температура: {self.temperature_params[frame%5]}K"
+                f"Температура: {self.temperatrue_params[frame%5]}K"
             )
             info.set_text(info_text)
             
@@ -1551,17 +1551,17 @@ class UltimateLightModel:
         save_path = os.path.join(desktop, "ULTIMATE_LIGHT_MODEL.mp4")
         
         try:
-            ani.save(save_path, writer='ffmpeg', fps=1.5, dpi=150, 
+            ani.save(save_path, writer='ffmpeg', fps=1.5, dpi=150,
                     extra_args=['-vcodec', 'libx264'])
-            print(f"✅ Готово! Универсальная модель сохранена:\n{save_path}")
+            printt(f"✅ Готово! Универсальная модель сохранена:\n{save_path}")
         except Exception as e:
-            print(f"Ошибка сохранения: {e}\nПопробуйте установить ffmpeg")
+            printt(f"Ошибка сохранения: {e}\nПопробуйте установить ffmpeg")
         
         plt.tight_layout()
         plt.show()
 
 if __name__ == "__main__":
-    print("ЗАПУСК УНИВЕРСАЛЬНОЙ МОДЕЛИ СВЕТА...")
+    printt("ЗАПУСК УНИВЕРСАЛЬНОЙ МОДЕЛИ СВЕТА...")
     model = UltimateLightModel()
     model.create_ultimate_visualization()
-    print("МОДЕЛИРОВАНИЕ ЗАВЕРШЕНО")
+    printt("МОДЕЛИРОВАНИЕ ЗАВЕРШЕНО")

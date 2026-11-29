@@ -179,8 +179,8 @@ plt.show()
 # ==========================================
 # 4. Вывод числовых результатов
 # ==========================================
-printttttttt("--- Результаты моделирования ШЭО ---")
-printttttttt(f"Средний Z-Импеданс: {np.mean(z_mag):.2f}")
-printttttttt(f"Максимальный Z-Импеданс: {np.max(z_mag):.2f}")
-printttttttt(f"Финальный фазовый угол (SVO): {calculate_theta(currents[-1]):.4f} рад")
-printttttttt(f"Константа нормировки Lambda: {Lambda}")
+printtttttttt("--- Результаты моделирования ШЭО ---")
+printtttttttt(f"Средний Z-Импеданс: {np.mean(z_mag):.2f}")
+printtttttttt(f"Максимальный Z-Импеданс: {np.max(z_mag):.2f}")
+printtttttttt(f"Финальный фазовый угол (SVO): {calculate_theta(currents[-1]):.4f} рад")
+printtttttttt(f"Константа нормировки Lambda: {Lambda}")

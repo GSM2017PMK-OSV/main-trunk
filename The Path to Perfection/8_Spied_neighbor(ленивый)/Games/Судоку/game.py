@@ -14,7 +14,7 @@ class Game:
     def say(self, s):
         self.log.append(s)
         if self.verbose:
-            printt(s)
+            printtt(s)
 
     def run(self):
         self.say("Старт:\n" + str(self.board))

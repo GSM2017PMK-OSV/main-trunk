@@ -610,35 +610,35 @@ def demonstrate_universal_causality():
 
     proof = UniversalCausalityProof().prove_universal_causality()
 
-    print("=" * 64)
-    print(proof['theorem'])
-    print(proof.get('statement', ''))
-    print("=" * 64)
+    printt("=" * 64)
+    printt(proof['theorem'])
+    printt(proof.get('statement', ''))
+    printt("=" * 64)
 
     for step in proof['proof_steps']:
         if isinstance(step, dict):
             for key, value in step.items():
-                print(f"  {key}: {value}")
+                printt(f"  {key}: {value}")
 
-    print("\nПроявления причинности по областям:")
+    printt("\nПроявления причинности по областям:")
     for domain, manifestation in proof['causal_manifestations'].items():
-        print(f"\n[{domain}]")
+        printt(f"\n[{domain}]")
         for key, value in manifestation.items():
             if isinstance(value, bool):
-                print(f"  {key}: {value}")
+                printt(f"  {key}: {value}")
             elif isinstance(value, (int, float)):
-                print(f"  {key}: {value:.4f}")
+                printt(f"  {key}: {value:.4f}")
             else:
-                print(f"  {key}: {value}")
+                printt(f"  {key}: {value}")
 
-    print("\nУниверсальное значение:")
+    printt("\nУниверсальное значение:")
     for category, implications in proof['universal_significance'].items():
         if isinstance(implications, list):
-            print(f"  {category}:")
+            printt(f"  {category}:")
             for implication in implications:
-                print(f"    - {implication}")
+                printt(f"    - {implication}")
         else:
-            print(f"  {category}: {implications}")
+            printt(f"  {category}: {implications}")
 
 
 if __name__ == "__main__":

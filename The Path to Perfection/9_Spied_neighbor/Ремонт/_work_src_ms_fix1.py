@@ -9,7 +9,7 @@ total_processes, dependency_depth), у двух методов стёрт тип
 defaultdict создавался без фабрики.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import hashlib
 import os
@@ -651,4 +651,4 @@ if __name__ == "__main__":
             demo.register_file(p)
         uids = [n.uid for n in demo.files.values()]
         demo.register_process("build", uids, [])
-        print(demo.generate_documentation())
+        printt(demo.generate_documentation())

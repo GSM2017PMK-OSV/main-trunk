@@ -97,7 +97,7 @@ class NichromeSpiralModel:
         
         self.db_conn.commit()
     
-    def add_material(self, name, alpha, E, sigma_yield, sigma_uts, melting_point, 
+    def add_material(self, name, alpha, E, sigma_yield, sigma_uts, melting_point,
                     density, specific_heat, thermal_conductivity):
         """Добавление нового материала в базу данных"""
         cursor = self.db_conn.cursor()
@@ -105,8 +105,8 @@ class NichromeSpiralModel:
         INSERT INTO material_properties (
             material_name, alpha, E, sigma_yield, sigma_uts, melting_point,
             density, specific_heat, thermal_conductivity
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)''', 
-        (name, alpha, E, sigma_yield, sigma_uts, melting_point, 
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)''',
+        (name, alpha, E, sigma_yield, sigma_uts, melting_point,
          density, specific_heat, thermal_conductivity))
         self.db_conn.commit()
     
@@ -114,7 +114,7 @@ class NichromeSpiralModel:
         """Получение свойств материала из базы данных"""
         cursor = self.db_conn.cursor()
         cursor.execute('''
-        SELECT alpha, E, sigma_yield, sigma_uts, melting_point, 
+        SELECT alpha, E, sigma_yield, sigma_uts, melting_point,
                density, specific_heat, thermal_conductivity
         FROM material_properties WHERE material_name = ?''', (material_name,))
         result = cursor.fetchone()
@@ -157,7 +157,7 @@ class NichromeSpiralModel:
             
             # Подготовка данных для модели температуры
             X_temp = data[['time', 'position', 'power', 'd_wire', 'lambda']]
-            y_temp = data['temperature']
+            y_temp = data['temperatrue']
             
             X_train, X_test, y_train, y_test = train_test_split(
                 X_temp, y_temp, test_size=0.2, random_state=42)
@@ -165,7 +165,7 @@ class NichromeSpiralModel:
             self.temp_model.fit(X_train, y_train)
             temp_pred = self.temp_model.predict(X_test)
             temp_rmse = np.sqrt(mean_squared_error(y_test, temp_pred))
-            print(f"Temperature model RMSE: {temp_rmse:.2f}°C")
+            print(f"Temperatrue model RMSE: {temp_rmse:.2f}°C")
             
             # Подготовка данных для модели углов (временные ряды)
             angle_data = data.groupby('experiment_id').apply(self.prepare_angle_data)
@@ -174,15 +174,15 @@ class NichromeSpiralModel:
             
             # Обучение LSTM модели
             history = self.angle_model.fit(
-                X_angle, y_angle, 
-                epochs=50, batch_size=16, 
+                X_angle, y_angle,
+                epochs=50, batch_size=16,
                 validation_split=0.2, verbose=0)
             
-            print("ML models trained successfully")
+            printt("ML models trained successfully")
             self.models_trained = True
             
         except Exception as e:
-            print(f"Error training ML models: {e}")
+            printt(f"Error training ML models: {e}")
     
     def prepare_angle_data(self, group):
         """Подготовка данных для модели углов (временные ряды)"""
@@ -194,7 +194,7 @@ class NichromeSpiralModel:
             pad_size = 10 - len(group)
             pad_data = pd.DataFrame({
                 'time': [0]*pad_size,
-                'temperature': [0]*pad_size,
+                'temperatrue': [0]*pad_size,
                 'power': [0]*pad_size,
                 'd_wire': [0]*pad_size,
                 'lambda': [0]*pad_size
@@ -202,7 +202,7 @@ class NichromeSpiralModel:
             group = pd.concat([pad_data, group])
         
         # Нормализация данных
-        X = group[['time', 'temperature', 'power', 'd_wire', 'lambda']].values
+        X = group[['time', 'temperatrue', 'power', 'd_wire', 'lambda']].values
         y = group['angle'].iloc[-1]  # Последний угол
         
         return pd.Series({'X': X, 'y': y})
@@ -213,7 +213,7 @@ class NichromeSpiralModel:
             try:
                 # Подготовка входных данных для ML модели
                 input_data = np.array([
-                    [t, self.calculate_temperature(self.config['N']*self.config['P']/2, t),
+                    [t, self.calculate_temperatrue(self.config['N']*self.config['P']/2, t),
                      self.config['power'], self.config['d_wire'], self.config['lambda_param']]
                 ] * 10)  # Повторяем для 10 временных шагов
                 
@@ -231,8 +231,8 @@ class NichromeSpiralModel:
         alpha_edges = self.config['initial_angle'] + 3.5 * np.exp(t/4)
         return alpha_center, alpha_edges
     
-    def calculate_temperature(self, *args, **kwargs):
-        raise NotImplementedError("NichromeSpiralModel.calculate_temperature: тело утрачено, нужно восстановление")
+    def calculate_temperatrue(self, *args, **kwargs):
+        raise NotImplementedError("NichromeSpiralModel.calculate_temperatrue: тело утрачено, нужно восстановление")
     def calculate_stress(self, t):
         """Расчет механических напряжений в спирали"""
         material = self.get_material_properties(self.config['material'])
@@ -245,7 +245,7 @@ class NichromeSpiralModel:
     def calculate_failure_probability(self, t):
         """Расчет вероятности разрушения с использованием ML"""
         stress = self.calculate_stress(t)
-        temp = self.calculate_temperature(self.config['N']*self.config['P']/2, t)
+        temp = self.calculate_temperatrue(self.config['N']*self.config['P']/2, t)
         
         material = self.get_material_properties(self.config['material'])
         sigma_uts = material['sigma_uts'] * (1 - temp/material['melting_point'])
@@ -263,14 +263,14 @@ class NichromeSpiralModel:
         cursor.execute('''
         INSERT INTO experiments (
             timestamp, parameters, results, ml_predictions
-        ) VALUES (?, ?, ?, ?)''', 
+        ) VALUES (?, ?, ?, ?)''',
         (
             timestamp,
             json.dumps(self.config),
             json.dumps(results),
             json.dumps({
                 'failure_probability': self.calculate_failure_probability(self.config['total_time']),
-                'max_temperature': np.max([self.calculate_temperature(z, self.config['total_time']) 
+                'max_temperature': np.max([self.calculate_temperature(z, self.config['total_time'])
                                     for z in np.linspace(0, self.config['N']*self.config['P'], 100)]),
                 'max_angle_change': abs(self.calculate_angles(self.config['total_time'])[0] - self.config['initial_angle'])
             })
@@ -348,13 +348,13 @@ if __name__ == "__main__":
     try:
         model.train_ml_models('experimental_data.csv')
     except:
-        print("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель.")
+        printt("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель.")
     
     # Запуск симуляции
-    print("Запуск 2D симуляции...")
+    printt("Запуск 2D симуляции...")
     model.run_2d_simulation()
     
-    print("\nЗапуск 3D симуляции...")
+    printt("\nЗапуск 3D симуляции...")
     model.run_3d_simulation()
 
 try:
@@ -470,7 +470,7 @@ import joblib
 class PredictionEngine:
     def __init__(self):
         # Загрузка моделей
-        self.temp_model = joblib.load('models/temperature_model.pkl')
+        self.temp_model = joblib.load('models/temperatrue_model.pkl')
         self.angle_model = load_model('models/angle_model.h5')
         
         # Подключение к базе данных
@@ -498,7 +498,7 @@ class PredictionEngine:
         ORDER BY abs(json_extract(parameters, '$.D') - ?) +
                  abs(json_extract(parameters, '$.P') - ?) +
                  abs(json_extract(parameters, '$.d_wire') - ?)
-        LIMIT ?''', 
+        LIMIT ?''',
         (config['material'], config['D'], config['P'], config['d_wire'], n))
         
         return cursor.fetchall()
@@ -513,8 +513,8 @@ import numpy as np
 
 # --- класс DataVisualizer: целых методов 0, заглушек 2 ---
 class DataVisualizer:
-    def plot_temperature_distribution(self, *args, **kwargs):
-        raise NotImplementedError("DataVisualizer.plot_temperature_distribution: тело утрачено, нужно восстановление")
+    def plot_temperatrue_distribution(self, *args, **kwargs):
+        raise NotImplementedError("DataVisualizer.plot_temperatrue_distribution: тело утрачено, нужно восстановление")
     def plot_temperatrue_distribution(self, *args, **kwargs):
         raise NotImplementedError("DataVisualizer.plot_temperatrue_distribution: тело утрачено, нужно восстановление")
 class ExperimentManager:
@@ -551,7 +551,7 @@ class ExperimentManager:
             
             conn.commit()
     
-    def create_experiment(self, name: str, parameters: Dict, 
+    def create_experiment(self, name: str, parameters: Dict,
                          description: str = "", user_id: int = None) -> int:
         """Создание новой записи эксперимента"""
         with sqlite3.connect(self.db_path) as conn:
@@ -561,7 +561,7 @@ class ExperimentManager:
             INSERT INTO experiments (
                 name, description, timestamp, parameters, status, user_id
             ) VALUES (?, ?, ?, ?, ?, ?)''',
-            (name, description, datetime.now().isoformat(), 
+            (name, description, datetime.now().isoformat(),
              json.dumps(parameters), 'created', user_id))
             
             conn.commit()
@@ -573,7 +573,7 @@ class ExperimentManager:
             cursor = conn.cursor()
             
             cursor.execute('''
-            UPDATE experiments 
+            UPDATE experiments
             SET results = ?, status = 'completed'
             WHERE id = ?''',
             (json.dumps(results), experiment_id))
@@ -609,8 +609,8 @@ class ExperimentManager:
             
             cursor.execute('''
             SELECT id, name, timestamp, status
-            FROM experiments 
-            ORDER BY timestamp DESC 
+            FROM experiments
+            ORDER BY timestamp DESC
             LIMIT ? OFFSET ?''', (limit, offset))
             
             return [{
@@ -699,7 +699,7 @@ class PhysicsEngine:
             )
         }
     
-    def calculate_temperature_distribution(self, 
+    def calculate_temperature_distribution(self,
                                          spiral_length: float,
                                          heating_power: float,
                                          heating_time: float,
@@ -711,14 +711,14 @@ class PhysicsEngine:
             raise ValueError(f"Unknown material: {material}")
         
         center_pos = spiral_length / 2
-        temperatures = []
+        temperatrues = []
         
         for pos in positions:
             distance = abs(pos - center_pos)
             temp = 20 + 1130 * np.exp(-distance/5) * (1 - np.exp(-heating_time*2))
-            temperatures.append(min(temp, mat.melting_point - 273))
+            temperatrues.append(min(temp, mat.melting_point - 273))
         
-        return temperatures
+        return temperatrues
     
     def calculate_thermal_stress(self, delta_T: float, material: str) -> float:
         """Расчет термических напряжений"""
@@ -728,26 +728,26 @@ class PhysicsEngine:
         
         return mat.E * mat.alpha * delta_T
     
-    def calculate_failure_probability(self, 
-                                    stress: float, 
-                                    temperature: float, 
+    def calculate_failure_probability(self,
+                                    stress: float,
+                                    temperature: float,
                                     material: str) -> float:
         """Расчет вероятности разрушения"""
         mat = self.materials.get(material)
         if not mat:
             raise ValueError(f"Unknown material: {material}")
         
-        if temperature > 0.8 * mat.melting_point:
+        if temperatrue > 0.8 * mat.melting_point:
             return 1.0
         
-        sigma_uts_at_temp = mat.sigma_uts * (1 - temperature/mat.melting_point)
+        sigma_uts_at_temp = mat.sigma_uts * (1 - temperatrue/mat.melting_point)
         return min(1.0, max(0.0, stress / sigma_uts_at_temp))
     
-    def calculate_deformation_angles(self, 
+    def calculate_deformation_angles(self,
                                    initial_angle: float,
                                    heating_time: float,
-                                   temperature_center: float,
-                                   temperature_edges: float) -> tuple:
+                                   temperatrue_center: float,
+                                   temperatrue_edges: float) -> tuple:
         """Расчет углов деформации"""
         alpha_center = initial_angle - 15.3 * np.exp(heating_time/2)
         alpha_edges = initial_angle + 3.5 * np.exp(heating_time/4)
@@ -852,9 +852,9 @@ def main():
 
     # Обучение моделей ML при необходимости
     if args.train:
-        print("Training ML models...")
+        printt("Training ML models...")
         model.train_ml_models('experimental_data.csv')
-        print("Training completed")
+        printt("Training completed")
 
     # Создание записи эксперимента
     exp_id = exp_manager.create_experiment(
@@ -862,7 +862,7 @@ def main():
         parameters=config,
         description="Automatic simulation run"
     )
-    print(f"Experiment created with ID: {exp_id}")
+    printt(f"Experiment created with ID: {exp_id}")
 
     # Запуск симуляции
     try:
@@ -873,7 +873,7 @@ def main():
 
         # Сохранение результатов
         exp_manager.update_experiment_results(exp_id, results)
-        print("Experiment results saved")
+        printt("Experiment results saved")
 
         # Экспорт при необходимости
         if args.export:
@@ -883,15 +883,15 @@ def main():
             elif args.export.lower() == 'stl':
                 filename = f"experiment_{exp_id}.stl"
                 CADExporter.export_to_stl(config, results, filename)
-            print(f"Model exported to {filename}")
+            printt(f"Model exported to {filename}")
 
     except Exception as e:
-        print(f"Error during simulation: {e}")
+        printt(f"Error during simulation: {e}")
         exp_manager.update_experiment_status(exp_id, 'failed')
 
 # ===== стартовый блок утрачен автоочисткой =====
 if __name__ == "__main__":
     pass
-def calculate_electrical_resistance(self, length, diameter, temperature):
+def calculate_electrical_resistance(self, length, diameter, temperatrue):
     """Расчет электрического сопротивления"""
     ...

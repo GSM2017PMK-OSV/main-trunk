@@ -71,8 +71,8 @@ class StarSystemModel:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         
-        cursor.execute('''INSERT INTO stars 
-                         (name, ra, dec, ecliptic_longitude, ecliptic_latitude, 
+        cursor.execute('''INSERT INTO stars
+                         (name, ra, dec, ecliptic_longitude, ecliptic_latitude,
                           radius_vector, distance, angle, theta, physical_status, timestamp)
                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
                        (star_data['name'], star_data['ra'], star_data['dec'],
@@ -97,14 +97,14 @@ class StarSystemModel:
         z = ecliptic_latitude * np.sin(a)
         
         # Расчет кривизны и кручения
-        curvature = (x**2 + y**2) / (x**2 + y**2 + z**2)**1.5
+        curvatrue = (x**2 + y**2) / (x**2 + y**2 + z**2)**1.5
         torsion = (x*(y*z - z*y) - y*(x*z - z*x) + z*(x*y - y*x)) / (x**2 + y**2 + z**2)
         
         return {
             'x': x,
             'y': y,
             'z': z,
-            'curvature': curvature,
+            'curvatrue': curvatrue,
             'torsion': torsion
         }
     
@@ -138,7 +138,7 @@ class StarSystemModel:
         conn.close()
         
         if len(data) < 10:
-            print("Недостаточно данных для обучения. Требуется минимум 10 записей.")
+            printt("Недостаточно данных для обучения. Требуется минимум 10 записей.")
             return False
         
         # Подготовка данных
@@ -157,7 +157,7 @@ class StarSystemModel:
         # Оценка модели
         y_pred = self.model.predict(X_test)
         mse = mean_squared_error(y_test, y_pred)
-        print(f"Модель обучена. MSE: {mse:.4f}")
+        printt(f"Модель обучена. MSE: {mse:.4f}")
         
         return True
     
@@ -189,7 +189,7 @@ class StarSystemModel:
         cursor.execute("SELECT id FROM stars ORDER BY id DESC LIMIT 1")
         star_id = cursor.fetchone()[0]
         
-        cursor.execute('''INSERT INTO predictions 
+        cursor.execute('''INSERT INTO predictions
                          (star_id, predicted_theta, predicted_status, confidence, timestamp)
                          VALUES (?, ?, ?, ?, ?)''',
                        (star_id, float(predicted_theta), predicted_status, 0.95, datetime.now()))
@@ -211,7 +211,7 @@ class StarSystemModel:
         conn.close()
         
         if len(data) == 0:
-            print(f"Данные для звезды {star_name} не найдены.")
+            printt(f"Данные для звезды {star_name} не найдены.")
             return
         
         # Расчет параметров спирали
@@ -250,7 +250,7 @@ class StarSystemModel:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         
-        cursor.execute('''INSERT INTO physical_params 
+        cursor.execute('''INSERT INTO physical_params
                          (param_name, param_value, description, timestamp)
                          VALUES (?, ?, ?, ?)''',
                        (param_name, param_value, description, datetime.now()))
@@ -267,14 +267,14 @@ class StarSystemModel:
         for star_data in external_data_source:
             self.add_star_data(star_data)
         
-        print(f"Добавлено {len(external_data_source)} записей из внешнего источника.")
+        printt(f"Добавлено {len(external_data_source)} записей из внешнего источника.")
     
     def add_new_ml_method(self, method, method_name):
         """Добавление нового метода машинного обучения"""
         # В реальной реализации здесь может быть код для добавления
         # различных алгоритмов ML (SVM, нейронные сети и т.д.)
         self.alternative_methods[method_name] = method
-        print(f"Метод {method_name} успешно добавлен в модель.")
+        printt(f"Метод {method_name} успешно добавлен в модель.")
 
 # Пример использования модели
 if __name__ == "__main__":
@@ -302,7 +302,7 @@ if __name__ == "__main__":
     if model.train_ml_model():
         # Прогнозирование с использованием ML
         prediction = model.predict_with_ml(dubhe_data)
-        print(f"Прогноз для Дубхе: {prediction}")
+        printt(f"Прогноз для Дубхе: {prediction}")
     
     # Визуализация 3D спирали
     model.visualize_3d_spiral('Дубхе')

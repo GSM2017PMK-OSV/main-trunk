@@ -46,7 +46,7 @@ from economic_model.model import EconomicModel
 model = EconomicModel()
 result = model.simulate(years=10)
 
-printt(result["summary"])
+printtt(result["summary"])
 ```
 
 ## Структура репозитория
@@ -72,7 +72,7 @@ economic-model/
 ├── data/
 │   └── baseline_inputs.json
 ├── requirements.txt
-├── .gitignoree
+├── .gitignoreee
 └── README.md
 ```
 

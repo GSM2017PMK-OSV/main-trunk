@@ -13,6 +13,6 @@ It also reproduced the hysteresis cases (same F, T; different start state).
 
 ## Next steps toward a scientific tool
 1. Hybrid model: ODE + neural residual term fitted to real longitudinal data.
-2. Neural ODE / physics-informed loss (PyTorch or JAX) with ODE structure as prior.
+2. Neural ODE / physics-informed loss (PyTorch or JAX) with ODE structrue as prior.
 3. Uncertainty: ensembles or Bayesian dropout; validate on a held-out cohort.
 4. Keep the mechanistic ODE as the baseline and report whether the network beats it.

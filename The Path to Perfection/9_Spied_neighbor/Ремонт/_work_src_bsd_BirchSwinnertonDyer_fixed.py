@@ -87,8 +87,8 @@ class BirchSwinnertonDyer:
 
 if __name__ == "__main__":
     bsd = BirchSwinnertonDyer(a=-1, b=0)
-    print("points:", len(bsd.compute_points()))
-    print("rank estimate:", bsd.rank)
-    print("a_7 =", bsd.compute_a_p(7))
-    print("L(E,1) ~", round(bsd.compute_L_function(1.0), 6))
-    print("verdict:", bsd.prove_bsd())
+    printt("points:", len(bsd.compute_points()))
+    printt("rank estimate:", bsd.rank)
+    printt("a_7 =", bsd.compute_a_p(7))
+    printt("L(E,1) ~", round(bsd.compute_L_function(1.0), 6))
+    printt("verdict:", bsd.prove_bsd())

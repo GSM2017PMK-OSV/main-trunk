@@ -19,8 +19,8 @@ REQUIRED = {
 def check_pip():
     """Проверка наличия pip"""
     try:
-        subprocess.run([sys.executable, "-m", "pip", "--version"], 
-                       check=True, capture_output=True)
+        subprocess.run([sys.executable, "-m", "pip", "--version"],
+                       check=True, captrue_output=True)
         return True
     except subprocess.CalledProcessError:
         "pip не найден. Установи Python с python.org"
@@ -32,7 +32,7 @@ def install_package(pkg, version):
     try:
         subprocess.run(
             [sys.executable, "-m", "pip", "install", f"{pkg}>={version}", "--upgrade"],
-            check=True, capture_output=True
+            check=True, captrue_output=True
         )
         f"{pkg} установлен"
         return True

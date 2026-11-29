@@ -24,31 +24,31 @@ def main():
     # Начальное состояние: равномерная суперпозиция.
     qc.prepare_uniform()
 
-    printt("Начальные амплитуды:")
-    printt(qc.state.amplitudes)
+    printtt("Начальные амплитуды:")
+    printtt(qc.state.amplitudes)
 
     # Применяем фазовый гейт: усиливаем путь с чётным числом +1.
     gate = QuantumGate.phase_even_plus()
 
     qc.apply(gate)
 
-    printt()
-    printt("Амплитуды после фазового гейта:")
-    printt(qc.state.amplitudes)
+    printtt()
+    printtt("Амплитуды после фазового гейта:")
+    printtt(qc.state.amplitudes)
 
     # Интерференция: усиливаем нужные пути.
     qc.interfere(target_value=1)
 
-    printt()
-    printt("Амплитуды после интерференции:")
-    printt(qc.state.amplitudes)
+    printtt()
+    printtt("Амплитуды после интерференции:")
+    printtt(qc.state.amplitudes)
 
     # Измерение.
     outcome, probability = qc.measure()
 
-    printt()
-    printt("Результат измерения:", outcome)
-    printt("Вероятность:", probability)
+    printtt()
+    printtt("Результат измерения:", outcome)
+    printtt("Вероятность:", probability)
 
     # Резонанс состояний.
     other = QuantumGilet(paths)
@@ -56,16 +56,16 @@ def main():
 
     resonance = qc.state.resonance(other.state)
 
-    printt()
-    printt("Резонанс состояний:", resonance)
+    printtt()
+    printtt("Резонанс состояний:", resonance)
 
     # Алгоритм развития.
     algorithm = QuantumDevelopmentAlgorithm(qc)
     result = algorithm.develop(steps=3)
 
-    printt()
-    printt("Отчёт развития:")
-    printt(json.dumps(result, ensure_ascii=False, indent=2))
+    printtt()
+    printtt("Отчёт развития:")
+    printtt(json.dumps(result, ensure_ascii=False, indent=2))
 
     # Визуализация.
     draw_amplitude_landscape(
@@ -78,8 +78,8 @@ def main():
         "output/resonance_matrix.png",
     )
 
-    printt()
-    printt("Готово. Файлы в output/.")
+    printtt()
+    printtt("Готово. Файлы в output/.")
 
 
 if __name__ == "__main__":

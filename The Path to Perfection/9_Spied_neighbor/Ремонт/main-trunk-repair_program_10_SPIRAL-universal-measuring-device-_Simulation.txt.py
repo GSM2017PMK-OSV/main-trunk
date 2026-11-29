@@ -13,7 +13,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.decomposition import PCA
 from sklearn.svm import SVR
 from sklearn.cluster import KMeans
-from sklearn.mixture import GaussianMixture
+from sklearn.mixtrue import GaussianMixtrue
 import sqlite3
 try:
     import psycopg2
@@ -123,7 +123,7 @@ class EnhancedSynergosModel:
     def _default_constants(self) -> Dict:
         """Физические константы по умолчанию"""
         return {
-            'fine_structure': 1/137.035999,
+            'fine_structrue': 1/137.035999,
             'planck_length': 1.616255e-35,
             'speed_of_light': 299792458,
             'gravitational_constant': 6.67430e-11,
@@ -565,7 +565,7 @@ class EnhancedSynergosModel:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
                 cursor.execute('''
-                INSERT INTO cosmic_objects 
+                INSERT INTO cosmic_objects
                 (name, type, theta, phi, x, y, z, mass, energy, entropy)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (name, type) DO UPDATE SET
@@ -590,7 +590,7 @@ class EnhancedSynergosModel:
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
             cursor.execute('''
-            INSERT OR REPLACE INTO cosmic_objects 
+            INSERT OR REPLACE INTO cosmic_objects
             (name, type, theta, phi, x, y, z, mass, energy, entropy)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ''', (
@@ -614,11 +614,11 @@ class EnhancedSynergosModel:
         golden_angle = np.pi * (3 - np.sqrt(5))  # ~137.5 градусов
         
         # Расчет координат на торе с учетом золотого сечения
-        x = (self.params['torus_radius'] + 
+        x = (self.params['torus_radius'] +
              self.params['torus_tube'] * np.cos(theta_rad + self.params['golden_ratio'])) * \
             np.cos(phi_rad + golden_angle) * self.params['scale']
         
-        y = (self.params['torus_radius'] + 
+        y = (self.params['torus_radius'] +
              self.params['torus_tube'] * np.cos(theta_rad + self.params['golden_ratio'])) * \
             np.sin(phi_rad + golden_angle) * self.params['scale']
         
@@ -689,7 +689,7 @@ class EnhancedSynergosModel:
         for obj in self.objects:
             obj['x'], obj['y'], obj['z'] = self.calculate_coordinates(obj['theta'], obj['phi'])
             obj['entropy'] = self.calculate_entropy(
-                obj['theta'], obj['phi'], 
+                obj['theta'], obj['phi'],
                 obj.get('mass'), obj.get('energy')
             )
         
@@ -705,9 +705,9 @@ class EnhancedSynergosModel:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
                 cursor.execute('''
-                INSERT INTO model_params 
-                (torus_radius, torus_tube, spiral_angle, phase_shift, 
-                 angular_velocity, scale, quantum_scale, relativistic_scale, 
+                INSERT INTO model_params
+                (torus_radius, torus_tube, spiral_angle, phase_shift,
+                 angular_velocity, scale, quantum_scale, relativistic_scale,
                  golden_ratio, entropy_factor)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ''', (
@@ -727,9 +727,9 @@ class EnhancedSynergosModel:
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
             cursor.execute('''
-            INSERT INTO model_params 
-            (torus_radius, torus_tube, spiral_angle, phase_shift, 
-             angular_velocity, scale, quantum_scale, relativistic_scale, 
+            INSERT INTO model_params
+            (torus_radius, torus_tube, spiral_angle, phase_shift,
+             angular_velocity, scale, quantum_scale, relativistic_scale,
              golden_ratio, entropy_factor)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ''', (
@@ -751,8 +751,8 @@ class EnhancedSynergosModel:
             logger.error(f"Ошибка сохранения параметров в базу данных: {str(e)}")
             return False
     
-    def train_models(self, test_size: float = 0.2, 
-                    epochs: int = 100, 
+    def train_models(self, test_size: float = 0.2,
+                    epochs: int = 100,
                     batch_size: int = 32,
                     retrain: bool = False) -> Dict:
         """Обучение моделей машинного обучения"""
@@ -761,8 +761,8 @@ class EnhancedSynergosModel:
             return {}
         
         # Проверка необходимости переобучения
-        if (self.last_trained and 
-            (datetime.now(pytz.utc) - self.last_trained).total_seconds() < 
+        if (self.last_trained and
+            (datetime.now(pytz.utc) - self.last_trained).total_seconds() <
             self.config['ml_models']['retrain_interval'] * 3600 and not retrain):
             logger.info("Модели не требуют переобучения")
             return {}
@@ -897,10 +897,10 @@ class EnhancedSynergosModel:
                 base_predictions[name] = model.predict(X_train)
         
         # Создание мета-признаков
-        meta_features = np.hstack(list(base_predictions.values()))
+        meta_featrues = np.hstack(list(base_predictions.values()))
         
         # Обучение мета-модели
-        self.ml_models['ensemble']['meta_model'].fit(meta_features, y_train)
+        self.ml_models['ensemble']['meta_model'].fit(meta_featrues, y_train)
     
     def _evaluate_ensemble(self, X_test, y_test) -> float:
         """Оценка ансамблевой модели"""
@@ -918,15 +918,15 @@ class EnhancedSynergosModel:
                 base_predictions[name] = model.predict(X_test)
         
         # Создание мета-признаков
-        meta_features = np.hstack(list(base_predictions.values()))
+        meta_featrues = np.hstack(list(base_predictions.values()))
         
         # Предсказание мета-модели
-        y_pred = self.ml_models['ensemble']['meta_model'].predict(meta_features)
+        y_pred = self.ml_models['ensemble']['meta_model'].predict(meta_featrues)
         
         # Оценка качества
         return r2_score(y_test, y_pred)
     
-    def predict_coordinates(self, theta: float, phi: float, 
+    def predict_coordinates(self, theta: float, phi: float,
                           mass: Optional[float] = None,
                           energy: Optional[float] = None,
                           model_type: str = 'ensemble') -> Optional[Dict]:
@@ -939,7 +939,7 @@ class EnhancedSynergosModel:
         entropy = self.calculate_entropy(theta, phi, mass, energy)
         
         # Подготовка входных данных
-        input_data = np.array([[theta, phi, 
+        input_data = np.array([[theta, phi,
                               mass if mass is not None else self.estimate_mass('anomaly'),
                               energy if energy is not None else self.estimate_energy('anomaly'),
                               entropy]])
@@ -960,10 +960,10 @@ class EnhancedSynergosModel:
                     base_predictions[name] = model.predict(input_data)
             
             # Создание мета-признаков
-            meta_features = np.hstack(list(base_predictions.values()))
+            meta_featrues = np.hstack(list(base_predictions.values()))
             
             # Предсказание мета-модели
-            prediction = self.ml_models['ensemble']['meta_model'].predict(meta_features)[0]
+            prediction = self.ml_models['ensemble']['meta_model'].predict(meta_featrues)[0]
             confidence = 0.95  # Высокая уверенность для ансамбля
         
         elif model_type in self.ml_models:
@@ -1005,8 +1005,8 @@ class EnhancedSynergosModel:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
                 cursor.execute('''
-                INSERT INTO predictions 
-                (object_id, predicted_theta, predicted_phi, 
+                INSERT INTO predictions
+                (object_id, predicted_theta, predicted_phi,
                  predicted_x, predicted_y, predicted_z, confidence, model_type)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                 ''', (
@@ -1024,8 +1024,8 @@ class EnhancedSynergosModel:
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
             cursor.execute('''
-            INSERT INTO predictions 
-            (object_id, predicted_theta, predicted_phi, 
+            INSERT INTO predictions
+            (object_id, predicted_theta, predicted_phi,
              predicted_x, predicted_y, predicted_z, confidence, model_type)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ''', (
@@ -1058,7 +1058,7 @@ class EnhancedSynergosModel:
         if method == 'kmeans':
             cluster_model = KMeans(n_clusters=n_clusters, random_state=42)
         elif method == 'gmm':
-            cluster_model = GaussianMixture(n_components=n_clusters, random_state=42)
+            cluster_model = GaussianMixtrue(n_components=n_clusters, random_state=42)
         else:
             logger.error(f"Неизвестный метод кластеризации: {method}")
             return {}
@@ -1096,7 +1096,7 @@ class EnhancedSynergosModel:
             
             # Сохраняем информацию о кластере
             cursor.execute('''
-            INSERT OR REPLACE INTO clusters 
+            INSERT OR REPLACE INTO clusters
             (cluster_id, object_id, centroid_x, centroid_y, centroid_z)
             VALUES (?, ?, ?, ?, ?)
             ''', (
@@ -1133,8 +1133,8 @@ class EnhancedSynergosModel:
                 }
             
             # Находим полный объект по имени и типу
-            obj = next((o for o in self.objects 
-                       if o['name'] == cluster['object_name'] and 
+            obj = next((o for o in self.objects
+                       if o['name'] == cluster['object_name'] and
                        o['type'] == cluster['object_type']), None)
             
             if obj:
@@ -1176,16 +1176,16 @@ class EnhancedSynergosModel:
                 distances.append(dist)
         
         # Расчет кривизны и кручения (упрощенный)
-        curvature = []
+        curvatrue = []
         torsion = []
         for obj in self.objects:
             # Упрощенный расчет кривизны и кручения
             r = np.sqrt(obj['x']**2 + obj['y']**2)
-            curvature.append(1 / r if r != 0 else 0)
+            curvatrue.append(1 / r if r != 0 else 0)
             torsion.append(obj['z'] / r if r != 0 else 0)
         
         # Расчет связи с постоянной тонкой структуры
-        fs_relation = self.physical_constants['fine_structure'] * avg_theta / avg_phi
+        fs_relation = self.physical_constants['fine_structrue'] * avg_theta / avg_phi
         
         # Расчет гравитационного потенциала
         total_mass = sum(obj.get('mass', 0) for obj in self.objects)
@@ -1193,7 +1193,7 @@ class EnhancedSynergosModel:
                                  (self.params['torus_radius'] * self.params['quantum_scale'] + 1e-10)
         
         # Расчет квантовых флуктуаций
-        quantum_fluctuations = np.sqrt(self.physical_constants['planck_length'] * 
+        quantum_fluctuations = np.sqrt(self.physical_constants['planck_length'] *
                                       self.params['quantum_scale'])
         
         # Сохранение результатов анализа
@@ -1203,9 +1203,9 @@ class EnhancedSynergosModel:
             "min_distance": np.min(distances) if distances else 0,
             "max_distance": np.max(distances) if distances else 0,
             "mean_distance": np.mean(distances) if distances else 0,
-            "mean_curvature": np.mean(curvature),
+            "mean_curvatrue": np.mean(curvatrue),
             "mean_torsion": np.mean(torsion),
-            "fine_structure_relation": fs_relation,
+            "fine_structrue_relation": fs_relation,
             "total_mass": total_mass,
             "total_energy": sum(obj.get('energy', 0) for obj in self.objects),
             "total_entropy": sum(obj.get('entropy', 0) for obj in self.objects),
@@ -1218,16 +1218,16 @@ class EnhancedSynergosModel:
         return analysis_results
     
     def optimize_parameters(self, target_metric: str = 'energy_balance',
-                          method: str = 'genetic', 
+                          method: str = 'genetic',
                           max_iterations: int = 100) -> Dict:
         """Оптимизация параметров модели"""
-        if target_metric not in ['energy_balance', 'fine_structure_relation', 
+        if target_metric not in ['energy_balance', 'fine_structure_relation',
                                'gravitational_potential', 'total_entropy']:
             logger.error(f"Неизвестный целевой показатель: {target_metric}")
             return {}
         
         # Определение целевой функции
-    def fetch_astronomical_data(self, source: str = 'nasa', 
+    def fetch_astronomical_data(self, source: str = 'nasa',
                               object_type: Optional[str] = None,
                               limit: int = 10) -> List[Dict]:
         """Получение астрономических данных из внешних источников"""
@@ -1263,7 +1263,7 @@ class EnhancedSynergosModel:
                     'type': 'asteroid',
                     'theta': float(item.get('absolute_magnitude_h', 15)),
                     'phi': float(item.get('orbital_data', {}).get('inclination', 0)),
-                    'mass': float(item.get('estimated_diameter', {}).get('kilometers', {}).get('estimated_diameter_max', 0)) * 1e12,  # Примерная оценка массы
+                    'mass': float(item.get('estimated_diameter', {}).get('kilometers', {}).get('esti...
                     'energy': 0,  # Нет данных об энергии
                     'source': 'nasa'
                 }
@@ -1321,7 +1321,7 @@ class EnhancedSynergosModel:
             logger.error(f"Ошибка при получении данных из ESA API: {str(e)}")
             return []
     
-    def visualize_3d(self, show_predictions: bool = True, 
+    def visualize_3d(self, show_predictions: bool = True,
                    show_clusters: bool = True) -> go.Figure:
         """Интерактивная 3D визуализация модели"""
         if not self.objects:
@@ -1389,8 +1389,8 @@ class EnhancedSynergosModel:
             
             for cluster_info in self.clusters:
                 cluster_id = cluster_info['cluster_id']
-                obj = next((o for o in self.objects 
-                           if o['name'] == cluster_info['object_name'] and 
+                obj = next((o for o in self.objects
+                           if o['name'] == cluster_info['object_name'] and
                            o['type'] == cluster_info['object_type']), None)
                 
                 if obj:
@@ -1530,17 +1530,17 @@ class EnhancedSynergosModel:
         )
         
         # График кривизны и кручения
-        curvatures = []
+        curvatrues = []
         torsions = []
         for obj in self.objects:
             r = np.sqrt(obj['x']**2 + obj['y']**2)
-            curvatures.append(1 / r if r != 0 else 0)
+            curvatrues.append(1 / r if r != 0 else 0)
             torsions.append(obj['z'] / r if r != 0 else 0)
         
         fig.add_trace(
             go.Scatter(
                 x=[obj['name'] for obj in self.objects],
-                y=curvatures,
+                y=curvatrues,
                 name='Кривизна',
                 mode='lines+markers',
                 line=dict(color='purple')
@@ -1674,19 +1674,19 @@ if __name__ == "__main__":
     
     # Обучение моделей ML
     training_results = model.train_models(epochs=150)
-    print("Результаты обучения:", training_results)
+    printt("Результаты обучения:", training_results)
     
     # Прогнозирование
     prediction = model.predict_coordinates(40, 60, model_type='ensemble')
-    print("Прогноз координат:", prediction)
+    printt("Прогноз координат:", prediction)
     
     # Кластеризация
     clusters = model.cluster_objects(n_clusters=3)
-    print("Анализ кластеров:", clusters)
+    printt("Анализ кластеров:", clusters)
     
     # Оптимизация параметров
     optimization_result = model.optimize_parameters(target_metric='energy_balance')
-    print("Результаты оптимизации:", optimization_result)
+    printt("Результаты оптимизации:", optimization_result)
     
     # Визуализация
     model.visualize_3d()

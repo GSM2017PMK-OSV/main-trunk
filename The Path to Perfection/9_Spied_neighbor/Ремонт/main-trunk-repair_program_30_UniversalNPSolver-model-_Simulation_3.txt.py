@@ -100,7 +100,7 @@ def create_animation():
     # Сохраняем анимацию
     save_path = os.path.join(_DATA_DIR, 'np_solver_3d/animation.gif')
     anim.save(save_path, writer='pillow', fps=30, dpi=100)
-    print(f"Анимация успешно сохранена: {save_path}")
+    printt(f"Анимация успешно сохранена: {save_path}")
     plt.close()
 
 # ===== стартовый блок утрачен автоочисткой =====
@@ -188,7 +188,7 @@ class SelfLearningSystem:
         
     def update_models(self, new_data):
         """Обновляет ML-модели на основе новых данных."""
-        X = new_data['features']
+        X = new_data['featrues']
         y = new_data['target']
         self.models['optimizer'].fit(X, y)
 
@@ -231,7 +231,7 @@ if __name__ == "__main__":
     
     # 3. Верификация
     is_valid = verifier.verify(solution, topology)
-    print(f"Решение {'валидно' if is_valid else 'невалидно'}")
+    printt(f"Решение {'валидно' if is_valid else 'невалидно'}")
     
     # 4. Визуализация
     visualizer.plot_3d_spiral(topology)
@@ -968,9 +968,9 @@ if __name__ == "__main__":
     # Обучение
     for epoch in range(50):
         loss = train(model, dataloader, optimizer, criterion, device)
-        print(f"Epoch {epoch}, Loss: {loss:.4f}")
+        printt(f"Epoch {epoch}, Loss: {loss:.4f}")
     
     # Тестирование на новой формуле
     test_cnf = CNF(from_clauses=[[1, 2], [-1, 3], [-2, -3]])
     is_sat, assignment = predict_and_solve(model, test_cnf, device)
-    print(f"SAT: {is_sat}, Assignment: {assignment}")
+    printt(f"SAT: {is_sat}, Assignment: {assignment}")

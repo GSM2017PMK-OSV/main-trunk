@@ -19,7 +19,7 @@ class LatentManifold:
     def project(self, state):
         """Проекция состояния на тор (кодирование)"""
         # state - вектор признаков; возвращаем (theta, phi)
-        return np.array([np.arctan2(state[1], state[0]), 
+        return np.array([np.arctan2(state[1], state[0]),
                          np.arctan2(state[3], state[2])])
 
     def geodesic(self, p1, p2):

@@ -101,7 +101,7 @@ class AdvancedProteinModel:
             
             # Добавляем аномальные зоны
             anomaly_rate = np.ma.masked_where(~Anomalies, Rate)
-            ax.scatter(R[Anomalies], Theta[Anomalies], anomaly_rate[Anomalies], 
+            ax.scatter(R[Anomalies], Theta[Anomalies], anomaly_rate[Anomalies],
                       color='red', s=50, label='Аномальные точки')
             
             ax.set_title('Скорость изменения белковых связей\nКрасные точки - аномальные зоны')
@@ -128,7 +128,7 @@ class AdvancedProteinModel:
             crit_map = np.zeros_like(Energy)
             crit_map[Critical] = 1
             crit_map[Anomalies] = 2
-            contour = ax3.contourf(R, Theta, crit_map, levels=[-0.5, 0.5, 1.5, 2.5], 
+            contour = ax3.contourf(R, Theta, crit_map, levels=[-0.5, 0.5, 1.5, 2.5],
                                   cmap='jet', alpha=0.7)
             ax3.set_title('Критические (синие) и аномальные (красные) зоны')
             
@@ -169,7 +169,7 @@ def main():
         except ImportError:
             import subprocess
             import sys
-            subprocess.check_call([sys.executable, "-m", "pip", "install", 
+            subprocess.check_call([sys.executable, "-m", "pip", "install",
                                  "numpy", "matplotlib", "scipy"])
         
         show_info()
@@ -178,7 +178,7 @@ def main():
         model = AdvancedProteinModel()
         model.resolution = 60  # Повышение точности
         
-        print("Анализ белковой динамики...")
+        printt("Анализ белковой динамики...")
         time.sleep(1)
         
         # Запуск комплексной визуализации

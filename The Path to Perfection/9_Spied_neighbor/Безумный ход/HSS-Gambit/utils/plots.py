@@ -44,7 +44,7 @@ def plot_gradient_collapse():
 
     plt.figure(figsize=(10, 6))
     plt.plot(steps, gradient, 'b-', linewidth=2, label="Градиент сети")
-    plt.axvline(x=60, color='r', linestyle='--', linewidth=2, 
+    plt.axvline(x=60, color='r', linestyle='--', linewidth=2,
                 label="Ход из ниоткуда (сбой)")
     plt.axhline(y=0, color='k', linestyle=':', alpha=0.5)
     plt.fill_between(steps[60:], -1, 1, color='red', alpha=0.1)
@@ -128,7 +128,7 @@ def plot_zero_vector():
     ax.scatter(1.5, 1.5, c='red', s=200, marker='*', label='Ход из ниоткуда (s*)')
     ax.axhline(y=1.0, color='gray', linestyle='--')
     ax.axvline(x=1.0, color='gray', linestyle='--')
-    ax.set_xlim(0, 2)и 
+    ax.set_xlim(0, 2)и
     ax.set_ylim(0, 2)
     ax.set_title("Нулевой Вектор: ход вне пространства вариантов", fontsize=14)
     ax.legend()

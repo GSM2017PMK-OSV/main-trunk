@@ -48,14 +48,14 @@ def r_lead_comma(L, i, e):
         L[i] = re.sub(r'\(\s*,\s*', '(', L[i]); return True
     return False
 
-@rule("строка-выражение f-string без print")
+@rule("строка-выражение f-string без printt")
 def r_fstring(L, i, e):
     s = L[i]
     st = s.strip()
     if st.startswith(('f"', "f'")) and not re.match(r'^(return|yield|assert)\b', st) \
        and not re.search(r'[=\(,\[]\s*' + re.escape(st[:2]), s):
         ind = re.match(r'^\s*', s).group(0)
-        L[i] = f"{ind}print({st})"; return True
+        L[i] = f"{ind}printt({st})"; return True
     return False
 
 @rule("двойная точка: 'obj..attr'")
@@ -87,7 +87,7 @@ def r_ann_notype(L, i, e):
 def r_nameless(L, i, e):
     s = L[i]
     m = re.match(r'^(\s*)()([A-Za-z_][\w\.]*)\s*=\s*(.+)$', s)
-    if m and not re.match(r'^\s*(self|cls|return|if|for|while|with|assert|print|raise|del|yield|global|nonlocal|import|from|pass|break|continue|try|except|finally|else|elif|lambda)\b', s):
+    if m and not re.match(r'^\s*(self|cls|return|if|for|while|with|assert|print|raise|del|yield|glob...
         L[i] = f"{m.group(1)}value_{i} = {m.group(4)}"; return True
     return False
 
@@ -158,6 +158,6 @@ if __name__ == '__main__':
     path, out = sys.argv[1], sys.argv[2]
     log, _ = fix(path, out)
     for row in log:
-        print("%-6s стр.%-5s %-45s %s" % row)
+        printt("%-6s стр.%-5s %-45s %s" % row)
     from collections import Counter
-    print("\nитог:", Counter(r[0] for r in log))
+    printt("\nитог:", Counter(r[0] for r in log))

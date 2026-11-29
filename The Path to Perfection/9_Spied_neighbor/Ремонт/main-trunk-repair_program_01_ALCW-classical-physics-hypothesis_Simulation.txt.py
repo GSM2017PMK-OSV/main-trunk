@@ -115,7 +115,7 @@ class _MissingDependency:
         return '<missing %s from %s>' % (self._name, self._pkg)
 
 
-warnings.filterwarnings('ignore')
+warnings.filterwarnings('ignoree')
 
 class ModelType(Enum):
     """Типы доступных ML моделей"""
@@ -213,8 +213,8 @@ class PhysicsModel:
         
         # Вычисляемые параметры
         self.all_critical_points = sorted(
-            self.critical_points['quantum'] + 
-            self.critical_points['classical'] + 
+            self.critical_points['quantum'] +
+            self.critical_points['classical'] +
             self.critical_points['cosmic']
         )
     
@@ -247,7 +247,7 @@ class PhysicsModel:
                       train_date DATETIME,
                       performance_metrics TEXT,
                       model_params TEXT,
-                      feature_importance TEXT,
+                      featrue_importance TEXT,
                       model_blob BLOB)''')
         
         # Таблица для экспериментальных данных
@@ -258,7 +258,7 @@ class PhysicsModel:
                       theta_val REAL,
                       chi_val REAL,
                       energy REAL,
-                      temperature REAL,
+                      temperatrue REAL,
                       pressure REAL,
                       timestamp DATETIME,
                       metadata TEXT)''')
@@ -296,11 +296,11 @@ class PhysicsModel:
         
         if isinstance(lambda_val, (np.ndarray, list, pd.Series)):
             return np.piecewise(lambda_val,
-                              [lambda_val < 7, 
+                              [lambda_val < 7,
                                (lambda_val >= 7) & (lambda_val < lambda_c),
                                (lambda_val >= lambda_c) & (lambda_val < 20),
                                lambda_val >= 20],
-                              [theta_max, 
+                              [theta_max,
                                lambda x: theta_max - 101.17*(x-7),
                                lambda x: 180 + 31*np.exp(-decay_rate*(x-lambda_c)),
                                lambda x: theta_min + 174*np.exp(-self.model_params['beta']*(x-20))])
@@ -356,7 +356,7 @@ class PhysicsModel:
         
         return np.array([dtheta_dt, dchi_dt])
     
-    def simulate_dynamics(self, lambda_range: Tuple[float, float] = (0.1, 50), 
+    def simulate_dynamics(self, lambda_range: Tuple[float, float] = (0.1, 50),
                          n_points: int = 100) -> Dict[str, np.ndarray]:
         """Симуляция динамики системы при изменении λ
         
@@ -368,7 +368,7 @@ class PhysicsModel:
             Dict[str, np.ndarray]: Результаты симуляции
         """
         lambda_vals = np.linspace(lambda_range[0], lambda_range[1], n_points)
-        initial_conditions = [self.theta_function(lambda_vals[0]), 
+        initial_conditions = [self.theta_function(lambda_vals[0]),
                              self.chi_function(lambda_vals[0])]
         
         # Решение системы дифференциальных уравнений
@@ -425,7 +425,7 @@ class PhysicsModel:
             'theta': theta_vals,
             'chi': chi_vals,
             'energy': np.random.uniform(0.1, 1000, n_samples),
-            'temperature': np.random.uniform(0.1, 100, n_samples),
+            'temperatrue': np.random.uniform(0.1, 100, n_samples),
             'pressure': np.random.uniform(0.1, 1000, n_samples),
             'quantum_effect': np.where(lambda_vals < 1, 1, 0),
             'cosmic_effect': np.where(lambda_vals > 20, 1, 0)
@@ -433,9 +433,9 @@ class PhysicsModel:
         
         return data
     
-    def add_experimental_data(self, source: str, lambda_val: float, 
+    def add_experimental_data(self, source: str, lambda_val: float,
                             theta_val: float = None, chi_val: float = None,
-                            energy: float = None, temperature: float = None,
+                            energy: float = None, temperatrue: float = None,
                             pressure: float = None, metadata: Dict = None):
         """Добавление экспериментальных данных в базу
         
@@ -445,7 +445,7 @@ class PhysicsModel:
             theta_val (float, optional): Значение θ. Defaults to None.
             chi_val (float, optional): Значение χ. Defaults to None.
             energy (float, optional): Энергия. Defaults to None.
-            temperature (float, optional): Температура. Defaults to None.
+            temperatrue (float, optional): Температура. Defaults to None.
             pressure (float, optional): Давление. Defaults to None.
             metadata (Dict, optional): Дополнительные метаданные. Defaults to None.
         """
@@ -455,7 +455,7 @@ class PhysicsModel:
             'theta_val': theta_val,
             'chi_val': chi_val,
             'energy': energy,
-            'temperature': temperature,
+            'temperatrue': temperatrue,
             'pressure': pressure,
             'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
             'metadata': json.dumps(metadata) if metadata else None
@@ -463,7 +463,7 @@ class PhysicsModel:
         
         self.save_to_db('experimental_data', data)
     
-    def train_ml_model(self, model_type: ModelType, target: str = 'theta', 
+    def train_ml_model(self, model_type: ModelType, target: str = 'theta',
                       data: pd.DataFrame = None, param_grid: Dict = None) -> Dict:
         """Обучение ML модели для прогнозирования
         
@@ -484,7 +484,7 @@ class PhysicsModel:
         
         # Разделение данных
         X_train, X_test, y_train, y_test = train_test_split(
-            X, y, 
+            X, y,
             test_size=self.ml_settings['test_size'],
             random_state=self.ml_settings['random_state']
         )
@@ -525,7 +525,7 @@ class PhysicsModel:
             }
         elif model_type == ModelType.GAUSSIAN_PROCESS:
             kernel = ConstantKernel(1.0) * RBF(length_scale=1.0)
-            model = GaussianProcessRegressor(kernel=kernel, 
+            model = GaussianProcessRegressor(kernel=kernel,
                                            random_state=self.ml_settings['random_state'])
             default_params = {
                 'kernel': [RBF(), Matern()],
@@ -564,7 +564,7 @@ class PhysicsModel:
                 'best_params': grid_search.best_params_
             }),
             'model_params': json.dumps(grid_search.best_params_),
-            'feature_importance': json.dumps(
+            'featrue_importance': json.dumps(
                 self.get_feature_importance(best_model, X.columns) if hasattr(best_model, 'feature_importances_') else {}
             )
         }
@@ -583,20 +583,20 @@ class PhysicsModel:
         
         return model_info
     
-    def get_feature_importance(self, model, feature_names) -> Dict:
+    def get_featrue_importance(self, model, featrue_names) -> Dict:
         """Получение важности признаков
         
         Args:
             model: Обученная модель
-            feature_names: Имена признаков
+            featrue_names: Имена признаков
             
         Returns:
             Dict: Словарь с важностью признаков
         """
-        if hasattr(model, 'feature_importances_'):
-            return dict(zip(feature_names, model.feature_importances_))
+        if hasattr(model, 'featrue_importances_'):
+            return dict(zip(featrue_names, model.featrue_importances_))
         elif hasattr(model, 'coef_'):
-            return dict(zip(feature_names, model.coef_))
+            return dict(zip(featrue_names, model.coef_))
         else:
             return {}
     
@@ -616,7 +616,7 @@ class PhysicsModel:
         if additional_params is None:
             additional_params = {
                 'energy': 1.0,
-                'temperature': 1.0,
+                'temperatrue': 1.0,
                 'pressure': 1.0
             }
         
@@ -624,7 +624,7 @@ class PhysicsModel:
         input_data = pd.DataFrame({
             'lambda': [lambda_val],
             'energy': [additional_params.get('energy', 1.0)],
-            'temperature': [additional_params.get('temperature', 1.0)],
+            'temperatrue': [additional_params.get('temperatrue', 1.0)],
             'pressure': [additional_params.get('pressure', 1.0)],
             'quantum_effect': [1 if lambda_val < 1 else 0],
             'cosmic_effect': [1 if lambda_val > 20 else 0]
@@ -690,23 +690,23 @@ class PhysicsModel:
         if initial_guess is None:
             initial_guess = {
                 'energy': 1.0,
-                'temperature': 1.0,
+                'temperatrue': 1.0,
                 'pressure': 1.0
             }
         
         if bounds is None:
             bounds = {
                 'energy': (0.1, 1000),
-                'temperature': (0.1, 100),
+                'temperatrue': (0.1, 100),
                 'pressure': (0.1, 1000)
             }
         
         # Целевая функция
         def objective(params):
-            energy, temperature, pressure = params
+            energy, temperatrue, pressure = params
             additional_params = {
                 'energy': energy,
-                'temperature': temperature,
+                'temperatrue': temperatrue,
                 'pressure': pressure
             }
             
@@ -722,8 +722,8 @@ class PhysicsModel:
             return error
         
         # Преобразование границ и начального предположения
-        bounds_list = [bounds['energy'], bounds['temperature'], bounds['pressure']]
-        x0 = [initial_guess['energy'], initial_guess['temperature'], initial_guess['pressure']]
+        bounds_list = [bounds['energy'], bounds['temperatrue'], bounds['pressure']]
+        x0 = [initial_guess['energy'], initial_guess['temperatrue'], initial_guess['pressure']]
         
         # Оптимизация
         result = minimize(
@@ -736,7 +736,7 @@ class PhysicsModel:
         
         optimized_params = {
             'energy': result.x[0],
-            'temperature': result.x[1],
+            'temperatrue': result.x[1],
             'pressure': result.x[2]
         }
         
@@ -840,9 +840,9 @@ class PhysicsModel:
         # Критические линии
         for lc in [self.model_params['lambda_c'], 20]:
             theta_c = np.linspace(0, 2*np.pi, 50)
-            ax.plot(lc*np.cos(theta_c), lc*np.sin(theta_c), 
-                   np.ones(50)*self.theta_function(lc), 
-                   self.viz_settings['critical_point_color'] + '--', 
+            ax.plot(lc*np.cos(theta_c), lc*np.sin(theta_c),
+                   np.ones(50)*self.theta_function(lc),
+                   self.viz_settings['critical_point_color'] + '--',
                    linewidth=self.viz_settings['line_width'])
         
         ax.set_title('3D Модель фундаментальных взаимодействий', pad=20)
@@ -903,53 +903,53 @@ class PhysicsModel:
     
     def run_comprehensive_simulation(self):
         """Запуск комплексной симуляции модели"""
-        print("=== Комплексная симуляция физической модели ===")
+        printt("=== Комплексная симуляция физической модели ===")
         
         # 1. Генерация данных
-        print("\n1. Генерация данных для обучения...")
+        printt("\n1. Генерация данных для обучения...")
         data = self.generate_training_data()
         
         # 2. Обучение моделей
-        print("\n2. Обучение ML моделей...")
-        print("  - Обучение модели для θ...")
+        printt("\n2. Обучение ML моделей...")
+        printt("  - Обучение модели для θ...")
         self.train_ml_model(ModelType.RANDOM_FOREST, 'theta', data)
         self.train_ml_model(ModelType.NEURAL_NET, 'theta', data)
         
-        print("  - Обучение модели для χ...")
+        printt("  - Обучение модели для χ...")
         self.train_ml_model(ModelType.GAUSSIAN_PROCESS, 'chi', data)
         self.train_ml_model(ModelType.GRADIENT_BOOSTING, 'chi', data)
         
         # 3. Динамическая симуляция
-        print("\n3. Запуск динамической симуляции...")
+        printt("\n3. Запуск динамической симуляции...")
         self.simulate_dynamics()
         
         # 4. Примеры прогнозирования
-        print("\n4. Примеры прогнозирования:")
+        printt("\n4. Примеры прогнозирования:")
         test_points = [0.5, 1.0, 8.28, 15.0, 30.0]
         for l in test_points:
             theta_pred = self.predict(l, target='theta')
             chi_pred = self.predict(l, target='chi')
-            print(f"  λ={l:.2f}: θ_pred={theta_pred['predicted']:.2f} (теор.={theta_pred['theoretical']:.2f}), "
+            printt(f"  λ={l:.2f}: θ_pred={theta_pred['predicted']:.2f} (теор.={theta_pred['theoretical']:.2f}), "
                   f"χ_pred={chi_pred['predicted']:.4f} (теор.={chi_pred['theoretical']:.4f})")
         
         # 5. Оптимизация параметров
-        print("\n5. Пример оптимизации параметров:")
+        printt("\n5. Пример оптимизации параметров:")
         opt_result = self.optimize_parameters(
             target_lambda=10.0,
             target_theta=200.0,
             target_chi=0.7
         )
-        print(f"  Оптимизированные параметры: {opt_result['optimized_params']}")
-        print(f"  Конечная ошибка: {opt_result['final_error']:.4f}")
+        printt(f"  Оптимизированные параметры: {opt_result['optimized_params']}")
+        printt(f"  Конечная ошибка: {opt_result['final_error']:.4f}")
         
         # 6. Визуализация
-        print("\n6. Создание визуализаций...")
+        printt("\n6. Создание визуализаций...")
         self.visualize_2d_comparison()
         self.visualize_3d_surface()
         self.visualize_dynamic_evolution()
         
-        print("\n=== Симуляция успешно завершена ===")
-        print("Результаты сохранены на рабочем столе и в базе данных.")
+        printt("\n=== Симуляция успешно завершена ===")
+        printt("Результаты сохранены на рабочем столе и в базе данных.")
 
 # Запуск комплексной модели
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Alchemical patterns as structure  `[DUPLICATE]`
+# Alchemical patterns as structrue  `[DUPLICATE]`
 
 Metaphor only; no biological claims.
 
@@ -8,5 +8,5 @@ Metaphor only; no biological claims.
 | Nigredo | vicious loop (high I, C) |
 | Albedo | remove stressors, add fiber |
 | Rubedo | protective loop (SCFA, barrier, GLP-1) |
-| Coniunctio oppositorum | arousal/rest, inflammation/protection, storage/expenditure |
-| Tria prima | salt = structure, mercury = regulation, sulphur = routine |
+| Coniunctio oppositorum | arousal/rest, inflammation/protection, storage/expenditrue |
+| Tria prima | salt = structrue, mercury = regulation, sulphur = routine |

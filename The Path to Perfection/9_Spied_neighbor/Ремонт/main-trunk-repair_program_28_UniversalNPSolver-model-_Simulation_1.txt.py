@@ -246,7 +246,7 @@ class UniversalNPSolver:
         
         # Соединение точек решения
         for i in range(len(sol_x) - 1):
-            ax.plot([sol_x[i], sol_x[i+1]], [sol_y[i], sol_y[i+1]], [sol_z[i], sol_z[i+1]], 
+            ax.plot([sol_x[i], sol_x[i+1]], [sol_y[i], sol_y[i+1]], [sol_z[i], sol_z[i+1]],
                     'm--', linewidth=2)
         
         # Настройки визуализации
@@ -290,25 +290,25 @@ class UniversalNPSolver:
         """Переобучение ML моделей на новых данных"""
         # В реальной системе здесь было бы извлечение признаков и обучение
         # Для демо - просто логируем
-        print(f"Переобучение моделей на {len(solutions)} примерах...")
+        printt(f"Переобучение моделей на {len(solutions)} примерах...")
     
     def full_cycle(self, problem):
         """Полный цикл решения задачи"""
-        print(f"\n{'='*40}")
-        print(f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
-        print(f"{'='*40}")
+        printt(f"\n{'='*40}")
+        printt(f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
+        printt(f"{'='*40}")
         
         # Шаг 1: Геометрическое кодирование
         start_time = time.time()
         topology = self.geometric_encoder(problem)
         encode_time = time.time() - start_time
-        print(f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
+        printt(f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
         
         # Шаг 2: Физическое решение
         start_time = time.time()
         solution = self.physical_solver(topology)
         solve_time = time.time() - start_time
-        print(f"Физическое решение найдено за {solve_time:.4f} сек")
+        printt(f"Физическое решение найдено за {solve_time:.4f} сек")
         
         # Шаг 3: Верификация
         start_time = time.time()
@@ -316,12 +316,12 @@ class UniversalNPSolver:
         verify_time = time.time() - start_time
         
         if verification_passed:
-            print(f"Верификация пройдена успешно за {verify_time:.4f} сек")
+            printt(f"Верификация пройдена успешно за {verify_time:.4f} сек")
         else:
-            print(f"Верификация выявила ошибки за {verify_time:.4f} сек")
+            printt(f"Верификация выявила ошибки за {verify_time:.4f} сек")
             for point, data in report.items():
                 status = "ПРОЙДЕНА" if data['passed'] else "ОШИБКА"
-                print(f" - {point}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
+                printt(f" - {point}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
         
         # Шаг 4: Визуализация
         np_points = self.identify_np_points(topology, [])
@@ -353,13 +353,13 @@ if __name__ == "__main__":
         
         # Дополнительная аналитика
         if passed:
-            print("Решение верифицировано успешно!")
-            print("Оптимальные параметры:", solution)
+            printt("Решение верифицировано успешно!")
+            printt("Оптимальные параметры:", solution)
         else:
-            print("Решение требует дополнительной оптимизации")
+            printt("Решение требует дополнительной оптимизации")
         
-        print("\n" + "="*60 + "\n")
+        printt("\n" + "="*60 + "\n")
     
     # Финальное сохранение знаний
     solver.save_knowledge()
-    print("База знаний успешно сохранена")
+    printt("База знаний успешно сохранена")

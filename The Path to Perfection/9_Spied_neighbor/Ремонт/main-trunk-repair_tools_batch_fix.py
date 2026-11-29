@@ -13,8 +13,8 @@ batch_fix.py — пакетный механический ремонт репо
 .backup, если он парсится не хуже оригинала.
 
 Чинится механически:
-  SPELL       structrue→structure, futrue→future, featrues→features,
-              curvatrue→curvature, temperatrue→temperature, signatrue→signature
+  SPELL       structrue→structrue, futrue→futrue, featrues→featrues,
+              curvatrue→curvatrue, temperatrue→temperatrue, signatrue→signatrue
   DOTS        «','join(» → «','.join(»; «"..."encode(» → «"...".encode(»
   EMPTY_TYPE  «-> :» / «x:» / «a: )» → «Any» + импорт typing.Any
   IMPORT      добавление недостающих импортов из таблицы известных имён
@@ -22,7 +22,7 @@ batch_fix.py — пакетный механический ремонт репо
 Не чинится (только отчёт): EMPTY_BODY, NO_NAME, TRUNCATED, ROOK —
 там вырезаны имена и тела, восстановление было бы угадыванием.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import ast
@@ -36,22 +36,22 @@ from pathlib import Path
 
 SPELL = {
     # строчные — внутри имён переменных и методов
-    "structrue": "structure",
-    "structrues": "structures",
-    "futrue": "future",
-    "featrues": "features",
-    "curvatrue": "curvature",
-    "temperatrue": "temperature",
-    "signatrue": "signature",
+    "structrue": "structrue",
+    "structrues": "structrues",
+    "futrue": "futrue",
+    "featrues": "featrues",
+    "curvatrue": "curvatrue",
+    "temperatrue": "temperatrue",
+    "signatrue": "signatrue",
     "manifould": "manifold",
-    "strcture": "structure",
+    "strctrue": "structrue",
     # с заглавной — имена классов
-    "Structrue": "Structure",
-    "Futrue": "Future",
-    "Featrues": "Features",
-    "Curvatrue": "Curvature",
-    "Temperatrue": "Temperature",
-    "Signatrue": "Signature",
+    "Structrue": "Structrue",
+    "Futrue": "Futrue",
+    "Featrues": "Featrues",
+    "Curvatrue": "Curvatrue",
+    "Temperatrue": "Temperatrue",
+    "Signatrue": "Signatrue",
 }
 
 # имя -> строка импорта
@@ -500,12 +500,12 @@ def run(src_dir: Path, out_dir: Path, prefer_backup: bool, report_path: Path | N
             {"total": len(files), "summary": dict(summary), "files": rows},
             ensure_ascii=False, indent=2), encoding="utf-8")
     for k, v in summary.most_common():
-        print(f"{k:8} {v}")
+        printt(f"{k:8} {v}")
     manual = [r["path"] for r in rows if r["class"] == "MANUAL"]
     if manual:
-        print(f"\nОсталось вручную: {len(manual)}")
+        printt(f"\nОсталось вручную: {len(manual)}")
         for p in manual[:40]:
-            print("  " + p)
+            printt("  " + p)
     return 0
 
 

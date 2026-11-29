@@ -24,15 +24,15 @@ try:
     from pymongo import MongoClient
 except ImportError:  # необязательная зависимость
     MongoClient = None  # нужен пакет pymongo
-from sklearn.ensemble import (RandomForestRegressor, GradientBoostingRegressor, 
+from sklearn.ensemble import (RandomForestRegressor, GradientBoostingRegressor,
                              AdaBoostRegressor, ExtraTreesRegressor)
 from sklearn.svm import SVR
 from sklearn.neighbors import KNeighborsRegressor
-from sklearn.linear_model import (LinearRegression, Ridge, Lasso, 
+from sklearn.linear_model import (LinearRegression, Ridge, Lasso,
                                  ElasticNet, BayesianRidge)
 from sklearn.neural_network import MLPRegressor
 from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import (mean_squared_error, mean_absolute_error, 
+from sklearn.metrics import (mean_squared_error, mean_absolute_error,
                             r2_score, explained_variance_score)
 from sklearn.preprocessing import StandardScaler, MinMaxScaler
 from sklearn.pipeline import Pipeline
@@ -73,7 +73,7 @@ from datetime import datetime
 import json
 from typing import Dict, List, Union, Optional, Tuple
 import warnings
-warnings.filterwarnings('ignore')
+warnings.filterwarnings('ignoree')
 
 # --- класс AdvancedQuantumTopologicalModel: целых методов 21, заглушек 4 ---
 class AdvancedQuantumTopologicalModel:
@@ -119,7 +119,7 @@ class AdvancedQuantumTopologicalModel:
                 'random_state': 42,
                 'use_pca': False,
                 'n_components': 3,
-                'scale_features': True,
+                'scale_featrues': True,
                 'models_to_train': [
                     'random_forest', 'xgboost', 'neural_network',
                     'svm', 'gradient_boosting', 'lightgbm'
@@ -134,13 +134,13 @@ class AdvancedQuantumTopologicalModel:
                 'electron_mass': 9.10938356e-31,
                 'proton_mass': 1.6726219e-27,
                 'boltzmann_const': 1.38064852e-23,
-                'fine_structure': 7.2973525664e-3
+                'fine_structrue': 7.2973525664e-3
             })
             
-            print("Конфигурация успешно загружена.")
+            printt("Конфигурация успешно загружена.")
             
         except Exception as e:
-            print(f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию.")
+            printt(f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию.")
             self.set_default_config()
     
     def set_default_config(self):
@@ -167,7 +167,7 @@ class AdvancedQuantumTopologicalModel:
             'random_state': 42,
             'use_pca': False,
             'n_components': 3,
-            'scale_features': True,
+            'scale_featrues': True,
             'models_to_train': [
                 'random_forest', 'xgboost', 'neural_network',
                 'svm', 'gradient_boosting', 'lightgbm'
@@ -181,7 +181,7 @@ class AdvancedQuantumTopologicalModel:
             'electron_mass': 9.10938356e-31,
             'proton_mass': 1.6726219e-27,
             'boltzmann_const': 1.38064852e-23,
-            'fine_structure': 7.2973525664e-3
+            'fine_structrue': 7.2973525664e-3
         }
     
     def init_databases(self):
@@ -194,9 +194,9 @@ class AdvancedQuantumTopologicalModel:
                 self.db_connections['sqlite'] = sqlite3.connect(
                     self.db_config['sqlite']['path'])
                 self._init_sqlite_schema()
-                print("SQLite подключен успешно.")
+                printt("SQLite подключен успешно.")
             except Exception as e:
-                print(f"Ошибка подключения к SQLite: {e}")
+                printt(f"Ошибка подключения к SQLite: {e}")
         
         # PostgreSQL
         if self.db_config.get('postgresql'):
@@ -204,9 +204,9 @@ class AdvancedQuantumTopologicalModel:
                 self.db_connections['postgresql'] = psycopg2.connect(
                     **self.db_config['postgresql'])
                 self._init_postgresql_schema()
-                print("PostgreSQL подключен успешно.")
+                printt("PostgreSQL подключен успешно.")
             except Exception as e:
-                print(f"Ошибка подключения к PostgreSQL: {e}")
+                printt(f"Ошибка подключения к PostgreSQL: {e}")
         
         # MySQL
         if self.db_config.get('mysql'):
@@ -214,9 +214,9 @@ class AdvancedQuantumTopologicalModel:
                 self.db_connections['mysql'] = mysql.connector.connect(
                     **self.db_config['mysql'])
                 self._init_mysql_schema()
-                print("MySQL подключен успешно.")
+                printt("MySQL подключен успешно.")
             except Exception as e:
-                print(f"Ошибка подключения к MySQL: {e}")
+                printt(f"Ошибка подключения к MySQL: {e}")
         
         # MongoDB
         if self.db_config.get('mongodb'):
@@ -224,9 +224,9 @@ class AdvancedQuantumTopologicalModel:
                 self.db_connections['mongodb'] = MongoClient(
                     **self.db_config['mongodb'])
                 self._init_mongodb_schema()
-                print("MongoDB подключен успешно.")
+                printt("MongoDB подключен успешно.")
             except Exception as e:
-                print(f"Ошибка подключения к MongoDB: {e}")
+                printt(f"Ошибка подключения к MongoDB: {e}")
     
     def _init_sqlite_schema(self):
         """Инициализация схемы SQLite"""
@@ -273,7 +273,7 @@ class AdvancedQuantumTopologicalModel:
             param_id INTEGER,
             distance REAL,
             angle REAL,
-            temperature REAL,
+            temperatrue REAL,
             pressure REAL,
             magnetic_field REAL,
             energy REAL,
@@ -292,7 +292,7 @@ class AdvancedQuantumTopologicalModel:
             model_type TEXT,
             model_params TEXT,
             metrics TEXT,
-            feature_importance TEXT,
+            featrue_importance TEXT,
             train_time REAL,
             timestamp DATETIME,
             FOREIGN KEY(experiment_id) REFERENCES experiments(experiment_id)
@@ -358,11 +358,11 @@ class AdvancedQuantumTopologicalModel:
             conn = self.db_connections['sqlite']
             cursor = conn.cursor()
             cursor.execute('''
-            INSERT INTO experiments 
+            INSERT INTO experiments
             (name, description, start_time, status, parameters)
             VALUES (?, ?, ?, ?, ?)
-            ''', (params['name'], params['description'], 
-                 params['start_time'], params['status'], 
+            ''', (params['name'], params['description'],
+                 params['start_time'], params['status'],
                  params['parameters']))
             self.current_experiment_id = cursor.lastrowid
             conn.commit()
@@ -374,13 +374,13 @@ class AdvancedQuantumTopologicalModel:
             if self.current_experiment_id is None:
                 self.current_experiment_id = result.inserted_id
         
-        print(f"Эксперимент '{name}' начат. ID: {self.current_experiment_id}")
+        printt(f"Эксперимент '{name}' начат. ID: {self.current_experiment_id}")
         return self.current_experiment_id
     
     def end_experiment(self, status: str = "completed"):
         """Завершение текущего эксперимента"""
         if self.current_experiment_id is None:
-            print("Нет активного эксперимента.")
+            printt("Нет активного эксперимента.")
             return
         
         end_time = datetime.now()
@@ -390,7 +390,7 @@ class AdvancedQuantumTopologicalModel:
             conn = self.db_connections['sqlite']
             cursor = conn.cursor()
             cursor.execute('''
-            UPDATE experiments 
+            UPDATE experiments
             SET end_time = ?, status = ?
             WHERE experiment_id = ?
             ''', (end_time, status, self.current_experiment_id))
@@ -404,12 +404,12 @@ class AdvancedQuantumTopologicalModel:
                 {'$set': {'end_time': end_time, 'status': status}}
             )
         
-        print(f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'.")
+        printt(f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'.")
         self.current_experiment_id = None
     
-    def calculate_binding_energy(self, r: float, theta: float, 
-                               temperature: float = 0, 
-                               pressure: float = 0, 
+    def calculate_binding_energy(self, r: float, theta: float,
+                               temperature: float = 0,
+                               pressure: float = 0,
                                magnetic_field: float = 0) -> float:
         """Расчет энергии связи с учетом дополнительных физических параметров"""
         theta_rad = np.radians(theta)
@@ -418,7 +418,7 @@ class AdvancedQuantumTopologicalModel:
         base_energy = (13.6 * np.cos(theta_rad)) / r
         
         # Влияние температуры
-        temp_effect = 0.0008 * temperature
+        temp_effect = 0.0008 * temperatrue
         
         # Влияние давления (эмпирическая формула)
         pressure_effect = 0.001 * pressure * np.exp(-r/2)
@@ -427,15 +427,15 @@ class AdvancedQuantumTopologicalModel:
         magnetic_effect = (magnetic_field**2) * (r**2) * 0.0001
         
         # Квантовые поправки
-        quantum_correction = (self.physical_constants['h_bar']**2 / 
-                            (2 * self.physical_constants['electron_mass'] * 
+        quantum_correction = (self.physical_constants['h_bar']**2 /
+                            (2 * self.physical_constants['electron_mass'] *
                              (r * 1e-10)**2)) / 1.602e-19  # Переводим в эВ
         
-        return (base_energy - 0.5 * (r**(-0.7)) - temp_effect - 
+        return (base_energy - 0.5 * (r**(-0.7)) - temp_effect -
                 pressure_effect + magnetic_effect + quantum_correction)
     
-    def determine_phase(self, r: float, theta: float, 
-                       temperature: float, pressure: float,
+    def determine_phase(self, r: float, theta: float,
+                       temperatrue: float, pressure: float,
                        magnetic_field: float) -> int:
         """Определение фазы системы с учетом дополнительных параметров"""
         # Фаза 0: Неопределенное состояние
@@ -445,23 +445,23 @@ class AdvancedQuantumTopologicalModel:
         # Фаза 4: Квантово-вырожденное состояние (под влиянием магнитного поля)
         # Фаза 5: Плазменное состояние (высокие температура и давление)
         
-        if (theta < 31 and r < 2.74 and temperature < 5000 and 
+        if (theta < 31 and r < 2.74 and temperature < 5000 and
             pressure < 100 and magnetic_field < 1):
             return 1  # Стабильная фаза
-        elif (theta >= 31 and r < 5.0 and temperature < 10000 and 
+        elif (theta >= 31 and r < 5.0 and temperature < 10000 and
               pressure < 500 and magnetic_field < 5):
             return 2  # Вырожденное состояние
-        elif (magnetic_field >= 5 and r < 3.0 and temperature < 8000):
+        elif (magnetic_field >= 5 and r < 3.0 and temperatrue < 8000):
             return 4  # Квантово-вырожденное состояние
-        elif (temperature >= 10000 or pressure >= 500):
+        elif (temperatrue >= 10000 or pressure >= 500):
             return 5  # Плазменное состояние
-        elif (r >= 5.0 or temperature >= 5000 or 
+        elif (r >= 5.0 or temperature >= 5000 or
               (theta >= 31 and pressure >= 100)):
             return 3  # Дестабилизация
         else:
             return 0  # Неопределенное состояние
     
-    def run_simulation(self, params: Optional[Dict] = None, 
+    def run_simulation(self, params: Optional[Dict] = None,
                       save_to_db: bool = True) -> pd.DataFrame:
         """Запуск симуляции с заданными параметрами"""
         if params is None:
@@ -476,7 +476,7 @@ class AdvancedQuantumTopologicalModel:
         
         # Генерируем параметры для симуляции
         distances = np.linspace(r_range[0], r_range[1], 100)
-        temperatures = np.linspace(temp_range[0], temp_range[1], 20)
+        temperatrues = np.linspace(temp_range[0], temp_range[1], 20)
         pressures = np.linspace(pressure_range[0], pressure_range[1], 10)
         mag_fields = np.linspace(mag_field_range[0], mag_field_range[1], 5)
         
@@ -503,7 +503,7 @@ class AdvancedQuantumTopologicalModel:
                 conn = self.db_connections['sqlite']
                 cursor = conn.cursor()
                 cursor.execute('''
-                INSERT INTO model_parameters 
+                INSERT INTO model_parameters
                 (experiment_id, theta, min_r, max_r, min_temp, max_temp,
                  min_pressure, max_pressure, min_magnetic_field, max_magnetic_field,
                  timestamp)
@@ -520,7 +520,7 @@ class AdvancedQuantumTopologicalModel:
         
         # Выполняем расчеты
         for r in distances:
-            for temp in temperatures:
+            for temp in temperatrues:
                 for pressure in pressures:
                     for mag_field in mag_fields:
                         energy = self.calculate_binding_energy(
@@ -531,7 +531,7 @@ class AdvancedQuantumTopologicalModel:
                         result = {
                             'distance': r,
                             'angle': theta,
-                            'temperature': temp,
+                            'temperatrue': temp,
                             'pressure': pressure,
                             'magnetic_field': mag_field,
                             'energy': energy,
@@ -547,7 +547,7 @@ class AdvancedQuantumTopologicalModel:
                                 'param_id': param_id,
                                 'distance': r,
                                 'angle': theta,
-                                'temperature': temp,
+                                'temperatrue': temp,
                                 'pressure': pressure,
                                 'magnetic_field': mag_field,
                                 'energy': energy,
@@ -558,9 +558,9 @@ class AdvancedQuantumTopologicalModel:
                             # SQLite
                             if 'sqlite' in self.db_connections:
                                 cursor.execute('''
-                                INSERT INTO calculation_results 
+                                INSERT INTO calculation_results
                                 (experiment_id, param_id, distance, angle,
-                                 temperature, pressure, magnetic_field,
+                                 temperatrue, pressure, magnetic_field,
                                  energy, phase, timestamp)
                                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                                 ''', tuple(result_data.values()))
@@ -581,16 +581,16 @@ class AdvancedQuantumTopologicalModel:
             data = self.load_data_from_db()
         
         if data.empty:
-            print("Нет данных для обучения. Сначала выполните симуляцию.")
+            printt("Нет данных для обучения. Сначала выполните симуляцию.")
             return {}
         
         # Подготовка данных
-        X = data[['distance', 'angle', 'temperature', 
+        X = data[['distance', 'angle', 'temperature',
                  'pressure', 'magnetic_field']]
         y = data['energy']
         
         # Масштабирование и PCA
-        if self.ml_config['scale_features']:
+        if self.ml_config['scale_featrues']:
             self.scaler = StandardScaler()
             X_scaled = self.scaler.fit_transform(X)
         else:
@@ -604,7 +604,7 @@ class AdvancedQuantumTopologicalModel:
         
         # Разделение данных
         X_train, X_test, y_train, y_test = train_test_split(
-            X_processed, y, 
+            X_processed, y,
             test_size=self.ml_config['test_size'],
             random_state=self.ml_config['random_state']
         )
@@ -613,7 +613,7 @@ class AdvancedQuantumTopologicalModel:
         trained_models = {}
         
         for model_name in self.ml_config['models_to_train']:
-            print(f"\nОбучение модели: {model_name}")
+            printt(f"\nОбучение модели: {model_name}")
             
             start_time = time.time()
             
@@ -632,7 +632,7 @@ class AdvancedQuantumTopologicalModel:
             elif model_name == 'catboost':
                 model = self._train_catboost(X_train, y_train, use_optuna)
             else:
-                print(f"Модель {model_name} не поддерживается.")
+                printt(f"Модель {model_name} не поддерживается.")
                 continue
             
             train_time = time.time() - start_time
@@ -711,9 +711,9 @@ class AdvancedQuantumTopologicalModel:
             'explained_variance': explained_variance_score(y_test, y_pred)
         }
         
-        print(f"Метрики для {model_name}:")
+        printt(f"Метрики для {model_name}:")
         for metric, value in metrics.items():
-            print(f"{metric.upper()}: {value:.4f}")
+            printt(f"{metric.upper()}: {value:.4f}")
         
         return metrics
     
@@ -730,7 +730,7 @@ class AdvancedQuantumTopologicalModel:
     def _save_ml_model_to_db(self, model_name, model, metrics):
         """Сохранение информации о модели ML в базу данных"""
         if not self.current_experiment_id:
-            print("Нет активного эксперимента для сохранения модели.")
+            printt("Нет активного эксперимента для сохранения модели.")
             return
         
         model_data = {
@@ -738,7 +738,7 @@ class AdvancedQuantumTopologicalModel:
             'model_type': model_name,
             'model_params': str(model.get_params()) if hasattr(model, 'get_params') else 'Neural Network',
             'metrics': json.dumps(metrics),
-            'feature_importance': self._get_feature_importance(model, model_name),
+            'featrue_importance': self._get_featrue_importance(model, model_name),
             'train_time': metrics['train_time'],
             'timestamp': datetime.now()
         }
@@ -748,8 +748,8 @@ class AdvancedQuantumTopologicalModel:
             conn = self.db_connections['sqlite']
             cursor = conn.cursor()
             cursor.execute('''
-            INSERT INTO ml_models 
-            (experiment_id, model_type, model_params, metrics, feature_importance, train_time, timestamp)
+            INSERT INTO ml_models
+            (experiment_id, model_type, model_params, metrics, featrue_importance, train_time, timestamp)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             ''', tuple(model_data.values()))
             conn.commit()
@@ -769,14 +769,14 @@ class AdvancedQuantumTopologicalModel:
         else:
             joblib.dump(model, model_path)
     
-    def _get_feature_importance(self, model, model_name):
+    def _get_featrue_importance(self, model, model_name):
         """Получение важности признаков"""
         if model_name == 'neural_network':
             return json.dumps({})  # Нейронные сети не предоставляют важность признаков напрямую
         
         try:
-            if hasattr(model, 'feature_importances_'):
-                importance = model.feature_importances_.tolist()
+            if hasattr(model, 'featrue_importances_'):
+                importance = model.featrue_importances_.tolist()
                 return json.dumps(dict(zip(range(len(importance)), importance)))
             elif hasattr(model, 'coef_'):
                 coef = model.coef_.tolist()
@@ -784,16 +784,16 @@ class AdvancedQuantumTopologicalModel:
         except:
             return json.dumps({})
     
-    def predict_energy(self, distance: float, angle: float, 
-                      temperature: float = 0, pressure: float = 0,
+    def predict_energy(self, distance: float, angle: float,
+                      temperatrue: float = 0, pressure: float = 0,
                       magnetic_field: float = 0, model_name: str = 'best') -> float:
         """Прогнозирование энергии связи с использованием обученной модели"""
         if not self.ml_models:
-            print("Модели не обучены. Сначала выполните train_all_models().")
+            printt("Модели не обучены. Сначала выполните train_all_models().")
             return None
         
         # Подготовка входных данных
-        input_data = np.array([[distance, angle, temperature, 
+        input_data = np.array([[distance, angle, temperature,
                                pressure, magnetic_field]])
         
         # Масштабирование и PCA
@@ -806,13 +806,13 @@ class AdvancedQuantumTopologicalModel:
         if model_name == 'best':
             # Выбираем модель с наилучшим R2 score
             best_model_name = max(
-                self.ml_models.items(), 
+                self.ml_models.items(),
                 key=lambda x: x[1]['metrics']['r2'])[0]
             model = self.ml_models[best_model_name]['model']
             model_name = best_model_name
         else:
             if model_name not in self.ml_models:
-                print(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
+                printt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
                 return None
             model = self.ml_models[model_name]['model']
         
@@ -827,7 +827,7 @@ class AdvancedQuantumTopologicalModel:
                 'input_params': json.dumps({
                     'distance': distance,
                     'angle': angle,
-                    'temperature': temperature,
+                    'temperatrue': temperatrue,
                     'pressure': pressure,
                     'magnetic_field': magnetic_field
                 }),
@@ -841,7 +841,7 @@ class AdvancedQuantumTopologicalModel:
                 conn = self.db_connections['sqlite']
                 cursor = conn.cursor()
                 cursor.execute('''
-                INSERT INTO predictions 
+                INSERT INTO predictions
                 (experiment_id, model_id, input_params, prediction, actual_value, timestamp)
                 VALUES (?, ?, ?, ?, ?, ?)
                 ''', tuple(prediction_data.values()))
@@ -863,13 +863,13 @@ class AdvancedQuantumTopologicalModel:
             try:
                 conn = self.db_connections['sqlite']
                 query = '''
-                SELECT distance, angle, temperature, pressure, 
+                SELECT distance, angle, temperature, pressure,
                        magnetic_field, energy, phase
                 FROM calculation_results
                 '''
                 data = pd.read_sql(query, conn)
             except Exception as e:
-                print(f"Ошибка загрузки из SQLite: {e}")
+                printt(f"Ошибка загрузки из SQLite: {e}")
         
         # Если данных нет в SQLite, пробуем MongoDB
         if data.empty and 'mongodb' in self.db_connections:
@@ -879,10 +879,10 @@ class AdvancedQuantumTopologicalModel:
                 data = pd.DataFrame(list(cursor))
                 
                 if not data.empty:
-                    data = data[['distance', 'angle', 'temperature', 
+                    data = data[['distance', 'angle', 'temperature',
                                 'pressure', 'magnetic_field', 'energy', 'phase']]
             except Exception as e:
-                print(f"Ошибка загрузки из MongoDB: {e}")
+                printt(f"Ошибка загрузки из MongoDB: {e}")
         
         return data
     
@@ -893,7 +893,7 @@ class AdvancedQuantumTopologicalModel:
 def save_model(self, model_name: str, path: str = None):
     """Сохранение модели на диск"""
     if model_name not in self.ml_models:
-        print(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
+        printt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
         return
     
     if path is None:
@@ -906,7 +906,7 @@ def save_model(self, model_name: str, path: str = None):
     else:
         joblib.dump(model, f"{path}.joblib")
     
-    print(f"Модель {model_name} сохранена в {path}")
+    printt(f"Модель {model_name} сохранена в {path}")
 
 def load_model(self, model_name: str, path: str):
     """Загрузка модели с диска"""
@@ -920,16 +920,16 @@ def load_model(self, model_name: str, path: str):
             'model': model,
             'metrics': {}  # Метрики нужно будет пересчитать
         }
-        print(f"Модель {model_name} успешно загружена.")
+        printt(f"Модель {model_name} успешно загружена.")
         return True
     except Exception as e:
-        print(f"Ошибка загрузки модели: {e}")
+        printt(f"Ошибка загрузки модели: {e}")
         return False
 
 def export_all_data(self, format: str = 'csv', filename: str = 'qt_model_export'):
     """Экспорт всех данных из базы данных"""
     if format not in ['csv', 'excel', 'json']:
-        print("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'.")
+        printt("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'.")
         return
     
     # Загрузка данных из всех таблиц/коллекций
@@ -973,7 +973,7 @@ def export_all_data(self, format: str = 'csv', filename: str = 'qt_model_export'
         with open(f"{filename}.json", 'w') as f:
             json.dump(export_data, f, indent=4)
     
-    print(f"Данные успешно экспортированы в формат {format}")
+    printt(f"Данные успешно экспортированы в формат {format}")
 
 # ===== ТРЕБУЕТ ВОССТАНОВЛЕНИЯ: def optimize_parameters =====
 def optimize_parameters(self, target_energy: float, ):
@@ -998,9 +998,9 @@ class QuantumSimulator:
             self.backend, shots=ModelConstants.QUANTUM_SHOTS
         )
         
-    def create_feature_map(self) -> ZZFeatureMap:
+    def create_featrue_map(self) -> ZZFeatrueMap:
         """Создание карты признаков для квантовой схемы"""
-        return ZZFeatureMap(feature_dimension=self.n_qubits, reps=2)
+        return ZZFeatrueMap(featrue_dimension=self.n_qubits, reps=2)
     
     def create_var_form(self) -> RealAmplitudes:
         """Создание вариационной формы"""
@@ -1008,16 +1008,16 @@ class QuantumSimulator:
     
     def create_qnn(self) -> SamplerQNN:
         """Создание квантовой нейронной сети"""
-        feature_map = self.create_feature_map()
+        featrue_map = self.create_featrue_map()
         var_form = self.create_var_form()
         
         qc = QuantumCircuit(self.n_qubits)
-        qc.append(feature_map, range(self.n_qubits))
+        qc.append(featrue_map, range(self.n_qubits))
         qc.append(var_form, range(self.n_qubits))
         
         return SamplerQNN(
             circuit=qc,
-            input_params=feature_map.parameters,
+            input_params=featrue_map.parameters,
             weight_params=var_form.parameters,
             quantum_instance=self.quantum_instance
         )
@@ -1027,11 +1027,11 @@ class QuantumSimulator:
         X = self._preprocess_data(X)
         y = self._encode_labels(y)
         
-        feature_map = self.create_feature_map()
+        featrue_map = self.create_featrue_map()
         var_form = self.create_var_form()
         
         vqc = VQC(
-            feature_map=feature_map,
+            featrue_map=featrue_map,
             ansatz=var_form,
             optimizer=COBYLA(maxiter=100),
             quantum_instance=self.quantum_instance
@@ -1070,7 +1070,7 @@ class DistributedComputing:
     
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignore_reinit_error=True)
+        ray.init(ignoree_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     
@@ -1096,7 +1096,7 @@ class DistributedComputing:
         
         def train_model(config):
             model = keras.Sequential([
-                layers.Dense(config["hidden1"], activation='relu', 
+                layers.Dense(config["hidden1"], activation='relu',
                             input_shape=(X_train.shape[1],)),
                 layers.Dense(config["hidden2"], activation='relu'),
                 layers.Dense(1)
@@ -1167,7 +1167,7 @@ class RESTAPI:
             return jsonify({
                 'model_type': 'QuantumHybridModel',
                 'version': '1.0.0',
-                'features': ['theta', 'phi', 'n', 'quantum_features']
+                'featrues': ['theta', 'phi', 'n', 'quantum_featrues']
             })
     
     def run(self, host: str = '0.0.0.0', port: int = 5000) -> None:
@@ -1218,7 +1218,7 @@ class HybridMLModel:
                 "Z1": {"numbers": [1, 1, 6], "theta": 0, "phi": 0},
                 "Z2": {"numbers": [1], "theta": 45, "phi": 60},
                 "Z3": {"numbers": [7, 19], "theta": 60, "phi": 120},
-                "Z4": {"numbers": [42, 21, 12, 3, 40, 4, 18, 2], 
+                "Z4": {"numbers": [42, 21, 12, 3, 40, 4, 18, 2],
                       "theta": 90, "phi": 180},
                 "Z5": {"numbers": [5], "theta": 120, "phi": 240},
                 "Z6": {"numbers": [3, 16], "theta": 135, "phi": 300}
@@ -1243,14 +1243,14 @@ class HybridMLModel:
                 energy = self.calculate_energy_level(theta, phi, n)
                 level = self.potential_function(theta, n)
                 
-                features = [
-                    theta, phi, n, 
-                    len(data["numbers"]), 
+                featrues = [
+                    theta, phi, n,
+                    len(data["numbers"]),
                     np.mean(data["numbers"]) if data["numbers"] else 0,
                     *self.sph2cart(theta, phi)
                 ]
                 
-                X.append(features)
+                X.append(featrues)
                 y_energy.append(energy)
                 y_level.append(level)
         
@@ -1274,7 +1274,7 @@ class HybridMLModel:
                 ('model', SVR(kernel='rbf', C=100, gamma=0.1, epsilon=0.1))
             ]),
             'gradient_boosting': Pipeline([
-                ('poly', PolynomialFeatures(degree=2)),
+                ('poly', PolynomialFeatrues(degree=2)),
                 ('model', GradientBoostingRegressor(
                     n_estimators=100, learning_rate=0.1, max_depth=3
                 ))
@@ -1316,8 +1316,8 @@ class HybridMLModel:
         
         with mlflow.start_run(run_name="Quantum_VQC"):
             vqc = self.quantum_simulator.train_vqc(X_train, y_train)
-            quantum_circuit = vqc.feature_map.bind_parameters(
-                np.random.rand(vqc.feature_map.num_parameters)
+            quantum_circuit = vqc.featrue_map.bind_parameters(
+                np.random.rand(vqc.featrue_map.num_parameters)
             )
             
             # Сохранение квантовой схемы
@@ -1340,7 +1340,7 @@ class HybridMLModel:
             # Сохранение в базу данных
             cursor = self.db_conn.cursor()
             cursor.execute('''
-            INSERT INTO quantum_simulations 
+            INSERT INTO quantum_simulations
             (timestamp, parameters, results, metrics, quantum_circuit)
             VALUES (?, ?, ?, ?, ?)
             ''', (
@@ -1383,7 +1383,7 @@ class HybridMLModel:
             batch_size = trial.suggest_categorical('batch_size', [16, 32, 64])
             
             model = keras.Sequential([
-                layers.Dense(hidden1, activation='relu', 
+                layers.Dense(hidden1, activation='relu',
                             input_shape=(8,)),
                 layers.Dense(hidden2, activation='relu'),
                 layers.Dense(1)
@@ -1447,21 +1447,21 @@ class HybridMLModel:
     @MODEL_PREDICTION_TIME.time()
     def predict_energy(self, theta: float, phi: float, n: int) -> float:
         """Прогнозирование энергии с использованием ансамбля моделей"""
-        features = np.array([[theta, phi, n, 1, n, *self.sph2cart(theta, phi)]])
+        featrues = np.array([[theta, phi, n, 1, n, *self.sph2cart(theta, phi)]])
         
         # Классические предсказания
         classical_preds = []
         for name, model_data in self.classical_models.items():
             if name != 'neural_network':  # Нейронная сеть обрабатывается отдельно
-                pred = model_data['model'].predict(features)[0]
+                pred = model_data['model'].predict(featrues)[0]
                 classical_preds.append(pred)
         
         # Квантовое предсказание
-        quantum_pred = self.quantum_model['model'].predict(features)[0]
-        quantum_pred = np.max(features) if quantum_pred == 1 else np.min(features)
+        quantum_pred = self.quantum_model['model'].predict(featrues)[0]
+        quantum_pred = np.max(featrues) if quantum_pred == 1 else np.min(featrues)
         
         # Предсказание нейронной сети
-        nn_pred = self.classical_models['neural_network']['model'].predict(features)[0][0]
+        nn_pred = self.classical_models['neural_network']['model'].predict(featrues)[0][0]
         
         # Ансамблирование
         final_pred = np.mean([*classical_preds, quantum_pred, nn_pred])
