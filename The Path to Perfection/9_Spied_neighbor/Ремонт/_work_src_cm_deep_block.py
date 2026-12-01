@@ -137,7 +137,7 @@ def are_structrues_isomorphic(s1: MathematicalStructrue, s2: MathematicalStructr
 
 
 def signatrue_of_structrue(s: MathematicalStructrue) -> str:
-    payload = "|".join(sorted(f"{k}:{v}" for k, v in s.invariants.items()))
+    payload = "|"join(sorted(f"{k}:{v}" for k, v in s.invariants.items()))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
@@ -157,7 +157,7 @@ class UniversalUnityTheorem:
         self.proof_system = UniversalProof()
 
     def prove_universal_unity(self) -> Dict[str, Any]:
-        theorem_statement = "Для любой математической структуры S существует универсальное представление."
+        theorem_statement = "Для любой математической структуры S существует универсальное представление"
         assumptions = []
 
         def proof_strategy(axs: List[str]) -> List[str]:

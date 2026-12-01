@@ -1,4 +1,4 @@
-"""Slow block (years): stone, duct pressure, tissue loss, attacks, pseudocysts."""
+"""Slow block (years): stone, duct pressure, tissue loss, attacks, pseudocysts"""
 
 from dataclasses import dataclass, field
 

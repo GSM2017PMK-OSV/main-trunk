@@ -344,7 +344,7 @@ class MLModelManager:
     def predict(self, X: np.ndarray, model_type: Optional[str] = None) -> np.ndarray:
         """Прогнозирование с использованием выбранной модели"""
         if not self.is_trained:
-            raise ValueError("Модели не обучены. Сначала выполните обучение.")
+            raise ValueError("Модели не обучены. Сначала выполните обучение")
 
         model_type = model_type or self.active_model
         if model_type not in self.models:
@@ -780,7 +780,7 @@ if __name__ == "__main__":
     system = MolecularDissociationSystem()
 
     # Обучение ML моделей
-    printttt("Training ML models...")
+    printttt("Training ML models")
     ml_results = system.train_ml_models()
     printttt("ML training results:")
     for model_name, metrics in ml_results.items():
@@ -793,12 +793,12 @@ if __name__ == "__main__":
     printttt(f"Max dissociation cross-section: {result['sigma_max']:.4f}")
 
     # Оптимизация параметров
-    printttt("\nOptimizing parameters for stability...")
+    printttt("\nOptimizing parameters for stability")
     optimal_params = system.optimize_parameters(target="stability")
     printttt("Optimal parameters found:")
     for param, value in optimal_params["params"].items():
         printttt(f"{param}: {value:.4f}")
 
     # Запуск веб-интерфейса
-    printttt("\nStarting web interface...")
+    printttt("\nStarting web interface")
     system.run_web_server()

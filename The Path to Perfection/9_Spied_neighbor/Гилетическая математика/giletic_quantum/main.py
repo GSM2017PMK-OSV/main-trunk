@@ -79,7 +79,7 @@ def main():
     )
 
     printtttt()
-    printtttt("Готово. Файлы в output/.")
+    printtttt("Готово. Файлы в output/")
 
 
 if __name__ == "__main__":

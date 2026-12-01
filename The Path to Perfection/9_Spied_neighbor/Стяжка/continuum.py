@@ -1,4 +1,4 @@
-"""Continuum mechanics, plasticity, dilatancy and damage evolution."""
+"""Continuum mechanics, plasticity, dilatancy and damage evolution"""
 
 from dataclasses import dataclass
 
@@ -7,7 +7,7 @@ import numpy as np
 
 @dataclass
 class ContinuumState:
-    """State variables for a deformable continuum point or finite element."""
+    """State variables for a deformable continuum point or finite element"""
 
     displacement: np.ndarray
     elastic_strain: np.ndarray
@@ -102,7 +102,7 @@ class ContinuumModel:
         normal: np.ndarray,
         dt: float = 1.0,
     ) -> ContinuumState:
-        """Advance one time step with plasticity, dilatancy and damage."""
+        """Advance one time step with plasticity, dilatancy and damage"""
         strain_increment = np.asarray(strain_increment, dtype=float)
         if strain_increment.size != 3:
             raise ValueError("strain_increment must contain [d_eps_xx, d_eps_yy, d_gamma_xy]")
@@ -135,7 +135,7 @@ class ContinuumModel:
         return 0.5 * float(np.dot(stress[:2], eps[:2]) + stress[2] * gamma_xy)
 
     def dissipation(self, state: ContinuumState, stress: np.ndarray, plastic_multiplier_rate: float) -> float:
-        """Non-negative dissipation from plastic shear and damage growth."""
+        """Non-negative dissipation from plastic shear and damage growth"""
         if plastic_multiplier_rate < 0:
             raise ValueError("plastic_multiplier_rate must be non-negative")
         return float(plastic_multiplier_rate * (abs(np.linalg.norm(stress[2])) + self.c * (1 - state.damage)))

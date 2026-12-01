@@ -35,7 +35,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
  * This is NOT how to use it in your own project. There you
  * write one line:
  *
- *     import createAsset from './caroler-e0234a.mjs';
+ *     import createAsset from '/caroler-e0234a.mjs';
  *
  * The copy exists so this page survives a
  * double-click: a file:// document is an opaque origin, and the browser refuses
@@ -772,7 +772,7 @@ var SHAPE_PARAMS = {
     step: 0.01,
     affects: "geometry",
     label: "Neck length",
-    describe: "lengthens the neck arc without changing its section, the head riding out with it."
+    describe: "lengthens the neck arc without changing its section, the head riding out with it"
   },
   head: {
     type: "range",
@@ -3524,7 +3524,7 @@ return {  };
 })();
 
 const __file = location.protocol === 'file:';
-const { createAsset } = __file ? __mod : await import('./caroler-e0234a.mjs');
+const { createAsset } = __file ? __mod : await import('/caroler-e0234a.mjs');
 
 // Exactly what you configured on the site. Every knob is documented in the
 // module's own header and in https://polyfork.dev/cdn/caroler-e0234a-params.json

@@ -1,4 +1,4 @@
-"""Hours scale: pain during an attack, ketorolac (IM) and mebeverine (tablets) PK/PD."""
+"""Hours scale: pain during an attack, ketorolac (IM) and mebeverine (tablets) PK/PD"""
 
 from functools import lru_cache
 
@@ -15,7 +15,7 @@ def _rate_constants(pp: PainParams):
 
 
 def ketorolac_concentration(t, dose_times, pp: PainParams = None, cmax=None, ka=None, ke=None):
-    """Bateman function, normalised so that one dose gives Cmax at Tmax."""
+    """Bateman function, normalised so that one dose gives Cmax at Tmax"""
     pp = pp or PainParams()
     ka0, ke0 = _rate_constants(pp)
     ka = ka or ka0
@@ -32,7 +32,7 @@ def ketorolac_concentration(t, dose_times, pp: PainParams = None, cmax=None, ka=
 
 
 def pain_episode(sev: float, treat: bool, cyst_volume: float = 0.0, pp: PainParams = None, horizon_h: int = 14 * 24):
-    """Returns (pain curve 0..10, ketorolac doses). NOT a dosing tool."""
+    """Returns (pain curve 0..10, ketorolac doses). NOT a dosing tool"""
     pp = pp or PainParams()
     doses, tabs, pain, last, curve = [], [], 0.0, -(10**6), []
     for h in range(horizon_h):
@@ -58,6 +58,6 @@ SEV_GRID = np.array([0.25, 0.5, 1, 2, 3, 4])
 
 @lru_cache(maxsize=2)
 def pain_hours_table(treat: bool):
-    """Hours with pain >= threshold as a function of attack severity."""
+    """Hours with pain >= threshold as a function of attack severity"""
     pp = PainParams()
     return np.array([(pain_episode(s, treat, pp=pp)[0] >= pp.threshold).sum() for s in SEV_GRID], float)

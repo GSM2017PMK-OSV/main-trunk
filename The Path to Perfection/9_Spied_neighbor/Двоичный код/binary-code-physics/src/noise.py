@@ -7,7 +7,7 @@ from scipy.stats import norm
 
 
 def q_function(z: float) -> float:
-    """Q-функция Гаусса: Q(z) = 1 - Phi(z)."""
+    """Q-функция Гаусса: Q(z) = 1 - Phi(z)"""
     return float(norm.sf(z))
 
 

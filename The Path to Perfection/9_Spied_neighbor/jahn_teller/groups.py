@@ -17,7 +17,7 @@ def _rows(pairs):
 
 
 def c3v() -> PointGroup:
-    """C3v, for example NH3."""
+    """C3v, for example NH3"""
     rows = _rows(
         [
             ("A1", 1, (1, 1, 1)),
@@ -34,7 +34,7 @@ def c3v() -> PointGroup:
 
 
 def td() -> PointGroup:
-    """Td, for example CH4 or a tetrahedral ML4 complex."""
+    """Td, for example CH4 or a tetrahedral ML4 complex"""
     rows = _rows(
         [
             ("A1", 1, (1, 1, 1, 1, 1)),
@@ -57,7 +57,7 @@ def td() -> PointGroup:
 
 
 def oh() -> PointGroup:
-    """Oh, for example an octahedral ML6 complex."""
+    """Oh, for example an octahedral ML6 complex"""
     rows = _rows(
         [
             ("A1g", 1, (1, 1, 1, 1, 1, 1, 1, 1, 1, 1)),

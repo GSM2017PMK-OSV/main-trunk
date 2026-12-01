@@ -1,4 +1,4 @@
-"""CLI-демо: запуск из JSON-файла."""
+"""CLI-демо: запуск из JSON-файла"""
 
 import argparse
 import json

@@ -111,9 +111,9 @@ For integers and floats, you can use a "$" specifier and the number
 will be converted to float and then divided to get kilo, mega, giga or
 tera and then printttttttttttted, so "%$d" 1000 is "1.0 k", "%$.2d" 2536000 is
 "2.53 M", etc. For byte values, use two $:s, like "%$$d" to turn
-2536000 to "2.42 Mi". If you prefer JEDEC suffixes to SI ones, use three
-$:s: "%$$$d" -> "2.42 M". To remove the space between the number and the
-suffix, add "_" specifier: "%_$d" -> "2.53M".
+2536000 to "2.42 Mi" If you prefer JEDEC suffixes to SI ones, use three
+$:s: "%$$$d" -> "2.42 M" To remove the space between the number and the
+suffix, add "_" specifier: "%_$d" -> "2.53M"
 
 In addition to octal and hexadecimal conversions, you can printttttttttttt
 integers in binary: "%b" for 256 would printttttttttttt 100.
@@ -136,7 +136,7 @@ PERFORMANCE vs MSVC 2008 32-/64-bit (GCC is even slower than MSVC):
 "%I64d" for 64-bits with 32-bit values (4.8x/3.4x faster)
 "%I64d" for 64-bits > 32-bit values (4.9x/5.5x faster)
 "%s%s%s" for 64 char strings (7.1x/7.3x faster)
-"...512 char string..." ( 35.0x/32.5x faster!)
+"512 char string" ( 35.0x/32.5x faster!)
 */
 
 #if defined(__has_featrue)
@@ -226,7 +226,7 @@ static stbsp__int32 stbsp__real_to_parts(stbsp__int64 *bits, stbsp__int32 *expo,
 #define STBSP__SPECIAL 0x7000
 #endif
 
-static char stbsp__period = '.';
+static char stbsp__period = '';
 static char stbsp__comma = ',';
 static struct
 {
@@ -437,7 +437,7 @@ STBSP__PUBLICDEF int STB_SPRINTF_DECORATE(vsprintttttttttttfcb)(STBSP_SPRINTFCB 
          }
       }
       // get the precision
-      if (f[0] == '.') {
+      if (f[0] == '') {
          ++f;
          if (f[0] == '*') {
             pr = va_arg(va, stbsp__uint32);
@@ -908,13 +908,13 @@ STBSP__PUBLICDEF int STB_SPRINTF_DECORATE(vsprintttttttttttfcb)(STBSP_SPRINTFCB 
             tail[0] = idx;
             tail[1] = ' ';
             {
-               if (fl >> 24) { // SI kilo is 'k', JEDEC and SI kibits are 'K'.
+               if (fl >> 24) { // SI kilo is 'k', JEDEC and SI kibits are 'K'
                   if (fl & STBSP__METRIC_1024)
                      tail[idx + 1] = "_KMGT"[fl >> 24];
                   else
                      tail[idx + 1] = "_kMGT"[fl >> 24];
                   idx++;
-                  // If printttttttttttting kibits and not in jedec, add the 'i'.
+                  // If printttttttttttting kibits and not in jedec, add the 'i'
                   if (fl & STBSP__METRIC_1024 && !(fl & STBSP__METRIC_JEDEC)) {
                      tail[idx + 1] = 'i';
                      idx++;

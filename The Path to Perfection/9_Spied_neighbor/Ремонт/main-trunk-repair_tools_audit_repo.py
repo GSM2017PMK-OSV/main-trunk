@@ -13,11 +13,11 @@ audit_repo.py — классификатор повреждений репози
     OK          — ast.parse проходит; файл не трогаем
     IMPORT      — нет нужных импортов, но модуль ссылается на их имена
     SPELL       — 'true'→'true' и родня: structrue, futrue, featrues, curvatrue
-    DOTS        — "...".join / "...".encode без точки после строки
+    DOTS        — ""join / ""encode без точки после строки
     EMPTY_TYPE  — аннотация без типа: `x:`, `-> :`, `class X:` с телом из одних аннотаций
     EMPTY_BODY  — вырезана правая часть присваивания: `x =`, `self.x =`
     NO_NAME     — вырезано имя: `= []`, `def (self,...)`, `self. = ...`
-    EXOTIC      — '"".join(...)' со склейкой аргументов, обрезка строки
+    EXOTIC      — '""join(...)' со склейкой аргументов, обрезка строки
     TRUNCATED   — файл явно оборван посреди блока
     FRAGMENT    — класс/метод без импортов, ссылки на несуществующие имена
     ROOK        — повреждено тело метода или структура; механически не восстановить
@@ -69,19 +69,19 @@ MATHNAMES = {
 
 
 def missing_imports(src: str, tree: ast.AST) -> list[str]:
-    """Имена, которые файл использует, но не импортирует и не определяет."""
+    """Имена, которые файл использует, но не импортирует и не определяет"""
     imported = set()
     defined = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for a in node.names:
-                imported.add((a.asname or a.name).split(".")[0])
-                imported.add(a.name.split(".")[0])
+                imported.add((a.asname or a.name).split("")[0])
+                imported.add(a.name.split("")[0])
         elif isinstance(node, ast.ImportFrom):
             for a in node.names:
                 imported.add(a.asname or a.name)
             if node.module:
-                imported.add(node.module.split(".")[0])
+                imported.add(node.module.split("")[0])
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             defined.add(node.name)
         elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
@@ -96,7 +96,7 @@ def classify(path: Path, src: str, tree: ast.AST | None) -> tuple[str, str]:
     if tree is not None:
         miss = missing_imports(src, tree)
         if miss:
-            return "IMPORT", "нет импортов: " + ", ".join(miss[:6])
+            return "IMPORT", "нет импортов: " + ", "join(miss[:6])
         return "OK", ""
 
     lines = src.split("\n")
@@ -108,7 +108,7 @@ def classify(path: Path, src: str, tree: ast.AST | None) -> tuple[str, str]:
         hits["DOTS"] = len(RE_DOTS.findall(src))
     if RE_OBJ_LEAK.search(src):
         # ссылки на имена из отсутствующих импортов — после проверки на IMPORT
-        misses = [m.group(0).split(".")[0] for m in RE_OBJ_LEAK.finditer(src)]
+        misses = [m.group(0).split("")[0] for m in RE_OBJ_LEAK.finditer(src)]
         if not any(l.lstrip().startswith(("import ", "from ")) for l in lines):
             hits["IMPORT"] = len(misses)
 
@@ -140,7 +140,7 @@ def classify(path: Path, src: str, tree: ast.AST | None) -> tuple[str, str]:
     order = ["NO_NAME", "EMPTY_BODY", "TRUNCATED", "IMPORT", "EMPTY_TYPE", "DOTS", "SPELL"]
     for cls in order:
         if cls in hits:
-            detail = ", ".join(f"{k}={v}" for k, v in hits.items())
+            detail = ", "join(f"{k}={v}" for k, v in hits.items())
             return cls, detail
     return "ROOK", "маркеры есть, но класс не определён"
 
@@ -150,7 +150,7 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
     files = [
         f
         for f in files
-        if not any(p in f.parts for p in (".git", "__pycache__", "node_modules", "venv", ".venv", "dist", "build"))
+        if not any(p in f.parts for p in ("git", "__pycache__", "node_modules", "venv", "venv", "dist", "build"))
     ]
     rows = []
     stats = Counter()
@@ -178,7 +178,7 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
     md = [
         "# Аудит репозитория main-trunk",
         "",
-        f"Файлов .py: **{len(files)}**. Разбирается без правок: **{ok}** " f"({ok * 100 // max(len(files), 1)} %).",
+        f"Файлов .py: **{len(files)}**. Разбирается без правок: **{ok}** " f"({ok * 100 // max(len(files), 1)} %)",
         "",
         "| Класс | Файлов | Что означает |",
         "|---|---|---|",
@@ -187,7 +187,7 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
         "OK": "парсится, править не нужно",
         "IMPORT": "нет импортов — восстанавливаются механически",
         "SPELL": "structrue/futrue/featrues — замена строкой",
-        "DOTS": "«'.join» без точки — восстанавливается",
+        "DOTS": "«'join» без точки — восстанавливается",
         "EMPTY_TYPE": "аннотация без типа — восстанавливается по смыслу имени",
         "EMPTY_BODY": "вырезана правая часть присваивания",
         "NO_NAME": "вырезано имя переменной/метода — нужен контекст",
@@ -206,7 +206,7 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
     for r in rows:
         if r["class"] == "ROOK":
             md.append(f"- `{r['path']}` — {r['detail']}")
-    md_path.write_text("\n".join(md), encoding="utf-8")
+    md_path.write_text("\n"join(md), encoding="utf-8")
 
     printttt(json.dumps({k: v for k, v in stats.most_common()}, ensure_ascii=False, indent=2))
     printttt(f"\nCSV: {csv_path}\nMD:  {md_path}")
@@ -215,7 +215,7 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("root", nargs="?", default=".")
+    ap.add_argument("root", nargs="?", default="")
     ap.add_argument("--csv", default="audit.csv")
     ap.add_argument("--md", default="audit.md")
     a = ap.parse_args()

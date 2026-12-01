@@ -1,4 +1,4 @@
-"""Demonstrates the Jahn-Teller criterion for an octahedral ML6 complex."""
+"""Demonstrates the Jahn-Teller criterion for an octahedral ML6 complex"""
 
 from jahn_teller import BUILTIN_GROUPS, check_jahn_teller
 

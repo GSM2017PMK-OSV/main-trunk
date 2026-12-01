@@ -31,7 +31,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
  * This is NOT how to use it in your own project. There you
  * write one line:
  *
- *     import createAsset from './front-yard-fir-tree-0a278d.mjs';
+ *     import createAsset from '/front-yard-fir-tree-0a278d.mjs';
  *
  * The copy exists so this page survives a
  * double-click: a file:// document is an opaque origin, and the browser refuses
@@ -47,51 +47,51 @@ const params = {
     options: ['classic-fir', 'olive-pine', 'frosted-silver'],
     describe: 'Curated palettes. classic-fir: deep fir green, red and gold baubles. ' +
       'olive-pine: olive needles, sage tips, deep red and antique gold. frosted-silver: ' +
-      'dark fir with fir-green tips, slate-blue baubles and silver trim.',
+      'dark fir with fir-green tips, slate-blue baubles and silver trim',
   },
   size: {
     type: 'choice', default: '2.5m', label: 'Size', affects: 'geometry',
     options: ['1.5m', '2.5m', '3.5m'],
     describe: 'Height to the leader tip (the star sits above). Rebuilds the tree: 1.5m has ' +
       'four tiers and a slim trunk, 2.5m six tiers, 3.5m seven deeper tiers and a wide 1.9m skirt. ' +
-      'Tiers keep roughly the same pitch; bulbs, baubles and swags are re-laid per tier.',
+      'Tiers keep roughly the same pitch; bulbs, baubles and swags are re-laid per tier',
   },
   decorations: {
     type: 'choice', default: 'full', label: 'Decorations', affects: 'geometry',
     options: ['none', 'baubles', 'full'],
     describe: 'none: a plain living fir. baubles: glossy red and gold balls nestled on the ' +
       'tier slopes. full: baubles plus gold tinsel swags round alternate tiers and a ' +
-      'five-point faceted gold star topper.',
+      'five-point faceted gold star topper',
   },
   lights: {
     type: 'choice', default: 'warm-white', label: 'Lights', affects: 'geometry',
     options: ['none', 'warm-white', 'multicolour'],
     describe: 'String-light bulbs wound round every tier in a sagging line. none removes ' +
-      'them; warm-white is one warm tone; multicolour cycles red, green, blue and gold bulbs.',
+      'them; warm-white is one warm tone; multicolour cycles red, green, blue and gold bulbs',
   },
   lit: {
     type: 'toggle', default: true, label: 'Lights lit',
     describe: 'On: the bulbs glow (own emissive material). Off: the same bulbs, unlit glass. ' +
-      'No geometry change.',
+      'No geometry change',
   },
   snow: {
     type: 'range', default: 0.6, min: 0, max: 1, step: 0.05, label: 'Snow', affects: 'geometry',
     describe: '0 is no snow at all; the bare green tiers, no snow geometry. Kit-wide snow ' +
       'grows from nothing to 0.15, a light dusting: thin short patches on each tier shelf. ' +
       '1 is deep fresh snow: thick rounded wedges running most of the way round every ' +
-      'tier and rolling over the rim lip. Never covers bulbs.',
+      'tier and rolling over the rim lip. Never covers bulbs',
   },
-  needles: { type: 'color', default: '#4e8148', label: 'Fir needles', describe: 'Main tier foliage, deep fir green.' },
-  freshGrowth: { type: 'color', default: '#6fa45c', label: 'Fresh growth', describe: 'The lighter new growth on the top tiers.' },
-  trunk: { type: 'color', default: '#644024', label: 'Trunk', describe: 'Bark of the short trunk.' },
-  snowWhite: { type: 'color', default: '#e9f2fc', label: 'Snow', describe: 'Snow on the tier shelves.' },
-  bauble: { type: 'color', default: '#c2362f', label: 'Baubles', describe: 'The coloured glossy baubles.' },
-  gold: { type: 'color', default: '#e8b85c', label: 'Gold trim', describe: 'Gold baubles, tinsel swags and the star.' },
-  bulbWarm: { type: 'color', default: LIT.warm, label: 'Bulb warm white', describe: 'Warm-white bulbs (lit zone).' },
-  bulbRed: { type: 'color', default: LIT.red, label: 'Bulb red', describe: 'Multicolour red bulbs (lit zone).' },
-  bulbGreen: { type: 'color', default: LIT.green, label: 'Bulb green', describe: 'Multicolour green bulbs (lit zone).' },
-  bulbBlue: { type: 'color', default: LIT.blue, label: 'Bulb blue', describe: 'Multicolour blue bulbs (lit zone).' },
-  bulbGold: { type: 'color', default: LIT.gold, label: 'Bulb gold', describe: 'Multicolour gold bulbs (lit zone).' },
+  needles: { type: 'color', default: '#4e8148', label: 'Fir needles', describe: 'Main tier foliage, deep fir green' },
+  freshGrowth: { type: 'color', default: '#6fa45c', label: 'Fresh growth', describe: 'The lighter new growth on the top tiers' },
+  trunk: { type: 'color', default: '#644024', label: 'Trunk', describe: 'Bark of the short trunk' },
+  snowWhite: { type: 'color', default: '#e9f2fc', label: 'Snow', describe: 'Snow on the tier shelves' },
+  bauble: { type: 'color', default: '#c2362f', label: 'Baubles', describe: 'The coloured glossy baubles' },
+  gold: { type: 'color', default: '#e8b85c', label: 'Gold trim', describe: 'Gold baubles, tinsel swags and the star' },
+  bulbWarm: { type: 'color', default: LIT.warm, label: 'Bulb warm white', describe: 'Warm-white bulbs (lit zone)' },
+  bulbRed: { type: 'color', default: LIT.red, label: 'Bulb red', describe: 'Multicolour red bulbs (lit zone)' },
+  bulbGreen: { type: 'color', default: LIT.green, label: 'Bulb green', describe: 'Multicolour green bulbs (lit zone)' },
+  bulbBlue: { type: 'color', default: LIT.blue, label: 'Bulb blue', describe: 'Multicolour blue bulbs (lit zone)' },
+  bulbGold: { type: 'color', default: LIT.gold, label: 'Bulb gold', describe: 'Multicolour gold bulbs (lit zone)' },
 };
 
 const presets = {
@@ -113,11 +113,11 @@ const rig = {};
 const detach = [];
 const decals = [];
 const night = {
-  bulbWarm: { color: LIT.warm, intensity: 0.9, describe: 'Warm-white string-light bulbs round the tiers.' },
-  bulbRed: { color: LIT.red, intensity: 0.9, describe: 'Red bulbs of the multicolour string.' },
-  bulbGreen: { color: LIT.green, intensity: 0.9, describe: 'Green bulbs of the multicolour string.' },
-  bulbBlue: { color: LIT.blue, intensity: 0.9, describe: 'Blue bulbs of the multicolour string.' },
-  bulbGold: { color: LIT.gold, intensity: 0.9, describe: 'Gold bulbs of the multicolour string.' },
+  bulbWarm: { color: LIT.warm, intensity: 0.9, describe: 'Warm-white string-light bulbs round the tiers' },
+  bulbRed: { color: LIT.red, intensity: 0.9, describe: 'Red bulbs of the multicolour string' },
+  bulbGreen: { color: LIT.green, intensity: 0.9, describe: 'Green bulbs of the multicolour string' },
+  bulbBlue: { color: LIT.blue, intensity: 0.9, describe: 'Blue bulbs of the multicolour string' },
+  bulbGold: { color: LIT.gold, intensity: 0.9, describe: 'Gold bulbs of the multicolour string' },
 };
 const materials = {
   needles: { kind: 'foliage', finish: 'leaf' },
@@ -588,7 +588,7 @@ return { params, presets, rig, detach, decals, night, materials, createAsset };
 })();
 
 const __file = location.protocol === 'file:';
-const { createAsset } = __file ? __mod : await import('./front-yard-fir-tree-0a278d.mjs');
+const { createAsset } = __file ? __mod : await import('/front-yard-fir-tree-0a278d.mjs');
 
 // Exactly what you configured on the site. Every knob is documented in the
 // module's own header and in https://polyfork.dev/cdn/front-yard-fir-tree-0a278d-params.json

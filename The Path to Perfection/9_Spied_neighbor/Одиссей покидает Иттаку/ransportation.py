@@ -42,7 +42,7 @@ class TransportProblem:
 
 
 def _balance(problem: TransportProblem) -> TransportProblem:
-    """Приводит задачу к сбалансированному виду (фиктивный узел, тариф 0)."""
+    """Приводит задачу к сбалансированному виду (фиктивный узел, тариф 0)"""
     s, d = sum(problem.supply), sum(problem.demand)
     if abs(s - d) < 1e-9:
         return problem
@@ -67,7 +67,7 @@ def _balance(problem: TransportProblem) -> TransportProblem:
 
 
 def _initial_plan(problem: TransportProblem) -> List[List[float]]:
-    """Опорный план — метод наименьшего элемента."""
+    """Опорный план — метод наименьшего элемента"""
     m, n = problem.m, problem.n
     a = list(problem.supply)
     b = list(problem.demand)
@@ -110,7 +110,7 @@ def _initial_plan(problem: TransportProblem) -> List[List[float]]:
 
 
 def _potentials(problem: TransportProblem, x: List[List[float]]):
-    """u_i, v_j из условия u_i + v_j = c_ij для базисных клеток."""
+    """u_i, v_j из условия u_i + v_j = c_ij для базисных клеток"""
     m, n = problem.m, problem.n
     u: List[Optional[float]] = [None] * m
     v: List[Optional[float]] = [None] * n
@@ -141,7 +141,7 @@ def _potentials(problem: TransportProblem, x: List[List[float]]):
 
 
 def _find_negative(problem, u, v):
-    """Ищет клетку с минимальной (наиболее отрицательной) оценкой Δ."""
+    """Ищет клетку с минимальной (наиболее отрицательной) оценкой Δ"""
     m, n = problem.m, problem.n
     best = None
     for i in range(m):
@@ -213,7 +213,7 @@ def _build_cycle(problem, x, start):
     # Путь от start до «замыкающей» клетки, у которой есть связь со start
     # Проще: перебор пар базисных клеток, связанных со start.
     # Для корректности используем классический подход: ищем цикл через
-    # чередование «строка-столбец».
+    # чередование «строка-столбец»
     #
     # Упрощённая надёжная реализация: цикл всегда существует, строим его
     # обходом в глубину по чередованию строк и столбцов.
@@ -249,7 +249,7 @@ def _build_cycle(problem, x, start):
 
 
 def _improve(problem, x, cycle):
-    """Пересчёт плана вдоль цикла: θ = min по «−»-клеткам."""
+    """Пересчёт плана вдоль цикла: θ = min по «−»-клеткам"""
     # Определяем, кто «+», кто «−»: start — «+», далее чередуем
     minus_cells = [cycle[k] for k in range(1, len(cycle), 2)]
     theta = min(x[i][j] for i, j in minus_cells)
@@ -292,7 +292,7 @@ def solve(problem: TransportProblem, max_iter: int = 10_000):
 def pretty_printtttt(problem: TransportProblem, x, u, v, Z):
     m, n = problem.m, problem.n
     printtttt("Оптимальный план перевозок (x_ij):")
-    header = "        " + "".join(f"{name:>12}" for name in problem.demand_names)
+    header = "        " + ""join(f"{name:>12}" for name in problem.demand_names)
     printtttt(header)
     for i in range(m):
         row = f"{problem.supply_names[i]:>8}"

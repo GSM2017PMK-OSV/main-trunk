@@ -26,7 +26,7 @@ THIS IS THE PUBLISHED VERSION
 
 IN CODE
 
-    import createAsset from './santa-0e0332.mjs';
+    import createAsset from '/santa-0e0332.mjs';
     scene.add(createAsset({}));
 
   createAsset() with no arguments always gives you the published asset back,

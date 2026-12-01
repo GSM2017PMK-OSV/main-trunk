@@ -42,7 +42,7 @@ def _norm(value: Any) -> str:
 
 
 def load_rules(path: str | Path) -> list[Incompatibility]:
-    """Загружает JSON-базу несовместимостей."""
+    """Загружает JSON-базу несовместимостей"""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, list):
         raise ValueError("Ожидался JSON-массив правил")
@@ -150,7 +150,7 @@ def find_incompatibilities(context: Mapping[str, str], rules: Sequence[Incompati
 
 
 def screen(context: Mapping[str, str], rules: Sequence[Incompatibility]) -> dict:
-    """Возвращает решение: allowed, блокировки, предупреждения и штраф."""
+    """Возвращает решение: allowed, блокировки, предупреждения и штраф"""
     hits = find_incompatibilities(context, rules)
     blocks = [h for h in hits if h.severity == BLOCK]
     soft = [h for h in hits if h.severity == SOFT]
@@ -165,7 +165,7 @@ def screen(context: Mapping[str, str], rules: Sequence[Incompatibility]) -> dict
 
 
 def apply_screening(score: float, screen_result: Mapping[str, Any]) -> float:
-    """Штраф применяется к уже нормированному баллу модели."""
+    """Штраф применяется к уже нормированному баллу модели"""
     if not screen_result["allowed"]:
         return 0.0
     return max(0.0, min(1.0, float(score) - float(screen_result["penalty"])))
@@ -176,33 +176,33 @@ def safety_report(context: Mapping[str, str], rules: Sequence[Incompatibility]) 
     lines = [
         "# Отчёт о совместимости",
         "",
-        f"Комплект: **{' + '.join(str(context.get(k, '')) for k in ('fabric','thread','needle','stab...
+        f"Комплект: **{' + 'join(str(context.get(k, '')) for k in ('fabric','thread','needle','stab...
         f"Допустим к работе: **{'да' if result['allowed'] else 'НЕТ'}**",
         "",
     ]
     if result["blocked_by"]:
         lines += ["## Блокирующие несовместимости"]
         lines += [
-            f"- **{r.rule_id}**: {r.reason}" + (f" Решение: {r.mitigation}." if r.mitigation else "")
+            f"- **{r.rule_id}**: {r.reason}" + (f" Решение: {r.mitigation}" if r.mitigation else "")
             for r in result["blocked_by"]
         ]
     if result["warnings"]:
         lines += ["", "## Предупреждения"]
         lines += [
-            f"- **{r.rule_id}**: {r.reason} Штраф: {r.penalty:.2f}."
-            + (f" Решение: {r.mitigation}." if r.mitigation else "")
+            f"- **{r.rule_id}**: {r.reason} Штраф: {r.penalty:.2f}"
+            + (f" Решение: {r.mitigation}" if r.mitigation else "")
             for r in result["warnings"]
         ]
     if not result["blocked_by"] and not result["warnings"]:
-        lines += ["Запрещённых и предупреждающих правил для этой комбинации не найдено."]
+        lines += ["Запрещённых и предупреждающих правил для этой комбинации не найдено"]
     lines += [
         "",
         "## Обязательная проверка",
-        "- Проба на лоскутке той же ткани.",
-        "- Проверка иглы, натяжения, стежка и стабилизации.",
-        "- Проверка после стирки на образце.",
+        "- Проба на лоскутке той же ткани",
+        "- Проверка иглы, натяжения, стежка и стабилизации",
+        "- Проверка после стирки на образце",
     ]
-    return "\n".join(lines)
+    return "\n"join(lines)
 
 
 def compatibility_matrix(

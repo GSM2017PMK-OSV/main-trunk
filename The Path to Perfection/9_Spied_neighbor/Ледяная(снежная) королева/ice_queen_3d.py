@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Ice Queen: procedural 3D scene. Python 3.12+. No external assets."""
+"""Ice Queen: procedural 3D scene. Python 3.12+. No external assets"""
 
 import os
 import subprocess
@@ -7,7 +7,7 @@ import sys
 import traceback
 from pathlib import Path
 
-BASE = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / ".cache"))) / "IceQueen3D"
+BASE = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "cache"))) / "IceQueen3D"
 ENV = BASE / "venv"
 LOG = BASE / "launch.log"
 BASE.mkdir(parents=True, exist_ok=True)
@@ -21,14 +21,14 @@ def report(text):
 
 def bootstrap():
     if sys.version_info < (3, 12):
-        raise RuntimeError("Нужен Python 3.12 или новее с python.org. Установите его и повторите запуск.")
+        raise RuntimeError("Нужен Python 3.12 или новее с python.org. Установите его и повторите запуск")
     python = ENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     if Path(sys.prefix).resolve() != ENV.resolve():
         if not python.exists():
             report("Создание отдельного окружения: " + str(ENV))
             subprocess.check_call([sys.executable, "-m", "venv", str(ENV)])
         return subprocess.call([str(python), str(Path(__file__).resolve()), "--inside-env"])
-    report("\nПроверка и обновление библиотек из PyPI...")
+    report("\nПроверка и обновление библиотек из PyPI")
     commands = [
         [
             sys.executable,
@@ -70,7 +70,7 @@ def bootstrap():
             check = subprocess.run([sys.executable, "-c", "import ursina, PIL, panda3d"])
             if check.returncode:
                 raise RuntimeError("Не удалось установить зависимости. Проверьте интернет и журнал: " + str(LOG))
-    report("Библиотеки готовы. Создание 3D-сцены...")
+    report("Библиотеки готовы. Создание 3D-сцены")
     run_scene()
     return 0
 
@@ -287,7 +287,7 @@ def run_scene():
         elif key == "f12":
             from datetime import datetime
 
-            filename = BASE / ("queen_" + datetime.now().strftime("%Y%m%d_%H%M%S") + ".png")
+            filename = BASE / ("queen_" + datetime.now().strftime("%Y%m%d_%H%M%S") + "png")
             app.screenshot(name=str(filename))
             report("Снимок: " + str(filename))
 
@@ -305,7 +305,7 @@ if __name__ == "__main__":
     except Exception:
         report(traceback.format_exc())
         try:
-            input("Ошибка. Подробности выше и в " + str(LOG) + "\nНажмите Enter для выхода...")
+            input("Ошибка. Подробности выше и в " + str(LOG) + "\nНажмите Enter для выхода")
         except EOFError:
             pass
         sys.exit(1)

@@ -159,7 +159,7 @@ class LightHeatInteraction:
 
 
 if __name__ == "__main__":
-    printttt("Запуск модели взаимодействия свет-тепло...")
+    printttt("Запуск модели взаимодействия свет-тепло")
     model = LightHeatInteraction()
     model.create_3d_animation()
     printttt("Анализ завершен!")

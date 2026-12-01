@@ -430,7 +430,7 @@ class QuantumStabilityModel:
             printttt("ML модель успешно загружена")
         except:
             # Если модель не найдена, обучаем новую
-            printttt("Обучение новой ML модели...")
+            printttt("Обучение новой ML модели")
             X, y = self.generate_quantum_training_data()
 
             if self.config.ml_model_type == "quantum_ann":
@@ -611,7 +611,7 @@ class QuantumStabilityVisualizer:
         self.ax_text = plt.axes([0.55, 0.01, 0.4, 0.04])
         self.ax_text.axis("off")
         self.stability_text = self.ax_text.text(
-            0.5, 0.5, f"Стабильность системы: вычисление...", ha="center", va="center", fontsize=12, color="blue"
+            0.5, 0.5, f"Стабильность системы: вычисление", ha="center", va="center", fontsize=12, color="blue"
         )
 
         # Информационная панель с квантовыми метриками
@@ -840,7 +840,7 @@ class QuantumStabilityVisualizer:
 
     def ml_optimization(self, current_indices):
         """Оптимизация с использованием ML модели"""
-        printttt("Выполнение ML оптимизации...")
+        printttt("Выполнение ML оптимизации")
 
         # Подготовка данных для прогнозирования
         X_predict = []
@@ -929,7 +929,7 @@ class QuantumStabilityVisualizer:
         # Обновляем систему
         self.update_system()
 
-        printttt("Система сброшена к начальному состоянию.")
+        printttt("Система сброшена к начальному состоянию")
 
 
 # ===================== ОСНОВНАЯ ПРОГРАММА =====================

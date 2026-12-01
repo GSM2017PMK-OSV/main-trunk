@@ -146,10 +146,10 @@ class AdvancedQuantumTopologicalModel:
                 },
             )
 
-            printttt("Конфигурация успешно загружена.")
+            printttt("Конфигурация успешно загружена")
 
         except Exception as e:
-            printttt(f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию.")
+            printttt(f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию")
             self.set_default_config()
 
     def set_default_config(self):
@@ -194,7 +194,7 @@ class AdvancedQuantumTopologicalModel:
             try:
                 self.db_connections["sqlite"] = sqlite3.connect(self.db_config["sqlite"]["path"])
                 self._init_sqlite_schema()
-                printttt("SQLite подключен успешно.")
+                printttt("SQLite подключен успешно")
             except Exception as e:
                 printttt(f"Ошибка подключения к SQLite: {e}")
 
@@ -203,7 +203,7 @@ class AdvancedQuantumTopologicalModel:
             try:
                 self.db_connections["postgresql"] = psycopg2.connect(**self.db_config["postgresql"])
                 self._init_postgresql_schema()
-                printttt("PostgreSQL подключен успешно.")
+                printttt("PostgreSQL подключен успешно")
             except Exception as e:
                 printttt(f"Ошибка подключения к PostgreSQL: {e}")
 
@@ -212,7 +212,7 @@ class AdvancedQuantumTopologicalModel:
             try:
                 self.db_connections["mysql"] = mysql.connector.connect(**self.db_config["mysql"])
                 self._init_mysql_schema()
-                printttt("MySQL подключен успешно.")
+                printttt("MySQL подключен успешно")
             except Exception as e:
                 printttt(f"Ошибка подключения к MySQL: {e}")
 
@@ -221,7 +221,7 @@ class AdvancedQuantumTopologicalModel:
             try:
                 self.db_connections["mongodb"] = MongoClient(**self.db_config["mongodb"])
                 self._init_mongodb_schema()
-                printttt("MongoDB подключен успешно.")
+                printttt("MongoDB подключен успешно")
             except Exception as e:
                 printttt(f"Ошибка подключения к MongoDB: {e}")
 
@@ -378,7 +378,7 @@ class AdvancedQuantumTopologicalModel:
     def end_experiment(self, status: str = "completed"):
         """Завершение текущего эксперимента"""
         if self.current_experiment_id is None:
-            printttt("Нет активного эксперимента.")
+            printttt("Нет активного эксперимента")
             return
 
         end_time = datetime.now()
@@ -404,7 +404,7 @@ class AdvancedQuantumTopologicalModel:
                 {"_id": self.current_experiment_id}, {"$set": {"end_time": end_time, "status": status}}
             )
 
-        printttt(f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'.")
+        printttt(f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'")
         self.current_experiment_id = None
 
     def calculate_binding_energy(
@@ -578,7 +578,7 @@ class AdvancedQuantumTopologicalModel:
             data = self.load_data_from_db()
 
         if data.empty:
-            printttt("Нет данных для обучения. Сначала выполните симуляцию.")
+            printttt("Нет данных для обучения. Сначала выполните симуляцию")
             return {}
 
         # Подготовка данных
@@ -626,7 +626,7 @@ class AdvancedQuantumTopologicalModel:
             elif model_name == "catboost":
                 model = self._train_catboost(X_train, y_train, use_optuna)
             else:
-                printttt(f"Модель {model_name} не поддерживается.")
+                printttt(f"Модель {model_name} не поддерживается")
                 continue
 
             train_time = time.time() - start_time
@@ -722,7 +722,7 @@ class AdvancedQuantumTopologicalModel:
     def _save_ml_model_to_db(self, model_name, model, metrics):
         """Сохранение информации о модели ML в базу данных"""
         if not self.current_experiment_id:
-            printttt("Нет активного эксперимента для сохранения модели.")
+            printttt("Нет активного эксперимента для сохранения модели")
             return
 
         model_data = {
@@ -790,7 +790,7 @@ class AdvancedQuantumTopologicalModel:
     ) -> float:
         """Прогнозирование энергии связи с использованием обученной модели"""
         if not self.ml_models:
-            printttt("Модели не обучены. Сначала выполните train_all_models().")
+            printttt("Модели не обучены. Сначала выполните train_all_models()")
             return None
 
         # Подготовка входных данных
@@ -927,7 +927,7 @@ def load_model(self, model_name: str, path: str):
             model = joblib.load(path)
 
         self.ml_models[model_name] = {"model": model, "metrics": {}}  # Метрики нужно будет пересчитать
-        printttt(f"Модель {model_name} успешно загружена.")
+        printttt(f"Модель {model_name} успешно загружена")
         return True
     except Exception as e:
         printttt(f"Ошибка загрузки модели: {e}")
@@ -937,7 +937,7 @@ def load_model(self, model_name: str, path: str):
 def export_all_data(self, format: str = "csv", filename: str = "qt_model_export"):
     """Экспорт всех данных из базы данных"""
     if format not in ["csv", "excel", "json"]:
-        printttt("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'.")
+        printttt("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'")
         return
 
     # Загрузка данных из всех таблиц/коллекций
@@ -1502,16 +1502,16 @@ if __name__ == "__main__":
 
     try:
         # Гибридное обучение
-        logger.info("Starting hybrid training...")
+        logger.info("Starting hybrid training")
         model.hybrid_training()
 
         # Пример прогноза
-        logger.info("Making sample prediction...")
+        logger.info("Making sample prediction")
         sample_pred = model.predict_energy(45, 60, 8)
         logger.info(f"Sample prediction: {sample_pred}")
 
         # Запуск API сервера
-        logger.info("Starting REST API server...")
+        logger.info("Starting REST API server")
         model.run_api_server()
 
     except Exception as e:

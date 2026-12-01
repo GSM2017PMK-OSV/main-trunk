@@ -9,12 +9,12 @@ import numpy as np
 
 
 def linear_phase(n: np.ndarray, alpha: float) -> np.ndarray:
-    """Return exp(2*pi*i*alpha*n), the degree-one model nilsequence."""
+    """Return exp(2*pi*i*alpha*n), the degree-one model nilsequence"""
     return np.exp(2j * np.pi * alpha * np.asarray(n, dtype=float))
 
 
 def quadratic_phase(n: np.ndarray, alpha: float, beta: float = 0.0) -> np.ndarray:
-    """Return exp(2*pi*i*(alpha*n^2 + beta*n))."""
+    """Return exp(2*pi*i*(alpha*n^2 + beta*n))"""
     n = np.asarray(n, dtype=float)
     return np.exp(2j * np.pi * (alpha * n**2 + beta * n))
 

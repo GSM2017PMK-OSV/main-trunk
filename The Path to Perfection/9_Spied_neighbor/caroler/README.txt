@@ -26,7 +26,7 @@ THIS IS THE PUBLISHED VERSION
 
 IN CODE
 
-    import createAsset from './caroler-e0234a.mjs';
+    import createAsset from '/caroler-e0234a.mjs';
     scene.add(createAsset({}));
 
   createAsset() with no arguments always gives you the published asset back,

@@ -1,4 +1,4 @@
-"""Визуализация гилетической динамики."""
+"""Визуализация гилетической динамики"""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -7,7 +7,7 @@ from .model import GileticSystem
 
 
 def draw_phase_portrait(system: GileticSystem, filename: str) -> None:
-    """Фазовый портрет в координатах (значение, живость)."""
+    """Фазовый портрет в координатах (значение, живость)"""
     alpha = system.alpha
     beta = system.beta
     epsilon = system.epsilon
@@ -90,7 +90,7 @@ def draw_phase_portrait(system: GileticSystem, filename: str) -> None:
 
 
 def draw_trajectory(result: dict, filename: str) -> None:
-    """Рисует динамику значения и живости."""
+    """Рисует динамику значения и живости"""
     liveliness = result["liveliness"]
     steps = list(range(len(liveliness)))
 
@@ -124,7 +124,7 @@ def draw_trajectory(result: dict, filename: str) -> None:
 
 
 def draw_resonance_dynamics(result: dict, filename: str) -> None:
-    """Рисует принятое развитие по шагам."""
+    """Рисует принятое развитие по шагам"""
     accepted = result["accepted"]
     steps = list(range(len(accepted)))
     counts = [len(a) for a in accepted]

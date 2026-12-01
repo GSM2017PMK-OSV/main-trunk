@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 
-_OUTDIR = Path.home() / ".program_data"
+_OUTDIR = Path.home() / "program_data"
 _OUTDIR.mkdir(parents=True, exist_ok=True)
 
 # Конфигурация системы
@@ -166,7 +166,7 @@ class Visualizer:
 def main():
     """Основная функция"""
     try:
-        logging.info("Запуск визуализации...")
+        logging.info("Запуск визуализации")
 
         # Расчет данных
         physics = PhysicsEngine()

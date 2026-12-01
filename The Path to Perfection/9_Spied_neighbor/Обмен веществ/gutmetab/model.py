@@ -40,6 +40,6 @@ def rhs(t, x, F, T, Ab=0.0, p: Params = Params()):
 
 
 def equilibrate(x0, F, T, Ab=0.0, p: Params = Params(), t_end=300.0):
-    """Integrate to (approximate) steady state and return the final state."""
+    """Integrate to (approximate) steady state and return the final state"""
     sol = solve_ivp(rhs, [0, t_end], x0, args=(F, T, Ab, p), rtol=1e-8, atol=1e-10)
     return sol.y[:, -1]

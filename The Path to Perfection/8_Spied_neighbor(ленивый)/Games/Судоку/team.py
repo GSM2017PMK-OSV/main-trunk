@@ -1,4 +1,4 @@
-"""Команда: один агент или рой. Рой голосует за ход (взвешенно по уверенности)."""
+"""Команда: один агент или рой. Рой голосует за ход (взвешенно по уверенности)"""
 
 from collections import defaultdict
 from typing import List
@@ -22,7 +22,7 @@ class Team:
         return cls(name, [make_agent(strategy, f"{name}-{strategy}", seed)])
 
     def choose_move(self, board, active=None):
-        """active — выборочное число агентов роя (список индексов или int = первые N)."""
+        """active — выборочное число агентов роя (список индексов или int = первые N)"""
         if isinstance(active, int):
             pool = self.agents[: max(1, active)]
         elif active:

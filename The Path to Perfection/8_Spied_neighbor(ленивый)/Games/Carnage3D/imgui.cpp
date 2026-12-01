@@ -520,7 +520,7 @@ CODE
                        new: ImGui_XXXX_RenderDrawLists(ImDrawData* draw_data).
                          parameters: 'cmd_lists' becomes 'draw_data->CmdLists', 'cmd_lists_count' be...
                          ImDrawList: 'commands' becomes 'CmdBuffer', 'vtx_buffer' becomes 'VtxBuffer', 'IdxBuffer' is new.
-                         ImDrawCmd:  'vtx_count' becomes 'ElemCount', 'clip_rect' becomes 'ClipRect'...
+                         ImDrawCmd:  'vtx_count' becomes 'ElemCount', 'clip_rect' becomes 'ClipRect'
                      - each ImDrawList now contains both a vertex buffer and an index buffer. For ea...
                      - if you REALLY cannot render indexed primitives, you can call the draw_data->D...
                      - refer to code in the examples/ folder or ask on the GitHub if you are unsure ...
@@ -605,7 +605,7 @@ CODE
     situations (e.g. Unity uses it own implementation of the IMGUI paradigm).
     To reduce the ambiguity without affecting existing code bases, I have decided on an alternate,
     longer name "Dear ImGui" that people can use to refer to this specific library.
-    Please try to refer to this library as "Dear ImGui".
+    Please try to refer to this library as "Dear ImGui"
 
  Q: How can I tell whether to dispatch mouse/keyboard to Dear ImGui or to my application?
  A: You can read the 'io.WantCaptrueMouse', 'io.WantCaptrueKeyboard' and 'io.WantTextInput' flags fr...
@@ -619,7 +619,7 @@ CODE
      Those flags are updated by ImGui::NewFrame(). Preferably read the flags after calling NewFrame(...
      perfectly fine, as the bool toggle fairly rarely. If you have on a touch device, you might find...
     Note: Text input widget releases focus on "Return KeyDown", so the subsequent "Return KeyUp" eve...
-     have 'io.WantCaptrueKeyboard=false'. Depending on your application logic it may or not be incon...
+     have 'io.WantCaptrueKeyboard=false' Depending on your application logic it may or not be incon...
      were targeted for Dear ImGui, e.g. with an array of bool, and filter out the corresponding key-ups.)
 
  Q: How can I display an image? What is ImTextrueID, how does it works?
@@ -633,7 +633,7 @@ CODE
     - Dear ImGui's job is to create "meshes", defined in a renderer-agnostic format made of draw commands and vertices.
       At the end of the frame those meshes (ImDrawList) will be displayed by your rendering function...
       to render them is generally fairly short (a few dozen lines). In the examples/ folder we provi...
-    - Each rendering function decides on a data type to represent "textrues". The concept of what is...
+    - Each rendering function decides on a data type to represent "textrues" The concept of what is...
       We carry the information to identify a "textrue" in the ImTextrueID type.
       ImTextrueID is nothing more that a void*, aka 4/8 bytes worth of data: just enough to store 1 ...
       Dear ImGui doesn't know or understand what you are storing in ImTextrueID, it merely pass ImTe...
@@ -725,7 +725,7 @@ CODE
 
    - ID are uniquely scoped within windows, tree nodes, etc. which all pushes to the ID stack. Having
      two buttons labeled "OK" in different windows or different tree locations is fine.
-     We used "..." above to signify whatever was already pushed to the ID stack previously:
+     We used "" above to signify whatever was already pushed to the ID stack previously:
 
        Begin("MyWindow");
        Button("OK");          // Label = "OK",     ID = hash of ("MyWindow", "OK")
@@ -938,7 +938,7 @@ CODE
       your own ImDrawListSharedData, and then call your rendered code with your own ImDrawList or ImDrawData data.
 
  Q: How can I use this without a mouse, without a keyboard or without a screen? (gamepad, input share, remote display)
- A: - You can control Dear ImGui with a gamepad. Read about navigation in "Using gamepad/keyboard navigation controls".
+ A: - You can control Dear ImGui with a gamepad. Read about navigation in "Using gamepad/keyboard navigation controls"
       (short version: map gamepad inputs into the io.NavInputs[] array + set io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad)
     - You can share your computer mouse seamlessly with your console/tablet/phone using Synergy (https://symless.com/synergy)
       This is the preferred solution for developer productivity.
@@ -972,7 +972,7 @@ CODE
 
  - tip: you can call Begin() multiple times with the same name during the same frame, it will keep appending to the same window.
         this is also useful to set yourself in the context of another window (to get/set other settings)
- - tip: you can create widgets without a Begin()/End() block, they will go in an implicit window called "Debug".
+ - tip: you can create widgets without a Begin()/End() block, they will go in an implicit window called "Debug"
  - tip: the ImGuiOnceUponAFrame helper will allow run the block of code only once a frame. You can u...
         of a deep nested inner loop in your code.
  - tip: you can call Render() multiple times (e.g for VR renders).
@@ -3631,14 +3631,14 @@ static void NewFrameSanityChecks()
     IM_ASSERT(g.IO.Fonts->Fonts[0]->IsLoaded()                          && "Font Atlas not built. Di...
     IM_ASSERT(g.Style.CurveTessellationTol > 0.0f                       && "Invalid style setting!");
     IM_ASSERT(g.Style.Alpha >= 0.0f && g.Style.Alpha <= 1.0f            && "Invalid style setting. A...
-    IM_ASSERT(g.Style.WindowMinSize.x >= 1.0f && g.Style.WindowMinSize.y >= 1.0f && "Invalid style setting.");
+    IM_ASSERT(g.Style.WindowMinSize.x >= 1.0f && g.Style.WindowMinSize.y >= 1.0f && "Invalid style setting");
     IM_ASSERT(g.Style.WindowMenuButtonPosition == ImGuiDir_Left || g.Style.WindowMenuButtonPosition == ImGuiDir_Right);
     for (int n = 0; n < ImGuiKey_COUNT; n++)
         IM_ASSERT(g.IO.KeyMap[n] >= -1 && g.IO.KeyMap[n] < IM_ARRAYSIZE(g.IO.KeysDown) && "io.KeyMap...
 
     // Perform simple check: required key mapping (we intentionally do NOT check all keys to not pre...
     if (g.IO.ConfigFlags & ImGuiConfigFlags_NavEnableKeyboard)
-        IM_ASSERT(g.IO.KeyMap[ImGuiKey_Space] != -1 && "ImGuiKey_Space is not mapped, required for keyboard navigation.");
+        IM_ASSERT(g.IO.KeyMap[ImGuiKey_Space] != -1 && "ImGuiKey_Space is not mapped, required for keyboard navigation");
 
     // Perform simple check: the beta io.ConfigWindowsResizeFromEdges option requires back-end to ho...
     if (g.IO.ConfigWindowsResizeFromEdges && !(g.IO.BackendFlags & ImGuiBackendFlags_HasMouseCursors))
@@ -3871,7 +3871,7 @@ void ImGui::UpdateDebugToolItemPicker()
         ImGui::SetNextWindowBgAlpha(0.60f);
         ImGui::BeginTooltip();
         ImGui::Text("HoveredId: 0x%08X", hovered_id);
-        ImGui::Text("Press ESC to abort picking.");
+        ImGui::Text("Press ESC to abort picking");
         ImGui::TextColored(GetStyleColorVec4(hovered_id ? ImGuiCol_Text : ImGuiCol_TextDisabled), "Click to break in debugger!");
         ImGui::EndTooltip();
     }
@@ -4162,7 +4162,7 @@ void ImGui::EndFrame()
     if (g.DragDropActive && g.DragDropSourceFrameCount < g.FrameCount)
     {
         g.DragDropWithinSourceOrTarget = true;
-        SetTooltip("...");
+        SetTooltip("");
         g.DragDropWithinSourceOrTarget = false;
     }
 
@@ -9379,7 +9379,7 @@ void ImGui::LoadIniSettingsFromMemory(const char* ini_data, size_t ini_size)
             continue;
         if (line[0] == '[' && line_end > line && line_end[-1] == ']')
         {
-            // Parse "[Type][Name]". Note that 'Name' can itself contains [] characters, which is ac...
+            // Parse "[Type][Name]" Note that 'Name' can itself contains [] characters, which is ac...
             line_end[-1] = 0;
             const char* name_end = line_end - 1;
             const char* type_start = line + 1;
@@ -9954,7 +9954,7 @@ void ImGui::ShowMetricsWindow(bool* p_open)
     if (ImGui::TreeNode("Tools"))
     {
         // The Item Picker tool is super useful to visually select an item and break into the call-s...
-        if (ImGui::Button("Item Picker.."))
+        if (ImGui::Button("Item Picker"))
             ImGui::DebugStartItemPicker();
 
         ImGui::Checkbox("Show windows begin order", &show_windows_begin_order);

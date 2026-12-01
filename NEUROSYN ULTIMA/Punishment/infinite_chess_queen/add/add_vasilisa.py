@@ -127,9 +127,9 @@ class Zercaltse:
         })
 
     def ask(self, query=None):
-        """На вопрос «свет мой, зеркальце, скажи» — вернуть последний отчёт."""
+        """На вопрос «свет мой, зеркальце, скажи» — вернуть последний отчёт"""
         if not self.events:
-            return "Зеркальце молчит. Ничего не произошло."
+            return "Зеркальце молчит. Ничего не произошло"
         if query:
             relevant = [e for e in self.events if query.lower() in e["text"].lower()]
             if relevant:
@@ -184,7 +184,7 @@ from .gusli import Gusli
 
 
 class Vasilisa:
-    def __init__(self, repo_root=".", log_path="vasilisa/skazka.log"):
+    def __init__(self, repo_root="", log_path="vasilisa/skazka.log"):
         self.root = Path(repo_root).resolve()
         self.terem = Terem()
         self.klubok = Klubok(self.terem)
@@ -195,7 +195,7 @@ class Vasilisa:
     # ---------- совет ----------
     def call_council(self, name, agent, role):
         self.terem.register(name, agent, role)
-        self.zercaltse.reflect(f"В терем вошёл: {name} ({role}).")
+        self.zercaltse.reflect(f"В терем вошёл: {name} ({role})")
         self.gusli.play(f"[СОВЕТ] {name} — {role}")
         return self
 
@@ -204,7 +204,7 @@ class Vasilisa:
 
     # ---------- указы ----------
     def issue_decree(self, text, prefer=None):
-        """Указ: кому и что делать."""
+        """Указ: кому и что делать"""
         target = self.klubok.route(task=text, prefer=prefer)
         decree = {"text": text, "target": target}
         self.decrees.append(decree)
@@ -220,10 +220,10 @@ class Vasilisa:
         """
         target = self.klubok.route(task, prefer)
         if target is None:
-            return {"error": "Терем пуст — некого посылать."}
+            return {"error": "Терем пуст — некого посылать"}
         agent = self.terem.get(target)
         if not hasattr(agent, "handle"):
-            return {"error": f"Агент {target} не умеет handle()."}
+            return {"error": f"Агент {target} не умеет handle()"}
         try:
             result = agent.handle(task, payload or {})
         except Exception as e:
@@ -245,7 +245,7 @@ class Vasilisa:
         n = len(self.terem.members())
         return (f"Василиса Прекрасная восседает в тереме. "
                 f"На совете: {n} агентов. "
-                f"Указов выдано: {len(self.decrees)}.")
+                f"Указов выдано: {len(self.decrees)}")
 '''
 
 # ---------------------------------------------------------------
@@ -317,10 +317,10 @@ class DeathStarAdapter:
 # examples/run_vasilisa.py
 # ---------------------------------------------------------------
 FILES["examples/run_vasilisa.py"] = '''# -*- coding: utf-8 -*-
-"""Совет у Василисы Прекрасной."""
+"""Совет у Василисы Прекрасной"""
 
 import sys, os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "")))
 
 from pathlib import Path
 from vasilisa.vasilisa import Vasilisa
@@ -380,7 +380,7 @@ def main():
     # 6) Финал
     printt("\\n" + "=" * 64)
     printt(vas.describe())
-    printt("Сказка сказывается, дело делается.")
+    printt("Сказка сказывается, дело делается")
     printt("=" * 64)
 
 

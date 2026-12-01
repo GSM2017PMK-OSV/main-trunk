@@ -1,4 +1,4 @@
-"""SRM visualization script."""
+"""SRM visualization script"""
 
 import sys
 from pathlib import Path
@@ -24,7 +24,7 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def main() -> None:
-    """Illustrate the Green-Tao-style transfer intuition."""
+    """Illustrate the Green-Tao-style transfer intuition"""
     n = 256
     model = SRMModel(seed=13)
     result = model.transfer_test(n=n, progression_length=3)

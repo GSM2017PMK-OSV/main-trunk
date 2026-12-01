@@ -15,7 +15,7 @@ from typing import Dict, List, Mapping, Sequence, Tuple
 
 @dataclass(frozen=True)
 class Irrep:
-    """An irreducible representation label, such as "A1", "Eg", or "T2g"."""
+    """An irreducible representation label, such as "A1", "Eg", or "T2g""""
 
     name: str
 
@@ -25,7 +25,7 @@ class Irrep:
 
 @dataclass(frozen=True)
 class CharacterRow:
-    """Character data for one irreducible representation."""
+    """Character data for one irreducible representation"""
 
     irrep: Irrep
     dimension: int
@@ -38,7 +38,7 @@ class CharacterRow:
 
 @dataclass
 class JahnTellerResult:
-    """Result of applying the Jahn-Teller criterion to one electronic irrep."""
+    """Result of applying the Jahn-Teller criterion to one electronic irrep"""
 
     group_name: str
     electronic_irrep: Irrep
@@ -53,14 +53,14 @@ class JahnTellerResult:
         if not self.is_jt_active:
             return (
                 f"{self.electronic_irrep} in {self.group_name}: "
-                "no non-totally-symmetric JT-active vibrational coordinate found."
+                "no non-totally-symmetric JT-active vibrational coordinate found"
             )
-        active = ", ".join(str(x) for x in self.active_vibrations)
-        return f"{self.electronic_irrep} in {self.group_name} is JT-active. " f"Active vibrational irreps: {active}."
+        active = ", "join(str(x) for x in self.active_vibrations)
+        return f"{self.electronic_irrep} in {self.group_name} is JT-active. " f"Active vibrational irreps: {active}"
 
 
 class PointGroup:
-    """A finite point group described by a character table."""
+    """A finite point group described by a character table"""
 
     def __init__(
         self,
@@ -70,7 +70,7 @@ class PointGroup:
         vibrational_representation: Mapping[Irrep, int],
     ) -> None:
         if len(classes) != len(next(iter(rows)).characters):
-            raise ValueError("Number of classes must match number of characters.")
+            raise ValueError("Number of classes must match number of characters")
 
         self.name = name
         self.classes = tuple(classes)
@@ -82,7 +82,7 @@ class PointGroup:
         self._by_name: Dict[str, CharacterRow] = {row.irrep.name: row for row in self.rows}
 
         if len(self._by_name) != len(self.rows):
-            raise ValueError("Irreducible-representation labels must be unique.")
+            raise ValueError("Irreducible-representation labels must be unique")
 
     @classmethod
     def from_builtin(cls, name: str) -> "PointGroup":
@@ -91,8 +91,8 @@ class PointGroup:
         try:
             return BUILTIN_GROUPS[name]()
         except KeyError as exc:
-            available = ", ".join(sorted(BUILTIN_GROUPS))
-            raise ValueError(f"Unknown built-in point group {name!r}. Available: {available}.") from exc
+            available = ", "join(sorted(BUILTIN_GROUPS))
+            raise ValueError(f"Unknown built-in point group {name!r}. Available: {available}") from exc
 
     @property
     def irreps(self) -> List[Irrep]:
@@ -103,7 +103,7 @@ class PointGroup:
         try:
             return self._by_name[name]
         except KeyError as exc:
-            raise KeyError(f"Point group {self.name} has no irreducible representation {name!r}.") from exc
+            raise KeyError(f"Point group {self.name} has no irreducible representation {name!r}") from exc
 
     def character(self, irrep: Irrep | str, class_index: int) -> int:
         return self.row(irrep).characters[class_index]
@@ -119,7 +119,7 @@ class PointGroup:
         conjugation is omitted.
         """
         if len(characters) != len(self.classes):
-            raise ValueError("Character vector length must equal number of classes.")
+            raise ValueError("Character vector length must equal number of classes")
 
         class_sizes = self._class_sizes()
         group_order = sum(class_sizes)
@@ -146,7 +146,7 @@ class PointGroup:
         """
         identity_column = [row.characters[0] for row in self.rows]
         if any(d <= 0 for d in identity_column):
-            raise ValueError("The first character-table column must contain positive dimensions.")
+            raise ValueError("The first character-table column must contain positive dimensions")
 
         group_order = sum(d * d for d in identity_column)
         sizes = [identity_column[k] for k in range(len(self.classes))]
@@ -155,7 +155,7 @@ class PointGroup:
         sizes[0] = 1
         if sum(sizes) != group_order:
             raise ValueError(
-                "Character-table class sizes do not reconstruct the group order. " "Check the supplied character table."
+                "Character-table class sizes do not reconstruct the group order. " "Check the supplied character table"
             )
         return sizes
 
@@ -196,16 +196,16 @@ class PointGroup:
             return self._class_square_map[class_index]
         except AttributeError as exc:
             raise AttributeError(
-                "This point group does not define class-square information, " "which is required to compute Sym^2."
+                "This point group does not define class-square information, " "which is required to compute Sym^2"
             ) from exc
 
     def with_class_squares(self, class_square_map: Mapping[int, int]) -> "PointGroup":
-        """Attach a mapping class_index -> class_index_of_square."""
+        """Attach a mapping class_index -> class_index_of_square"""
         self._class_square_map = dict(class_square_map)
         return self
 
     def check_jahn_teller(self, electronic_irrep: Irrep | str) -> JahnTellerResult:
-        """Apply the Jahn-Teller criterion to one electronic irrep."""
+        """Apply the Jahn-Teller criterion to one electronic irrep"""
         irrep = electronic_irrep if isinstance(electronic_irrep, Irrep) else Irrep(electronic_irrep)
         row = self.row(irrep)
         symmetric_square = self.symmetric_square(irrep)
@@ -224,17 +224,17 @@ class PointGroup:
         if row.dimension == 1:
             explanation = (
                 f"{irrep} is one-dimensional, so it is not electronically degenerate "
-                "and the Jahn-Teller theorem does not apply."
+                "and the Jahn-Teller theorem does not apply"
             )
         elif active:
             explanation = (
-                f"Sym^2({irrep}) contains {', '.join(str(x) for x in active)}, "
+                f"Sym^2({irrep}) contains {', 'join(str(x) for x in active)}, "
                 "which also occurs in the vibrational representation. "
-                "A non-totally-symmetric distortion can linearly split the degeneracy."
+                "A non-totally-symmetric distortion can linearly split the degeneracy"
             )
         else:
             explanation = (
-                f"Sym^2({irrep}) has no non-totally-symmetric component in the " "supplied vibrational representation."
+                f"Sym^2({irrep}) has no non-totally-symmetric component in the " "supplied vibrational representation"
             )
 
         return JahnTellerResult(
@@ -250,5 +250,5 @@ class PointGroup:
 
 
 def check_jahn_teller(group: PointGroup, electronic_irrep: Irrep | str) -> JahnTellerResult:
-    """Convenience function for PointGroup.check_jahn_teller."""
+    """Convenience function for PointGroup.check_jahn_teller"""
     return group.check_jahn_teller(electronic_irrep)

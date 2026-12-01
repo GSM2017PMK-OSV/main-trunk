@@ -51,7 +51,7 @@ func Decode(data []byte, field Field) (map[string]any, error) {
 // specification gives a string, or the other way round), null or an object
 // is no receipt.
 func (f Field) in(m map[string]any) bool {
-	keys := strings.Split(f.path, ".")
+	keys := strings.Split(f.path, "")
 	for _, k := range keys[:len(keys)-1] {
 		next, ok := m[k].(map[string]any)
 		if !ok {

@@ -1,4 +1,4 @@
-"""[NEW] Surrogate checks (small dataset to keep runtime short)."""
+"""[NEW] Surrogate checks (small dataset to keep runtime short)"""
 
 from gutmetab.nn import generate_dataset, predict_inflammation, train
 from sklearn.metrics import r2_score

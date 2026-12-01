@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/"
 
 if [[ $# -ne 1 ]]; then
   echo "Usage: $0 <major|minor|patch|x.y.z>" >&2
@@ -13,10 +13,10 @@ files=(
   "plugins/obsidian/.claude-plugin/plugin.json"
   "plugins/obsidian/.cursor-plugin/plugin.json"
   "plugins/obsidian/gemini-extension.json"
-  ".claude-plugin/marketplace.json"
+  "claude-plugin/marketplace.json"
 )
 
-current_version="$(sed -nE 's/^[[:space:]]*"version": "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' "${files[0]}" | head -n 1)"
+current_version="$(sed -nE 's/^[[:space:]]*"version": "([0-9]+\.[0-9]+\.[0-9]+)"*/\1/p' "${files[0]}" | head -n 1)"
 IFS=. read -r major minor patch <<< "$current_version"
 
 case "$1" in

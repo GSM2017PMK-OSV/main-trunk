@@ -9,7 +9,7 @@ import torch.nn as nn  # требует torch
 from matplotlib.animation import FuncAnimation
 from pydantic import BaseModel  # требует pydantic
 
-_DATA_DIR = os.path.join(os.path.expanduser("~"), ".program_data")
+_DATA_DIR = os.path.join(os.path.expanduser("~"), "program_data")
 os.makedirs(_DATA_DIR, exist_ok=True)
 
 # Создаем папку для сохранения на рабочем столе
@@ -121,7 +121,7 @@ class TopologicalEncoder:
         self.logger = logging.getLogger("TopologicalEncoder")
 
     def build_simplicial_complex(self, formula):
-        """Строит симплициальный комплекс для булевой формулы (3-SAT)."""
+        """Строит симплициальный комплекс для булевой формулы (3-SAT)"""
         st = SimplexTree()
         for clause in formula:
             st.insert(clause)
@@ -129,7 +129,7 @@ class TopologicalEncoder:
         return st.betti_numbers()[1]  # rank H1
 
     def geometric_spiral(self, problem_params):
-        """Генерирует параметрическую спираль для задачи."""
+        """Генерирует параметрическую спираль для задачи"""
         t = np.linspace(0, 20 * np.pi, problem_params["resolution"])
         x = problem_params["base_radius"] * np.sin(t * problem_params["twist_factor"])
         y = problem_params["base_radius"] * np.cos(t * problem_params["twist_factor"])
@@ -152,7 +152,7 @@ class HybridSolver:
             return self.models["optimizer"].predict(topology["x"].reshape(1, -1))
 
     def _loss_function(self, params, topology):
-        """Целевая функция для оптимизации."""
+        """Целевая функция для оптимизации"""
         return np.sum((params - topology["x"]) ** 2)
 
 
@@ -162,7 +162,7 @@ class VerificationEngine:
         self.thresholds = {"homology_rank": 0.95, "energy_deviation": 0.1}
 
     def verify(self, solution, topology):
-        """Проверяет решение по топологии и энергии."""
+        """Проверяет решение по топологии и энергии"""
         # Проверка роста H1
         h1 = TopologicalEncoder().build_simplicial_complex(solution)
         is_valid = h1 >= self.thresholds["homology_rank"]
@@ -183,7 +183,7 @@ class SelfLearningSystem:
         self.knowledge_db = "knowledge.json"
 
     def update_models(self, new_data):
-        """Обновляет ML-модели на основе новых данных."""
+        """Обновляет ML-модели на основе новых данных"""
         X = new_data["featrues"]
         y = new_data["target"]
         self.models["optimizer"].fit(X, y)
@@ -227,7 +227,7 @@ if __name__ == "__main__":
 
 class PhysicalSystemEncoder:
     def encode_pyramid_params(self, a, h):
-        """Кодирует параметры пирамиды в задачу оптимизации."""
+        """Кодирует параметры пирамиды в задачу оптимизации"""
         return {"base_radius": a / 2, "height_factor": h / 100, "twist_factor": np.pi / 4}  # 45° для "золотого сечения"
 
 
@@ -256,7 +256,7 @@ class TopologicalEncoder:
         self.logger = logging.getLogger("TopologicalEncoder")
 
     def build_complex(self, formula):
-        """Строит симплициальный комплекс для 3-SAT."""
+        """Строит симплициальный комплекс для 3-SAT"""
         st = SimplexTree()
         for clause in formula:
             st.insert(clause)
@@ -264,7 +264,7 @@ class TopologicalEncoder:
         return st.betti_numbers()[1]  # rank H1
 
     def generate_spiral(self, problem_type):
-        """Генерирует 3D-спираль на основе типа задачи."""
+        """Генерирует 3D-спираль на основе типа задачи"""
         t = np.linspace(0, 20 * np.pi, self.config.GEOMETRY_PARAMS["resolution"])
         r = self.config.GEOMETRY_PARAMS["base_radius"]
         twist = self.config.GEOMETRY_PARAMS["twist_factor"]
@@ -288,7 +288,7 @@ class HybridSolver:
         self.coq = coq_api.CoqClient()  # Интеграция с Coq
 
     def solve(self, problem, topology):
-        """Гибридное решение: Coq + ML + оптимизация."""
+        """Гибридное решение: Coq + ML + оптимизация"""
         if problem["type"] == "3-SAT":
             # Формальное доказательство в Coq
             coq_proof = self.coq.verify_p_np(problem)
@@ -302,14 +302,14 @@ class HybridSolver:
             return solution, coq_proof
 
     def _optimize(self, topology):
-        """Численная оптимизация методом SLSQP."""
+        """Численная оптимизация методом SLSQP"""
         result = minimize(
             self._loss_func, x0=np.random.rand(100), args=(topology,), method="SLSQP", bounds=[(0, 1)] * 100
         )
         return result.x
 
     def _ml_correct(self, solution, topology):
-        """Коррекция решения через ML."""
+        """Коррекция решения через ML"""
         return self.models["topology_optimizer"].predict(solution.reshape(1, -1))
 
 
@@ -320,7 +320,7 @@ class VerificationEngine:
         self.z3_solver = z3.Solver()  # SMT-решатель
 
     def verify(self, solution, problem):
-        """Многоуровневая проверка."""
+        """Многоуровневая проверка"""
         # 1. Проверка в SAT-решателе
         is_sat_valid = self._check_sat(solution)
 
@@ -344,11 +344,11 @@ class PhysicalSimulator:
         self.sacred_numbers = [185, 236, 38, 451]  # "Сакральные" константы
 
     def encode_problem(self, problem):
-        """Кодирует задачу в параметры пирамиды."""
+        """Кодирует задачу в параметры пирамиды"""
         return {"base": problem["size"] / self.sacred_numbers[0], "height": problem["size"] / self.sacred_numbers[1]}
 
     def solve(self, encoded_problem):
-        """Эмпирическое "решение" через физические параметры."""
+        """Эмпирическое "решение" через физические параметры"""
         return np.array([encoded_problem["base"] * 0.5, encoded_problem["height"] * 0.618])  # Золотое сечение
 
 
@@ -359,7 +359,7 @@ class KnowledgeBase:
         self._init_db()
 
     def _init_db(self):
-        """Инициализирует таблицы."""
+        """Инициализирует таблицы"""
         cursor = self.conn.cursor()
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS solutions (
@@ -372,7 +372,7 @@ class KnowledgeBase:
         self.conn.commit()
 
     def save_solution(self, solution_id, problem_type, solution, accuracy):
-        """Сохраняет решение в базу."""
+        """Сохраняет решение в базу"""
         cursor = self.conn.cursor()
         cursor.execute(
             """
@@ -408,7 +408,7 @@ class UniversalNPSolver:
         self.visualizer = Visualizer()
 
     def solve_problem(self, problem):
-        """Полный цикл решения."""
+        """Полный цикл решения"""
         # 1. Кодирование
         topology = self.encoder.generate_spiral(problem["type"])
 
@@ -477,7 +477,7 @@ class TopologicalEncoder:
         self.params = settings.GEOMETRY_PARAMS
 
     def encode_3sat(self, clauses):
-        """Кодирует 3-SAT в симплициальный комплекс."""
+        """Кодирует 3-SAT в симплициальный комплекс"""
         st = SimplexTree()
         for clause in clauses:
             st.insert(clause)
@@ -485,7 +485,7 @@ class TopologicalEncoder:
         return st.betti_numbers()[1]  # rank H1
 
     def generate_spiral(self, problem_type):
-        """Генерирует 3D-спираль для задачи."""
+        """Генерирует 3D-спираль для задачи"""
         t = np.linspace(0, 20 * np.pi, self.params["resolution"])
         r = self.params["base_radius"]
         x = r * np.sin(t * self.params["twist_factor"])
@@ -506,7 +506,7 @@ class HybridSolver:
         self.ml_model = GradientBoostingRegressor(n_estimators=200)
 
     def solve(self, problem, topology):
-        """Гибридное решение: оптимизация + ML."""
+        """Гибридное решение: оптимизация + ML"""
         if problem["type"] == "3-SAT":
             # Численная оптимизация
             initial_guess = np.random.rand(100)
@@ -534,7 +534,7 @@ class PhysicalSimulator:
         self.sacred_numbers = settings.SACRED_NUMBERS
 
     def solve(self, problem):
-        """Эмпирическое решение через параметры пирамиды."""
+        """Эмпирическое решение через параметры пирамиды"""
         base = problem["size"] / self.sacred_numbers[0]
         height = problem["size"] / self.sacred_numbers[1]
         return {"solution": [base * 0.5, height * 0.618], "energy": base * height}  # Золотое сечение
@@ -559,7 +559,7 @@ class VerificationEngine:
         self.z3_solver = z3.Solver()
 
     def verify(self, solution, problem):
-        """Многоуровневая верификация."""
+        """Многоуровневая верификация"""
         # 1. Проверка в SAT-решателе
         self.sat_solver.add_clause([1, 2, -3])  # Пример формулы
         sat_valid = self.sat_solver.solve()
@@ -605,7 +605,7 @@ class UniversalNPSolver:
         self.verifier = VerificationEngine()
 
     def solve(self, problem):
-        """Полный цикл решения."""
+        """Полный цикл решения"""
         # 1. Топологическое кодирование
         topology = self.encoder.generate_spiral(problem["type"])
 
@@ -723,18 +723,18 @@ class HybridSolver:
         return {"solution": final_sol, "quantum_solution": quantum_sol, "coq_proof": proof}
 
     def _loss_function(self, params, topology):
-        """Целевая функция для оптимизации."""
+        """Целевая функция для оптимизации"""
         return np.sum((params - topology["x"]) ** 2)
 
     def _optimize(self, topology):
-        """Численная оптимизация методом SLSQP."""
+        """Численная оптимизация методом SLSQP"""
         result = minimize(
             self._loss_func, x0=np.random.rand(100), args=(topology,), method="SLSQP", bounds=[(0, 1)] * 100
         )
         return result.x
 
     def _ml_correct(self, solution, topology):
-        """Коррекция решения через ML."""
+        """Коррекция решения через ML"""
         return self.models["topology_optimizer"].predict(solution.reshape(1, -1))
 
     def _loss_func(self, x, topology):
@@ -755,11 +755,11 @@ class PhysicalSimulator:
         self.sacred_numbers = [185, 236, 38, 451]  # "Сакральные" константы
 
     def encode_problem(self, problem):
-        """Кодирует задачу в параметры пирамиды."""
+        """Кодирует задачу в параметры пирамиды"""
         return {"base": problem["size"] / self.sacred_numbers[0], "height": problem["size"] / self.sacred_numbers[1]}
 
     def solve(self, problem):
-        """Эмпирическое решение через параметры пирамиды."""
+        """Эмпирическое решение через параметры пирамиды"""
         base = problem["size"] / self.sacred_numbers[0]
         height = problem["size"] / self.sacred_numbers[1]
         return {"solution": [base * 0.5, height * 0.618], "energy": base * height}  # Золотое сечение
@@ -784,7 +784,7 @@ class VerificationEngine:
         self.thresholds = {"homology_rank": 0.95, "energy_deviation": 0.1}
 
     def verify(self, solution, problem):
-        """Многоуровневая верификация."""
+        """Многоуровневая верификация"""
         # 1. Проверка в SAT-решателе
         self.sat_solver.add_clause([1, 2, -3])  # Пример формулы
         sat_valid = self.sat_solver.solve()

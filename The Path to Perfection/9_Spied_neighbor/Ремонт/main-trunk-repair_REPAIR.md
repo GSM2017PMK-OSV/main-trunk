@@ -68,14 +68,14 @@
 
 Извлечена глубокая копия, выведена на верхний уровень. Плюс: `__futrue__` →
 `__futrue__`, обрезанная строка `def are_structrues_isomorphic(...MathematicalStr...`,
-`'|'join` → `'|'.join`, тело `__main__`.
+`'|'join` → `'|'join`, тело `__main__`.
 
 **Проверка:** инварианты считаются (7 метрик), изоморфизм, подпись SHA-256,
 доказательство с аксиомами (`score 0.54`).
 
 ### `ClassicalMathematics/MathDependencyResolver.py` → `modules/ClassicalMathematics__MathDependencyResolver.py`
 301 строка. Восстановлено: импорты, `class :` → `MathematicalRepositoryProcessor`,
-5 потерянных `'...'.join(`, `prefix = "" * level` → `"." * level`, тело `__main__`.
+5 потерянных `''join(`, `prefix = "" * level` → `"" * level`, тело `__main__`.
 
 **Отдельно:** исправлен логический дефект, который есть и в снимке до ботов —
 порядок зависимостей не работал, т.к. зависимости хранятся как `y`, а ключи
@@ -105,7 +105,7 @@ python3 tools/loopfix2.py вход.py выход.py
 
 Вывод — таблица `FIX/STOP` с номером строки и названием правила.
 
-**Важно:** скрипт сам по себе даёт только «парсится». Смысл проверяется
+**Важно:** скрипт сам по себе даёт только «парсится» Смысл проверяется
 отдельно — импортом и вызовом. Так пойманы `defaultdict()`, размерности
 в `mathstruct`, порядок зависимостей.
 
@@ -151,7 +151,7 @@ python3 tools/loopfix2.py вход.py выход.py
 GitHub → репозиторий → **Actions** → слева `clean-int-words` → кнопка
 **«…»** справа вверху → **Disable workflow**.
 
-То же для workflow «Auto-remove duplicate lines» и «Remove dots adjacent to quotes».
+То же для workflow «Auto-remove duplicate lines» и «Remove dots adjacent to quotes»
 
 **Пока они включены, любой мой ремонт будет снова испорчен при следующем
 коммите.** Это самое важное из трёх действий.
@@ -199,8 +199,8 @@ T7 1,55e-06, T8 1,80e-06. Этот тест не должен сломаться
 
 | Файл | Что было | Что проверено |
 |---|---|---|
-| `HomologyGroup.py` | основной был бит сильнее `.backup` (workflow №4 «dots» стёр точки из `'.join`...
-| `PoincareRepositoryUnifier.py` | тот же движок: нет импортов, `dimension:`, `','join`, `-> :`, `"....
+| `HomologyGroup.py` | основной был бит сильнее `.backup` (workflow №4 «dots» стёр точки из `'join`...
+| `PoincareRepositoryUnifier.py` | тот же движок: нет импортов, `dimension:`, `','join`, `-> :`, `"
 | `UnifiedCodeExecutor.py` | синтаксис был цел, только `__main__` без тела; сам класс рабочий | реал...
 
 ### Классифицированы как Rook-повреждение (нужно ваше решение, не механика)

@@ -34,7 +34,7 @@ Storage, API settings. The account needs a role of Object Storage
 			`Ключи S3 профиля (инструменты s3_* и evo s3) из его ключа доступа:
 Object Storage принимает тот же ключ — access_key <tenant_id>:<Key ID>,
 secret_key — Key Secret. tenant ID — в консоли: «Хранение данных → Object
-Storage → Параметры работы с API». Аккаунту нужна роль Object Storage
+Storage → Параметры работы с API» Аккаунту нужна роль Object Storage
 (s3e.viewer для чтения, s3e.editor для записи). Проверка: evo s3 buckets.`),
 		Args: noArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
@@ -49,11 +49,11 @@ Storage → Параметры работы с API». Аккаунту нужн�
 // runConfigureS3 writes the s3 section of the profile: the access key with
 // the tenant ID, the Key Secret, the endpoint and region kept as they were.
 func runConfigureS3(tenant string, printer *output.Printer) error {
-	if tenant == "" || strings.ContainsAny(tenant, " \t\r\n:.") {
+	if tenant == "" || strings.ContainsAny(tenant, " \t\r\n:") {
 		return clerrors.New(clerrors.CodeUsage,
-			i18n.T("tenant ID: one word, without spaces, ':' or '.'", "tenant ID: одно слово, без пробелов, ':' и '.'"),
-			i18n.T("Pass --tenant-id from the console: Storage, Object Storage, API settings.",
-				"Передайте --tenant-id из консоли: «Хранение данных → Object Storage → Параметры работы с API»."))
+			i18n.T("tenant ID: one word, without spaces, ':' or ''", "tenant ID: одно слово, без пробелов, ':' и ''"),
+			i18n.T("Pass --tenant-id from the console: Storage, Object Storage, API settings",
+				"Передайте --tenant-id из консоли: «Хранение данных → Object Storage → Параметры работы с API»"))
 	}
 	name, _ := config.ProfileName(flagProfile)
 	if config.Dir() == "" {
@@ -66,8 +66,8 @@ func runConfigureS3(tenant string, printer *output.Printer) error {
 	if creds.KeyID == "" || creds.Secret == "" {
 		return clerrors.New(clerrors.CodeConfigInvalid,
 			i18n.Tf("profile %q has no access key to build the S3 keys from", "в профиле %q нет ключа доступа, из которого строятся ключи S3", name),
-			i18n.T("Run 'evo configure' first, then 'evo configure s3 --tenant-id <tenant_id>'.",
-				"Сначала 'evo configure', затем 'evo configure s3 --tenant-id <tenant_id>'."))
+			i18n.T("Run 'evo configure' first, then 'evo configure s3 --tenant-id <tenant_id>'",
+				"Сначала 'evo configure', затем 'evo configure s3 --tenant-id <tenant_id>'"))
 	}
 	s3 := config.S3Config{}
 	if creds.S3 != nil {

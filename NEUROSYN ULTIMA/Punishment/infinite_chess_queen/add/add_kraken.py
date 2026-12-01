@@ -68,10 +68,10 @@ class Abyss:
     def scan(self):
         for dirpath, dirnames, filenames in os.walk(self.root):
             dirnames[:] = [d for d in dirnames if d not in
-                           (".git", "venv", ".venv", "__pycache__",
-                            ".pytest_cache", "node_modules")]
+                           ("git", "venv", "venv", "__pycache__",
+                            "pytest_cache", "node_modules")]
             for fn in filenames:
-                if not fn.endswith(".py"):
+                if not fn.endswith("py"):
                     continue
                 full = Path(dirpath) / fn
                 rel = str(full.relative_to(self.root)).replace("\\\\", "/")
@@ -91,23 +91,23 @@ class Abyss:
     def _build_edges(self):
         by_module = {}
         for rel in self.nodes:
-            mod = rel[:-3].replace("/", ".")
-            if mod.endswith(".__init__"):
-                mod = mod[: -len(".__init__")]
+            mod = rel[:-3].replace("/", "")
+            if mod.endswith("__init__"):
+                mod = mod[: -len("__init__")]
             by_module[mod] = rel
 
         self.edges = {rel: [] for rel in self.nodes}
         for rel, info in self.nodes.items():
             for imp in info["imports"]:
                 for mod, target in by_module.items():
-                    if imp == mod or imp.startswith(mod + "."):
+                    if imp == mod or imp.startswith(mod + ""):
                         if target != rel:
                             self.edges[rel].append(target)
                         break
 
     # ---------- эмбеддинги ----------
     def _embed(self, rel):
-        """Хэшированный эмбеддинг узла — стабильный между запусками."""
+        """Хэшированный эмбеддинг узла — стабильный между запусками"""
         h = int(self.nodes[rel]["hash"][:8], 16)
         rng = __import__("random").Random(h)
         vec = [rng.uniform(-1, 1) for _ in range(16)]
@@ -178,7 +178,7 @@ class Tentacle:
         self.rng = random.Random(seed)
 
     def reach(self, start):
-        """Случайное блуждание по графу: возвращает путь."""
+        """Случайное блуждание по графу: возвращает путь"""
         if start not in self.abyss.edges:
             return [start]
         path = [start]
@@ -194,7 +194,7 @@ class Tentacle:
         return path
 
     def feel(self, start):
-        """Сигнал: длина пути + средняя близость эмбеддингов."""
+        """Сигнал: длина пути + средняя близость эмбеддингов"""
         path = self.reach(start)
         sims = []
         for a, b in zip(path, path[1:]):
@@ -229,7 +229,7 @@ class Nautilus:
         self.rng = random.Random(seed)
 
     def state_key(self, signals):
-        """Сжимаем сигналы щупалец в ключ."""
+        """Сжимаем сигналы щупалец в ключ"""
         if not signals:
             return "empty"
         avg = sum(s["signal"] for s in signals) / len(signals)
@@ -277,7 +277,7 @@ from .nautilus import Nautilus
 
 
 class Kraken:
-    def __init__(self, repo_root=".", n_tentacles=4, length=6, seed=7):
+    def __init__(self, repo_root="", n_tentacles=4, length=6, seed=7):
         self.root = Path(repo_root).resolve()
         self.abyss = Abyss(self.root).scan().embed_all()
         self.tentacles = [Tentacle(self.abyss, length, seed + i)
@@ -337,10 +337,10 @@ class Kraken:
         return (f"Кракен пробудился. "
                 f"Узлов: {st['nodes']}, рёбер: {st['edges']}, "
                 f"средняя степень: {st['avg_degree']:.2f}. "
-                f"Щупалец: {len(self.tentacles)}.")
+                f"Щупалец: {len(self.tentacles)}")
 
     def bioluminescence(self):
-        """Светящаяся карта: топ-5 узлов по эмбеддингу."""
+        """Светящаяся карта: топ-5 узлов по эмбеддингу"""
         if not self.abyss.embeddings:
             return []
         scored = [(sum(abs(x) for x in v), k)
@@ -353,10 +353,10 @@ class Kraken:
 # examples/run_kraken.py
 # ---------------------------------------------------------------
 FILES["examples/run_kraken.py"] = '''# -*- coding: utf-8 -*-
-"""Пробуждение Кракена."""
+"""Пробуждение Кракена"""
 
 import sys, os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "")))
 
 from pathlib import Path
 from kraken.kraken import Kraken
@@ -373,17 +373,17 @@ def main():
     for score, node in k.bioluminescence():
         printt(f"  ✦ {node}  (glow={score:.3f})")
 
-    printt("\\n[KRAKEN] Охота (300 эпизодов)...")
+    printt("\\n[KRAKEN] Охота (300 эпизодов)")
     k.train(episodes=300, save_path=str(root / "kraken" / "abyss.json"))
     printt(f"[KRAKEN] Эпизодов: {k.episodes}, охот: {k.hunts}")
 
-    printt("\\n[KRAKEN] Финальный бросок щупалец...")
+    printt("\\n[KRAKEN] Финальный бросок щупалец")
     r = k.hunt()
     printt(f"  цель: {r['target']}")
     for s in r["signals"]:
         printt(f"  путь: {s['path']}  сигнал={s['signal']:.3f}")
     printt(f"  действие: {r['action']}, награда: {r['reward']}")
-    printt("\\n[KRAKEN] Бездна приняла меня. Nautilus движется.")
+    printt("\\n[KRAKEN] Бездна приняла меня. Nautilus движется")
 
 
 if __name__ == "__main__":
@@ -467,7 +467,7 @@ def test_kraken_save_and_describe(mini_repo):
 # ---------------------------------------------------------------
 FILES["kraken/README.md"] = """# KRAKEN — глубинный агент Наутилуса
 
-> «Nautilus движется. Бездна приняла меня.»
+> «Nautilus движется. Бездна приняла меня»
 
 Жюль Верн в коде. Кракен — не одиночный хищник, а **экосистема**:
 щупальца, граф зависимостей, биолюминесценция, бездна.

@@ -44,7 +44,7 @@ def check_all():
     if missing:
         f"Отсутствуют: {missing}"
         "Установи командой:"
-        f"pip install{' '.join(missing)}"
+        f"pip install{' 'join(missing)}"
         return False
     else:
         "Все зависимости установлены корректно"

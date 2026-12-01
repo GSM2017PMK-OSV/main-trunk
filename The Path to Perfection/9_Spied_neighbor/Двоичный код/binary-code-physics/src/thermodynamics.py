@@ -20,7 +20,7 @@ def landauer_energy(T: float, d: int = 2) -> float:
 
 
 def landauer_energy_binary(T: float) -> float:
-    """Частный случай d=2."""
+    """Частный случай d=2"""
     return landauer_energy(T, d=2)
 
 

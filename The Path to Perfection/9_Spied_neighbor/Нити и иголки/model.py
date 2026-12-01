@@ -1,4 +1,4 @@
-"""Единая модель подбора нитей, игл и цветов."""
+"""Единая модель подбора нитей, игл и цветов"""
 
 from dataclasses import asdict, dataclass
 from typing import Dict, List
@@ -93,7 +93,7 @@ def recommend(
     detail: str = "fill",
     color: str = "main",
 ) -> Recommendation:
-    """Возвращает рекомендацию по нити, игле, цвету и пробе."""
+    """Возвращает рекомендацию по нити, игле, цвету и пробе"""
     task = task.lower()
     fabric = fabric.lower()
     weight = weight.lower()
@@ -118,7 +118,7 @@ def recommend(
             "Проверить, не затягивается ли ткань",
         ]
         if fabric in {"jersey", "fleece"}:
-            warnings.append("Для трикотажа используйте стабилизатор с изнаночной стороны.")
+            warnings.append("Для трикотажа используйте стабилизатор с изнаночной стороны")
         return Recommendation(
             task,
             fabric,
@@ -138,7 +138,7 @@ def recommend(
     thread_type = FABRIC_THREAD.get(fabric, "Универсальная полиэстеровая нить")
     if stretch == "yes":
         thread_type = "Полиэстеровая нить"
-        warnings.append("Для трикотажа выбирайте иглу с закруглённым кончиком.")
+        warnings.append("Для трикотажа выбирайте иглу с закруглённым кончиком")
 
     thread_size = WEIGHT_THREAD.get(weight, WEIGHT_THREAD["medium"])
     structrue = "knit" if stretch == "yes" else "woven"
@@ -161,7 +161,7 @@ def recommend(
         test.append("Слегка растянуть шов и проверить его прочность")
 
     if fabric in {"denim", "canvas", "leather"} and weight != "heavy":
-        warnings.append("Для плотного материала лучше выбрать вес нити heavy.")
+        warnings.append("Для плотного материала лучше выбрать вес нити heavy")
 
     return Recommendation(
         task,
@@ -208,10 +208,10 @@ def recommendation_to_markdown(rec: Recommendation) -> str:
     lines += [
         "",
         "## Если что-то не получается",
-        "- Нить рвётся: проверьте иглу и возьмите более подходящую нить.",
-        "- Ткань морщится: возьмите более тонкую иглу или нить, уменьшите натяжение.",
-        "- Шов слишком заметен: возьмите нить в тон или более тонкую.",
-        "- Шов не держит: возьмите более прочную нить и более крупную иглу.",
+        "- Нить рвётся: проверьте иглу и возьмите более подходящую нить",
+        "- Ткань морщится: возьмите более тонкую иглу или нить, уменьшите натяжение",
+        "- Шов слишком заметен: возьмите нить в тон или более тонкую",
+        "- Шов не держит: возьмите более прочную нить и более крупную иглу",
         "",
     ]
-    return "\n".join(lines)
+    return "\n"join(lines)

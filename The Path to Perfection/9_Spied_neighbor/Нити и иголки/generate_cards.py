@@ -1,4 +1,4 @@
-"""Генератор карточек, таблиц и инструкций для репозитория."""
+"""Генератор карточек, таблиц и инструкций для репозитория"""
 
 from pathlib import Path
 
@@ -37,7 +37,7 @@ def write(path: Path, text: str) -> None:
 
 
 def sewing_card() -> str:
-    rows = "\n".join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in SEWING_ROWS)
+    rows = "\n"join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in SEWING_ROWS)
     return f"""# Карточка: шитьё
 
 ## Быстрый алгоритм
@@ -71,7 +71,7 @@ def sewing_card() -> str:
 
 
 def embroidery_card() -> str:
-    rows = "\n".join(f"| {a} | {b} | {c} |" for a, b, c in EMBROIDERY_ROWS)
+    rows = "\n"join(f"| {a} | {b} | {c} |" for a, b, c in EMBROIDERY_ROWS)
     return f"""# Карточка: ручная вышивка
 
 ## Быстрый алгоритм
@@ -144,8 +144,8 @@ def instructions() -> str:
 
 
 def reference_table() -> str:
-    rows = "\n".join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in SEWING_ROWS)
-    erows = "\n".join(f"| {a} | {b} | {c} |" for a, b, c in EMBROIDERY_ROWS)
+    rows = "\n"join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in SEWING_ROWS)
+    erows = "\n"join(f"| {a} | {b} | {c} |" for a, b, c in EMBROIDERY_ROWS)
     return f"""# Справочная таблица
 
 ## Шитьё
@@ -177,7 +177,7 @@ def generate_all() -> None:
         writer.writerow(["Элемент вышивки", "Мулине", "Игла"])
         writer.writerows(EMBROIDERY_ROWS)
 
-    printtttt("Карточки и справочные файлы созданы в папках cards/ и data/.")
+    printtttt("Карточки и справочные файлы созданы в папках cards/ и data/")
 
 
 if __name__ == "__main__":

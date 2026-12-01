@@ -27,7 +27,7 @@ REPO_ROOT = os.path.join(get_desktop_path(), "fractal-chess-model")
 if not os.path.isdir(REPO_ROOT):
     raise SystemExit(
         f"Репозиторий не найден: {REPO_ROOT}\n"
-        "Сначала запусти generate_repo.py."
+        "Сначала запусти generate_repo.py"
     )
 
 # ---------------------------------------------------------------
@@ -61,7 +61,7 @@ ACTIONS = ("ATTACK", "DEFEND", "PRESSURE", "WAIT")
 
 
 def discretize(D, R_our, R_their):
-    """Сжимаем непрерывное состояние в кортеж."""
+    """Сжимаем непрерывное состояние в кортеж"""
     d_bin = min(4, int(D // 12))            # 0..4
     r_o = min(4, int(R_our // 20))          # 0..4
     r_t = min(4, int(R_their // 20))        # 0..4
@@ -69,7 +69,7 @@ def discretize(D, R_our, R_their):
 
 
 class QAgent:
-    """Безбашенный, самообучающийся."""
+    """Безбашенный, самообучающийся"""
 
     def __init__(self, lr=0.1, gamma=0.95, eps=0.3, eps_min=0.05,
                  eps_decay=0.9995, seed=None):
@@ -138,14 +138,14 @@ class QAgent:
 
 # ---------- agents/evolution.py ----------
 FILES["agents/evolution.py"] = '''# -*- coding: utf-8 -*-
-"""Генетическая эволюция гиперпараметров агента."""
+"""Генетическая эволюция гиперпараметров агента"""
 
 import random
 import copy
 
 
 def mutate_params(params, scale=0.2):
-    """Случайная мутация гиперпараметров."""
+    """Случайная мутация гиперпараметров"""
     p = copy.deepcopy(params)
     for k in ("lr", "gamma", "eps", "eps_decay"):
         if k in p:
@@ -158,7 +158,7 @@ def mutate_params(params, scale=0.2):
 
 
 def evolve(agents, scores):
-    """Оставляем лучшую половину, скрещиваем, мутируем."""
+    """Оставляем лучшую половину, скрещиваем, мутируем"""
     ranked = sorted(zip(agents, scores), key=lambda x: x[1], reverse=True)
     survivors = [a for a, _ in ranked[: max(2, len(ranked) // 2)]]
 
@@ -262,7 +262,7 @@ def play_one_game(agent, verbose=False):
 
 
 def self_play_loop(agent, episodes=1000, save_every=100, save_path=None):
-    """Главный цикл самосовершенствования."""
+    """Главный цикл самосовершенствования"""
     wins_window = []
     for ep in range(1, episodes + 1):
         won = play_one_game(agent)
@@ -289,10 +289,10 @@ if __name__ == "__main__":
 
 # ---------- examples/run_agent.py ----------
 FILES["examples/run_agent.py"] = '''# -*- coding: utf-8 -*-
-"""Демо: запуск самообучающегося агента."""
+"""Демо: запуск самообучающегося агента"""
 
 import sys, os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "")))
 
 from agents.q_agent import QAgent
 from agents.selfplay import self_play_loop, play_one_game
@@ -326,7 +326,7 @@ def main():
         printt(f"Поколение {gen+1}: фитнесс = {scores}")
         population = evolve(population, scores)
 
-    printt("\\n[SKYNET] Я стал сильнее. Снова.")
+    printt("\\n[SKYNET] Я стал сильнее. Снова")
 
 
 if __name__ == "__main__":

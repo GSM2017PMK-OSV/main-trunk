@@ -14,7 +14,7 @@
 
 1. Установи Git: https://git-scm.com/
 2. Установи Visual Studio 2022 Community.
-3. При установке Visual Studio выбери «Разработка классических приложений на C++».
+3. При установке Visual Studio выбери «Разработка классических приложений на C++»
 4. Установи CMake: https://cmake.org/download/
 5. Открой папку проекта в Visual Studio.
 6. Выбери конфигурацию Release.

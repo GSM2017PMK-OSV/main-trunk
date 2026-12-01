@@ -3,7 +3,7 @@
 batch_fix.py — пакетный механический ремонт репозитория main-trunk.
 
 Работает локально, по клону. Ничего не додумывает: если правило не применимо
-однозначно, файл остаётся в списке «требует ручной реконструкции».
+однозначно, файл остаётся в списке «требует ручной реконструкции»
 
     python3 batch_fix.py SRC --out FIXED [--prefer-backup] [--report r.json]
 
@@ -15,7 +15,7 @@ batch_fix.py — пакетный механический ремонт репо
 Чинится механически:
   SPELL       structrue→structrue, futrue→futrue, featrues→featrues,
               curvatrue→curvatrue, temperatrue→temperatrue, signatrue→signatrue
-  DOTS        «','join(» → «','.join(»; «"..."encode(» → «"...".encode(»
+  DOTS        «','join(» → «','join(»; «""encode(» → «""encode(»
   EMPTY_TYPE  «-> :» / «x:» / «a: )» → «Any» + импорт typing.Any
   IMPORT      добавление недостающих импортов из таблицы известных имён
 
@@ -84,7 +84,7 @@ IMPORT_TABLE = {
     "linalg": "from scipy import linalg",
 }
 
-RE_SPELL = re.compile(r"\b(" + "|".join(SPELL) + r")\b")
+RE_SPELL = re.compile(r"\b(" + "|"join(SPELL) + r")\b")
 RE_DEF_NOTYPE = re.compile(r"(def\s+\w+\s*\([^)]*?)\s*->\s*:")
 RE_ANN_PARAM = re.compile(r"(:\s*)([,)])")
 RE_CLASS_ANN = re.compile(r"^(\s+)(\w+)\s*:\s*$")
@@ -128,11 +128,11 @@ def fix_spell(src: str) -> tuple[str, int]:
     if not n:
         return src, 0
     out.append(src[src_line_offset(src, last) :])
-    return "".join(out), n
+    return ""join(out), n
 
 
 def src_line_offset(src: str, pos: tuple[int, int]) -> int:
-    """Смещение в строке по паре (строка, столбец) из tokenize."""
+    """Смещение в строке по паре (строка, столбец) из tokenize"""
     line, col = pos
     if line <= 1:
         return col
@@ -150,7 +150,7 @@ def src_line_offset(src: str, pos: tuple[int, int]) -> int:
 def fix_dots(src: str) -> tuple[str, int]:
     n = 0
 
-    # "...".join(  /  '...'join(  -> добавляем точку
+    # ""join(  /  ''join(  -> добавляем точку
     def repl_join(m: re.Match) -> str:
         nonlocal n
         q, body = m.group(1), m.group(2)
@@ -159,14 +159,14 @@ def fix_dots(src: str) -> tuple[str, int]:
 
     src = re.sub(r"""(['"])([^'"\n]*)\1\s*join\(""", repl_join, src)
 
-    # f"...encode(" и "..."encode("
+    # f"encode(" и ""encode("
     def repl_enc(m: re.Match) -> str:
         nonlocal n
         n += 1
         return f"{m.group(1)}.encode("
 
     src = re.sub(r"""(['"])\s*encode\(""", repl_enc, src)
-    # '', join( со склейкой — '...,.join(' остаток после первого правила
+    # '', join( со склейкой — ',.join(' остаток после первого правила
     src = re.sub(r"""(['"])([^'"\n]*)\1\.join\(""", r"\1\2\1.join(", src)
     return src, n
 
@@ -214,7 +214,7 @@ def _indent(line: str) -> int:
 
 
 def fix_types(src: str) -> tuple[str, int]:
-    """Восстанавливает стёртые типы: `-> :`, `(a: , b)`, поля класса `x:`."""
+    """Восстанавливает стёртые типы: `-> :`, `(a: , b)`, поля класса `x:`"""
     n = 0
     lines = src.split("\n")
 
@@ -251,7 +251,7 @@ def fix_types(src: str) -> tuple[str, int]:
                         lines[i] = f"{m.group(1)}{m.group(2)}: Any"
                         n += 1
                     break
-    src = "\n".join(lines)
+    src = "\n"join(lines)
     if n:
         src = ensure_import(src, "Any")
     return src, n
@@ -273,12 +273,12 @@ GENERICS = (
 
 # Только подписка известного дженерика: List[] -> List[Any].
 # Литералы [] и [Any] в коде не затрагиваются.
-RE_EMPTY_SUB = re.compile(r"\b(" + "|".join(GENERICS) + r")\s*\[\s*\]")
-RE_LEAD_EMPTY = re.compile(r"\b(" + "|".join(GENERICS) + r")\s*\[\s*,")
+RE_EMPTY_SUB = re.compile(r"\b(" + "|"join(GENERICS) + r")\s*\[\s*\]")
+RE_LEAD_EMPTY = re.compile(r"\b(" + "|"join(GENERICS) + r")\s*\[\s*,")
 
 
 def fix_empty_subscripts(src: str) -> tuple[str, int]:
-    """List[] -> List[Any]; Dict[, List] -> Dict[Any, List]."""
+    """List[] -> List[Any]; Dict[, List] -> Dict[Any, List]"""
     n = 0
 
     def closed(m: re.Match) -> str:
@@ -302,7 +302,7 @@ RE_EMPTY_MAIN = re.compile(r"""(if\s+__name__\s*==\s*['"]__main__['"]\s*:\s*)$""
 
 
 def fix_empty_main(src: str) -> tuple[str, int]:
-    """Пустой блок `if __name__ == "__main__":` -> pass (только если он пуст)."""
+    """Пустой блок `if __name__ == "__main__":` -> pass (только если он пуст)"""
     lines = src.split("\n")
     n = 0
     for i, line in enumerate(lines):
@@ -313,7 +313,7 @@ def fix_empty_main(src: str) -> tuple[str, int]:
         if not rest or _indent(rest[0]) < body_indent:
             lines.insert(i + 1, " " * body_indent + "pass")
             n += 1
-    return "\n".join(lines), n
+    return "\n"join(lines), n
 
 
 def fix_missing_dataclass(src: str) -> tuple[str, int]:
@@ -369,7 +369,7 @@ def fix_missing_dataclass(src: str) -> tuple[str, int]:
     for pos in reversed(inserts):
         indent = re.match(r"^(\s*)", lines[pos]).group(1)
         lines.insert(pos, indent + "@dataclass")
-    src = "\n".join(lines)
+    src = "\n"join(lines)
     if n:
         src = ensure_import(src, "dataclass")
     return src, n
@@ -389,20 +389,20 @@ def current_imports(src: str) -> set[str]:
             st = line.strip()
             if st.startswith("import "):
                 for part in st[7:].split(","):
-                    out.add(part.split(" as ")[-1].strip().split(".")[0])
+                    out.add(part.split(" as ")[-1].strip().split("")[0])
             elif st.startswith("from ") and " import " in st:
-                out.add(st.split()[1].split(".")[0])
+                out.add(st.split()[1].split("")[0])
                 for part in st.split(" import ", 1)[1].split(","):
                     out.add(part.split(" as ")[-1].strip().strip("()"))
         return out
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for a in node.names:
-                out.add((a.asname or a.name).split(".")[0])
-                out.add(a.name.split(".")[0])
+                out.add((a.asname or a.name).split("")[0])
+                out.add(a.name.split("")[0])
         elif isinstance(node, ast.ImportFrom):
             if node.module:
-                out.add(node.module.split(".")[0])
+                out.add(node.module.split("")[0])
             for a in node.names:
                 if a.name != "*":
                     out.add(a.asname or a.name)
@@ -434,7 +434,7 @@ def defined_names(src: str) -> set[str]:
 
 
 def ensure_import(src: str, name: str) -> str:
-    """Вставляет нужный импорт после последней строки импортов (или в начало)."""
+    """Вставляет нужный импорт после последней строки импортов (или в начало)"""
     line = IMPORT_TABLE[name]
     if re.search(rf"^\s*{re.escape(line)}\s*$", src, re.M):
         return src
@@ -459,7 +459,7 @@ def ensure_import(src: str, name: str) -> str:
                     break
         lines.insert(ins, line)
         lines.insert(ins + 1, "")
-    return "\n".join(lines)
+    return "\n"join(lines)
 
 
 def add_imports(src: str) -> tuple[str, list[str]]:
@@ -473,7 +473,7 @@ def add_imports(src: str) -> tuple[str, list[str]]:
 
 
 def apply(src: str) -> tuple[str, dict]:
-    """Минимальная последовательность правил; каждое — только если нужно."""
+    """Минимальная последовательность правил; каждое — только если нужно"""
     stats = Counter()
     src, n = fix_spell(src)
     stats["SPELL"] += n
@@ -500,7 +500,7 @@ def apply(src: str) -> tuple[str, dict]:
 
 def pick_base(path: Path, prefer_backup: bool) -> tuple[str, str]:
     orig = path.read_text(encoding="utf-8", errors="replace")
-    bak = Path(str(path) + ".backup")
+    bak = Path(str(path) + "backup")
     if prefer_backup and bak.exists():
         b = bak.read_text(encoding="utf-8", errors="replace")
 
@@ -519,7 +519,7 @@ def run(src_dir: Path, out_dir: Path, prefer_backup: bool, report_path: Path | N
     files = [
         f
         for f in files
-        if not any(p in f.parts for p in (".git", "__pycache__", "node_modules", "venv", ".venv", "dist", "build"))
+        if not any(p in f.parts for p in ("git", "__pycache__", "node_modules", "venv", "venv", "dist", "build"))
     ]
     summary = Counter()
     rows = []

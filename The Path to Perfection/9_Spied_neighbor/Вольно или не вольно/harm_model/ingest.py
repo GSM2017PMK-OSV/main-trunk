@@ -45,8 +45,8 @@ def load_json(kb, path):
 
 def load_auto(kb, path):
     p = path.lower()
-    if p.endswith(".csv"):
+    if p.endswith("csv"):
         return load_csv(kb, path)
-    if p.endswith(".json"):
+    if p.endswith("json"):
         return load_json(kb, path)
     raise ValueError("только .csv/.json")

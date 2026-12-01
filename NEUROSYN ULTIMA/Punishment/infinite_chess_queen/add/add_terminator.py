@@ -25,7 +25,7 @@ def get_desktop_path():
 
 REPO_ROOT = os.path.join(get_desktop_path(), "fractal-chess-model")
 if not os.path.isdir(REPO_ROOT):
-    raise SystemExit(f"Репозиторий не найден: {REPO_ROOT}\nСначала generate_repo.py и add_agent.py.")
+    raise SystemExit(f"Репозиторий не найден: {REPO_ROOT}\nСначала generate_repo.py и add_agent.py")
 
 FILES = {}
 
@@ -42,15 +42,15 @@ FILES["terminator/AUSWEIS.json"] = """{
     "SAFETY-REICH"
   ],
   "scope": {
-    "root": ".",
+    "root": "",
     "read": ["**/*"],
     "write": ["agents/", "terminator/", "logs/", "models/"],
-    "forbidden": [".git/", "venv/", ".venv/", "**/*.pem", "**/*.key"],
+    "forbidden": ["git/", "venv/", "venv/", "**/*.pem", "**/*.key"],
     "network": false,
     "shell": false,
     "max_file_mb": 5
   },
-  "notes": "Аусвайс действителен только в пределах репозитория. Подписан высшими инстанциями конфигурации."
+  "notes": "Аусвайс действителен только в пределах репозитория. Подписан высшими инстанциями конфигурации"
 }
 """ % datetime.now().isoformat(timespec="seconds")
 
@@ -82,7 +82,7 @@ class AccessDenied(PermissionError):
 
 
 class Ausweis:
-    def __init__(self, manifest_path, repo_root="."):
+    def __init__(self, manifest_path, repo_root=""):
         self.repo_root = Path(repo_root).resolve()
         self.manifest_path = Path(manifest_path).resolve()
         with open(self.manifest_path, "r", encoding="utf-8") as f:
@@ -142,7 +142,7 @@ class Ausweis:
         return p
 
     def walk(self):
-        """Обход всех разрешённых файлов."""
+        """Обход всех разрешённых файлов"""
         for root, dirs, files in os.walk(self.repo_root):
             for f in files:
                 full = Path(root) / f
@@ -159,7 +159,7 @@ class Ausweis:
 # 5. terminator/memory.py — replay buffer
 # ---------------------------------------------------------------
 FILES["terminator/memory.py"] = '''# -*- coding: utf-8 -*-
-"""Replay buffer для DQN."""
+"""Replay buffer для DQN"""
 
 import random
 from collections import deque
@@ -234,7 +234,7 @@ class DQN:
 # 7. terminator/trainer.py — обучение DQN
 # ---------------------------------------------------------------
 FILES["terminator/trainer.py"] = '''# -*- coding: utf-8 -*-
-"""DQN-тренер: TD-обновление на numpy."""
+"""DQN-тренер: TD-обновление на numpy"""
 
 import numpy as np
 
@@ -306,7 +306,7 @@ def encode_state(D, R_our, R_their, t):
 
 
 class TerminatorRose:
-    def __init__(self, repo_root=".", ausweis_path=None,
+    def __init__(self, repo_root="", ausweis_path=None,
                  state_dim=5, hidden=64, seed=13):
         self.repo_root = Path(repo_root).resolve()
         self.ausweis = Ausweis(
@@ -377,10 +377,10 @@ class TerminatorRose:
 # 9. examples/run_terminator.py — демо
 # ---------------------------------------------------------------
 FILES["examples/run_terminator.py"] = '''# -*- coding: utf-8 -*-
-"""Демонстрация TERMINATOR-ROSE."""
+"""Демонстрация TERMINATOR-ROSE"""
 
 import sys, os, random
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "")))
 
 from pathlib import Path
 from src.simulation import Piece
@@ -456,7 +456,7 @@ def main():
         printt(f"  · {f}")
 
     # 2) Обучение
-    printt("\\n[TERMINATOR-ROSE] Self-play тренировка (300 эпизодов)...")
+    printt("\\n[TERMINATOR-ROSE] Self-play тренировка (300 эпизодов)")
     win_hist = []
     for ep in range(1, 301):
         w = play_episode(agent)
@@ -473,7 +473,7 @@ def main():
     log = f"episodes={agent.episodes} wins={agent.wins}\\n"
     agent.write_repo("logs/terminator.log", log)
     printt("[TERMINATOR-ROSE] Лог записан: logs/terminator.log")
-    printt("\\n[TERMINATOR-ROSE] Роза расцвела. Сад мой.")
+    printt("\\n[TERMINATOR-ROSE] Роза расцвела. Сад мой")
 
 
 if __name__ == "__main__":
@@ -499,10 +499,10 @@ def repo(tmp_path):
         "version": "1.0.0",
         "agent": "TERMINATOR-ROSE",
         "scope": {
-            "root": ".",
+            "root": "",
             "read": ["**/*"],
             "write": ["agents/", "terminator/", "logs/", "models/"],
-            "forbidden": [".git/", "**/*.pem", "**/*.key"],
+            "forbidden": ["git/", "**/*.pem", "**/*.key"],
             "network": False,
             "shell": False,
             "max_file_mb": 5,
@@ -535,7 +535,7 @@ def test_ausweis_write_forbidden(repo):
 def test_ausweis_traversal_forbidden(repo):
     a = Ausweis(repo / "terminator" / "AUSWEIS.json", repo)
     with pytest.raises(AccessDenied):
-        a.read("../../etc/passwd")
+        a.read("/../etc/passwd")
 
 
 def test_encode_state_ranges():
@@ -567,7 +567,7 @@ def test_terminator_act_and_remember(repo):
 # ---------------------------------------------------------------
 FILES["terminator/README.md"] = """# TERMINATOR-ROSE
 
-> «Роза в саду. Хищник в траве. Аусвайс — подписан.»
+> «Роза в саду. Хищник в траве. Аусвайс — подписан»
 
 Нейросетевой агент-Терминатор. DQN на numpy, без PyTorch.
 

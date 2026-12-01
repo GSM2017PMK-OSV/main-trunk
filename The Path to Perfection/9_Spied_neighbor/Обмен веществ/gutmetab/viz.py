@@ -1,5 +1,5 @@
 """Visualization. [DUPLICATE] hysteresis and threshold plots mirror the session figures;
-[NEW] state-trajectory plot."""
+[NEW] state-trajectory plot"""
 
 import matplotlib
 import numpy as np

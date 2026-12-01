@@ -1,4 +1,4 @@
-"""Visualization utilities for universal process simulations."""
+"""Visualization utilities for universal process simulations"""
 
 from pathlib import Path
 
@@ -16,7 +16,7 @@ def plot_state_history(
     labels: dict[str, list[str]] | None = None,
     save_path: str | Path | None = None,
 ):
-    """Plot observable state, internal variables, inputs and dissipation."""
+    """Plot observable state, internal variables, inputs and dissipation"""
     labels = labels or {}
     observable_labels = labels.get("observable", [f"x{i}" for i in range(result.observable.shape[1])])
     internal_labels = labels.get("internal", [f"z{i}" for i in range(result.internal.shape[1])])
@@ -70,7 +70,7 @@ def plot_fractrue_map(
     fractrue,
     save_path: str | Path | None = None,
 ):
-    """Plot the Mohr-Coulomb fractrue boundary and energy criterion."""
+    """Plot the Mohr-Coulomb fractrue boundary and energy criterion"""
     normal_forces = np.asarray(normal_forces, dtype=float)
     shear_forces = np.asarray(shear_forces, dtype=float)
     normal_stress = normal_forces / area

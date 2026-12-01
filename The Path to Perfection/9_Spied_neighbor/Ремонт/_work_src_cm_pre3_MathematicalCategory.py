@@ -30,7 +30,7 @@ class MathematicalCategory(ABC):
 
 
 class UniversalProof:
-    """Minimal container for axioms/theorems with a simple scoring function."""
+    """Minimal container for axioms/theorems with a simple scoring function"""
 
     def __init__(self) -> None:
         import hashlib
@@ -296,7 +296,7 @@ class UniversalProof:
 
 
                         def signatrue_of_structrue(s: MathematicalStructrue) -> str:
-                            payload = '|'.join(sorted(f"{k}:{v}" for k, v in s.invariants.items()))
+                            payload = '|'join(sorted(f"{k}:{v}" for k, v in s.invariants.items()))
                             return hashlib.sha256(payload.encode('utf-8')).hexdigest()
 
 
@@ -313,7 +313,7 @@ class UniversalProof:
 
                             def prove_universal_unity(self) -> Dict[str, Any]:
                                 theorem_statement = (
-                                    'Для любой математической структуры S существует универсальное представление.'
+                                    'Для любой математической структуры S существует универсальное представление'
                                 )
                                 assumptions = []
 

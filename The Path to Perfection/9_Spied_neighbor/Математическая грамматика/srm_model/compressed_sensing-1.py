@@ -12,7 +12,7 @@ def make_measurement_matrix(
     n: int,
     rng: np.random.Generator,
 ) -> np.ndarray:
-    """Create a normalized random Gaussian measurement matrix."""
+    """Create a normalized random Gaussian measurement matrix"""
     A = rng.normal(size=(m, n)) / np.sqrt(m)
     return A
 
@@ -49,7 +49,7 @@ def compressive_recovery(
     noise: float = 0.0,
     seed: int = 0,
 ) -> dict[str, object]:
-    """Run a complete compressed-sensing experiment."""
+    """Run a complete compressed-sensing experiment"""
     rng = np.random.default_rng(seed)
     x = np.asarray(true_signal, dtype=float)
     n = len(x)

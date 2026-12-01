@@ -94,7 +94,7 @@ bool RenderingManager::InitRenderPrograms()
 
 void RenderingManager::ReloadRenderPrograms()
 {
-    gConsole.LogMessage(eLogMessage_Info, "Reloading render programs...");
+    gConsole.LogMessage(eLogMessage_Info, "Reloading render programs");
 
     mDefaultTexColorProgram.Reinitialize();
     mGuiTexColorProgram.Reinitialize();

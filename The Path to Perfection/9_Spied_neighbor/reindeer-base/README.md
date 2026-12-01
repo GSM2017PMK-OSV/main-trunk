@@ -31,7 +31,7 @@ python3 -m http.server     # then open http://localhost:8000
 ## Use it in your own scene
 
 ```js
-import { createAsset } from './reindeer-base.mjs';
+import { createAsset } from '/reindeer-base.mjs';
 scene.add(createAsset());
 ```
 
@@ -122,7 +122,7 @@ Animatable parts (pivots sit at the hinge or axle): Head, Neck, Jaw, LeftEar, Ri
 It has **4 legs** (2-link), and `walk.mjs` in this folder walks it:
 
 ```js
-import { walker, raycastGround } from './walk.mjs';
+import { walker, raycastGround } from '/walk.mjs';
 
 const machine = createAsset();
 scene.add(machine);

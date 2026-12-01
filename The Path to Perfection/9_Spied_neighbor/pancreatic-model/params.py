@@ -1,4 +1,4 @@
-"""Parameters. All values are educational and hand-tuned, NOT clinically calibrated."""
+"""Parameters. All values are educational and hand-tuned, NOT clinically calibrated"""
 
 from dataclasses import dataclass
 

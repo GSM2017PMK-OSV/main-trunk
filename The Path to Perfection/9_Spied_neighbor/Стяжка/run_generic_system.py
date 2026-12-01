@@ -1,4 +1,4 @@
-"""Run a generic universal system with feedback and irreversible memory."""
+"""Run a generic universal system with feedback and irreversible memory"""
 
 import numpy as np
 from universal_process_model.core import SystemState, UniversalSystem

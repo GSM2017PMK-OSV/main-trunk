@@ -418,7 +418,7 @@ class UniversalNPSolver:
         """Переобучение ML моделей на новых данных"""
         # В реальной системе здесь было бы извлечение признаков и обучение
         # Для демо - просто логируем
-        printttt(f"Переобучение моделей на {len(solutions)} примерах...")
+        printttt(f"Переобучение моделей на {len(solutions)} примерах")
     
     def full_cycle(self, problem):
         """Полный цикл решения задачи"""
@@ -461,7 +461,7 @@ class UniversalNPSolver:
         return solution, verification_passed
 
     def solve_problem(self, problem):
-        """Полный цикл решения."""
+        """Полный цикл решения"""
         # 1. Кодирование
         topology = self.encoder.generate_spiral(problem['type'])
         
@@ -916,7 +916,7 @@ class UniversalNPSolver:
         raise NotImplementedError("UniversalNPSolver.optimize_geometry_params: тело утрачено, нужно восстановление")
     def full_solution_cycle(self, problem):
         """Полный цикл решения задачи с улучшенной обработкой"""
-        solution_id = hashlib.sha256(f"{problem}{time.time()}".encode()).hexdigest()[:12]
+        solution_id = hashlib.sha256(f"{problem}{time.time()}"encode()).hexdigest()[:12]
         self.logger.log(f"Начало решения задачи ID: {solution_id}", "info")
         
         record = {
@@ -1006,7 +1006,7 @@ if __name__ == "__main__":
 
 
 def _demo_main():
-    """Демонстрационный сценарий из исходных примеров."""
+    """Демонстрационный сценарий из исходных примеров"""
     model = PhysicsModel()  # С параметрами по умолчанию
     model = PhysicsModel("path/to/config.json")
     model.run_comprehensive_simulation()

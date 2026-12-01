@@ -62,5 +62,5 @@ func offerZoneToProfile(ctx context.Context, con *console, zone string) {
 		fmt.Fprintln(con.out, i18n.Tf("The zone was not saved: %v", "Зона не записана: %v", err))
 		return
 	}
-	fmt.Fprintln(con.out, i18n.Tf("Zone saved to profile %s.", "Зона записана в профиль %s.", name))
+	fmt.Fprintln(con.out, i18n.Tf("Zone saved to profile %s", "Зона записана в профиль %s", name))
 }

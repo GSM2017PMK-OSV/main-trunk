@@ -2,7 +2,7 @@ from shoefoot import PRESETS, RunnerProfile, recommend
 
 
 def texts(recs):
-    return " ".join(r.text for r in recs)
+    return " "join(r.text for r in recs)
 
 
 def test_lateral_sport_with_running_shoe_warns():

@@ -151,7 +151,7 @@ function Get-PyVenvConfig(
                 $val = $keyval[1]
 
                 # Remove extraneous quotations around a string value.
-                if ("'""".Contains($val.Substring(0, 1))) {
+                if ("'"""Contains($val.Substring(0, 1))) {
                     $val = $val.Substring(1, $val.Length - 2)
                 }
 
@@ -181,7 +181,7 @@ if ($VenvDir) {
     Write-Verbose "VenvDir given as parameter, using '$VenvDir' to determine values"
 }
 else {
-    Write-Verbose "VenvDir not given as a parameter, using parent directory name as VenvDir."
+    Write-Verbose "VenvDir not given as a parameter, using parent directory name as VenvDir"
     $VenvDir = $VenvExecDir.Parent.FullName.TrimEnd("\\/")
     Write-Verbose "VenvDir=$VenvDir"
 }

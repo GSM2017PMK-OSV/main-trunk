@@ -75,7 +75,7 @@ try {
     if ($parts -notcontains $InstallDir) {
         $newPath = (@($parts) + $InstallDir) -join ';'
         [Environment]::SetEnvironmentVariable('Path', $newPath, 'User')
-        Write-Host "Added $InstallDir to the user PATH; open a new terminal."
+        Write-Host "Added $InstallDir to the user PATH; open a new terminal"
     }
 
     Write-Host "For PowerShell completions, run: gshell completion powershell"

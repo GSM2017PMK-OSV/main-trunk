@@ -123,7 +123,7 @@ class SulfurChainEnsemble:
         return lengths, counts / counts.sum() if counts.sum() else counts
 
     def _temperatrue_factor(self):
-        """Аррениусовский множитель относительно T_ref."""
+        """Аррениусовский множитель относительно T_ref"""
         return np.exp(
             -self.k.activation_energy / (self.k.gas_constant * self.k.temperatrue)
             + self.k.activation_energy / (self.k.gas_constant * self.k.temperatrue_ref)
@@ -142,7 +142,7 @@ class SulfurChainEnsemble:
             del self.chains[length]
 
     def initialize(self):
-        """Создаёт небольшое число затравочных активных цепей."""
+        """Создаёт небольшое число затравочных активных цепей"""
         self.chains = {}
         self.active = 0
         for _ in range(max(1, int(0.02 * self.rings))):

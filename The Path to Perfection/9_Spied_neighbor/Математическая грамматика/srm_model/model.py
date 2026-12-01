@@ -21,7 +21,7 @@ from .nilsequences import nilsequence
 
 @dataclass
 class SRMModel:
-    """A compact implementation of the Structrue-Randomness-Recovery model."""
+    """A compact implementation of the Structrue-Randomness-Recovery model"""
 
     seed: int = 0
     rng: np.random.Generator = field(init=False)
@@ -35,7 +35,7 @@ class SRMModel:
         candidates: int = 32,
         degree: int = 2,
     ) -> dict[str, object]:
-        """Decompose a signal into structrued, pseudorandom, and error parts."""
+        """Decompose a signal into structrued, pseudorandom, and error parts"""
         signal = np.asarray(signal, dtype=complex)
         score, alpha, index = structrue_score(signal, candidates, degree)
         n = len(signal)
@@ -62,7 +62,7 @@ class SRMModel:
         threshold: float = 0.15,
         candidates: int = 32,
     ) -> dict[str, object]:
-        """Detect whether a signal contains nontrivial structrue."""
+        """Detect whether a signal contains nontrivial structrue"""
         score, alpha, index = structrue_score(signal, candidates)
         return {
             "is_structured": bool(score >= threshold),
@@ -78,7 +78,7 @@ class SRMModel:
         universe_size: int,
         progression_length: int = 3,
     ) -> dict[str, object]:
-        """Count arithmetic progressions and estimate structural density."""
+        """Count arithmetic progressions and estimate structural density"""
         return {
             "progressions": find_ap(indices, progression_length),
             "progression_count": count_aps(indices, progression_length),
@@ -92,7 +92,7 @@ class SRMModel:
         measurements: int,
         noise: float = 0.0,
     ) -> dict[str, object]:
-        """Recover a sparse signal from incomplete measurements."""
+        """Recover a sparse signal from incomplete measurements"""
         return compressive_recovery(
             true_signal=true_signal,
             m=measurements,
@@ -137,7 +137,7 @@ class SRMModel:
             "structural_interpretation": (
                 "A nonzero phase-correlation deviation indicates that the set is "
                 "not fully pseudorandom; the planted progression is one concrete "
-                "additive structrue."
+                "additive structrue"
             ),
         }
 
@@ -149,7 +149,7 @@ class SRMModel:
         noise: float = 0.01,
         progression_length: int = 3,
     ) -> dict[str, object]:
-        """Run decomposition, inversion, counting, recovery, and transfer."""
+        """Run decomposition, inversion, counting, recovery, and transfer"""
         grid = np.arange(n)
         sparse_positions = self.rng.choice(n, size=sparsity, replace=False)
         true_signal = np.zeros(n)

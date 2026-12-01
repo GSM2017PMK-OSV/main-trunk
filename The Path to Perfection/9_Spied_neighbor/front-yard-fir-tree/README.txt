@@ -26,7 +26,7 @@ THIS IS THE PUBLISHED VERSION
 
 IN CODE
 
-    import createAsset from './front-yard-fir-tree-0a278d.mjs';
+    import createAsset from '/front-yard-fir-tree-0a278d.mjs';
     scene.add(createAsset({}));
 
   createAsset() with no arguments always gives you the published asset back,

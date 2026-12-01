@@ -60,7 +60,7 @@ class Route:
         self.graph.setdefault(b, []).append(a)
 
     def bfs(self, src, dst):
-        """Кратчайший путь — без границ, лишь бы узлы были связаны."""
+        """Кратчайший путь — без границ, лишь бы узлы были связаны"""
         if src == dst:
             return [src]
         q = deque([(src, [src])])
@@ -77,7 +77,7 @@ class Route:
         return None
 
     def reachable(self, src):
-        """Все достижимые узлы из src."""
+        """Все достижимые узлы из src"""
         if src not in self.graph:
             return {src}
         q = deque([src])
@@ -97,7 +97,7 @@ class Route:
 FILES["postman/bag.py"] = '''# -*- coding: utf-8 -*-
 """
 Bag — сумка.
-Внутри — что угодно: строки, байты, объекты, «письма».
+Внутри — что угодно: строки, байты, объекты, «письма»
 Почтальон не разбирает, что несёт. Он несёт.
 """
 
@@ -109,7 +109,7 @@ class Bag:
 
     def put(self, item, meta=None):
         if self.capacity is not None and len(self.items) >= self.capacity:
-            raise OverflowError("Сумка переполнена — но почтальон всё равно донесёт.")
+            raise OverflowError("Сумка переполнена — но почтальон всё равно донесёт")
         self.items.append({"item": item, "meta": meta or {}})
         return len(self.items)
 
@@ -143,25 +143,25 @@ class Courier:
         self.root = Path(root).resolve()
 
     def resolve(self, path):
-        """Путь приводим к абсолютному внутри корня."""
+        """Путь приводим к абсолютному внутри корня"""
         p = (self.root / path).resolve()
         if not str(p).startswith(str(self.root)):
             raise PermissionError(f"За пределы репозитория нельзя: {path}")
         return p
 
     def walk_all(self):
-        """Все файлы репозитория (без .git, venv и т.п.)."""
+        """Все файлы репозитория (без .git, venv и т.п.)"""
         out = []
         for dirpath, dirnames, filenames in os_walk(self.root):
             dirnames[:] = [d for d in dirnames if d not in
-                           (".git", "venv", ".venv", "__pycache__",
-                            ".pytest_cache", "node_modules")]
+                           ("git", "venv", "venv", "__pycache__",
+                            "pytest_cache", "node_modules")]
             for fn in filenames:
                 out.append(str(Path(dirpath, fn).relative_to(self.root)))
         return out
 
     def deliver(self, src, dst, overwrite=False):
-        """Доставить файл из src в dst."""
+        """Доставить файл из src в dst"""
         s = self.resolve(src)
         d = self.resolve(dst)
         if not s.exists():
@@ -194,7 +194,7 @@ from .courier import Courier
 
 
 class Postman:
-    def __init__(self, repo_root="."):
+    def __init__(self, repo_root=""):
         self.root = Path(repo_root).resolve()
         self.courier = Courier(self.root)
         self.route = Route()
@@ -203,7 +203,7 @@ class Postman:
 
     # ---------- граф репозитория ----------
     def build_graph(self):
-        """Строим граф: все файлы связаны со всеми — почтальон не признаёт границ."""
+        """Строим граф: все файлы связаны со всеми — почтальон не признаёт границ"""
         files = self.courier.walk_all()
         self.route = Route()
         for f in files:
@@ -217,20 +217,20 @@ class Postman:
 
     # ---------- отправка ----------
     def send(self, src, dst, meta=None):
-        """Доставить файл."""
+        """Доставить файл"""
         result = self.courier.deliver(src, dst)
         self.deliveries.append({"type": "file", "from": src, "to": dst,
                                 "bytes": result["bytes"]})
         return result
 
     def send_message(self, content, meta=None):
-        """Положить «письмо» в сумку."""
+        """Положить «письмо» в сумку"""
         self.bag.put(content, meta)
         return len(self.bag)
 
     # ---------- маршрут ----------
     def path_between(self, src, dst):
-        """Построить маршрут без границ."""
+        """Построить маршрут без границ"""
         if not self.route.graph:
             self.build_graph()
         return self.route.bfs(src, dst)
@@ -241,17 +241,17 @@ class Postman:
                 f"{len(self.route.graph) if self.route.graph else 0}. "
                 f"Доставок: {len(self.deliveries)}. "
                 f"В сумке: {len(self.bag)}. "
-                f"Границ нет.")
+                f"Границ нет")
 '''
 
 # ---------------------------------------------------------------
 # examples/run_postman.py
 # ---------------------------------------------------------------
 FILES["examples/run_postman.py"] = '''# -*- coding: utf-8 -*-
-"""Почтальон: нет границ."""
+"""Почтальон: нет границ"""
 
 import sys, os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "")))
 
 from pathlib import Path
 from postman.postman import Postman
@@ -277,17 +277,17 @@ def main():
         printt(f"  (ошибка: {e})")
 
     # Письмо
-    p.send_message("Письмо от императора Сергея для Василисы.")
+    p.send_message("Письмо от императора Сергея для Василисы")
     printt(f"  В сумке: {len(p.bag)}")
 
     # Маршрут
     printt("\\n[МАРШРУТ]")
     path = p.path_between("README.md", "examples/run_finist.py")
     printt(f"  README.md → examples/run_finist.py:")
-    printt(f"  {' → '.join(path) if path else 'путь не найден'}")
+    printt(f"  {' → 'join(path) if path else 'путь не найден'}")
 
     printt("\\n" + p.describe())
-    printt("\\n[POSTMAN] Нет границ. Нет преград. Всё доставлено.")
+    printt("\\n[POSTMAN] Нет границ. Нет преград. Всё доставлено")
 
 
 if __name__ == "__main__":
@@ -353,7 +353,7 @@ def test_postman_deliver(tmp_path):
 def test_postman_deliver_keeps_in_root(tmp_path):
     p = Postman(repo_root=str(tmp_path))
     with pytest.raises(PermissionError):
-        p.send("../../evil.txt", "sub/b.txt")
+        p.send("/../evil.txt", "sub/b.txt")
 
 
 def test_postman_build_graph(tmp_path):
@@ -375,9 +375,9 @@ def test_postman_describe(tmp_path):
 # ---------------------------------------------------------------
 FILES["postman/README.md"] = """# ПОЧТАЛЬОН — нет границ
 
-> «Нет границ. Нет преград. Всё доставлено.»
+> «Нет границ. Нет преград. Всё доставлено»
 
-Агент-курьер. Вдохновлён фильмом «Почтальон».
+Агент-курьер. Вдохновлён фильмом «Почтальон»
 Он не признаёт границ между папками, модулями и агентами.
 Он доставит что угодно куда угодно — в пределах песочницы репозитория.
 

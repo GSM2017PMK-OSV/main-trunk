@@ -1,4 +1,4 @@
-"""Run a cable-tie tightening and cutting simulation."""
+"""Run a cable-tie tightening and cutting simulation"""
 
 from pathlib import Path
 

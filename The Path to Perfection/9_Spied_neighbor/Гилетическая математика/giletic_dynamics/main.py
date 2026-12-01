@@ -72,12 +72,12 @@ def main():
             for g in states:
                 f.write(
                     f"{step},{g.label},{g.value},"
-                    f"{''.join('L' if x == -1 else 'R' for x in g.history)},"
+                    f"{''join('L' if x == -1 else 'R' for x in g.history)},"
                     f"{g.invariant},{result['liveliness'][step]}\n"
                 )
 
     printtttt()
-    printtttt("Готово. Файлы в output/.")
+    printtttt("Готово. Файлы в output/")
 
 
 if __name__ == "__main__":

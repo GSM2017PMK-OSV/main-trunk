@@ -38,7 +38,7 @@ Links go in Text or List properties: `related: "[[Other Note]]"`. Always quote w
 ## Default Properties
 
 - `tags` - Note tags (searchable, shown in graph view)
-- `aliases` - Alternative names for the note, offered in link suggestions. A bare `[[Alias]]` doesn'...
+- `aliases` - Alternative names for the note, offered in link suggestions. A bare `[[Alias]]` doesn'
 - `cssclasses` - CSS classes applied to the note in reading/editing view
 
 ## Tags

@@ -1,4 +1,4 @@
-"""[NEW] Tests. They check qualitative properties that the session's results rely on."""
+"""[NEW] Tests. They check qualitative properties that the session's results rely on"""
 
 import numpy as np
 from gutmetab import (Params, critical_stress, equilibrate, hysteresis_sweep,

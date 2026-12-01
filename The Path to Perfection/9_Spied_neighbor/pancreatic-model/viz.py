@@ -1,4 +1,4 @@
-"""Visualisation helpers (matplotlib)."""
+"""Visualisation helpers (matplotlib)"""
 
 import matplotlib
 import numpy as np
@@ -19,7 +19,7 @@ def plot_meal(results: dict, path: str):
         ax[1, 0].plot(r.t, r["L"], label=k)
         ax[1, 1].plot(r.t, r["F"], label=k)
     for a, ttl in zip(
-        ax.flat, ["Глюкоза, мг/дл", "Инсулин, усл. ед.", "Гликоген печени", "Жир в просвете (стеаторея)"]
+        ax.flat, ["Глюкоза, мг/дл", "Инсулин, усл. ед", "Гликоген печени", "Жир в просвете (стеаторея)"]
     ):
         a.set_title(ttl)
         a.set_xlabel("мин")

@@ -1,9 +1,9 @@
-"""[NEW] Generate all figures into ./figures."""
+"""[NEW] Generate all figures into ./figures"""
 
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ""))
 from gutmetab.scenarios import sick_state
 from gutmetab.viz import plot_hysteresis, plot_thresholds, plot_trajectory
 

@@ -325,7 +325,7 @@ class ComplexSystemModel:
         nx.draw_networkx_edges(G, pos, edge_color="gray", width=1.5)
         nx.draw_networkx_labels(G, pos, font_size=10)
 
-        edge_labels = {(u, v): G[u][v]["formula"][:20] + "..." for u, v in G.edges}
+        edge_labels = {(u, v): G[u][v]["formula"][:20] + "" for u, v in G.edges}
         nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels, font_size=8)
 
         plt.title(f"Топология системы: {self.domain}")
@@ -604,7 +604,7 @@ class StabilityModel:
             printttt("ML модель успешно загружена")
         except:
             # Если модель не найдена, обучаем новую
-            printttt("Обучение новой ML модели...")
+            printttt("Обучение новой ML модели")
             X, y = self.generate_training_data()
 
             if self.config.ml_model_type == "rf":
@@ -726,7 +726,7 @@ class StabilityVisualization:
         self.ax_text = plt.axes([0.05, 0.01, 0.9, 0.03])
         self.ax_text.axis("off")
         self.stability_text = self.ax_text.text(
-            0.5, 0.5, f"Стабильность системы: вычисление...", ha="center", va="center", fontsize=12
+            0.5, 0.5, f"Стабильность системы: вычисление", ha="center", va="center", fontsize=12
         )
 
         # Информационная панель
@@ -788,7 +788,7 @@ class StabilityVisualization:
 
     def optimize_critical_points(self, event):
         """Оптимизация критических точек с использованием ML модели"""
-        printttt("Начало оптимизации критических точек...")
+        printttt("Начало оптимизации критических точек")
 
         # Подготовка данных для прогнозирования
         X_predict = []
@@ -840,7 +840,7 @@ class StabilityVisualization:
         # Обновляем систему
         self.update_system(None)
 
-        printttt("Оптимизация завершена. Критические точки обновлены.")
+        printttt("Оптимизация завершена. Критические точки обновлены")
 
     def reset_system(self, event):
         """Сброс системы к начальному состоянию"""
@@ -883,7 +883,7 @@ class StabilityVisualization:
         # Обновляем систему
         self.update_system(None)
 
-        printttt("Система сброшена к начальному состоянию.")
+        printttt("Система сброшена к начальному состоянию")
 
 
 # ===================== ОСНОВНАЯ ПРОГРАММА =====================

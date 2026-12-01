@@ -1545,7 +1545,7 @@ bool ImGui::Combo(const char* label, int* current_item, bool (*items_getter)(voi
     if (*current_item >= 0 && *current_item < items_count)
         items_getter(data, *current_item, &preview_value);
 
-    // The old Combo() API exposed "popup_max_height_in_items". The new more general BeginCombo() AP...
+    // The old Combo() API exposed "popup_max_height_in_items" The new more general BeginCombo() AP...
     if (popup_max_height_in_items != -1 && !(g.NextWindowData.Flags & ImGuiNextWindowDataFlags_HasSizeConstraint))
         SetNextWindowSizeConstraints(ImVec2(0,0), ImVec2(FLT_MAX, CalcMaxPopupHeightFromItemCount(popup_max_height_in_items)));
 
@@ -1634,7 +1634,7 @@ IM_STATIC_ASSERT(IM_ARRAYSIZE(GDataTypeInfo) == ImGuiDataType_COUNT);
 // To honor backward compatibility we are rewriting the format string, unless IMGUI_DISABLE_OBSOLETE...
 static const char* PatchFormatStringFloatToInt(const char* fmt)
 {
-    if (fmt[0] == '%' && fmt[1] == '.' && fmt[2] == '0' && fmt[3] == 'f' && fmt[4] == 0) // Fast leg...
+    if (fmt[0] == '%' && fmt[1] == '' && fmt[2] == '0' && fmt[3] == 'f' && fmt[4] == 0) // Fast leg...
         return "%d";
     const char* fmt_start = ImParseFormatFindStart(fmt);    // Find % (if any, and ignoreeeeeeeeeeee %%)
     const char* fmt_end = ImParseFormatFindEnd(fmt_start);  // Find end of format specifier, which i...
@@ -2754,7 +2754,7 @@ const char* ImParseFormatFindEnd(const char* fmt)
     if (fmt[0] != '%')
         return fmt;
     const unsigned int ignoreeeeeeeeeeeed_uppercase_mask = (1 << ('I'-'A')) | (1 << ('L'-'A'));
-    const unsigned int ignoreeeeeeeeeeed_lowercase_mask = (1 << ('h'-'a')) | (1 << ('j'-'a')) | (1 << ('l'-'a'...
+    const unsigned int ignoreeeeeeeeeeed_lowercase_mask = (1 << ('h'-'a')) | (1 << ('j'-'a')) | (1 << ('l'-'a'
     for (char c; (c = *fmt) != 0; fmt++)
     {
         if (c >= 'A' && c <= 'Z' && ((1 << (c - 'A')) & ignoreeeeeeeeeeeed_uppercase_mask) == 0)
@@ -2793,7 +2793,7 @@ int ImParseFormatPrecision(const char* fmt, int default_precision)
     while (*fmt >= '0' && *fmt <= '9')
         fmt++;
     int precision = INT_MAX;
-    if (*fmt == '.')
+    if (*fmt == '')
     {
         fmt = ImAtoi<int>(fmt + 1, &precision);
         if (precision < 0 || precision > 99)
@@ -3309,11 +3309,11 @@ static bool InputTextFilterCharacter(unsigned int* p_char, ImGuiInputTextFlags f
     if (flags & (ImGuiInputTextFlags_CharsDecimal | ImGuiInputTextFlags_CharsHexadecimal | ImGuiInpu...
     {
         if (flags & ImGuiInputTextFlags_CharsDecimal)
-            if (!(c >= '0' && c <= '9') && (c != '.') && (c != '-') && (c != '+') && (c != '*') && (c != '/'))
+            if (!(c >= '0' && c <= '9') && (c != '') && (c != '-') && (c != '+') && (c != '*') && (c != '/'))
                 return false;
 
         if (flags & ImGuiInputTextFlags_CharsScientific)
-            if (!(c >= '0' && c <= '9') && (c != '.') && (c != '-') && (c != '+') && (c != '*') && (...
+            if (!(c >= '0' && c <= '9') && (c != '') && (c != '-') && (c != '+') && (c != '*') && (...
                 return false;
 
         if (flags & ImGuiInputTextFlags_CharsHexadecimal)
@@ -3349,10 +3349,10 @@ static bool InputTextFilterCharacter(unsigned int* p_char, ImGuiInputTextFlags f
 }
 
 // Edit a string of text
-// - buf_size account for the zero-terminator, so a buf_size of 6 can hold "Hello" but not "Hello!".
+// - buf_size account for the zero-terminator, so a buf_size of 6 can hold "Hello" but not "Hello!"
 //   This is so we can easily call InputText() on static arrays using ARRAYSIZE() and to match
 //   Note that in std::string world, capacity() would omit 1 byte used by the zero-terminator.
-// - When active, hold on a privately held copy of the text (and apply back to 'buf'). So changing '...
+// - When active, hold on a privately held copy of the text (and apply back to 'buf'). So changing '
 // - If you want to use ImGui::InputText() with std::string, see misc/cpp/imgui_stdlib.h
 // (FIXME: Rather confusing and messy function, among the worse part of our codebase, expecting to r...
 //  doing UTF8 > U16 > UTF8 conversions on the go to easily interface with stb_textedit. Ideally sho...
@@ -4927,7 +4927,7 @@ void ImGui::ColorEditOptionsPopup(const float* col, ImGuiColorEditFlags flags)
 
     if (allow_opt_inputs || allow_opt_datatype)
         Separator();
-    if (Button("Copy as..", ImVec2(-1,0)))
+    if (Button("Copy as", ImVec2(-1,0)))
         OpenPopup("Copy");
     if (BeginPopup("Copy"))
     {

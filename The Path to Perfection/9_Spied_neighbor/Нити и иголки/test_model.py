@@ -5,7 +5,7 @@ def test_clothing_recommendation():
     rec = recommend(task="clothing", fabric="cotton", weight="medium", stretch="no")
     assert "полиэстер" in rec.thread_type.lower() or "хлопк" in rec.thread_type.lower()
     assert rec.machine_needle == "Универсальная, 80/12"
-    assert "лоскут" in " ".join(rec.test).lower()
+    assert "лоскут" in " "join(rec.test).lower()
 
 
 def test_knit_recommendation():

@@ -22,6 +22,6 @@
   "all_expected_theorems_reported": true,
   "parse_errors": [],
   "passed": true,
-  "normalization": "Universe annotations such as .{u} are removed before comparing declaration names.",
+  "normalization": "Universe annotations such as .{u} are removed before comparing declaration names",
   "checked_at": "2026-11-20T23:30:28+00:00"
 }

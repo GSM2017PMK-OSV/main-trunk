@@ -31,7 +31,7 @@ pancreatic-model/
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e "[dev]"
 pytest                      # 20 тестов
 pancmodel demo --out figures --n 100
 ```

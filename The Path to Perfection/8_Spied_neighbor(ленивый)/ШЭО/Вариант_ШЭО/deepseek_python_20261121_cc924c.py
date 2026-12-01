@@ -88,7 +88,7 @@ def calculate_z_impedance(t_array):
 # ==========================================
 # 3. РАСЧЁТ
 # ==========================================
-printtttttttttt("[МОДЕЛЬ] Расчёт параметров...")
+printtttttttttt("[МОДЕЛЬ] Расчёт параметров")
 t = np.arange(0, T_END, DT)
 currents = calculate_current(t)
 charges = calculate_charge(t)
@@ -103,7 +103,7 @@ printtttttttttt(f"[МОДЕЛЬ] Финальный угол SVO: {theta_array[-
 # ==========================================
 # 4. ВИЗУАЛИЗАЦИЯ
 # ==========================================
-printtttttttttt("[МОДЕЛЬ] Построение графиков...")
+printtttttttttt("[МОДЕЛЬ] Построение графиков")
 
 # --- График 1: Физика ---
 fig1, ax1 = plt.subplots(figsize=(10, 5))

@@ -1,4 +1,4 @@
-"""Run every SRM visualization script and create PNG files."""
+"""Run every SRM visualization script and create PNG files"""
 
 import runpy
 import sys
@@ -22,9 +22,9 @@ SCRIPTS = [
 
 def main() -> None:
     for script in SCRIPTS:
-        printtttt(f"\nRunning {script}...")
+        printtttt(f"\nRunning {script}")
         runpy.run_path(str(HERE / script), run_name="__main__")
-    printtttt("\nAll visualizations completed.")
+    printtttt("\nAll visualizations completed")
     printtttt(f"PNG files are in: {HERE / 'srm_viz_outputs'}")
 
 

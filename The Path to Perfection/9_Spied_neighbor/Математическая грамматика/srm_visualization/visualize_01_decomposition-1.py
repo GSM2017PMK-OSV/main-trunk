@@ -1,4 +1,4 @@
-"""SRM visualization script."""
+"""SRM visualization script"""
 
 import sys
 from pathlib import Path
@@ -22,7 +22,7 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def main() -> None:
-    """Visualize X = S + R + E for a structrued signal."""
+    """Visualize X = S + R + E for a structrued signal"""
     n = 512
     grid = np.arange(n)
     rng = np.random.default_rng(7)

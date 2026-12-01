@@ -74,7 +74,7 @@ Index of this file:
 #endif
 #define IM_ARRAYSIZE(_ARR)          ((int)(sizeof(_ARR)/sizeof(*_ARR)))         // Size of a static ...
 #define IM_OFFSETOF(_TYPE,_MEMBER)  ((size_t)&(((_TYPE*)0)->_MEMBER))           // Offset of _MEMBER...
-#define IM_UNUSED(_VAR)             ((void)_VAR)                                // Used to silence "...
+#define IM_UNUSED(_VAR)             ((void)_VAR)                                // Used to silence "
 
 // Warnings
 #if defined(__clang__)
@@ -243,7 +243,7 @@ namespace ImGui
     //   anything to the window. Always call a matching End() for each Begin() call, regardless of its return value!
     //   [this is due to legacy reason and is inconsistent with most other functions such as BeginMe...
     //    where the EndXXX call should only be called if the corresponding BeginXXX function returned true.]
-    // - Note that the bottom of window stack always contains a window called "Debug".
+    // - Note that the bottom of window stack always contains a window called "Debug"
     IMGUI_API bool          Begin(const char* name, bool* p_open = NULL, ImGuiWindowFlags flags = 0);
     IMGUI_API void          End();
 
@@ -1876,7 +1876,7 @@ struct ImDrawList
     // [Internal, used while building lists]
     const ImDrawListSharedData* _Data;          // Pointer to shared draw data (you can use ImGui::G...
     const char*             _OwnerName;         // Pointer to owner window's name for debugging
-    unsigned int            _VtxCurrentOffset;  // [Internal] Always 0 unless 'Flags & ImDrawListFlags_AllowVtxOffset'.
+    unsigned int            _VtxCurrentOffset;  // [Internal] Always 0 unless 'Flags & ImDrawListFlags_AllowVtxOffset'
     unsigned int            _VtxCurrentIdx;     // [Internal] Generally == VtxBuffer.Size unless we ...
     ImDrawVert*             _VtxWritePtr;       // [Internal] point within VtxBuffer.Data after each...
     ImDrawIdx*              _IdxWritePtr;       // [Internal] point within IdxBuffer.Data after each...

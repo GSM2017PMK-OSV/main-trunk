@@ -40,7 +40,7 @@ func isEnglish(lang string) bool {
 	if l == EN {
 		return true
 	}
-	for _, sep := range []string{"_", "-", "."} {
+	for _, sep := range []string{"_", "-", ""} {
 		if strings.HasPrefix(l, EN+sep) {
 			return true
 		}
@@ -55,7 +55,7 @@ func Unsupported(lang string) bool {
 	if l == "" || isEnglish(l) || l == RU {
 		return false
 	}
-	for _, sep := range []string{"_", "-", "."} {
+	for _, sep := range []string{"_", "-", ""} {
 		if strings.HasPrefix(l, RU+sep) {
 			return false
 		}

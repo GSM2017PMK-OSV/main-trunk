@@ -1,4 +1,4 @@
-"""Information, measurement, goals and feedback control."""
+"""Information, measurement, goals and feedback control"""
 
 from dataclasses import dataclass, field
 from typing import Sequence
@@ -8,7 +8,7 @@ import numpy as np
 
 @dataclass
 class InformationState:
-    """Information available to a system: measurements, rules, goals and memory."""
+    """Information available to a system: measurements, rules, goals and memory"""
 
     measurements: np.ndarray
     rules: np.ndarray
@@ -70,7 +70,7 @@ class FeedbackController:
 
 
 def shannon_entropy(probabilities: Sequence[float]) -> float:
-    """Compute Shannon entropy in bits."""
+    """Compute Shannon entropy in bits"""
     probabilities = np.asarray(probabilities, dtype=float)
     probabilities = probabilities[probabilities > 0]
     if probabilities.size == 0:
@@ -80,5 +80,5 @@ def shannon_entropy(probabilities: Sequence[float]) -> float:
 
 
 def information_gain(before: Sequence[float], after: Sequence[float]) -> float:
-    """Change in Shannon entropy after an observation or decision."""
+    """Change in Shannon entropy after an observation or decision"""
     return shannon_entropy(after) - shannon_entropy(before)

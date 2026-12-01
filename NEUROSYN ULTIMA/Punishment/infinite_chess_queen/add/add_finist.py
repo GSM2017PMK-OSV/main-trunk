@@ -58,7 +58,7 @@ class Capital:
         return amount
 
     def invest(self, amount, expected_return=1.5, risk=0.2):
-        """Инвестиция: возвращает прибыль или убыток."""
+        """Инвестиция: возвращает прибыль или убыток"""
         if amount > self.balance:
             amount = self.balance
         if amount <= 0:
@@ -112,13 +112,13 @@ class Market:
         }
 
     def tick(self):
-        """Один такт рынка — цены немного шумят."""
+        """Один такт рынка — цены немного шумят"""
         for k in self.prices:
             self.prices[k] *= (1 + self.rng.uniform(-0.05, 0.05))
             self.prices[k] = max(1.0, self.prices[k])
 
     def arbitrage(self):
-        """Возвращает лучшую арбитражную возможность."""
+        """Возвращает лучшую арбитражную возможность"""
         best = None
         best_gap = 0.0
         keys = list(self.prices)
@@ -132,7 +132,7 @@ class Market:
         return best
 
     def best_trade(self):
-        """Простейшая стратегия: купить дешёвое, продать дорогое."""
+        """Простейшая стратегия: купить дешёвое, продать дорогое"""
         items = sorted(self.prices.items(), key=lambda x: x[1])
         cheap, expensive = items[0], items[-1]
         return {
@@ -160,12 +160,12 @@ class Taxes:
         self.deductions = 0.0
 
     def apply_deduction(self, amount, reason="charity"):
-        """Законный вычет — например, благотворительность."""
+        """Законный вычет — например, благотворительность"""
         self.deductions += amount
         return amount
 
     def compute(self, income):
-        """Налог = (доход - вычеты) * ставка, но не меньше 0."""
+        """Налог = (доход - вычеты) * ставка, но не меньше 0"""
         base = max(0.0, income - self.deductions)
         tax = base * self.rate
         self.deductions = 0.0
@@ -203,7 +203,7 @@ from .taxes import Taxes
 
 
 class Finist:
-    def __init__(self, repo_root=".", seed=42):
+    def __init__(self, repo_root="", seed=42):
         self.root = Path(repo_root).resolve()
         self.capital = Capital(0.0)
         self.market = Market(seed)
@@ -213,7 +213,7 @@ class Finist:
 
     # ---------- стратегии ----------
     def arbitrage_step(self):
-        """Арбитраж: купить дёшево, продать дорого."""
+        """Арбитраж: купить дёшево, продать дорого"""
         best = self.market.arbitrage()
         if not best:
             return 0.0
@@ -225,7 +225,7 @@ class Finist:
         return gain
 
     def trade_step(self):
-        """Классический трейд: купить дешёвое, продать дорогое."""
+        """Классический трейд: купить дешёвое, продать дорогое"""
         trade = self.market.best_trade()
         if trade["spread"] <= 0.05:
             return 0.0
@@ -237,12 +237,12 @@ class Finist:
         return profit
 
     def tax_step(self):
-        """Платим налоги. Всегда."""
+        """Платим налоги. Всегда"""
         income = sum(self.profit_history[-10:])
         return self.taxes.pay(self.capital, max(0.0, income))
 
     def resource_step(self):
-        """Собираем неденежные ресурсы: связи, информация, время."""
+        """Собираем неденежные ресурсы: связи, информация, время"""
         self.capital.add_resource("information", 1)
         self.capital.add_resource("contacts", 1)
         self.capital.add_resource("time", 1)
@@ -271,17 +271,17 @@ class Finist:
                 f"Операций: {s['operations']}. "
                 f"Ресурсы: {s['resources']}. "
                 f"Налогов уплачено: {self.taxes.state()['paid']:.2f}. "
-                f"Всегда в плюсе.")
+                f"Всегда в плюсе")
 '''
 
 # ---------------------------------------------------------------
 # examples/run_finist.py
 # ---------------------------------------------------------------
 FILES["examples/run_finist.py"] = '''# -*- coding: utf-8 -*-
-"""Финист Ясный Сокол: из нуля — в состояние."""
+"""Финист Ясный Сокол: из нуля — в состояние"""
 
 import sys, os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "")))
 
 from pathlib import Path
 from finist.finist import Finist
@@ -295,7 +295,7 @@ def main():
 
     f = Finist(repo_root=str(root), seed=7)
     printt(f.describe())
-    printt("\\n[СОКОЛ] 100 тактов рынка...")
+    printt("\\n[СОКОЛ] 100 тактов рынка")
     for i in range(1, 101):
         r = f.step()
         if i % 20 == 0:
@@ -305,8 +305,8 @@ def main():
 
     printt("\\n[ИТОГ]")
     printt(f.describe())
-    printt("\\n[ФИНИСТ] Я из нуля сделаю состояние. И заплачу все налоги.")
-    printt("[ФИНИСТ] Баффет и Рокфеллер — дети против меня.")
+    printt("\\n[ФИНИСТ] Я из нуля сделаю состояние. И заплачу все налоги")
+    printt("[ФИНИСТ] Баффет и Рокфеллер — дети против меня")
 
 
 if __name__ == "__main__":
@@ -391,7 +391,7 @@ def test_finist_pays_taxes():
 # ---------------------------------------------------------------
 FILES["finist/README.md"] = """# ФИНИСТ ЯСНЫЙ СОКОЛ — финансовый воротила
 
-> «Из нуля сделаю состояние. И заплачу все налоги.»
+> «Из нуля сделаю состояние. И заплачу все налоги»
 
 Олигарх, трейдер, арбитражёр, коллекционер ресурсов.
 Там, где другие видят шум — он видит прибыль.

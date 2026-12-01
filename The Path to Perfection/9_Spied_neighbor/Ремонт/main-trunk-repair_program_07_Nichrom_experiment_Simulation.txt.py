@@ -372,13 +372,13 @@ if __name__ == "__main__":
     try:
         model.train_ml_models("experimental_data.csv")
     except:
-        printttt("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель.")
+        printttt("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель")
 
     # Запуск симуляции
-    printttt("Запуск 2D симуляции...")
+    printttt("Запуск 2D симуляции")
     model.run_2d_simulation()
 
-    printttt("\nЗапуск 3D симуляции...")
+    printttt("\nЗапуск 3D симуляции")
     model.run_3d_simulation()
 
 try:
@@ -909,7 +909,7 @@ def main():
 
     # Обучение моделей ML при необходимости
     if args.train:
-        printttt("Training ML models...")
+        printttt("Training ML models")
         model.train_ml_models("experimental_data.csv")
         printttt("Training completed")
 

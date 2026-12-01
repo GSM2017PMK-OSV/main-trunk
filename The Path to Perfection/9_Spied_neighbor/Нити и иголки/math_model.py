@@ -35,7 +35,7 @@ def normalized_weights(weights: Mapping[str, float]) -> dict[str, float]:
 
 
 def weighted_score(scores: Mapping[str, float], weights: Mapping[str, float]) -> float:
-    """Нормированная взвешенная сумма в диапазоне [0, 1]."""
+    """Нормированная взвешенная сумма в диапазоне [0, 1]"""
     w = normalized_weights(weights)
     if set(scores) != set(w):
         raise ValueError("Названия критериев в оценках и весах должны совпадать")
@@ -43,12 +43,12 @@ def weighted_score(scores: Mapping[str, float], weights: Mapping[str, float]) ->
 
 
 def match_target(actual: float, target: float) -> float:
-    """Близость к целевому уровню на общей шкале [0, 1]."""
+    """Близость к целевому уровню на общей шкале [0, 1]"""
     return 1 - abs(unit(actual) - unit(target))
 
 
 def meet_requirement(capacity: float, required: float) -> float:
-    """Избыток прочности/эластичности не штрафуется; дефицит штрафуется."""
+    """Избыток прочности/эластичности не штрафуется; дефицит штрафуется"""
     return 1 - max(0.0, unit(required) - unit(capacity))
 
 
@@ -80,7 +80,7 @@ def color_score(
 
 
 def floss_score(strands: int, target_line: float) -> float:
-    """Условная линейная шкала толщины для одного вида шестипрядного мулине."""
+    """Условная линейная шкала толщины для одного вида шестипрядного мулине"""
     if isinstance(strands, bool) or not isinstance(strands, int) or not 1 <= strands <= 6:
         raise ValueError("Число прядей должно быть целым от 1 до 6")
     return match_target((strands - 1) / 5, target_line)
@@ -184,6 +184,6 @@ def recommendation_card(result: dict) -> str:
         "- Ткань не стягивается",
         "- Шов выдерживает нужное растяжение",
         "",
-        "При дефекте пересмотрите комплект, стежок, натяжение и стабилизацию.",
+        "При дефекте пересмотрите комплект, стежок, натяжение и стабилизацию",
     ]
-    return "\n".join(lines)
+    return "\n"join(lines)

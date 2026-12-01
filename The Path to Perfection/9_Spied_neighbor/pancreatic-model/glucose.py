@@ -1,4 +1,4 @@
-"""Fast block (minutes): digestion, absorption, glucose-insulin-glucagon, glycogen, fat."""
+"""Fast block (minutes): digestion, absorption, glucose-insulin-glucagon, glycogen, fat"""
 
 from dataclasses import dataclass
 
@@ -12,7 +12,7 @@ STATE_NAMES = ["S", "Gg", "F", "Fa", "G", "X", "I", "L", "Inc", "Isc"]
 
 @dataclass
 class PatientState:
-    """Functional capacities, each in [0, 1] (R: insulin resistance multiplier, 1 = normal)."""
+    """Functional capacities, each in [0, 1] (R: insulin resistance multiplier, 1 = normal)"""
 
     beta: float = 1.0  # beta-cell capacity (0 = type 1 diabetes)
     alpha: float = 1.0  # alpha-cell (glucagon) capacity

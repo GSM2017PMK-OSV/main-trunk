@@ -14,7 +14,7 @@ from typing import Iterable
 
 @dataclass
 class Gilet:
-    """Гилетическое число: значение, путь и инвариант."""
+    """Гилетическое число: значение, путь и инвариант"""
 
     value: float
     history: list[int]
@@ -25,9 +25,9 @@ class Gilet:
     def from_path(cls, path: Iterable[int], label: str = "") -> "Gilet":
         path = list(path)
         if not path:
-            raise ValueError("Путь не может быть пустым.")
+            raise ValueError("Путь не может быть пустым")
         if any(x not in (-1, 1) for x in path):
-            raise ValueError("Шаг должен быть +1 или -1.")
+            raise ValueError("Шаг должен быть +1 или -1")
 
         value = sum(path)
         invariant = 1
@@ -36,13 +36,13 @@ class Gilet:
             value=float(value),
             history=path,
             invariant=invariant,
-            label=label or "".join("L" if x == -1 else "R" for x in path),
+            label=label or ""join("L" if x == -1 else "R" for x in path),
         )
 
     def extend(self, act: int) -> "Gilet":
-        """Создаёт кандидата на следующий шаг."""
+        """Создаёт кандидата на следующий шаг"""
         if act not in (-1, 1):
-            raise ValueError("Акт должен быть +1 или -1.")
+            raise ValueError("Акт должен быть +1 или -1")
 
         return Gilet(
             value=self.value + act,
@@ -62,7 +62,7 @@ class Gilet:
 
 @dataclass
 class GileticSystem:
-    """Система гилетов с параметрами живости."""
+    """Система гилетов с параметрами живости"""
 
     epsilon: float = 0.25
     alpha: float = 0.8
@@ -75,7 +75,7 @@ class GileticSystem:
 
     def distance(self, a: Gilet, b: Gilet) -> float:
         if len(a.history) != len(b.history):
-            raise ValueError("Пути должны иметь одинаковую длину.")
+            raise ValueError("Пути должны иметь одинаковую длину")
 
         return sum(1 for x, y in zip(a.history, b.history) if x != y) / len(a.history)
 
@@ -91,7 +91,7 @@ class GileticSystem:
         return max(values)
 
     def admissible(self, candidate: Gilet) -> bool:
-        """Допустимость перехода: инвариант и живость."""
+        """Допустимость перехода: инвариант и живость"""
         if candidate.invariant != 1:
             return False
 
@@ -107,7 +107,7 @@ class GileticSystem:
 
 
 class DevelopmentAlgorithm:
-    """Алгоритм нерассыпания."""
+    """Алгоритм нерассыпания"""
 
     def __init__(self, system: GileticSystem):
         self.system = system

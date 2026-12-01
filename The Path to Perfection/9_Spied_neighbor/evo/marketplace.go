@@ -127,7 +127,7 @@ func List(ctx context.Context, src Sources, opt Options) (*Result, error) {
 	if !ValidKind(opt.Kind) {
 		return nil, clierrors.New(clierrors.CodeUsage,
 			i18n.Tf("unknown kind %q", "неизвестный вид %q", opt.Kind),
-			i18n.Tf("Kinds: %s.", "Виды: %s.", strings.Join(Kinds, ", ")))
+			i18n.Tf("Kinds: %s", "Виды: %s", strings.Join(Kinds, ", ")))
 	}
 	wantImages := src.Images != nil && opt.Kind != KindAddon
 	wantAddons := src.Addons != nil && (opt.Kind == "" || opt.Kind == KindAddon)

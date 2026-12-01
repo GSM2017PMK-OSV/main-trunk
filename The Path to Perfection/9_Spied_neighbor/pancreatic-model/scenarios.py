@@ -1,4 +1,4 @@
-"""Ready-made scenarios used in the demo and the tests."""
+"""Ready-made scenarios used in the demo and the tests"""
 
 import numpy as np
 

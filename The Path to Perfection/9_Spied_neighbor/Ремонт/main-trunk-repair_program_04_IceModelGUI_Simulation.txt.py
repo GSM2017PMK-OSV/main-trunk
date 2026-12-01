@@ -27,7 +27,7 @@ import joblib
 
 
 class _LazyFlask:
-    """Создаёт Flask-приложение при первом обращении; импорт не требует flask."""
+    """Создаёт Flask-приложение при первом обращении; импорт не требует flask"""
 
     def __init__(self, *a, **k):
         object.__setattr__(self, "_a", a)

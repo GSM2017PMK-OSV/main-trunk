@@ -15,7 +15,7 @@ from typing import Iterable
 
 @dataclass
 class Character:
-    """Характер гилета: форма его пути."""
+    """Характер гилета: форма его пути"""
 
     turns: int = 0
     energy: float = 0.0
@@ -35,7 +35,7 @@ class Character:
 
 @dataclass
 class Gilet:
-    """Гилетическое число: значение, история, связи и характер."""
+    """Гилетическое число: значение, история, связи и характер"""
 
     value: float
     history: list[int] = field(default_factory=list)
@@ -45,12 +45,12 @@ class Gilet:
 
     @classmethod
     def from_path(cls, path: Iterable[int], label: str = "") -> "Gilet":
-        """Создаёт гилет из последовательности выборов +1 и -1."""
+        """Создаёт гилет из последовательности выборов +1 и -1"""
         path = list(path)
         if not path:
-            raise ValueError("Путь не может быть пустым.")
+            raise ValueError("Путь не может быть пустым")
         if any(step not in (-1, 1) for step in path):
-            raise ValueError("Каждый шаг должен быть +1 или -1.")
+            raise ValueError("Каждый шаг должен быть +1 или -1")
 
         value = sum(path)
         turns = sum(1 for i in range(1, len(path)) if path[i] != path[i - 1])
@@ -79,27 +79,27 @@ class Gilet:
             value=float(value),
             history=path,
             character=character,
-            label=label or "".join("L" if x == -1 else "R" for x in path),
+            label=label or ""join("L" if x == -1 else "R" for x in path),
         )
 
     def step(self, choice: int) -> "Gilet":
-        """Делает один шаг и возвращает нового потомка."""
+        """Делает один шаг и возвращает нового потомка"""
         if choice not in (-1, 1):
-            raise ValueError("Шаг должен быть +1 или -1.")
+            raise ValueError("Шаг должен быть +1 или -1")
         return Gilet.from_path(
             self.history + [choice],
             label=self.label + ("L" if choice == -1 else "R"),
         )
 
     def distance(self, other: "Gilet") -> float:
-        """Расстояние между путями одинаковой длины."""
+        """Расстояние между путями одинаковой длины"""
         if len(self.history) != len(other.history):
-            raise ValueError("Пути должны иметь одинаковую длину.")
+            raise ValueError("Пути должны иметь одинаковую длину")
         differences = sum(1 for a, b in zip(self.history, other.history) if a != b)
         return differences / len(self.history)
 
     def resonance(self, other: "Gilet") -> float:
-        """Резонанс: 1 — полное совпадение пути, 0 — полное различие."""
+        """Резонанс: 1 — полное совпадение пути, 0 — полное различие"""
         return 1 - self.distance(other)
 
     def summary(self) -> dict:
@@ -119,17 +119,17 @@ class Gilet:
 
 @dataclass
 class Continuum:
-    """Континуум как дерево возможных путей."""
+    """Континуум как дерево возможных путей"""
 
     depth: int = 4
     nodes: dict[tuple[int, ...], float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if self.depth < 1:
-            raise ValueError("Глубина континуума должна быть не меньше 1.")
+            raise ValueError("Глубина континуума должна быть не меньше 1")
 
     def build(self) -> None:
-        """Строит все конечные пути заданной глубины."""
+        """Строит все конечные пути заданной глубины"""
         for path in product((-1, 1), repeat=self.depth):
             self.nodes[path] = float(sum(path))
 
@@ -140,11 +140,11 @@ class Continuum:
         return list(self.nodes.values())
 
     def gilets(self) -> list[Gilet]:
-        return [Gilet.from_path(path, label="".join("L" if x == -1 else "R" for x in path)) for path in self.paths()]
+        return [Gilet.from_path(path, label=""join("L" if x == -1 else "R" for x in path)) for path in self.paths()]
 
 
 def run_all_tests() -> dict:
-    """Простые проверки непротиворечивости модели."""
+    """Простые проверки непротиворечивости модели"""
     tests = {}
 
     a = Gilet.from_path([1, 1, 1])

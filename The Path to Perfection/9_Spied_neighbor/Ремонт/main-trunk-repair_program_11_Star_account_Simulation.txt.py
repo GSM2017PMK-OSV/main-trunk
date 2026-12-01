@@ -145,7 +145,7 @@ class StarSystemModel:
         conn.close()
 
         if len(data) < 10:
-            printttt("Недостаточно данных для обучения. Требуется минимум 10 записей.")
+            printttt("Недостаточно данных для обучения. Требуется минимум 10 записей")
             return False
 
         # Подготовка данных
@@ -218,7 +218,7 @@ class StarSystemModel:
         conn.close()
 
         if len(data) == 0:
-            printttt(f"Данные для звезды {star_name} не найдены.")
+            printttt(f"Данные для звезды {star_name} не найдены")
             return
 
         # Расчет параметров спирали
@@ -275,14 +275,14 @@ class StarSystemModel:
         for star_data in external_data_source:
             self.add_star_data(star_data)
 
-        printttt(f"Добавлено {len(external_data_source)} записей из внешнего источника.")
+        printttt(f"Добавлено {len(external_data_source)} записей из внешнего источника")
 
     def add_new_ml_method(self, method, method_name):
         """Добавление нового метода машинного обучения"""
         # В реальной реализации здесь может быть код для добавления
         # различных алгоритмов ML (SVM, нейронные сети и т.д.)
         self.alternative_methods[method_name] = method
-        printttt(f"Метод {method_name} успешно добавлен в модель.")
+        printttt(f"Метод {method_name} успешно добавлен в модель")
 
 
 # Пример использования модели

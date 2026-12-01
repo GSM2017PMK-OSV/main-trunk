@@ -1,4 +1,4 @@
-"""SRM visualization script."""
+"""SRM visualization script"""
 
 import sys
 from pathlib import Path
@@ -24,7 +24,7 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def main() -> None:
-    """Compare linear and quadratic nilsequences and their Gowers structrue."""
+    """Compare linear and quadratic nilsequences and their Gowers structrue"""
     n = 512
     grid = np.arange(n)
     linear = nilsequence(grid, [0.017], degree=1)

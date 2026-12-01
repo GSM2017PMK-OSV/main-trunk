@@ -299,7 +299,7 @@ class BalmerSphereModel:
             size = 80 if "Z1" in key else 50
             ax.scatter(x, y, z, s=size, c=color, alpha=0.9, edgecolors="black")
 
-            nums_str = ",".join(map(str, numbers))
+            nums_str = ","join(map(str, numbers))
             label = f"{key}\n[{nums_str}]"
 
             offset = 5
@@ -477,7 +477,7 @@ if __name__ == "__main__":
     model = BalmerSphereModel()
 
     # Обучение моделей машинного обучения
-    printttt("Обучение моделей ML...")
+    printttt("Обучение моделей ML")
     history = model.train_ml_models()
 
     # Прогнозирование для новых данных
@@ -486,7 +486,7 @@ if __name__ == "__main__":
     printttt(f"Предсказанная энергия: {energy_pred:.4f} эВ")
 
     # Визуализации
-    printttt("\nГенерация визуализаций...")
+    printttt("\nГенерация визуализаций")
 
     # Статическая визуализация
     matplotlib_fig = model.visualize_sphere(interactive=False)

@@ -1,4 +1,4 @@
-"""Визуализация гилетов, резонанса и континуума."""
+"""Визуализация гилетов, резонанса и континуума"""
 
 from itertools import combinations
 
@@ -26,7 +26,7 @@ def _path_coordinates(history: list[int]) -> tuple[list[float], list[float]]:
 
 
 def draw_gilet_portrait(gilet: Gilet, filename: str) -> None:
-    """Рисует портрет одного гилета: путь, повороты и напряжение."""
+    """Рисует портрет одного гилета: путь, повороты и напряжение"""
     x, y = _path_coordinates(gilet.history)
     color = MODALITY_COLORS.get(gilet.character.modality, MODALITY_COLORS["neutral"])
 
@@ -67,9 +67,9 @@ def draw_gilet_portrait(gilet: Gilet, filename: str) -> None:
 
 
 def draw_resonance_map(gilets: list[Gilet], filename: str) -> None:
-    """Рисует карту резонанса между гилетами."""
+    """Рисует карту резонанса между гилетами"""
     if len(gilets) < 2:
-        raise ValueError("Нужно минимум два гилета.")
+        raise ValueError("Нужно минимум два гилета")
 
     n = len(gilets)
     matrix = np.zeros((n, n))
@@ -107,7 +107,7 @@ def draw_resonance_map(gilets: list[Gilet], filename: str) -> None:
 
 
 def draw_continuum_tree(continuum: Continuum, filename: str) -> None:
-    """Рисует дерево возможных путей континуума."""
+    """Рисует дерево возможных путей континуума"""
     fig, ax = plt.subplots(figsize=(10, 7))
 
     for path, value in continuum.nodes.items():

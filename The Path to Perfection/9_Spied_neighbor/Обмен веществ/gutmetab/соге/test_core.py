@@ -1,4 +1,4 @@
-"""[NEW] Parameter recovery on synthetic data and a design-failure check."""
+"""[NEW] Parameter recovery on synthetic data and a design-failure check"""
 
 import numpy as np
 from gutmetab.core import fit, simulate

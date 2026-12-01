@@ -23,7 +23,7 @@ def main(path="trajectory.jsonl"):
     ax[0].legend()
     ax[0].set_xlabel("t")
     for k in keys:
-        ax[1].plot(ts, [r["theta"].get(k, 0) for r in recs], ".-", label=k)
+        ax[1].plot(ts, [r["theta"].get(k, 0) for r in recs], "-", label=k)
     ax[1].set_title("theta")
     ax[1].legend()
     ax[1].set_xlabel("t")

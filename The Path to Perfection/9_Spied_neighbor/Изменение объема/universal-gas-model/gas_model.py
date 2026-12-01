@@ -1,4 +1,4 @@
-"""Вычислительное ядро универсальной модели газа."""
+"""Вычислительное ядро универсальной модели газа"""
 
 import math
 from dataclasses import dataclass
@@ -63,7 +63,7 @@ def partial_pressure(mole_fraction: float, total_pressure_pa: float) -> float:
 
 
 def oxygen_risk(fraction_o2: float) -> str:
-    """Грубая образовательная оценка риска гипоксии."""
+    """Грубая образовательная оценка риска гипоксии"""
     if fraction_o2 >= 0.195:
         return "safe"
     if fraction_o2 >= 0.12:

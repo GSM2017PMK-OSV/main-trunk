@@ -139,7 +139,7 @@
 //      Codepoint
 //         Characters are defined by unicode codepoints, e.g. 65 is
 //         uppercase A, 231 is lowercase c with a cedilla, 0x7e30 is
-//         the hiragana for "ma".
+//         the hiragana for "ma"
 //
 //      Glyph
 //         A visual character shape (every codepoint is rendered as
@@ -211,7 +211,7 @@
 //    <current_point+SF*x0, baseline+SF*y0> to <current_point+SF*x1,baseline+SF*y1).
 //
 //  Advancing for the next character:
-//    Call GlyphHMetrics, and compute 'current_point += SF * advance'.
+//    Call GlyphHMetrics, and compute 'current_point += SF * advance'
 //
 //
 // ADVANCED USAGE
@@ -1003,7 +1003,7 @@ STBTT_DEF unsigned char * stbtt_GetCodepointSDF(const stbtt_fontinfo *info, floa
 
 STBTT_DEF int stbtt_FindMatchingFont(const unsigned char *fontdata, const char *name, int flags);
 // returns the offset (not index) of the font that matches, or -1 if none
-//   if you use STBTT_MACSTYLE_DONTCARE, use a font name like "Arial Bold".
+//   if you use STBTT_MACSTYLE_DONTCARE, use a font name like "Arial Bold"
 //   if you use any other flag, use a font name like "Arial"; this checks
 //     the 'macStyle' header field; i don't know if fonts set this consistently
 #define STBTT_MACSTYLE_DONTCARE     0

@@ -5,7 +5,7 @@ from .parameters import ModelParameters
 
 
 class ScenarioEngine:
-    """Генерирует базовый, стрессовый и восстановительный сценарии."""
+    """Генерирует базовый, стрессовый и восстановительный сценарии"""
 
     @staticmethod
     def baseline() -> ModelParameters:

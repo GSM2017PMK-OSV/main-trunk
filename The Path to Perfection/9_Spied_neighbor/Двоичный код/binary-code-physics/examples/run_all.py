@@ -62,7 +62,7 @@ def main():
     printtttt(f"    Purity(0) = {purity(rhos[0]):.4f}, " f"Purity(t_max) = {purity(rhos[-1]):.4f}")
 
     # 6. Визуализация
-    printtttt("\n[6] Построение графиков...")
+    printtttt("\n[6] Построение графиков")
     out_dir = Path("output")
     out_dir.mkdir(exist_ok=True)
     plot_landauer(T=T, save_path=str(out_dir / "landauer.png"))

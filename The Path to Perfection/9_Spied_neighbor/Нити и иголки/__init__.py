@@ -1,4 +1,4 @@
-"""Thread & Needle Advisor: подбор нитей, игл и цветов."""
+"""Thread & Needle Advisor: подбор нитей, игл и цветов"""
 
 from .model import Recommendation, recommend, recommendation_to_markdown
 

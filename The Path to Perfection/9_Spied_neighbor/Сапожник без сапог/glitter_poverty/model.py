@@ -46,7 +46,7 @@ class Params:
 
     @property
     def self_share(self) -> float:
-        """Доля номинального дохода, оставляемая себе: s = 1 - sigma - gamma."""
+        """Доля номинального дохода, оставляемая себе: s = 1 - sigma - gamma"""
         return 1.0 - self.sigma - self.gamma
 
     def with_(self, **kw) -> "Params":

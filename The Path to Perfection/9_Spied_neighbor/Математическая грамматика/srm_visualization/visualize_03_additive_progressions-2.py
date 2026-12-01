@@ -1,4 +1,4 @@
-"""SRM visualization script."""
+"""SRM visualization script"""
 
 import sys
 from pathlib import Path
@@ -24,7 +24,7 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def main() -> None:
-    """Show how structural perturbations create arithmetic progressions."""
+    """Show how structural perturbations create arithmetic progressions"""
     n = 256
     rng = np.random.default_rng(11)
     base = rng.random(n) < 0.18

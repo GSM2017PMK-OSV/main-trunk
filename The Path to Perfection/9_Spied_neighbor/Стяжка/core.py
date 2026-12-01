@@ -1,4 +1,4 @@
-"""Universal system model: state, inputs, outputs, feedback and balances."""
+"""Universal system model: state, inputs, outputs, feedback and balances"""
 
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Sequence
@@ -38,7 +38,7 @@ class SystemState:
 
 @dataclass
 class SimulationResult:
-    """Time series produced by a universal-system simulation."""
+    """Time series produced by a universal-system simulation"""
 
     time: np.ndarray
     observable: np.ndarray
@@ -111,7 +111,7 @@ class UniversalSystem:
         target: np.ndarray | None = None,
         noise_scale: float = 0.0,
     ) -> tuple[SystemState, np.ndarray, float, float]:
-        """Advance the system by one discrete step."""
+        """Advance the system by one discrete step"""
         self._validate_state(state)
         inputs = np.asarray(inputs, dtype=float)
         noise = self.rng.normal(0.0, noise_scale, size=self.n_observable)
@@ -137,7 +137,7 @@ class UniversalSystem:
         targets: Sequence[np.ndarray] | None = None,
         noise_scale: float = 0.0,
     ) -> SimulationResult:
-        """Run a simulation and return all time series."""
+        """Run a simulation and return all time series"""
         state = initial_state
         self._validate_state(state)
 

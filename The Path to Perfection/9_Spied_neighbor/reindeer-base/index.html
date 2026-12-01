@@ -65,7 +65,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
  *
  * This is NOT how to use it in your own project. There you write one line:
  *
- *     import { createAsset } from './walk.mjs.mjs';
+ *     import { createAsset } from '/walk.mjs.mjs';
  *
  * The copy exists so this page survives a double-click. Browsers refuse to load
  * ES modules from file:// URLs, so that import works only over http, and a page
@@ -803,7 +803,7 @@ var SHAPE_PARAMS = {
     step: 0.01,
     affects: "geometry",
     label: "Neck length",
-    describe: "lengthens the neck arc without changing its section, the head riding out with it."
+    describe: "lengthens the neck arc without changing its section, the head riding out with it"
   },
   head: {
     type: "range",
@@ -2034,16 +2034,16 @@ var BONES2 = QUAD_BONES.flatMap(([bone, parent]) => {
 });
 var shape = (label, d, min, max, describe) => ({ type: "range", default: d, min, max, step: 0.01, af...
 var SHAPE_PARAMS2 = {
-  withers: shape("Size", 1.2, 0.95, 1.4, "Shoulder height in metres; scales the reindeer and its skeleton."),
-  build: shape("Barrel depth", 0.65, 0.3, 1, "Depth of the belly and brisket below the level back; the topline holds still."),
-  length: shape("Body length", 1, 0.92, 1.08, "Length of the barrel behind the shoulders; the hind legs follow."),
-  width: shape("Body width", 1, 0.92, 1.1, "Width of ribcage, quarters and leg spacing."),
-  legs: shape("Leg length", 1, 0.9, 1.1, "Leg length below the belly with level hoof contact."),
-  crest: shape("Head carriage", 0.6, 0.3, 1, "Low to raised head carriage: the neck and head turn about the neck root."),
-  neck: shape("Neck length", 1, 0.9, 1.1, "Length of the short thick neck."),
-  head: shape("Head size", 1, 0.92, 1.08, "Size of the skull, face, nose, jaw, eyes, ears and antler roots."),
-  antlers: shape("Antler size", 1, 0.6, 1.15, "Size of the antlers: beams, palms and tines grow from the poll."),
-  ears: shape("Ear span", 1, 0.8, 1.2, "Lateral reach of the leaf ears.")
+  withers: shape("Size", 1.2, 0.95, 1.4, "Shoulder height in metres; scales the reindeer and its skeleton"),
+  build: shape("Barrel depth", 0.65, 0.3, 1, "Depth of the belly and brisket below the level back; the topline holds still"),
+  length: shape("Body length", 1, 0.92, 1.08, "Length of the barrel behind the shoulders; the hind legs follow"),
+  width: shape("Body width", 1, 0.92, 1.1, "Width of ribcage, quarters and leg spacing"),
+  legs: shape("Leg length", 1, 0.9, 1.1, "Leg length below the belly with level hoof contact"),
+  crest: shape("Head carriage", 0.6, 0.3, 1, "Low to raised head carriage: the neck and head turn about the neck root"),
+  neck: shape("Neck length", 1, 0.9, 1.1, "Length of the short thick neck"),
+  head: shape("Head size", 1, 0.92, 1.08, "Size of the skull, face, nose, jaw, eyes, ears and antler roots"),
+  antlers: shape("Antler size", 1, 0.6, 1.15, "Size of the antlers: beams, palms and tines grow from the poll"),
+  ears: shape("Ear span", 1, 0.8, 1.2, "Lateral reach of the leaf ears")
 };
 var H0 = 1.2;
 var reindeer = {
@@ -3282,7 +3282,7 @@ return { createAsset };
 // Opened as a file, that import is impossible and the copy above stands in.
 const { createAsset } = location.protocol === 'file:'
   ? inlined
-  : await import('./walk.mjs.mjs');
+  : await import('/walk.mjs.mjs');
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xf3ecdc);

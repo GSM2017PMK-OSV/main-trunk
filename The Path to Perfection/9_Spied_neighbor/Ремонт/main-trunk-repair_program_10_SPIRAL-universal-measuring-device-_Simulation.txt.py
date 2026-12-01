@@ -700,7 +700,7 @@ class EnhancedSynergosModel:
         # Обновление энергетического баланса
         self.update_energy_balance()
         
-        logger.info(f"Обновлены параметры модели: {', '.join(updates.keys())}")
+        logger.info(f"Обновлены параметры модели: {', 'join(updates.keys())}")
         return True
     
     def _save_params_to_db(self):
@@ -761,7 +761,7 @@ class EnhancedSynergosModel:
                     retrain: bool = False) -> Dict:
         """Обучение моделей машинного обучения"""
         if not self.objects or len(self.objects) < 10:
-            logger.warning("Недостаточно данных для обучения. Нужно как минимум 10 объектов.")
+            logger.warning("Недостаточно данных для обучения. Нужно как минимум 10 объектов")
             return {}
         
         # Проверка необходимости переобучения
@@ -936,7 +936,7 @@ class EnhancedSynergosModel:
                           model_type: str = 'ensemble') -> Optional[Dict]:
         """Прогнозирование координат с использованием ML"""
         if not self.models_trained:
-            logger.warning("Модели не обучены. Сначала выполните train_models().")
+            logger.warning("Модели не обучены. Сначала выполните train_models()")
             return None
         
         # Расчет энтропии

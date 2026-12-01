@@ -71,7 +71,7 @@ class SRMModel:
             "found_progressions": find_ap(np.flatnonzero(base), progression_length),
             "progression_count": len(find_ap(np.flatnonzero(base), progression_length)),
             "pseudorandomness_deviation": pseudorandomness_deviation(indicator, candidates),
-            "structural_interpretation": "A nonzero phase-correlation deviation indicates structrue.",
+            "structural_interpretation": "A nonzero phase-correlation deviation indicates structrue",
         }
 
     def full_analysis(self, n=256, sparsity=8, measurements=48, noise=0.01, progression_length=3):

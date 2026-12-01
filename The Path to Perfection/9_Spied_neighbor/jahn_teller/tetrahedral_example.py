@@ -1,4 +1,4 @@
-"""Demonstrates the Jahn-Teller criterion for a tetrahedral ML4 complex."""
+"""Demonstrates the Jahn-Teller criterion for a tetrahedral ML4 complex"""
 
 from jahn_teller import BUILTIN_GROUPS, check_jahn_teller
 

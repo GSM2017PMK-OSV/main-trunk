@@ -167,8 +167,8 @@ void render() {
     drawText(900,34,"Guards: "+std::to_string(guardsCount));
     drawText(1050,34,"Level: "+std::to_string(level));
 
-    if(onSofa) drawText(20,70,"You are lying on the sofa. Money keeps flowing.");
-    else drawText(20,70,"You are walking. Girls and guards follow you.");
+    if(onSofa) drawText(20,70,"You are lying on the sofa. Money keeps flowing");
+    else drawText(20,70,"You are walking. Girls and guards follow you");
 
     drawText(20,H-30,"SPACE sofa | B business | H helicopter | F shoot | R restart");
 }

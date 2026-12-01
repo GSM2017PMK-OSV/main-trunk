@@ -4,7 +4,7 @@ from typing import Dict
 
 @dataclass
 class ModelParameters:
-    """Настраиваемые параметры адаптивной экономической модели."""
+    """Настраиваемые параметры адаптивной экономической модели"""
 
     # Производственная функция: Y = A * K^alpha * L^(1-alpha)
     productivity: float = 1.0

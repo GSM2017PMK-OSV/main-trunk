@@ -57,24 +57,24 @@ class SulfurPopulationBalance:
         self.history = []
 
     def initial_condition(self, seed_fraction=0.02, seed_length=16.0):
-        """Небольшое начальное количество коротких цепей."""
+        """Небольшое начальное количество коротких цепей"""
         sigma = 6.0
         self.f = seed_fraction * np.exp(-0.5 * ((self.n - seed_length) / sigma) ** 2)
         self.f /= np.trapz(self.f, self.n)
 
     def growth_velocity(self, ring_reservoir=None):
-        """Скорость изменения длины цепи: рост минус деполимеризация."""
+        """Скорость изменения длины цепи: рост минус деполимеризация"""
         r = self.p.ring_reservoir if ring_reservoir is None else ring_reservoir
         return self.p.k_propagate * r - self.p.k_depoly
 
     def fragmentation_source(self, f):
-        """Источник коротких цепей при случайном разрыве более длинных."""
+        """Источник коротких цепей при случайном разрыве более длинных"""
         cumulative = np.cumsum(f[::-1])[::-1] * self.dn
         source = 2.0 * self.p.k_break * cumulative
         return source
 
     def step(self, dt, ring_reservoir=None):
-        """Один шаг по времени методом конечных объёмов с противоточностью."""
+        """Один шаг по времени методом конечных объёмов с противоточностью"""
         p = self.p
         r = p.ring_reservoir if ring_reservoir is None else ring_reservoir
 
@@ -117,7 +117,7 @@ class SulfurPopulationBalance:
         return np.trapz(self.n * self.f, self.n) / denom
 
     def polymerized_fraction(self):
-        """Доля атомов серы, находящихся в длинных цепях."""
+        """Доля атомов серы, находящихся в длинных цепях"""
         threshold = 2 * self.p.ring_size
         mask = self.n >= threshold
         return np.trapz(self.f[mask] * self.n[mask], self.n[mask])

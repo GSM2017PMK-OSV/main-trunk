@@ -1,4 +1,4 @@
-"""Визуализация гилетического квантового компьютера."""
+"""Визуализация гилетического квантового компьютера"""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -7,7 +7,7 @@ from .quantum import QuantumComputer
 
 
 def draw_amplitude_landscape(computer: QuantumComputer, filename: str) -> None:
-    """Рисует амплитуды и вероятности путей."""
+    """Рисует амплитуды и вероятности путей"""
     labels = [p.label for p in computer.paths]
     amplitudes = np.abs(computer.state.amplitudes)
     probabilities = computer.state.probabilities()
@@ -45,7 +45,7 @@ def draw_amplitude_landscape(computer: QuantumComputer, filename: str) -> None:
 
 
 def draw_resonance_matrix(computer: QuantumComputer, filename: str) -> None:
-    """Рисует матрицу резонанса между путями."""
+    """Рисует матрицу резонанса между путями"""
     n = len(computer.paths)
     matrix = np.zeros((n, n))
 

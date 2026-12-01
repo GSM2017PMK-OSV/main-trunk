@@ -31,7 +31,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
  * This is NOT how to use it in your own project. There you
  * write one line:
  *
- *     import createAsset from './two-seat-toboggan-09392b.mjs';
+ *     import createAsset from '/two-seat-toboggan-09392b.mjs';
  *
  * The copy exists so this page survives a
  * double-click: a file:// document is an opaque origin, and the browser refuses
@@ -45,39 +45,39 @@ const params = {
     options: ['classic-red', 'fir-green', 'natural-oak', 'midnight-blue'],
     describe: 'Curated paint + tartan sets. classic-red: red lacquer, deep red/green tartan, gold lines. ' +
       'fir-green: deep fir lacquer with bright red tartan. natural-oak: honey wood lacquer with dark ' +
-      'brown pinstripe. midnight-blue: slate blue lacquer with the classic tartan.',
+      'brown pinstripe. midnight-blue: slate blue lacquer with the classic tartan',
   },
   snow: {
     type: 'range', default: 0.6, min: 0, max: 1, step: 0.05, label: 'Snow', affects: 'geometry',
     describe: '0 is no snow at all; the bare lacquer, cushions, wall tops and runners show with not one ' +
       'snow face. Kit-wide snow on every upward surface (prow drum top, cushion tops, wall tops, deck, ' +
       'runners) as real lumps that grow from nothing: 0.15 is a thin dusting of small patches, ' +
-      '1 is deep rounded fresh snow.',
+      '1 is deep rounded fresh snow',
   },
   curl: {
     type: 'range', default: 0.75, min: 0, max: 1, step: 0.05, label: 'Prow curl', affects: 'geometry',
     describe: 'How far the floor board rolls up into the prow scroll. 0 is a plain J-hook turned up ' +
       'and just over the top; 0.75 is the classic scroll with an inner turn; 1 is a big, fat ' +
-      'double scroll that spirals nearly two full turns.',
+      'double scroll that spirals nearly two full turns',
   },
   sides: {
     type: 'range', default: 1.0, min: 0.8, max: 1.25, step: 0.05, label: 'Side height', affects: 'geometry',
     describe: 'Rebuilds the swept side walls, back boards and rear backrest. 0.8 is a low sporty ' +
       'toboggan (rear corner 0.78 m), 1.25 a tall sleigh-like sweep (rear corner 1.22 m). Board ' +
-      'thickness and seat height never change.',
+      'thickness and seat height never change',
   },
   ropes: {
     type: 'toggle', default: true, label: 'Ropes', affects: 'geometry',
     describe: 'Rope hand rails along both side tops plus the pull rope dropping off the prow into ' +
-      'a coil on the ground. Off leaves the bare toboggan with only the gold rail posts.',
+      'a coil on the ground. Off leaves the bare toboggan with only the gold rail posts',
   },
   body: { type: 'color', default: '#c2362f', label: 'Lacquer', describe: 'Lacquered body: side walls...
   runner: { type: 'color', default: '#644024', label: 'Runners', describe: 'Runners and their struts...
-  cushion: { type: 'color', default: '#8f2e22', label: 'Tartan base', describe: 'Base colour of the tartan cushions.' },
-  tartan: { type: 'color', default: '#516833', label: 'Tartan check', describe: 'The wide check bands crossing the cushions.' },
+  cushion: { type: 'color', default: '#8f2e22', label: 'Tartan base', describe: 'Base colour of the tartan cushions' },
+  tartan: { type: 'color', default: '#516833', label: 'Tartan check', describe: 'The wide check bands crossing the cushions' },
   stripe: { type: 'color', default: '#b79f70', label: 'Pinstripe', describe: 'Gold trim: side-wall a...
-  rope: { type: 'color', default: '#a78257', label: 'Rope', describe: 'Hemp rope of the hand rails and pull rope.' },
-  snowColor: { type: 'color', default: '#f1feff', label: 'Snow', describe: 'Fresh snow.' },
+  rope: { type: 'color', default: '#a78257', label: 'Rope', describe: 'Hemp rope of the hand rails and pull rope' },
+  snowColor: { type: 'color', default: '#f1feff', label: 'Snow', describe: 'Fresh snow' },
 };
 
 const presets = {
@@ -636,13 +636,13 @@ const decals = [1, -1].map((s) => ({
   at: [s * XO, 0.44 + DEF_OFF[1], -0.47 + DEF_OFF[2]],
   normal: [s, 0, 0],
   up: [0, 1, 0],
-  describe: 'Flat lacquered side panel inside the gold pinstripe border: a name or maker plate.',
+  describe: 'Flat lacquered side panel inside the gold pinstripe border: a name or maker plate',
 }));
 return { params, presets, rig, detach, night, materials, createAsset, decals };
 })();
 
 const __file = location.protocol === 'file:';
-const { createAsset } = __file ? __mod : await import('./two-seat-toboggan-09392b.mjs');
+const { createAsset } = __file ? __mod : await import('/two-seat-toboggan-09392b.mjs');
 
 // Exactly what you configured on the site. Every knob is documented in the
 // module's own header and in https://polyfork.dev/cdn/two-seat-toboggan-09392b-params.json

@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import linregress
 
-_DATA_DIR = os.path.join(os.path.expanduser("~"), ".program_data")
+_DATA_DIR = os.path.join(os.path.expanduser("~"), "program_data")
 os.makedirs(_DATA_DIR, exist_ok=True)
 
 # Настройка стиля
@@ -42,7 +42,7 @@ def generate_sample_df():
 
 # Основная функция анализа
 def perform_analysis():
-    printttt("Выполнение анализа данных...")
+    printttt("Выполнение анализа данных")
 
     # Пытаемся загрузить реальные данные
     try:

@@ -650,7 +650,7 @@ class SystemMaintenance:
         issues_found = 0
 
         # Analyze all project files
-        for filepath in Path(".").rglob("*.py"):
+        for filepath in Path("").rglob("*.py"):
             with open(filepath, "r+") as f:
                 original = f.read()
                 corrected = self.code_analyzer.fix_code(original)
@@ -740,7 +740,7 @@ class CodeAnalyzer:
     def fix_code(self, code: str) -> str:
         """Apply automatic corrections to code"""
         # Remove duplicate empty lines
-        code = "\n".join(
+        code = "\n"join(
             [
                 line
                 for i, line in enumerate(code.split("\n"))
@@ -765,7 +765,7 @@ class CodeAnalyzer:
                 fixed_lines.append(" " * 4 * indent_level + stripped)
 
         # Remove trailing whitespace
-        fixed_code = "\n".join([line.rstrip() for line in fixed_lines])
+        fixed_code = "\n"join([line.rstrip() for line in fixed_lines])
 
         return fixed_code
 
@@ -960,7 +960,7 @@ class AutoCorrectingEngineeringModel:
 
     def repair_physics_engine(self):
         """Автоматическое исправление физического движка"""
-        logging.warning("Автоисправление физического движка...")
+        logging.warning("Автоисправление физического движка")
 
         # Сброс параметров к безопасным значениям
         self.params = {
@@ -986,7 +986,7 @@ class AutoCorrectingEngineeringModel:
         packages = {"matplotlib": "matplotlib", "animation": "matplotlib", "numpy": "numpy"}
 
         try:
-            logging.warning(f"Установка {packages[component]}...")
+            logging.warning(f"Установка {packages[component]}")
             subprocess.check_call([sys.executable, "-m", "pip", "install", packages[component]])
             logging.info(f"{component} успешно установлен")
             return True
@@ -1094,7 +1094,7 @@ if results:
 def main():
     """Основная функция"""
     try:
-        logging.info("Запуск визуализации...")
+        logging.info("Запуск визуализации")
 
         # Расчет данных
         physics = PhysicsEngine()
@@ -1498,7 +1498,7 @@ class UltimateLightModel:
 
             ax.set_title(
                 f"УНИВЕРСАЛЬНАЯ МОДЕЛЬ СВЕТА (13 компонент)\n"
-                f"Интеграция всех параметров: 236, 38, π¹⁰, 1.41, 185 ГГц, 273.15K...",
+                f"Интеграция всех параметров: 236, 38, π¹⁰, 1.41, 185 ГГц, 273.15K",
                 fontsize=16,
                 pad=20,
             )
@@ -1523,7 +1523,7 @@ class UltimateLightModel:
 
 
 if __name__ == "__main__":
-    printttt("ЗАПУСК УНИВЕРСАЛЬНОЙ МОДЕЛИ СВЕТА...")
+    printttt("ЗАПУСК УНИВЕРСАЛЬНОЙ МОДЕЛИ СВЕТА")
     model = UltimateLightModel()
     model.create_ultimate_visualization()
     printttt("МОДЕЛИРОВАНИЕ ЗАВЕРШЕНО")

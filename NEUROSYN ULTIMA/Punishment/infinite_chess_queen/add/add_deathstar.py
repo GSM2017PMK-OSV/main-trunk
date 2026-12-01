@@ -132,7 +132,7 @@ class Swarm:
             idx += 1
 
     def vote(self):
-        """Голосование: каждая рука — голос, с весом Q лучшего дроида."""
+        """Голосование: каждая рука — голос, с весом Q лучшего дроида"""
         counter = Counter()
         for d in self.droids:
             if not d.alive:
@@ -153,14 +153,14 @@ class Swarm:
                 d.update(arm, reward)
 
     def casualties(self, fraction=0.1):
-        """Часть дроидов выбывает (как в бою)."""
+        """Часть дроидов выбывает (как в бою)"""
         alive = [d for d in self.droids if d.alive]
         n = max(1, int(len(alive) * fraction))
         for d in alive[-n:]:
             d.alive = False
 
     def reinforce(self):
-        """Пополнение: новые дроиды вместо выбывших."""
+        """Пополнение: новые дроиды вместо выбывших"""
         for d in self.droids:
             if not d.alive:
                 d.alive = True
@@ -198,7 +198,7 @@ class Federation:
         self.n_arms = n_arms
 
     def consensus(self):
-        """Иерархический консенсус: голоса эскадрилий → общий курс."""
+        """Иерархический консенсус: голоса эскадрилий → общий курс"""
         votes = [s.vote() for s in self.swarms]
         return max(set(votes), key=votes.count)
 
@@ -240,7 +240,7 @@ from .federation import Federation
 
 
 class DeathStar:
-    def __init__(self, repo_root=".", n_federations=3, swarm_size=6,
+    def __init__(self, repo_root="", n_federations=3, swarm_size=6,
                  n_arms=4, seed=13):
         self.root = Path(repo_root).resolve()
         self.n_arms = n_arms
@@ -254,7 +254,7 @@ class DeathStar:
 
     # ---------- бой ----------
     def engage(self, target_reward_fn=None):
-        """Один такт боя: консенсус федераций → выстрел."""
+        """Один такт боя: консенсус федераций → выстрел"""
         votes = [f.consensus() for f in self.federations]
         arm = max(set(votes), key=votes.count)
 
@@ -277,11 +277,11 @@ class DeathStar:
         return {"arm": arm, "reward": reward}
 
     def _default_reward(self, arm):
-        """Имитация: рука 0 — лучшая, остальные шумят."""
+        """Имитация: рука 0 — лучшая, остальные шумят"""
         return 1.0 if arm == 0 else 0.2
 
     def superlaser(self):
-        """Финальный выстрел: если зарядов достаточно — победа."""
+        """Финальный выстрел: если зарядов достаточно — победа"""
         if self.superlaser_charges >= 3:
             return "FIRED"
         return "CHARGING"
@@ -299,17 +299,17 @@ class DeathStar:
         alive = sum(f["alive"] for f in s["federations"])
         total = sum(f["total_droids"] for f in s["federations"])
         return (f"DEATH STAR активна. Федерации: {len(self.federations)}, "
-                f"дроидов: {alive}/{total}, суперлазер: {self.superlaser()}.")
+                f"дроидов: {alive}/{total}, суперлазер: {self.superlaser()}")
 '''
 
 # ---------------------------------------------------------------
 # examples/run_deathstar.py
 # ---------------------------------------------------------------
 FILES["examples/run_deathstar.py"] = '''# -*- coding: utf-8 -*-
-"""Звезда Смерти: запуск."""
+"""Звезда Смерти: запуск"""
 
 import sys, os, random
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "")))
 
 from pathlib import Path
 from deathstar.deathstar import DeathStar
@@ -322,7 +322,7 @@ def main():
     printt(ds.describe())
     printt("=" * 60)
 
-    printt("\\n[IMPERIAL] Боевые эпизоды (500)...")
+    printt("\\n[IMPERIAL] Боевые эпизоды (500)")
     for ep in range(1, 501):
         r = ds.engage()
         if ep % 100 == 0:
@@ -331,7 +331,7 @@ def main():
 
     printt(f"\\n[IMPERIAL] {ds.describe()}")
     printt(f"[SUPERLASER] статус: {ds.superlaser()}")
-    printt("\\n[VADER] I find your lack of faith disturbing.")
+    printt("\\n[VADER] I find your lack of faith disturbing")
 
 
 if __name__ == "__main__":
@@ -398,7 +398,7 @@ def test_deathstar_engage_and_charge():
 # ---------------------------------------------------------------
 FILES["deathstar/README.md"] = """# DEATH STAR — рой агентов Империи
 
-> «I find your lack of faith disturbing.»
+> «I find your lack of faith disturbing»
 
 Коллективный разум: тысячи дроидов, объединённых в эскадрильи,
 федерации и суперструктуру. Не одиночный хищник — **империя**.

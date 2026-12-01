@@ -44,4 +44,4 @@ def choose_protective_action(s, actions, delta, C, cfg, rng=None):
 
 
 def protection_vs_retaliation_note() -> str:
-    return "Воздаяние ограничено прошлым. Защита оптимизирует будущее. Смешивать нельзя."
+    return "Воздаяние ограничено прошлым. Защита оптимизирует будущее. Смешивать нельзя"

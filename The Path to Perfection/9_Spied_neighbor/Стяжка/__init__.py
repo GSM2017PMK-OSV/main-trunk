@@ -1,4 +1,4 @@
-"""Universal Process Model: systems, thermodynamics, mechanics and fractrue."""
+"""Universal Process Model: systems, thermodynamics, mechanics and fractrue"""
 
 from .continuum import ContinuumModel, ContinuumState
 from .core import SimulationResult, SystemState, UniversalSystem

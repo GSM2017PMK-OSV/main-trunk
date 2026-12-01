@@ -1,4 +1,4 @@
-"""Доска 9x9, правила (строка/столбец/блок 3x3), решатель и генератор."""
+"""Доска 9x9, правила (строка/столбец/блок 3x3), решатель и генератор"""
 
 import random
 from typing import List, Optional, Set
@@ -41,16 +41,16 @@ class Board:
             if r % 3 == 0 and r:
                 out.append("------+-------+------")
             out.append(
-                " ".join(
-                    ((str(self.grid[r][c]) if self.grid[r][c] else ".") + (" |" if c in (2, 5) else ""))
+                " "join(
+                    ((str(self.grid[r][c]) if self.grid[r][c] else "") + (" |" if c in (2, 5) else ""))
                     for c in range(9)
                 )
             )
-        return "\n".join(out)
+        return "\n"join(out)
 
 
 def solve(board: Board, rng=None, count_limit=None):
-    """Backtracking; возвращает решённую Board или None."""
+    """Backtracking; возвращает решённую Board или None"""
     b = board.copy()
 
     def rec():
@@ -104,7 +104,7 @@ DIFFICULTY = {"easy": 40, "medium": 32, "hard": 26}  # число подсказ
 
 
 def generate_puzzle(difficulty="medium", seed=None):
-    """Возвращает (puzzle, solution) с единственным решением."""
+    """Возвращает (puzzle, solution) с единственным решением"""
     rng = random.Random(seed)
     sol = solve(Board(), rng)
     puzzle = sol.copy()

@@ -23,5 +23,5 @@ def simulate(x0, F, T, Ab=0.0, p: Params = Params(), sigma=0.05, dt=0.05, steps=
 
 
 def collapse_fraction(x0, F, T, n=20, **kw):
-    """Fraction of noisy runs whose final inflammation exceeds 1."""
+    """Fraction of noisy runs whose final inflammation exceeds 1"""
     return float(np.mean([simulate(x0, F, T, seed=s, **kw)[-1, 1] > 1 for s in range(n)]))

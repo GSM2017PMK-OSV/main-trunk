@@ -1,4 +1,4 @@
-"""SRM: Structrue-Randomness-Recovery model."""
+"""SRM: Structrue-Randomness-Recovery model"""
 
 from .additive import count_aps, find_ap
 from .compressed_sensing import compressive_recovery

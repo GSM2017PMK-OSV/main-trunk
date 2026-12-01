@@ -26,7 +26,7 @@ THIS IS THE PUBLISHED VERSION
 
 IN CODE
 
-    import createAsset from './two-seat-toboggan-09392b.mjs';
+    import createAsset from '/two-seat-toboggan-09392b.mjs';
     scene.add(createAsset({}));
 
   createAsset() with no arguments always gives you the published asset back,

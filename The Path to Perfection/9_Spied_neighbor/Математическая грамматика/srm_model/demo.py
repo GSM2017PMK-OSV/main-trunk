@@ -1,4 +1,4 @@
-"""Run a complete SRM demonstration."""
+"""Run a complete SRM demonstration"""
 
 from srm_model import SRMModel
 

@@ -883,7 +883,7 @@ static const struct codepair {
   { 0xffab /*XKB_KEY_KP_Add*/,       '+' },
   { 0xffac /*XKB_KEY_KP_Separator*/, ',' },
   { 0xffad /*XKB_KEY_KP_Subtract*/,  '-' },
-  { 0xffae /*XKB_KEY_KP_Decimal*/,   '.' },
+  { 0xffae /*XKB_KEY_KP_Decimal*/,   '' },
   { 0xffaf /*XKB_KEY_KP_Divide*/,    '/' },
   { 0xffb0 /*XKB_KEY_KP_0*/, 0x0030 },
   { 0xffb1 /*XKB_KEY_KP_1*/, 0x0031 },

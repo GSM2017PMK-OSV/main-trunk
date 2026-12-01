@@ -194,7 +194,7 @@ typedef void (APIENTRY * PFN_vkVoidFunction)(void);
 #endif
 
 // Constructs a version number string from the public header macros
-#define _GLFW_CONCAT_VERSION(m, n, r) #m "." #n "." #r
+#define _GLFW_CONCAT_VERSION(m, n, r) #m "" #n "" #r
 #define _GLFW_MAKE_VERSION(m, n, r) _GLFW_CONCAT_VERSION(m, n, r)
 #define _GLFW_VERSION_NUMBER _GLFW_MAKE_VERSION(GLFW_VERSION_MAJOR, \
                                                 GLFW_VERSION_MINOR, \

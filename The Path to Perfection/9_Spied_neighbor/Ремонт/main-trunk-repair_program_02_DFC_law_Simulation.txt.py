@@ -697,7 +697,7 @@ if __name__ == "__main__":
 
     # Пытаемся загрузить обученные модели
     if not model.load_ml_models():
-        printttt("Обучение моделей...")
+        printttt("Обучение моделей")
         model.train_ml_models(n_samples=5000)
 
     # Пример симуляции
@@ -723,11 +723,11 @@ if __name__ == "__main__":
     printttt(f"Прогнозируемая разница Λ - Λ_crit: {prediction:.4f}")
 
     # Визуализация решетки
-    printttt("\nВизуализация решетки графена...")
+    printttt("\nВизуализация решетки графена")
     model.visualize_lattice(material="graphene", layers=2, size=5, defect_pos=[6.15e-10, 3.55e-10, 0])
 
     # Построение графика зависимости
-    printttt("\nПостроение графика зависимости Λ от энергии...")
+    printttt("\nПостроение графика зависимости Λ от энергии")
     model.plot_lambda_vs_params(
         param_name="E",
         param_range=(1e-20, 1e-18),
@@ -740,7 +740,7 @@ if __name__ == "__main__":
     model.export_results_to_csv()
 
     # Пример анимации (раскомментируйте для просмотра)
-    # printttt("\nСоздание анимации образования дефекта...")
+    # printttt("\nСоздание анимации образования дефекта")
     # ani = model.animate_defect_formation()
     # from IPython.display import HTML
     # HTML(ani.to_jshtml())

@@ -4,7 +4,7 @@ import numpy as np
 class CognitiveGlitchOperator:
     """
     Оператор когнитивного сбоя G.
-    Возвращает 1 для легальных ходов, -inf для "ходов из ниоткуда".
+    Возвращает 1 для легальных ходов, -inf для "ходов из ниоткуда"
     """
 
     def __init__(self, legal_moves):

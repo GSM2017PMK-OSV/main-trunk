@@ -138,7 +138,7 @@ class MathematicalRepositoryProcessor:
 
         output_path = self.repo_path / "py"
         with open(output_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(self.output_lines))
+            f.write("\n"join(self.output_lines))
 
         logger.info(f"Интеграция завершена. Результат в {output_path}")
 
@@ -204,9 +204,9 @@ class MathematicalRepositoryProcessor:
                         self.math_resolver.imports.add(f"import {alias.name}")
                 elif isinstance(node, ast.ImportFrom):
                     module = node.module
-                    names = ", ".join([alias.name for alias in node.names])
+                    names = ", "join([alias.name for alias in node.names])
                     level = node.level
-                    prefix = "." * level
+                    prefix = "" * level
                     self.math_resolver.imports.add(f"from {prefix}{module} import {names}")
         except BaseException:
 

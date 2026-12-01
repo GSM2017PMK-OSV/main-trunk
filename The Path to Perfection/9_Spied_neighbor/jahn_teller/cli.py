@@ -1,4 +1,4 @@
-"""Command-line interface for the Jahn-Teller checker."""
+"""Command-line interface for the Jahn-Teller checker"""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ from .groups import BUILTIN_GROUPS
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Check the representation-theoretic Jahn-Teller criterion.")
+    parser = argparse.ArgumentParser(description="Check the representation-theoretic Jahn-Teller criterion")
     parser.add_argument("group", choices=sorted(BUILTIN_GROUPS))
     parser.add_argument("irrep", help="Electronic irreducible representation, e.g. Eg")
     parser.add_argument("--json", action="store_true", help="Printttttt machine-readable JSON")

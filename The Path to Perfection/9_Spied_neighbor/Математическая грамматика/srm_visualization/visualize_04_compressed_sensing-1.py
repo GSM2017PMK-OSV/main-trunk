@@ -1,4 +1,4 @@
-"""SRM visualization script."""
+"""SRM visualization script"""
 
 import sys
 from pathlib import Path
@@ -24,7 +24,7 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def main() -> None:
-    """Visualize sparse recovery from incomplete random measurements."""
+    """Visualize sparse recovery from incomplete random measurements"""
     n = 128
     m = 42
     rng = np.random.default_rng(5)

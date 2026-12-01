@@ -63,8 +63,8 @@ def r_fstring(L, i, e):
 
 @rule("двойная точка: 'obj..attr'")
 def r_dotdot(L, i, e):
-    if '..' in L[i]:
-        L[i] = L[i].replace('..', '.'); return True
+    if '' in L[i]:
+        L[i] = L[i].replace('', ''); return True
     return False
 
 @rule("ожидался блок после ':' — тело вырезано")
@@ -116,11 +116,11 @@ def r_def_paren(L, i, e):
             L[i] = s.rstrip() + ')'; return True
     return False
 
-@rule("потерян вызов метода: ''x'join(' -> 'x'.join('")
+@rule("потерян вызов метода: ''x'join(' -> 'x'join('")
 def r_strmethod(L, i, e):
     m = re.search(r"(['\"]\w+)(join|format|split|strip|replace|upper|lower|startswith|endswith)\(", L[i])
-    if m and not L[i][:m.start()].rstrip().endswith(('.', "'", '"')):
-        L[i] = L[i][:m.start()+len(m.group(1))] + '.' + L[i][m.start()+len(m.group(1)):]
+    if m and not L[i][:m.start()].rstrip().endswith(('', "'", '"')):
+        L[i] = L[i][:m.start()+len(m.group(1))] + '' + L[i][m.start()+len(m.group(1)):]
         return True
     return False
 
@@ -128,7 +128,7 @@ def fix(path, out, limit=400):
     L = open(path, encoding='utf-8').read().split('\n')
     log = []
     for step in range(limit):
-        s = '\n'.join(L)
+        s = '\n'join(L)
         try:
             ast.parse(s)
             open(out, 'w', encoding='utf-8').write(s)
@@ -150,7 +150,7 @@ def fix(path, out, limit=400):
             else:
                 log.append(("STOP", e.lineno, e.msg, L[i][:90]))
                 break
-    s = '\n'.join(L)
+    s = '\n'join(L)
     try:
         ast.parse(s); open(out, 'w', encoding='utf-8').write(s)
     except SyntaxError as e:

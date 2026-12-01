@@ -114,7 +114,7 @@ class :
 
         output_path = self.repo_path / "py"
         with open(output_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(self.output_lines))
+            f.write("\n"join(self.output_lines))
 
         logger.info(f"Интеграция завершена. Результат в {output_path}")
 

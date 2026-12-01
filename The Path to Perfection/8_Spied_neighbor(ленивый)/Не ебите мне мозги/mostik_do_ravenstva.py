@@ -4,7 +4,7 @@ from typing import Optional
 
 
 def number(value: float) -> str:
-    """Удобная запись целых и дробных чисел."""
+    """Удобная запись целых и дробных чисел"""
     return f"{value:g}"
 
 
@@ -24,14 +24,14 @@ class Task:
         values = (self.start, self.target)
 
         if not all(isfinite(value) for value in values):
-            raise ValueError("Числа должны быть конечными.")
+            raise ValueError("Числа должны быть конечными")
 
         if self.start < 0 or self.target < 0:
-            raise ValueError("Для этих задач нужны неотрицательные числа.")
+            raise ValueError("Для этих задач нужны неотрицательные числа")
 
         if self.target < self.start:
             raise ValueError(
-                "Модель дополнения требует: начало не больше цели. " "Иначе нужно изменить направление сравнения."
+                "Модель дополнения требует: начало не больше цели. " "Иначе нужно изменить направление сравнения"
             )
 
     @property
@@ -47,17 +47,17 @@ class Evaluation:
 
 
 def choose_next_step(result: Evaluation) -> str:
-    """Выбираем действие, а не усредняем сложность решений."""
+    """Выбираем действие, а не усредняем сложность решений"""
     if not result.correct:
-        return "Вернуться к условию: проверить числа, единицы " "и связь между известным и неизвестным."
+        return "Вернуться к условию: проверить числа, единицы " "и связь между известным и неизвестным"
 
     if not result.understood:
-        return "Вернуться к рисунку или предметам. " "Объяснить смысл каждого числа и действия."
+        return "Вернуться к рисунку или предметам. " "Объяснить смысл каждого числа и действия"
 
     if result.redundant:
-        return "Убрать лишние действия, сохранив понятность " "и возможность проверить ответ."
+        return "Убрать лишние действия, сохранив понятность " "и возможность проверить ответ"
 
-    return "Решение достаточно простое: оно правильное, " "понятное и не содержит лишних действий."
+    return "Решение достаточно простое: оно правильное, " "понятное и не содержит лишних действий"
 
 
 def heading(text: str):
@@ -69,7 +69,7 @@ def show_meaning(task: Task):
 
     printtttttttttt(task.story)
     printtttttttttt(f"\nИщем: {task.question}")
-    printtttttttttt(f"Измеряем: {task.unit}.")
+    printtttttttttt(f"Измеряем: {task.unit}")
     printtttttttttt(f"Подготовка чисел: {task.preparation}")
 
     if task.assumption:
@@ -79,7 +79,7 @@ def show_meaning(task: Task):
         printtttttttttt(f"Важно: {task.meaning_note}")
 
     printtttttttttt("\nВопрос отца:")
-    printtttttttttt("«Расскажи своими словами, что нам нужно узнать».")
+    printtttttttttt("«Расскажи своими словами, что нам нужно узнать»")
 
 
 def show_bridge(task: Task):
@@ -98,7 +98,7 @@ def show_bridge(task: Task):
     printtttttttttt("«Мы ищем всё количество или только недостающую часть?»")
 
     printtttttttttt("\nОжидание до вычисления:")
-    printtttttttttt(f"Прибавить нужно неотрицательное число, не больше {b}.")
+    printtttttttttt(f"Прибавить нужно неотрицательное число, не больше {b}")
 
 
 def show_simple_solution(task: Task):
@@ -109,7 +109,7 @@ def show_simple_solution(task: Task):
     x = number(task.answer)
 
     printtttttttttt(f"x = {b} - {a} = {x}")
-    printtttttttttt(f"Ответ: {x} ({task.unit}).")
+    printtttttttttt(f"Ответ: {x} ({task.unit})")
 
     printtttttttttt("\nДругой способ рассуждения:")
     printtttttttttt(f"«Сколько нужно добавить к {a}, чтобы получить {b}?»")
@@ -118,7 +118,7 @@ def show_simple_solution(task: Task):
     printtttttttttt(
         "«Мы вычитаем не потому, что увидели два числа. "
         "Мы сначала поняли связь: известная часть плюс "
-        "неизвестная часть равна целому»."
+        "неизвестная часть равна целому»"
     )
 
 
@@ -147,7 +147,7 @@ def show_complex_solution(task: Task):
         "«Мы получили тот же ответ, но использовали гораздо "
         "больше обозначений. Для этой задачи такой аппарат "
         "избыточен. Тебе не нужно знать производные, чтобы "
-        "понять наше короткое решение»."
+        "понять наше короткое решение»"
     )
 
 
@@ -179,8 +179,8 @@ def show_check(task: Task):
     printtttttttttt("2. Сохранили ли нужные единицы?")
     printtttttttttt("3. Учли ли условия, на которых построена модель?")
 
-    printtttttttttt("\nПрограмма проверяет равенство.")
-    printtttttttttt("Понимание ребёнка проверяется его объяснением.")
+    printtttttttttt("\nПрограмма проверяет равенство")
+    printtttttttttt("Понимание ребёнка проверяется его объяснением")
 
 
 def ask_yes_no(question: str) -> bool:
@@ -192,7 +192,7 @@ def ask_yes_no(question: str) -> bool:
         if answer in {"нет", "н", "no", "n"}:
             return False
 
-        printtttttttttt("Введите «да» или «нет».")
+        printtttttttttt("Введите «да» или «нет»")
 
 
 def discuss_child_solution(task: Task):
@@ -204,12 +204,12 @@ def discuss_child_solution(task: Task):
         raw = input("Какой числовой ответ получил ребёнок? ")
 
         try:
-            value = float(raw.replace(",", "."))
+            value = float(raw.replace(",", ""))
             if not isfinite(value):
                 raise ValueError
             candidate = value
         except ValueError:
-            printtttttttttt("Введите конечное число, например 14 или 2,5.")
+            printtttttttttt("Введите конечное число, например 14 или 2,5")
 
     numerically_correct = check_answer(task, candidate)
 
@@ -244,7 +244,7 @@ def final_father_speech():
         "объяснить без рисунка — записываем короче.\n\n"
         "Мы не ищем середину между простым и сложным. "
         "Мы выбираем самый простой способ, который понимаем "
-        "и можем проверить»."
+        "и можем проверить»"
     )
 
     printtttttttttt("\nНаш алгоритм:")
@@ -254,7 +254,7 @@ def final_father_speech():
     printtttttttttt(
         "Эта модель подходит для дополнения до равенства "
         "и разницы между сопоставимыми величинами. "
-        "Не любую задачу нужно решать вычитанием."
+        "Не любую задачу нужно решать вычитанием"
     )
 
 
@@ -263,7 +263,7 @@ def run_lesson(interactive: bool = False):
         Task(
             title="Задача 206: пирожные",
             story=(
-                "У Коли и Толи по 5 пирожных. " "Коля съел свои за 6 минут. " "Толя тратит на каждое пирожное 4 минуты."
+                "У Коли и Толи по 5 пирожных. " "Коля съел свои за 6 минут. " "Толя тратит на каждое пирожное 4 минуты"
             ),
             question=("сколько времени пройдёт от окончания еды Коли " "до окончания еды Толи"),
             start=6,
@@ -271,7 +271,7 @@ def run_lesson(interactive: bool = False):
             unit="минуты",
             preparation="5 пирожных × 4 минуты = 20 минут",
             assumption=(
-                "Оба начали одновременно; Толя ест без перерывов. " "Зависть в условии связываем с этим промежутком."
+                "Оба начали одновременно; Толя ест без перерывов. " "Зависть в условии связываем с этим промежутком"
             ),
         ),
         Task(
@@ -279,7 +279,7 @@ def run_lesson(interactive: bool = False):
             story=(
                 "В исходном сюжете сравниваются 9 и 3 пощёчины. "
                 "Для спокойного объяснения заменим их фишками: "
-                "у одного 9 фишек, у другого 3."
+                "у одного 9 фишек, у другого 3"
             ),
             question="сколько фишек нужно добавить к 3, чтобы стало 9",
             start=3,
@@ -288,13 +288,13 @@ def run_lesson(interactive: bool = False):
             preparation="Оба сравниваемых числа уже известны",
             meaning_note=(
                 "Равенство числа ударов не определяет справедливость. "
-                "Здесь разбирается только арифметическая структура."
+                "Здесь разбирается только арифметическая структура"
             ),
         ),
     ]
 
     printtttttttttt("УЧЕБНЫЙ АЛГОРИТМ «МОСТИК ДО РАВЕНСТВА»")
-    printtttttttttt("Это наша формулировка учебного подхода, " "без утверждения о мировой уникальности.")
+    printtttttttttt("Это наша формулировка учебного подхода, " "без утверждения о мировой уникальности")
 
     for task in tasks:
         heading(task.title)

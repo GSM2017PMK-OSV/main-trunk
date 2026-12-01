@@ -12,7 +12,7 @@
       "y": 0,
       "width": 300,
       "height": 150,
-      "text": "# Main Idea\n\nThis is the central concept."
+      "text": "# Main Idea\n\nThis is the central concept"
     },
     {
       "id": "1a2b3c4d5e6f7a8b",
@@ -21,7 +21,7 @@
       "y": -100,
       "width": 250,
       "height": 100,
-      "text": "## Supporting Point A\n\nDetails here."
+      "text": "## Supporting Point A\n\nDetails here"
     },
     {
       "id": "2b3c4d5e6f7a8b9c",
@@ -30,7 +30,7 @@
       "y": 100,
       "width": 250,
       "height": 100,
-      "text": "## Supporting Point B\n\nMore details."
+      "text": "## Supporting Point B\n\nMore details"
     }
   ],
   "edges": [

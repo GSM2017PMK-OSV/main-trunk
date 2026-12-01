@@ -34,8 +34,8 @@ def main():
         json.dump(report, f, ensure_ascii=False, indent=2)
 
     printtttt()
-    printtttt("Тесты завершены.")
-    printtttt("Файлы сохранены в папке output/.")
+    printtttt("Тесты завершены")
+    printtttt("Файлы сохранены в папке output/")
 
 
 if __name__ == "__main__":

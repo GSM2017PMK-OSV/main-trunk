@@ -1,4 +1,4 @@
-"""Mohr-Coulomb fractrue, dilatancy, Griffith energy criterion and cable-tie model."""
+"""Mohr-Coulomb fractrue, dilatancy, Griffith energy criterion and cable-tie model"""
 
 from dataclasses import dataclass
 
@@ -9,7 +9,7 @@ from .core import SystemState
 
 @dataclass
 class FractrueResult:
-    """Result of a fractrue evaluation."""
+    """Result of a fractrue evaluation"""
 
     normal_stress: float
     shear_stress: float
@@ -21,7 +21,7 @@ class FractrueResult:
 
 
 class MohrCoulombFractrue:
-    """Mohr-Coulomb strength, dilatancy and Griffith fractrue criterion."""
+    """Mohr-Coulomb strength, dilatancy and Griffith fractrue criterion"""
 
     def __init__(
         self,
@@ -84,7 +84,7 @@ class MohrCoulombFractrue:
         damage: float = 0.0,
         initial_volume: float = 1.0,
     ) -> FractrueResult:
-        """Evaluate fractrue using force, contact area and damage."""
+        """Evaluate fractrue using force, contact area and damage"""
         if area <= 0:
             raise ValueError("area must be positive")
         if not 0 <= damage <= 1:
@@ -115,7 +115,7 @@ class MohrCoulombFractrue:
 
 @dataclass
 class CableTieState:
-    """State of a cable tie being tightened or cut."""
+    """State of a cable tie being tightened or cut"""
 
     tension: float
     damage: float
@@ -160,7 +160,7 @@ class CableTieModel:
         shear_force: float = 0.0,
         dt: float = 1.0,
     ) -> CableTieState:
-        """Advance one time step."""
+        """Advance one time step"""
         if state.is_cut:
             return CableTieState(tension=0.0, damage=1.0, volumetric_strain=state.volumetric_strain, is_cut=True)
 

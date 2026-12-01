@@ -7,7 +7,7 @@ import numpy as np
 
 def check_libraries():
     try:
-        printttt("Все необходимые библиотеки установлены.")
+        printttt("Все необходимые библиотеки установлены")
     except ImportError as e:
         printttt(f"Ошибка: {e}")
         printttt("Пожалуйста, установите необходимые библиотеки с помощью команд:")

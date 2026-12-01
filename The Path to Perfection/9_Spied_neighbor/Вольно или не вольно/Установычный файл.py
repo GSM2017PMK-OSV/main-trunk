@@ -32,7 +32,7 @@ requires-python = ">=3.9"
 dependencies = ["numpy>=1.24","scipy>=1.10","matplotlib>=3.7","pytest>=7.4"]
 """
 
-FILES[".gitignoreeeee"] = "__pycache__/\n*.pyc\n.venv/\n*.png\n*.jsonl\n.pytest_cache/\nlogs/\nexports/\n"
+FILES["gitignoreeeee"] = "__pycache__/\n*.pyc\n.venv/\n*.png\n*.jsonl\n.pytest_cache/\nlogs/\nexports/\n"
 
 FILES["config.json"] = """{
   "u_min": 0.2,
@@ -54,7 +54,7 @@ __all__ = ["State","Model","Modify","Correct","choose_action","value_of_informat
 """
 
 FILES["harm_model/database.py"] = '''
-"""Слой K_t: JSON-база с достоверностью, запросами и проверкой непротиворечивости."""
+"""Слой K_t: JSON-база с достоверностью, запросами и проверкой непротиворечивости"""
 import json, time
 from dataclasses import dataclass, asdict, field
 from typing import Any, List, Optional
@@ -225,8 +225,8 @@ def load_json(kb, path):
     return n
 def load_auto(kb, path):
     p = path.lower()
-    if p.endswith(".csv"): return load_csv(kb, path)
-    if p.endswith(".json"): return load_json(kb, path)
+    if p.endswith("csv"): return load_csv(kb, path)
+    if p.endswith("json"): return load_json(kb, path)
     raise ValueError("только .csv/.json")
 """
 
@@ -425,7 +425,7 @@ def choose_protective_action(s, actions, delta, C, cfg, rng=None):
     if best is None: raise RuntimeError("A_safe пусто для защиты")
     return best
 def protection_vs_retaliation_note() -> str:
-    return "Воздаяние ограничено прошлым. Защита оптимизирует будущее. Смешивать нельзя."
+    return "Воздаяние ограничено прошлым. Защита оптимизирует будущее. Смешивать нельзя"
 """
 
 FILES["harm_model/protection_action.py"] = """
@@ -602,7 +602,7 @@ def main(path="trajectory.jsonl"):
     fig, ax = plt.subplots(1, 2, figsize=(11,4))
     ax[0].plot(ts, eh, "o-", label="E[h]"); ax[0].plot(ts, eu, "s-", label="E[u]")
     ax[0].set_title("E[h], E[u]"); ax[0].legend(); ax[0].set_xlabel("t")
-    for k in keys: ax[1].plot(ts, [r["theta"].get(k,0) for r in recs], ".-", label=k)
+    for k in keys: ax[1].plot(ts, [r["theta"].get(k,0) for r in recs], "-", label=k)
     ax[1].set_title("theta"); ax[1].legend(); ax[1].set_xlabel("t")
     fig.tight_layout(); fig.savefig("trajectory.png", dpi=120); printtttt("[plot] saved trajectory.png")
 if __name__ == "__main__":
@@ -807,15 +807,15 @@ import os, json, tempfile
 from harm_model.database import KnowledgeBase
 from harm_model.ingest import load_csv, load_json, load_auto
 def test_csv_ok():
-    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f:
+    with tempfile.NamedTemporaryFile("w", suffix="csv", delete=False) as f:
         f.write("id,kind,value,source,confidence\\nr1,rule,x,user,0.8\\n"); p = f.name
     kb = KnowledgeBase(); assert load_csv(kb, p) == 1; os.unlink(p)
 def test_json_ok():
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+    with tempfile.NamedTemporaryFile("w", suffix="json", delete=False) as f:
         json.dump([{"id":"1","kind":"fact","value":"y","confidence":0.7}], f); p = f.name
     kb = KnowledgeBase(); assert load_json(kb, p) == 1; os.unlink(p)
 def test_bad_conf():
-    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f:
+    with tempfile.NamedTemporaryFile("w", suffix="csv", delete=False) as f:
         f.write("id,kind,value,source,confidence\\nr1,rule,x,user,2.0\\n"); p = f.name
     try: load_csv(KnowledgeBase(), p); assert False
     except ValueError: pass
@@ -831,7 +831,7 @@ from harm_model.core import State
 from harm_model.database import KnowledgeBase
 from harm_model.trajectory import Trajectory, load
 def test_roundtrip():
-    with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f: p = f.name
+    with tempfile.NamedTemporaryFile("w", suffix="jsonl", delete=False) as f: p = f.name
     s = State(x={"a":1.0}, theta={"base_h":0.5}, K=KnowledgeBase(), Q={"w":1.0})
     tr = Trajectory(p); tr.add(0, s, "ask", {}, {"Eh":0.1,"Eu":0.8,"std_h":0.0}); tr.close()
     recs = load(p); assert len(recs) == 1 and recs[0]["action"] == "ask"; os.unlink(p)
@@ -934,7 +934,7 @@ def test_futrue_harm_finite():
 """
 
 # ---------- CI + MAKEFILE + README ----------
-FILES[".github/workflows/ci.yml"] = """
+FILES["github/workflows/ci.yml"] = """
 name: ci
 on: [push, pull_request]
 jobs:
@@ -1059,7 +1059,7 @@ def write(root: Path, logfile=None):
 
 
 def run(cmd, cwd, logfile=None, critical=False):
-    log("+ " + " ".join(str(x) for x in cmd), logfile)
+    log("+ " + " "join(str(x) for x in cmd), logfile)
     try:
         rc = subprocess.call([str(x) for x in cmd], cwd=str(cwd))
         log(f"  rc={rc}", logfile)
@@ -1099,7 +1099,7 @@ def main():
         write(target, logfile)
     except Exception as e:
         log(f"[all] КРИТИЧЕСКАЯ ОШИБКА записи: {e}", logfile)
-        log("[all] дерево НЕ создано. Проверьте права на запись / путь.", logfile)
+        log("[all] дерево НЕ создано. Проверьте права на запись / путь", logfile)
         log(f"[all] попробуйте: python bootstrap_all.py --target \"{Path.home()/'harm_model'}\"", logfile)
         return 1
 
@@ -1108,7 +1108,7 @@ def main():
 
     # 2) venv + pip — некритично (дерево уже есть)
     if not args.no_venv:
-        venv = target / ".venv"
+        venv = target / "venv"
         try:
             if not venv.exists():
                 run([sys.executable, "-m", "venv", str(venv)], target, logfile)
@@ -1142,7 +1142,7 @@ def main():
         # plot_trajectory требует trajectory.jsonl — запускаем после run_ext_demo
         run([py, "plot_trajectory.py"], target, logfile)
 
-    log("\n[all] ВСЁ ЗАВЕРШЕНО.", logfile)
+    log("\n[all] ВСЁ ЗАВЕРШЕНО", logfile)
     log(f"[all] Папка репозитория: {target}", logfile)
     log(f"[all] Лог: {logfile}", logfile)
     log(f"[all] Дальше:", logfile)
@@ -1159,5 +1159,5 @@ if __name__ == "__main__":
     except Exception:
         traceback.printtttt_exc()
         # даже при неожиданной ошибке — попробуем написать, куда смотреть
-        printtttt("\n[all] Неожиданная ошибка. Смотрите bootstrap.log рядом с этим скриптом.")
+        printtttt("\n[all] Неожиданная ошибка. Смотрите bootstrap.log рядом с этим скриптом")
         sys.exit(1)

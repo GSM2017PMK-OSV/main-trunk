@@ -11,7 +11,7 @@ from src.open_system import bloch_vector_from_rho
 
 
 def _plot_bloch_sphere(ax: Axes3D, alpha: float = 0.15):
-    """Рисует сферу Блоха как полупрозрачную поверхность."""
+    """Рисует сферу Блоха как полупрозрачную поверхность"""
     u = np.linspace(0, 2 * np.pi, 40)
     v = np.linspace(0, np.pi, 20)
     x = np.outer(np.cos(u), np.sin(v))
@@ -73,7 +73,7 @@ def plot_bloch_static(
     save_path: str | None = None,
     show: bool = False,
 ):
-    """Строит вектор Блоха для одного состояния."""
+    """Строит вектор Блоха для одного состояния"""
     fig = plt.figure(figsize=(9, 9))
     ax = fig.add_subplot(111, projection="3d")
     _plot_bloch_sphere(ax)

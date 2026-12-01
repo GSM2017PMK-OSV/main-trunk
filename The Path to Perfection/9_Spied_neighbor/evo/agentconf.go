@@ -153,7 +153,7 @@ func errorAt(data []byte, off int, msg string) *FileError {
 	return &FileError{Line: line, Col: utf8.RuneCount(data[start:off]) + 1, Msg: msg}
 }
 
-// newline is the line ending of data: "\r\n" when it has one, else "\n".
+// newline is the line ending of data: "\r\n" when it has one, else "\n"
 func newline(data []byte) string {
 	if bytes.Contains(data, []byte("\r\n")) {
 		return "\r\n"

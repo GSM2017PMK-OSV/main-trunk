@@ -16,15 +16,15 @@ import numpy as np
 
 @dataclass(frozen=True)
 class QuantumPath:
-    """Путь-история из шагов +1 и -1."""
+    """Путь-история из шагов +1 и -1"""
 
     steps: tuple[int, ...]
 
     def __post_init__(self) -> None:
         if not self.steps:
-            raise ValueError("Путь не может быть пустым.")
+            raise ValueError("Путь не может быть пустым")
         if any(x not in (-1, 1) for x in self.steps):
-            raise ValueError("Шаг должен быть +1 или -1.")
+            raise ValueError("Шаг должен быть +1 или -1")
 
     @property
     def value(self) -> int:
@@ -32,7 +32,7 @@ class QuantumPath:
 
     @property
     def label(self) -> str:
-        return "".join("L" if x == -1 else "R" for x in self.steps)
+        return ""join("L" if x == -1 else "R" for x in self.steps)
 
     def __eq__(self, other: object) -> bool:
         return isinstance(other, QuantumPath) and self.steps == other.steps
@@ -43,20 +43,20 @@ class QuantumPath:
 
 @dataclass
 class QuantumGilet:
-    """Квантовое состояние как суперпозиция допустимых путей."""
+    """Квантовое состояние как суперпозиция допустимых путей"""
 
     paths: list[QuantumPath]
     amplitudes: np.ndarray = field(default=None)
 
     def __post_init__(self) -> None:
         if not self.paths:
-            raise ValueError("Нужен хотя бы один путь.")
+            raise ValueError("Нужен хотя бы один путь")
 
         if self.amplitudes is None:
             self.amplitudes = np.zeros(len(self.paths), dtype=complex)
 
         if len(self.amplitudes) != len(self.paths):
-            raise ValueError("Число амплитуд должно совпадать с числом путей.")
+            raise ValueError("Число амплитуд должно совпадать с числом путей")
 
         self._normalize()
 
@@ -66,14 +66,14 @@ class QuantumGilet:
             self.amplitudes = self.amplitudes / norm
 
     def prepare_uniform(self) -> None:
-        """Равномерная суперпозиция допустимых путей."""
+        """Равномерная суперпозиция допустимых путей"""
         n = len(self.paths)
         self.amplitudes = np.ones(n, dtype=complex) / np.sqrt(n)
 
     def prepare_basis(self, path: QuantumPath) -> None:
-        """Готовит состояние одного пути."""
+        """Готовит состояние одного пути"""
         if path not in self.paths:
-            raise ValueError("Путь не входит в регистр.")
+            raise ValueError("Путь не входит в регистр")
 
         index = self.paths.index(path)
         self.amplitudes = np.zeros(len(self.paths), dtype=complex)
@@ -83,19 +83,19 @@ class QuantumGilet:
         return np.abs(self.amplitudes) ** 2
 
     def resonance(self, other: "QuantumGilet") -> float:
-        """Квантовый резонанс: |<psi1|psi2>|."""
+        """Квантовый резонанс: |<psi1|psi2>|"""
         if len(self.paths) != len(other.paths):
-            raise ValueError("Регистры должны иметь одинаковую длину.")
+            raise ValueError("Регистры должны иметь одинаковую длину")
 
         return float(abs(np.vdot(self.amplitudes, other.amplitudes)))
 
     def apply(self, gate: "QuantumGate") -> None:
-        """Применяет унитарный гейт."""
+        """Применяет унитарный гейт"""
         self.amplitudes = gate.matrix @ self.amplitudes
         self._normalize()
 
     def interfere(self, target_value: int, strength: float = 0.8) -> None:
-        """Усиливает пути с заданным значением, подавляет остальные."""
+        """Усиливает пути с заданным значением, подавляет остальные"""
         for i, path in enumerate(self.paths):
             if path.value == target_value:
                 self.amplitudes[i] *= 1 + strength
@@ -114,24 +114,24 @@ class QuantumGilet:
 
 @dataclass
 class QuantumGate:
-    """Унитарный гейт."""
+    """Унитарный гейт"""
 
     matrix: np.ndarray
 
     def __post_init__(self) -> None:
         if self.matrix.shape[0] != self.matrix.shape[1]:
-            raise ValueError("Матрица гейта должна быть квадратной.")
+            raise ValueError("Матрица гейта должна быть квадратной")
 
         if not np.allclose(
             self.matrix.conj().T @ self.matrix,
             np.eye(self.matrix.shape[0]),
             atol=1e-10,
         ):
-            raise ValueError("Гейт должен быть унитарным.")
+            raise ValueError("Гейт должен быть унитарным")
 
     @classmethod
     def phase_even_plus(cls) -> "QuantumGate":
-        """Фазовый гейт: меняет знак амплитуды для путей с чётным числом +1."""
+        """Фазовый гейт: меняет знак амплитуды для путей с чётным числом +1"""
 
         def phase(path: QuantumPath) -> complex:
             plus = sum(1 for x in path.steps if x == 1)
@@ -146,14 +146,14 @@ class QuantumGate:
 
 @dataclass
 class QuantumComputer:
-    """Регистр допустимых путей."""
+    """Регистр допустимых путей"""
 
     paths: list[QuantumPath]
     state: QuantumGilet = field(default=None)
 
     def __post_init__(self) -> None:
         if not self.paths:
-            raise ValueError("Нужен хотя бы один путь.")
+            raise ValueError("Нужен хотя бы один путь")
 
         if self.state is None:
             self.state = QuantumGilet(self.paths)
@@ -178,14 +178,14 @@ class QuantumComputer:
 
 @dataclass
 class QuantumDevelopmentAlgorithm:
-    """Алгоритм нерассыпания для квантового компьютера."""
+    """Алгоритм нерассыпания для квантового компьютера"""
 
     computer: QuantumComputer
     epsilon: float = 0.1
 
     def develop(self, steps: int = 1) -> dict:
         if steps < 1:
-            raise ValueError("Число шагов должно быть не меньше 1.")
+            raise ValueError("Число шагов должно быть не меньше 1")
 
         history = []
         resonances = []

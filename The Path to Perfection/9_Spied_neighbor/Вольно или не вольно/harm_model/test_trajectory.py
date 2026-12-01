@@ -7,7 +7,7 @@ from harm_model.trajectory import Trajectory, load
 
 
 def test_roundtrip():
-    with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f:
+    with tempfile.NamedTemporaryFile("w", suffix="jsonl", delete=False) as f:
         p = f.name
     s = State(x={"a": 1.0}, theta={"base_h": 0.5}, K=KnowledgeBase(), Q={"w": 1.0})
     tr = Trajectory(p)

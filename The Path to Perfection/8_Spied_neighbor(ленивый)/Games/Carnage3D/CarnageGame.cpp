@@ -9,7 +9,7 @@
 #include "MemoryManager.h"
 
 static const char* InputsConfigPath = "config/inputs.json";
-static const char* GTA1MapFileExtension = ".CMP";
+static const char* GTA1MapFileExtension = "CMP";
 
 //////////////////////////////////////////////////////////////////////////
 

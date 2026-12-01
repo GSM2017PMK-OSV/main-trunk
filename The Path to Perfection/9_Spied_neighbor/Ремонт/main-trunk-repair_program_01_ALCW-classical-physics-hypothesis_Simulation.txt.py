@@ -27,12 +27,12 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
 
 # каталог данных: создаётся при запуске, не требует рабочего стола
-_DATA_DIR = os.path.join(os.path.expanduser("~"), ".program_data")
+_DATA_DIR = os.path.join(os.path.expanduser("~"), "program_data")
 os.makedirs(_DATA_DIR, exist_ok=True)
 
 
 class _LazyFlask:
-    """Создаёт Flask-приложение при первом обращении к атрибуту."""
+    """Создаёт Flask-приложение при первом обращении к атрибуту"""
 
     def __init__(self, *args, **kwargs):
         object.__setattr__(self, "_args", args)
@@ -71,7 +71,7 @@ class _LazyFlask:
 
 
 class _MissingDependency:
-    """Заглушка отсутствующего пакета: импорт не падает, вызов сообщает причину."""
+    """Заглушка отсутствующего пакета: импорт не падает, вызов сообщает причину"""
 
     def __init__(self, name, package):
         object.__setattr__(self, "_name", name)
@@ -86,7 +86,7 @@ class _MissingDependency:
     def __getattr__(self, item):
         if item.startswith("__") and item.endswith("__"):
             raise AttributeError(item)
-        return None  # (self._name + '.' + item, self._pkg)
+        return None  # (self._name + '' + item, self._pkg)
 
     def __call__(self, *args, **kwargs):
         # декоратор-пустышка: @obj(...) вокруг функции возвращает саму функцию
@@ -152,7 +152,7 @@ class PhysicsModel:
             except ImportError:
                 self.missing_dependencies.append(lib)
         if self.missing_dependencies:
-            logging.warning("Отсутствуют библиотеки: %s", ", ".join(self.missing_dependencies))
+            logging.warning("Отсутствуют библиотеки: %s", ", "join(self.missing_dependencies))
 
     def setup_parameters(self, config_path: str = None):
         """Инициализация параметров модели
@@ -262,8 +262,8 @@ class PhysicsModel:
             table (str): Имя таблицы
             data (Dict): Данные для сохранения
         """
-        columns = ", ".join(data.keys())
-        placeholders = ", ".join(["?"] * len(data))
+        columns = ", "join(data.keys())
+        placeholders = ", "join(["?"] * len(data))
         query = f"INSERT INTO {table} ({columns}) VALUES ({placeholders})"
 
         self.db_conn.execute(query, tuple(data.values()))
@@ -481,7 +481,7 @@ class PhysicsModel:
 
         Args:
             model_type (ModelType): Тип модели
-            target (str, optional): Целевая переменная. Defaults to 'theta'.
+            target (str, optional): Целевая переменная. Defaults to 'theta'
             data (pd.DataFrame, optional): Данные для обучения. Defaults to None.
             param_grid (Dict, optional): Сетка параметров для GridSearch. Defaults to None.
 
@@ -600,7 +600,7 @@ class PhysicsModel:
         Args:
             lambda_val (float): Значение λ
             model_type (Union[ModelType, str], optional): Тип модели. Defaults to None (автовыбор).
-            target (str, optional): Целевая переменная. Defaults to 'theta'.
+            target (str, optional): Целевая переменная. Defaults to 'theta'
             additional_params (Dict, optional): Доп. параметры. Defaults to None.
 
         Returns:
@@ -630,7 +630,7 @@ class PhysicsModel:
             model_name = f"{model_type}_{target}"
 
         if model_name not in self.ml_models:
-            raise ValueError(f"Модель {model_name} не обучена. Сначала обучите модель.")
+            raise ValueError(f"Модель {model_name} не обучена. Сначала обучите модель")
 
         # Масштабирование и предсказание
         scaler = self.scalers[model_name]
@@ -886,21 +886,21 @@ class PhysicsModel:
         printttt("=== Комплексная симуляция физической модели ===")
 
         # 1. Генерация данных
-        printttt("\n1. Генерация данных для обучения...")
+        printttt("\n1. Генерация данных для обучения")
         data = self.generate_training_data()
 
         # 2. Обучение моделей
-        printttt("\n2. Обучение ML моделей...")
-        printttt("  - Обучение модели для θ...")
+        printttt("\n2. Обучение ML моделей")
+        printttt("  - Обучение модели для θ")
         self.train_ml_model(ModelType.RANDOM_FOREST, "theta", data)
         self.train_ml_model(ModelType.NEURAL_NET, "theta", data)
 
-        printttt("  - Обучение модели для χ...")
+        printttt("  - Обучение модели для χ")
         self.train_ml_model(ModelType.GAUSSIAN_PROCESS, "chi", data)
         self.train_ml_model(ModelType.GRADIENT_BOOSTING, "chi", data)
 
         # 3. Динамическая симуляция
-        printttt("\n3. Запуск динамической симуляции...")
+        printttt("\n3. Запуск динамической симуляции")
         self.simulate_dynamics()
 
         # 4. Примеры прогнозирования
@@ -921,13 +921,13 @@ class PhysicsModel:
         printttt(f"  Конечная ошибка: {opt_result['final_error']:.4f}")
 
         # 6. Визуализация
-        printttt("\n6. Создание визуализаций...")
+        printttt("\n6. Создание визуализаций")
         self.visualize_2d_comparison()
         self.visualize_3d_surface()
         self.visualize_dynamic_evolution()
 
         printttt("\n=== Симуляция успешно завершена ===")
-        printttt("Результаты сохранены на рабочем столе и в базе данных.")
+        printttt("Результаты сохранены на рабочем столе и в базе данных")
 
 
 # Запуск комплексной модели

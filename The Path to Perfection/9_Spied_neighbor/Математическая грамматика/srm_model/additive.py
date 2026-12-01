@@ -1,4 +1,4 @@
-"""Additive-combinatorics utilities: arithmetic progressions and counting."""
+"""Additive-combinatorics utilities: arithmetic progressions and counting"""
 
 from itertools import combinations
 
@@ -6,7 +6,7 @@ import numpy as np
 
 
 def find_ap(indices: np.ndarray | list[int], length: int = 3) -> list[tuple[int, ...]]:
-    """Find all arithmetic progressions of a given length inside an index set."""
+    """Find all arithmetic progressions of a given length inside an index set"""
     idx = sorted(set(int(i) for i in indices))
     result = []
     index_set = set(idx)
@@ -20,12 +20,12 @@ def find_ap(indices: np.ndarray | list[int], length: int = 3) -> list[tuple[int,
 
 
 def count_aps(indices: np.ndarray | list[int], length: int = 3) -> int:
-    """Count arithmetic progressions of a given length."""
+    """Count arithmetic progressions of a given length"""
     return len(find_ap(indices, length=length))
 
 
 def density(indices: np.ndarray | list[int], universe_size: int) -> float:
-    """Return the relative density of an index set in [0, universe_size)."""
+    """Return the relative density of an index set in [0, universe_size)"""
     return len(set(int(i) for i in indices)) / universe_size
 
 

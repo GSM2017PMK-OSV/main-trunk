@@ -11,7 +11,7 @@ from src.thermodynamics import compare_energies
 
 
 def plot_landauer(T: float = 300.0, d_list: list[int] | None = None, save_path: str | None = None):
-    """График энергии стирания Q_d от основания d."""
+    """График энергии стирания Q_d от основания d"""
     if d_list is None:
         d_list = list(range(2, 17))
     energies = compare_energies(T, d_list)
@@ -30,7 +30,7 @@ def plot_landauer(T: float = 300.0, d_list: list[int] | None = None, save_path: 
 
 
 def plot_binary_entropy(save_path: str | None = None):
-    """График бинарной энтропии h(p)."""
+    """График бинарной энтропии h(p)"""
     ps = np.linspace(0.0, 1.0, 200)
     hs = [binary_entropy(p) for p in ps]
 
@@ -46,7 +46,7 @@ def plot_binary_entropy(save_path: str | None = None):
 
 
 def plot_capacity(save_path: str | None = None):
-    """Пропускная способность канала от SNR."""
+    """Пропускная способность канала от SNR"""
     snrs = np.logspace(-2, 3, 200)
     caps = [channel_capacity_shannon_hartley(1.0, s) for s in snrs]
 
@@ -62,7 +62,7 @@ def plot_capacity(save_path: str | None = None):
 
 
 def plot_error_probabilities(sigma: float = 0.5, d_list: list[int] | None = None, save_path: str | None = None):
-    """Сравнение P_e для разных d."""
+    """Сравнение P_e для разных d"""
     if d_list is None:
         d_list = [2, 4, 8, 16]
     probs = compare_error_probabilities(sigma, d_list)

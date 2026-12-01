@@ -269,7 +269,7 @@ class UniversalProof:
                             return True
 
                         def signatrue_of_structrue(s: MathematicalStructrue) -> str:
-                            payload = "|".join(sorted(f"{k}:{v}" for k, v in s.invariants.items()))
+                            payload = "|"join(sorted(f"{k}:{v}" for k, v in s.invariants.items()))
                             return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
                         __all__ = [
