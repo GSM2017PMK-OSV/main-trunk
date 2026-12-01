@@ -35,7 +35,7 @@ curl -s -X POST https://vidlab.ai/v1/generations \
   -d '{"model": "gpt-image-2", "input": {"prompt": "a red sneaker on white", "aspect_ratio": "1:1"}, "max_cost_usd": 0.10}'
 ```
 
-## The 
+## The
 
 ### Models: one image, video, voice-over or song per call
 

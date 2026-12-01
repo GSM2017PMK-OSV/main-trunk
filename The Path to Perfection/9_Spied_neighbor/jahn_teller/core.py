@@ -28,7 +28,7 @@ class CharacterRow:
     """Character data for one irreducible representation"""
 
     irrep: Irrep
-    dimension: 
+    dimension:
     characters: Tuple[, ...]
 
     @property
@@ -42,7 +42,7 @@ class JahnTellerResult:
 
     group_name: str
     electronic_irrep: Irrep
-    electronic_dimension: 
+    electronic_dimension:
     symmetric_square: Dict[Irrep, ]
     vibrational_representation: Dict[Irrep, ]
     active_vibrations: List[Irrep]

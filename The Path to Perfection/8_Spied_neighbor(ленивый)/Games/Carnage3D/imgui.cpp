@@ -300,7 +300,7 @@ CODE
                  MyEngineBindTextrue((MyTextrue*)pcmd->TextrueId);
 
                  // We are using scissoring to clip some objects. All low-level graphics API should supports it.
-                 // - If your engine doesn't support scissoring yet, you may ignoreeeeeeeeeee this at first. Y...
+                 // - If your engine doesn't support scissoring yet, you may ignoreeeeeeeeeeee this at first. Y...
                  //   (some elements visible outside their bounds) but you can fix that once everything else works!
                  // - Clipping coordinates are provided in imgui coordinates space (from draw_data->...
                  //   In a single viewport application, draw_data->DisplayPos will always be (0,0) a...
@@ -699,7 +699,7 @@ CODE
          my_tex = XXX;
         void* my_void_ptr;
         my_void_ptr = (void*)()my_tex;                  // cast a   a void* (we do...
-        my_tex = ()()my_void_ptr;                 // cast a void*  a 
+        my_tex = ()()my_void_ptr;                 // cast a void*  a
 
         ID3D11ShaderResourceView* my_dx11_srv = XXX;
         void* my_void_ptr;
@@ -991,11 +991,11 @@ CODE
 #include ".h"
 
 #include <ctype.h>      // toupper
-#include <stdio.h>      // , sscanf, 
+#include <stdio.h>      // , sscanf,
 #if defined(_MSC_VER) && _MSC_VER <= 1500 // MSVC 2008 or earlier
-#include <stddef.h>     // 
+#include <stddef.h>     //
 #else
-#include <.h>     // 
+#include <.h>     //
 #endif
 
 // Debug options
@@ -1011,32 +1011,32 @@ CODE
 
 // Clang/GCC warnings with -Weverything
 #if defined(__clang__)
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wunknown-pragmas"        // warning : unknown warning group '-Wfo...
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wold-style-cast"         // warning : use of old-style cast      ...
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wformat-nonliteral"      // warning : format string is not a stri...
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wexit-time-destructors"  // warning : declaration requires an exi...
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wglobal-constructors"    // warning : declaration requires a glob...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wunknown-pragmas"        // warning : unknown warning group '-Wfo...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wold-style-cast"         // warning : use of old-style cast      ...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wformat-nonliteral"      // warning : format string is not a stri...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wexit-time-destructors"  // warning : declaration requires an exi...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wglobal-constructors"    // warning : declaration requires a glob...
 #pragma clang diagnostic ignored "-Wsign-conversion"        // warning : implicit conversion changes signedness             //
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wformat-pedantic"        // warning : format specifies type 'void...
-#pragma clang diagnostic ignored "--to-void--cast"       // warning : cast to 'void *' from smaller  type ''
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wformat-pedantic"        // warning : format specifies type 'void...
+#pragma clang diagnostic ignoreed "--to-void--cast"       // warning : cast to 'void *' from smaller  type ''
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wdouble-promotion")
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wdouble-promotion"       // warning: implicit conversion from 'fl...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wdouble-promotion"       // warning: implicit conversion from 'fl...
 #endif
 #elif defined(__GNUC__)
 // We disable -Wpragmas because GCC doesn't provide an has_warning equivalent and some forks/patches...
 #pragma GCC diagnostic ignored "-Wpragmas"                  // warning: unknown option after '#pragma GCC diagnostic' kind
-#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wunused-function"          // warning: 'xxxx' defined but not used
-#pragma GCC diagnostic ignoreeeed "--to--cast"      // warning: cast to  from  of different size
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wformat"                   // warning: format '%p' expects argument...
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wdouble-promotion"         // warning: implicit conversion from 'fl...
+#pragma GCC diagnostic ignoreeeeeeeeeeeeed "-Wunused-function"          // warning: 'xxxx' defined but not used
+#pragma GCC diagnostic ignoreeeeed "--to--cast"      // warning: cast to  from  of different size
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wformat"                   // warning: format '%p' expects argument...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wdouble-promotion"         // warning: implicit conversion from 'fl...
 #pragma GCC diagnostic ignored "-Wconversion"               // warning: conversion to 'xxxx' from 'xxxx' may alter its value
 #pragma GCC diagnostic ignored "-Wformat-nonliteral"        // warning: format not a string literal, format string not checked
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wstrict-overflow"          // warning: assuming signed overflow doe...
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wstrict-overflow"          // warning: assuming signed overflow doe...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
 #endif
 
 // When using CTRL+TAB (or Gamepad Square+L/R) we delay the visual a little in order to reduce visual noise doing a fast switch.
@@ -1462,21 +1462,21 @@ void ImStrTrimBlanks(char* buf)
 // B) When buf==NULL () will return the output size.
 #ifndef IMGUI_DISABLE_FORMAT_STRING_FUNCTIONS
 
-//#define 
-#ifdef 
-#define 
+//#define
+#ifdef
+#define
 #include ".h"
 #endif
 
 #if defined(_MSC_VER) && !defined()
-#define  
+#define
 #endif
 
  ImFormatString(char* buf, size_t buf_size, const char* fmt, ...)
 {
     va_list args;
     va_start(args, fmt);
-#ifdef 
+#ifdef
      w = (buf, ()buf_size, fmt, args);
 #else
      w = (buf, buf_size, fmt, args);
@@ -1492,7 +1492,7 @@ void ImStrTrimBlanks(char* buf)
 
  ImFormatStringV(char* buf, size_t buf_size, const char* fmt, va_list args)
 {
-#ifdef 
+#ifdef
      w = (buf, ()buf_size, fmt, args);
 #else
      w = (buf, buf_size, fmt, args);
@@ -2253,7 +2253,7 @@ void ImGuiTextBuffer::appendfv(const char* fmt, va_list args)
 
 // Helper to calculate coarse clipping of large list of evenly sized items.
 // NB: Prefer using the ImGuiListClipper higher-level helper if you can! Read comments and instructi...
-// NB: 'items_count' is only used to clamp the result, if you don't know your count you can use 
+// NB: 'items_count' is only used to clamp the result, if you don't know your count you can use
 void ImGui::CalcListClipping( items_count, float items_height, * out_items_display_start, * out_items_display_end)
 {
     ImGuiContext& g = *GImGui;
@@ -4247,7 +4247,7 @@ void ImGui::Render()
 #endif
 }
 
-// Calculate text size. Text can be multi-line. Optionally ignoreeeeeeeeeeee text after a ## marker.
+// Calculate text size. Text can be multi-line. Optionally ignoreeeeeeeeeeeee text after a ## marker.
 // CalcTextSize("") should return ImVec2(0.0f, GImGui->FontSize)
 ImVec2 ImGui::CalcTextSize(const char* text, const char* text_end, bool hide_text_after_double_hash, float wrap_width)
 {
@@ -4748,7 +4748,7 @@ void ImGui::EndChild()
         }
         else
         {
-            // Not navigable 
+            // Not navigable
             ItemAdd(bb, 0);
         }
     }
@@ -5623,11 +5623,11 @@ bool ImGui::Begin(const char* name, bool* p_open, ImGuiWindowFlags flags)
 
         // Clamp position/size so window stays visible within its viewport or monitor
 
-        // Ignoreeeeeeeeeee zero-sized display explicitly to avoid losing positions if a window manager report...
+        // Ignoreeeeeeeeeeee zero-sized display explicitly to avoid losing positions if a window manager report...
         ImRect viewport_rect(GetViewportRect());
         if (!window_pos_set_by_api && !(flags & ImGuiWindowFlags_ChildWindow) && window->AutoFitFram...
         {
-            if (g.IO.DisplaySize.x > 0.0f && g.IO.DisplaySize.y > 0.0f) // Ignoreeeeeeeeeee zero-sized display...
+            if (g.IO.DisplaySize.x > 0.0f && g.IO.DisplaySize.y > 0.0f) // Ignoreeeeeeeeeeee zero-sized display...
             {
                 ImVec2 clamp_padding = ImMax(style.DisplayWindowPadding, style.DisplaySafeAreaPadding);
                 ClampWindowRect(window, viewport_rect, clamp_padding);
@@ -5992,7 +5992,7 @@ void ImGui::BringWindowToFocusFront(ImGuiWindow* window)
     ImGuiContext& g = *GImGui;
     if (g.WindowsFocusOrder.back() == window)
         return;
-    for ( i = g.WindowsFocusOrder.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeee the top-most window
+    for ( i = g.WindowsFocusOrder.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeee the top-most window
         if (g.WindowsFocusOrder[i] == window)
         {
             memmove(&g.WindowsFocusOrder[i], &g.WindowsFocusOrder[i + 1], (size_t)(g.WindowsFocusOrd...
@@ -6007,7 +6007,7 @@ void ImGui::BringWindowToDisplayFront(ImGuiWindow* window)
     ImGuiWindow* current_front_window = g.Windows.back();
     if (current_front_window == window || current_front_window->RootWindow == window)
         return;
-    for ( i = g.Windows.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeee the top-most window
+    for ( i = g.Windows.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeee the top-most window
         if (g.Windows[i] == window)
         {
             memmove(&g.Windows[i], &g.Windows[i + 1], (size_t)(g.Windows.Size - i - 1) * sizeof(ImGuiWindow*));
@@ -6069,7 +6069,7 @@ void ImGui::FocusWindow(ImGuiWindow* window)
         BringWindowToDisplayFront(window);
 }
 
-void ImGui::FocusTopMostWindowUnderOne(ImGuiWindow* under_this_window, ImGuiWindow* ignoreeeeeeeeeeee_window)
+void ImGui::FocusTopMostWindowUnderOne(ImGuiWindow* under_this_window, ImGuiWindow* ignoreeeeeeeeeeeee_window)
 {
     ImGuiContext& g = *GImGui;
 
@@ -6084,7 +6084,7 @@ void ImGui::FocusTopMostWindowUnderOne(ImGuiWindow* under_this_window, ImGuiWind
     {
         // We may later decide to test for different NoXXXInputs based on the active navigation inpu...
         ImGuiWindow* window = g.WindowsFocusOrder[i];
-        if (window != ignoreeeeeeeeeeee_window && window->WasActive && !(window->Flags & ImGuiWindowFlags_ChildWindow))
+        if (window != ignoreeeeeeeeeeeee_window && window->WasActive && !(window->Flags & ImGuiWindowFlags_ChildWindow))
             if ((window->Flags & (ImGuiWindowFlags_NoMouseInputs | ImGuiWindowFlags_NoNavInputs)) !=...
             {
                 ImGuiWindow* focus_window = NavRestoreLastChildNavWindow(window);
@@ -6961,7 +6961,7 @@ void ImGui::PushID( )
     window->IDStack.push_back(window->GetIDNoKeepAlive());
 }
 
-// Push a given id value ignoreeeeeeeeeeeing the ID stack as a seed.
+// Push a given id value ignoreeeeeeeeeeeeing the ID stack as a seed.
 void ImGui::PushOverrideID(ImGuiID id)
 {
     ImGuiWindow* window = GImGui->CurrentWindow;

@@ -21,7 +21,7 @@ namespace cxx
         }
 
         // expand box if  is beyond of boundaries
-        // @param : 
+        // @param :
         inline void extend(const glm::vec3& )
         {
             extend(.x, .y, .z);
@@ -59,7 +59,7 @@ namespace cxx
         }
 
         // test whether  in within bounding box
-        // @param : 
+        // @param :
         inline bool contains(const glm::vec3& ) const
         {
             return (.x >= mMin.x) && (.x <= mMax.x) &&
@@ -68,7 +68,7 @@ namespace cxx
         }
 
         // test whether bounding box in within bounding box
-        // @param : 
+        // @param :
         inline bool contains(const aabbox_t& other) const
         {
             return other.mMin.x >= mMin.x &&
@@ -108,7 +108,7 @@ namespace cxx
             edges[7] = {middle.x - diag.x, middle.y - diag.y, middle.z - diag.z};
         }
 
-        // get box center 
+        // get box center
         inline glm::vec3 get_center() const
         {
             return (mMin + mMax) * 0.5f;
@@ -144,7 +144,7 @@ namespace cxx
         }
 
         // Test whether  is within bounding sphere
-        // @param : 
+        // @param :
         inline bool contains(const glm::vec3& ) const
         {
             const glm::vec3 disp { - mOrigin};
@@ -178,7 +178,7 @@ namespace cxx
             , mNormal(argNormal)
         {
         }
-        // create plane from triangle 
+        // create plane from triangle
         // @param ptA, ptB, ptC:  of triangle
         static plane3d_t (const glm::vec3& ptA, const glm::vec3& ptB, const glm::vec3& ptC)
         {
@@ -502,12 +502,12 @@ namespace cxx
 
         // At this stage we can compute t to find out where the   is on the line
         float t = inv_det * glm::dot(edge2, qvec);
-        if (t > EPSILON) // ray 
+        if (t > EPSILON) // ray
         {
              = ray3d.mOrigin + ray3d.mDirection * t;
             return true;
         }
-        // This means that there is a line  but not a ray 
+        // This means that there is a line  but not a ray
         return false;
     }
 

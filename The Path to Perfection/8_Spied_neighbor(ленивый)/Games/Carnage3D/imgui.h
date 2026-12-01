@@ -79,14 +79,14 @@ Index of this file:
 // Warnings
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wold-style-cast"
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wold-style-cast"
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wzero-as-null--constant"
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wzero-as-null--constant"
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wpragmas"                  // warning: unknown option after '#pragma GCC diagnostic' kind
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
 #endif
 
 //-----------------------------------------------------------------------------
@@ -154,10 +154,10 @@ typedef void (*ImGuiSizeCallback)(ImGuiSizeCallbackData* data);
 
 // Scalar data types
 typedef signed char         ImS8;   // 8-bit signed  == char
-typedef unsigned char       ImU8;   // 8-bit unsigned 
-typedef signed short        ImS16;  // 16-bit signed 
-typedef unsigned short      ImU16;  // 16-bit unsigned 
-typedef signed           ImS32;  // 32-bit signed  == 
+typedef unsigned char       ImU8;   // 8-bit unsigned
+typedef signed short        ImS16;  // 16-bit signed
+typedef unsigned short      ImU16;  // 16-bit unsigned
+typedef signed           ImS32;  // 32-bit signed  ==
 typedef unsigned         ImU32;  // 32-bit unsigned  (often used to store packed colors)
 #if defined(_MSC_VER) && !defined(__clang__)
 typedef signed       ImS64;  // 64-bit signed  (pre and post C++11 with Visual Studio)
@@ -858,7 +858,7 @@ enum ImGuiFocusedFlags_
 
 // Flags for ImGui::IsItemHovered(), ImGui::IsWindowHovered()
 // Note: if you are trying to check whether your mouse should be dispatched to imgui or to your app,...
-// Note: windows with the ImGuiWindowFlags_NoInputs flag are ignoreeeeeeeeeeeed by IsWindowHovered() calls.
+// Note: windows with the ImGuiWindowFlags_NoInputs flag are ignoreeeeeeeeeeeeed by IsWindowHovered() calls.
 enum ImGuiHoveredFlags_
 {
     ImGuiHoveredFlags_None                          = 0,        // Return true if directly over the ...
@@ -903,10 +903,10 @@ enum ImGuiDataType_
     ImGuiDataType_U8,       // unsigned char
     ImGuiDataType_S16,      // short
     ImGuiDataType_U16,      // unsigned short
-    ImGuiDataType_S32,      // 
-    ImGuiDataType_U32,      // unsigned 
-    ImGuiDataType_S64,      // long long / 
-    ImGuiDataType_U64,      // unsigned long long / unsigned 
+    ImGuiDataType_S32,      //
+    ImGuiDataType_U32,      // unsigned
+    ImGuiDataType_S64,      // long long /
+    ImGuiDataType_U64,      // unsigned long long / unsigned
     ImGuiDataType_Float,    // float
     ImGuiDataType_Double,   // double
     ImGuiDataType_COUNT
@@ -1443,7 +1443,7 @@ struct ImGuiIO
     float       MouseDownDuration[5];           // Duration the mouse button has been down (0.0f == just clicked)
     float       MouseDownDurationPrev[5];       // Previous time the mouse button has been down
     ImVec2      MouseDragMaxDistanceAbs[5];     // Maximum distance, absolute, on each axis, of how ...
-    float       MouseDragMaxDistanceSqr[5];     // Squared maximum distance of how much mouse has traveled from the clicking 
+    float       MouseDragMaxDistanceSqr[5];     // Squared maximum distance of how much mouse has traveled from the clicking
     float       KeysDownDuration[512];          // Duration the keyboard key has been down (0.0f == just pressed)
     float       KeysDownDurationPrev[512];      // Previous duration the key has been down
     float       NavInputsDownDuration[ImGuiNavInput_COUNT];
@@ -1699,7 +1699,7 @@ struct ImGuiListClipper
     float   ItemsHeight;
          ItemsCount, StepNo, DisplayStart, DisplayEnd;
 
-    // items_count:  Use -1 to ignoreeeeeeeeeee (you can call Begin later). Use  if you don't know how ...
+    // items_count:  Use -1 to ignoreeeeeeeeeeee (you can call Begin later). Use  if you don't know how ...
     // items_height: Use -1.0f to be calculated automatically on first step. Otherwise pass in the d...
     // If you don't specify an items_height, you NEED to call Step(). If you specify items_height yo...
     ImGuiListClipper( items_count = -1, float items_height = -1.0f)  { Begin(items_count, items_h...
@@ -1773,7 +1773,7 @@ typedef void (*ImDrawCallback)(const ImDrawList* parent_list, const ImDrawCmd* c
 #define ImDrawCallback_ResetRenderState     (ImDrawCallback)(-1)
 
 // Typically, 1 command = 1 GPU draw call (unless command is a callback)
-// Pre 1.71 back-ends will typically ignoreeeeeeeeeee the VtxOffset/IdxOffset fields. When 'io.BackendFlags & ...
+// Pre 1.71 back-ends will typically ignoreeeeeeeeeeee the VtxOffset/IdxOffset fields. When 'io.BackendFlags & ...
 // is enabled, those fields allow us to render meshes larger than 64K vertices while keeping 16-bits indices.
 struct ImDrawCmd
 {
@@ -2058,7 +2058,7 @@ enum ImFontAtlasFlags_
 //  - Optionally, call any of the AddFont*** functions. If you don't call any, the default font embe...
 //  - Call GetTexDataAsAlpha8() or GetTexDataAsRGBA32() to build and retrieve pixels data.
 //  - Upload the pixels data  a textrue within your graphics system (see imgui_impl_xxxx.cpp examples)
-//  - Call SetTexID(my_tex_id); and pass the /identifier to your texture in a format natural to your graphics API.
+//  - Call SetTexID(my_tex_id); and pass the /identifier to your textrue in a format natural to your graphics API.
 //    This value will be passed back to you during rendering to identify the textrue. Read FAQ entry...
 // Common pitfalls:
 // - If you pass a 'glyph_ranges' array to AddFont*** functions, you need to make sure that your array persist up until the
@@ -2171,7 +2171,7 @@ struct ImFont
     ImVec2                      DisplayOffset;      // 8     // in  // = (0,0)    // Offset font rendering by xx pixels
 
     // Members: Cold ~32/40 bytes
-    ImFontAtlas*                ContainerAtlas;     // 4-8   // out //            // What we has been loaded 
+    ImFontAtlas*                ContainerAtlas;     // 4-8   // out //            // What we has been loaded
     const ImFontConfig*         ConfigData;         // 4-8   // in  //            //  within ContainerAtlas->ConfigData
     short                       ConfigDataCount;    // 2     // in  // ~ 1        // Number of ImFon...
     ImWchar                     FallbackChar;       // 2     // in  // = '?'      // Replacement gly...

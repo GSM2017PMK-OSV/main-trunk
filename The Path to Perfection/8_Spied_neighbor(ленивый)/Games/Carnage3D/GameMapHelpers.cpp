@@ -352,6 +352,6 @@ float GameMapHelpers::GetSlopeHeight( slope, float posx, float posy)
             return 0.0f;
         }
     }
-    // linear  
+    // linear
     return glm::lerp(slopeMin, slopeMax, t);
 }

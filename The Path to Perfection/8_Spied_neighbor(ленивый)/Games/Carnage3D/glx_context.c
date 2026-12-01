@@ -45,7 +45,7 @@ static  getGLXFBConfigAttrib(GLXFBConfig fbconfig,  attrib)
     return value;
 }
 
-// Return the GLXFBConfig most closely matching the specified 
+// Return the GLXFBConfig most closely matching the specified
 //
 static GLFWbool chooseGLXFBConfig(const _GLFWfbconfig* desired,
                                   GLXFBConfig* result)

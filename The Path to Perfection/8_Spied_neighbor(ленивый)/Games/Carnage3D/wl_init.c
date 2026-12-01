@@ -317,7 +317,7 @@ static void (void* data,
 
     _glfwInputMouseClick(window,
                          glfwButton,
-                         state == 
+                         state ==
                                 ? GLFW_PRESS
                                 : GLFW_RELEASE,
                          _glfw.wl.xkb.modifiers);

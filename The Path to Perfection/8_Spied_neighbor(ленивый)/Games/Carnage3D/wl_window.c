@@ -1320,7 +1320,7 @@ void _glfwPlatformSetWindowOpacity(_GLFWwindow* window, float opacity)
 
 void _glfwPlatformSetRawMouseMotion(_GLFWwindow *window, GLFWbool enabled)
 {
-    // This is handled in 
+    // This is handled in
 }
 
 GLFWbool _glfwPlatformRawMouseMotionSupported(void)

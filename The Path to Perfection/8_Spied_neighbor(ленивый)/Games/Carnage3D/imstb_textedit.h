@@ -9,7 +9,7 @@
 //
 // This C header file implements the guts of a multi-line text-editing
 // widget; you implement display, word-wrapping, and low-level string
-// insertion/deletion, and stb_textedit will map user inputs 
+// insertion/deletion, and stb_textedit will map user inputs
 // insertions & deletions, plus updates to the cursor position,
 // selection state, and undo state.
 //
@@ -222,7 +222,7 @@
 //
 //      drag:
 //          call this with the mouse x,y on a mouse drag/up; it will update the
-//          cursor and the selection end 
+//          cursor and the selection end
 //
 //      cut:
 //          call this to delete the current selection; returns true if there was
@@ -292,10 +292,10 @@
 #define STB_TEXTEDIT_UNDOCHARCOUNT   999
 #endif
 #ifndef STB_TEXTEDIT_CHARTYPE
-#define STB_TEXTEDIT_CHARTYPE        
+#define STB_TEXTEDIT_CHARTYPE
 #endif
 #ifndef STB_TEXTEDIT_POSITIONTYPE
-#define STB_TEXTEDIT_POSITIONTYPE    
+#define STB_TEXTEDIT_POSITIONTYPE
 #endif
 
 typedef struct
@@ -326,7 +326,7 @@ typedef struct
     cursor;
    // position of the text cursor within the string
 
-    select_start;          // selection start 
+    select_start;          // selection start
     select_end;
    // selection start and end  in characters; if equal, no selection.
    // note that start may be less than or greater than end (e.g. when
@@ -721,7 +721,7 @@ static  (STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXTEDIT_CHARTY
 }
 
 #ifndef STB_TEXTEDIT_KEYTYPE
-#define STB_TEXTEDIT_KEYTYPE 
+#define STB_TEXTEDIT_KEYTYPE
 #endif
 
 // API key: process a keyboard input
@@ -871,7 +871,7 @@ retry:
          else if (STB_TEXT_HAS_SELECTION(state))
             stb_textedit_move_to_last(str,state);
 
-         // compute current position of cursor 
+         // compute current position of cursor
          stb_textedit_clamp(str, state);
          stb_textedit_find_charpos(&find, str, state->cursor, state->single_line);
 
@@ -922,7 +922,7 @@ retry:
          else if (STB_TEXT_HAS_SELECTION(state))
             stb_textedit_move_to_first(state);
 
-         // compute current position of cursor 
+         // compute current position of cursor
          stb_textedit_clamp(str, state);
          stb_textedit_find_charpos(&find, str, state->cursor, state->single_line);
 
@@ -1360,7 +1360,7 @@ static void stb_textedit_initialize_state(STB_TexteditState *state,  is_single_l
 
 #if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic push
-#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wcast-qual"
+#pragma GCC diagnostic ignoreeeeeeeeeeeeed "-Wcast-qual"
 #endif
 
 static  stb_textedit_paste(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXTEDIT_CHARTYPE const *ctext,  len)

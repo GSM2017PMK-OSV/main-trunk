@@ -8,7 +8,7 @@ from typing import Dict, List
 
 @dataclass
 class HomologyGroup:
-    dimension: 
+    dimension:
     generators: List[str]
 
     def persistence_vector(self) -> str:

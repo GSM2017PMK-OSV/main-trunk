@@ -47,7 +47,7 @@ public:
     // @param dirForward, dirRight, dirUp: Axes, should be normalized
     void SetOrientation(const glm::vec3& dirForward, const glm::vec3& dirRight, const glm::vec3& dirUp);
 
-    // Setup camera orientation, look at specified 
+    // Setup camera orientation, look at specified
     // @param :  world
     // @param upward: Up vector, should be normalized
     void FocusAt(const glm::vec3& , const glm::vec3& upward);

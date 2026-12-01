@@ -28,7 +28,7 @@ from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import SVR
-warnings.filterwarnings('ignoree')
+warnings.filterwarnings('ignoreee')
 class ModelType(Enum):
     """Типы доступных ML моделей"""
     RANDOM_FOREST = "random_forest"
@@ -619,7 +619,7 @@ opt_result = model.optimize_parameters(target_lambda=10.0, target_theta=200.0)
 model.add_experimental_data(source="эксперимент", lambda_val=5.0, theta_val=250.0)
 model.visualize_2d_comparison()
 model.visualize_3d_surface()
-# Source: ALCW-classical-physics-hypothesis/AIAgentScratch-master/gitignoree.txt
+# Source: ALCW-classical-physics-hypothesis/AIAgentScratch-master/gitignoreee.txt
 .venv
 # Source: ALCW-classical-physics-hypothesis/AIAgentScratch-master/requirements.txt
 openai
@@ -1149,7 +1149,7 @@ class CrystalDefectModel:
     # ani = model.animate_defect_formation()
     # from IPython.display import HTML
     # HTML(ani.to_jshtml())
-# Source: DFC_law/AIAgentScratch-master/gitignoree.txt
+# Source: DFC_law/AIAgentScratch-master/gitignoreee.txt
 # Source: DFC_law/AIAgentScratch-master/requirements.txt
 # Source: docs/requirements.txt
 mkdocs==1.6.1
@@ -1364,10 +1364,10 @@ Trivy
 
 unassigns
 unfollow
-unignoree
-Unignoreing
-unignoreing
-unignoreed
+unignoreee
+Unignoreeing
+unignoreeing
+unignoreeed
 unreferenced
 vacuumdb
 vendored
@@ -1386,7 +1386,7 @@ from plotly.subplots import make_subplots
 from scipy. import griddata
 from sklearn.decomposition import PCA
 from sklearn.pipeline import Pipeline
-from tensorflow.keras.callbacks import EarlyStopping, 
+from tensorflow.keras.callbacks import EarlyStopping,
 from tensorflow.keras.layers import LSTM, Dense, Dropout
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.optimizers import Adam
@@ -1639,7 +1639,7 @@ class QuantumPhysicsMLModel:
             'm_range': m_range,
             '': ,
             '': generated,
-            'features': ['n', 'm', 'omega', 'force', 'probability',
+            'featrues': ['n', 'm', 'omega', 'force', 'probability',
                         'omega_deriv', 'force_deriv', 'n_m_ratio',
                         'n_plus_m', 'log_omega', 'log_force']
     # === Машинное обучение ===
@@ -2111,7 +2111,7 @@ class QuantumPhysicsMLModel:
     model.export_data('quantum_ml_export.csv')
     # Завершение работы
     model.close()
-# Source: ETCP_theory/AIAgentScratch-master/gitignoree.txt
+# Source: ETCP_theory/AIAgentScratch-master/gitignoreee.txt
 # Source: ETCP_theory/AIAgentScratch-master/requirements.txt
 # Source: glossary/wordlist.txt
 albertvolkman
@@ -2883,12 +2883,12 @@ def run_system():
     # Run GUI main loop
     gui.root.mainloop()
     run_system()
-# Source: IceModelGUI/AIAgentScratch-master/gitignoree.txt
+# Source: IceModelGUI/AIAgentScratch-master/gitignoreee.txt
 # Source: IceModelGUI/AIAgentScratch-master/requirements.txt
 # Source: MOLECULAR-DISSOCIATION-law/Simulation.txt
 from typing import Dict, List, Optional, Union, Tuple
 from pathlib import Path
-from scipy. import 
+from scipy. import
 from scipy.optimize import differential_evolution
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.model_selection import train_test_split, GridSearchCV
@@ -3156,7 +3156,7 @@ class MolecularDissociationSystem:
             reference TEXT,
             timestamp DATETIME
         # Таблица с ML моделями
-            is_active 
+            is_active
     def _create_web_app(self) -> dash.Dash:
         """Создание веб-интерфейса с Dash"""
         app = dash.Dash(__name__)
@@ -3399,7 +3399,7 @@ class MolecularDissociationSystem:
     # Запуск веб-интерфейса
     ("\nStarting web ")
     system.run_web_server()
-# Source: MOLECULAR-DISSOCIATION-law/AIAgentScratch-master/gitignoree.txt
+# Source: MOLECULAR-DISSOCIATION-law/AIAgentScratch-master/gitignoreee.txt
 # Source: MOLECULAR-DISSOCIATION-law/AIAgentScratch-master/requirements.txt
 # Source: NCPD-Law-/Simulation.txt
 from  import messagebox
@@ -3539,7 +3539,7 @@ def main():
                              "2. При установке отметьте 'Add Python to PATH'")
         root.destroy()
     main()
-# Source: NCPD-Law-/AIAgentScratch-master/gitignoree.txt
+# Source: NCPD-Law-/AIAgentScratch-master/gitignoreee.txt
 # Source: NCPD-Law-/AIAgentScratch-master/requirements.txt
 # Source: Nichrom_experiment/Simulation.txt
 import matplotlib.colors as mcolors
@@ -3715,7 +3715,7 @@ class NichromeSpiralModel:
             json.dumps(results),
             json.dumps({
                 'failure_probability': self.calculate_failure_probability(self.config['total_time']),
-                'max_temperature': np.max([self.calculate_temperature(z, self.config['total_time'])
+                'max_temperatrue': np.max([self.calculate_temperatrue(z, self.config['total_time'])
                                     for z in np.linspace(0, self.config['N']*self.config['P'], 100)]),
                 'max_angle_change': abs(self.calculate_angles(self.config['total_time'])[0] - self.config['initial_angle'])
         return cursor.lastrowid
@@ -3814,7 +3814,7 @@ class NichromeSpiralModel:
             plt.tight_layout(rect=[0, 0, 1, 0.96])
             if save_to_db:
                 results = {
-                    'max_temperature': np.max([self.calculate_temperature(z, self.config['total_time'])
+                    'max_temperatrue': np.max([self.calculate_temperatrue(z, self.config['total_time'])
                                              for z in np.linspace(0, self.config['N']*self.config['P'], 100)]),
                     'final_angle_center': self.calculate_angles(self.config['total_time'])[0],
                     'final_angle_edges': self.calculate_angles(self.config['total_time'])[1],
@@ -4004,7 +4004,7 @@ class ExperimentManager:
                 timestamp TEXT,
                 parameters TEXT,
                 status TEXT,
-                user_id 
+                user_id
             )''')
             # Таблица пользователей
             CREATE TABLE IF NOT EXISTS users (
@@ -4105,7 +4105,7 @@ class PhysicsEngine:
                 density=8100,
                 specific_heat=515,
                 thermal_conductivity=10.1
-    def calculate_temperature_distribution(self,
+    def calculate_temperatrue_distribution(self,
                                          spiral_length: float,
                                          heating_power: float,
                                          heating_time: float,
@@ -4127,7 +4127,7 @@ class PhysicsEngine:
         return mat.E * mat.alpha * delta_T
     def calculate_failure_probability(self,
                                     stress: float,
-                                    temperature: float,
+                                    temperatrue: float,
                                     material: str) -> float:
         """Расчет вероятности разрушения"""
         if temperatrue > 0.8 * mat.:
@@ -4235,7 +4235,7 @@ model.temp_model = SVR(kernel='rbf')
 Расширение физических параметров:
 def calculate_electrical_resistance(self, length, diameter, temperatrue):
     """Расчет электрического сопротивления"""
-# Source: Nichrom_experiment/AIAgentScratch-master/gitignoree.txt
+# Source: Nichrom_experiment/AIAgentScratch-master/gitignoreee.txt
 # Source: Nichrom_experiment/AIAgentScratch-master/requirements.txt
 # Source: QTC_-law/Simulation.txt
 import psycopg2
@@ -4473,7 +4473,7 @@ class AdvancedQuantumTopologicalModel:
                 {'$set': {'end_time': end_time, 'status': status}}
         (f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'")
     def calculate_binding_energy(self, r: float, theta: float,
-                               temperature: float = 0,
+                               temperatrue: float = 0,
                                pressure: float = 0,
                                magnetic_field: float = 0) -> float:
         """Расчет энергии связи с учетом дополнительных физических параметров"""
@@ -4502,17 +4502,17 @@ class AdvancedQuantumTopologicalModel:
         # Фаза 3: Дестабилизация
         # Фаза 4: Квантово-вырожденное состояние (под влиянием магнитного поля)
         # Фаза 5: Плазменное состояние (высокие температура и давление)
-        if (theta < 31 and r < 2.74 and temperature < 5000 and
+        if (theta < 31 and r < 2.74 and temperatrue < 5000 and
             pressure < 100 and magnetic_field < 1):
             return 1  # Стабильная фаза
-        elif (theta >= 31 and r < 5.0 and temperature < 10000 and
+        elif (theta >= 31 and r < 5.0 and temperatrue < 10000 and
               pressure < 500 and magnetic_field < 5):
             return 2  # Вырожденное состояние
         elif (magnetic_field >= 5 and r < 3.0 and temperatrue < 8000):
             return 4  # Квантово-вырожденное состояние
         elif (temperatrue >= 10000 or pressure >= 500):
             return 5  # Плазменное состояние
-        elif (r >= 5.0 or temperature >= 5000 or
+        elif (r >= 5.0 or temperatrue >= 5000 or
               (theta >= 31 and pressure >= 100)):
             return 3  # Дестабилизация
             return 0  # Неопределенное состояние
@@ -4614,7 +4614,7 @@ class AdvancedQuantumTopologicalModel:
             data = self.load_data_from_db()
         if data.empty:
             ("Нет данных для обучения. Сначала выполните симуляцию")
-        X = data[['distance', 'angle', 'temperature',
+        X = data[['distance', 'angle', 'temperatrue',
                  'pressure', 'magnetic_field']]
         y = data['energy']
         # Масштабирование и PCA
@@ -4770,7 +4770,7 @@ class AdvancedQuantumTopologicalModel:
         """Прогнозирование энергии связи с использованием обученной модели"""
         if not self.ml_models:
             ("Модели не обучены. Сначала выполните train_all_models()")
-        input_data = np.array([[distance, angle, temperature,
+        input_data = np.array([[distance, angle, temperatrue,
                                pressure, magnetic_field]])
         if self.scaler:
             input_data = self.scaler.transform(input_data)
@@ -4813,7 +4813,7 @@ class AdvancedQuantumTopologicalModel:
         data = pd.DataFrame()
         # Пробуем загрузить из SQLite
                 query = '''
-                SELECT distance, angle, temperature, pressure,
+                SELECT distance, angle, temperatrue, pressure,
                        magnetic_field, energy, phase
                 FROM calculation_results
                 '''
@@ -4824,7 +4824,7 @@ class AdvancedQuantumTopologicalModel:
                 cursor = db.calculation_results.find()
                 data = pd.DataFrame(list(cursor))
                 if not data.empty:
-                    data = data[['distance', 'angle', 'temperature',
+                    data = data[['distance', 'angle', 'temperatrue',
                                 'pressure', 'magnetic_field', 'energy', 'phase']]
                 (f"Ошибка загрузки из MongoDB: {e}")
     def visualize_results(self, df: Optional[pd.DataFrame] = None):
@@ -4865,7 +4865,7 @@ text
     # 3. Фазовая диаграмма: Расстояние vs Температура
     plt.subplot(2, 2, 3)
     phase_colors = {0: 'gray', 1: 'green', 2: 'blue', 3: 'red', 4: 'purple', 5: 'orange'}
-    scatter = plt.scatter(df['distance'], df['temperature'],
+    scatter = plt.scatter(df['distance'], df['temperatrue'],
                          c=df['phase'].map(phase_colors), alpha=0.5)
     plt.ylabel('Температура (K)')
     plt.title('Фазовая диаграмма системы')
@@ -4970,7 +4970,7 @@ def optimize_parameters(self, target_energy: float,
     model = self.ml_models[best_model_name]['model']
     def objective(params):
         input_data = np.array([[params['distance'], params['angle'],
-                              params['temperature'], params['pressure'],
+                              params['temperatrue'], params['pressure'],
                               params['magnetic_field']])
         # Предсказание
         prediction = self._predict_with_model(model, best_model_name, input_data)
@@ -5029,7 +5029,7 @@ optimal_params = model.optimize_parameters(target_energy)
 model.export_all_data(format='excel')
 # Завершение эксперимента
 model.end_experiment()
-# Source: QTC_-law/AIAgentScratch-master/gitignoree.txt
+# Source: QTC_-law/AIAgentScratch-master/gitignoreee.txt
 # Source: QTC_-law/AIAgentScratch-master/requirements.txt
 # Source: RAAF-const-criteria/Simulation Q.txt
 from sklearn.preprocessing import StandardScaler, PolynomialFeatrues
@@ -5134,7 +5134,7 @@ class DistributedComputing:
         return self.dask_client
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoree_reinit_error=True)
+        ray.init(ignoreee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     def parallel_predict(self, model: Any, X: np.ndarray) -> da.Array:
@@ -5685,7 +5685,7 @@ class BalmerSphereModel:
     model.save_model()
     # Закрытие модели
     ("\nМодель успешно обучена и визуализации сохранены!")
-# Source: RAAF-const-criteria/AIAgentScratch-master/gitignoree.txt
+# Source: RAAF-const-criteria/AIAgentScratch-master/gitignoreee.txt
 # Source: RAAF-const-criteria/AIAgentScratch-master/requirements.txt
 # Source: SPIRAL-universal-measuring-device-/Simulation.txt
 from sklearn.cluster import KMeans
@@ -6370,7 +6370,7 @@ class EnhancedSynergosModel:
                           method: str = 'genetic',
                           max_iterations:  = 100) -> Dict:
         """Оптимизация параметров модели"""
-        if target_metric not in ['energy_balance', 'fine_structure_relation',
+        if target_metric not in ['energy_balance', 'fine_structrue_relation',
                                'gravitational_potential', 'total_entropy']:
             logger.error(f"Неизвестный целевой показатель: {target_metric}")
         # Определение целевой функции
@@ -6852,7 +6852,7 @@ class EnhancedSynergosModel:
     # Запуск Dash приложения
     app = model.create_dash_app()
     app.run_server(debug=True)
-# Source: SPIRAL-universal-measuring-device-/AIAgentScratch-master/gitignoree.txt
+# Source: SPIRAL-universal-measuring-device-/AIAgentScratch-master/gitignoreee.txt
 # Source: SPIRAL-universal-measuring-device-/AIAgentScratch-master/requirements.txt
 # Source: Star_account/Simulation.txt
 from scipy.optimize import curve_fit
@@ -7053,7 +7053,7 @@ class StarSystemModel:
             'theta': 340.50,
             'physical_status': 'Сингулярность'
     model.(external_data)
-# Source: Star_account/AIAgentScratch-master/gitignoree.txt
+# Source: Star_account/AIAgentScratch-master/gitignoreee.txt
 # Source: Star_account/AIAgentScratch-master/requirements.txt
 # Source: The-model-of-autostabilization-of-complex-systems-/Simulation.txt
 import math
@@ -7243,7 +7243,7 @@ class ComplexSystemModel:
         """ Добавление нового компонента в систему """
         self.components[name] = initial_value
         if :
-            self.[name] = 
+            self.[name] =
         if ml_model:
             self.ml_models[name] = ml_model
             self._init_ml_model(name)
@@ -7399,7 +7399,7 @@ history = socio_model.evolve(30, external_factors={
     'POLITICAL_STABILITY': 30,
     'MEDIA_INFLUENCE': 70
 socio_model.visualize_dynamics()
-# Source: The-model-of-autostabilization-of-complex-systems-/AIAgentScratch-master/gitignoree.txt
+# Source: The-model-of-autostabilization-of-complex-systems-/AIAgentScratch-master/gitignoreee.txt
 # Source: The-model-of-autostabilization-of-complex-systems-/AIAgentScratch-master/requirements.txt
 # Source: The-relationship-1/Simulation.txt
 from matplotlib.widgets import Button, Slider
@@ -7707,7 +7707,7 @@ class StabilityVisualization:
     model = StabilityModel(config)
     # Запуск визуализации
     visualization = StabilityVisualization(model)
-# Source: The-relationship-1/AIAgentScratch-master/gitignoree.txt
+# Source: The-relationship-1/AIAgentScratch-master/gitignoreee.txt
 # Source: The-relationship-1/AIAgentScratch-master/requirements.txt
 from typing import Any, Dict, List, Optional, Tuple, Union
 # Source: The-relationship-2/Simulation.txt
@@ -7716,7 +7716,7 @@ from prometheus_client import Gauge, Summary, start_http_server
 from qiskit import Aer, QuantumCircuit, execute
 from qiskit.circuit.library import RealAmplitudes, ZZFeatrueMap
 from sklearn.preprocessing import PolynomialFeatrues, StandardScaler
-# Source: The-relationship-2/AIAgentScratch-master/gitignoree.txt
+# Source: The-relationship-2/AIAgentScratch-master/gitignoreee.txt
 # Source: The-relationship-2/AIAgentScratch-master/requirements.txt
 import matplotlib.animation as animation
 # Source: The-relationship-3/Simulation.txt
@@ -7838,7 +7838,7 @@ def draw_graphene(force=0, is_broken=False, temperatrue=300):
     ax_temp.set_title(f'Температура: {temperatrue} K')
     ax_temp.set_xticks([])
     ax_temp.set_yticks([])
-    ax_temp.text(0.5, 0.5, f"{temperature} K", ha='center', va='center',
+    ax_temp.text(0.5, 0.5, f"{temperatrue} K", ha='center', va='center',
                 color='white' if temperatrue > 1000 else 'black', fontsize=12)
 # Расчет параметров
 def calculate_params(E, t, T):
@@ -7907,7 +7907,7 @@ slider_time.on_changed(update_animation)
 slider_temp.on_changed(update_animation)
 reset_button.on_clicked(reset)
 plt.show()
-# Source: The-relationship-3/AIAgentScratch-master/gitignoree.txt
+# Source: The-relationship-3/AIAgentScratch-master/gitignoreee.txt
 # Source: The-relationship-3/AIAgentScratch-master/requirements.txt
 # Source: The-relationship-4/Simulation.txt
         # Параметры для графена
@@ -7949,7 +7949,7 @@ plt.show()
                     z = [positions[i,2], positions[j,2]]
                     ax.plot(x, y, z, 'gray', linewidth=1, alpha=0.8)
         ax.set_title(f'3D модель {material}\nСила: {force:.2f}')
-# Source: The-relationship-4/AIAgentScratch-master/gitignoree.txt
+# Source: The-relationship-4/AIAgentScratch-master/gitignoreee.txt
 # Source: The-relationship-4/AIAgentScratch-master/requirements.txt
 # Source: The-relationship-5/Simulation.txt
 class ProteinVisualizer:
@@ -8011,7 +8011,7 @@ class ProteinVisualizer:
             for j in range(R.shape[1]):
                 if Energy[i,j] >= threshold:
                     .append((R[i,j], Theta[i,j], Energy[i,j]))
-        return 
+        return
     def create_color_legend(self, ax):
         """Создает легенду цветовых зон"""
         from matplotlib.patches import Patch
@@ -8040,7 +8040,7 @@ def check_dependencies():
     # Создание и отображение модели
     visualizer = ProteinVisualizer()
     visualizer.create_3d_visualization()
-# Source: The-relationship-5/AIAgentScratch-master/gitignoree.txt
+# Source: The-relationship-5/AIAgentScratch-master/gitignoreee.txt
 # Source: The-relationship-5/AIAgentScratch-master/requirements.txt
 # Source: The-relationship-6/Simulation.txt
 def check_install():
@@ -8111,7 +8111,7 @@ def create_shortcut():
         "Закройте окно графика для выхода"
     model = SimpleProteinVisualizer()
     model.show_3d_model()
-# Source: The-relationship-6/AIAgentScratch-master/gitignoree.txt
+# Source: The-relationship-6/AIAgentScratch-master/gitignoreee.txt
 # Source: The-relationship-6/AIAgentScratch-master/requirements.txt
 # Source: The-relationship-7/Simulation.txt
 def show_message():
@@ -8131,7 +8131,7 @@ class ProteinViz:
         viz = ProteinViz()
         viz.create_plot()
         messagebox.showerror("Ошибка", f"Ошибка: {str(e)}\n\n1. Убедитесь, что установлен Python 3.x...
-# Source: The-relationship-7/AIAgentScratch-master/gitignoree.txt
+# Source: The-relationship-7/AIAgentScratch-master/gitignoreee.txt
 # Source: The-relationship-7/AIAgentScratch-master/requirements.txt
 # Source: TPK---model/5 точек.txt
 def create_3d_visualization():
@@ -8454,7 +8454,7 @@ class QuantumVisualizer:
                 line.set_data([], [])
                 line.set_3d_properties([])
                 ._offsets3d = ([], [], [])
-                return line, 
+                return line,
             def update(frame):
                 line.set_data(t[:frame], x[:frame])
                 line.set_3d_properties(y[:frame])
@@ -8492,7 +8492,7 @@ class QuantumVisualizer:
                 yaxis_title='Light Component',
                 zaxis_title='Heat Component'
             margin=dict(l=0, r=0, b=0, t=0)
-## Main System 
+## Main System
 class QuantumLightSystem:
     """Complete  system controller"""
     def __init__(self, config_path: Path):
@@ -8561,7 +8561,7 @@ class QuantumLightSystem:
         await self.database.close()
         await self.nasa_client.close()
         await self.esa_client.close()
-## Execution and Entry 
+## Execution and Entry
 async def main():
         # Initialize system
         config_path = Path("config/system_config.yaml")
@@ -9865,7 +9865,7 @@ def proton_impact():
     save_path = os.path.join(desktop, 'proton_impact_animation.gif')
     plt.close()
     proton_impact()
-# Source: TPK---model/AIAgentScratch-master/gitignoree.txt
+# Source: TPK---model/AIAgentScratch-master/gitignoreee.txt
 # Source: TPK---model/AIAgentScratch-master/requirements.txt
 # Source: UDSCS_law/Simulation.txt
 from matplotlib.widgets import Slider, Button, RadioButtons
@@ -10038,7 +10038,7 @@ class QuantumStabilityModel:
         def quantum_loss(y_true, y_pred):
             mse = tf.keras.losses.MSE(y_true, y_pred[0])
              = 0.1 * tf.reduce_mean(y_pred[1])
-            return mse + 
+            return mse +
         full_model.compile(optimizer=Adam(learning_rate=0.001),
                           loss=quantum_loss,
                           metrics=['mae'])
@@ -10347,7 +10347,7 @@ class QuantumStabilityVisualizer:
     # Запуск Dash приложения в отдельном потоке
     dash_thread = threading.Thread(target=visualizer.app.run_server, daemon=True)
     dash_thread.start()
-# Source: UDSCS_law/AIAgentScratch-master/gitignoree.txt
+# Source: UDSCS_law/AIAgentScratch-master/gitignoreee.txt
 # Source: UDSCS_law/AIAgentScratch-master/requirements.txt
 # Source: Universal-Physical-Law/Simulation.txt
 from sklearn.metrics import mean_absolute_error
@@ -10504,7 +10504,7 @@ def analyze_nitinol_phase_transition(model):
 # ========== ЗАПУСК АНАЛИЗА ==========
     materials_to_analyze = ['graphene', 'nitinol']
     full_analysis(materials_to_analyze)
-# Source: Universal-Physical-Law/AIAgentScratch-master/gitignoree.txt
+# Source: Universal-Physical-Law/AIAgentScratch-master/gitignoreee.txt
 # Source: Universal-Physical-Law/AIAgentScratch-master/requirements.txt
 # Source: UniversalNPSolver-model-/Simulation 1.txt
 class UniversalNPSolver:
@@ -10888,7 +10888,7 @@ def create_animation():
         ._offsets3d = ([], [], [])
         ._offsets3d = ([], [], [])
         ._offsets3d = ([], [], [])
-        return line, , , 
+        return line, , ,
     # Функция анимации
     def animate(i):
         # Обновляем спираль
@@ -11299,7 +11299,7 @@ app = FastAPI()
 solver = UniversalNPSolver()
 class Problem(BaseModel):
     type: str
-    size: 
+    size:
     clauses: list
 @app.post("/solve")
 async def solve(problem: Problem):
@@ -11754,7 +11754,7 @@ class EnhancedLogger:
     def update_solution_history(self, record):
         """Обновление истории решений"""
         df = pd.read_csv(self.solution_history)
-        df = pd.concat([df, pd.DataFrame([record])], ignoree_index=True)
+        df = pd.concat([df, pd.DataFrame([record])], ignoreee_index=True)
         df.to_csv(self.solution_history, index=False)
         """Преобразование задачи в геометрическую модель с улучшенной параметризацией"""
         self.logger.log(f"Кодирование задачи: {problem['type']} размер {problem['size']}", "info")
@@ -12208,5 +12208,5 @@ Python 3.9+
 REST API: Для интеграции с другими системами
 Мониторинг производительности: Prometheus + Grafana
 Кластеризация: Поддержка распределенных вычислений
-# Source: UniversalNPSolver-model-/AIAgentScratch-master/gitignoree.txt
+# Source: UniversalNPSolver-model-/AIAgentScratch-master/gitignoreee.txt
 # Source: UniversalNPSolver-model-/AIAgentScratch-master/requirements.txt

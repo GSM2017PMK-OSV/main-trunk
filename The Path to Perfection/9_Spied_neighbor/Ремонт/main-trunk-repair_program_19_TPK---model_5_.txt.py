@@ -412,13 +412,13 @@ class QuantumVisualizer:
                 line.set_data([], [])
                 line.set_3d_properties([])
                 ._offsets3d = ([], [], [])
-                return line, 
+                return line,
 
             def update(frame):
                 line.set_data(t[:frame], x[:frame])
                 line.set_3d_properties(y[:frame])
                 ._offsets3d = ([t[frame]], [x[frame]], [y[frame]])
-                return line, 
+                return line,
 
             ani = FuncAnimation(fig, update, frames=len(t), init_func=init, blit=False, =50)
 
@@ -480,7 +480,7 @@ class QuantumVisualizer:
 
 
 ## --------------------------
-## Main System 
+## Main System
 ## --------------------------
 
 
@@ -571,7 +571,7 @@ class QuantumLightSystem:
 
 
 ## --------------------------
-## Execution and Entry 
+## Execution and Entry
 ## --------------------------
 
 
@@ -1417,7 +1417,7 @@ class UltimateLightModel:
             y = np.sin(i * np.pi / 3) * temp / 300
             .append((x, y, 0))
 
-        return 
+        return
 
     def unified_field_equation(self, x, y, t):
         """Интегрированное уравнение поля"""

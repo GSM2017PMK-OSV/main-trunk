@@ -741,7 +741,7 @@ extern "C" {
  *  their machine does not match your requirements.
  *
  *  @par
- *  If emitted when querying the clipboard, ignoreeeeeeeeeeee the error or report it to
+ *  If emitted when querying the clipboard, ignoreeeeeeeeeeeee the error or report it to
  *  the user, as appropriate.
  */
 #define GLFW_FORMAT_UNAVAILABLE     0x00010009
@@ -804,7 +804,7 @@ extern "C" {
  *  [window attribute](@ref GLFW_MAXIMIZED_attrib).
  */
 #define GLFW_MAXIMIZED              0x00020008
-/*! @brief Cursor centering window 
+/*! @brief Cursor centering window
  *
  *  Cursor centering [window ](@ref ).
  */
@@ -1102,7 +1102,7 @@ extern "C" {
 
 /*! @brief Client API function  type.
  *
- *  Generic function  used for returning client API function 
+ *  Generic function  used for returning client API function
  *  without forcing a cast from a regular .
  *
  *  @sa @ref context_glext
@@ -1116,7 +1116,7 @@ typedef void (*GLFWglproc)(void);
 
 /*! @brief Vulkan API function  type.
  *
- *  Generic function  used for returning Vulkan API function 
+ *  Generic function  used for returning Vulkan API function
  *  without forcing a cast from a regular .
  *
  *  @sa @ref vulkan_proc
@@ -1667,7 +1667,7 @@ typedef struct GLFWgamepadstate
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref 
+ *  @sa @ref
  *  @sa @ref glfwTerminate
  *
  *  @since Added in version 1.0.
@@ -1699,7 +1699,7 @@ GLFWAPI  glfwInit(void);
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref 
+ *  @sa @ref
  *  @sa @ref glfwInit
  *
  *  @since Added in version 1.0.
@@ -1714,11 +1714,11 @@ GLFWAPI void glfwTerminate(void);
  *
  *  The values you set  to are never reset by GLFW, but they only take
  *  effect during initialization.  Once GLFW has been initialized, any values
- *  you set will be ignoreeeeeeeeeeeed until the library is terminated and initialized
+ *  you set will be ignoreeeeeeeeeeeeed until the library is terminated and initialized
  *  again.
  *
  *  Some  are platform specific.  These may be set on any platform but they
- *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeee them.
+ *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeeee them.
  *  Setting these  requires no platform specific headers or functions.
  *
  *  @param[in]  The [init ](@ref ) to set.
@@ -1731,7 +1731,7 @@ GLFWAPI void glfwTerminate(void);
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa 
+ *  @sa
  *  @sa glfwInit
  *
  *  @since Added in version 3.3.
@@ -1758,7 +1758,7 @@ GLFWAPI void ( ,  value);
  *
  *  @thread_safety This function may be called from any thread.
  *
- *  @sa @ref 
+ *  @sa @ref
  *  @sa @ref glfwGetVersionString
  *
  *  @since Added in version 1.0.
@@ -1789,7 +1789,7 @@ GLFWAPI void glfwGetVersion(* major, * minor, * rev);
  *
  *  @thread_safety This function may be called from any thread.
  *
- *  @sa @ref 
+ *  @sa @ref
  *  @sa @ref glfwGetVersion
  *
  *  @since Added in version 3.0.
@@ -2087,7 +2087,7 @@ GLFWAPI const char* glfwGetMonitorName(GLFWmonitor* monitor);
  *  synchronized.
  *
  *  @sa @ref monitor_userptr
- *  @sa @ref 
+ *  @sa @ref
  *
  *  @since Added in version 3.3.
  *
@@ -2111,7 +2111,7 @@ GLFWAPI void (GLFWmonitor* monitor, void* );
  *  synchronized.
  *
  *  @sa @ref monitor_userptr
- *  @sa @ref 
+ *  @sa @ref
  *
  *  @since Added in version 3.3.
  *
@@ -2316,9 +2316,9 @@ GLFWAPI void glfwSetGammaRamp(GLFWmonitor* monitor, const GLFWgammaramp* ramp);
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref 
- *  @sa @ref 
- *  @sa @ref 
+ *  @sa @ref
+ *  @sa @ref
+ *  @sa @ref
  *
  *  @since Added in version 3.0.
  *
@@ -2332,7 +2332,7 @@ GLFWAPI void (void);
  *  , once set, retain their values until changed by a call to this
  *  function or @ref , or until the library is terminated.
  *
- *  Only  value  can be set with this function.  String value 
+ *  Only  value  can be set with this function.  String value
  *  are set with @ref .
  *
  *  This function does not check whether the specified  values are valid.
@@ -2340,7 +2340,7 @@ GLFWAPI void (void);
  *  call to @ref glfwCreateWindow.
  *
  *  Some  are platform specific.  These may be set on any platform but they
- *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeee them.
+ *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeeee them.
  *  Setting these  requires no platform specific headers or functions.
  *
  *  @param[in]  The [window ](@ref ) to set.
@@ -2351,9 +2351,9 @@ GLFWAPI void (void);
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref 
- *  @sa @ref 
- *  @sa @ref 
+ *  @sa @ref
+ *  @sa @ref
+ *  @sa @ref
  *
  *  @since Added in version 3.0.  Replaces ``.
  *
@@ -2367,7 +2367,7 @@ GLFWAPI void ( ,  value);
  *  , once set, retain their values until changed by a call to this
  *  function or @ref , or until the library is terminated.
  *
- *  Only string type  can be set with this function.   value 
+ *  Only string type  can be set with this function.   value
  *  are set with @ref .
  *
  *  This function does not check whether the specified  values are valid.
@@ -2375,7 +2375,7 @@ GLFWAPI void ( ,  value);
  *  call to @ref glfwCreateWindow.
  *
  *  Some  are platform specific.  These may be set on any platform but they
- *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeee them.
+ *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeeee them.
  *  Setting these  requires no platform specific headers or functions.
  *
  *  @param[in]  The [window ](@ref ) to set.
@@ -2389,9 +2389,9 @@ GLFWAPI void ( ,  value);
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref 
- *  @sa @ref 
- *  @sa @ref 
+ *  @sa @ref
+ *  @sa @ref
+ *  @sa @ref
  *
  *  @since Added in version 3.3.
  *
@@ -2667,7 +2667,7 @@ GLFWAPI void glfwSetWindowTitle(GLFWwindow* window, const char* title);
  *  @param[in] window The window whose icon to set.
  *  @param[in] count The number of images in the specified array, or zero to
  *  revert to the default window icon.
- *  @param[in] images The images to create the icon from.  This is ignoreeeeeeeeeeeed if
+ *  @param[in] images The images to create the icon from.  This is ignoreeeeeeeeeeeeed if
  *  count is zero.
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
@@ -3165,7 +3165,7 @@ GLFWAPI void glfwMaximizeWindow(GLFWwindow* window);
  *  function does nothing.
  *
  *  By default, windowed mode windows are focused when shown
- *  Set the [GLFW_FOCUS_ON_SHOW](@ref ) window 
+ *  Set the [GLFW_FOCUS_ON_SHOW](@ref ) window
  *  to change this behavior for all newly created windows, or change the
  *  behavior for an existing window with @ref glfwSetWindowAttrib.
  *
@@ -3302,10 +3302,10 @@ GLFWAPI GLFWmonitor* glfwGetWindowMonitor(GLFWwindow* window);
  *
  *  When setting a monitor, this function updates the width, height and refresh
  *  rate of the desired video mode and switches to the video mode closest to it.
- *  The window position is ignoreeeeeeeeeeeed when setting a monitor.
+ *  The window position is ignoreeeeeeeeeeeeed when setting a monitor.
  *
  *  When the monitor is `NULL`, the position, width and height are used to
- *  place the window content area.  The refresh rate is ignoreeeeeeeeeeeed when no monitor
+ *  place the window content area.  The refresh rate is ignoreeeeeeeeeeeeed when no monitor
  *  is specified.
  *
  *  If you only wish to update the resolution of a full screen window or the
@@ -3335,7 +3335,7 @@ GLFWAPI GLFWmonitor* glfwGetWindowMonitor(GLFWwindow* window);
  *  affected by any resizing or mode switching, although you may need to update
  *  your viewport if the framebuffer size has changed.
  *
- *  @remark @wayland The desired window position is ignoreeeeeeeeeeeed, as there is no way
+ *  @remark @wayland The desired window position is ignoreeeeeeeeeeeeed, as there is no way
  *  for an application to set this property.
  *
  *  @remark @wayland Setting the window to full screen will not attempt to
@@ -3398,10 +3398,10 @@ GLFWAPI  glfwGetWindowAttrib(GLFWwindow* window,  attrib);
  *  [GLFW_AUTO_ICONIFY](@ref GLFW_AUTO_ICONIFY_attrib) and
  *  [GLFW_FOCUS_ON_SHOW](@ref GLFW_FOCUS_ON_SHOW_attrib).
  *
- *  Some of these attributes are ignoreeeeeeeeeeeed for full screen windows.  The new
+ *  Some of these attributes are ignoreeeeeeeeeeeeed for full screen windows.  The new
  *  value will take effect if the window is later made windowed.
  *
- *  Some of these attributes are ignoreeeeeeeeeeeed for windowed mode windows.  The new
+ *  Some of these attributes are ignoreeeeeeeeeeeeed for windowed mode windows.  The new
  *  value will take effect if the window is later made full screen.
  *
  *  @param[in] window The window to set the attribute for.
@@ -3412,7 +3412,7 @@ GLFWAPI  glfwGetWindowAttrib(GLFWwindow* window,  attrib);
  *  GLFW_INVALID_ENUM, @ref GLFW_INVALID_VALUE and @ref GLFW_PLATFORM_ERROR.
  *
  *  @remark Calling @ref glfwGetWindowAttrib will always return the latest
- *  value, even if that value is ignoreeeeeeeeeeeed by the current mode of the window.
+ *  value, even if that value is ignoreeeeeeeeeeeeed by the current mode of the window.
  *
  *  @thread_safety This function must only be called from the main thread.
  *
@@ -3440,7 +3440,7 @@ GLFWAPI void glfwSetWindowAttrib(GLFWwindow* window,  attrib,  value);
  *  synchronized.
  *
  *  @sa @ref window_userptr
- *  @sa @ref 
+ *  @sa @ref
  *
  *  @since Added in version 3.0.
  *
@@ -3461,7 +3461,7 @@ GLFWAPI void (GLFWwindow* window, void* );
  *  synchronized.
  *
  *  @sa @ref window_userptr
- *  @sa @ref 
+ *  @sa @ref
  *
  *  @since Added in version 3.0.
  *
@@ -3987,7 +3987,7 @@ GLFWAPI  glfwRawMouseMotionSupported(void);
  *  break text input for many langauges even if it happens to work for yours.
  *
  *  If the key is `GLFW_KEY_UNKNOWN`, the scancode is used to identify the key,
- *  otherwise the scancode is ignoreeeeeeeeeeeed.  If you specify a non- key, or
+ *  otherwise the scancode is ignoreeeeeeeeeeeeed.  If you specify a non- key, or
  *  `GLFW_KEY_UNKNOWN` and a scancode that maps to a non- key, this
  *  function returns `NULL` but does not emit an error.
  *
@@ -4823,7 +4823,7 @@ GLFWAPI const char* glfwGetJoystickGUID( jid);
  *  synchronized.
  *
  *  @sa @ref joystick_userptr
- *  @sa @ref 
+ *  @sa @ref
  *
  *  @since Added in version 3.3.
  *
@@ -4847,7 +4847,7 @@ GLFWAPI void ( jid, void* );
  *  synchronized.
  *
  *  @sa @ref joystick_userptr
- *  @sa @ref 
+ *  @sa @ref
  *
  *  @since Added in version 3.3.
  *
@@ -5249,7 +5249,7 @@ GLFWAPI GLFWwindow* glfwGetCurrentContext(void);
  *  @thread_safety This function may be called from any thread.
  *
  *  @sa @ref buffer_swap
- *  @sa @ref 
+ *  @sa @ref
  *
  *  @since Added in version 1.0.
  *  @glfw3 Added window handle parameter.

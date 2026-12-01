@@ -76,7 +76,7 @@ public:
     // @param deltas: All applied deltas
     // @param bitmap: Target bitmap, must be created
     // @param destPositionX, destPositionY: Location within destination textrue where block will be placed
-    bool GetSpriteTexture( spriteIndex, SpriteDeltaBits deltas, PixelsArray* bitmap,  destPositionX,  destPositionY);
+    bool GetSpriteTextrue( spriteIndex, SpriteDeltaBits deltas, PixelsArray* bitmap,  destPositionX,  destPositionY);
 
     // Map sprite type and id pair to sprite index
     // @param spriteType: Sprite type
@@ -104,7 +104,7 @@ private:
     // apply single delta on sprite
     void ApplySpriteDelta(SpriteStyle& sprite, SpriteStyle::DeltaInfo& spriteDelta, PixelsArray* pix...
 
-    // Reading style data 
+    // Reading style data
     // @param file: Source stream
     bool ReadBlockTextrues(std::ifstream& file);
     bool ReadCLUTs(std::ifstream& file,  dataLength);

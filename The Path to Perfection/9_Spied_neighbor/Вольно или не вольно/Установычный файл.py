@@ -32,7 +32,7 @@ requires-python = ">=3.9"
 dependencies = ["numpy>=1.24","scipy>=1.10","matplotlib>=3.7","pytest>=7.4"]
 """
 
-FILES["gitignoreeeee"] = "__pycache__/\n*.pyc\n.venv/\n*.png\n*.jsonl\n.pytest_cache/\nlogs/\nexports/\n"
+FILES["gitignoreeeeee"] = "__pycache__/\n*.pyc\n.venv/\n*.png\n*.jsonl\n.pytest_cache/\nlogs/\nexports/\n"
 
 FILES["config.json"] = """{
   "u_min": 0.2,
@@ -611,7 +611,7 @@ if __name__ == "__main__":
 
 FILES["compare_demo.py"] = """
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-from harm_model.core import State, Action, 
+from harm_model.core import State, Action,
 from harm_model.database import KnowledgeBase
 from harm_model.compare import compare_strategies
 def main():
@@ -707,7 +707,7 @@ if __name__ == "__main__":
 """
 
 FILES["protection_demo.py"] = """
-from harm_model.core import State, 
+from harm_model.core import State,
 from harm_model.database import KnowledgeBase
 from harm_model.protection import ProtectionConfig, choose_protective_action, future_harm, protection_vs_retaliation_note
 from harm_model.protection_action import make_protective_action
@@ -904,7 +904,7 @@ def test_nested_depth():
 """
 
 FILES["tests/test_protection.py"] = """
-from harm_model.core import State, 
+from harm_model.core import State,
 from harm_model.database import KnowledgeBase
 from harm_model.protection import ProtectionConfig, choose_protective_action, futrue_harm
 from harm_model.protection_action import make_protective_action

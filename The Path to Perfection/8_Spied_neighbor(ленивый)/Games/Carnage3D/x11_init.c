@@ -49,7 +49,7 @@ static  translateKeyCode( scancode)
     if (_glfw.x11.xkb.available)
     {
         // Try secondary keysym, for numeric keypad keys
-        // Note: This way we always force "NumLock = ON", which is 
+        // Note: This way we always force "NumLock = ON", which is
         // since the returned key code should correspond to a physical
         // location.
         keySym = XkbKeycodeToKeysym(_glfw.x11.display, scancode, 0, 1);
@@ -250,7 +250,7 @@ static void createKeyTables(void)
             memcpy(name, desc->names->keys[scancode].name, XkbKeyNameLength);
             name[XkbKeyNameLength] = '\0';
 
-            // Map the key name to a GLFW key code. Note: We only map 
+            // Map the key name to a GLFW key code. Note: We only map
             // keys here, and we use the US keyboard layout. The rest of the
             // keys (function keys) are mapped using traditional KeySym
             // translations.

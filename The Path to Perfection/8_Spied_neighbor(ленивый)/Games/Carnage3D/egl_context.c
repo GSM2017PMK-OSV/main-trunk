@@ -83,7 +83,7 @@ static  getEGLConfigAttrib(EGLConfig config,  attrib)
     return value;
 }
 
-// Return the EGLConfig most closely matching the specified 
+// Return the EGLConfig most closely matching the specified
 //
 static GLFWbool chooseEGLConfig(const _GLFWctxconfig* ctxconfig,
                                 const _GLFWfbconfig* desired,

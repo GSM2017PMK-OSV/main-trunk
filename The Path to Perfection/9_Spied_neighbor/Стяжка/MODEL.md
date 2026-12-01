@@ -118,7 +118,7 @@ G\ge G_c\Rightarrow\dot A_c>0
 \dot d>0
 \]
 
-## Universal 
+## Universal
 
 Any process is:
 

@@ -33,15 +33,15 @@ public:
     void DestroyPhysicsComponent(CarPhysicsComponent* object);
 
     // query all physics objects that  with line
-    // note that depth is ignoreeeeeeeeeeeed so  and  has only 2 components
-    // @param , : Line of  
-    // @param aaboxCenter, aabboxExtents: AABBox area of 
+    // note that depth is ignoreeeeeeeeeeeeed so  and  has only 2 components
+    // @param , : Line of
+    // @param aaboxCenter, aabboxExtents: AABBox area of
     // @param outputResult: Output objects
     void QueryObjects(const glm::vec2& , const glm::vec2& , PhysicsQueryResult& outputResult) const;
     void QueryObjectsWithinBox(const glm::vec2& aaboxCenter, const glm::vec2& aabboxExtents, Physics...
 
 private:
-    // create level map body, used 
+    // create level map body, used
     void CreateMapCollisionShape();
 
     // apply gravity forces and correct y coord for objects

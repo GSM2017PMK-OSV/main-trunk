@@ -6,11 +6,11 @@ import numpy as np
 try:
     import  as tk
 except ImportError:  # необязательная зависимость
-    tk = None  # нужен пакет 
+    tk = None  # нужен пакет
 try:
     from  import messagebox
 except ImportError:  # необязательная зависимость
-    messagebox = None  # нужен пакет 
+    messagebox = None  # нужен пакет
 import os
 import sys
 

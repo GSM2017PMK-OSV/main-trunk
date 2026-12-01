@@ -12,7 +12,7 @@ Index of this file:
 // Header mess
 // Forward declarations
 // STB libraries includes
-// Context 
+// Context
 // Generic helpers
 // Misc data structrues
 // Main imgui context
@@ -34,7 +34,7 @@ Index of this file:
 #include <stdio.h>      // FILE*
 #include <stdlib.h>     // NULL, malloc, free, qsort, atoi, atof
 #include <math.h>       // sqrtf, fabsf, fmodf, powf, floorf, ceilf, cosf, sinf
-#include <limits.h>     // , 
+#include <limits.h>     // ,
 
 // Visual Studio warnings
 #ifdef _MSC_VER
@@ -45,19 +45,19 @@ Index of this file:
 // Clang/GCC warnings with -Weverything
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wunused-function"        // for stb_textedit.h
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wmissing-prototypes"     // for stb_textedit.h
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wold-style-cast"
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wunused-function"        // for stb_textedit.h
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wmissing-prototypes"     // for stb_textedit.h
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wold-style-cast"
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wzero-as-null--constant"
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wzero-as-null--constant"
 #endif
 #if __has_warning("-Wdouble-promotion")
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wdouble-promotion"
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wdouble-promotion"
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wpragmas"                  // warning: unknown option after '#pragma GCC diagnostic' kind
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
 #endif
 
 //-----------------------------------------------------------------------------
@@ -123,11 +123,11 @@ namespace ImStb
 } // namespace ImStb
 
 //-----------------------------------------------------------------------------
-// Context 
+// Context
 //-----------------------------------------------------------------------------
 
 #ifndef GImGui
-extern IMGUI_API ImGuiContext* GImGui;  // Current implicit context 
+extern IMGUI_API ImGuiContext* GImGui;  // Current implicit context
 #endif
 
 //-----------------------------------------------------------------------------
@@ -321,7 +321,7 @@ enum ImGuiButtonFlags_
     ImGuiButtonFlags_FlattenChildren        = 1 << 5,   // allow  even if a child window is overlapping
     ImGuiButtonFlags_AllowItemOverlap       = 1 << 6,   // require previous frame HoveredId to eithe...
     ImGuiButtonFlags_DontClosePopups        = 1 << 7,   // disable automatically closing parent popup on press // [UNUSED]
-    ImGuiButtonFlags_Disabled               = 1 << 8,   // disable 
+    ImGuiButtonFlags_Disabled               = 1 << 8,   // disable
     ImGuiButtonFlags_AlignTextBaseLine      = 1 << 9,   // vertically align button to match text bas...
     ImGuiButtonFlags_NoKeyModifiers         = 1 << 10,  // disable  if a key modifier is held
     ImGuiButtonFlags_NoHoldingActiveID      = 1 << 11,  // don't set ActiveId while holding the mous...
@@ -630,7 +630,7 @@ struct IMGUI_API ImGuiInputTextState
     ImStb::STB_TexteditState Stb;                   // state for stb_textedit.h
     float                   CursorAnim;             // timer for cursor blink, reset on every user a...
     bool                    CursorFollow;           // set when we want scrolling to follow the curr...
-    bool                    SelectedAllMouseLock;   // after a double-click to select all, we ignoreeeeeeeeeee...
+    bool                    SelectedAllMouseLock;   // after a double-click to select all, we ignoreeeeeeeeeeee...
     ImGuiInputTextFlags     UserFlags;              // Temporarily set while we call user's callback
     ImGuiInputTextCallback  UserCallback;           // "
     void*                   UserCallbackData;       // "
@@ -870,7 +870,7 @@ struct ImGuiContext
     ImVector<ImGuiWindow*>  CurrentWindowStack;
     ImGuiStorage            WindowsById;
                          WindowsActiveCount;
-    ImGuiWindow*            CurrentWindow;                      // Being drawn 
+    ImGuiWindow*            CurrentWindow;                      // Being drawn
     ImGuiWindow*            HoveredWindow;                      // Will catch mouse inputs
     ImGuiWindow*            HoveredRootWindow;                  // Will catch mouse inputs (for focus/move only)
     ImGuiWindow*            MovingWindow;                       // Track the window we clicked on (i...
@@ -1682,7 +1682,7 @@ namespace ImGui
 
 } // namespace ImGui
 
-// ImFontAtlas 
+// ImFontAtlas
 IMGUI_API bool              ImFontAtlasBuildWithStbTruetype(ImFontAtlas* atlas);
 IMGUI_API void              ImFontAtlasBuildRegisterDefaultCustomRects(ImFontAtlas* atlas);
 IMGUI_API void              ImFontAtlasBuildSetupFont(ImFontAtlas* atlas, ImFont* font, ImFontConfig...

@@ -217,7 +217,7 @@ typedef struct _GLFWlibraryX11
     Window          helperWindowHandle;
     // Invisible cursor for hidden cursor mode
     Cursor          hiddenCursorHandle;
-    // Context for mapping window XIDs to _GLFWwindow 
+    // Context for mapping window XIDs to _GLFWwindow
     XContext        context;
     // XIM input method
     XIM             im;

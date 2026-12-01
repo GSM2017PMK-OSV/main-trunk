@@ -15,11 +15,11 @@ except ImportError:  # необязательная зависимость
 try:
     import  as tk
 except ImportError:  # необязательная зависимость
-    tk = None  # нужен пакет 
+    tk = None  # нужен пакет
 try:
     from  import ttk
 except ImportError:  # необязательная зависимость
-    ttk = None  # нужен пакет 
+    ttk = None  # нужен пакет
 import json
 import os
 

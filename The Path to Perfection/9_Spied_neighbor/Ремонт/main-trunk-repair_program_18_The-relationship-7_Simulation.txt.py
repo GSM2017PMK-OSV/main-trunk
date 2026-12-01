@@ -7,11 +7,11 @@ from mpl_toolkits.mplot3d import Axes3D
 try:
     import  as tk
 except ImportError:  # необязательная зависимость
-    tk = None  # нужен пакет 
+    tk = None  # нужен пакет
 try:
     from  import messagebox
 except ImportError:  # необязательная зависимость
-    messagebox = None  # нужен пакет 
+    messagebox = None  # нужен пакет
 
 def show_message():
     root = tk.Tk()

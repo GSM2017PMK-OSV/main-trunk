@@ -31,7 +31,7 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import SVR
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 class ModelType(Enum):
     """Типы доступных ML моделей"""
@@ -911,7 +911,7 @@ from sklearn.svm import SVR
 from tensorflow import keras
 from tensorflow.keras import layers
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 class CrystalDefectModel:
     """
@@ -1660,12 +1660,12 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import SVR
-from tensorflow.keras.callbacks import EarlyStopping, 
+from tensorflow.keras.callbacks import EarlyStopping,
 from tensorflow.keras.layers import LSTM, Dense, Dropout
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.optimizers import Adam
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 class QuantumPhysicsMLModel:
     def __init__(self, config=None):
@@ -3040,7 +3040,7 @@ from bayes_opt import BayesianOptimization
 from dash import Input, Output, State, dcc, html
 from flask import Flask, jsonify, request
 from mpl_toolkits.mplot3d import Axes3D
-from scipy. import 
+from scipy. import
 from scipy.optimize import differential_evolution
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
@@ -3485,7 +3485,7 @@ class MolecularDissociationSystem:
             parameters TEXT,
             metrics TEXT,
             timestamp DATETIME,
-            is_active 
+            is_active
         )
         ''')
         
@@ -4801,7 +4801,7 @@ class ExperimentManager:
                 parameters TEXT,
                 results TEXT,
                 status TEXT,
-                user_id 
+                user_id
             )''')
             
             # Таблица пользователей
@@ -5213,7 +5213,7 @@ from sklearn.svm import SVR
 from tensorflow import keras
 from tensorflow.keras import callbacks, layers
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 class AdvancedQuantumTopologicalModel:
     def __init__(self, config_path: str = 'config.json'):
@@ -6520,7 +6520,7 @@ class DistributedComputing:
     
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreeee_reinit_error=True)
+        ray.init(ignoreeeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     
@@ -7029,7 +7029,7 @@ from sklearn.preprocessing import StandardScaler
 from tensorflow import keras
 from tensorflow.keras import layers
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 # Константы модели
 ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
@@ -9747,7 +9747,7 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
 from sqlalchemy import create_engine
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 class ComplexSystemModel:
     def __init__(self, domain: str, db_config: dict = None):
@@ -10019,7 +10019,7 @@ class ComplexSystemModel:
         """ Добавление нового компонента в систему """
         self.components[name] = initial_value
         if :
-            self.[name] = 
+            self.[name] =
             
         if ml_model:
             self.ml_models[name] = ml_model
@@ -10265,7 +10265,7 @@ from sklearn.preprocessing import StandardScaler
 from tensorflow.keras.layers import LSTM, Dense
 from tensorflow.keras.models import Sequential
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 class SystemConfig:
     def __init__(self):
         # Физические параметры
@@ -10895,7 +10895,7 @@ class DistributedComputing:
     
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreeee_reinit_error=True)
+        ray.init(ignoreeeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     
@@ -11841,7 +11841,7 @@ class ProteinVisualizer:
             for j in range(R.shape[1]):
                 if Energy[i,j] >= threshold:
                     .append((R[i,j], Theta[i,j], Energy[i,j]))
-        return 
+        return
     
     def create_color_legend(self, ax):
         """Создает легенду цветовых зон"""
@@ -12182,7 +12182,7 @@ from dash import dcc, html
 import dash_bootstrap_components as dbc
 
 # Physics imports
-from scipy. import 
+from scipy. import
 from scipy.optimize import minimize
 from scipy.special import sph_harm
 
@@ -12605,13 +12605,13 @@ class QuantumVisualizer:
                 line.set_data([], [])
                 line.set_3d_properties([])
                 ._offsets3d = ([], [], [])
-                return line, 
+                return line,
             
             def update(frame):
                 line.set_data(t[:frame], x[:frame])
                 line.set_3d_properties(y[:frame])
                 ._offsets3d = ([t[frame]], [x[frame]], [y[frame]])
-                return line, 
+                return line,
             
             ani = FuncAnimation(
                 fig, update, frames=len(t),
@@ -12684,7 +12684,7 @@ class QuantumVisualizer:
         return fig
 
 ## --------------------------
-## Main System 
+## Main System
 ## --------------------------
 
 class QuantumLightSystem:
@@ -12789,7 +12789,7 @@ class QuantumLightSystem:
         await self.esa_client.close()
 
 ## --------------------------
-## Execution and Entry 
+## Execution and Entry
 ## --------------------------
 
 async def main():
@@ -13787,7 +13787,7 @@ class UltimateLightModel:
             y = np.sin(i * np.pi/3) * temp/300
             .append((x, y, 0))
         
-        return 
+        return
 
     def unified_field_equation(self, x, y, t):
         """Интегрированное уравнение поля"""
@@ -15035,7 +15035,7 @@ from tensorflow.keras.models import Model, Sequential
 from tensorflow.keras.optimizers import Adam
 from tqdm import tqdm
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 # ===================== КОНФИГУРАЦИЯ СИСТЕМЫ =====================
 class QuantumStabilityConfig:
@@ -15307,7 +15307,7 @@ class QuantumStabilityModel:
         def quantum_loss(y_true, y_pred):
             mse = tf.keras.losses.MSE(y_true, y_pred[0])
              = 0.1 * tf.reduce_mean(y_pred[1])
-            return mse + 
+            return mse +
         
         full_model.compile(optimizer=Adam(learning_rate=0.001),
                           loss=quantum_loss,
@@ -15923,13 +15923,13 @@ import matplotlib.pyplot as plt
 # Source: Universal-Physical-Law/Simulation.txt
 import numpy as np
 import pandas as pd
-from scipy. import 
+from scipy. import
 from scipy.optimize import curve_fit
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 # ========== КОНСТАНТЫ И ДОПУЩЕНИЯ ==========
 """
@@ -16702,7 +16702,7 @@ def create_animation():
         ._offsets3d = ([], [], [])
         ._offsets3d = ([], [], [])
         ._offsets3d = ([], [], [])
-        return line, , , 
+        return line, , ,
     
     # Функция анимации
     def animate(i):
@@ -16729,7 +16729,7 @@ def create_animation():
             np_z = [z[idx] for idx in np_indices]
             ._offsets3d = (np_x, np_y, np_z)
         
-        return line, , , 
+        return line, , ,
     
     # Создаем анимацию
     anim = FuncAnimation(
@@ -17420,7 +17420,7 @@ solver = UniversalNPSolver()
 
 class Problem(BaseModel):
     type: str
-    size: 
+    size:
     clauses: list
 
 @app.post("/solve")
@@ -17679,7 +17679,7 @@ solver = UniversalNPSolver()
 
 class Problem(BaseModel):
     type: str
-    size: 
+    size:
     clauses: list = None
     matrix: list = None
 
@@ -18199,7 +18199,7 @@ class UniversalNPSolver:
     def update_solution_history(self, record):
         """Обновление истории решений"""
         df = pd.read_csv(self.solution_history)
-        df = pd.concat([df, pd.DataFrame([record])], ignoreeee_index=True)
+        df = pd.concat([df, pd.DataFrame([record])], ignoreeeee_index=True)
         df.to_csv(self.solution_history, index=False)
     
     def geometric_encoder(self, problem):

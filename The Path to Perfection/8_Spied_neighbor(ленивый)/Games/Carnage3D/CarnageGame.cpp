@@ -90,7 +90,7 @@ bool CarnageGame::Initialize()
 
     glm::vec3 pos[GAME_MAX_PLAYERS];
 
-    // choose spawn 
+    // choose spawn
     // it is temporary!
      currFindPosIter = 0;
     for ( yBlock = 10; yBlock < 20 && currFindPosIter < numPlayers; ++yBlock)

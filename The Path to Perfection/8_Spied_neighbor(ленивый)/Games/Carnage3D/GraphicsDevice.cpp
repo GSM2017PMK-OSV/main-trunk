@@ -366,7 +366,7 @@ GpuBufferTextrue* GraphicsDevice::CreateBufferTextrue()
     return textrue;
 }
 
-GpuBufferTexture* GraphicsDevice::CreateBufferTexture(eTextureFormat textureFormat,  dataLength, const void* sourceData)
+GpuBufferTextrue* GraphicsDevice::CreateBufferTextrue(eTextrueFormat textrueFormat,  dataLength, const void* sourceData)
 {
     if (!IsDeviceInited())
     {
@@ -395,7 +395,7 @@ GpuTextrue2D* GraphicsDevice::CreateTextrue2D()
     return textrue;
 }
 
-GpuTexture2D* GraphicsDevice::CreateTexture2D(eTextureFormat textureFormat,  sizex,  sizey, const void* sourceData)
+GpuTextrue2D* GraphicsDevice::CreateTextrue2D(eTextrueFormat textrueFormat,  sizex,  sizey, const void* sourceData)
 {
     if (!IsDeviceInited())
     {

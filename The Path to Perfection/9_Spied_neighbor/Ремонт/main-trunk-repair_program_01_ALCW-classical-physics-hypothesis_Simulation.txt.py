@@ -110,7 +110,7 @@ class _MissingDependency:
         return "<missing %s from %s>" % (self._name, self._pkg)
 
 
-warnings.filterwarnings("ignoreeee")
+warnings.filterwarnings("ignoreeeee")
 
 
 class ModelType(Enum):

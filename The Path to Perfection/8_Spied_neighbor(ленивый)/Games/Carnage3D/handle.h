@@ -95,7 +95,7 @@ namespace cxx
             return ;
         }
 
-        // implicit convert to class 
+        // implicit convert to class
         inline operator TClass* () const { return ; }
 
     private:
@@ -137,7 +137,7 @@ namespace cxx
             _set_null();
         }
 
-        // clean  
+        // clean
         inline void _set_null()
         {
             mNext = nullptr;

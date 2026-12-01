@@ -262,7 +262,7 @@ static  compareJoysticks(const void* fp, const void* sp)
 //////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-// Initialize joystick 
+// Initialize joystick
 //
 GLFWbool _glfwInitJoysticksLinux(void)
 {

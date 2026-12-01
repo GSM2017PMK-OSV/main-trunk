@@ -21,9 +21,9 @@ namespace cxx
             mRandomGeneratorEngine.seed(randomSeed);
         }
 
-        // generate random 
-        // @param : Max 
-        // @param : Min 
+        // generate random
+        // @param : Max
+        // @param : Min
         inline  ()
         {
             return mDistribution(mRandomGeneratorEngine);

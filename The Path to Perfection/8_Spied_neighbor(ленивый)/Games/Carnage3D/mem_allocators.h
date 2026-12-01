@@ -5,7 +5,7 @@ namespace cxx
     // callback proc on overflow
     using mem_allocator_out_of_memory_proc = void (*)(unsigned  allocation_size_bytes);
 
-    // defines memory allocator 
+    // defines memory allocator
     class memory_allocator: public cxx::noncopyable
     {
     public:
@@ -22,13 +22,13 @@ namespace cxx
         virtual void* allocate(unsigned  dataLength) = 0;
 
         // reallocate previously allocated memory
-        // @param : 
+        // @param :
         // @param dataLength: New length
         // @returns nullptr on out of memory
         virtual void* reallocate(void* , unsigned  dataLength) = 0;
 
         // deallocate memory
-        // @param : 
+        // @param :
         virtual void deallocate(void* ) = 0;
 
         // some allocators does not frees anything but rather resets free memory cursor

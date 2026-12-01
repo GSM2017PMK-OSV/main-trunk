@@ -147,7 +147,7 @@ namespace cxx
         inline * get_next_node() const { return mNext; }
         inline * get_prev_node() const { return mPrev; }
 
-        // get element 
+        // get element
         inline TClass* get_element() const { return mElement; }
 
         // remove this node from list
@@ -237,7 +237,7 @@ namespace cxx
             return mNode != other.mNode;
         }
 
-        // access to node element 
+        // access to node element
         inline <TClass>* operator -> () const
         {
             debug_assert(mNode);

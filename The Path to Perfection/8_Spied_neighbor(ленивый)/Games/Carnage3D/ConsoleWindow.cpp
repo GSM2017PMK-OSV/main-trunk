@@ -79,7 +79,7 @@ void ConsoleWindow::DoUI(Timespan deltaTime)
     ImGui::EndChild();
     ImGui::Separator();
 
-    auto TextEditCallbackStub = [](ImGuiInputTextCallbackData* data) -> 
+    auto TextEditCallbackStub = [](ImGuiInputTextCallbackData* data) ->
         {
             ConsoleWindow* this_ = (ConsoleWindow*) data->UserData;
             debug_assert(this_);

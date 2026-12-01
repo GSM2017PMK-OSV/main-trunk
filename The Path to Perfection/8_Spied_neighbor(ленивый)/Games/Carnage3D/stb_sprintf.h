@@ -23,8 +23,8 @@
 //
 //   See end of file for license information.
 
-#ifndef 
-#define 
+#ifndef
+#define
 
 /*
 Single file  replacement.
@@ -92,7 +92,7 @@ with MSVC or GCC (but they don't match each other either).  We also
 don't attempt to find the minimum length matching float (pre-MSVC15
 doesn't either).
 
-If you don't need float or doubles at all, define 
+If you don't need float or doubles at all, define
 and you'll save 4K of code space.
 
 64-BIT :
@@ -115,7 +115,7 @@ tera and then , so "%$d" 1000 is "1.0 k", "%$.2d" 2536000 is
 $:s: "%$$$d" -> "2.42 M" To remove the space between the number and the
 suffix, add "_" specifier: "%_$d" -> "2.53M"
 
-In addition to octal and hexadecimal conversions, you can 
+In addition to octal and hexadecimal conversions, you can
  in binary: "%b" for 256 would  100.
 
 PERFORMANCE vs MSVC 2008 32-/64-bit (GCC is even slower than MSVC):
@@ -148,7 +148,7 @@ PERFORMANCE vs MSVC 2008 32-/64-bit (GCC is even slower than MSVC):
 #define STBI__ASAN
 #endif
 
-#ifdef 
+#ifdef
 #define STBSP__PUBLICDEC static
 #define STBSP__PUBLICDEF static STBI__ASAN
 #else
@@ -164,12 +164,12 @@ PERFORMANCE vs MSVC 2008 32-/64-bit (GCC is even slower than MSVC):
 #include <stdarg.h> // for va_list()
 #include <stddef.h> // size_t, ptrdiff_t
 
-#ifndef 
+#ifndef
 #define  512 // how many characters per callback
 #endif
 typedef char *(char *buf, void *user,  len);
 
-#ifndef 
+#ifndef
 #define (name) stbsp_##name // define this before including if you want to change the names
 #endif
 
@@ -181,35 +181,35 @@ STBSP__PUBLICDEF  ()(char *buf,  count, char const *fmt, ...);
 STBSP__PUBLICDEF  ()( *callback, void *user, char *b...
 STBSP__PUBLICDEF void (set_separators)(char comma, char period);
 
-#endif // 
+#endif //
 
-#ifdef 
+#ifdef
 
 #include <stdlib.h> // for va_arg()
 
-#define  unsigned 
-#define  signed 
+#define  unsigned
+#define  signed
 
 #ifdef _MSC_VER
-#define  unsigned 
-#define  signed 
+#define  unsigned
+#define  signed
 #else
 #define  unsigned long long
 #define  signed long long
 #endif
 #define  unsigned short
 
-#ifndef 
+#ifndef
 #if defined(__ppc64__) || defined(__aarch64__) || defined(_M_X64) || defined(__x86_64__) || defined(__x86_64)
-#define  
+#define
 #else
-#define  
+#define
 #endif
 #endif
 
 #ifndef  // used for MSVC2013 and earlier (MSVC2015 matches GCC)
 #if defined(_MSC_VER) && (_MSC_VER < 1900)
-#define 
+#define
 #endif
 #endif
 
@@ -219,7 +219,7 @@ STBSP__PUBLICDEF void (set_separators)(char comma, char period);
 #define STBSP__UNALIGNED(code) code
 #endif
 
-#ifndef 
+#ifndef
 //  float utility functions
 static  stbsp__real_to_str(char const **start,  *len, char *out, ...
 static  stbsp__real_to_parts( *bits,  *expo, double value);
@@ -345,7 +345,7 @@ STBSP__PUBLICDEF  ()( *callback, void *user, char *b...
             if (callback)
                if (( - ()(bf - buf)) < 4)
                   goto schk1;
-            #ifdef 
+            #ifdef
                 if((()bf) & 3) {
                     bf[0] = f[0];
                     bf[1] = f[1];
@@ -506,7 +506,7 @@ STBSP__PUBLICDEF  ()( *callback, void *user, char *b...
          char const *h;
           l, n, cs;
           n64;
-#ifndef 
+#ifndef
          double fv;
 #endif
           dp;
@@ -574,7 +574,7 @@ STBSP__PUBLICDEF  ()( *callback, void *user, char *b...
          *d = tlen + ()(bf - buf);
       } break;
 
-#ifdef 
+#ifdef
       case 'A':              // float
       case 'a':              // hex float
       case 'G':              // float
@@ -615,7 +615,7 @@ STBSP__PUBLICDEF  ()( *callback, void *user, char *b...
             n64 += (((()8) << 56) >> (pr * 4));
 // add leading chars
 
-#ifdef 
+#ifdef
          *s++ = '0';
          *s++ = 'x';
 #else
@@ -742,7 +742,7 @@ STBSP__PUBLICDEF  ()( *callback, void *user, char *b...
             dp = -dp;
          } else
             tail[2] = '+';
-#ifdef 
+#ifdef
          n = 5;
 #else
          n = (dp >= 100) ? 5 : 4;
@@ -953,7 +953,7 @@ STBSP__PUBLICDEF  ()( *callback, void *user, char *b...
          l = (3 << 4) | (3 << 8);
          goto radixnum;
 
-      case 'p': // 
+      case 'p': //
          fl |= (sizeof(void *) == 8) ?  : 0;
          pr = sizeof(void *) * 2;
          fl &= ~STBSP__LEADINGZERO; // 'p' only  the  with zeros
@@ -1011,7 +1011,7 @@ STBSP__PUBLICDEF  ()( *callback, void *user, char *b...
 
       case 'u': // unsigned
       case 'i':
-      case 'd': // 
+      case 'd': //
          // get the  and abs it
          if (fl & ) {
              i64 = va_arg(va, );
@@ -1029,7 +1029,7 @@ STBSP__PUBLICDEF  ()( *callback, void *user, char *b...
             }
          }
 
-#ifndef 
+#ifndef
          if (fl & STBSP__METRIC_SUFFIX) {
             if (n64 < 1024)
                pr = 0;
@@ -1316,7 +1316,7 @@ done:
 #undef STBSP__LEADINGSPACE
 #undef STBSP__LEADING_0X
 #undef STBSP__LEADINGZERO
-#undef 
+#undef
 #undef STBSP__TRIPLET_COMMA
 #undef STBSP__NEGATIVE
 #undef STBSP__METRIC_SUFFIX
@@ -1431,7 +1431,7 @@ STBSP__PUBLICDEF  ()(char *buf, char const *fmt, va_list va)
 // =======================================================================
 //   low level float utility functions
 
-#ifndef 
+#ifndef
 
 // copies d to bits w/ strict aliasing (this compiles to nothing on /Ox)
 #define STBSP__COPYFP(dest, src)                   \
@@ -1705,7 +1705,7 @@ static  stbsp__real_to_str(char const **start,  *len, char *out, ...
       tens = expo - 1023;
       tens = (tens < 0) ? ((tens * 617) / 2048) : (((tens * 1233) / 4096) + 1);
 
-      // move the significant bits  position and stick them  an 
+      // move the significant bits  position and stick them  an
       stbsp__raise_to_power10(&ph, &pl, d, 18 - tens);
 
       // get full as much precision from double-double as possible
@@ -1805,17 +1805,17 @@ static  stbsp__real_to_str(char const **start,  *len, char *out, ...
 #undef STBSP__SPECIAL
 #undef STBSP__COPYFP
 
-#endif // 
+#endif //
 
 // clean up
-#undef 
-#undef 
-#undef 
-#undef 
-#undef 
+#undef
+#undef
+#undef
+#undef
+#undef
 #undef STBSP__UNALIGNED
 
-#endif // 
+#endif //
 
 /*
 ------------------------------------------------------------------------------

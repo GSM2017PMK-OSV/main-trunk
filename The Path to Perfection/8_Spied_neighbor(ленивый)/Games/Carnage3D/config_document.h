@@ -1,6 +1,6 @@
 #pragma once
 
-// 
+//
 struct cJSON;
 
 namespace cxx

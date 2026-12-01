@@ -25,7 +25,7 @@
 //========================================================================
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED < 101400
- #define  
+ #define
  #define NSOpenGLContextParameterSurfaceOpacity NSOpenGLCPSurfaceOpacity
 #endif
 

@@ -170,7 +170,7 @@ class TopologicalCausality:
         return inverse_projection * self.universal_constants["entropy_gradient"]
 
     def (
-        self, current_state: np.ndarray, : np.ndarray, external_influence: np.ndarray, time: 
+        self, current_state: np.ndarray, : np.ndarray, external_influence: np.ndarray, time:
     ) -> np.ndarray:
 
         def causality_equation(t, y):

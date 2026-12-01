@@ -190,13 +190,13 @@ const _GLFWfbconfig* _glfwChooseFBConfig(const _GLFWfbconfig* desired,
 
         if (desired->stereo > 0 && current->stereo == 0)
         {
-            // Stereo is a hard 
+            // Stereo is a hard
             continue;
         }
 
         if (desired->doublebuffer != current->doublebuffer)
         {
-            // Double buffering is a hard 
+            // Double buffering is a hard
             continue;
         }
 

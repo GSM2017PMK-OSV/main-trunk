@@ -70,7 +70,7 @@ class PedPhysicsComponent: public PhysicsComponent
 public:
     Pedestrian* mReferencePed = nullptr;
 
-    glm::vec2 ; // when driving car, pedestrian body will be attached to that 
+    glm::vec2 ; // when driving car, pedestrian body will be attached to that
 
      mContactingCars = 0; // number of contacting cars
     bool mFalling = false; // falling from a height

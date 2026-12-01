@@ -18,7 +18,7 @@
 
    QUICK NOTES:
       Primarily of  to game developers and other people who can
-          avoid problematic images and only need the trivial 
+          avoid problematic images and only need the trivial
 
       JPEG baseline & progressive (12 bpc/arithmetic not supported, same as stock IJG lib)
       PNG 1/2/4/8/16-bit-per-channel
@@ -126,7 +126,7 @@ RECENT REVISION HISTORY:
 //     *channels_in_file  -- outputs # of image components in image file
 //     desired_channels   -- if non-zero, # of image components requested in result
 //
-// The return value from an image loader is an 'unsigned char *' which 
+// The return value from an image loader is an 'unsigned char *' which
 // to the pixel data, or NULL on an allocation failure or if the image is
 // corrupt or invalid. The pixel data consists of *y scanlines of *x pixels,
 // with each pixel consisting of N  8-bit components; the first
@@ -139,7 +139,7 @@ RECENT REVISION HISTORY:
 // get RGBA output, but you can check *channels_in_file to see if it's trivially
 // opaque because e.g. there were only 3 channels in the source image.
 //
-// An output image with N components has the following components 
+// An output image with N components has the following components
 // in this order in each pixel:
 //
 //     N=#comp     components
@@ -164,7 +164,7 @@ RECENT REVISION HISTORY:
 // stb libraries are designed with the following priorities:
 //
 //    1. easy to use
-//    2. easy to 
+//    2. easy to
 //    3. good performance
 //
 // Sometimes I let "good performance" creep up in priority over "easy to ",
@@ -348,7 +348,7 @@ typedef struct
 
 ////////////////////////////////////
 //
-// 8-bits-per-channel 
+// 8-bits-per-channel
 //
 
 STBIDEF stbi_uc *stbi_load_from_memory   (stbi_uc           const *buffer,  len   ,  *x,  *...
@@ -362,7 +362,7 @@ STBIDEF stbi_uc *stbi_load_from_file  (FILE *f,  *x,  *y,  *channels_in_file,  d
 
 ////////////////////////////////////
 //
-// 16-bits-per-channel 
+// 16-bits-per-channel
 //
 
 STBIDEF stbi_us *stbi_load_16_from_memory   (stbi_uc const *buffer,  len,  *x,  *y,  *ch...
@@ -375,7 +375,7 @@ STBIDEF stbi_us *stbi_load_from_file_16(FILE *f,  *x,  *y,  *channels_in_file,  
 
 ////////////////////////////////////
 //
-// float-per-channel 
+// float-per-channel
 //
 #ifndef STBI_NO_LINEAR
    STBIDEF float *stbi_loadf_from_memory     (stbi_uc const *buffer,  len,  *x,  *y,  *c...
@@ -2385,8 +2385,8 @@ static void stbi__idct_simd(stbi_uc *out,  out_stride, short data[64])
 #undef dct_wadd
 #undef dct_wsub
 #undef dct_bfly32o
-#undef 
-#undef 
+#undef
+#undef
 #undef dct_pass
 }
 
@@ -2653,7 +2653,7 @@ static  stbi__parse_entropy_coded_data(stbi__jpeg *z)
                 ha = z->img_comp[n].ha;
                if (!stbi__jpeg_decode_block(z, data, z->huff_dc+z->img_comp[n].hd, z->huff_ac+ha, z-...
                z->idct_block_kernel(z->img_comp[n].data+z->img_comp[n].w2*j*8+i*8, z->img_comp[n].w2, data);
-               // every data block is an MCU, so countdown the restart 
+               // every data block is an MCU, so countdown the restart
                if (--z->todo <= 0) {
                   if (z->code_bits < 24) stbi__grow_buffer_unsafe(z);
                   // if it's NOT a restart, then just bail, so we get corrupt data
@@ -2664,7 +2664,7 @@ static  stbi__parse_entropy_coded_data(stbi__jpeg *z)
             }
          }
          return 1;
-      } else { // 
+      } else { //
           i,j,k,x,y;
          STBI_SIMD_ALIGN(short, data[64]);
          for (j=0; j < z->img_mcu_y; ++j) {
@@ -2685,7 +2685,7 @@ static  stbi__parse_entropy_coded_data(stbi__jpeg *z)
                   }
                }
                // after all  components, that's an  MCU,
-               // so now count down the restart 
+               // so now count down the restart
                if (--z->todo <= 0) {
                   if (z->code_bits < 24) stbi__grow_buffer_unsafe(z);
                   if (!STBI__RESTART(z->marker)) return 1;
@@ -2716,7 +2716,7 @@ static  stbi__parse_entropy_coded_data(stbi__jpeg *z)
                   if (!stbi__jpeg_decode_block_prog_ac(z, data, &z->huff_ac[ha], z->fast_ac[ha]))
                      return 0;
                }
-               // every data block is an MCU, so countdown the restart 
+               // every data block is an MCU, so countdown the restart
                if (--z->todo <= 0) {
                   if (z->code_bits < 24) stbi__grow_buffer_unsafe(z);
                   if (!STBI__RESTART(z->marker)) return 1;
@@ -2725,7 +2725,7 @@ static  stbi__parse_entropy_coded_data(stbi__jpeg *z)
             }
          }
          return 1;
-      } else { // 
+      } else { //
           i,j,k,x,y;
          for (j=0; j < z->img_mcu_y; ++j) {
             for (i=0; i < z->img_mcu_x; ++i) {
@@ -2745,7 +2745,7 @@ static  stbi__parse_entropy_coded_data(stbi__jpeg *z)
                   }
                }
                // after all  components, that's an  MCU,
-               // so now count down the restart 
+               // so now count down the restart
                if (--z->todo <= 0) {
                   if (z->code_bits < 24) stbi__grow_buffer_unsafe(z);
                   if (!STBI__RESTART(z->marker)) return 1;
@@ -2791,7 +2791,7 @@ static  stbi__process_marker(stbi__jpeg *z,  m)
       case STBI__MARKER_none: // no marker found
          return stbi__err("expected marker","Corrupt JPEG");
 
-      case 0xDD: // DRI - specify restart 
+      case 0xDD: // DRI - specify restart
          if (stbi__get16be(z->s) != 4) return stbi__err("bad DRI len","Corrupt JPEG");
          z-> = stbi__get16be(z->s);
          return 1;
@@ -3138,7 +3138,7 @@ static stbi_uc*  stbi__resample_row_h_2(stbi_uc *out, stbi_uc *in_near, stbi_uc 
    stbi_uc *input = in_near;
 
    if (w == 1) {
-      // if only one sample, can't do any 
+      // if only one sample, can't do any
       out[0] = out[1] = input[0];
       return out;
    }
@@ -3273,7 +3273,7 @@ static stbi_uc *stbi__resample_row_hv_2_simd(stbi_uc *out, stbi_uc *in_near, stb
        even = vaddq_s16(curs, prvd);
        odd  = vaddq_s16(curs, nxtd);
 
-      // undo scaling and round, then store with even/odd phases 
+      // undo scaling and round, then store with even/odd phases
        o;
       o.val[0] = vqrshrun_n_s16(even, 4);
       o.val[1] = vqrshrun_n_s16(odd,  4);
@@ -3313,7 +3313,7 @@ static stbi_uc *stbi__resample_row_generic(stbi_uc *out, stbi_uc *in_near, stbi_
    return out;
 }
 
-// this is a reduced-precision calculation of YCbCr-to-RGB 
+// this is a reduced-precision calculation of YCbCr-to-RGB
 // to make sure the code produces the same results in both SIMD and scalar
 #define stbi__float2fixed(x)  ((() ((x) * 4096.0f + 0.5f)) << 8)
 static void stbi__YCbCr_to_RGB_row(stbi_uc *out, const stbi_uc *y, const stbi_uc *pcb, const stbi_uc *pcr,  count,  step)
@@ -3627,7 +3627,7 @@ static stbi_uc *load_jpeg_image(stbi__jpeg *z,  *out_x,  *out_y,  *comp,  req_co
                      out[2] = stbi__blinn_8x8(255 - out[2], m);
                      out += n;
                   }
-               } else { // YCbCr + alpha?  Ignoreeeeeeeeeeee the fourth channel for now
+               } else { // YCbCr + alpha?  Ignoreeeeeeeeeeeee the fourth channel for now
                   z->YCbCr_to_RGB_kernel(out, y, coutput[1], coutput[2], z->s->img_x, n);
                }
             } else
@@ -4292,7 +4292,7 @@ static  stbi__create_png_image_raw(stbi__png *a, stbi_uc *raw,  raw_len,  out_n,
     width = x;
 
    STBI_ASSERT(out_n == s->img_n || out_n == s->img_n+1);
-   a->out = (stbi_uc *) stbi__malloc_mad3(x, y, output_bytes, 0); // extra bytes to write off the end 
+   a->out = (stbi_uc *) stbi__malloc_mad3(x, y, output_bytes, 0); // extra bytes to write off the end
    if (!a->out) return stbi__err("outofmem", "Out of memory");
 
    img_width_bytes = (((img_n * x * depth) + 7) >> 3);
@@ -5040,7 +5040,7 @@ static void *stbi__bmp_parse_header(stbi__context *s, stbi__bmp_data *info)
                info->mr = stbi__get32le(s);
                info->mg = stbi__get32le(s);
                info->mb = stbi__get32le(s);
-               // not documented, but generated by photoshop and handled by 
+               // not documented, but generated by photoshop and handled by
                if (info->mr == info->mg && info->mg == info->mb) {
                   // ?!?!?
                   return stbi__errpuc("bad BMP", "bad BMP");
@@ -5060,7 +5060,7 @@ static void *stbi__bmp_parse_header(stbi__context *s, stbi__bmp_data *info)
          for (i=0; i < 12; ++i)
             stbi__get32le(s); // discard color space parameters
          if (hsz == 124) {
-            stbi__get32le(s); // discard rendering 
+            stbi__get32le(s); // discard rendering
             stbi__get32le(s); // discard offset of profile data
             stbi__get32le(s); // discard size of profile data
             stbi__get32le(s); // discard reserved
@@ -5292,7 +5292,7 @@ static  stbi__tga_info(stbi__context *s,  *x,  *y,  *comp)
         return 0;   // test height
     }
     tga_bits_per_pixel = stbi__get8(s); // bits per pixel
-    stbi__get8(s); // ignoreeeeeeeeeeee alpha bits
+    stbi__get8(s); // ignoreeeeeeeeeeeee alpha bits
     if (tga_colormap_bpp != 0) {
         if((tga_bits_per_pixel != 8) && (tga_bits_per_pixel != 16)) {
             // when using a colormap, tga_bits_per_pixel is the size of the indexes
@@ -7040,7 +7040,7 @@ STBIDEF  stbi_info_from_callbacks(stbi_io_callbacks const *c, void *user,  *x,  
       1.39  (2014-06-15)
               fix to TGA optimization when req_comp != number of components in TGA;
               fix to GIF loading because BMP wasn't rewinding (whoops, no GIFs in my test suite)
-              add support for BMP version 5 (more ignoreeeeeeeeeeeed fields)
+              add support for BMP version 5 (more ignoreeeeeeeeeeeeed fields)
       1.38  (2014-06-06)
               suppress MSVC warnings on  casts truncating values
               fix accidental rename of 'skip' field of I/O

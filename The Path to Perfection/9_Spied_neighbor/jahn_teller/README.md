@@ -63,6 +63,6 @@ transparent and machine-checkable.
 
 - `jahn_teller/core.py` — representation algebra and JT criterion
 - `jahn_teller/groups.py` — character tables for common  groups
-- `jahn_teller/cli.py` — command-line 
+- `jahn_teller/cli.py` — command-line
 - `tests/` — unit tests
 - `examples/` — runnable demonstrations

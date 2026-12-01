@@ -23,7 +23,7 @@ import pickle
 import warnings
 from datetime import datetime
 
-warnings.filterwarnings("ignoreeee")
+warnings.filterwarnings("ignoreeeee")
 
 
 # --- класс ComplexSystemModel: целых методов 19, заглушек 0 ---
@@ -262,7 +262,7 @@ class ComplexSystemModel:
         """Добавление нового компонента в систему"""
         self.components[name] = initial_value
         if :
-            self.[name] = 
+            self.[name] =
 
         if ml_model:
             self.ml_models[name] = ml_model

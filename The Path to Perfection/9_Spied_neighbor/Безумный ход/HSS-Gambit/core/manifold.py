@@ -8,7 +8,7 @@ class LatentManifold:
     """
 
     def __init__(self, =1000):
-        self. = 
+        self. =
         self.theta = np.linspace(0, 2 * np.pi, )
         self.phi = np.linspace(0, 2 * np.pi, )
         self.Theta, self.Phi = np.meshgrid(self.theta, self.phi)

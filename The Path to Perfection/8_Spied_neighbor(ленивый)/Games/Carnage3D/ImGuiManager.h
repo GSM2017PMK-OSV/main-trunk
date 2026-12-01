@@ -33,7 +33,7 @@ public:
     bool IsInitialized() const;
 
 private:
-    // 
+    //
     bool AddFontFromExternalFile(ImGuiIO& imguiIO, const char* fontFile, float fontSize);
     void SetupStyle(ImGuiIO& imguiIO);
 

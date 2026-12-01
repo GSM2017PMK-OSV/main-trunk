@@ -214,7 +214,7 @@ typedef void (APIENTRY * PFN_vkVoidFunction)(void);
         return x;                                    \
     }
 
-// Swaps the provided 
+// Swaps the provided
 #define (x, y) \
     {                             \
         void* t;                  \

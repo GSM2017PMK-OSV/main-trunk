@@ -18,7 +18,7 @@
 //        crashproof on bad data
 //        ? (no longer patented)
 //        cleartype-style AA?
-//        optimize: use simple memory allocator for 
+//        optimize: use simple memory allocator for
 //        optimize: build edge-list directly from curves
 //        optimize: rasterize directly from curves?
 //
@@ -136,7 +136,7 @@
 //
 //   Some important concepts to understand to use this library:
 //
-//      
+//
 //         Characters are defined by unicode , e.g. 65 is
 //         uppercase A, 231 is lowercase c with a cedilla, 0x7e30 is
 //         the hiragana for "ma"
@@ -153,7 +153,7 @@
 //         bottom of uppercase characters. Characters extend both above
 //         and below the baseline.
 //
-//      Current 
+//      Current
 //         As you draw text to the screen, you keep track of a "current "
 //         which is the origin of each character. The current 's vertical
 //         position is the baseline. Even "baked fonts" use this model.
@@ -162,7 +162,7 @@
 //         The vertical qualities of the font, used to vertically position
 //         and space the characters. See docs for stbtt_GetFontVMetrics.
 //
-//      Font Size in Pixels or 
+//      Font Size in Pixels or
 //         The preferred  for specifying font sizes in stb_truetype
 //         is to specify how tall the font's vertical extent should be in pixels.
 //         If that sounds good enough, skip the next paragraph.
@@ -178,7 +178,7 @@
 //         be 1.333 pixels. Additionally, the TrueType font data provides
 //         an explicit scale factor to scale a given font's glyphs to ,
 //         but the author has observed that this scale factor is often wrong
-//         for non-commercial fonts, thus making fonts scaled in 
+//         for non-commercial fonts, thus making fonts scaled in
 //         according to the TrueType spec incoherently sized in practice.
 //
 // DETAILED USAGE:
@@ -291,11 +291,11 @@ void my_stbtt_initfont(void)
 {
    fread(ttf_buffer, 1, 1<<20, fopen("c:/windows/fonts/times.ttf", "rb"));
    stbtt_BakeFontBitmap(ttf_buffer,0, 32.0, temp_bitmap,512,512, 32,96, cdata); // no guarantee this fits!
-   // can free ttf_buffer at this 
+   // can free ttf_buffer at this
    glGenTextrues(1, &ftex);
    glBindTextrue(GL_TEXTURE_2D, ftex);
    glTexImage2D(GL_TEXTURE_2D, 0, GL_ALPHA, 512,512, 0, GL_ALPHA, GL_UNSIGNED_BYTE, temp_bitmap);
-   // can free temp_bitmap at this 
+   // can free temp_bitmap at this
    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 }
 
@@ -425,7 +425,7 @@ unsigned char screen[20][79];
 
 #ifdef STB_TRUETYPE_IMPLEMENTATION
    // #define your own (u)/16/32 before including to override this
-   #ifndef 
+   #ifndef
    typedef unsigned char   ;
    typedef signed   char   ;
    typedef unsigned short  ;
@@ -493,7 +493,7 @@ unsigned char screen[20][79];
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 ////
-////   
+////
 ////
 ////
 
@@ -620,11 +620,11 @@ STBTT_DEF   stbtt_PackFontRange(stbtt_pack_context *spc, const unsigned char *fo
 typedef struct
 {
    float font_size;
-    ;  // if non-zero, then the chars are continuous, and this is the first 
-    *;       // if non-zero, then this is an array of unicode 
+    ;  // if non-zero, then the chars are continuous, and this is the first
+    *;       // if non-zero, then this is an array of unicode
     num_chars;
    stbtt_packedchar *chardata_for_range; // output
-   unsigned char h_oversample, v_oversample; // don't set these, they're used 
+   unsigned char h_oversample, v_oversample; // don't set these, they're used
 } stbtt_pack_range;
 
 STBTT_DEF   stbtt_PackFontRanges(stbtt_pack_context *spc, const unsigned char *fontdata,  font...
@@ -911,7 +911,7 @@ typedef struct
 } stbtt__bitmap;
 
 // rasterize a shape with quadratic beziers  a bitmap
-STBTT_DEF void stbtt_Rasterize(stbtt__bitmap *result,        // 1-channel bitmap to draw 
+STBTT_DEF void stbtt_Rasterize(stbtt__bitmap *result,        // 1-channel bitmap to draw
                                float flatness_in_pixels,     // allowable error of curve in pixels
                                stbtt_vertex *vertices,       // array of vertices defining shape
                                 num_verts,                // number of vertices in above array
@@ -1744,7 +1744,7 @@ static  stbtt__GetGlyphShapeTT(const stbtt_fontinfo *info,  glyph_index, stbtt_v
                   sx = (x + () vertices[off+i+1].x) >> 1;
                   sy = (y + () vertices[off+i+1].y) >> 1;
                } else {
-                  // otherwise just use the next  as our start 
+                  // otherwise just use the next  as our start
                   sx = () vertices[off+i+1].x;
                   sy = () vertices[off+i+1].y;
                   ++i; // we're using  i+1 as the starting , so skip it
@@ -1759,7 +1759,7 @@ static  stbtt__GetGlyphShapeTT(const stbtt_fontinfo *info,  glyph_index, stbtt_v
             ++j;
          } else {
             if (!(flags & 1)) { // if it's a curve
-               if (was_off) // two off-curve control  in a row means  an on-curve 
+               if (was_off) // two off-curve control  in a row means  an on-curve
                   stbtt_setvertex(&vertices[num_vertices++], STBTT_vcurve, (cx+x)>>1, (cy+y)>>1, cx, cy);
                cx = x;
                cy = y;
@@ -1799,7 +1799,7 @@ static  stbtt__GetGlyphShapeTT(const stbtt_fontinfo *info,  glyph_index, stbtt_v
             }
          }
          else {
-            // @TODO handle matching 
+            // @TODO handle matching
             STBTT_assert(0);
          }
          if (flags & (1<<3)) { // WE_HAVE_A_SCALE
@@ -1985,15 +1985,15 @@ static  stbtt__run_charstring(const stbtt_fontinfo *info,  glyph_index, stbtt__c
 
 #define STBTT__CSERR(s) (0)
 
-   // this currently ignoreeeeeeeeeeees the initial width value, which isn't needed if we have hmtx
+   // this currently ignoreeeeeeeeeeeees the initial width value, which isn't needed if we have hmtx
    b = stbtt__cff_index_get(info->charstrings, glyph_index);
    while (b.cursor < b.size) {
       i = 0;
       clear_stack = 1;
       b0 = stbtt__buf_get8(&b);
       switch (b0) {
-      // @TODO implement 
-      case 0x13: // 
+      // @TODO implement
+      case 0x13: //
       case 0x14: // cntrmask
          if (in_header)
             maskbits += (sp / 2); // implicit "vstem"
@@ -2134,7 +2134,7 @@ static  stbtt__run_charstring(const stbtt_fontinfo *info,  glyph_index, stbtt__c
          float dx, dy;
           b1 = stbtt__buf_get8(&b);
          switch (b1) {
-         // @TODO These "flex" implementations ignoreeeeeeeeeeee the flex-depth and resolution,
+         // @TODO These "flex" implementations ignoreeeeeeeeeeeee the flex-depth and resolution,
          // and always draw beziers.
          case 0x22: // hflex
             if (sp < 7) return STBTT__CSERR("hflex stack");
@@ -2794,7 +2794,7 @@ static void stbtt__fill_active_edges(unsigned char *scanline,  len, stbtt__activ
 
    while (e) {
       if (w == 0) {
-         // if we're currently at zero, we need to record the edge start 
+         // if we're currently at zero, we need to record the edge start
          x0 = e->x; w += e->direction;
       } else {
           x1 = e->x; w += e->direction;
@@ -2892,7 +2892,7 @@ static void stbtt__rasterize_sorted_edges(stbtt__bitmap *result, stbtt__edge *e,
             if (e->y1 > scan_y) {
                stbtt__active_edge *z = stbtt__new_active(&hh, e, off_x, scan_y, userdata);
                if (z != NULL) {
-                  // find insertion 
+                  // find insertion
                   if (active == NULL)
                      active = z;
                   else if (z->x < active->x) {
@@ -3079,7 +3079,7 @@ static void stbtt__fill_active_edges_new(float *scanline, float *scanline_fill, 
             for (x=0; x < len; ++x) {
                // cases:
                //
-               // there can be up to two  with the pixel. any 
+               // there can be up to two  with the pixel. any
                // with left or right edges can be handled by splitting  two (or three)
                // regions.  with top & bottom do not necessitate case-wise logic.
                //
@@ -3087,7 +3087,7 @@ static void stbtt__fill_active_edges_new(float *scanline, float *scanline_fill, 
                // then used some simple logic to produce up to three segments in sorted order
                // from top-to-bottom. however, this had a problem: if an x edge was epsilon
                // across the x border, then the corresponding y position might not be distinct
-               // from the other y segment, and it might ignoreeeeeeeeeeeed as an empty segment. to avoid
+               // from the other y segment, and it might ignoreeeeeeeeeeeeed as an empty segment. to avoid
                // that, we need to explicitly produce segments based on x positions.
 
                // rename variables to clearly-defined pairs
@@ -3394,7 +3394,7 @@ static void ( *,  n, float x, float y)
 // tessellate until threshold p is happy... @TODO warped to compensate for non-linear stretching
 static  stbtt__tesselate_curve( *,  *, float x0, float y0, float x...
 {
-   // 
+   //
    float mx = (x0 + 2*x1 + x2)/4;
    float my = (y0 + 2*y1 + y2)/4;
    // versus directly drawn line
@@ -4541,7 +4541,7 @@ STBTT_DEF unsigned char * stbtt_GetGlyphSDF(const stbtt_fontinfo *info, float sc
                            }
                         }
                      } else {
-                        float b = 3*(ax*bx + ay*by) * a_inv; // could precompute this as it doesn't depend on sample 
+                        float b = 3*(ax*bx + ay*by) * a_inv; // could precompute this as it doesn't depend on sample
                         float c = (2*(ax*ax + ay*ay) + (mx*bx+my*by)) * a_inv;
                         float d = (mx*ax+my*ay) * a_inv;
                         num = stbtt__solve_cubic(b, c, d, res);
@@ -4735,7 +4735,7 @@ static  stbtt__matches( *fc,  offset,  *name,  flags)
    if (!nm) return 0;
 
    if (flags) {
-      // if we checked the macStyle flags, then just check the family and ignoreeeeeeeeeeee the subfamily
+      // if we checked the macStyle flags, then just check the family and ignoreeeeeeeeeeeee the subfamily
       if (stbtt__matchpair(fc, nm, name, nlen, 16, -1))  return 1;
       if (stbtt__matchpair(fc, nm, name, nlen,  1, -1))  return 1;
       if (stbtt__matchpair(fc, nm, name, nlen,  3, -1))  return 1;
@@ -4761,7 +4761,7 @@ static  (unsigned char *font_collection, char *name_utf8,  flags)
 
 #if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic push
-#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wcast-qual"
+#pragma GCC diagnostic ignoreeeeeeeeeeeeed "-Wcast-qual"
 #endif
 
 STBTT_DEF  stbtt_BakeFontBitmap(const unsigned char *data,  offset,

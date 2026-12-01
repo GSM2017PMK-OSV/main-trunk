@@ -23,6 +23,6 @@ public:
 
 private:
     GameMapHelpers();
-    // 
+    //
     static void PutBlockFace(GameMapManager& city, MapMeshData& meshData,  x,  y,  z, eBloc...
 };

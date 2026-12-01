@@ -29,20 +29,20 @@ public:
     BlockStyle* GetBlock( coordx,  coordy,  layer) const;
     BlockStyle* GetBlockClamp( coordx,  coordy,  layer) const;
 
-    // get real height at specified map 
+    // get real height at specified map
     // @param position: Current position on map
     float GetHeightAtPosition(const glm::vec3& position) const;
 
-    // get  with solid blocks on specific map layer, ignoreeeeeeeeeeees slopes
+    // get  with solid blocks on specific map layer, ignoreeeeeeeeeeeees slopes
     // @param origin: Start position
     // @param destination: End position
     // @param height: Z coord which is map layer
-    // @param :  
+    // @param :
     // @returns true if  detected or false otherwise
     bool TraceSegment2D(const glm::vec2& origin, const glm::vec2& destination, float height, glm::vec2& );
 
 private:
-    // Reading map data 
+    // Reading map data
     // @param file: Source stream
     bool ReadCompressedMapData(std::ifstream& file,  columnLength,  blockLength);
     bool ReadStartupObjects(std::ifstream& file,  dataSize);

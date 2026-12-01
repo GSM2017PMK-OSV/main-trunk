@@ -6,7 +6,7 @@ always the identity class.
 
 from typing import Callable, Dict
 
-from .core import CharacterRow, Irrep, 
+from .core import CharacterRow, Irrep,
 
 
 def _rows(pairs):

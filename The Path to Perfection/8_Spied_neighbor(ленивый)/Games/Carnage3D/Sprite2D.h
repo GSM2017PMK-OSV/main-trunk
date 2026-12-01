@@ -16,7 +16,7 @@ public:
     }
 
     // compute corners of the sprite
-    // @param : Output 
+    // @param : Output
     void GetCorners(glm::vec2 [4]) const;
 
     // clear sprite data

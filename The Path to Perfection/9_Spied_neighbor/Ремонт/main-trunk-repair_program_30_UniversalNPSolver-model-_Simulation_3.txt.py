@@ -62,7 +62,7 @@ def create_animation():
         ._offsets3d = ([], [], [])
         ._offsets3d = ([], [], [])
         ._offsets3d = ([], [], [])
-        return line, , , 
+        return line, , ,
 
     # Функция анимации
     def animate(i):
@@ -89,7 +89,7 @@ def create_animation():
             np_z = [z[idx] for idx in np_indices]
             ._offsets3d = (np_x, np_y, np_z)
 
-        return line, , , 
+        return line, , ,
 
     # Создаем анимацию
     anim = FuncAnimation(fig, animate, init_func=init, frames=len(x), =20, blit=True)

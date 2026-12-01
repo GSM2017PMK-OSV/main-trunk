@@ -324,7 +324,7 @@ bool StyleData::GetBlockTextrue(eBlockType blockType,  blockIndex, PixelsArray* 
 
     const  blockLinearIndex = GetBlockTextrueLinearIndex(blockType, blockIndex);
 
-    // check destination 
+    // check destination
     if (destPositionX < 0 || destPositionY < 0)
     {
         debug_assert(false);

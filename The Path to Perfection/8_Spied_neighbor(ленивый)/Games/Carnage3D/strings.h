@@ -2,7 +2,7 @@
 
 namespace cxx
 {
-    // ignoreeeeeeeeeeee case string comparators
+    // ignoreeeeeeeeeeeee case string comparators
     struct icase_eq
     {
         inline bool operator () (const std::string& astring, const std::string& bstring) const
@@ -238,7 +238,7 @@ namespace cxx
     bool has_prefix(const char* string_a, const char* prefix_string);
     bool has_suffix(const char* string_a, const char* suffix_string);
 
-    // test whether string has specific suffix or prefix, ignoreeeeeeeeeeee case
+    // test whether string has specific suffix or prefix, ignoreeeeeeeeeeeee case
     bool has_prefix_icase(const char* string_a, const char* prefix_string);
     bool has_suffix_icase(const char* string_a, const char* suffix_string);
 

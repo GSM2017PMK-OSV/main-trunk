@@ -34,7 +34,7 @@ Index of this file:
 #endif
 #include ".h"
 
-#include <stdio.h>      // , sscanf, 
+#include <stdio.h>      // , sscanf,
 #if !defined(alloca)
 #if defined(__GLIBC__) || defined(__sun) || defined(__CYGWIN__) || defined(__APPLE__) || defined(__SWITCH__)
 #include <alloca.h>     // alloca (glibc uses <alloca.h>. Note that Cygwin may have _WIN32 defined, so the order matters here)
@@ -57,12 +57,12 @@ Index of this file:
 
 // Clang/GCC warnings with -Weverything
 #if defined(__clang__)
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wold-style-cast"         // warning : use of old-style cast      ...
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wglobal-constructors"    // warning : declaration requires a glob...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wold-style-cast"         // warning : use of old-style cast      ...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wglobal-constructors"    // warning : declaration requires a glob...
 #pragma clang diagnostic ignored "-Wsign-conversion"        // warning : implicit conversion changes signedness             //
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wcomma")
 #pragma clang diagnostic ignored "-Wcomma"                  // warning : possible misuse of comma operator here             //
@@ -71,15 +71,15 @@ Index of this file:
 #pragma clang diagnostic ignored "-Wreserved-id-macro"      // warning : macro name is a reserved identifier                //
 #endif
 #if __has_warning("-Wdouble-promotion")
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wdouble-promotion"       // warning: implicit conversion from 'fl...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wdouble-promotion"       // warning: implicit conversion from 'fl...
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic ignored "-Wpragmas"                  // warning: unknown option after '#pragma GCC diagnostic' kind
-#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wunused-function"          // warning: 'xxxx' defined but not used
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wdouble-promotion"         // warning: implicit conversion from 'fl...
+#pragma GCC diagnostic ignoreeeeeeeeeeeeed "-Wunused-function"          // warning: 'xxxx' defined but not used
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wdouble-promotion"         // warning: implicit conversion from 'fl...
 #pragma GCC diagnostic ignored "-Wconversion"               // warning: conversion to 'xxxx' from 'xxxx' may alter its value
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wstack-protector"          // warning: stack protector not protecti...
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wstack-protector"          // warning: stack protector not protecti...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
 #endif
 
 //-------------------------------------------------------------------------
@@ -105,16 +105,16 @@ namespace IMGUI_STB_NAMESPACE
 
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wunused-function"
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wmissing-prototypes"
-#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wimplicit-fallthrough"
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wcast-qual"              // warning : cast from 'const xxxx *' to...
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wunused-function"
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wmissing-prototypes"
+#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wimplicit-fallthrough"
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wcast-qual"              // warning : cast from 'const xxxx *' to...
 #endif
 
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wtype-limits"              // warning: comparison is always true du...
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wcast-qual"                // warning: cast from type 'const xxxx *...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wtype-limits"              // warning: comparison is always true du...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wcast-qual"                // warning: cast from type 'const xxxx *...
 #endif
 
 #ifndef STB_RECT_PACK_IMPLEMENTATION                        // in case the user already have an impl...
@@ -1809,7 +1809,7 @@ struct ImFontBuildSrcData
     stbtt_packedchar*   PackedChars;        // Output glyphs
     const ImWchar*      SrcRanges;          // Ranges as requested by user (user is allowed to reque...
                      DstIndex;           // Index  atlas->Fonts[] and dst_tmp_array[]
-                     GlyphsHighest;      // Highest requested 
+                     GlyphsHighest;      // Highest requested
                      GlyphsCount;        // Glyph count (excluding missing glyphs and glyphs alre...
     ImBoolVector        GlyphsSet;          // Glyph bit map (random access, 1-bit per . This will be a maximum of 8KB)
     ImVector<>       GlyphsList;         // Glyph  list (flattened version of GlyphsMap)
@@ -1879,7 +1879,7 @@ bool    ImFontAtlasBuildWithStbTruetype(ImFontAtlas* atlas)
         if (!stbtt_InitFont(&src_tmp.FontInfo, (unsigned char*)cfg.FontData, font_offset))
             return false;
 
-        // Measure highest 
+        // Measure highest
         ImFontBuildDstData& dst_tmp = dst_tmp_array[src_tmp.DstIndex];
         src_tmp.SrcRanges = cfg.GlyphRanges ? cfg.GlyphRanges : atlas->GetGlyphRangesDefault();
         for (const ImWchar* src_range = src_tmp.SrcRanges; src_range[0] && src_range[1]; src_range += 2)
@@ -2693,7 +2693,7 @@ const char* ImFont::CalcWordWrapPositionA(float scale, const char* text, const c
             inside_word = !(c == '' || c == ',' || c == ';' || c == '!' || c == '?' || c == '\"');
         }
 
-        // We ignoreeeeeeeeeeee blank width at the end of the line (they can be skipped)
+        // We ignoreeeeeeeeeeeee blank width at the end of the line (they can be skipped)
         if (line_width + word_width > wrap_width)
         {
             // Words that cannot possibly fit within an entire line will be cut anywhere.

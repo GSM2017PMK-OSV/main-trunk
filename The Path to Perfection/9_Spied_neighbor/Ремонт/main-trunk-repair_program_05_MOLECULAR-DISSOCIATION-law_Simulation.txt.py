@@ -457,7 +457,7 @@ class MolecularDissociationSystem:
             parameters TEXT,
             metrics TEXT,
             timestamp DATETIME,
-            is_active 
+            is_active
         )
         """)
 

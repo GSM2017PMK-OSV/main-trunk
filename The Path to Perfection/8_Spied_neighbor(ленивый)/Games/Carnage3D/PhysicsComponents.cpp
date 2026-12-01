@@ -435,7 +435,7 @@ void CarPhysicsComponent::SetupWheels()
     CreateWheel(eCarWheelID_Steering);
     CreateWheel(eCarWheelID_Drive);
 
-    // setup 
+    // setup
      ;
     .enableLimit = true;
     .lowerAngle = 0.0f;
@@ -462,7 +462,7 @@ void CarPhysicsComponent::SetupWheels()
 
 void CarPhysicsComponent::FreeWheels()
 {
-    // destroy 
+    // destroy
     if ()
     {
         mPhysicsWorld->();

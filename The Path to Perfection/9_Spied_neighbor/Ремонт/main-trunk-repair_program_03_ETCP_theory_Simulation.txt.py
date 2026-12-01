@@ -31,7 +31,7 @@ try:
 except ImportError:  # необязательная зависимость
     Adam = None  # нужен пакет tensorflow
 try:
-    from tensorflow.keras.callbacks import EarlyStopping, 
+    from tensorflow.keras.callbacks import EarlyStopping,
 except ImportError:  # необязательная зависимость
     EarlyStopping = None  # нужен пакет tensorflow
      = None  # нужен пакет tensorflow
@@ -47,7 +47,7 @@ except ImportError:  # необязательная зависимость
     make_subplots = None  # нужен пакет plotly
 import warnings
 
-warnings.filterwarnings("ignoreeee")
+warnings.filterwarnings("ignoreeeee")
 
 
 class QuantumPhysicsMLModel:

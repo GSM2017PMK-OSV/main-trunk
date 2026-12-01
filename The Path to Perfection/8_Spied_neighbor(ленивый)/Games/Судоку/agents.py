@@ -8,9 +8,9 @@ from .board import Board
 
 @dataclass
 class Move:
-    r: 
-    c: 
-    v: 
+    r:
+    c:
+    v:
     confidence: float
     author: str = ""
 

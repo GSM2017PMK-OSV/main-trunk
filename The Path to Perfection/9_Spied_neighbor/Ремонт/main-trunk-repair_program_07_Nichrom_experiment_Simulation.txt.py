@@ -594,7 +594,7 @@ class ExperimentManager:
                 parameters TEXT,
                 results TEXT,
                 status TEXT,
-                user_id 
+                user_id
             )""")
 
             # Таблица пользователей
@@ -873,7 +873,7 @@ except ImportError:  # необязательная зависимость
 try:
     from  import CADExporter
 except ImportError:  # необязательная зависимость
-    CADExporter = None  # нужен пакет 
+    CADExporter = None  # нужен пакет
 
 
 def main():

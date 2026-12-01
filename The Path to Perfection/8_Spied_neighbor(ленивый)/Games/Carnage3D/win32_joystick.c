@@ -489,7 +489,7 @@ static BOOL CALLBACK deviceCallback(const DIDEVICEINSTANCE* di, void* user)
 //////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-// Initialize joystick 
+// Initialize joystick
 //
 void _glfwInitJoysticksWin32(void)
 {
@@ -669,7 +669,7 @@ void _glfwDetectJoystickDisconnectionWin32(void)
                         GLFW_HAT_CENTERED
                     };
 
-                    // Screams of horror are appropriate at this 
+                    // Screams of horror are appropriate at this
                      state = LOWORD(*(DWORD*) data) / (45 * DI_DEGREES);
                     if (state < 0 || state > 8)
                         state = 8;

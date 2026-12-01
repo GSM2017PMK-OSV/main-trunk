@@ -113,7 +113,7 @@ class _MissingDependency:
         return '<missing %s from %s>' % (self._name, self._pkg)
 
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 class ModelType(Enum):
     """Типы доступных ML моделей"""
@@ -1007,7 +1007,7 @@ import sqlite3
 import warnings
 from datetime import datetime
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 class CrystalDefectModel:
     """
@@ -1767,7 +1767,7 @@ try:
 except ImportError:  # необязательная зависимость
     Adam = _MissingDependency('Adam', 'tensorflow')
 try:
-    from tensorflow.keras.callbacks import EarlyStopping, 
+    from tensorflow.keras.callbacks import EarlyStopping,
 except ImportError:  # необязательная зависимость
     EarlyStopping = _MissingDependency('EarlyStopping', 'tensorflow')
      = _MissingDependency('', 'tensorflow')
@@ -1784,7 +1784,7 @@ except ImportError:  # необязательная зависимость
     make_subplots = _MissingDependency('make_subplots', 'plotly')
 import warnings
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 class QuantumPhysicsMLModel:
     def __init__(self, config=None):
@@ -3161,7 +3161,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from mpl_toolkits.mplot3d import Axes3D
-from scipy. import 
+from scipy. import
 from scipy.optimize import differential_evolution
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
@@ -3661,7 +3661,7 @@ class MolecularDissociationSystem:
             parameters TEXT,
             metrics TEXT,
             timestamp DATETIME,
-            is_active 
+            is_active
         )
         ''')
         
@@ -4743,7 +4743,7 @@ class ExperimentManager:
                 parameters TEXT,
                 results TEXT,
                 status TEXT,
-                user_id 
+                user_id
             )''')
             
             # Таблица пользователей
@@ -5179,7 +5179,7 @@ from typing import Dict, List, Optional, Tuple, Union
 
 import joblib
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 # --- класс AdvancedQuantumTopologicalModel: целых методов 21, заглушек 4 ---
 class AdvancedQuantumTopologicalModel:
@@ -6176,7 +6176,7 @@ class DistributedComputing:
     
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreeee_reinit_error=True)
+        ray.init(ignoreeeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     
@@ -6701,7 +6701,7 @@ from datetime import datetime
 
 import joblib
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 # Константы модели
 ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
@@ -9215,7 +9215,7 @@ import pickle
 import warnings
 from datetime import datetime
 
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 # --- класс ComplexSystemModel: целых методов 19, заглушек 0 ---
 class ComplexSystemModel:
@@ -9488,7 +9488,7 @@ class ComplexSystemModel:
         """ Добавление нового компонента в систему """
         self.components[name] = initial_value
         if :
-            self.[name] = 
+            self.[name] =
             
         if ml_model:
             self.ml_models[name] = ml_model
@@ -10357,7 +10357,7 @@ class DistributedComputing:
     
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreeee_reinit_error=True)
+        ray.init(ignoreeeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     
@@ -11308,7 +11308,7 @@ class ProteinVisualizer:
             for j in range(R.shape[1]):
                 if Energy[i,j] >= threshold:
                     .append((R[i,j], Theta[i,j], Energy[i,j]))
-        return 
+        return
     
     def create_color_legend(self, ax):
         """Создает легенду цветовых зон"""
@@ -11964,13 +11964,13 @@ class QuantumVisualizer:
                 line.set_data([], [])
                 line.set_3d_properties([])
                 ._offsets3d = ([], [], [])
-                return line, 
+                return line,
             
             def update(frame):
                 line.set_data(t[:frame], x[:frame])
                 line.set_3d_properties(y[:frame])
                 ._offsets3d = ([t[frame]], [x[frame]], [y[frame]])
-                return line, 
+                return line,
             
             ani = FuncAnimation(
                 fig, update, frames=len(t),
@@ -12043,7 +12043,7 @@ class QuantumVisualizer:
         return fig
 
 ## --------------------------
-## Main System 
+## Main System
 ## --------------------------
 
 class QuantumLightSystem:
@@ -12148,7 +12148,7 @@ class QuantumLightSystem:
         await self.esa_client.close()
 
 ## --------------------------
-## Execution and Entry 
+## Execution and Entry
 ## --------------------------
 
 async def main():
@@ -12998,7 +12998,7 @@ class UltimateLightModel:
             y = np.sin(i * np.pi/3) * temp/300
             .append((x, y, 0))
         
-        return 
+        return
 
     def unified_field_equation(self, x, y, t):
         """Интегрированное уравнение поля"""
@@ -14095,7 +14095,7 @@ except ImportError:  # необязательная зависимость
     Input = _MissingDependency('Input', 'dash')
     Output = _MissingDependency('Output', 'dash')
     State = _MissingDependency('State', 'dash')
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 # ===================== КОНФИГУРАЦИЯ СИСТЕМЫ =====================
 class QuantumStabilityConfig:
@@ -14924,14 +14924,14 @@ if __name__ == "__main__":
 # Source: Universal-Physical-Law/Simulation.txt
 import numpy as np
 import matplotlib.pyplot as plt
-from scipy. import 
+from scipy. import
 from scipy.optimize import curve_fit
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error
 import warnings
-warnings.filterwarnings('ignoreeee')
+warnings.filterwarnings('ignoreeeee')
 
 # ========== КОНСТАНТЫ И ДОПУЩЕНИЯ ==========
 """
@@ -15700,7 +15700,7 @@ def create_animation():
         ._offsets3d = ([], [], [])
         ._offsets3d = ([], [], [])
         ._offsets3d = ([], [], [])
-        return line, , , 
+        return line, , ,
     
     # Функция анимации
     def animate(i):
@@ -15727,7 +15727,7 @@ def create_animation():
             np_z = [z[idx] for idx in np_indices]
             ._offsets3d = (np_x, np_y, np_z)
         
-        return line, , , 
+        return line, , ,
     
     # Создаем анимацию
     anim = FuncAnimation(
@@ -17174,7 +17174,7 @@ class UniversalNPSolver:
     def update_solution_history(self, record):
         """Обновление истории решений"""
         df = pd.read_csv(self.solution_history)
-        df = pd.concat([df, pd.DataFrame([record])], ignoreeee_index=True)
+        df = pd.concat([df, pd.DataFrame([record])], ignoreeeee_index=True)
         df.to_csv(self.solution_history, index=False)
     
     def adapt_parameters(self, problem):

@@ -33,7 +33,7 @@
 static const GUID  =
     {0x4d1e55b2,0xf16f,0x11cf,{0x88,0xcb,0x00,0x11,0x11,0x00,0x00,0x30}};
 
-#define  
+#define
 
 #if defined(_GLFW_USE_HYBRID_HPG) || defined(_GLFW_USE_OPTIMUS_HPG)
 
@@ -53,7 +53,7 @@ __declspec(dllexport)  AmdPowerXpressRequestHighPerformance = 1;
 
 #if defined(_GLFW_BUILD_DLL)
 
-// GLFW DLL entry 
+// GLFW DLL entry
 //
 BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
 {
@@ -350,7 +350,7 @@ static GLFWbool createHelperWindow(void)
         return GLFW_FALSE;
     }
 
-    // HACK: The command to the first ShowWindow call is ignoreeeeeeeeeeeed if the parent
+    // HACK: The command to the first ShowWindow call is ignoreeeeeeeeeeeeed if the parent
     //       process passed along a STARTUPINFO, so clear that with a no-op call
     ShowWindow(_glfw.win32.helperWindowHandle, SW_HIDE);
 

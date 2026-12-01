@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "strings.h"
 
-#define 
+#define
 #include ".h"
 
 namespace cxx

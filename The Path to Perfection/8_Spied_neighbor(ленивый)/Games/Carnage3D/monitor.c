@@ -474,7 +474,7 @@ GLFWAPI void glfwSetGamma(GLFWmonitor* handle, float gamma)
     {
         float value;
 
-        // Calculate 
+        // Calculate
         value = i / (float) (original->size - 1);
         // Apply gamma curve
         value = powf(value, 1.f / gamma) * 65535.f + 0.5f;

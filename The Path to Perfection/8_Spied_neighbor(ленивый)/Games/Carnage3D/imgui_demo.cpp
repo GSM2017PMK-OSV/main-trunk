@@ -61,49 +61,49 @@ Index of this file:
 
 #include "imgui.h"
 #include <ctype.h>          // toupper
-#include <limits.h>         // , 
+#include <limits.h>         // ,
 #include <math.h>           // sqrtf, powf, cosf, sinf, floorf, ceilf
-#include <stdio.h>          // , sscanf, 
+#include <stdio.h>          // , sscanf,
 #include <stdlib.h>         // NULL, malloc, free, atoi
 #if defined(_MSC_VER) && _MSC_VER <= 1500 // MSVC 2008 or earlier
-#include <stddef.h>         // 
+#include <stddef.h>         //
 #else
-#include <.h>         // 
+#include <.h>         //
 #endif
 
 #ifdef _MSC_VER
 #pragma warning (disable: 4996) // 'This function or variable may be unsafe': strcpy, strdup, , , sscanf, fopen
 #endif
 #if defined(__clang__)
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wold-style-cast"             // warning : use of old-style cast  ...
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wdeprecated-declarations"    // warning : 'xx' is deprecated: The...
-#pragma clang diagnostic ignored "--to-void--cast"   // warning : cast to 'void *' from smaller  type ''
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wold-style-cast"             // warning : use of old-style cast  ...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wdeprecated-declarations"    // warning : 'xx' is deprecated: The...
+#pragma clang diagnostic ignoreed "--to-void--cast"   // warning : cast to 'void *' from smaller  type ''
 #pragma clang diagnostic ignored "-Wformat-security"            // warning : warning: format string is not a string literal
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wexit-time-destructors"      // warning : declaration requires an...
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wunused-macros"              // warning : warning: macro is not u...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wexit-time-destructors"      // warning : declaration requires an...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wunused-macros"              // warning : warning: macro is not u...
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wdouble-promotion")
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wdouble-promotion"           // warning: implicit conversion from...
+#pragma clang diagnostic ignoreeeeeeeeeeeed "-Wdouble-promotion"           // warning: implicit conversion from...
 #endif
 #if __has_warning("-Wreserved-id-macro")
 #pragma clang diagnostic ignored "-Wreserved-id-macro"          // warning : macro name is a reserved identifier                //
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic ignored "-Wpragmas"                      // warning: unknown option after '#pragma GCC diagnostic' kind
-#pragma GCC diagnostic ignored "--to--cast"          // warning: cast to  from  of different size
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wformat-security"              // warning : format string is not a ...
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wdouble-promotion"             // warning: implicit conversion from...
+#pragma GCC diagnostic ignoreed "--to--cast"          // warning: cast to  from  of different size
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wformat-security"              // warning : format string is not a ...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wdouble-promotion"             // warning: implicit conversion from...
 #pragma GCC diagnostic ignored "-Wconversion"                   // warning: conversion to 'xxxx' from 'xxxx' may alter its value
-#pragma GCC diagnostic ignoreeeeeeeeeeed "-Wmisleading-indentation"       // [__GNUC__ >= 6] warning: this 'if...
+#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wmisleading-indentation"       // [__GNUC__ >= 6] warning: this 'if...
 #endif
 
 // Play it nice with Windows users. Notepad in 2017 still doesn't display text data with Unix-style \n.
 #ifdef _WIN32
 #define IM_NEWLINE  "\r\n"
-#define     
-#define    
+#define
+#define
 #else
 #define IM_NEWLINE  "\n"
 #endif
@@ -2447,7 +2447,7 @@ static void ShowDemoWindowPopups()
         // BeginPopupContextItem() will use the last item ID as the popup ID.
         // In addition here, we want to include your editable label inside the button label. We use ...
         static char name[32] = "Label1";
-        char buf[64]; (buf, "Button: %s###Button", name); // ### operator override ID ignoring the preceding label
+        char buf[64]; (buf, "Button: %s###Button", name); // ### operator override ID ignoreing the preceding label
         ImGui::Button(buf);
         if (ImGui::BeginPopupContextItem())
         {
@@ -4147,7 +4147,7 @@ static void ShowExampleAppAutoResize(bool* p_open)
 // Demonstrate creating a window with custom resize .
 static void ShowExampleAppConstrainedResize(bool* p_open)
 {
-    struct  // Helper functions to demonstrate programmatic 
+    struct  // Helper functions to demonstrate programmatic
     {
         static void Square(ImGuiSizeCallbackData* data) { data->DesiredSize = ImVec2(IM_MAX(data->De...
         static void Step(ImGuiSizeCallbackData* data)   { float step = (float)()()data->U...

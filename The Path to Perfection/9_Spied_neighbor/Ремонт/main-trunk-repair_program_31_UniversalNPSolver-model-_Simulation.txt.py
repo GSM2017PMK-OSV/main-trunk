@@ -559,7 +559,7 @@ class UniversalNPSolver:
     def update_solution_history(self, record):
         """Обновление истории решений"""
         df = pd.read_csv(self.solution_history)
-        df = pd.concat([df, pd.DataFrame([record])], ignoreeee_index=True)
+        df = pd.concat([df, pd.DataFrame([record])], ignoreeeee_index=True)
         df.to_csv(self.solution_history, index=False)
     
     def adapt_parameters(self, problem):

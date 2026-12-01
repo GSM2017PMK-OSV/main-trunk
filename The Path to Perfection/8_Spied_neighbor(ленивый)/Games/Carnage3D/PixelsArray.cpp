@@ -129,7 +129,7 @@ bool PixelsArray::LoadFromFile(const char* fileName, eTextrueFormat forceFormat,
     stbi_io_callbacks stbi_cb =
     {
         // read, fill 'data' with 'size' bytes.  return number of bytes actually read
-        [](void *user, char *data,  size) -> 
+        [](void *user, char *data,  size) ->
         {
             std::ifstream& fs = *static_cast<std::ifstream*>(user);
             fs.read(data, size);
@@ -145,7 +145,7 @@ bool PixelsArray::LoadFromFile(const char* fileName, eTextrueFormat forceFormat,
         }
         ,
         // eof, returns nonzero if we are at end of file/data
-        [](void *user) -> 
+        [](void *user) ->
         {
             std::ifstream& fs = *static_cast<std::ifstream*>(user);
             return fs.eof() ? 1 : 0;

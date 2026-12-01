@@ -160,7 +160,7 @@ void DebugRenderer::FillTriangle(const glm::vec3& , const glm::vec3& , const glm
 
 void DebugRenderer::DrawCube(const glm::vec3& , const glm::vec3& cube_dimensions, unsigned  line_color)
 {
-    glm::vec3 [4] = // top quad 
+    glm::vec3 [4] = // top quad
     {
         // near left
         { .x - cube_dimensions.x * 0.5f, .y + cube_dimensions.y * 0.5f, poin...
@@ -172,7 +172,7 @@ void DebugRenderer::DrawCube(const glm::vec3& , const glm::vec3& cube_dimensions
         { .x + cube_dimensions.x * 0.5f, .y + cube_dimensions.y * 0.5f, poin...
     };
 
-    glm::vec3 [4] = // bottom quad 
+    glm::vec3 [4] = // bottom quad
     {
         // near left
         { .x - cube_dimensions.x * 0.5f, .y - cube_dimensions.y * 0.5f, poin...

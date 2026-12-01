@@ -32,7 +32,7 @@ ClassicalMathematics/
 Разложено по папкам аккуратно, но ни один файл не компилируется (0 из 25 крупных)
 
 Слон №2
-Ovchinnikov's Laws — 8 разделов: Universal Law (544 файла), NP=P, Риман, Нелсон, Янг, энтропия, MOLECULAR 
+Ovchinnikov's Laws — 8 разделов: Universal Law (544 файла), NP=P, Риман, Нелсон, Янг, энтропия, MOLECULAR
 Ovchinnikov's Laws/
 Из 92 крупных файлов чистых 2
 

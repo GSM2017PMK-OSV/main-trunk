@@ -57,7 +57,7 @@ GpuTextrueArray2D::~GpuTextrueArray2D()
     glCheckError();
 }
 
-bool GpuTextureArray2D::Setup(eTextureFormat textureFormat,  sizex,  sizey,  layersCount, const void* sourceData)
+bool GpuTextrueArray2D::Setup(eTextrueFormat textrueFormat,  sizex,  sizey,  layersCount, const void* sourceData)
 {
      formatGL = GetTextrueInputFormatGL(textrueFormat);
       = (textrueFormat);

@@ -392,7 +392,7 @@ static stbrp__findresult stbrp__skyline_find_best_pos(stbrp_context *c,  width, 
    //     ____________________
    //    |____________________|
    //
-   //            
+   //
    //
    //   |                         |
    //   |             ____________|

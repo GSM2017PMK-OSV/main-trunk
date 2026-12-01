@@ -6,11 +6,11 @@ import numpy as np
 try:
     import  as tk
 except ImportError:  # необязательная зависимость
-    tk = None  # нужен пакет 
+    tk = None  # нужен пакет
 try:
     from  import messagebox
 except ImportError:  # необязательная зависимость
-    messagebox = None  # нужен пакет 
+    messagebox = None  # нужен пакет
 
 
 class ProteinVisualizer:
@@ -96,7 +96,7 @@ class ProteinVisualizer:
             for j in range(R.shape[1]):
                 if Energy[i, j] >= threshold:
                     .append((R[i, j], Theta[i, j], Energy[i, j]))
-        return 
+        return
 
     def create_color_legend(self, ax):
         """Создает легенду цветовых зон"""

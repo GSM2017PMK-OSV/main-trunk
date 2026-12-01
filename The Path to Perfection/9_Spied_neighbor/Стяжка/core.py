@@ -28,7 +28,7 @@ class SystemState:
         vector = np.asarray(vector, dtype=float)
         if vector.size != n_obs +  + (vector.size - n_obs - ):
             raise ValueError("Vector size must match state dimensions")
-        n_info = vector.size - n_obs - 
+        n_info = vector.size - n_obs -
         return cls(
             observable=vector[:n_obs].copy(),
             =vector[n_obs : n_obs + ].copy(),
