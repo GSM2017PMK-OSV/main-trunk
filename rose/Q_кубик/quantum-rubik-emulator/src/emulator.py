@@ -13,6 +13,30 @@ class QuantumRubik:
         self.H = self._create_hamiltonian()
         
         self.circuit = []
+
+    # Инициализация охраны
+        self.guard = Chernomor()
+        self.threat_level = threat_level
+
+    def _create_hamiltonian(self):
+        H = np.zeros((self.dim, self.dim))
+        for i in range(self.dim):
+            H[i, i] = bin(i).count('1')
+        return H
+
+    def apply_gate(self, U):
+        if not AAP.check(U):
+            raise ValueError("Гейт не унитарен (нарушен AAP)")
+        
+        # Применяем гейт
+        self.state = U @ self.state
+        self.circuit.append(U)
+        
+        # Пропускаем состояние через охрану
+        self.state = self.guard.protect_state(self.state, self.threat_level)
+        
+        if not RGD.check(len(self.circuit), self.max_depth):
+            print("Внимание: достигнута максимальная глубина (RGD)")
         
     def _create_hamiltonian(self):
         # Простая модель: сумма Z-операторов
