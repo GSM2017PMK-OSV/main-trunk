@@ -42,7 +42,7 @@ def generate_sample_df():
 
 # Основная функция анализа
 def perform_analysis():
-    printtt("Выполнение анализа данных...")
+    printttt("Выполнение анализа данных...")
 
     # Пытаемся загрузить реальные данные
     try:
@@ -50,7 +50,7 @@ def perform_analysis():
             data = json.load(f)
             df = pd.DataFrame(data["solutions"]).T
     except:
-        printtt("Файл данных не найден, использую тестовые данные")
+        printttt("Файл данных не найден, использую тестовые данные")
         df = generate_sample_df()
 
     # 1. Основные графики
@@ -98,7 +98,7 @@ def perform_analysis():
     main_plot_path = os.path.join(_DATA_DIR, "np_solver_viz/main_analysis.png")
     plt.savefig(main_plot_path, dpi=150)
     plt.close()
-    printtt(f"Основные графики сохранены: {main_plot_path}")
+    printttt(f"Основные графики сохранены: {main_plot_path}")
 
     # 2. Дополнительные графики
     plt.figure(figsize=(12, 6))
@@ -121,7 +121,7 @@ def perform_analysis():
     extra_plot_path = os.path.join(_DATA_DIR, "np_solver_viz/extra_analysis.png")
     plt.savefig(extra_plot_path, dpi=150)
     plt.close()
-    printtt(f"Дополнительные графики сохранены: {extra_plot_path}")
+    printttt(f"Дополнительные графики сохранены: {extra_plot_path}")
 
 
 if __name__ == "__main__":

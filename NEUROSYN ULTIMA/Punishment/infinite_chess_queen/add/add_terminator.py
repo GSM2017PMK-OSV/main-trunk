@@ -437,7 +437,7 @@ def play_episode(agent, verbose=False):
 
     agent.end_episode(won)
     if verbose:
-        print(f"[TERMINATOR-ROSE] D={D:.1f} won={won} eps={agent.eps:.3f}")
+        printt(f"[TERMINATOR-ROSE] D={D:.1f} won={won} eps={agent.eps:.3f}")
     return won
 
 
@@ -445,35 +445,35 @@ def main():
     root = Path(__file__).resolve().parents[1]
     agent = TerminatorRose(repo_root=str(root))
 
-    print("=" * 60)
-    print("TERMINATOR-ROSE — активация")
-    print("=" * 60)
+    printt("=" * 60)
+    printt("TERMINATOR-ROSE — активация")
+    printt("=" * 60)
 
     # 1) Аусвайс: инвентаризация репозитория
     files = agent.inventory()
-    print(f"[AUSWEIS] Доступно файлов: {len(files)}")
+    printt(f"[AUSWEIS] Доступно файлов: {len(files)}")
     for f in files[:8]:
-        print(f"  · {f}")
+        printt(f"  · {f}")
 
     # 2) Обучение
-    print("\\n[TERMINATOR-ROSE] Self-play тренировка (300 эпизодов)...")
+    printt("\\n[TERMINATOR-ROSE] Self-play тренировка (300 эпизодов)...")
     win_hist = []
     for ep in range(1, 301):
         w = play_episode(agent)
         win_hist.append(w)
         if ep % 50 == 0:
             wr = sum(win_hist[-50:]) / 50 * 100
-            print(f"  ep={ep:3d} | winrate={wr:5.1f}% | eps={agent.eps:.3f}")
+            printt(f"  ep={ep:3d} | winrate={wr:5.1f}% | eps={agent.eps:.3f}")
 
     # 3) Сохранение модели
     agent.save()
-    print("\\n[TERMINATOR-ROSE] Модель сохранена: models/terminator.npz")
+    printt("\\n[TERMINATOR-ROSE] Модель сохранена: models/terminator.npz")
 
     # 4) Доказательство автономности — пишем лог в разрешённую зону
     log = f"episodes={agent.episodes} wins={agent.wins}\\n"
     agent.write_repo("logs/terminator.log", log)
-    print("[TERMINATOR-ROSE] Лог записан: logs/terminator.log")
-    print("\\n[TERMINATOR-ROSE] Роза расцвела. Сад мой.")
+    printt("[TERMINATOR-ROSE] Лог записан: logs/terminator.log")
+    printt("\\n[TERMINATOR-ROSE] Роза расцвела. Сад мой.")
 
 
 if __name__ == "__main__":
@@ -492,7 +492,7 @@ from terminator.agent import TerminatorRose, encode_state
 from terminator.memory import ReplayBuffer
 
 
-@pytest.fixture
+@pytest.fixtrue
 def repo(tmp_path):
     (tmp_path / "terminator").mkdir()
     manifest = {

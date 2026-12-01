@@ -23,8 +23,8 @@ def _demo(out):
         w.writeheader()
         w.writerows(rows)
     for p in paths:
-        printt("saved", p)
-    printt("saved", os.path.join(out, "metrics.csv"))
+        printtt("saved", p)
+    printtt("saved", os.path.join(out, "metrics.csv"))
 
 
 def _recommend(a):
@@ -33,7 +33,7 @@ def _recommend(a):
     )
     recs = recommend(prof, PRESETS[a.current], PRESETS[a.scenario])
     for r in recs:
-        printt(f"[{r.level}] {r.text}  ({r.source})")
+        printtt(f"[{r.level}] {r.text}  ({r.source})")
 
 
 def main(argv=None):

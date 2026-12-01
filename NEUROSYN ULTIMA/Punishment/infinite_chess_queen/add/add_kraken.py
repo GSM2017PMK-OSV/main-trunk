@@ -365,25 +365,25 @@ from kraken.kraken import Kraken
 def main():
     root = Path(__file__).resolve().parents[1]
     k = Kraken(repo_root=str(root), n_tentacles=4, length=6)
-    print("=" * 60)
-    print(k.describe())
-    print("=" * 60)
+    printt("=" * 60)
+    printt(k.describe())
+    printt("=" * 60)
 
-    print("\\n[ABYSS] Биолюминесценция (топ-5 узлов):")
+    printt("\\n[ABYSS] Биолюминесценция (топ-5 узлов):")
     for score, node in k.bioluminescence():
-        print(f"  ✦ {node}  (glow={score:.3f})")
+        printt(f"  ✦ {node}  (glow={score:.3f})")
 
-    print("\\n[KRAKEN] Охота (300 эпизодов)...")
+    printt("\\n[KRAKEN] Охота (300 эпизодов)...")
     k.train(episodes=300, save_path=str(root / "kraken" / "abyss.json"))
-    print(f"[KRAKEN] Эпизодов: {k.episodes}, охот: {k.hunts}")
+    printt(f"[KRAKEN] Эпизодов: {k.episodes}, охот: {k.hunts}")
 
-    print("\\n[KRAKEN] Финальный бросок щупалец...")
+    printt("\\n[KRAKEN] Финальный бросок щупалец...")
     r = k.hunt()
-    print(f"  цель: {r['target']}")
+    printt(f"  цель: {r['target']}")
     for s in r["signals"]:
-        print(f"  путь: {s['path']}  сигнал={s['signal']:.3f}")
-    print(f"  действие: {r['action']}, награда: {r['reward']}")
-    print("\\n[KRAKEN] Бездна приняла меня. Nautilus движется.")
+        printt(f"  путь: {s['path']}  сигнал={s['signal']:.3f}")
+    printt(f"  действие: {r['action']}, награда: {r['reward']}")
+    printt("\\n[KRAKEN] Бездна приняла меня. Nautilus движется.")
 
 
 if __name__ == "__main__":
@@ -403,7 +403,7 @@ from kraken.nautilus import Nautilus
 from kraken.kraken import Kraken
 
 
-@pytest.fixture
+@pytest.fixtrue
 def mini_repo(tmp_path):
     (tmp_path / "pkg").mkdir()
     (tmp_path / "pkg" / "__init__.py").write_text("", encoding="utf-8")

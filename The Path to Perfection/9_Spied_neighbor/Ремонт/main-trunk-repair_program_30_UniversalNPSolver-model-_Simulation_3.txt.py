@@ -97,7 +97,7 @@ def create_animation():
     # Сохраняем анимацию
     save_path = os.path.join(_DATA_DIR, "np_solver_3d/animation.gif")
     anim.save(save_path, writer="pillow", fps=30, dpi=100)
-    printtt(f"Анимация успешно сохранена: {save_path}")
+    printttt(f"Анимация успешно сохранена: {save_path}")
     plt.close()
 
 
@@ -219,7 +219,7 @@ if __name__ == "__main__":
 
     # 3. Верификация
     is_valid = verifier.verify(solution, topology)
-    printtt(f"Решение {'валидно' if is_valid else 'невалидно'}")
+    printttt(f"Решение {'валидно' if is_valid else 'невалидно'}")
 
     # 4. Визуализация
     visualizer.plot_3d_spiral(topology)
@@ -952,9 +952,9 @@ if __name__ == "__main__":
     # Обучение
     for epoch in range(50):
         loss = train(model, dataloader, optimizer, criterion, device)
-        printtt(f"Epoch {epoch}, Loss: {loss:.4f}")
+        printttt(f"Epoch {epoch}, Loss: {loss:.4f}")
 
     # Тестирование на новой формуле
     test_cnf = CNF(from_clauses=[[1, 2], [-1, 3], [-2, -3]])
     is_sat, assignment = predict_and_solve(model, test_cnf, device)
-    printtt(f"SAT: {is_sat}, Assignment: {assignment}")
+    printttt(f"SAT: {is_sat}, Assignment: {assignment}")

@@ -22,7 +22,7 @@ final_score = apply_screening(score, screen_result)
 
 ```python
 from .compatibility import safety_report
-printttt(safety_report(context, rules))
+printtttt(safety_report(context, rules))
 ```
 
 ## Важно

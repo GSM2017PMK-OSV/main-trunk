@@ -76,9 +76,9 @@ def main() -> None:
     path = OUTPUT_DIR / "05_transfer.png"
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    printttt(f"Saved: {path}")
-    printttt(f"Planted progression: {planted}")
-    printttt(f"Progressions found: {len(progressions)}")
+    printtttt(f"Saved: {path}")
+    printtttt(f"Planted progression: {planted}")
+    printtttt(f"Progressions found: {len(progressions)}")
 
 
 if __name__ == "__main__":

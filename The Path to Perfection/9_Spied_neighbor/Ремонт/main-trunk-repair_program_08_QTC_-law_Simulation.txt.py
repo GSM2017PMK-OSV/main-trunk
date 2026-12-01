@@ -70,7 +70,7 @@ from typing import Dict, Optional, Tuple
 
 import joblib
 
-warnings.filterwarnings("ignoreee")
+warnings.filterwarnings("ignoreeee")
 
 
 # --- класс AdvancedQuantumTopologicalModel: целых методов 21, заглушек 4 ---
@@ -146,10 +146,10 @@ class AdvancedQuantumTopologicalModel:
                 },
             )
 
-            printtt("Конфигурация успешно загружена.")
+            printttt("Конфигурация успешно загружена.")
 
         except Exception as e:
-            printtt(f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию.")
+            printttt(f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию.")
             self.set_default_config()
 
     def set_default_config(self):
@@ -194,36 +194,36 @@ class AdvancedQuantumTopologicalModel:
             try:
                 self.db_connections["sqlite"] = sqlite3.connect(self.db_config["sqlite"]["path"])
                 self._init_sqlite_schema()
-                printtt("SQLite подключен успешно.")
+                printttt("SQLite подключен успешно.")
             except Exception as e:
-                printtt(f"Ошибка подключения к SQLite: {e}")
+                printttt(f"Ошибка подключения к SQLite: {e}")
 
         # PostgreSQL
         if self.db_config.get("postgresql"):
             try:
                 self.db_connections["postgresql"] = psycopg2.connect(**self.db_config["postgresql"])
                 self._init_postgresql_schema()
-                printtt("PostgreSQL подключен успешно.")
+                printttt("PostgreSQL подключен успешно.")
             except Exception as e:
-                printtt(f"Ошибка подключения к PostgreSQL: {e}")
+                printttt(f"Ошибка подключения к PostgreSQL: {e}")
 
         # MySQL
         if self.db_config.get("mysql"):
             try:
                 self.db_connections["mysql"] = mysql.connector.connect(**self.db_config["mysql"])
                 self._init_mysql_schema()
-                printtt("MySQL подключен успешно.")
+                printttt("MySQL подключен успешно.")
             except Exception as e:
-                printtt(f"Ошибка подключения к MySQL: {e}")
+                printttt(f"Ошибка подключения к MySQL: {e}")
 
         # MongoDB
         if self.db_config.get("mongodb"):
             try:
                 self.db_connections["mongodb"] = MongoClient(**self.db_config["mongodb"])
                 self._init_mongodb_schema()
-                printtt("MongoDB подключен успешно.")
+                printttt("MongoDB подключен успешно.")
             except Exception as e:
-                printtt(f"Ошибка подключения к MongoDB: {e}")
+                printttt(f"Ошибка подключения к MongoDB: {e}")
 
     def _init_sqlite_schema(self):
         """Инициализация схемы SQLite"""
@@ -372,13 +372,13 @@ class AdvancedQuantumTopologicalModel:
             if self.current_experiment_id is None:
                 self.current_experiment_id = result.inserted_id
 
-        printtt(f"Эксперимент '{name}' начат. ID: {self.current_experiment_id}")
+        printttt(f"Эксперимент '{name}' начат. ID: {self.current_experiment_id}")
         return self.current_experiment_id
 
     def end_experiment(self, status: str = "completed"):
         """Завершение текущего эксперимента"""
         if self.current_experiment_id is None:
-            printtt("Нет активного эксперимента.")
+            printttt("Нет активного эксперимента.")
             return
 
         end_time = datetime.now()
@@ -404,7 +404,7 @@ class AdvancedQuantumTopologicalModel:
                 {"_id": self.current_experiment_id}, {"$set": {"end_time": end_time, "status": status}}
             )
 
-        printtt(f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'.")
+        printttt(f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'.")
         self.current_experiment_id = None
 
     def calculate_binding_energy(
@@ -578,7 +578,7 @@ class AdvancedQuantumTopologicalModel:
             data = self.load_data_from_db()
 
         if data.empty:
-            printtt("Нет данных для обучения. Сначала выполните симуляцию.")
+            printttt("Нет данных для обучения. Сначала выполните симуляцию.")
             return {}
 
         # Подготовка данных
@@ -607,7 +607,7 @@ class AdvancedQuantumTopologicalModel:
         trained_models = {}
 
         for model_name in self.ml_config["models_to_train"]:
-            printtt(f"\nОбучение модели: {model_name}")
+            printttt(f"\nОбучение модели: {model_name}")
 
             start_time = time.time()
 
@@ -626,7 +626,7 @@ class AdvancedQuantumTopologicalModel:
             elif model_name == "catboost":
                 model = self._train_catboost(X_train, y_train, use_optuna)
             else:
-                printtt(f"Модель {model_name} не поддерживается.")
+                printttt(f"Модель {model_name} не поддерживается.")
                 continue
 
             train_time = time.time() - start_time
@@ -703,9 +703,9 @@ class AdvancedQuantumTopologicalModel:
             "explained_variance": explained_variance_score(y_test, y_pred),
         }
 
-        printtt(f"Метрики для {model_name}:")
+        printttt(f"Метрики для {model_name}:")
         for metric, value in metrics.items():
-            printtt(f"{metric.upper()}: {value:.4f}")
+            printttt(f"{metric.upper()}: {value:.4f}")
 
         return metrics
 
@@ -722,7 +722,7 @@ class AdvancedQuantumTopologicalModel:
     def _save_ml_model_to_db(self, model_name, model, metrics):
         """Сохранение информации о модели ML в базу данных"""
         if not self.current_experiment_id:
-            printtt("Нет активного эксперимента для сохранения модели.")
+            printttt("Нет активного эксперимента для сохранения модели.")
             return
 
         model_data = {
@@ -790,7 +790,7 @@ class AdvancedQuantumTopologicalModel:
     ) -> float:
         """Прогнозирование энергии связи с использованием обученной модели"""
         if not self.ml_models:
-            printtt("Модели не обучены. Сначала выполните train_all_models().")
+            printttt("Модели не обучены. Сначала выполните train_all_models().")
             return None
 
         # Подготовка входных данных
@@ -810,7 +810,7 @@ class AdvancedQuantumTopologicalModel:
             model_name = best_model_name
         else:
             if model_name not in self.ml_models:
-                printtt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
+                printttt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
                 return None
             model = self.ml_models[model_name]["model"]
 
@@ -872,7 +872,7 @@ class AdvancedQuantumTopologicalModel:
                 """
                 data = pd.read_sql(query, conn)
             except Exception as e:
-                printtt(f"Ошибка загрузки из SQLite: {e}")
+                printttt(f"Ошибка загрузки из SQLite: {e}")
 
         # Если данных нет в SQLite, пробуем MongoDB
         if data.empty and "mongodb" in self.db_connections:
@@ -884,7 +884,7 @@ class AdvancedQuantumTopologicalModel:
                 if not data.empty:
                     data = data[["distance", "angle", "temperatrue", "pressure", "magnetic_field", "energy", "phase"]]
             except Exception as e:
-                printtt(f"Ошибка загрузки из MongoDB: {e}")
+                printttt(f"Ошибка загрузки из MongoDB: {e}")
 
         return data
 
@@ -902,7 +902,7 @@ class AdvancedQuantumTopologicalModel:
 def save_model(self, model_name: str, path: str = None):
     """Сохранение модели на диск"""
     if model_name not in self.ml_models:
-        printtt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
+        printttt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
         return
 
     if path is None:
@@ -915,7 +915,7 @@ def save_model(self, model_name: str, path: str = None):
     else:
         joblib.dump(model, f"{path}.joblib")
 
-    printtt(f"Модель {model_name} сохранена в {path}")
+    printttt(f"Модель {model_name} сохранена в {path}")
 
 
 def load_model(self, model_name: str, path: str):
@@ -927,17 +927,17 @@ def load_model(self, model_name: str, path: str):
             model = joblib.load(path)
 
         self.ml_models[model_name] = {"model": model, "metrics": {}}  # Метрики нужно будет пересчитать
-        printtt(f"Модель {model_name} успешно загружена.")
+        printttt(f"Модель {model_name} успешно загружена.")
         return True
     except Exception as e:
-        printtt(f"Ошибка загрузки модели: {e}")
+        printttt(f"Ошибка загрузки модели: {e}")
         return False
 
 
 def export_all_data(self, format: str = "csv", filename: str = "qt_model_export"):
     """Экспорт всех данных из базы данных"""
     if format not in ["csv", "excel", "json"]:
-        printtt("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'.")
+        printttt("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'.")
         return
 
     # Загрузка данных из всех таблиц/коллекций
@@ -981,7 +981,7 @@ def export_all_data(self, format: str = "csv", filename: str = "qt_model_export"
         with open(f"{filename}.json", "w") as f:
             json.dump(export_data, f, indent=4)
 
-    printtt(f"Данные успешно экспортированы в формат {format}")
+    printttt(f"Данные успешно экспортированы в формат {format}")
 
 
 # ===== ТРЕБУЕТ ВОССТАНОВЛЕНИЯ: def optimize_parameters =====
@@ -1084,7 +1084,7 @@ class DistributedComputing:
 
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreee_reinit_error=True)
+        ray.init(ignoreeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
 

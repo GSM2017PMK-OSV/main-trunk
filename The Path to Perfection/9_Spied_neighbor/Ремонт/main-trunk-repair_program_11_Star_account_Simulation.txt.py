@@ -145,7 +145,7 @@ class StarSystemModel:
         conn.close()
 
         if len(data) < 10:
-            printtt("Недостаточно данных для обучения. Требуется минимум 10 записей.")
+            printttt("Недостаточно данных для обучения. Требуется минимум 10 записей.")
             return False
 
         # Подготовка данных
@@ -164,7 +164,7 @@ class StarSystemModel:
         # Оценка модели
         y_pred = self.model.predict(X_test)
         mse = mean_squared_error(y_test, y_pred)
-        printtt(f"Модель обучена. MSE: {mse:.4f}")
+        printttt(f"Модель обучена. MSE: {mse:.4f}")
 
         return True
 
@@ -218,7 +218,7 @@ class StarSystemModel:
         conn.close()
 
         if len(data) == 0:
-            printtt(f"Данные для звезды {star_name} не найдены.")
+            printttt(f"Данные для звезды {star_name} не найдены.")
             return
 
         # Расчет параметров спирали
@@ -275,14 +275,14 @@ class StarSystemModel:
         for star_data in external_data_source:
             self.add_star_data(star_data)
 
-        printtt(f"Добавлено {len(external_data_source)} записей из внешнего источника.")
+        printttt(f"Добавлено {len(external_data_source)} записей из внешнего источника.")
 
     def add_new_ml_method(self, method, method_name):
         """Добавление нового метода машинного обучения"""
         # В реальной реализации здесь может быть код для добавления
         # различных алгоритмов ML (SVM, нейронные сети и т.д.)
         self.alternative_methods[method_name] = method
-        printtt(f"Метод {method_name} успешно добавлен в модель.")
+        printttt(f"Метод {method_name} успешно добавлен в модель.")
 
 
 # Пример использования модели
@@ -311,7 +311,7 @@ if __name__ == "__main__":
     if model.train_ml_model():
         # Прогнозирование с использованием ML
         prediction = model.predict_with_ml(dubhe_data)
-        printtt(f"Прогноз для Дубхе: {prediction}")
+        printttt(f"Прогноз для Дубхе: {prediction}")
 
     # Визуализация 3D спирали
     model.visualize_3d_spiral("Дубхе")

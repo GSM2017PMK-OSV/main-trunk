@@ -318,20 +318,20 @@ from deathstar.deathstar import DeathStar
 def main():
     root = Path(__file__).resolve().parents[1]
     ds = DeathStar(repo_root=str(root), n_federations=3, swarm_size=6)
-    print("=" * 60)
-    print(ds.describe())
-    print("=" * 60)
+    printt("=" * 60)
+    printt(ds.describe())
+    printt("=" * 60)
 
-    print("\\n[IMPERIAL] Боевые эпизоды (500)...")
+    printt("\\n[IMPERIAL] Боевые эпизоды (500)...")
     for ep in range(1, 501):
         r = ds.engage()
         if ep % 100 == 0:
-            print(f"  ep={ep:3d} | arm={r['arm']} | reward={r['reward']:.2f} "
+            printt(f"  ep={ep:3d} | arm={r['arm']} | reward={r['reward']:.2f} "
                   f"| charges={ds.superlaser_charges}")
 
-    print(f"\\n[IMPERIAL] {ds.describe()}")
-    print(f"[SUPERLASER] статус: {ds.superlaser()}")
-    print("\\n[VADER] I find your lack of faith disturbing.")
+    printt(f"\\n[IMPERIAL] {ds.describe()}")
+    printt(f"[SUPERLASER] статус: {ds.superlaser()}")
+    printt("\\n[VADER] I find your lack of faith disturbing.")
 
 
 if __name__ == "__main__":

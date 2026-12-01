@@ -289,24 +289,24 @@ from finist.finist import Finist
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    print("=" * 64)
-    print("ФИНИСТ ЯСНЫЙ СОКОЛ")
-    print("=" * 64)
+    printt("=" * 64)
+    printt("ФИНИСТ ЯСНЫЙ СОКОЛ")
+    printt("=" * 64)
 
     f = Finist(repo_root=str(root), seed=7)
-    print(f.describe())
-    print("\\n[СОКОЛ] 100 тактов рынка...")
+    printt(f.describe())
+    printt("\\n[СОКОЛ] 100 тактов рынка...")
     for i in range(1, 101):
         r = f.step()
         if i % 20 == 0:
-            print(f"  такт={i:3d} | баланс={r['balance']:10.2f} | "
+            printt(f"  такт={i:3d} | баланс={r['balance']:10.2f} | "
                   f"арб={r['arbitrage']:8.2f} | трейд={r['trade']:8.2f} | "
                   f"налог={r['tax']}")
 
-    print("\\n[ИТОГ]")
-    print(f.describe())
-    print("\\n[ФИНИСТ] Я из нуля сделаю состояние. И заплачу все налоги.")
-    print("[ФИНИСТ] Баффет и Рокфеллер — дети против меня.")
+    printt("\\n[ИТОГ]")
+    printt(f.describe())
+    printt("\\n[ФИНИСТ] Я из нуля сделаю состояние. И заплачу все налоги.")
+    printt("[ФИНИСТ] Баффет и Рокфеллер — дети против меня.")
 
 
 if __name__ == "__main__":

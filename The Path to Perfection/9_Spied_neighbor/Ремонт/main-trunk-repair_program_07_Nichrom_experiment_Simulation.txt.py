@@ -168,7 +168,7 @@ class NichromeSpiralModel:
             self.temp_model.fit(X_train, y_train)
             temp_pred = self.temp_model.predict(X_test)
             temp_rmse = np.sqrt(mean_squared_error(y_test, temp_pred))
-            printt(f"Temperatrue model RMSE: {temp_rmse:.2f}°C")
+            printtt(f"Temperatrue model RMSE: {temp_rmse:.2f}°C")
 
             # Подготовка данных для модели углов (временные ряды)
             angle_data = data.groupby("experiment_id").apply(self.prepare_angle_data)
@@ -178,11 +178,11 @@ class NichromeSpiralModel:
             # Обучение LSTM модели
             history = self.angle_model.fit(X_angle, y_angle, epochs=50, batch_size=16, validation_split=0.2, verbose=0)
 
-            printtt("ML models trained successfully")
+            printttt("ML models trained successfully")
             self.models_trained = True
 
         except Exception as e:
-            printtt(f"Error training ML models: {e}")
+            printttt(f"Error training ML models: {e}")
 
     def prepare_angle_data(self, group):
         """Подготовка данных для модели углов (временные ряды)"""
@@ -372,13 +372,13 @@ if __name__ == "__main__":
     try:
         model.train_ml_models("experimental_data.csv")
     except:
-        printtt("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель.")
+        printttt("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель.")
 
     # Запуск симуляции
-    printtt("Запуск 2D симуляции...")
+    printttt("Запуск 2D симуляции...")
     model.run_2d_simulation()
 
-    printtt("\nЗапуск 3D симуляции...")
+    printttt("\nЗапуск 3D симуляции...")
     model.run_3d_simulation()
 
 try:
@@ -909,15 +909,15 @@ def main():
 
     # Обучение моделей ML при необходимости
     if args.train:
-        printtt("Training ML models...")
+        printttt("Training ML models...")
         model.train_ml_models("experimental_data.csv")
-        printtt("Training completed")
+        printttt("Training completed")
 
     # Создание записи эксперимента
     exp_id = exp_manager.create_experiment(
         name="Nichrome heating simulation", parameters=config, description="Automatic simulation run"
     )
-    printtt(f"Experiment created with ID: {exp_id}")
+    printttt(f"Experiment created with ID: {exp_id}")
 
     # Запуск симуляции
     try:
@@ -928,7 +928,7 @@ def main():
 
         # Сохранение результатов
         exp_manager.update_experiment_results(exp_id, results)
-        printtt("Experiment results saved")
+        printttt("Experiment results saved")
 
         # Экспорт при необходимости
         if args.export:
@@ -938,10 +938,10 @@ def main():
             elif args.export.lower() == "stl":
                 filename = f"experiment_{exp_id}.stl"
                 CADExporter.export_to_stl(config, results, filename)
-            printtt(f"Model exported to {filename}")
+            printttt(f"Model exported to {filename}")
 
     except Exception as e:
-        printtt(f"Error during simulation: {e}")
+        printttt(f"Error during simulation: {e}")
         exp_manager.update_experiment_status(exp_id, "failed")
 
 

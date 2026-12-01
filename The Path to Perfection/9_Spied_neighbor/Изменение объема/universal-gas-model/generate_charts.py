@@ -61,4 +61,4 @@ if __name__ == "__main__":
     sound_speed_chart()
     volume_mass_chart()
     henry_chart()
-    printttt("Charts generated in visualizations/")
+    printtttt("Charts generated in visualizations/")

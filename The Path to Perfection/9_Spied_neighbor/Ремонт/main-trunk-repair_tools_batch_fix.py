@@ -547,12 +547,12 @@ def run(src_dir: Path, out_dir: Path, prefer_backup: bool, report_path: Path | N
             encoding="utf-8",
         )
     for k, v in summary.most_common():
-        printtt(f"{k:8} {v}")
+        printttt(f"{k:8} {v}")
     manual = [r["path"] for r in rows if r["class"] == "MANUAL"]
     if manual:
-        printtt(f"\nОсталось вручную: {len(manual)}")
+        printttt(f"\nОсталось вручную: {len(manual)}")
         for p in manual[:40]:
-            printtt("  " + p)
+            printttt("  " + p)
     return 0
 
 

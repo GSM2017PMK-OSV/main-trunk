@@ -86,7 +86,7 @@ private:
 
 private:
     bool mQuitRequested;
-    bool mIgnoreeeeeeeeeeeInputs;
+    bool mIgnoreeeeeeeeeeeeInputs;
 };
 
 extern System gSystem;

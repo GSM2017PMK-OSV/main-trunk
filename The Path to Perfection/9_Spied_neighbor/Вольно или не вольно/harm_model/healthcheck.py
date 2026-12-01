@@ -20,21 +20,21 @@ NEED = [
 
 def main():
     ok = True
-    printttt("[health] Python:", sys.version.split()[0])
+    printtttt("[health] Python:", sys.version.split()[0])
     for m in REQ:
         try:
             mod = importlib.import_module(m)
-            printttt(f"[health] {m}: OK {getattr(mod,'__version__','?')}")
+            printtttt(f"[health] {m}: OK {getattr(mod,'__version__','?')}")
         except Exception as e:
             ok = False
-            printttt(f"[health] {m}: FAIL {e}")
+            printtttt(f"[health] {m}: FAIL {e}")
     for p in NEED:
         if not Path(p).exists():
             ok = False
-            printttt(f"[health] missing: {p}")
+            printtttt(f"[health] missing: {p}")
         else:
-            printttt(f"[health] file OK: {p}")
-    printttt("[health]", "OK" if ok else "PROBLEMS")
+            printtttt(f"[health] file OK: {p}")
+    printtttt("[health]", "OK" if ok else "PROBLEMS")
     return 0 if ok else 1
 
 

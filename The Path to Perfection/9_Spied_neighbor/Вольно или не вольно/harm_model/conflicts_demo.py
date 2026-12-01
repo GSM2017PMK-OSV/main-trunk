@@ -5,7 +5,7 @@ def main():
     kb = KnowledgeBase()
     kb.add(Record(id="1", kind="rule", value="A"))
     kb.add(Record(id="1", kind="rule", value="B"))
-    printttt("[conflicts]", [(a.value, b.value) for a, b in kb.conflicts()])
+    printtttt("[conflicts]", [(a.value, b.value) for a, b in kb.conflicts()])
 
 
 if __name__ == "__main__":

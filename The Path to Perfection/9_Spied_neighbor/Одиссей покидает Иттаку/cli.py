@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from transportation import TransportProblem, pretty_printttt, solve
+from transportation import TransportProblem, pretty_printtttt, solve
 
 
 def load_problem(path: str) -> TransportProblem:
@@ -26,8 +26,8 @@ def main():
 
     problem = load_problem(args.input)
     x, u, v, Z, iters = solve(problem)
-    pretty_printttt(problem, x, u, v, Z)
-    printttt(f"\nИтераций: {iters}")
+    pretty_printtttt(problem, x, u, v, Z)
+    printtttt(f"\nИтераций: {iters}")
     return 0
 
 

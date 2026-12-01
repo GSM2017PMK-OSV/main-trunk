@@ -23,7 +23,7 @@ import pickle
 import warnings
 from datetime import datetime
 
-warnings.filterwarnings("ignoreee")
+warnings.filterwarnings("ignoreeee")
 
 
 # --- класс ComplexSystemModel: целых методов 19, заглушек 0 ---
@@ -143,7 +143,7 @@ class ComplexSystemModel:
                         self.components[comp] = last_row[comp]
 
         except Exception as e:
-            printtt(f"Ошибка загрузки данных: {str(e)}")
+            printttt(f"Ошибка загрузки данных: {str(e)}")
 
     def _get_ml_prediction(self, component):
         """Получение прогноза от ML модели"""
@@ -169,7 +169,7 @@ class ComplexSystemModel:
             return prediction
 
         except Exception as e:
-            printtt(f"ML prediction error for {component}: {str(e)}")
+            printttt(f"ML prediction error for {component}: {str(e)}")
             return 0
 
     def evaluate_expression(self, expr):
@@ -184,7 +184,7 @@ class ComplexSystemModel:
             # Вычисление математического выражения
             return eval(expr, {"__builtins__": None}, self.components)
         except Exception as e:
-            printtt(f"Ошибка вычисления выражения '{expr}': {str(e)}")
+            printttt(f"Ошибка вычисления выражения '{expr}': {str(e)}")
             return 0
 
     def apply_physical_constraints(self, component, value):
@@ -252,7 +252,7 @@ class ComplexSystemModel:
             df = pd.DataFrame(self.history[-10:])
             df.to_sql(f"{self.domain}_history", self.db_engine, if_exists="append", index=False)
         except Exception as e:
-            printtt(f"Ошибка сохранения в БД: {str(e)}")
+            printttt(f"Ошибка сохранения в БД: {str(e)}")
 
     def get_current_state(self):
         """Получение текущего состояния системы"""
@@ -317,7 +317,7 @@ class ComplexSystemModel:
                 G.add_edge(src, base_target, formula=expr)
 
         # Визуализация
-        pos = nx.sprinttg_layout(G)
+        pos = nx.sprintttg_layout(G)
         plt.figure(figsize=(14, 10))
 
         node_values = [G.nodes[n]["value"] for n in G.nodes]
@@ -557,7 +557,7 @@ class StabilityModel:
         # Оценка модели
         y_pred = model.predict(X_test_scaled)
         mse = mean_squared_error(y_test, y_pred)
-        printtt(f"Random Forest MSE: {mse:.4f}")
+        printttt(f"Random Forest MSE: {mse:.4f}")
 
         return model
 
@@ -584,7 +584,7 @@ class StabilityModel:
         # Оценка модели
         y_pred = model.predict(X_test_scaled).flatten()
         mse = mean_squared_error(y_test, y_pred)
-        printtt(f"Neural Network MSE: {mse:.4f}")
+        printttt(f"Neural Network MSE: {mse:.4f}")
 
         return model
 
@@ -601,10 +601,10 @@ class StabilityModel:
                 self.ml_model = tf.keras.models.load_model("ann_model")
                 with open("ann_scaler.pkl", "rb") as f:
                     self.scaler = pickle.load(f)
-            printtt("ML модель успешно загружена")
+            printttt("ML модель успешно загружена")
         except:
             # Если модель не найдена, обучаем новую
-            printtt("Обучение новой ML модели...")
+            printttt("Обучение новой ML модели...")
             X, y = self.generate_training_data()
 
             if self.config.ml_model_type == "rf":
@@ -788,7 +788,7 @@ class StabilityVisualization:
 
     def optimize_critical_points(self, event):
         """Оптимизация критических точек с использованием ML модели"""
-        printtt("Начало оптимизации критических точек...")
+        printttt("Начало оптимизации критических точек...")
 
         # Подготовка данных для прогнозирования
         X_predict = []
@@ -840,7 +840,7 @@ class StabilityVisualization:
         # Обновляем систему
         self.update_system(None)
 
-        printtt("Оптимизация завершена. Критические точки обновлены.")
+        printttt("Оптимизация завершена. Критические точки обновлены.")
 
     def reset_system(self, event):
         """Сброс системы к начальному состоянию"""
@@ -883,7 +883,7 @@ class StabilityVisualization:
         # Обновляем систему
         self.update_system(None)
 
-        printtt("Система сброшена к начальному состоянию.")
+        printttt("Система сброшена к начальному состоянию.")
 
 
 # ===================== ОСНОВНАЯ ПРОГРАММА =====================

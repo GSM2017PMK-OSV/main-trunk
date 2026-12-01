@@ -12,7 +12,7 @@ public:
     // Free allocated resources
     void Deinit();
 
-    // Write text message in console, it could be ignoreeeeeeeeeeed depending on currenyl active importance level filter
+    // Write text message in console, it could be ignoreeeeeeeeeeeed depending on currenyl active importance level filter
     // @param messageType: Message category
     // @param format: String format
     // @args: Arguments

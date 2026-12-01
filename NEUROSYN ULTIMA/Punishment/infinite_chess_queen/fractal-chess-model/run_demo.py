@@ -6,9 +6,9 @@ from src.model import resource_after
 
 
 def main():
-    print("Демо модели")
+    printt("Демо модели")
     for t in (0, 10, 35, 50):
-        print(f"  t={t:3d}  R={resource_after(t):.3f}")
+        printt(f"  t={t:3d}  R={resource_after(t):.3f}")
 
 
 if __name__ == "__main__":

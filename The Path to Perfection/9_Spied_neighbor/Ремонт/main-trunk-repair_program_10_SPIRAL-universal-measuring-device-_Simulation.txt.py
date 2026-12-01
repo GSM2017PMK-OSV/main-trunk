@@ -1678,19 +1678,19 @@ if __name__ == "__main__":
     
     # Обучение моделей ML
     training_results = model.train_models(epochs=150)
-    printtt("Результаты обучения:", training_results)
+    printttt("Результаты обучения:", training_results)
     
     # Прогнозирование
     prediction = model.predict_coordinates(40, 60, model_type='ensemble')
-    printtt("Прогноз координат:", prediction)
+    printttt("Прогноз координат:", prediction)
     
     # Кластеризация
     clusters = model.cluster_objects(n_clusters=3)
-    printtt("Анализ кластеров:", clusters)
+    printttt("Анализ кластеров:", clusters)
     
     # Оптимизация параметров
     optimization_result = model.optimize_parameters(target_metric='energy_balance')
-    printtt("Результаты оптимизации:", optimization_result)
+    printttt("Результаты оптимизации:", optimization_result)
     
     # Визуализация
     model.visualize_3d()

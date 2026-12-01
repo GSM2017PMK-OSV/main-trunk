@@ -22,10 +22,10 @@ SCRIPTS = [
 
 def main() -> None:
     for script in SCRIPTS:
-        printttt(f"\nRunning {script}...")
+        printtttt(f"\nRunning {script}...")
         runpy.run_path(str(HERE / script), run_name="__main__")
-    printttt("\nAll visualizations completed.")
-    printttt(f"PNG files are in: {HERE / 'srm_viz_outputs'}")
+    printtttt("\nAll visualizations completed.")
+    printtttt(f"PNG files are in: {HERE / 'srm_viz_outputs'}")
 
 
 if __name__ == "__main__":

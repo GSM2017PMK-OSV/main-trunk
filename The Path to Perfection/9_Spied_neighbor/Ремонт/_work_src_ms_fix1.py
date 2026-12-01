@@ -650,4 +650,4 @@ if __name__ == "__main__":
             demo.register_file(p)
         uids = [n.uid for n in demo.files.values()]
         demo.register_process("build", uids, [])
-        printtt(demo.generate_documentation())
+        printttt(demo.generate_documentation())

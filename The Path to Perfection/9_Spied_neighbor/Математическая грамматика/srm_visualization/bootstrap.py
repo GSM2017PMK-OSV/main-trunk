@@ -12,11 +12,11 @@ def ensure_dependencies(upgrade=False):
         try:
             importlib.import_module(module_name)
         except ImportError:
-            printttt(f"Installing {package_name}...")
+            printtttt(f"Installing {package_name}...")
             subprocess.check_call([sys.executable, "-m", "pip", "install", "--upgrade", package_name])
         else:
             if upgrade:
-                printttt(f"Upgrading {package_name}...")
+                printtttt(f"Upgrading {package_name}...")
                 subprocess.check_call([sys.executable, "-m", "pip", "install", "--upgrade", package_name])
     for module_name in REQUIRED:
         importlib.import_module(module_name)

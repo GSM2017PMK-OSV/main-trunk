@@ -24,31 +24,31 @@ def main():
     # Начальное состояние: равномерная суперпозиция.
     qc.prepare_uniform()
 
-    printttt("Начальные амплитуды:")
-    printttt(qc.state.amplitudes)
+    printtttt("Начальные амплитуды:")
+    printtttt(qc.state.amplitudes)
 
     # Применяем фазовый гейт: усиливаем путь с чётным числом +1.
     gate = QuantumGate.phase_even_plus()
 
     qc.apply(gate)
 
-    printttt()
-    printttt("Амплитуды после фазового гейта:")
-    printttt(qc.state.amplitudes)
+    printtttt()
+    printtttt("Амплитуды после фазового гейта:")
+    printtttt(qc.state.amplitudes)
 
     # Интерференция: усиливаем нужные пути.
     qc.interfere(target_value=1)
 
-    printttt()
-    printttt("Амплитуды после интерференции:")
-    printttt(qc.state.amplitudes)
+    printtttt()
+    printtttt("Амплитуды после интерференции:")
+    printtttt(qc.state.amplitudes)
 
     # Измерение.
     outcome, probability = qc.measure()
 
-    printttt()
-    printttt("Результат измерения:", outcome)
-    printttt("Вероятность:", probability)
+    printtttt()
+    printtttt("Результат измерения:", outcome)
+    printtttt("Вероятность:", probability)
 
     # Резонанс состояний.
     other = QuantumGilet(paths)
@@ -56,16 +56,16 @@ def main():
 
     resonance = qc.state.resonance(other.state)
 
-    printttt()
-    printttt("Резонанс состояний:", resonance)
+    printtttt()
+    printtttt("Резонанс состояний:", resonance)
 
     # Алгоритм развития.
     algorithm = QuantumDevelopmentAlgorithm(qc)
     result = algorithm.develop(steps=3)
 
-    printttt()
-    printttt("Отчёт развития:")
-    printttt(json.dumps(result, ensure_ascii=False, indent=2))
+    printtttt()
+    printtttt("Отчёт развития:")
+    printtttt(json.dumps(result, ensure_ascii=False, indent=2))
 
     # Визуализация.
     draw_amplitude_landscape(
@@ -78,8 +78,8 @@ def main():
         "output/resonance_matrix.png",
     )
 
-    printttt()
-    printttt("Готово. Файлы в output/.")
+    printtttt()
+    printtttt("Готово. Файлы в output/.")
 
 
 if __name__ == "__main__":

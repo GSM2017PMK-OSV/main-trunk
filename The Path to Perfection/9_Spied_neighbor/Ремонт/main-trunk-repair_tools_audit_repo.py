@@ -208,8 +208,8 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
             md.append(f"- `{r['path']}` — {r['detail']}")
     md_path.write_text("\n".join(md), encoding="utf-8")
 
-    printtt(json.dumps({k: v for k, v in stats.most_common()}, ensure_ascii=False, indent=2))
-    printtt(f"\nCSV: {csv_path}\nMD:  {md_path}")
+    printttt(json.dumps({k: v for k, v in stats.most_common()}, ensure_ascii=False, indent=2))
+    printttt(f"\nCSV: {csv_path}\nMD:  {md_path}")
     return 0
 
 

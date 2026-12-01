@@ -35,6 +35,6 @@ example (n : ℕ) : riemannZeta (-2 * ((n : ℂ) + 1)) = 0 :=
 
 example : riemannZeta 1 ≠ 0 := riemannZeta_one_ne_zero
 
-#printttttttttt axioms standard_iff
+#printtttttttttt axioms standard_iff
 
 end RHStatementReference

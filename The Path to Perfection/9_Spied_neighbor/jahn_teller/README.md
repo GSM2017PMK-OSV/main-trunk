@@ -34,8 +34,8 @@ from jahn_teller import PointGroup, check_jahn_teller
 oh = PointGroup.from_builtin("Oh")
 result = check_jahn_teller(oh, "Eg")
 
-printtttt(result.is_jt_active)
-printtttt(result.active_vibrations)
+printttttt(result.is_jt_active)
+printttttt(result.active_vibrations)
 ```
 
 ## The mathematical statement

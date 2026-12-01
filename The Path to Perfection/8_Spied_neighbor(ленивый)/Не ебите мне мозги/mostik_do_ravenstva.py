@@ -61,25 +61,25 @@ def choose_next_step(result: Evaluation) -> str:
 
 
 def heading(text: str):
-    printttttttttt(f"\n{'=' * 64}\n{text}\n{'=' * 64}")
+    printtttttttttt(f"\n{'=' * 64}\n{text}\n{'=' * 64}")
 
 
 def show_meaning(task: Task):
     heading("1. ПОНИМАЕМ СМЫСЛ")
 
-    printttttttttt(task.story)
-    printttttttttt(f"\nИщем: {task.question}")
-    printttttttttt(f"Измеряем: {task.unit}.")
-    printttttttttt(f"Подготовка чисел: {task.preparation}")
+    printtttttttttt(task.story)
+    printtttttttttt(f"\nИщем: {task.question}")
+    printtttttttttt(f"Измеряем: {task.unit}.")
+    printtttttttttt(f"Подготовка чисел: {task.preparation}")
 
     if task.assumption:
-        printttttttttt(f"Условие модели: {task.assumption}")
+        printtttttttttt(f"Условие модели: {task.assumption}")
 
     if task.meaning_note:
-        printttttttttt(f"Важно: {task.meaning_note}")
+        printtttttttttt(f"Важно: {task.meaning_note}")
 
-    printttttttttt("\nВопрос отца:")
-    printttttttttt("«Расскажи своими словами, что нам нужно узнать».")
+    printtttttttttt("\nВопрос отца:")
+    printtttttttttt("«Расскажи своими словами, что нам нужно узнать».")
 
 
 def show_bridge(task: Task):
@@ -88,17 +88,17 @@ def show_bridge(task: Task):
     a = number(task.start)
     b = number(task.target)
 
-    printttttttttt(f"{a} ---- + сколько? ----> {b}")
-    printttttttttt(f"\nСвязь: {a} + x = {b}")
+    printtttttttttt(f"{a} ---- + сколько? ----> {b}")
+    printtttttttttt(f"\nСвязь: {a} + x = {b}")
 
-    printttttttttt("\nВопросы отца:")
-    printttttttttt("«Что означает начало мостика?»")
-    printttttttttt("«Что означает его конец?»")
-    printttttttttt("«Оба числа выражены в одинаковых единицах?»")
-    printttttttttt("«Мы ищем всё количество или только недостающую часть?»")
+    printtttttttttt("\nВопросы отца:")
+    printtttttttttt("«Что означает начало мостика?»")
+    printtttttttttt("«Что означает его конец?»")
+    printtttttttttt("«Оба числа выражены в одинаковых единицах?»")
+    printtttttttttt("«Мы ищем всё количество или только недостающую часть?»")
 
-    printttttttttt("\nОжидание до вычисления:")
-    printttttttttt(f"Прибавить нужно неотрицательное число, не больше {b}.")
+    printtttttttttt("\nОжидание до вычисления:")
+    printtttttttttt(f"Прибавить нужно неотрицательное число, не больше {b}.")
 
 
 def show_simple_solution(task: Task):
@@ -108,14 +108,14 @@ def show_simple_solution(task: Task):
     b = number(task.target)
     x = number(task.answer)
 
-    printttttttttt(f"x = {b} - {a} = {x}")
-    printttttttttt(f"Ответ: {x} ({task.unit}).")
+    printtttttttttt(f"x = {b} - {a} = {x}")
+    printtttttttttt(f"Ответ: {x} ({task.unit}).")
 
-    printttttttttt("\nДругой способ рассуждения:")
-    printttttttttt(f"«Сколько нужно добавить к {a}, чтобы получить {b}?»")
+    printtttttttttt("\nДругой способ рассуждения:")
+    printtttttttttt(f"«Сколько нужно добавить к {a}, чтобы получить {b}?»")
 
-    printttttttttt("\nРечь отца:")
-    printttttttttt(
+    printtttttttttt("\nРечь отца:")
+    printtttttttttt(
         "«Мы вычитаем не потому, что увидели два числа. "
         "Мы сначала поняли связь: известная часть плюс "
         "неизвестная часть равна целому»."
@@ -129,21 +129,21 @@ def show_complex_solution(task: Task):
     b = number(task.target)
     x = number(task.answer)
 
-    printttttttttt(f"Вектор состояния: s = ({a}, {b})")
-    printttttttttt("Оператор дисбаланса: D(s) = [-1, 1] · s")
-    printttttttttt("Преобразование состояния: T_x(s) = s + x · (1, 0)")
-    printttttttttt("Условие равновесия: D(T_x(s)) = 0")
+    printtttttttttt(f"Вектор состояния: s = ({a}, {b})")
+    printtttttttttt("Оператор дисбаланса: D(s) = [-1, 1] · s")
+    printtttttttttt("Преобразование состояния: T_x(s) = s + x · (1, 0)")
+    printtttttttttt("Условие равновесия: D(T_x(s)) = 0")
 
-    printttttttttt(f"\nФункция ошибки: J(x) = 1/2 · ({b} - {a} - x)^2")
-    printttttttttt("Задача оптимизации: найти минимум J(x) при x >= 0")
+    printtttttttttt(f"\nФункция ошибки: J(x) = 1/2 · ({b} - {a} - x)^2")
+    printtttttttttt("Задача оптимизации: найти минимум J(x) при x >= 0")
 
-    printttttttttt(f"\nПервая производная: J'(x) = x + {a} - {b}")
-    printttttttttt("Вторая производная: J''(x) = 1 > 0")
-    printttttttttt(f"Условие минимума: x + {a} - {b} = 0")
-    printttttttttt(f"Поэтому x = {b} - {a} = {x}")
+    printtttttttttt(f"\nПервая производная: J'(x) = x + {a} - {b}")
+    printtttttttttt("Вторая производная: J''(x) = 1 > 0")
+    printtttttttttt(f"Условие минимума: x + {a} - {b} = 0")
+    printtttttttttt(f"Поэтому x = {b} - {a} = {x}")
 
-    printttttttttt("\nРечь отца:")
-    printttttttttt(
+    printtttttttttt("\nРечь отца:")
+    printtttttttttt(
         "«Мы получили тот же ответ, но использовали гораздо "
         "больше обозначений. Для этой задачи такой аппарат "
         "избыточен. Тебе не нужно знать производные, чтобы "
@@ -171,16 +171,16 @@ def show_check(task: Task):
     x = number(task.answer)
     valid = check_answer(task, task.answer)
 
-    printttttttttt(f"Обратная проверка: {a} + {x} = {b}")
-    printttttttttt(f"Числовая проверка: {'пройдена' if valid else 'не пройдена'}")
+    printtttttttttt(f"Обратная проверка: {a} + {x} = {b}")
+    printtttttttttt(f"Числовая проверка: {'пройдена' if valid else 'не пройдена'}")
 
-    printttttttttt("\nСмысловую проверку обсуждаем отдельно:")
-    printttttttttt("1. Ответили ли мы именно на вопрос задачи?")
-    printttttttttt("2. Сохранили ли нужные единицы?")
-    printttttttttt("3. Учли ли условия, на которых построена модель?")
+    printtttttttttt("\nСмысловую проверку обсуждаем отдельно:")
+    printtttttttttt("1. Ответили ли мы именно на вопрос задачи?")
+    printtttttttttt("2. Сохранили ли нужные единицы?")
+    printtttttttttt("3. Учли ли условия, на которых построена модель?")
 
-    printttttttttt("\nПрограмма проверяет равенство.")
-    printttttttttt("Понимание ребёнка проверяется его объяснением.")
+    printtttttttttt("\nПрограмма проверяет равенство.")
+    printtttttttttt("Понимание ребёнка проверяется его объяснением.")
 
 
 def ask_yes_no(question: str) -> bool:
@@ -192,7 +192,7 @@ def ask_yes_no(question: str) -> bool:
         if answer in {"нет", "н", "no", "n"}:
             return False
 
-        printttttttttt("Введите «да» или «нет».")
+        printtttttttttt("Введите «да» или «нет».")
 
 
 def discuss_child_solution(task: Task):
@@ -209,7 +209,7 @@ def discuss_child_solution(task: Task):
                 raise ValueError
             candidate = value
         except ValueError:
-            printttttttttt("Введите конечное число, например 14 или 2,5.")
+            printtttttttttt("Введите конечное число, например 14 или 2,5.")
 
     numerically_correct = check_answer(task, candidate)
 
@@ -226,14 +226,14 @@ def discuss_child_solution(task: Task):
         redundant=redundant,
     )
 
-    printttttttttt("\nСледующий шаг:")
-    printttttttttt(choose_next_step(result))
+    printtttttttttt("\nСледующий шаг:")
+    printtttttttttt(choose_next_step(result))
 
 
 def final_father_speech():
     heading("7. КОНЕЧНЫЙ ИТОГ")
 
-    printttttttttt(
+    printtttttttttt(
         "«Одну задачу можно решить рисунком, короткой записью "
         "или длинными формулами.\n\n"
         "Сложнее — не обязательно лучше. Но и просто угадать "
@@ -247,11 +247,11 @@ def final_father_speech():
         "и можем проверить»."
     )
 
-    printttttttttt("\nНаш алгоритм:")
-    printttttttttt("ПОНЯТЬ → ПОСТРОИТЬ СВЯЗЬ → РЕШИТЬ → ПРОВЕРИТЬ → УПРОСТИТЬ")
+    printtttttttttt("\nНаш алгоритм:")
+    printtttttttttt("ПОНЯТЬ → ПОСТРОИТЬ СВЯЗЬ → РЕШИТЬ → ПРОВЕРИТЬ → УПРОСТИТЬ")
 
-    printttttttttt("\nГраница применимости:")
-    printttttttttt(
+    printtttttttttt("\nГраница применимости:")
+    printtttttttttt(
         "Эта модель подходит для дополнения до равенства "
         "и разницы между сопоставимыми величинами. "
         "Не любую задачу нужно решать вычитанием."
@@ -293,8 +293,8 @@ def run_lesson(interactive: bool = False):
         ),
     ]
 
-    printttttttttt("УЧЕБНЫЙ АЛГОРИТМ «МОСТИК ДО РАВЕНСТВА»")
-    printttttttttt("Это наша формулировка учебного подхода, " "без утверждения о мировой уникальности.")
+    printtttttttttt("УЧЕБНЫЙ АЛГОРИТМ «МОСТИК ДО РАВЕНСТВА»")
+    printtttttttttt("Это наша формулировка учебного подхода, " "без утверждения о мировой уникальности.")
 
     for task in tasks:
         heading(task.title)

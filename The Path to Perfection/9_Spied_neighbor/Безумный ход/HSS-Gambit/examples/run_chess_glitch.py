@@ -11,12 +11,12 @@ def main():
 
     # Шаг модели
     psi_new, victory = model.step(psi, move)
-    printtt(f"Victory: {victory}")
+    printttt(f"Victory: {victory}")
 
     # Визуализация "хода из ниоткуда"
     glitch_move = model.zero.find_glitch_move()
     if glitch_move:
-        printtt(f"Glitch Move: {glitch_move}")
+        printttt(f"Glitch Move: {glitch_move}")
         plot_chess_glitch(board, glitch_move)
 
 

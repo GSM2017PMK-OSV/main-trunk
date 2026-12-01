@@ -13,39 +13,39 @@ def main() -> None:
         progression_length=3,
     )
 
-    printttt("SRM model: X = S + R + E")
-    printttt()
+    printtttt("SRM model: X = S + R + E")
+    printtttt()
 
     decomposition = report["decomposition"]
-    printttt("1. Decomposition")
-    printtt(f"   structrue score: {decomposition['structrue_score']:.4f}")
-    printttt(f"   Gowers U^2 norm: {decomposition['gowers_u2']:.4f}")
-    printttt()
+    printtttt("1. Decomposition")
+    printttt(f"   structrue score: {decomposition['structrue_score']:.4f}")
+    printtttt(f"   Gowers U^2 norm: {decomposition['gowers_u2']:.4f}")
+    printtttt()
 
     inversion = report["inversion"]
-    printttt("2. Inversion")
-    printtt(f"   structrued: {inversion['is_structrued']}")
-    printttt(f"   best alpha: {inversion['best_alpha']:.6f}")
-    printttt()
+    printtttt("2. Inversion")
+    printttt(f"   structrued: {inversion['is_structrued']}")
+    printtttt(f"   best alpha: {inversion['best_alpha']:.6f}")
+    printtttt()
 
     counting = report["counting"]
-    printttt("3. Additive configurations")
-    printttt(f"   3-term progressions: {counting['progression_count']}")
-    printttt(f"   density: {counting['density']:.4f}")
-    printttt()
+    printtttt("3. Additive configurations")
+    printtttt(f"   3-term progressions: {counting['progression_count']}")
+    printtttt(f"   density: {counting['density']:.4f}")
+    printtttt()
 
     recovery = report["recovery"]
-    printttt("4. Compressed recovery")
-    printttt(f"   measurements: {recovery['measurements']}")
-    printttt(f"   true sparsity: {recovery['true_sparsity']}")
-    printttt(f"   relative error: {recovery['relative_error']:.4f}")
-    printttt()
+    printtttt("4. Compressed recovery")
+    printtttt(f"   measurements: {recovery['measurements']}")
+    printtttt(f"   true sparsity: {recovery['true_sparsity']}")
+    printtttt(f"   relative error: {recovery['relative_error']:.4f}")
+    printtttt()
 
     transfer = report["transfer"]
-    printttt("5. Transfer test")
-    printttt(f"   planted progression: {transfer['planted_progression']}")
-    printttt(f"   found progressions: {transfer['progression_count']}")
-    printttt(f"   pseudorandomness deviation: {transfer['pseudorandomness_deviation']:.4f}")
+    printtttt("5. Transfer test")
+    printtttt(f"   planted progression: {transfer['planted_progression']}")
+    printtttt(f"   found progressions: {transfer['progression_count']}")
+    printtttt(f"   pseudorandomness deviation: {transfer['pseudorandomness_deviation']:.4f}")
 
 
 if __name__ == "__main__":
