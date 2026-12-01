@@ -8,8 +8,11 @@
   tau_a a' = a_target - a,  a_target = a0 - beta (k_s/k_ref - 1)
 Реализация (RK4, обработка контакта, метрики) — НОВОЕ.
 """
+
 from dataclasses import dataclass
+
 import numpy as np
+
 from .params import Params
 
 
@@ -21,10 +24,10 @@ class Result:
     y2: np.ndarray
     v2: np.ndarray
     a: np.ndarray
-    Fg: np.ndarray      # сила реакции опоры
+    Fg: np.ndarray  # сила реакции опоры
     Fleg: np.ndarray
-    dL: np.ndarray      # сжатие ноги
-    ds: np.ndarray      # сжатие подошвы
+    dL: np.ndarray  # сжатие ноги
+    ds: np.ndarray  # сжатие подошвы
     vs: np.ndarray
     params: Params
 
@@ -37,7 +40,7 @@ def _forces(p: Params, y1, v1, y2, v2, a):
     ds = -y1
     vs = -v1
     if ds > 0.0:
-        Fs = p.k_s * ds + p.k_s3 * ds ** 3 + p.c_s * vs
+        Fs = p.k_s * ds + p.k_s3 * ds**3 + p.c_s * vs
         Fs = max(Fs, 0.0)
     else:
         Fs = 0.0
@@ -54,13 +57,15 @@ def _a_target(p: Params) -> float:
 def _rhs(p: Params, s, a_t):
     y1, v1, y2, v2, a = s
     Fs, Fl, *_ = _forces(p, y1, v1, y2, v2, a)
-    return np.array([
-        v1,
-        (Fs - Fl) / p.m1 - p.g,
-        v2,
-        Fl / p.m2 - p.g,
-        (a_t - a) / p.tau_a,
-    ])
+    return np.array(
+        [
+            v1,
+            (Fs - Fl) / p.m1 - p.g,
+            v2,
+            Fl / p.m2 - p.g,
+            (a_t - a) / p.tau_a,
+        ]
+    )
 
 
 def simulate(p: Params) -> Result:
@@ -82,6 +87,17 @@ def simulate(p: Params) -> Result:
         s = s + p.dt / 6.0 * (k1 + 2 * k2 + 2 * k3 + k4)
         t += p.dt
     A = np.array(rows)
-    return Result(t=A[:, 0], y1=A[:, 1], v1=A[:, 2], y2=A[:, 3], v2=A[:, 4],
-                  a=A[:, 5], Fg=A[:, 6], Fleg=A[:, 7], dL=A[:, 8],
-                  ds=A[:, 9], vs=A[:, 10], params=p)
+    return Result(
+        t=A[:, 0],
+        y1=A[:, 1],
+        v1=A[:, 2],
+        y2=A[:, 3],
+        v2=A[:, 4],
+        a=A[:, 5],
+        Fg=A[:, 6],
+        Fleg=A[:, 7],
+        dL=A[:, 8],
+        ds=A[:, 9],
+        vs=A[:, 10],
+        params=p,
+    )

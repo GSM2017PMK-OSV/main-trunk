@@ -6,8 +6,11 @@
   th = tau_g / (k_theta + k_pf r_w^2 + k_mtp a)  — НОВОЕ (упрощение).
 Профиль центра давления CoP по времени (линейный от пятки к носку) — НОВОЕ.
 """
+
 from dataclasses import dataclass
+
 import numpy as np
+
 from .model import Result
 
 
@@ -29,7 +32,7 @@ def foot_response(res: Result) -> FootResponse:
     x_cop = p.foot_len * phase
     arm = np.maximum(x_cop - p.mtp_frac * p.foot_len, 0.0)
     tau_g = res.Fg * arm
-    k_f = p.k_pf * p.r_w ** 2
+    k_f = p.k_pf * p.r_w**2
     k_m = p.k_mtp * res.a
     k_tot = p.k_theta + k_f + k_m
     theta = tau_g / k_tot

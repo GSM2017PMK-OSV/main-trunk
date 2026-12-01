@@ -7,6 +7,7 @@ import os
 import textwrap
 from datetime import datetime
 
+
 def get_desktop_path():
     home = os.path.expanduser("~")
     for p in [

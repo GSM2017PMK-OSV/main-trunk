@@ -6,6 +6,7 @@ add_postman.py — добавляет Почтальона: агента без 
 import os
 import textwrap
 
+
 def get_desktop_path():
     home = os.path.expanduser("~")
     for p in [

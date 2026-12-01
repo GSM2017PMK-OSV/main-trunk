@@ -6,6 +6,7 @@ add_finist.py — добавляет Финиста Ясна Сокола: фи�
 import os
 import textwrap
 
+
 def get_desktop_path():
     home = os.path.expanduser("~")
     for p in [

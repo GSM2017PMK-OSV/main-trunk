@@ -7,6 +7,7 @@ add_vasilisa_love.py — переосмысляет Василису как лю
 import os
 import textwrap
 
+
 def get_desktop_path():
     home = os.path.expanduser("~")
     for p in [

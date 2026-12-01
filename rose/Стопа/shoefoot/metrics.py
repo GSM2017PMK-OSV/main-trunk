@@ -1,7 +1,9 @@
 """Метрики. Определения L, E_s, eta_s — ДУБЛИКАТ (сессия), блок 4. Код — НОВОЕ."""
+
 import numpy as np
-from .model import Result
+
 from .foot import foot_response
+from .model import Result
 
 
 def _trapz(y, x):
@@ -17,7 +19,7 @@ def compute_metrics(res: Result) -> dict:
     vs = res.vs
     w_in = _trapz(Fs_el * np.maximum(vs, 0.0), t)
     w_out = _trapz(Fs_el * np.maximum(-vs, 0.0), t)
-    e_diss = _trapz(p.c_s * vs ** 2 * (res.ds > 0), t)
+    e_diss = _trapz(p.c_s * vs**2 * (res.ds > 0), t)
     fr = foot_response(res)
     k_leg_peak = float(np.max(res.Fleg) / max(np.max(res.dL), 1e-9))
     bw = p.body_mass * p.g
@@ -31,7 +33,7 @@ def compute_metrics(res: Result) -> dict:
         "shoe_return_fraction": float(w_out / w_in) if w_in > 0 else float("nan"),
         "shoe_dissipated_J": e_diss,
         "activation_mean": float(np.mean(res.a)),
-        "activation_integral_s": _trapz(res.a ** 2, t),
+        "activation_integral_s": _trapz(res.a**2, t),
         "fascia_peak_tension_N": float(fr.fascia_tension.max()),
         "fascia_peak_energy_J": float(fr.fascia_energy.max()),
         "mtp_muscle_torque_peak_Nm": float(fr.tau_muscle.max()),

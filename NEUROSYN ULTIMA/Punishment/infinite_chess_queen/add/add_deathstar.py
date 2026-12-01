@@ -6,6 +6,7 @@ add_deathstar.py — добавляет Рой агентов «Звезда С�
 import os
 import textwrap
 
+
 def get_desktop_path():
     home = os.path.expanduser("~")
     for p in [

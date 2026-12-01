@@ -6,6 +6,7 @@ add_vasilisa.py — добавляет Василису Прекрасную к�
 import os
 import textwrap
 
+
 def get_desktop_path():
     home = os.path.expanduser("~")
     for p in [

@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from shoefoot import Params, simulate, compute_metrics
+from shoefoot import Params, compute_metrics, simulate
 from shoefoot.params import series_stiffness
 
 
@@ -17,7 +17,8 @@ def test_contact_ends_and_force_nonnegative():
 
 
 def test_impulse_momentum_theorem():
-    p = Params(); r = simulate(p)
+    p = Params()
+    r = simulate(p)
     M = p.body_mass
     vcm0 = -p.v0
     vcm1 = (p.m1 * r.v1[-1] + p.m2 * r.v2[-1]) / M
@@ -29,19 +30,21 @@ def test_impulse_momentum_theorem():
 def test_energy_conserved_without_damping():
     p = Params(zeta_s=0.0, c_t=0.0, beta=0.0)
     r = simulate(p)
+
     def E(i):
-        ds = max(-r.y1[i], 0); dL = r.y1[i] - r.y2[i]
+        ds = max(-r.y1[i], 0)
+        dL = r.y1[i] - r.y2[i]
         U = 0.5 * p.k_s * ds**2 + 0.25 * p.k_s3 * ds**4 + 0.5 * (p.k_t + p.kappa * p.a0) * dL**2
-        K = 0.5 * p.m1 * r.v1[i]**2 + 0.5 * p.m2 * r.v2[i]**2
+        K = 0.5 * p.m1 * r.v1[i] ** 2 + 0.5 * p.m2 * r.v2[i] ** 2
         G = p.m1 * p.g * r.y1[i] + p.m2 * p.g * r.y2[i]
         return U + K + G
+
     e0, e1 = E(0), E(len(r.t) - 1)
     assert e1 == pytest.approx(e0, rel=0.03)
 
 
 def test_loading_rate_grows_with_shoe_stiffness_when_tuning_off():
-    lr = [compute_metrics(simulate(Params(k_s=k, beta=0.0)))["loading_rate_N_s"]
-          for k in (1e5, 2e5, 4e5)]
+    lr = [compute_metrics(simulate(Params(k_s=k, beta=0.0)))["loading_rate_N_s"] for k in (1e5, 2e5, 4e5)]
     assert lr[0] < lr[1] < lr[2]
 
 

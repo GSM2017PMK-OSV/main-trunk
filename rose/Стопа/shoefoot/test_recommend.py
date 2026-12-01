@@ -1,4 +1,4 @@
-from shoefoot import RunnerProfile, recommend, PRESETS
+from shoefoot import PRESETS, RunnerProfile, recommend
 
 
 def texts(recs):

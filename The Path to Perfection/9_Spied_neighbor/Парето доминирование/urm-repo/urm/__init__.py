@@ -1,5 +1,5 @@
-from .model import URM, Source, Expert, Task
+from .model import URM, Expert, Source, Task
 from .optimizer import optimize
-from .visualize import plot_pareto, plot_beliefs
+from .visualize import plot_beliefs, plot_pareto
 
-__all__=["URM","Source","Expert","Task","optimize","plot_pareto","plot_beliefs"]
+__all__ = ["URM", "Source", "Expert", "Task", "optimize", "plot_pareto", "plot_beliefs"]
