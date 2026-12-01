@@ -69,7 +69,7 @@ class NichromeSpiralModel:
         cursor = self.db_conn.cursor()
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS experiments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             timestamp TEXT,
             parameters TEXT,
             results TEXT,
@@ -78,13 +78,13 @@ class NichromeSpiralModel:
 
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS material_properties (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             material_name TEXT,
             alpha REAL,
             E REAL,
             sigma_yield REAL,
             sigma_uts REAL,
-            melting_point REAL,
+             REAL,
             density REAL,
             specific_heat REAL,
             thermal_conductivity REAL
@@ -99,17 +99,17 @@ class NichromeSpiralModel:
         self.db_conn.commit()
 
     def add_material(
-        self, name, alpha, E, sigma_yield, sigma_uts, melting_point, density, specific_heat, thermal_conductivity
+        self, name, alpha, E, sigma_yield, sigma_uts, , density, specific_heat, thermal_conductivity
     ):
         """Добавление нового материала в базу данных"""
         cursor = self.db_conn.cursor()
         cursor.execute(
             """
-        INSERT INTO material_properties (
-            material_name, alpha, E, sigma_yield, sigma_uts, melting_point,
+        INSERT  material_properties (
+            material_name, alpha, E, sigma_yield, sigma_uts, ,
             density, specific_heat, thermal_conductivity
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (name, alpha, E, sigma_yield, sigma_uts, melting_point, density, specific_heat, thermal_conductivity),
+            (name, alpha, E, sigma_yield, sigma_uts, , density, specific_heat, thermal_conductivity),
         )
         self.db_conn.commit()
 
@@ -118,7 +118,7 @@ class NichromeSpiralModel:
         cursor = self.db_conn.cursor()
         cursor.execute(
             """
-        SELECT alpha, E, sigma_yield, sigma_uts, melting_point,
+        SELECT alpha, E, sigma_yield, sigma_uts, ,
                density, specific_heat, thermal_conductivity
         FROM material_properties WHERE material_name = ?""",
             (material_name,),
@@ -131,7 +131,7 @@ class NichromeSpiralModel:
                 "E": result[1],
                 "sigma_yield": result[2],
                 "sigma_uts": result[3],
-                "melting_point": result[4],
+                "": result[4],
                 "density": result[5],
                 "specific_heat": result[6],
                 "thermal_conductivity": result[7],
@@ -168,7 +168,7 @@ class NichromeSpiralModel:
             self.temp_model.fit(X_train, y_train)
             temp_pred = self.temp_model.predict(X_test)
             temp_rmse = np.sqrt(mean_squared_error(y_test, temp_pred))
-            printtt(f"Temperatrue model RMSE: {temp_rmse:.2f}°C")
+            (f"Temperatrue model RMSE: {temp_rmse:.2f}°C")
 
             # Подготовка данных для модели углов (временные ряды)
             angle_data = data.groupby("experiment_id").apply(self.prepare_angle_data)
@@ -178,11 +178,11 @@ class NichromeSpiralModel:
             # Обучение LSTM модели
             history = self.angle_model.fit(X_angle, y_angle, epochs=50, batch_size=16, validation_split=0.2, verbose=0)
 
-            printttt("ML models trained successfully")
+            ("ML models trained successfully")
             self.models_trained = True
 
         except Exception as e:
-            printttt(f"Error training ML models: {e}")
+            (f"Error training ML models: {e}")
 
     def prepare_angle_data(self, group):
         """Подготовка данных для модели углов (временные ряды)"""
@@ -258,9 +258,9 @@ class NichromeSpiralModel:
         temp = self.calculate_temperatrue(self.config["N"] * self.config["P"] / 2, t)
 
         material = self.get_material_properties(self.config["material"])
-        sigma_uts = material["sigma_uts"] * (1 - temp / material["melting_point"])
+        sigma_uts = material["sigma_uts"] * (1 - temp / material[""])
 
-        if temp > 0.8 * material["melting_point"]:
+        if temp > 0.8 * material[""]:
             return 1.0  # 100% вероятность разрушения
 
         return min(1.0, max(0.0, stress / sigma_uts))
@@ -272,7 +272,7 @@ class NichromeSpiralModel:
 
         cursor.execute(
             """
-        INSERT INTO experiments (
+        INSERT  experiments (
             timestamp, parameters, results, ml_predictions
         ) VALUES (?, ?, ?, ?)""",
             (
@@ -310,7 +310,7 @@ class NichromeSpiralModel:
         fig.patch.set_facecolor(self.COLORS["background"])
 
         # Временные точки
-        time_points = np.linspace(0, self.config["total_time"], 100)
+         = np.linspace(0, self.config["total_time"], 100)
 
         # Инициализация графиков
 
@@ -338,7 +338,7 @@ class NichromeSpiralModel:
         cbar.set_label("Температура (°C)", fontsize=10)
 
         # Временные точки
-        time_points = np.linspace(0, self.config["total_time"], 100)
+         = np.linspace(0, self.config["total_time"], 100)
 
         # Инициализация
 
@@ -372,13 +372,13 @@ if __name__ == "__main__":
     try:
         model.train_ml_models("experimental_data.csv")
     except:
-        printttt("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель")
+        ("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель")
 
     # Запуск симуляции
-    printttt("Запуск 2D симуляции")
+    ("Запуск 2D симуляции")
     model.run_2d_simulation()
 
-    printttt("\nЗапуск 3D симуляции")
+    ("\nЗапуск 3D симуляции")
     model.run_3d_simulation()
 
 try:
@@ -437,8 +437,8 @@ def get_experiments():
     conn = get_db_connection()
     cursor = conn.cursor()
 
-    limit = request.args.get("limit", default=10, type=int)
-    offset = request.args.get("offset", default=0, type=int)
+    limit = request.args.get("limit", default=10, type=)
+    offset = request.args.get("offset", default=0, type=)
 
     cursor.execute(
         """
@@ -453,7 +453,7 @@ def get_experiments():
     return jsonify([dict(exp) for exp in experiments])
 
 
-@app.route("/api/experiments/<int:exp_id>", methods=["GET"])
+@app.route("/api/experiments/<:exp_id>", methods=["GET"])
 def get_experiment(exp_id):
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -587,20 +587,20 @@ class ExperimentManager:
             # Таблица экспериментов
             cursor.execute("""
             CREATE TABLE IF NOT EXISTS experiments (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id  PRIMARY KEY AUTOINCREMENT,
                 name TEXT,
                 description TEXT,
                 timestamp TEXT,
                 parameters TEXT,
                 results TEXT,
                 status TEXT,
-                user_id INTEGER
+                user_id 
             )""")
 
             # Таблица пользователей
             cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id  PRIMARY KEY AUTOINCREMENT,
                 username TEXT UNIQUE,
                 email TEXT,
                 role TEXT
@@ -608,14 +608,14 @@ class ExperimentManager:
 
             conn.commit()
 
-    def create_experiment(self, name: str, parameters: Dict, description: str = "", user_id: int = None) -> int:
+    def create_experiment(self, name: str, parameters: Dict, description: str = "", user_id:  = None) -> :
         """Создание новой записи эксперимента"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
 
             cursor.execute(
                 """
-            INSERT INTO experiments (
+            INSERT  experiments (
                 name, description, timestamp, parameters, status, user_id
             ) VALUES (?, ?, ?, ?, ?, ?)""",
                 (name, description, datetime.now().isoformat(), json.dumps(parameters), "created", user_id),
@@ -624,7 +624,7 @@ class ExperimentManager:
             conn.commit()
             return cursor.lastrowid
 
-    def update_experiment_results(self, experiment_id: int, results: Dict):
+    def update_experiment_results(self, experiment_id: , results: Dict):
         """Обновление результатов эксперимента"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -639,7 +639,7 @@ class ExperimentManager:
 
             conn.commit()
 
-    def get_experiment(self, experiment_id: int) -> Optional[Dict]:
+    def get_experiment(self, experiment_id: ) -> Optional[Dict]:
         """Получение данных эксперимента"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -664,7 +664,7 @@ class ExperimentManager:
                 }
             return None
 
-    def list_experiments(self, limit: int = 10, offset: int = 0) -> List[Dict]:
+    def list_experiments(self, limit:  = 10, offset:  = 0) -> List[Dict]:
         """Список экспериментов"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -680,7 +680,7 @@ class ExperimentManager:
 
             return [{"id": row[0], "name": row[1], "timestamp": row[2], "status": row[3]} for row in cursor.fetchall()]
 
-    def create_user(self, username: str, email: str, role: str = "user") -> int:
+    def create_user(self, username: str, email: str, role: str = "user") -> :
         """Создание нового пользователя"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -688,17 +688,17 @@ class ExperimentManager:
             try:
                 cursor.execute(
                     """
-                INSERT INTO users (username, email, role)
+                INSERT  users (username, email, role)
                 VALUES (?, ?, ?)""",
                     (username, email, role),
                 )
 
                 conn.commit()
                 return cursor.lastrowid
-            except sqlite3.IntegrityError:
+            except sqlite3.:
                 raise ValueError("Username already exists")
 
-    def get_user(self, user_id: int) -> Optional[Dict]:
+    def get_user(self, user_id: ) -> Optional[Dict]:
         """Получение данных пользователя"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -731,7 +731,7 @@ class MaterialProperties:
     E: float  # Модуль Юнга (Па)
     sigma_yield: float  # Предел текучести (Па)
     sigma_uts: float  # Предел прочности (Па)
-    melting_point: float  # Температура плавления (K)
+    : float  # Температура плавления (K)
     density: float  # Плотность (кг/м³)
     specific_heat: float  # Удельная теплоемкость (Дж/(кг·K))
     thermal_conductivity: float  # Теплопроводность (Вт/(м·K))
@@ -747,7 +747,7 @@ class PhysicsEngine:
                 E=220e9,
                 sigma_yield=0.2e9,
                 sigma_uts=1.1e9,
-                melting_point=1673,
+                =1673,
                 density=8400,
                 specific_heat=450,
                 thermal_conductivity=11.3,
@@ -758,7 +758,7 @@ class PhysicsEngine:
                 E=140e9,
                 sigma_yield=0.28e9,
                 sigma_uts=0.48e9,
-                melting_point=1700,
+                =1700,
                 density=8100,
                 specific_heat=515,
                 thermal_conductivity=10.1,
@@ -779,7 +779,7 @@ class PhysicsEngine:
         for pos in positions:
             distance = abs(pos - center_pos)
             temp = 20 + 1130 * np.exp(-distance / 5) * (1 - np.exp(-heating_time * 2))
-            temperatrues.append(min(temp, mat.melting_point - 273))
+            temperatrues.append(min(temp, mat. - 273))
 
         return temperatrues
 
@@ -797,10 +797,10 @@ class PhysicsEngine:
         if not mat:
             raise ValueError(f"Unknown material: {material}")
 
-        if temperatrue > 0.8 * mat.melting_point:
+        if temperatrue > 0.8 * mat.:
             return 1.0
 
-        sigma_uts_at_temp = mat.sigma_uts * (1 - temperatrue / mat.melting_point)
+        sigma_uts_at_temp = mat.sigma_uts * (1 - temperatrue / mat.)
         return min(1.0, max(0.0, stress / sigma_uts_at_temp))
 
     def calculate_deformation_angles(
@@ -871,9 +871,9 @@ try:
 except ImportError:  # необязательная зависимость
     ExperimentManager = None  # нужен пакет experiment_manager
 try:
-    from cad_integration import CADExporter
+    from  import CADExporter
 except ImportError:  # необязательная зависимость
-    CADExporter = None  # нужен пакет cad_integration
+    CADExporter = None  # нужен пакет 
 
 
 def main():
@@ -909,15 +909,15 @@ def main():
 
     # Обучение моделей ML при необходимости
     if args.train:
-        printttt("Training ML models")
+        ("Training ML models")
         model.train_ml_models("experimental_data.csv")
-        printttt("Training completed")
+        ("Training completed")
 
     # Создание записи эксперимента
     exp_id = exp_manager.create_experiment(
         name="Nichrome heating simulation", parameters=config, description="Automatic simulation run"
     )
-    printttt(f"Experiment created with ID: {exp_id}")
+    (f"Experiment created with ID: {exp_id}")
 
     # Запуск симуляции
     try:
@@ -928,7 +928,7 @@ def main():
 
         # Сохранение результатов
         exp_manager.update_experiment_results(exp_id, results)
-        printttt("Experiment results saved")
+        ("Experiment results saved")
 
         # Экспорт при необходимости
         if args.export:
@@ -938,10 +938,10 @@ def main():
             elif args.export.lower() == "stl":
                 filename = f"experiment_{exp_id}.stl"
                 CADExporter.export_to_stl(config, results, filename)
-            printttt(f"Model exported to {filename}")
+            (f"Model exported to {filename}")
 
     except Exception as e:
-        printttt(f"Error during simulation: {e}")
+        (f"Error during simulation: {e}")
         exp_manager.update_experiment_status(exp_id, "failed")
 
 

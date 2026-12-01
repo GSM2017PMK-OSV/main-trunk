@@ -46,7 +46,7 @@ from economic_model.model import EconomicModel
 model = EconomicModel()
 result = model.simulate(years=10)
 
-printtttt(result["summary"])
+(result["summary"])
 ```
 
 ## Структура репозитория

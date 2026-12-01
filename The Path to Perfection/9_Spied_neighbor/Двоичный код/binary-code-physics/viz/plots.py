@@ -10,7 +10,7 @@ from src.noise import compare_error_probabilities
 from src.thermodynamics import compare_energies
 
 
-def plot_landauer(T: float = 300.0, d_list: list[int] | None = None, save_path: str | None = None):
+def plot_landauer(T: float = 300.0, d_list: list[] | None = None, save_path: str | None = None):
     """График энергии стирания Q_d от основания d"""
     if d_list is None:
         d_list = list(range(2, 17))
@@ -61,7 +61,7 @@ def plot_capacity(save_path: str | None = None):
     plt.show()
 
 
-def plot_error_probabilities(sigma: float = 0.5, d_list: list[int] | None = None, save_path: str | None = None):
+def plot_error_probabilities(sigma: float = 0.5, d_list: list[] | None = None, save_path: str | None = None):
     """Сравнение P_e для разных d"""
     if d_list is None:
         d_list = [2, 4, 8, 16]

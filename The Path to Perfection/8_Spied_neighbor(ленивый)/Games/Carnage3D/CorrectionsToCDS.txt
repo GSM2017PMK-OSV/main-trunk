@@ -5,9 +5,9 @@ Corrections and Notes regarding DMA's GTA technical doument [cds.doc v12.10]
     Door_info_struct (Player position to enter)
 
     typedef struct {
-       Int16 rpy, rpx; // Y is first!  X&Y; are measured from the exact CENTER of the car.
-       Int16 object   //unused
-       Int16 delta  // unused (sadly the "second" door on many cars will never function)
+        rpy, rpx; // Y is first!  X&Y; are measured from the exact CENTER of the car.
+        object   //unused
+        delta  // unused (sadly the "second" door on many cars will never function)
     } door_info_struct;
 
     Excluded Vehicle Types:
@@ -21,15 +21,15 @@ Corrections and Notes regarding DMA's GTA technical doument [cds.doc v12.10]
     find the location of the sprites in the sprite_graphics data.
 
     8bit: *ptr is a long offset to sprite in sprite_graphics pages
-        Page number = ptr intDivide 65536
-        Y position of the sprite in the page = Int((ptr Mod 65536) / 256)
+        Page number = ptr  65536
+        Y position of the sprite in the page = ((ptr Mod 65536) / 256)
         X position of the sprite in the page = (ptr Mod 65536) Mod 256
 
     24bit: *ptr field is REPLACED with something like the following:
-        Int ---- CLUT (to be reindexed by PalIndex)
+         ---- CLUT (to be reindexed by PalIndex)
         Byte ---- x offset in page
         Byte ---- y offset in page
-        Int ---- page number in Sprite_Graphics
+         ---- page number in Sprite_Graphics
 
 Jeff's notes:
 
@@ -47,7 +47,7 @@ Jeff's notes:
                 loop delta( ).size {
                                 
                         total_offset+=offset
-                        yo = (total_offset intDivide 256)
+                        yo = (total_offset  256)
                         xo = (total_offset MOD 256)
 
                         loop x =  0 .. length-1 {
@@ -81,6 +81,6 @@ Jeff's notes:
 
         sprite.RealClut = palIndex(sprite.Clut + tileClutsOffset)
 
-    Exactly how to use PalIndex to remap. - just an array of int16s, used to reindex the sprite.clut to a CLUT.
+    Exactly how to use PalIndex to remap. - just an array of , used to reindex the sprite.clut to a CLUT.
     How to convert all those relative numbered CarInfos to Absolute Sprite numbers... soon...
     much more...

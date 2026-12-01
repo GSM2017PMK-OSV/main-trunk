@@ -26,7 +26,7 @@
 
 #define _GNU_SOURCE
 
-#include "internal.h"
+#include ".h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -41,16 +41,16 @@
 
 static void shellSurfaceHandlePing(void* data,
                                    struct wl_shell_surface* shellSurface,
-                                   uint32_t serial)
+                                    serial)
 {
     wl_shell_surface_pong(shellSurface, serial);
 }
 
 static void shellSurfaceHandleConfigure(void* data,
                                         struct wl_shell_surface* shellSurface,
-                                        uint32_t edges,
-                                        int32_t width,
-                                        int32_t height)
+                                         edges,
+                                         width,
+                                         height)
 {
     _GLFWwindow* window = data;
     float aspectRatio;
@@ -105,9 +105,9 @@ static const struct wl_shell_surface_listener shellSurfaceListener = {
     shellSurfaceHandlePopupDone
 };
 
-static int createTmpfileCloexec(char* tmpname)
+static  createTmpfileCloexec(char* tmpname)
 {
-    int fd;
+     fd;
 
     fd = mkostemp(tmpname, O_CLOEXEC);
     if (fd >= 0)
@@ -136,13 +136,13 @@ static int createTmpfileCloexec(char* tmpname)
  * is set to ENOSPC. If posix_fallocate() is not supported, program may
  * receive SIGBUS on accessing mmap()'ed file contents instead.
  */
-static int createAnonymousFile(off_t size)
+static  createAnonymousFile(off_t size)
 {
     static const char template[] = "/glfw-shared-XXXXXX";
     const char* path;
     char* name;
-    int fd;
-    int ret;
+     fd;
+     ret;
 
 #ifdef HAVE_MEMFD_CREATE
     fd = memfd_create("glfw-shared", MFD_CLOEXEC | MFD_ALLOW_SEALING);
@@ -197,10 +197,10 @@ static struct wl_buffer* createShmBuffer(const GLFWimage* image)
 {
     struct wl_shm_pool* pool;
     struct wl_buffer* buffer;
-    int stride = image->width * 4;
-    int length = image->width * image->height * 4;
+     stride = image->width * 4;
+     length = image->width * image->height * 4;
     void* data;
-    int fd, i;
+     fd, i;
 
     fd = createAnonymousFile(length);
     if (fd < 0)
@@ -227,7 +227,7 @@ static struct wl_buffer* createShmBuffer(const GLFWimage* image)
     unsigned char* target = data;
     for (i = 0;  i < image->width * image->height;  i++, source += 4)
     {
-        unsigned int alpha = source[3];
+        unsigned  alpha = source[3];
 
         *target++ = (unsigned char) ((source[2] * alpha) / 255);
         *target++ = (unsigned char) ((source[1] * alpha) / 255);
@@ -249,8 +249,8 @@ static struct wl_buffer* createShmBuffer(const GLFWimage* image)
 static void createDecoration(_GLFWdecorationWayland* decoration,
                              struct wl_surface* parent,
                              struct wl_buffer* buffer, GLFWbool opaque,
-                             int x, int y,
-                             int width, int height)
+                              x,  y,
+                              width,  height)
 {
     struct wl_region* region;
 
@@ -331,7 +331,7 @@ static void destroyDecorations(_GLFWwindow* window)
 
 static void xdgDecorationHandleConfigure(void* data,
                                          struct zxdg_toplevel_decoration_v1* decoration,
-                                         uint32_t mode)
+                                          mode)
 {
     _GLFWwindow* window = data;
 
@@ -363,9 +363,9 @@ static void setOpaqueRegion(_GLFWwindow* window)
 
 static void resizeWindow(_GLFWwindow* window)
 {
-    int scale = window->wl.scale;
-    int scaledWidth = window->wl.width * scale;
-    int scaledHeight = window->wl.height * scale;
+     scale = window->wl.scale;
+     scaledWidth = window->wl.width * scale;
+     scaledHeight = window->wl.height * scale;
     wl_egl_window_resize(window->wl.native, scaledWidth, scaledHeight, 0, 0);
     if (!window->wl.transparent)
         setOpaqueRegion(window);
@@ -402,9 +402,9 @@ static void resizeWindow(_GLFWwindow* window)
 
 static void checkScaleChange(_GLFWwindow* window)
 {
-    int scale = 1;
-    int i;
-    int monitorScale;
+     scale = 1;
+     i;
+     monitorScale;
 
     // Check if we will be able to set the buffer scale or not.
     if (_glfw.wl.compositorVersion < 3)
@@ -454,7 +454,7 @@ static void surfaceHandleLeave(void *data,
     _GLFWwindow* window = data;
     _GLFWmonitor* monitor = wl_output_get_user_data(output);
     GLFWbool found;
-    int i;
+     i;
 
     for (i = 0, found = GLFW_FALSE; i < window->wl.monitorsCount - 1; ++i)
     {
@@ -521,7 +521,7 @@ static GLFWbool createSurface(_GLFWwindow* window,
 }
 
 static void setFullscreen(_GLFWwindow* window, _GLFWmonitor* monitor,
-                          int refreshRate)
+                           refreshRate)
 {
     if (window->wl.xdg.toplevel)
     {
@@ -591,14 +591,14 @@ static GLFWbool createShellSurface(_GLFWwindow* window)
 
 static void xdgToplevelHandleConfigure(void* data,
                                        struct xdg_toplevel* toplevel,
-                                       int32_t width,
-                                       int32_t height,
+                                        width,
+                                        height,
                                        struct wl_array* states)
 {
     _GLFWwindow* window = data;
     float aspectRatio;
     float targetRatio;
-    uint32_t* state;
+    * state;
     GLFWbool maximized = GLFW_FALSE;
     GLFWbool fullscreen = GLFW_FALSE;
     GLFWbool activated = GLFW_FALSE;
@@ -668,7 +668,7 @@ static const struct xdg_toplevel_listener xdgToplevelListener = {
 
 static void xdgSurfaceHandleConfigure(void* data,
                                       struct xdg_surface* surface,
-                                      uint32_t serial)
+                                       serial)
 {
     xdg_surface_ack_configure(surface, serial);
 }
@@ -767,7 +767,7 @@ static void setCursorImage(_GLFWwindow* window,
     struct wl_cursor_image* image;
     struct wl_buffer* buffer;
     struct wl_surface* surface = _glfw.wl.cursorSurface;
-    int scale = 1;
+     scale = 1;
 
     if (!wlCursor)
         buffer = cursorWayland->buffer;
@@ -794,7 +794,7 @@ static void setCursorImage(_GLFWwindow* window,
         cursorWayland->yhot = image->hotspot_y;
     }
 
-    wl_pointer_set_cursor(_glfw.wl.pointer, _glfw.wl.serial,
+    (_glfw.wl., _glfw.wl.serial,
                           surface,
                           cursorWayland->xhot / scale,
                           cursorWayland->yhot / scale);
@@ -821,7 +821,7 @@ static void incrementCursorImage(_GLFWwindow* window)
     }
 }
 
-static void handleEvents(int timeout)
+static void handleEvents( timeout)
 {
     struct wl_display* display = _glfw.wl.display;
     struct pollfd fds[] = {
@@ -830,7 +830,7 @@ static void handleEvents(int timeout)
         { _glfw.wl.cursorTimerfd, POLLIN },
     };
     ssize_t read_ret;
-    uint64_t repeats, i;
+     repeats, i;
 
     while (wl_display_prepare_read(display) != 0)
         wl_display_dispatch_pending(display);
@@ -880,7 +880,7 @@ static void handleEvents(int timeout)
             if (read_ret != 8)
                 return;
 
-            incrementCursorImage(_glfw.wl.pointerFocus);
+            incrementCursorImage(_glfw.wl.);
         }
     }
     else
@@ -891,7 +891,7 @@ static void handleEvents(int timeout)
 
 // Translates a GLFW standard cursor to a theme cursor name
 //
-static char *translateCursorShape(int shape)
+static char *translateCursorShape( shape)
 {
     switch (shape)
     {
@@ -915,7 +915,7 @@ static char *translateCursorShape(int shape)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformCreateWindow(_GLFWwindow* window,
+ _glfwPlatformCreateWindow(_GLFWwindow* window,
                               const _GLFWwndconfig* wndconfig,
                               const _GLFWctxconfig* ctxconfig,
                               const _GLFWfbconfig* fbconfig)
@@ -981,9 +981,9 @@ int _glfwPlatformCreateWindow(_GLFWwindow* window,
 
 void _glfwPlatformDestroyWindow(_GLFWwindow* window)
 {
-    if (window == _glfw.wl.pointerFocus)
+    if (window == _glfw.wl.)
     {
-        _glfw.wl.pointerFocus = NULL;
+        _glfw.wl. = NULL;
         _glfwInputCursorEnter(window, GLFW_FALSE);
     }
     if (window == _glfw.wl.keyboardFocus)
@@ -1036,13 +1036,13 @@ void _glfwPlatformSetWindowTitle(_GLFWwindow* window, const char* title)
 }
 
 void _glfwPlatformSetWindowIcon(_GLFWwindow* window,
-                                int count, const GLFWimage* images)
+                                 count, const GLFWimage* images)
 {
     _glfwInputError(GLFW_PLATFORM_ERROR,
                     "Wayland: Setting window icon not supported");
 }
 
-void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos)
+void _glfwPlatformGetWindowPos(_GLFWwindow* window, * xpos, * ypos)
 {
     // A Wayland client is not aware of its position, so just warn and leave it
     // as (0, 0)
@@ -1051,7 +1051,7 @@ void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos)
                     "Wayland: Window position retrieval not supported");
 }
 
-void _glfwPlatformSetWindowPos(_GLFWwindow* window, int xpos, int ypos)
+void _glfwPlatformSetWindowPos(_GLFWwindow* window,  xpos,  ypos)
 {
     // A Wayland client can not set its position, so just warn
 
@@ -1059,7 +1059,7 @@ void _glfwPlatformSetWindowPos(_GLFWwindow* window, int xpos, int ypos)
                     "Wayland: Window position setting not supported");
 }
 
-void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
+void _glfwPlatformGetWindowSize(_GLFWwindow* window, * width, * height)
 {
     if (width)
         *width = window->wl.width;
@@ -1067,7 +1067,7 @@ void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
         *height = window->wl.height;
 }
 
-void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
+void _glfwPlatformSetWindowSize(_GLFWwindow* window,  width,  height)
 {
     window->wl.width = width;
     window->wl.height = height;
@@ -1075,8 +1075,8 @@ void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
 }
 
 void _glfwPlatformSetWindowSizeLimits(_GLFWwindow* window,
-                                      int minwidth, int minheight,
-                                      int maxwidth, int maxheight)
+                                       minwidth,  minheight,
+                                       maxwidth,  maxheight)
 {
     if (_glfw.wl.wmBase)
     {
@@ -1099,14 +1099,14 @@ void _glfwPlatformSetWindowSizeLimits(_GLFWwindow* window,
 }
 
 void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window,
-                                       int numer, int denom)
+                                        numer,  denom)
 {
     // TODO: find out how to trigger a resize.
     // The actual limits are checked in the wl_shell_surface::configure handler.
 }
 
 void _glfwPlatformGetFramebufferSize(_GLFWwindow* window,
-                                     int* width, int* height)
+                                     * width, * height)
 {
     _glfwPlatformGetWindowSize(window, width, height);
     *width *= window->wl.scale;
@@ -1114,8 +1114,8 @@ void _glfwPlatformGetFramebufferSize(_GLFWwindow* window,
 }
 
 void _glfwPlatformGetWindowFrameSize(_GLFWwindow* window,
-                                     int* left, int* top,
-                                     int* right, int* bottom)
+                                     * left, * top,
+                                     * right, * bottom)
 {
     if (window->decorated && !window->monitor && !window->wl.decorations.serverSide)
     {
@@ -1226,14 +1226,14 @@ void _glfwPlatformRequestWindowAttention(_GLFWwindow* window)
 void _glfwPlatformFocusWindow(_GLFWwindow* window)
 {
     _glfwInputError(GLFW_PLATFORM_ERROR,
-                    "Wayland: Focusing a window requires user interaction");
+                    "Wayland: Focusing a window requires user ");
 }
 
 void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
                                    _GLFWmonitor* monitor,
-                                   int xpos, int ypos,
-                                   int width, int height,
-                                   int refreshRate)
+                                    xpos,  ypos,
+                                    width,  height,
+                                    refreshRate)
 {
     if (monitor)
     {
@@ -1252,34 +1252,34 @@ void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
     _glfwInputWindowMonitor(window, monitor);
 }
 
-int _glfwPlatformWindowFocused(_GLFWwindow* window)
+ _glfwPlatformWindowFocused(_GLFWwindow* window)
 {
     return _glfw.wl.keyboardFocus == window;
 }
 
-int _glfwPlatformWindowIconified(_GLFWwindow* window)
+ _glfwPlatformWindowIconified(_GLFWwindow* window)
 {
     // wl_shell doesn't have any iconified concept, and xdg-shell doesn’t give
     // any way to request whether a surface is iconified.
     return GLFW_FALSE;
 }
 
-int _glfwPlatformWindowVisible(_GLFWwindow* window)
+ _glfwPlatformWindowVisible(_GLFWwindow* window)
 {
     return window->wl.visible;
 }
 
-int _glfwPlatformWindowMaximized(_GLFWwindow* window)
+ _glfwPlatformWindowMaximized(_GLFWwindow* window)
 {
     return window->wl.maximized;
 }
 
-int _glfwPlatformWindowHovered(_GLFWwindow* window)
+ _glfwPlatformWindowHovered(_GLFWwindow* window)
 {
     return window->wl.hovered;
 }
 
-int _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
+ _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
 {
     return window->wl.transparent;
 }
@@ -1320,7 +1320,7 @@ void _glfwPlatformSetWindowOpacity(_GLFWwindow* window, float opacity)
 
 void _glfwPlatformSetRawMouseMotion(_GLFWwindow *window, GLFWbool enabled)
 {
-    // This is handled in relativePointerHandleRelativeMotion
+    // This is handled in 
 }
 
 GLFWbool _glfwPlatformRawMouseMotionSupported(void)
@@ -1340,7 +1340,7 @@ void _glfwPlatformWaitEvents(void)
 
 void _glfwPlatformWaitEventsTimeout(double timeout)
 {
-    handleEvents((int) (timeout * 1e3));
+    handleEvents(() (timeout * 1e3));
 }
 
 void _glfwPlatformPostEmptyEvent(void)
@@ -1356,38 +1356,38 @@ void _glfwPlatformGetCursorPos(_GLFWwindow* window, double* xpos, double* ypos)
         *ypos = window->wl.cursorPosY;
 }
 
-static GLFWbool isPointerLocked(_GLFWwindow* window);
+static GLFWbool (_GLFWwindow* window);
 
 void _glfwPlatformSetCursorPos(_GLFWwindow* window, double x, double y)
 {
-    if (isPointerLocked(window))
+    if ((window))
     {
-        zwp_locked_pointer_v1_set_cursor_position_hint(
-            window->wl.pointerLock.lockedPointer,
+        (
+            window->wl..,
             wl_fixed_from_double(x), wl_fixed_from_double(y));
         wl_surface_commit(window->wl.surface);
     }
 }
 
-void _glfwPlatformSetCursorMode(_GLFWwindow* window, int mode)
+void _glfwPlatformSetCursorMode(_GLFWwindow* window,  mode)
 {
     _glfwPlatformSetCursor(window, window->wl.currentCursor);
 }
 
-const char* _glfwPlatformGetScancodeName(int scancode)
+const char* _glfwPlatformGetScancodeName( scancode)
 {
     // TODO
     return NULL;
 }
 
-int _glfwPlatformGetKeyScancode(int key)
+ _glfwPlatformGetKeyScancode( key)
 {
     return _glfw.wl.scancodes[key];
 }
 
-int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
+ _glfwPlatformCreateCursor(_GLFWcursor* cursor,
                               const GLFWimage* image,
-                              int xhot, int yhot)
+                               xhot,  yhot)
 {
     cursor->wl.buffer = createShmBuffer(image);
     if (!cursor->wl.buffer)
@@ -1400,7 +1400,7 @@ int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
     return GLFW_TRUE;
 }
 
-int _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor, int shape)
+ _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor,  shape)
 {
     struct wl_cursor* standardCursor;
 
@@ -1437,10 +1437,10 @@ void _glfwPlatformDestroyCursor(_GLFWcursor* cursor)
         wl_buffer_destroy(cursor->wl.buffer);
 }
 
-static void relativePointerHandleRelativeMotion(void* data,
-                                                struct zwp_relative_pointer_v1* pointer,
-                                                uint32_t timeHi,
-                                                uint32_t timeLo,
+static void (void* data,
+                                                struct * ,
+                                                 timeHi,
+                                                 timeLo,
                                                 wl_fixed_t dx,
                                                 wl_fixed_t dy,
                                                 wl_fixed_t dxUnaccel,
@@ -1467,82 +1467,82 @@ static void relativePointerHandleRelativeMotion(void* data,
     _glfwInputCursorPos(window, xpos, ypos);
 }
 
-static const struct zwp_relative_pointer_v1_listener relativePointerListener = {
-    relativePointerHandleRelativeMotion
+static const struct   = {
+    
 };
 
-static void lockedPointerHandleLocked(void* data,
-                                      struct zwp_locked_pointer_v1* lockedPointer)
+static void (void* data,
+                                      struct * )
 {
 }
 
-static void unlockPointer(_GLFWwindow* window)
+static void (_GLFWwindow* window)
 {
-    struct zwp_relative_pointer_v1* relativePointer =
-        window->wl.pointerLock.relativePointer;
-    struct zwp_locked_pointer_v1* lockedPointer =
-        window->wl.pointerLock.lockedPointer;
+    struct *  =
+        window->wl..;
+    struct *  =
+        window->wl..;
 
-    zwp_relative_pointer_v1_destroy(relativePointer);
-    zwp_locked_pointer_v1_destroy(lockedPointer);
+    ();
+    ();
 
-    window->wl.pointerLock.relativePointer = NULL;
-    window->wl.pointerLock.lockedPointer = NULL;
+    window->wl.. = NULL;
+    window->wl.. = NULL;
 }
 
-static void lockPointer(_GLFWwindow* window);
+static void (_GLFWwindow* window);
 
-static void lockedPointerHandleUnlocked(void* data,
-                                        struct zwp_locked_pointer_v1* lockedPointer)
+static void (void* data,
+                                        struct * )
 {
 }
 
-static const struct zwp_locked_pointer_v1_listener lockedPointerListener = {
-    lockedPointerHandleLocked,
-    lockedPointerHandleUnlocked
+static const struct   = {
+    ,
+    
 };
 
-static void lockPointer(_GLFWwindow* window)
+static void (_GLFWwindow* window)
 {
-    struct zwp_relative_pointer_v1* relativePointer;
-    struct zwp_locked_pointer_v1* lockedPointer;
+    struct * ;
+    struct * ;
 
-    if (!_glfw.wl.relativePointerManager)
+    if (!_glfw.wl.)
     {
         _glfwInputError(GLFW_PLATFORM_ERROR,
-                        "Wayland: no relative pointer manager");
+                        "Wayland: no relative  manager");
         return;
     }
 
-    relativePointer =
-        zwp_relative_pointer_manager_v1_get_relative_pointer(
-            _glfw.wl.relativePointerManager,
-            _glfw.wl.pointer);
-    zwp_relative_pointer_v1_add_listener(relativePointer,
-                                         &relativePointerListener,
+     =
+        (
+            _glfw.wl.,
+            _glfw.wl.);
+    (,
+                                         &,
                                          window);
 
-    lockedPointer =
-        zwp_pointer_constraints_v1_lock_pointer(
-            _glfw.wl.pointerConstraints,
+     =
+        (
+            _glfw.wl.,
             window->wl.surface,
-            _glfw.wl.pointer,
+            _glfw.wl.,
             NULL,
-            ZWP_POINTER_CONSTRAINTS_V1_LIFETIME_PERSISTENT);
-    zwp_locked_pointer_v1_add_listener(lockedPointer,
-                                       &lockedPointerListener,
+            );
+    (,
+                                       &,
                                        window);
 
-    window->wl.pointerLock.relativePointer = relativePointer;
-    window->wl.pointerLock.lockedPointer = lockedPointer;
+    window->wl.. = ;
+    window->wl.. = ;
 
-    wl_pointer_set_cursor(_glfw.wl.pointer, _glfw.wl.serial,
+    (_glfw.wl., _glfw.wl.serial,
                           NULL, 0, 0);
 }
 
-static GLFWbool isPointerLocked(_GLFWwindow* window)
+static GLFWbool (_GLFWwindow* window)
 {
-    return window->wl.pointerLock.lockedPointer != NULL;
+    return window->wl.. != NULL;
 }
 
 void _glfwPlatformSetCursor(_GLFWwindow* window, _GLFWcursor* cursor)
@@ -1550,19 +1550,19 @@ void _glfwPlatformSetCursor(_GLFWwindow* window, _GLFWcursor* cursor)
     struct wl_cursor* defaultCursor;
     struct wl_cursor* defaultCursorHiDPI = NULL;
 
-    if (!_glfw.wl.pointer)
+    if (!_glfw.wl.)
         return;
 
     window->wl.currentCursor = cursor;
 
     // If we're not in the correct window just save the cursor
-    // the next time the pointer enters the window the cursor will change
-    if (window != _glfw.wl.pointerFocus || window->wl.decorations.focus != mainWindow)
+    // the next time the  enters the window the cursor will change
+    if (window != _glfw.wl. || window->wl.decorations.focus != mainWindow)
         return;
 
-    // Unlock possible pointer lock if no longer disabled.
-    if (window->cursorMode != GLFW_CURSOR_DISABLED && isPointerLocked(window))
-        unlockPointer(window);
+    // Unlock possible  lock if no longer disabled.
+    if (window->cursorMode != GLFW_CURSOR_DISABLED && (window))
+        (window);
 
     if (window->cursorMode == GLFW_CURSOR_NORMAL)
     {
@@ -1595,12 +1595,12 @@ void _glfwPlatformSetCursor(_GLFWwindow* window, _GLFWcursor* cursor)
     }
     else if (window->cursorMode == GLFW_CURSOR_DISABLED)
     {
-        if (!isPointerLocked(window))
-            lockPointer(window);
+        if (!(window))
+            (window);
     }
     else if (window->cursorMode == GLFW_CURSOR_HIDDEN)
     {
-        wl_pointer_set_cursor(_glfw.wl.pointer, _glfw.wl.serial, NULL, 0, 0);
+        (_glfw.wl., _glfw.wl.serial, NULL, 0, 0);
     }
 }
 
@@ -1619,11 +1619,11 @@ static void dataSourceHandleTarget(void* data,
 static void dataSourceHandleSend(void* data,
                                  struct wl_data_source* dataSource,
                                  const char* mimeType,
-                                 int fd)
+                                  fd)
 {
     const char* string = _glfw.wl.clipboardSendString;
     size_t len = _glfw.wl.clipboardSendSize;
-    int ret;
+     ret;
 
     if (_glfw.wl.dataSource != dataSource)
     {
@@ -1650,7 +1650,7 @@ static void dataSourceHandleSend(void* data,
     while (len > 0)
     {
         ret = write(fd, string, len);
-        if (ret == -1 && errno == EINTR)
+        if (ret == -1 && errno == )
             continue;
         if (ret == -1)
         {
@@ -1744,8 +1744,8 @@ static GLFWbool growClipboardString(void)
 
 const char* _glfwPlatformGetClipboardString(void)
 {
-    int fds[2];
-    int ret;
+     fds[2];
+     ret;
     size_t len = 0;
 
     if (!_glfw.wl.dataOffer)
@@ -1787,7 +1787,7 @@ const char* _glfwPlatformGetClipboardString(void)
         ret = read(fds[0], _glfw.wl.clipboardString + len, 4096);
         if (ret == 0)
             break;
-        if (ret == -1 && errno == EINTR)
+        if (ret == -1 && errno == )
             continue;
         if (ret == -1)
         {
@@ -1818,9 +1818,9 @@ void _glfwPlatformGetRequiredInstanceExtensions(char** extensions)
     extensions[1] = "VK_KHR_wayland_surface";
 }
 
-int _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
+ _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
                                                       VkPhysicalDevice device,
-                                                      uint32_t queuefamily)
+                                                       queuefamily)
 {
     PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR
         vkGetPhysicalDeviceWaylandPresentationSupportKHR =

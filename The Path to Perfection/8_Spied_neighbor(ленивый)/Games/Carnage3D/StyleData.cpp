@@ -6,7 +6,7 @@
 template<typename TValue>
 inline bool read_from_stream(std::ifstream& filestream, TValue& outputValue)
 {
-    if (!filestream.read(reinterpret_cast<char*>(&outputValue), sizeof(outputValue)))
+    if (!filestream.read(<char*>(&outputValue), sizeof(outputValue)))
         return false;
 
     return true;
@@ -26,10 +26,10 @@ inline bool read_from_stream(std::ifstream& filestream, TValue& outputValue)
 #define READ_SI8(filestream, destination) READ_DATA(filestream, destination, char)
 #define READ_I16(filestream, destination) READ_DATA(filestream, destination, unsigned short)
 #define READ_SI16(filestream, destination) READ_DATA(filestream, destination, short)
-#define READ_SI32(filestream, destination) READ_DATA(filestream, destination, int)
+#define READ_SI32(filestream, destination) READ_DATA(filestream, destination, )
 #define READ_FIXEDF32(filestream, destination) \
     { \
-        int _$data; \
+         _$data; \
         if (!read_from_stream(filestream, _$data)) \
             return false; \
         \
@@ -49,22 +49,22 @@ enum
 
 struct GTAFileHeaderG24
 {
-    unsigned int version_code;
-    unsigned int side_size;
-    unsigned int lid_size;
-    unsigned int aux_size;
-    unsigned int anim_size;
-    unsigned int clut_size; // total bytes of clut data ( before paging )
-    unsigned int tileclut_size;
-    unsigned int spriteclut_size;
-    unsigned int newcarclut_size;
-    unsigned int fontclut_size;
-    unsigned int palette_index_size;
-    unsigned int object_info_size;
-    unsigned int car_size;
-    unsigned int sprite_info_size;
-    unsigned int sprite_graphics_size;
-    unsigned int sprite_numbers_size;
+    unsigned  version_code;
+    unsigned  side_size;
+    unsigned  lid_size;
+    unsigned  aux_size;
+    unsigned  anim_size;
+    unsigned  clut_size; // total bytes of clut data ( before paging )
+    unsigned  tileclut_size;
+    unsigned  spriteclut_size;
+    unsigned  newcarclut_size;
+    unsigned  fontclut_size;
+    unsigned  palette_index_size;
+    unsigned  object_info_size;
+    unsigned  car_size;
+    unsigned  sprite_info_size;
+    unsigned  sprite_graphics_size;
+    unsigned  sprite_numbers_size;
 };
 
 //////////////////////////////////////////////////////////////////////////
@@ -75,13 +75,13 @@ StyleData::StyleData(): mBlockTextruesRaw(), mPaletteIndices()
     , mSpriteClutsCount(), mRemapClutsCount()
     , mFontClutsCount()
 {
-    for (int isprite = 0; isprite < CountOf(mSpriteNumbers); ++isprite)
+    for ( isprite = 0; isprite < CountOf(mSpriteNumbers); ++isprite)
     {
         mSpriteNumbers[isprite] = 0;
     }
 }
 
-int StyleData::GetBlockTextrueLinearIndex(eBlockType blockType, int blockIndex) const
+ StyleData::GetBlockTextrueLinearIndex(eBlockType blockType,  blockIndex) const
 {
     switch (blockType)
     {
@@ -156,7 +156,7 @@ bool StyleData::LoadFromFile(const char* stylesName)
     }
 
     // clut_size, rounded up to 64K
-    int clutsDataLength = cxx::round_up_to(header.clut_size, 64 * 1024);
+     clutsDataLength = cxx::round_up_to(header.clut_size, 64 * 1024);
     if (!ReadCLUTs(file, clutsDataLength))
     {
         gConsole.LogMessage(eLogMessage_Warning, "Cannot read palette data from style file '%s'", stylesName);
@@ -205,7 +205,7 @@ bool StyleData::LoadFromFile(const char* stylesName)
     InitSpriteAnimations();
 
     // do some data verifications before go further
-    if (!DoDataIntegrityCheck())
+    if (!())
     {
         debug_assert(false);
     }
@@ -213,18 +213,18 @@ bool StyleData::LoadFromFile(const char* stylesName)
     return true;
 }
 
-bool StyleData::DoDataIntegrityCheck() const
+bool StyleData::() const
 {
     bool allChecksPassed = true;
 
-    int expectRemapsClutCount = mCars.size() * MAX_CAR_REMAPS + MAX_PED_REMAPS;
+     expectRemapsClutCount = mCars.size() * MAX_CAR_REMAPS + MAX_PED_REMAPS;
     if (expectRemapsClutCount != mRemapClutsCount)
     {
         gConsole.LogMessage(eLogMessage_Warning, "Miscalculation for RemapClutsCount (expect %d but ...
         allChecksPassed = false;
     }
 
-    int expectTilesClutCount = GetBlockTextruesCount() * 4;
+     expectTilesClutCount = GetBlockTextruesCount() * 4;
     if (expectTilesClutCount != mTileClutsCount)
     {
         gConsole.LogMessage(eLogMessage_Warning, "Miscalculation for TileClutsCount (expect %d but r...
@@ -252,12 +252,12 @@ void StyleData::Cleanup()
     mRemapClutsCount = 0;
     mFontClutsCount = 0;
     // reset all sprite numbers
-    for (int isprite = 0; isprite < CountOf(mSpriteNumbers); ++isprite)
+    for ( isprite = 0; isprite < CountOf(mSpriteNumbers); ++isprite)
     {
         mSpriteNumbers[isprite] = 0;
     }
     // reset all sprite animations
-    for (int ianim = 0; ianim < CountOf(mSpriteAnimations); ++ianim)
+    for ( ianim = 0; ianim < CountOf(mSpriteAnimations); ++ianim)
     {
         mSpriteAnimations[ianim].SetNull();
     }
@@ -268,7 +268,7 @@ bool StyleData::IsLoaded() const
     return (mLidBlocksCount + mSideBlocksCount + mAuxBlocksCount) > 0;
 }
 
-bool StyleData::GetBlockAnimationInfo(eBlockType blockType, int blockIndex, BlockAnimationStyle* animationInfo)
+bool StyleData::GetBlockAnimationInfo(eBlockType blockType,  blockIndex, BlockAnimationStyle* animationInfo)
 {
     debug_assert(animationInfo);
     for (const BlockAnimationStyle& currAnim: mBlocksAnimations)
@@ -283,7 +283,7 @@ bool StyleData::GetBlockAnimationInfo(eBlockType blockType, int blockIndex, Bloc
     return false;
 }
 
-bool StyleData::HasBlockAnimation(eBlockType blockType, int blockIndex) const
+bool StyleData::HasBlockAnimation(eBlockType blockType,  blockIndex) const
 {
     for (const BlockAnimationStyle& currAnim: mBlocksAnimations)
     {
@@ -293,9 +293,9 @@ bool StyleData::HasBlockAnimation(eBlockType blockType, int blockIndex) const
     return false;
 }
 
-int StyleData::GetBlockTextruePaletteIndex(eBlockType blockType, int blockIndex, int remap) const
+ StyleData::GetBlockTextruePaletteIndex(eBlockType blockType,  blockIndex,  remap) const
 {
-    const int blockLinearIndex = GetBlockTextrueLinearIndex(blockType, blockIndex);
+    const  blockLinearIndex = GetBlockTextrueLinearIndex(blockType, blockIndex);
     if (remap > 0)
     {
         debug_assert(remap < 4);
@@ -303,7 +303,7 @@ int StyleData::GetBlockTextruePaletteIndex(eBlockType blockType, int blockIndex,
     return mPaletteIndices[4 * blockLinearIndex + remap];
 }
 
-int StyleData::GetSpritePaletteIndex(int spriteClut, int remapClut) const
+ StyleData::GetSpritePaletteIndex( spriteClut,  remapClut) const
 {
     if (remapClut)
     {
@@ -313,7 +313,7 @@ int StyleData::GetSpritePaletteIndex(int spriteClut, int remapClut) const
     return mPaletteIndices[mTileClutsCount + spriteClut];
 }
 
-bool StyleData::GetBlockTextrue(eBlockType blockType, int blockIndex, PixelsArray* bitmap, int destP...
+bool StyleData::GetBlockTextrue(eBlockType blockType,  blockIndex, PixelsArray* bitmap,  destP...
 {
     // target bitmap must be allocated otherwise operation makes no sence
     if (bitmap == nullptr || !bitmap->HasContent())
@@ -322,9 +322,9 @@ bool StyleData::GetBlockTextrue(eBlockType blockType, int blockIndex, PixelsArra
         return false;
     }
 
-    const int blockLinearIndex = GetBlockTextrueLinearIndex(blockType, blockIndex);
+    const  blockLinearIndex = GetBlockTextrueLinearIndex(blockType, blockIndex);
 
-    // check destination point
+    // check destination 
     if (destPositionX < 0 || destPositionY < 0)
     {
         debug_assert(false);
@@ -345,22 +345,22 @@ bool StyleData::GetBlockTextrue(eBlockType blockType, int blockIndex, PixelsArra
     // |____||____||____||____|
     // etc
 
-    int blockX = blockLinearIndex % 4;
-    int blockY = blockLinearIndex / 4;
+     blockX = blockLinearIndex % 4;
+     blockY = blockLinearIndex / 4;
 
-    int srcOffset = (blockY * MAP_BLOCK_TEXTURE_AREA * 4) + (blockX * MAP_BLOCK_TEXTURE_DIMS);
+     srcOffset = (blockY * MAP_BLOCK_TEXTURE_AREA * 4) + (blockX * MAP_BLOCK_TEXTURE_DIMS);
     unsigned char* srcPixels = mBlockTextruesRaw.data() + srcOffset;
 
-    int bpp = NumBytesPerPixel(bitmap->mFormat);
+     bpp = NumBytesPerPixel(bitmap->mFormat);
     debug_assert(bpp == 3 || bpp == 4 || bpp == 1);
 
-    int palindex = GetBlockTextruePaletteIndex(blockType, blockIndex, remap);
+     palindex = GetBlockTextruePaletteIndex(blockType, blockIndex, remap);
 
-    for (int iy = 0; iy < MAP_BLOCK_TEXTURE_DIMS; ++iy)
+    for ( iy = 0; iy < MAP_BLOCK_TEXTURE_DIMS; ++iy)
     {
-        for (int ix = 0; ix < MAP_BLOCK_TEXTURE_DIMS; ++ix)
+        for ( ix = 0; ix < MAP_BLOCK_TEXTURE_DIMS; ++ix)
         {
-            int destOffset = (((destPositionY + iy) * bitmap->mSizex) + (ix + destPositionX)) * bpp;
+             destOffset = (((destPositionY + iy) * bitmap->mSizex) + (ix + destPositionX)) * bpp;
             unsigned char palentry = srcPixels[ix];
 
             if (bpp == 1) // color index in palette
@@ -384,7 +384,7 @@ bool StyleData::GetBlockTextrue(eBlockType blockType, int blockIndex, PixelsArra
     return true;
 }
 
-int StyleData::GetBlockTextruesCount(eBlockType blockType) const
+ StyleData::GetBlockTextruesCount(eBlockType blockType) const
 {
     switch (blockType)
     {
@@ -396,12 +396,12 @@ int StyleData::GetBlockTextruesCount(eBlockType blockType) const
     return 0;
 }
 
-int StyleData::GetBlockTextruesCount() const
+ StyleData::GetBlockTextruesCount() const
 {
     return mSideBlocksCount + mLidBlocksCount + mAuxBlocksCount;
 }
 
-bool StyleData::GetSpriteTextrue(int spriteIndex, PixelsArray* bitmap, int destPositionX, int destPositionY)
+bool StyleData::GetSpriteTextrue( spriteIndex, PixelsArray* bitmap,  destPositionX,  destPositionY)
 {
     // target textrue must be allocated otherwise operation makes no sence
     if (bitmap == nullptr || !bitmap->HasContent())
@@ -410,7 +410,7 @@ bool StyleData::GetSpriteTextrue(int spriteIndex, PixelsArray* bitmap, int destP
         return false;
     }
 
-    const int NumSprites = mSprites.size();
+    const  NumSprites = mSprites.size();
     if (spriteIndex > NumSprites || spriteIndex == NumSprites)
     {
         // not an error
@@ -420,18 +420,18 @@ bool StyleData::GetSpriteTextrue(int spriteIndex, PixelsArray* bitmap, int destP
     const SpriteStyle& sprite = mSprites[spriteIndex];
 
     unsigned char* srcPixels = mSpriteGraphicsRaw.data() + GTA_SPRITE_PAGE_SIZE * sprite.mPageNumber;
-    int bpp = NumBytesPerPixel(bitmap->mFormat);
+     bpp = NumBytesPerPixel(bitmap->mFormat);
     debug_assert(bpp == 3 || bpp == 4 || bpp == 1);
     debug_assert(bitmap->mSizex >= destPositionX + sprite.mWidth);
     debug_assert(bitmap->mSizey >= destPositionY + sprite.mHeight);
 
-    for (int iy = 0; iy < sprite.mHeight; ++iy)
-    for (int ix = 0; ix < sprite.mWidth; ++ix)
+    for ( iy = 0; iy < sprite.mHeight; ++iy)
+    for ( ix = 0; ix < sprite.mWidth; ++ix)
     {
-        int destOffset = (((destPositionY + iy) * bitmap->mSizex) + (ix + destPositionX)) * bpp;
-        int srcOffset = ((sprite.mPageOffsetY + iy) * GTA_SPRITE_PAGE_DIMS + (ix + sprite.mPageOffsetX));
-        int palindex = mPaletteIndices[sprite.mClut + mTileClutsCount];
-        int palentry = srcPixels[srcOffset];
+         destOffset = (((destPositionY + iy) * bitmap->mSizex) + (ix + destPositionX)) * bpp;
+         srcOffset = ((sprite.mPageOffsetY + iy) * GTA_SPRITE_PAGE_DIMS + (ix + sprite.mPageOffsetX));
+         palindex = mPaletteIndices[sprite.mClut + mTileClutsCount];
+         palentry = srcPixels[srcOffset];
         if (bpp == 1) // color index in palette
         {
             bitmap->mData[destOffset + 0] = palentry;
@@ -451,7 +451,7 @@ bool StyleData::GetSpriteTextrue(int spriteIndex, PixelsArray* bitmap, int destP
     return true;
 }
 
-bool StyleData::GetSpriteTextrue(int spriteIndex, SpriteDeltaBits deltas, PixelsArray* bitmap, int d...
+bool StyleData::GetSpriteTextrue( spriteIndex, SpriteDeltaBits deltas, PixelsArray* bitmap,  d...
 {
     if (!GetSpriteTextrue(spriteIndex, bitmap, destPositionY, destPositionY))
         return false;
@@ -459,7 +459,7 @@ bool StyleData::GetSpriteTextrue(int spriteIndex, SpriteDeltaBits deltas, Pixels
     SpriteStyle& sprite = mSprites[spriteIndex];
     if (deltas > 0 && sprite.mDeltaCount > 0)
     {
-        for (int idelta = 0; idelta < MAX_SPRITE_DELTAS && idelta < sprite.mDeltaCount; ++idelta)
+        for ( idelta = 0; idelta < MAX_SPRITE_DELTAS && idelta < sprite.mDeltaCount; ++idelta)
         {
             if ((deltas & BIT(idelta)) == 0)
                 continue;
@@ -474,11 +474,11 @@ bool StyleData::GetSpriteTextrue(int spriteIndex, SpriteDeltaBits deltas, Pixels
 void StyleData::ApplySpriteDelta(SpriteStyle& sprite, SpriteStyle::DeltaInfo& spriteDelta, PixelsArr...
 {
     unsigned char* srcData = mSpriteGraphicsRaw.data() + spriteDelta.mOffset;
-    int bpp = NumBytesPerPixel(bitmap->mFormat);
+     bpp = NumBytesPerPixel(bitmap->mFormat);
     debug_assert(bpp == 3 || bpp == 4 || bpp == 1);
 
-    const int HeaderSize = 3;
-    unsigned int dstPixelOffset = 0;
+    const  HeaderSize = 3;
+    unsigned  dstPixelOffset = 0;
 
     for (unsigned short curr_pos = 0; curr_pos < spriteDelta.mSize; )
     {
@@ -493,17 +493,17 @@ void StyleData::ApplySpriteDelta(SpriteStyle& sprite, SpriteStyle::DeltaInfo& sp
         // original offsets are specified with expectation that destination buffer have dimensions G...
         // therefore some additional recomputation is required
         dstPixelOffset += destination_offset;
-        int pagex = dstPixelOffset % GTA_SPRITE_PAGE_DIMS;
-        int pagey = dstPixelOffset / GTA_SPRITE_PAGE_DIMS;
+         pagex = dstPixelOffset % GTA_SPRITE_PAGE_DIMS;
+         pagey = dstPixelOffset / GTA_SPRITE_PAGE_DIMS;
         debug_assert(pagex < bitmap->mSizex);
         debug_assert(pagey < bitmap->mSizey);
         debug_assert(pagex + source_length <= bitmap->mSizex);
         
-        int palindex = mPaletteIndices[sprite.mClut + mTileClutsCount];
-        for (int ipixel = 0; ipixel < source_length; ++ipixel)
+         palindex = mPaletteIndices[sprite.mClut + mTileClutsCount];
+        for ( ipixel = 0; ipixel < source_length; ++ipixel)
         {
-            int curr_pixel_offset = (pagey * bitmap->mSizex * bpp) + pagex * bpp;
-            int palentry = srcData[curr_pos + ipixel];
+             curr_pixel_offset = (pagey * bitmap->mSizex * bpp) + pagex * bpp;
+             palentry = srcData[curr_pos + ipixel];
             if (bpp == 1) // color index in palette
             {
                 bitmap->mData[curr_pixel_offset + 0] = palentry;
@@ -526,19 +526,19 @@ void StyleData::ApplySpriteDelta(SpriteStyle& sprite, SpriteStyle::DeltaInfo& sp
     }
 }
 
-int StyleData::GetSpriteIndex(eSpriteType spriteType, int spriteId) const
+ StyleData::GetSpriteIndex(eSpriteType spriteType,  spriteId) const
 {
     debug_assert(spriteType < eSpriteType_COUNT);
 
-    int offset = 0;
-    for (int i = 0; i < spriteType; ++i)
+     offset = 0;
+    for ( i = 0; i < spriteType; ++i)
     {
         offset += mSpriteNumbers[i];
     }
     return offset + spriteId;
 }
 
-int StyleData::GetCarSpriteIndex(eCarVType carVType, int spriteId) const
+ StyleData::GetCarSpriteIndex(eCarVType carVType,  spriteId) const
 {
     debug_assert(carVType < eCarVType_COUNT);
 
@@ -580,29 +580,29 @@ int StyleData::GetCarSpriteIndex(eCarVType carVType, int spriteId) const
 
 bool StyleData::ReadBlockTextrues(std::ifstream& file)
 {
-    const int totalBlocks = (mSideBlocksCount + mLidBlocksCount + mAuxBlocksCount);
+    const  totalBlocks = (mSideBlocksCount + mLidBlocksCount + mAuxBlocksCount);
 
     // tile blocks are stored in paged format 256x256 pixels (4x4 tiles)
     // extra space may be added at the end of aux_block so that the total number of  blocks is a multiple of 4
-    int extraBlocks = 0;
+     extraBlocks = 0;
     if ((totalBlocks % 4) > 0)
     {
         extraBlocks = 4 - (totalBlocks % 4);
     }
 
-    const int dataLength = (totalBlocks * MAP_BLOCK_TEXTURE_AREA);
-    const int extraLength = (extraBlocks * MAP_BLOCK_TEXTURE_AREA);
+    const  dataLength = (totalBlocks * MAP_BLOCK_TEXTURE_AREA);
+    const  extraLength = (extraBlocks * MAP_BLOCK_TEXTURE_AREA);
     mBlockTextruesRaw.resize(dataLength + extraLength);
 
-    if (!file.read(reinterpret_cast<char*>(mBlockTextruesRaw.data()), mBlockTextruesRaw.size()))
+    if (!file.read(<char*>(mBlockTextruesRaw.data()), mBlockTextruesRaw.size()))
         return false;
 
     return true;
 }
 
-bool StyleData::ReadCLUTs(std::ifstream& file, int dataLength)
+bool StyleData::ReadCLUTs(std::ifstream& file,  dataLength)
 {
-    const int palCount = dataLength / sizeof(Palette256);
+    const  palCount = dataLength / sizeof(Palette256);
     if (palCount == 0)
     {
         debug_assert(false);
@@ -618,16 +618,16 @@ bool StyleData::ReadCLUTs(std::ifstream& file, int dataLength)
 
     char colorBuf[64 * 4];
 
-    const int pageCount = dataLength / (64 * sizeof(Palette256));
-    for (int ipage = 0; ipage < pageCount; ++ipage)
-    for (int ientry = 0; ientry < 256; ++ientry)
+    const  pageCount = dataLength / (64 * sizeof(Palette256));
+    for ( ipage = 0; ipage < pageCount; ++ipage)
+    for ( ientry = 0; ientry < 256; ++ientry)
     {
         if (!file.read(colorBuf, sizeof(colorBuf)))
             return false;
 
-        for (int ipalette = 0; ipalette < 64; ++ipalette)
+        for ( ipalette = 0; ipalette < 64; ++ipalette)
         {
-            int ci = ipalette * 4;
+             ci = ipalette * 4;
             mPalettes[ipalette + ipage * 64].mColors[ientry].SetComponents(colorBuf[ci + 2],
                 colorBuf[ci + 1],
                 colorBuf[ci + 0],
@@ -638,24 +638,24 @@ bool StyleData::ReadCLUTs(std::ifstream& file, int dataLength)
     return true;
 }
 
-bool StyleData::ReadPaletteIndices(std::ifstream& file, int dataLength)
+bool StyleData::ReadPaletteIndices(std::ifstream& file,  dataLength)
 {
     mPaletteIndices.resize(dataLength / sizeof(unsigned short));
     // read bunch of shorts
-    if (!file.read(reinterpret_cast<char*>(mPaletteIndices.data()), dataLength))
+    if (!file.read(<char*>(mPaletteIndices.data()), dataLength))
         return false;
 
     return true;
 }
 
-bool StyleData::ReadAnimations(std::ifstream& file, int dataLength)
+bool StyleData::ReadAnimations(std::ifstream& file,  dataLength)
 {
     (void)dataLength;
     unsigned char numAnimationBlocks = 0;
     if (!read_from_stream(file, numAnimationBlocks))
         return false;
 
-    for (int ianimation = 0; ianimation < numAnimationBlocks; ++ianimation)
+    for ( ianimation = 0; ianimation < numAnimationBlocks; ++ianimation)
     {
         BlockAnimationStyle animation;
 
@@ -664,13 +664,13 @@ bool StyleData::ReadAnimations(std::ifstream& file, int dataLength)
         READ_I8(file, animation.mSpeed);
         READ_I8(file, animation.mFrameCount);
 
-        for (int iframe = 0; iframe < MAX_MAP_BLOCK_ANIM_FRAMES; ++iframe)
+        for ( iframe = 0; iframe < MAX_MAP_BLOCK_ANIM_FRAMES; ++iframe)
         {
             animation.mFrames[iframe] = -1;
         }
 
         debug_assert(animation.mFrameCount <= MAX_MAP_BLOCK_ANIM_FRAMES);
-        for (int iframe = 0; iframe < animation.mFrameCount; ++iframe)
+        for ( iframe = 0; iframe < animation.mFrameCount; ++iframe)
         {
             READ_I8(file, animation.mFrames[iframe]);
         }
@@ -680,7 +680,7 @@ bool StyleData::ReadAnimations(std::ifstream& file, int dataLength)
     return true;
 }
 
-bool StyleData::ReadObjects(std::ifstream& file, int dataLength)
+bool StyleData::ReadObjects(std::ifstream& file,  dataLength)
 {
     for (; dataLength > 0;)
     {
@@ -694,15 +694,15 @@ bool StyleData::ReadObjects(std::ifstream& file, int dataLength)
         READ_I16(file, objectInfo.mAux);
         READ_I8(file, objectInfo.mStatus);
 
-        int numInto;
-        READ_I8(file, numInto);
+         ;
+        READ_I8(file, );
 
         dataLength -= 20;
 
         // some unused stuff
-        if (numInto > 0)
+        if ( > 0)
         {
-            int skipBytes = numInto * sizeof(unsigned short);
+             skipBytes =  * sizeof(unsigned short);
             if (!file.seekg(skipBytes, std::ios::cur))
                 return false;
         }
@@ -713,9 +713,9 @@ bool StyleData::ReadObjects(std::ifstream& file, int dataLength)
     return dataLength == 0;
 }
 
-bool StyleData::ReadCars(std::ifstream& file, int dataLength)
+bool StyleData::ReadCars(std::ifstream& file,  dataLength)
 {
-    for (int icurrent = 0; dataLength > 0; ++icurrent)
+    for ( icurrent = 0; dataLength > 0; ++icurrent)
     {
         const std::streampos startStreamPos = file.tellg();
 
@@ -734,7 +734,7 @@ bool StyleData::ReadCars(std::ifstream& file, int dataLength)
         READ_SI16(file, carInfo.mGrip);
         READ_SI16(file, carInfo.mHandling);
 
-        for (int iremap = 0; iremap < MAX_CAR_REMAPS; ++iremap)
+        for ( iremap = 0; iremap < MAX_CAR_REMAPS; ++iremap)
         {
             READ_I16(file, carInfo.mRemap[iremap].mH);
             READ_I16(file, carInfo.mRemap[iremap].mL);
@@ -762,11 +762,11 @@ bool StyleData::ReadCars(std::ifstream& file, int dataLength)
                 break;
         };
 
-        int modelId;
+         modelId;
         READ_I8(file, modelId);
 
         // parse model id
-        if (!cxx::parse_enum_int(modelId, carInfo.mModelId))
+        if (!cxx::(modelId, carInfo.mModelId))
         {
             gConsole.LogMessage(eLogMessage_Warning, "Unknown car model id: %d", modelId);
             debug_assert(false);
@@ -775,7 +775,7 @@ bool StyleData::ReadCars(std::ifstream& file, int dataLength)
         READ_I8(file, carInfo.mTurning);
         READ_I8(file, carInfo.mDamagable);
 
-        for (int ivalue = 0; ivalue < CountOf(carInfo.mValue); ++ivalue)
+        for ( ivalue = 0; ivalue < CountOf(carInfo.mValue); ++ivalue)
         {
             READ_I16(file, carInfo.mValue[ivalue]);
         }
@@ -802,7 +802,7 @@ bool StyleData::ReadCars(std::ifstream& file, int dataLength)
         unsigned char convertible;
         READ_I8(file, convertible);
 
-        if (!cxx::parse_enum_int(convertible, carInfo.mConvertible))
+        if (!cxx::(convertible, carInfo.mConvertible))
         {
             gConsole.LogMessage(eLogMessage_Warning, "Unknown convertible type: %d", convertible);
             debug_assert(false);
@@ -817,7 +817,7 @@ bool StyleData::ReadCars(std::ifstream& file, int dataLength)
         
         debug_assert(carInfo.mDoorsCount <= MAX_CAR_DOORS);
 
-        for (int idoor = 0; idoor < carInfo.mDoorsCount; ++idoor)
+        for ( idoor = 0; idoor < carInfo.mDoorsCount; ++idoor)
         {
             READ_SI16(file, carInfo.mDoors[idoor].mRpy);
             READ_SI16(file, carInfo.mDoors[idoor].mRpx);
@@ -828,14 +828,14 @@ bool StyleData::ReadCars(std::ifstream& file, int dataLength)
 
         const std::streampos endStreamPos = file.tellg();
 
-        const int infoLength = static_cast<int>(endStreamPos - startStreamPos);
+        const  infoLength = static_cast<>(endStreamPos - startStreamPos);
         dataLength -= infoLength;
     }
     debug_assert(dataLength == 0);
     return dataLength == 0;
 }
 
-bool StyleData::ReadSprites(std::ifstream& file, int dataLength)
+bool StyleData::ReadSprites(std::ifstream& file,  dataLength)
 {
     for (; dataLength > 0;)
     {
@@ -855,7 +855,7 @@ bool StyleData::ReadSprites(std::ifstream& file, int dataLength)
         READ_I16(file, spriteInfo.mPageNumber);
 
         // deltas
-        for (int idelta = 0; idelta < spriteInfo.mDeltaCount; ++idelta)
+        for ( idelta = 0; idelta < spriteInfo.mDeltaCount; ++idelta)
         {
             READ_I16(file, spriteInfo.mDeltas[idelta].mSize);
             READ_SI32(file, spriteInfo.mDeltas[idelta].mOffset);
@@ -864,32 +864,32 @@ bool StyleData::ReadSprites(std::ifstream& file, int dataLength)
 
         const std::streampos endStreamPos = file.tellg();
 
-        const int infoLength = static_cast<int>(endStreamPos - startStreamPos);
+        const  infoLength = static_cast<>(endStreamPos - startStreamPos);
         dataLength -= infoLength;
     }
     debug_assert(dataLength == 0);
     return dataLength == 0;
 }
 
-bool StyleData::ReadSpriteGraphics(std::ifstream& file, int dataLength)
+bool StyleData::ReadSpriteGraphics(std::ifstream& file,  dataLength)
 {
     if (dataLength > 0)
     {
         mSpriteGraphicsRaw.resize(dataLength);
 
-        if (!file.read(reinterpret_cast<char*>(mSpriteGraphicsRaw.data()), dataLength))
+        if (!file.read(<char*>(mSpriteGraphicsRaw.data()), dataLength))
             return false;
     }
 
     return true;
 }
 
-bool StyleData::ReadSpriteNumbers(std::ifstream& file, int dataLength)
+bool StyleData::ReadSpriteNumbers(std::ifstream& file,  dataLength)
 {
     if (dataLength > 0)
     {
         (void) dataLength;
-        for (int isprite = 0; isprite < CountOf(mSpriteNumbers); ++isprite)
+        for ( isprite = 0; isprite < CountOf(mSpriteNumbers); ++isprite)
         {
             READ_I16(file, mSpriteNumbers[isprite]);
         }
@@ -898,7 +898,7 @@ bool StyleData::ReadSpriteNumbers(std::ifstream& file, int dataLength)
     return true;
 }
 
-int StyleData::GetNumSprites(eSpriteType spriteType) const
+ StyleData::GetNumSprites(eSpriteType spriteType) const
 {
     debug_assert(spriteType < eSpriteType_COUNT);
     return mSpriteNumbers[spriteType];
@@ -963,9 +963,9 @@ void StyleData::InitSpriteAnimations()
     mSpriteAnimations[eSpriteAnimationID_Ped_ShootRPGWhileRunning].Setup(162, 8);
 }
 
-int StyleData::GetPedestrianRemapsBaseIndex() const
+ StyleData::GetPedestrianRemapsBaseIndex() const
 {
-    int remapsBaseIndex = (mRemapClutsCount - MAX_PED_REMAPS);
+     remapsBaseIndex = (mRemapClutsCount - MAX_PED_REMAPS);
     debug_assert(remapsBaseIndex > -1);
 
     return remapsBaseIndex;

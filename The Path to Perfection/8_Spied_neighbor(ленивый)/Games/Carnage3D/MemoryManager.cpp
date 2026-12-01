@@ -20,7 +20,7 @@ bool MemoryManager::Initialize()
         else
         {
             // setup out of memory handler
-            mFrameHeapAllocator->mOutOfMemoryProc = [](unsigned int allocateBytes)
+            mFrameHeapAllocator->mOutOfMemoryProc = [](unsigned  allocateBytes)
             {
                 gConsole.LogMessage(eLogMessage_Warning, "Cannot allocate %d bytes on frame heap", allocateBytes);
                 debug_assert(false);
@@ -35,7 +35,7 @@ bool MemoryManager::Initialize()
     mHeapAllocator = new cxx::heap_memory_allocator;
     mHeapAllocator->init_allocator(0);
 
-    mHeapAllocator->mOutOfMemoryProc = [](unsigned int allocateBytes)
+    mHeapAllocator->mOutOfMemoryProc = [](unsigned  allocateBytes)
     {
         gConsole.LogMessage(eLogMessage_Warning, "Cannot allocate %d bytes", allocateBytes);
         debug_assert(false);

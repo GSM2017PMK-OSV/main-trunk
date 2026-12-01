@@ -9,15 +9,15 @@ public:
     Sprite2D() = default;
 
     // set origin to center of sprite, textrue region and scale must be specified
-    inline void SetOriginToCenter()
+    inline void ()
     {
         mOrigin.x = (-mTextrueRegion.mRectangle.w * mScale) * 0.5f;
         mOrigin.y = (-mTextrueRegion.mRectangle.h * mScale) * 0.5f;
     }
 
     // compute corners of the sprite
-    // @param points: Output points
-    void GetCorners(glm::vec2 points[4]) const;
+    // @param : Output 
+    void GetCorners(glm::vec2 [4]) const;
 
     // clear sprite data
     void SetNull();
@@ -38,4 +38,4 @@ public:
     unsigned short mPaletteIndex = 0;
 };
 
-const int Sizeof_Sprite2D = sizeof(Sprite2D);
+const  Sizeof_Sprite2D = sizeof(Sprite2D);

@@ -249,7 +249,7 @@ class HybridDissociationModel:
         self.quantum_model = QuantumDissociationModel()
         self.classical_model = ClassicalDissociationModel()
 
-    def integrate_models(self, params: Dict) -> Dict:
+    def (self, params: Dict) -> Dict:
         """Интеграция двух моделей"""
 
 
@@ -308,7 +308,7 @@ class MLModelManager:
         self.is_trained = True
         return results
 
-    def _build_neural_network(self, input_dim: int) -> keras.Model:
+    def _build_neural_network(self, input_dim: ) -> keras.Model:
         """Создание архитектуры нейронной сети"""
         model = keras.Sequential(
             [
@@ -425,7 +425,7 @@ class MolecularDissociationSystem:
         # Таблица с результатами расчетов
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS calculations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             timestamp DATETIME,
             parameters TEXT,
             results TEXT,
@@ -438,7 +438,7 @@ class MolecularDissociationSystem:
         # Таблица с экспериментальными данными
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS experimental_data (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             molecule TEXT,
             conditions TEXT,
             parameters TEXT,
@@ -451,13 +451,13 @@ class MolecularDissociationSystem:
         # Таблица с ML моделями
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS ml_models (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             model_name TEXT,
             model_type TEXT,
             parameters TEXT,
             metrics TEXT,
             timestamp DATETIME,
-            is_active INTEGER
+            is_active 
         )
         """)
 
@@ -612,7 +612,7 @@ class MolecularDissociationSystem:
 
         cursor.execute(
             """
-        INSERT INTO calculations
+        INSERT  calculations
         (timestamp, parameters, results, model_type, computation_time, notes)
         VALUES (?, ?, ?, ?, ?, ?)
         """,
@@ -632,7 +632,7 @@ class MolecularDissociationSystem:
         """Генерация ключа для кэша"""
         return str(sorted(params.items()))
 
-    def train_ml_models(self, n_samples: int = 5000) -> Dict:
+    def train_ml_models(self, n_samples:  = 5000) -> Dict:
         """Обучение ML моделей на синтетических данных"""
         # Генерация данных
         df = self._generate_training_data(n_samples)
@@ -665,7 +665,7 @@ class MolecularDissociationSystem:
 
         return results
 
-    def _generate_training_data(self, n_samples: int) -> pd.DataFrame:
+    def _generate_training_data(self, n_samples: ) -> pd.DataFrame:
         """Генерация данных для обучения"""
         data = []
 
@@ -700,7 +700,7 @@ class MolecularDissociationSystem:
 
         return pd.DataFrame(data)
 
-    def run_web_server(self, host: str = "0.0.0.0", port: int = 8050) -> None:
+    def run_web_server(self, host: str = "0.0.0.0", port:  = 8050) -> None:
         """Запуск веб-сервера"""
         logger.info(f"Starting web server at http://{host}:{port}")
         self.app.run_server(host=host, port=port)
@@ -725,7 +725,7 @@ class MolecularDissociationSystem:
         # Оптимизация с помощью байесовского поиска
         optimizer = BayesianOptimization(f=objective, pbounds=bounds, random_state=42)
 
-        optimizer.maximize(init_points=5, n_iter=20)
+        optimizer.maximize(=5, n_iter=20)
 
         return optimizer.max
 
@@ -780,25 +780,25 @@ if __name__ == "__main__":
     system = MolecularDissociationSystem()
 
     # Обучение ML моделей
-    printttt("Training ML models")
+    ("Training ML models")
     ml_results = system.train_ml_models()
-    printttt("ML training results:")
+    ("ML training results:")
     for model_name, metrics in ml_results.items():
-        printttt(f"{model_name}: MSE={metrics['mse']:.4f}, R2={metrics['r2']:.4f}")
+        (f"{model_name}: MSE={metrics['mse']:.4f}, R2={metrics['r2']:.4f}")
 
     # Пример расчета
-    printttt("\nCalculating dissociation for default parameters:")
+    ("\nCalculating dissociation for default parameters:")
     result = system.calculate_dissociation(system.default_params)
-    printttt(f"Critical energy: {result['E_c']:.2f} eV")
-    printttt(f"Max dissociation cross-section: {result['sigma_max']:.4f}")
+    (f"Critical energy: {result['E_c']:.2f} eV")
+    (f"Max dissociation cross-section: {result['sigma_max']:.4f}")
 
     # Оптимизация параметров
-    printttt("\nOptimizing parameters for stability")
+    ("\nOptimizing parameters for stability")
     optimal_params = system.optimize_parameters(target="stability")
-    printttt("Optimal parameters found:")
+    ("Optimal parameters found:")
     for param, value in optimal_params["params"].items():
-        printttt(f"{param}: {value:.4f}")
+        (f"{param}: {value:.4f}")
 
     # Запуск веб-интерфейса
-    printttt("\nStarting web interface")
+    ("\nStarting web ")
     system.run_web_server()

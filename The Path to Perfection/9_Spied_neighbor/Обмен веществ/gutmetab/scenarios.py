@@ -1,6 +1,6 @@
 """Numerical experiments.
 
-[DUPLICATE] Hysteresis sweep, critical-stress search and intervention search
+[DUPLICATE] Hysteresis sweep, critical-stress search and  search
 reproduce the session's experiments. [NEW] Wrapped as reusable functions.
 """
 
@@ -12,7 +12,7 @@ HEALTHY = (0.9, 0.05, 0.2, 0.5, 0.3)  # B, I, C, A, G
 
 
 def sick_state():
-    """[DUPLICATE] Inflamed state used in the intervention search"""
+    """[DUPLICATE] Inflamed state used in the  search"""
     return np.array(equilibrate([0.1, 2.0, 1.5, 0.15, 0.3], 0.5, 0.8, 0.0, Params(), 300))
 
 
@@ -43,7 +43,7 @@ def critical_stress(F, A_fixed, Ts=None, threshold=1.0):
     return float("nan")
 
 
-def intervention_outcome(F, T, Ab, start=None, t_end=200.0):
+def (F, T, Ab, start=None, t_end=200.0):
     """Final state after applying (F, T, Ab) to the sick state"""
     start = sick_state() if start is None else start
     return equilibrate(start, F, T, Ab, Params(), t_end)

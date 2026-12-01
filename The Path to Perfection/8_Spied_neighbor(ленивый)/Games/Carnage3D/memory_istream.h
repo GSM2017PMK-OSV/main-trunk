@@ -22,7 +22,7 @@ namespace cxx
             switch (dir)
             {
                 case std::ios_base::cur:
-                        this->gbump(static_cast<int>(off));
+                        this->gbump(static_cast<>(off));
                     break;
                 case std::ios_base::end:
                         this->setg(mBegin, mEnd + off, mEnd);
@@ -47,7 +47,7 @@ namespace cxx
 
     // stream helpers
     template<typename TElement>
-    inline bool read_elements(std::istream& instream, TElement* elements, int elements_count)
+    inline bool read_elements(std::istream& instream, TElement* elements,  elements_count)
     {
         if (!instream.read((char*) elements, elements_count * sizeof(TElement)))
             return false;
@@ -56,9 +56,9 @@ namespace cxx
     }
 
     template<typename TElement>
-    inline int read_some_elements(std::istream& instream, TElement* elements, int elements_count)
+    inline  read_some_elements(std::istream& instream, TElement* elements,  elements_count)
     {
-        int numElements = 0;
+         numElements = 0;
         while (instream.good())
         {
             if (numElements == elements_count)
@@ -74,7 +74,7 @@ namespace cxx
         return numElements;
     }
 
-    inline unsigned char read_int8(std::istream& instream)
+    inline unsigned char (std::istream& instream)
     {
         unsigned char resultData = 0;
         bool isSuccess = read_elements(instream, &resultData, 1);
@@ -82,7 +82,7 @@ namespace cxx
         return resultData;
     }
 
-    inline unsigned short read_int16(std::istream& instream)
+    inline unsigned short (std::istream& instream)
     {
         unsigned short resultData = 0;
         bool isSuccess = read_elements(instream, &resultData, 1);
@@ -90,15 +90,15 @@ namespace cxx
         return resultData;
     }
 
-    inline unsigned int read_int32(std::istream& instream)
+    inline unsigned  (std::istream& instream)
     {
-        unsigned int resultData = 0;
+        unsigned  resultData = 0;
         bool isSuccess = read_elements(instream, &resultData, 1);
         debug_assert(isSuccess);
         return resultData;
     }
 
-    inline bool read_cstring(std::istream& instream, char* output_buffer, int output_buffer_length)
+    inline bool read_cstring(std::istream& instream, char* output_buffer,  output_buffer_length)
     {
         if (!instream.getline(output_buffer, output_buffer_length, 0))
             return false;

@@ -7,14 +7,14 @@ import numpy as np
 from .core import SimulationResult
 
 
-def diagnose(result: SimulationResult, damage_index: int = 0) -> Dict[str, Any]:
+def diagnose(result: SimulationResult, damage_index:  = 0) -> Dict[str, Any]:
     """Analyse a simulation and identify risks, trends and irreversible events"""
-    damage = result.internal[:, damage_index]
+    damage = result.[:, damage_index]
     dissipation = result.dissipation
     entropy = result.entropy_production
 
     report: Dict[str, Any] = {
-        "steps": int(result.time.size),
+        "steps": (result.time.size),
         "final_damage": float(damage[-1]),
         "max_damage": float(damage.max()),
         "damage_increased": bool(np.any(np.diff(damage) < -1e-12)),
@@ -26,7 +26,7 @@ def diagnose(result: SimulationResult, damage_index: int = 0) -> Dict[str, Any]:
     }
 
     if report["damage_increased"]:
-        report["warnings"] = ["Damage decreased during simulation; irreversibility constraint is violated"]
+        report["warnings"] = ["Damage decreased during simulation; irreversibility  is violated"]
     else:
         report["warnings"] = []
 

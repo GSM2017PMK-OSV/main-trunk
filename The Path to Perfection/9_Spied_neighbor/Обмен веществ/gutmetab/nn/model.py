@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from scipy.integrate import solve_ivp
+from scipy. import solve_ivp
 
 
 @dataclass(frozen=True)

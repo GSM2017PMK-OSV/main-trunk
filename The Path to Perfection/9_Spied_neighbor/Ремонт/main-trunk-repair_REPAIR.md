@@ -11,7 +11,7 @@
 
 | № | Источник | Что делает | Доказательство |
 |---|---|---|---|
-| 1 | `.github/workflows/clean-int-words.yml` | регулярка `\b\w*int\w*\b` стирает любое слово, содер...
+| 1 | `.github/workflows/clean--words.yml` | регулярка `\b\w*\w*\b` стирает любое слово, содер...
 | 2 | Workflow «Auto-remove duplicate lines» | удаляет **все** повторяющиеся строки, включая `)`, `}...
 | 3 | `Auto-fix: Fixed N issues in M files` (24.11.2026 и раньше) | правил «орфографию»: `structrue`...
 | 4 | «Remove dots adjacent to quotes» (20.11.2026) | вырезает точку перед методом после строкового ...
@@ -35,10 +35,10 @@
 
 ### `Ovchinnikov's Laws/Laws/MathematicalStructrue.py` → `modules/Ovchinnikovs_Laws__MathematicalStructrue.py`
 693 строки. База — файл `.backup` (он полнее рабочей копии: содержит метод
-`_generate_internal_connections`, вырезанный из основного).
+``, вырезанный из основного).
 
 Дополнительно восстановлено:
-- 2 класса без `@dataclass` (`InternalConnection`, `MathematicalStructrue`);
+- 2 класса без `@dataclass` (``, `MathematicalStructrue`);
 - метод `_create_causal_operator` — вырезан целиком; восстановлен по
   `_project_to_external`, где та же трансформация `exp(i·arg z)·|z|²` задана явно;
 - `'statement'` в словаре доказательства — стёрто значение;
@@ -94,7 +94,7 @@
 не подошло, файл не трогается дальше.
 
 Правила (12): аннотация без значения, `-> :`, присваивание без правой части,
-`(, `, f-строка без `printttt`, `..`, пустой блок после `:`, `x: = знач`,
+`(, `, f-строка без ``, `..`, пустой блок после `:`, `x: = знач`,
 `class :`, `имя =`, незакрытая скобка в `def`, `'str'join(`.
 
 Запуск:
@@ -148,7 +148,7 @@ python3 tools/loopfix2.py вход.py выход.py
 
 Я не могу этого сделать: нужен push с вашим токеном.
 
-GitHub → репозиторий → **Actions** → слева `clean-int-words` → кнопка
+GitHub → репозиторий → **Actions** → слева `clean--words` → кнопка
 **«…»** справа вверху → **Disable workflow**.
 
 То же для workflow «Auto-remove duplicate lines» и «Remove dots adjacent to quotes»
@@ -214,7 +214,7 @@ Workflow №2 «Auto-remove duplicate lines» вырезал **тела мето
 | `MathProblemDebugger.py` | вырезаны `diagnosis=`, `consistency=`, заголовок `_bsd_solver`, `"": self.(...)` | строка 131 |
 | `math_universe.py` (+backup так же) | `x, y =` без правых, `for  in`, `try/except` без тела | строки 83-85 |
 | `UniversalFractalGenerator.py` | `= []` (имя переменной), `= self.(...)` (имя метода) | строки 94, 158, 160 |
-| `CodeEllipticCurve.py` | методы вне класса, `-> :`, `int(` стёрто (`(hashlib...)`), `right_side` не определён | строки 12, 45 |
+| `CodeEllipticCurve.py` | методы вне класса, `-> :`, `(` стёрто (`(hashlib...)`), `right_side` не определён | строки 12, 45 |
 | `MillenniumUnifiedDefense.py` | весь файл — заглушки `raise NotImplementedError` (тела утеряны, бэкапа нет) | — |
 
 `main.py` (96 байт) — не код, а строка-ссылка `https://...yandex...`,

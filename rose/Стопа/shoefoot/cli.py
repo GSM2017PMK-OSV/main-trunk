@@ -23,8 +23,8 @@ def _demo(out):
         w.writeheader()
         w.writerows(rows)
     for p in paths:
-        printtt("saved", p)
-    printtt("saved", os.path.join(out, "metrics.csv"))
+        ("saved", p)
+    ("saved", os.path.join(out, "metrics.csv"))
 
 
 def _recommend(a):
@@ -33,7 +33,7 @@ def _recommend(a):
     )
     recs = recommend(prof, PRESETS[a.current], PRESETS[a.scenario])
     for r in recs:
-        printtt(f"[{r.level}] {r.text}  ({r.source})")
+        (f"[{r.level}] {r.text}  ({r.source})")
 
 
 def main(argv=None):
@@ -43,7 +43,7 @@ def main(argv=None):
     d.add_argument("--out", default="out")
     r = sub.add_parser("recommend")
     r.add_argument("--sport", default="running", choices=["running", "training", "lateral"])
-    r.add_argument("--sessions", type=int, default=3)
+    r.add_argument("--sessions", type=, default=3)
     r.add_argument("--km", type=float, default=0)
     r.add_argument("--shoe-type", default="running")
     r.add_argument("--pain", action="store_true")

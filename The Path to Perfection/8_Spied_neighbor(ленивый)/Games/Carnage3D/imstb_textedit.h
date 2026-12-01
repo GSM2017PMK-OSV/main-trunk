@@ -1,6 +1,6 @@
 // [DEAR IMGUI]
 // This is a slightly modified version of stb_textedit.h 1.13.
-// Those changes would need to be pushed into nothings/stb:
+// Those changes would need to be pushed  nothings/stb:
 // - Fix in stb_textedit_discard_redo (see https://github.com/nothings/stb/issues/321)
 // Grep for [DEAR IMGUI] to find the changes.
 
@@ -9,11 +9,11 @@
 //
 // This C header file implements the guts of a multi-line text-editing
 // widget; you implement display, word-wrapping, and low-level string
-// insertion/deletion, and stb_textedit will map user inputs into
+// insertion/deletion, and stb_textedit will map user inputs 
 // insertions & deletions, plus updates to the cursor position,
 // selection state, and undo state.
 //
-// It is intended for use in games and other systems that need to build
+// It is  for use in games and other systems that need to build
 // their own custom widgets and which do not have heavy text-editing
 // requirements (this library is not recommended for use for editing large
 // texts, as its performance does not scale and it has limited undo).
@@ -46,7 +46,7 @@
 //   1.5  (2014-09-10) add support for secondary keys for OS X
 //   1.4  (2014-08-17) fix signed/unsigned warnings
 //   1.3  (2014-06-19) fix mouse clicking to round to nearest char boundary
-//   1.2  (2014-05-27) fix some RAD types that had crept into the new code
+//   1.2  (2014-05-27) fix some RAD types that had crept  the new code
 //   1.1  (2013-12-15) move-by-word (requires STB_TEXTEDIT_IS_SPACE )
 //   1.0  (2012-07-26) improve documentation, initial public release
 //   0.3  (2012-02-24) bugfixes, single-line mode; insert mode
@@ -85,7 +85,7 @@
 //   To save space or increase undo-ability, you can optionally define the
 //   following things that are used by the undo system:
 //
-//      STB_TEXTEDIT_POSITIONTYPE         small int type encoding a valid cursor position
+//      STB_TEXTEDIT_POSITIONTYPE         small  type encoding a valid cursor position
 //      STB_TEXTEDIT_UNDOSTATECOUNT       the number of undo states to allow
 //      STB_TEXTEDIT_UNDOCHARCOUNT        the number of characters to store in the undo buffer
 //
@@ -111,7 +111,7 @@
 //   behaves like an array of characters. stb_textedit uses indices to
 //   refer to positions in the string, implicitly representing positions
 //   in the displayed textedit. This is true for both plain text and
-//   rich text; even with rich text stb_truetype interacts with your
+//   rich text; even with rich text stb_truetype  with your
 //   code as if there was an array of all the displayed characters.
 //
 // Symbols that must be the same in header-file and implementation mode:
@@ -134,13 +134,13 @@
 //                                        starting at character #n (i.e. accounts for kerning
 //                                        with previous char)
 //    STB_TEXTEDIT_KEYTOTEXT(k)         maps a keyboard input to an insertable character
-//                                        (return type is int, -1 means not valid to insert)
+//                                        (return type is , -1 means not valid to insert)
 //    STB_TEXTEDIT_GETCHAR(obj,i)       returns the i'th character of obj, 0-based
 //    STB_TEXTEDIT_NEWLINE              the character returned by _GETCHAR() we recognize
 //                                        as manually wordwrapping for end-of-line positioning
 //
 //    STB_TEXTEDIT_DELETECHARS(obj,i,n)      delete n characters starting at i
-//    STB_TEXTEDIT_INSERTCHARS(obj,i,c*,n)   insert n characters at i (pointed to by STB_TEXTEDIT_CHARTYPE*)
+//    STB_TEXTEDIT_INSERTCHARS(obj,i,c*,n)   insert n characters at i ( to by STB_TEXTEDIT_CHARTYPE*)
 //
 //    STB_TEXTEDIT_K_SHIFT       a power of two that is or'd in to a keyboard input to represent the shift key
 //
@@ -174,8 +174,8 @@
 //    STB_TEXTEDIT_K_PGUP        keyboard input to move cursor up a page
 //    STB_TEXTEDIT_K_PGDOWN      keyboard input to move cursor down a page
 //
-// Keyboard input must be encoded as a single integer value; e.g. a character code
-// and some bitflags that represent shift states. to simplify the interface, SHIFT must
+// Keyboard input must be encoded as a single  value; e.g. a character code
+// and some bitflags that represent shift states. to simplify the , SHIFT must
 // be a bitflag, so we can test the shifted state of cursor movements to allow selection,
 // i.e. (STB_TEXTED_K_RIGHT|STB_TEXTEDIT_K_SHIFT) should be shifted right-arrow.
 //
@@ -200,12 +200,12 @@
 //
 // API
 //
-//    void stb_textedit_initialize_state(STB_TexteditState *state, int is_single_line)
+//    void stb_textedit_initialize_state(STB_TexteditState *state,  is_single_line)
 //
 //    void stb_textedit_click(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, float x, float y)
 //    void stb_textedit_drag(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, float x, float y)
-//    int  stb_textedit_cut(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
-//    int  stb_textedit_paste(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXTEDIT_CHARTYPE *text, int len)
+//      stb_textedit_cut(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
+//      stb_textedit_paste(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXTEDIT_CHARTYPE *text,  len)
 //    void stb_textedit_key(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXEDIT_KEYTYPE key)
 //
 //    Each of these functions potentially updates the string and updates the
@@ -217,12 +217,12 @@
 //
 //      click:
 //          call this with the mouse x,y on a mouse down; it will update the cursor
-//          and reset the selection start/end to the cursor point. the x,y must
+//          and reset the selection start/end to the cursor . the x,y must
 //          be relative to the text widget, with (0,0) being the top left.
 //
 //      drag:
 //          call this with the mouse x,y on a mouse drag/up; it will update the
-//          cursor and the selection end point
+//          cursor and the selection end 
 //
 //      cut:
 //          call this to delete the current selection; returns true if there was
@@ -230,7 +230,7 @@
 //          (To copy, just copy the current selection out of the string yourself.)
 //
 //      paste:
-//          call this to paste text at the current cursor point or over the current
+//          call this to paste text at the current cursor  or over the current
 //          selection if there is one.
 //
 //      key:
@@ -240,7 +240,7 @@
 //          inputs, set a high bit to distinguish the two; then you can define the
 //          various definitions like STB_TEXTEDIT_K_LEFT have the is-key-event bit
 //          set, and make STB_TEXTEDIT_KEYTOCHAR check that the is-key-event bit is
-//          clear. STB_TEXTEDIT_KEYTYPE defaults to int, but you can #define it to
+//          clear. STB_TEXTEDIT_KEYTYPE defaults to , but you can #define it to
 //          anything other type you wante before including.
 //
 //
@@ -252,9 +252,9 @@
 //
 // This is designed to be usable in IMGUI, so it allows for the possibility of
 // running in an IMGUI that has NOT cached the multi-line layout. For this
-// reason, it provides an interface that is compatible with computing the
+// reason, it provides an  that is compatible with computing the
 // layout incrementally--we try to make sure we make as few passes through
-// as possible. (For example, to locate the mouse pointer in the text, we
+// as possible. (For example, to locate the mouse  in the text, we
 // could define functions that return the X and Y positions of characters
 // and binary search Y and then X, but if we're doing dynamic layout this
 // will run the layout algorithm many times, so instead we manually search
@@ -292,10 +292,10 @@
 #define STB_TEXTEDIT_UNDOCHARCOUNT   999
 #endif
 #ifndef STB_TEXTEDIT_CHARTYPE
-#define STB_TEXTEDIT_CHARTYPE        int
+#define STB_TEXTEDIT_CHARTYPE        
 #endif
 #ifndef STB_TEXTEDIT_POSITIONTYPE
-#define STB_TEXTEDIT_POSITIONTYPE    int
+#define STB_TEXTEDIT_POSITIONTYPE    
 #endif
 
 typedef struct
@@ -304,7 +304,7 @@ typedef struct
    STB_TEXTEDIT_POSITIONTYPE  where;
    STB_TEXTEDIT_POSITIONTYPE  insert_length;
    STB_TEXTEDIT_POSITIONTYPE  delete_length;
-   int                        char_storage;
+                           char_storage;
 } StbUndoRecord;
 
 typedef struct
@@ -312,8 +312,8 @@ typedef struct
    // private data
    StbUndoRecord          undo_rec [STB_TEXTEDIT_UNDOSTATECOUNT];
    STB_TEXTEDIT_CHARTYPE  undo_char[STB_TEXTEDIT_UNDOCHARCOUNT];
-   short undo_point, redo_point;
-   int undo_char_point, redo_char_point;
+   short , ;
+    , ;
 } StbUndoState;
 
 typedef struct
@@ -323,12 +323,12 @@ typedef struct
    // public data
    //
 
-   int cursor;
+    cursor;
    // position of the text cursor within the string
 
-   int select_start;          // selection start point
-   int select_end;
-   // selection start and end point in characters; if equal, no selection.
+    select_start;          // selection start 
+    select_end;
+   // selection start and end  in characters; if equal, no selection.
    // note that start may be less than or greater than end (e.g. when
    // dragging the mouse, start is where the initial click was, and you
    // can drag in either direction)
@@ -364,7 +364,7 @@ typedef struct
    float x0,x1;             // starting x location, end x location (allows for align=right, etc)
    float baseline_y_delta;  // position of baseline relative to previous row's baseline
    float ymin,ymax;         // height of row above and below baseline
-   int num_chars;
+    num_chars;
 } StbTexteditRow;
 #endif //INCLUDE_STB_TEXTEDIT_H
 
@@ -393,12 +393,12 @@ typedef struct
 //
 
 // traverse the layout to locate the nearest character to a display position
-static int stb_text_locate_coord(STB_TEXTEDIT_STRING *str, float x, float y)
+static  stb_text_locate_coord(STB_TEXTEDIT_STRING *str, float x, float y)
 {
    StbTexteditRow r;
-   int n = STB_TEXTEDIT_STRINGLEN(str);
+    n = STB_TEXTEDIT_STRINGLEN(str);
    float base_y = 0, prev_x;
-   int i=0, k;
+    i=0, k;
 
    r.x0 = r.x1 = 0;
    r.ymin = r.ymax = 0;
@@ -470,10 +470,10 @@ static void stb_textedit_click(STB_TEXTEDIT_STRING *str, STB_TexteditState *stat
    state->has_preferred_x = 0;
 }
 
-// API drag: on mouse drag, move the cursor and selection endpoint to the clicked location
+// API drag: on mouse drag, move the cursor and selection  to the clicked location
 static void stb_textedit_drag(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, float x, float y)
 {
-   int p = 0;
+    p = 0;
 
    // In single-line mode, just always make y = 0. This lets the drag keep working if the mouse
    // goes off the top or bottom of the text
@@ -499,26 +499,26 @@ static void stb_textedit_drag(STB_TEXTEDIT_STRING *str, STB_TexteditState *state
 // forward declarations
 static void stb_text_undo(STB_TEXTEDIT_STRING *str, STB_TexteditState *state);
 static void stb_text_redo(STB_TEXTEDIT_STRING *str, STB_TexteditState *state);
-static void stb_text_makeundo_delete(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, int where, int length);
-static void stb_text_makeundo_insert(STB_TexteditState *state, int where, int length);
-static void stb_text_makeundo_replace(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, int where,...
+static void stb_text_makeundo_delete(STB_TEXTEDIT_STRING *str, STB_TexteditState *state,  where,  length);
+static void stb_text_makeundo_insert(STB_TexteditState *state,  where,  length);
+static void stb_text_makeundo_replace(STB_TEXTEDIT_STRING *str, STB_TexteditState *state,  where,...
 
 typedef struct
 {
    float x,y;    // position of n'th character
    float height; // height of line
-   int first_char, length; // first char of row, and length
-   int prev_first;  // first char of previous row
+    first_char, length; // first char of row, and length
+    prev_first;  // first char of previous row
 } StbFindState;
 
 // find the x/y location of a character, and remember info about the previous row in
 // case we get a move-up event (for page up, we'll have to rescan)
-static void stb_textedit_find_charpos(StbFindState *find, STB_TEXTEDIT_STRING *str, int n, int single_line)
+static void stb_textedit_find_charpos(StbFindState *find, STB_TEXTEDIT_STRING *str,  n,  single_line)
 {
    StbTexteditRow r;
-   int prev_start = 0;
-   int z = STB_TEXTEDIT_STRINGLEN(str);
-   int i=0, first;
+    prev_start = 0;
+    z = STB_TEXTEDIT_STRINGLEN(str);
+    i=0, first;
 
    if (n == z) {
       // if it's at the end, then find the last line -- simpler than trying to
@@ -574,7 +574,7 @@ static void stb_textedit_find_charpos(StbFindState *find, STB_TEXTEDIT_STRING *s
 // make the selection/cursor state valid if client altered the string
 static void stb_textedit_clamp(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
 {
-   int n = STB_TEXTEDIT_STRINGLEN(str);
+    n = STB_TEXTEDIT_STRINGLEN(str);
    if (STB_TEXT_HAS_SELECTION(state)) {
       if (state->select_start > n) state->select_start = n;
       if (state->select_end   > n) state->select_end = n;
@@ -586,7 +586,7 @@ static void stb_textedit_clamp(STB_TEXTEDIT_STRING *str, STB_TexteditState *stat
 }
 
 // delete characters while updating undo
-static void stb_textedit_delete(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, int where, int len)
+static void stb_textedit_delete(STB_TEXTEDIT_STRING *str, STB_TexteditState *state,  where,  len)
 {
    stb_text_makeundo_delete(str, state, where, len);
    STB_TEXTEDIT_DELETECHARS(str, where, len);
@@ -613,7 +613,7 @@ static void stb_textedit_delete_selection(STB_TEXTEDIT_STRING *str, STB_Textedit
 static void stb_textedit_sortselection(STB_TexteditState *state)
 {
    if (state->select_end < state->select_start) {
-      int temp = state->select_end;
+       temp = state->select_end;
       state->select_end = state->select_start;
       state->select_start = temp;
    }
@@ -643,13 +643,13 @@ static void stb_textedit_move_to_last(STB_TEXTEDIT_STRING *str, STB_TexteditStat
 }
 
 #ifdef STB_TEXTEDIT_IS_SPACE
-static int is_word_boundary( STB_TEXTEDIT_STRING *str, int idx )
+static  is_word_boundary( STB_TEXTEDIT_STRING *str,  idx )
 {
    return idx > 0 ? (STB_TEXTEDIT_IS_SPACE( STB_TEXTEDIT_GETCHAR(str,idx-1) ) && !STB_TEXTEDIT_IS_SP...
 }
 
 #ifndef STB_TEXTEDIT_MOVEWORDLEFT
-static int stb_textedit_move_to_word_previous( STB_TEXTEDIT_STRING *str, int c )
+static  stb_textedit_move_to_word_previous( STB_TEXTEDIT_STRING *str,  c )
 {
    --c; // always move at least one character
    while( c >= 0 && !is_word_boundary( str, c ) )
@@ -664,9 +664,9 @@ static int stb_textedit_move_to_word_previous( STB_TEXTEDIT_STRING *str, int c )
 #endif
 
 #ifndef STB_TEXTEDIT_MOVEWORDRIGHT
-static int stb_textedit_move_to_word_next( STB_TEXTEDIT_STRING *str, int c )
+static  stb_textedit_move_to_word_next( STB_TEXTEDIT_STRING *str,  c )
 {
-   const int len = STB_TEXTEDIT_STRINGLEN(str);
+   const  len = STB_TEXTEDIT_STRINGLEN(str);
    ++c; // always move at least one character
    while( c < len && !is_word_boundary( str, c ) )
       ++c;
@@ -691,7 +691,7 @@ static void stb_textedit_prep_selection_at_cursor(STB_TexteditState *state)
 }
 
 // API cut: delete selection
-static int stb_textedit_cut(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
+static  stb_textedit_cut(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
 {
    if (STB_TEXT_HAS_SELECTION(state)) {
       stb_textedit_delete_selection(str,state); // implicitly clamps
@@ -702,7 +702,7 @@ static int stb_textedit_cut(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
 }
 
 // API paste: replace existing selection with passed-in text
-static int stb_textedit_paste_internal(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXTEDIT_CHARTYPE *text, int len)
+static  (STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXTEDIT_CHARTYPE *text,  len)
 {
    // if there's a selection, the paste should delete it
    stb_textedit_clamp(str, state);
@@ -715,13 +715,13 @@ static int stb_textedit_paste_internal(STB_TEXTEDIT_STRING *str, STB_TexteditSta
       return 1;
    }
    // remove the undo since we didn't actually insert the characters
-   if (state->undostate.undo_point)
-      --state->undostate.undo_point;
+   if (state->undostate.)
+      --state->undostate.;
    return 0;
 }
 
 #ifndef STB_TEXTEDIT_KEYTYPE
-#define STB_TEXTEDIT_KEYTYPE int
+#define STB_TEXTEDIT_KEYTYPE 
 #endif
 
 // API key: process a keyboard input
@@ -730,7 +730,7 @@ static void stb_textedit_key(STB_TEXTEDIT_STRING *str, STB_TexteditState *state,
 retry:
    switch (key) {
       default: {
-         int c = STB_TEXTEDIT_KEYTOTEXT(key);
+          c = STB_TEXTEDIT_KEYTOTEXT(key);
          if (c > 0) {
             STB_TEXTEDIT_CHARTYPE ch = (STB_TEXTEDIT_CHARTYPE) c;
 
@@ -858,7 +858,7 @@ retry:
       case STB_TEXTEDIT_K_DOWN | STB_TEXTEDIT_K_SHIFT: {
          StbFindState find;
          StbTexteditRow row;
-         int i, sel = (key & STB_TEXTEDIT_K_SHIFT) != 0;
+          i, sel = (key & STB_TEXTEDIT_K_SHIFT) != 0;
 
          if (state->single_line) {
             // on windows, up&down in single-line behave like left&right
@@ -871,7 +871,7 @@ retry:
          else if (STB_TEXT_HAS_SELECTION(state))
             stb_textedit_move_to_last(str,state);
 
-         // compute current position of cursor point
+         // compute current position of cursor 
          stb_textedit_clamp(str, state);
          stb_textedit_find_charpos(&find, str, state->cursor, state->single_line);
 
@@ -879,7 +879,7 @@ retry:
          if (find.length) {
             float goal_x = state->has_preferred_x ? state->preferred_x : find.x;
             float x;
-            int start = find.first_char + find.length;
+             start = find.first_char + find.length;
             state->cursor = start;
             STB_TEXTEDIT_LAYOUTROW(&row, str, state->cursor);
             x = row.x0;
@@ -909,7 +909,7 @@ retry:
       case STB_TEXTEDIT_K_UP | STB_TEXTEDIT_K_SHIFT: {
          StbFindState find;
          StbTexteditRow row;
-         int i, sel = (key & STB_TEXTEDIT_K_SHIFT) != 0;
+          i, sel = (key & STB_TEXTEDIT_K_SHIFT) != 0;
 
          if (state->single_line) {
             // on windows, up&down become left&right
@@ -922,7 +922,7 @@ retry:
          else if (STB_TEXT_HAS_SELECTION(state))
             stb_textedit_move_to_first(state);
 
-         // compute current position of cursor point
+         // compute current position of cursor 
          stb_textedit_clamp(str, state);
          stb_textedit_find_charpos(&find, str, state->cursor, state->single_line);
 
@@ -961,7 +961,7 @@ retry:
          if (STB_TEXT_HAS_SELECTION(state))
             stb_textedit_delete_selection(str, state);
          else {
-            int n = STB_TEXTEDIT_STRINGLEN(str);
+             n = STB_TEXTEDIT_STRINGLEN(str);
             if (state->cursor < n)
                stb_textedit_delete(str, state, state->cursor, 1);
          }
@@ -1035,7 +1035,7 @@ retry:
       case STB_TEXTEDIT_K_LINEEND2:
 #endif
       case STB_TEXTEDIT_K_LINEEND: {
-         int n = STB_TEXTEDIT_STRINGLEN(str);
+          n = STB_TEXTEDIT_STRINGLEN(str);
          stb_textedit_clamp(str, state);
          stb_textedit_move_to_first(state);
          if (state->single_line)
@@ -1064,7 +1064,7 @@ retry:
       case STB_TEXTEDIT_K_LINEEND2 | STB_TEXTEDIT_K_SHIFT:
 #endif
       case STB_TEXTEDIT_K_LINEEND | STB_TEXTEDIT_K_SHIFT: {
-         int n = STB_TEXTEDIT_STRINGLEN(str);
+          n = STB_TEXTEDIT_STRINGLEN(str);
          stb_textedit_clamp(str, state);
          stb_textedit_prep_selection_at_cursor(state);
          if (state->single_line)
@@ -1090,26 +1090,26 @@ retry:
 
 static void stb_textedit_flush_redo(StbUndoState *state)
 {
-   state->redo_point = STB_TEXTEDIT_UNDOSTATECOUNT;
-   state->redo_char_point = STB_TEXTEDIT_UNDOCHARCOUNT;
+   state-> = STB_TEXTEDIT_UNDOSTATECOUNT;
+   state-> = STB_TEXTEDIT_UNDOCHARCOUNT;
 }
 
 // discard the oldest entry in the undo list
 static void stb_textedit_discard_undo(StbUndoState *state)
 {
-   if (state->undo_point > 0) {
+   if (state-> > 0) {
       // if the 0th undo state has characters, clean those up
       if (state->undo_rec[0].char_storage >= 0) {
-         int n = state->undo_rec[0].insert_length, i;
+          n = state->undo_rec[0].insert_length, i;
          // delete n characters from all other records
-         state->undo_char_point -= n;
+         state-> -= n;
          STB_TEXTEDIT_memmove(state->undo_char, state->undo_char + n, (size_t) (state->undo_char_poi...
-         for (i=0; i < state->undo_point; ++i)
+         for (i=0; i < state->; ++i)
             if (state->undo_rec[i].char_storage >= 0)
                state->undo_rec[i].char_storage -= n; // @OPTIMIZE: get rid of char_storage and infer it
       }
-      --state->undo_point;
-      STB_TEXTEDIT_memmove(state->undo_rec, state->undo_rec+1, (size_t) (state->undo_point*sizeof(state->undo_rec[0])));
+      --state->;
+      STB_TEXTEDIT_memmove(state->undo_rec, state->undo_rec+1, (size_t) (state->*sizeof(state->undo_rec[0])));
    }
 }
 
@@ -1119,59 +1119,59 @@ static void stb_textedit_discard_undo(StbUndoState *state)
 // fill up even though the undo buffer didn't
 static void stb_textedit_discard_redo(StbUndoState *state)
 {
-   int k = STB_TEXTEDIT_UNDOSTATECOUNT-1;
+    k = STB_TEXTEDIT_UNDOSTATECOUNT-1;
 
-   if (state->redo_point <= k) {
+   if (state-> <= k) {
       // if the k'th undo state has characters, clean those up
       if (state->undo_rec[k].char_storage >= 0) {
-         int n = state->undo_rec[k].insert_length, i;
+          n = state->undo_rec[k].insert_length, i;
          // move the remaining redo character data to the end of the buffer
-         state->redo_char_point += n;
-         STB_TEXTEDIT_memmove(state->undo_char + state->redo_char_point, state->undo_char + state->r...
+         state-> += n;
+         STB_TEXTEDIT_memmove(state->undo_char + state->, state->undo_char + state->r...
          // adjust the position of all the other records to account for above memmove
-         for (i=state->redo_point; i < k; ++i)
+         for (i=state->; i < k; ++i)
             if (state->undo_rec[i].char_storage >= 0)
                state->undo_rec[i].char_storage += n;
       }
-      // now move all the redo records towards the end of the buffer; the first one is at 'redo_point'
+      // now move all the redo records towards the end of the buffer; the first one is at ''
       // {DEAR IMGUI]
-      size_t move_size = (size_t)((STB_TEXTEDIT_UNDOSTATECOUNT - state->redo_point - 1) * sizeof(state->undo_rec[0]));
+      size_t move_size = (size_t)((STB_TEXTEDIT_UNDOSTATECOUNT - state-> - 1) * sizeof(state->undo_rec[0]));
       const char* buf_begin = (char*)state->undo_rec; (void)buf_begin;
       const char* buf_end   = (char*)state->undo_rec + sizeof(state->undo_rec); (void)buf_end;
-      IM_ASSERT(((char*)(state->undo_rec + state->redo_point)) >= buf_begin);
-      IM_ASSERT(((char*)(state->undo_rec + state->redo_point + 1) + move_size) <= buf_end);
-      STB_TEXTEDIT_memmove(state->undo_rec + state->redo_point+1, state->undo_rec + state->redo_point, move_size);
+      IM_ASSERT(((char*)(state->undo_rec + state->)) >= buf_begin);
+      IM_ASSERT(((char*)(state->undo_rec + state-> + 1) + move_size) <= buf_end);
+      STB_TEXTEDIT_memmove(state->undo_rec + state->+1, state->undo_rec + state->, move_size);
 
-      // now move redo_point to point to the new one
-      ++state->redo_point;
+      // now move  to  to the new one
+      ++state->;
    }
 }
 
-static StbUndoRecord *stb_text_create_undo_record(StbUndoState *state, int numchars)
+static StbUndoRecord *stb_text_create_undo_record(StbUndoState *state,  numchars)
 {
    // any time we create a new undo record, we discard redo
    stb_textedit_flush_redo(state);
 
    // if we have no free records, we have to make room, by sliding the
    // existing records down
-   if (state->undo_point == STB_TEXTEDIT_UNDOSTATECOUNT)
+   if (state-> == STB_TEXTEDIT_UNDOSTATECOUNT)
       stb_textedit_discard_undo(state);
 
    // if the characters to store won't possibly fit in the buffer, we can't undo
    if (numchars > STB_TEXTEDIT_UNDOCHARCOUNT) {
-      state->undo_point = 0;
-      state->undo_char_point = 0;
+      state-> = 0;
+      state-> = 0;
       return NULL;
    }
 
    // if we don't have enough free characters in the buffer, we have to make room
-   while (state->undo_char_point + numchars > STB_TEXTEDIT_UNDOCHARCOUNT)
+   while (state-> + numchars > STB_TEXTEDIT_UNDOCHARCOUNT)
       stb_textedit_discard_undo(state);
 
-   return &state->undo_rec[state->undo_point++];
+   return &state->undo_rec[state->++];
 }
 
-static STB_TEXTEDIT_CHARTYPE *stb_text_createundo(StbUndoState *state, int pos, int insert_len, int delete_len)
+static STB_TEXTEDIT_CHARTYPE *stb_text_createundo(StbUndoState *state,  pos,  insert_len,  delete_len)
 {
    StbUndoRecord *r = stb_text_create_undo_record(state, insert_len);
    if (r == NULL)
@@ -1185,8 +1185,8 @@ static STB_TEXTEDIT_CHARTYPE *stb_text_createundo(StbUndoState *state, int pos, 
       r->char_storage = -1;
       return NULL;
    } else {
-      r->char_storage = state->undo_char_point;
-      state->undo_char_point += insert_len;
+      r->char_storage = state->;
+      state-> += insert_len;
       return &state->undo_char[r->char_storage];
    }
 }
@@ -1195,12 +1195,12 @@ static void stb_text_undo(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
 {
    StbUndoState *s = &state->undostate;
    StbUndoRecord u, *r;
-   if (s->undo_point == 0)
+   if (s-> == 0)
       return;
 
    // we need to do two things: apply the undo record, and create a redo record
-   u = s->undo_rec[s->undo_point-1];
-   r = &s->undo_rec[s->redo_point-1];
+   u = s->undo_rec[s->-1];
+   r = &s->undo_rec[s->-1];
    r->char_storage = -1;
 
    r->insert_length = u.delete_length;
@@ -1218,24 +1218,24 @@ static void stb_text_undo(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
       //    characters stored for *undoing* don't leave room for redo
       // if the last is true, we have to bail
 
-      if (s->undo_char_point + u.delete_length >= STB_TEXTEDIT_UNDOCHARCOUNT) {
+      if (s-> + u.delete_length >= STB_TEXTEDIT_UNDOCHARCOUNT) {
          // the undo records take up too much character space; there's no space to store the redo characters
          r->insert_length = 0;
       } else {
-         int i;
+          i;
 
          // there's definitely room to store the characters eventually
-         while (s->undo_char_point + u.delete_length > s->redo_char_point) {
+         while (s-> + u.delete_length > s->) {
             // should never happen:
-            if (s->redo_point == STB_TEXTEDIT_UNDOSTATECOUNT)
+            if (s-> == STB_TEXTEDIT_UNDOSTATECOUNT)
                return;
             // there's currently not enough room, so discard a redo record
             stb_textedit_discard_redo(s);
          }
-         r = &s->undo_rec[s->redo_point-1];
+         r = &s->undo_rec[s->-1];
 
-         r->char_storage = s->redo_char_point - u.delete_length;
-         s->redo_char_point = s->redo_char_point - u.delete_length;
+         r->char_storage = s-> - u.delete_length;
+         s-> = s-> - u.delete_length;
 
          // now save the characters
          for (i=0; i < u.delete_length; ++i)
@@ -1250,25 +1250,25 @@ static void stb_text_undo(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
    if (u.insert_length) {
       // easy case: was a deletion, so we need to insert n characters
       STB_TEXTEDIT_INSERTCHARS(str, u.where, &s->undo_char[u.char_storage], u.insert_length);
-      s->undo_char_point -= u.insert_length;
+      s-> -= u.insert_length;
    }
 
    state->cursor = u.where + u.insert_length;
 
-   s->undo_point--;
-   s->redo_point--;
+   s->--;
+   s->--;
 }
 
 static void stb_text_redo(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
 {
    StbUndoState *s = &state->undostate;
    StbUndoRecord *u, r;
-   if (s->redo_point == STB_TEXTEDIT_UNDOSTATECOUNT)
+   if (s-> == STB_TEXTEDIT_UNDOSTATECOUNT)
       return;
 
    // we need to do two things: apply the redo record, and create an undo record
-   u = &s->undo_rec[s->undo_point];
-   r = s->undo_rec[s->redo_point];
+   u = &s->undo_rec[s->];
+   r = s->undo_rec[s->];
 
    // we KNOW there must be room for the undo record, because the redo record
    // was derived from an undo record
@@ -1282,13 +1282,13 @@ static void stb_text_redo(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
       // the redo record requires us to delete characters, so the undo record
       // needs to store the characters
 
-      if (s->undo_char_point + u->insert_length > s->redo_char_point) {
+      if (s-> + u->insert_length > s->) {
          u->insert_length = 0;
          u->delete_length = 0;
       } else {
-         int i;
-         u->char_storage = s->undo_char_point;
-         s->undo_char_point = s->undo_char_point + u->insert_length;
+          i;
+         u->char_storage = s->;
+         s-> = s-> + u->insert_length;
 
          // now save the characters
          for (i=0; i < u->insert_length; ++i)
@@ -1301,23 +1301,23 @@ static void stb_text_redo(STB_TEXTEDIT_STRING *str, STB_TexteditState *state)
    if (r.insert_length) {
       // easy case: need to insert n characters
       STB_TEXTEDIT_INSERTCHARS(str, r.where, &s->undo_char[r.char_storage], r.insert_length);
-      s->redo_char_point += r.insert_length;
+      s-> += r.insert_length;
    }
 
    state->cursor = r.where + r.insert_length;
 
-   s->undo_point++;
-   s->redo_point++;
+   s->++;
+   s->++;
 }
 
-static void stb_text_makeundo_insert(STB_TexteditState *state, int where, int length)
+static void stb_text_makeundo_insert(STB_TexteditState *state,  where,  length)
 {
    stb_text_createundo(&state->undostate, where, 0, length);
 }
 
-static void stb_text_makeundo_delete(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, int where, int length)
+static void stb_text_makeundo_delete(STB_TEXTEDIT_STRING *str, STB_TexteditState *state,  where,  length)
 {
-   int i;
+    i;
    STB_TEXTEDIT_CHARTYPE *p = stb_text_createundo(&state->undostate, where, length, 0);
    if (p) {
       for (i=0; i < length; ++i)
@@ -1325,9 +1325,9 @@ static void stb_text_makeundo_delete(STB_TEXTEDIT_STRING *str, STB_TexteditState
    }
 }
 
-static void stb_text_makeundo_replace(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, int where,...
+static void stb_text_makeundo_replace(STB_TEXTEDIT_STRING *str, STB_TexteditState *state,  where,...
 {
-   int i;
+    i;
    STB_TEXTEDIT_CHARTYPE *p = stb_text_createundo(&state->undostate, where, old_length, new_length);
    if (p) {
       for (i=0; i < old_length; ++i)
@@ -1336,12 +1336,12 @@ static void stb_text_makeundo_replace(STB_TEXTEDIT_STRING *str, STB_TexteditStat
 }
 
 // reset the state to default
-static void stb_textedit_clear_state(STB_TexteditState *state, int is_single_line)
+static void stb_textedit_clear_state(STB_TexteditState *state,  is_single_line)
 {
-   state->undostate.undo_point = 0;
-   state->undostate.undo_char_point = 0;
-   state->undostate.redo_point = STB_TEXTEDIT_UNDOSTATECOUNT;
-   state->undostate.redo_char_point = STB_TEXTEDIT_UNDOCHARCOUNT;
+   state->undostate. = 0;
+   state->undostate. = 0;
+   state->undostate. = STB_TEXTEDIT_UNDOSTATECOUNT;
+   state->undostate. = STB_TEXTEDIT_UNDOCHARCOUNT;
    state->select_end = state->select_start = 0;
    state->cursor = 0;
    state->has_preferred_x = 0;
@@ -1353,7 +1353,7 @@ static void stb_textedit_clear_state(STB_TexteditState *state, int is_single_lin
 }
 
 // API initialize
-static void stb_textedit_initialize_state(STB_TexteditState *state, int is_single_line)
+static void stb_textedit_initialize_state(STB_TexteditState *state,  is_single_line)
 {
    stb_textedit_clear_state(state, is_single_line);
 }
@@ -1363,9 +1363,9 @@ static void stb_textedit_initialize_state(STB_TexteditState *state, int is_singl
 #pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wcast-qual"
 #endif
 
-static int stb_textedit_paste(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXTEDIT_CHARTYPE const *ctext, int len)
+static  stb_textedit_paste(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXTEDIT_CHARTYPE const *ctext,  len)
 {
-   return stb_textedit_paste_internal(str, state, (STB_TEXTEDIT_CHARTYPE *) ctext, len);
+   return (str, state, (STB_TEXTEDIT_CHARTYPE *) ctext, len);
 }
 
 #if defined(__GNUC__) || defined(__clang__)
@@ -1397,14 +1397,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ------------------------------------------------------------------------------
 ALTERNATIVE B - Public Domain (www.unlicense.org)
-This is free and unencumbered software released into the public domain.
+This is free and unencumbered software released  the public domain.
 Anyone is free to copy, modify, publish, use, compile, sell, or distribute this
 software, either in source code form or as a compiled binary, for any purpose,
 commercial or non-commercial, and by any means.
 In jurisdictions that recognize copyright laws, the author or authors of this
-software dedicate any and all copyright interest in the software to the public
+software dedicate any and all copyright  in the software to the public
 domain. We make this dedication for the benefit of the public at large and to
-the detriment of our heirs and successors. We intend this dedication to be an
+the detriment of our heirs and successors. We  this dedication to be an
 overt act of relinquishment in perpetuity of all present and futrue rights to
 this software under copyright law.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR

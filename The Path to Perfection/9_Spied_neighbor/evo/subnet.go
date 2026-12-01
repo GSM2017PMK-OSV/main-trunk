@@ -13,7 +13,7 @@ import "strings"
 // unknown: a subnet of another zone does not boot the VM (error_creating
 // with a paid floating IP), so there is no blind "first one" -1 when
 // nothing fits.
-func PickSubnet(subnets []*Subnet, zoneID, zoneName string) int {
+func PickSubnet(subnets []*Subnet, zoneID, zoneName string)  {
 	best := -1
 	for i, s := range subnets {
 		if !SubnetInZone(s, zoneID, zoneName) {
@@ -35,7 +35,7 @@ func PickSubnet(subnets []*Subnet, zoneID, zoneName string) int {
 }
 
 // subnetRank orders the zone's subnets for PickSubnet.
-func subnetRank(s *Subnet) int {
+func subnetRank(s *Subnet)  {
 	switch s.Type {
 	case "technical", "zone_technical":
 		return -1

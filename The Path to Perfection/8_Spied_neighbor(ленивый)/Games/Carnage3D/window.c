@@ -26,7 +26,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <assert.h>
 #include <string.h>
@@ -47,13 +47,13 @@ void _glfwInputWindowFocus(_GLFWwindow* window, GLFWbool focused)
 
     if (!focused)
     {
-        int key, button;
+         key, button;
 
         for (key = 0;  key <= GLFW_KEY_LAST;  key++)
         {
             if (window->keys[key] == GLFW_PRESS)
             {
-                const int scancode = _glfwPlatformGetKeyScancode(key);
+                const  scancode = _glfwPlatformGetKeyScancode(key);
                 _glfwInputKey(window, key, scancode, GLFW_RELEASE, 0);
             }
         }
@@ -69,7 +69,7 @@ void _glfwInputWindowFocus(_GLFWwindow* window, GLFWbool focused)
 // Notifies shared code that a window has moved
 // The position is specified in content area relative screen coordinates
 //
-void _glfwInputWindowPos(_GLFWwindow* window, int x, int y)
+void _glfwInputWindowPos(_GLFWwindow* window,  x,  y)
 {
     if (window->callbacks.pos)
         window->callbacks.pos((GLFWwindow*) window, x, y);
@@ -78,7 +78,7 @@ void _glfwInputWindowPos(_GLFWwindow* window, int x, int y)
 // Notifies shared code that a window has been resized
 // The size is specified in screen coordinates
 //
-void _glfwInputWindowSize(_GLFWwindow* window, int width, int height)
+void _glfwInputWindowSize(_GLFWwindow* window,  width,  height)
 {
     if (window->callbacks.size)
         window->callbacks.size((GLFWwindow*) window, width, height);
@@ -103,7 +103,7 @@ void _glfwInputWindowMaximize(_GLFWwindow* window, GLFWbool maximized)
 // Notifies shared code that a window framebuffer has been resized
 // The size is specified in pixels
 //
-void _glfwInputFramebufferSize(_GLFWwindow* window, int width, int height)
+void _glfwInputFramebufferSize(_GLFWwindow* window,  width,  height)
 {
     if (window->callbacks.fbsize)
         window->callbacks.fbsize((GLFWwindow*) window, width, height);
@@ -147,7 +147,7 @@ void _glfwInputWindowMonitor(_GLFWwindow* window, _GLFWmonitor* monitor)
 //////                        GLFW public API                       //////
 //////////////////////////////////////////////////////////////////////////
 
-GLFWAPI GLFWwindow* glfwCreateWindow(int width, int height,
+GLFWAPI GLFWwindow* glfwCreateWindow( width,  height,
                                      const char* title,
                                      GLFWmonitor* monitor,
                                      GLFWwindow* share)
@@ -172,9 +172,9 @@ GLFWAPI GLFWwindow* glfwCreateWindow(int width, int height,
         return NULL;
     }
 
-    fbconfig  = _glfw.hints.framebuffer;
-    ctxconfig = _glfw.hints.context;
-    wndconfig = _glfw.hints.window;
+    fbconfig  = _glfw..framebuffer;
+    ctxconfig = _glfw..context;
+    wndconfig = _glfw..window;
 
     wndconfig.width   = width;
     wndconfig.height  = height;
@@ -193,7 +193,7 @@ GLFWAPI GLFWwindow* glfwCreateWindow(int width, int height,
     window->videoMode.redBits     = fbconfig.redBits;
     window->videoMode.greenBits   = fbconfig.greenBits;
     window->videoMode.blueBits    = fbconfig.blueBits;
-    window->videoMode.refreshRate = _glfw.hints.refreshRate;
+    window->videoMode.refreshRate = _glfw..refreshRate;
 
     window->monitor     = (_GLFWmonitor*) monitor;
     window->resizable   = wndconfig.resizable;
@@ -244,196 +244,196 @@ GLFWAPI GLFWwindow* glfwCreateWindow(int width, int height,
     return (GLFWwindow*) window;
 }
 
-void glfwDefaultWindowHints(void)
+void (void)
 {
     _GLFW_REQUIRE_INIT();
 
     // The default is OpenGL with minimum version 1.0
-    memset(&_glfw.hints.context, 0, sizeof(_glfw.hints.context));
-    _glfw.hints.context.client = GLFW_OPENGL_API;
-    _glfw.hints.context.source = GLFW_NATIVE_CONTEXT_API;
-    _glfw.hints.context.major  = 1;
-    _glfw.hints.context.minor  = 0;
+    memset(&_glfw..context, 0, sizeof(_glfw..context));
+    _glfw..context.client = GLFW_OPENGL_API;
+    _glfw..context.source = GLFW_NATIVE_CONTEXT_API;
+    _glfw..context.major  = 1;
+    _glfw..context.minor  = 0;
 
     // The default is a focused, visible, resizable window with decorations
-    memset(&_glfw.hints.window, 0, sizeof(_glfw.hints.window));
-    _glfw.hints.window.resizable    = GLFW_TRUE;
-    _glfw.hints.window.visible      = GLFW_TRUE;
-    _glfw.hints.window.decorated    = GLFW_TRUE;
-    _glfw.hints.window.focused      = GLFW_TRUE;
-    _glfw.hints.window.autoIconify  = GLFW_TRUE;
-    _glfw.hints.window.centerCursor = GLFW_TRUE;
-    _glfw.hints.window.focusOnShow  = GLFW_TRUE;
+    memset(&_glfw..window, 0, sizeof(_glfw..window));
+    _glfw..window.resizable    = GLFW_TRUE;
+    _glfw..window.visible      = GLFW_TRUE;
+    _glfw..window.decorated    = GLFW_TRUE;
+    _glfw..window.focused      = GLFW_TRUE;
+    _glfw..window.autoIconify  = GLFW_TRUE;
+    _glfw..window.centerCursor = GLFW_TRUE;
+    _glfw..window.focusOnShow  = GLFW_TRUE;
 
     // The default is 24 bits of color, 24 bits of depth and 8 bits of stencil,
     // double buffered
-    memset(&_glfw.hints.framebuffer, 0, sizeof(_glfw.hints.framebuffer));
-    _glfw.hints.framebuffer.redBits      = 8;
-    _glfw.hints.framebuffer.greenBits    = 8;
-    _glfw.hints.framebuffer.blueBits     = 8;
-    _glfw.hints.framebuffer.alphaBits    = 8;
-    _glfw.hints.framebuffer.depthBits    = 24;
-    _glfw.hints.framebuffer.stencilBits  = 8;
-    _glfw.hints.framebuffer.doublebuffer = GLFW_TRUE;
+    memset(&_glfw..framebuffer, 0, sizeof(_glfw..framebuffer));
+    _glfw..framebuffer.redBits      = 8;
+    _glfw..framebuffer.greenBits    = 8;
+    _glfw..framebuffer.blueBits     = 8;
+    _glfw..framebuffer.alphaBits    = 8;
+    _glfw..framebuffer.depthBits    = 24;
+    _glfw..framebuffer.stencilBits  = 8;
+    _glfw..framebuffer.doublebuffer = GLFW_TRUE;
 
     // The default is to select the highest available refresh rate
-    _glfw.hints.refreshRate = GLFW_DONT_CARE;
+    _glfw..refreshRate = GLFW_DONT_CARE;
 
     // The default is to use full Retina resolution framebuffers
-    _glfw.hints.window.ns.retina = GLFW_TRUE;
+    _glfw..window.ns.retina = GLFW_TRUE;
 }
 
-GLFWAPI void glfwWindowHint(int hint, int value)
+GLFWAPI void ( ,  value)
 {
     _GLFW_REQUIRE_INIT();
 
-    switch (hint)
+    switch ()
     {
         case GLFW_RED_BITS:
-            _glfw.hints.framebuffer.redBits = value;
+            _glfw..framebuffer.redBits = value;
             return;
         case GLFW_GREEN_BITS:
-            _glfw.hints.framebuffer.greenBits = value;
+            _glfw..framebuffer.greenBits = value;
             return;
         case GLFW_BLUE_BITS:
-            _glfw.hints.framebuffer.blueBits = value;
+            _glfw..framebuffer.blueBits = value;
             return;
         case GLFW_ALPHA_BITS:
-            _glfw.hints.framebuffer.alphaBits = value;
+            _glfw..framebuffer.alphaBits = value;
             return;
         case GLFW_DEPTH_BITS:
-            _glfw.hints.framebuffer.depthBits = value;
+            _glfw..framebuffer.depthBits = value;
             return;
         case GLFW_STENCIL_BITS:
-            _glfw.hints.framebuffer.stencilBits = value;
+            _glfw..framebuffer.stencilBits = value;
             return;
         case GLFW_ACCUM_RED_BITS:
-            _glfw.hints.framebuffer.accumRedBits = value;
+            _glfw..framebuffer.accumRedBits = value;
             return;
         case GLFW_ACCUM_GREEN_BITS:
-            _glfw.hints.framebuffer.accumGreenBits = value;
+            _glfw..framebuffer.accumGreenBits = value;
             return;
         case GLFW_ACCUM_BLUE_BITS:
-            _glfw.hints.framebuffer.accumBlueBits = value;
+            _glfw..framebuffer.accumBlueBits = value;
             return;
         case GLFW_ACCUM_ALPHA_BITS:
-            _glfw.hints.framebuffer.accumAlphaBits = value;
+            _glfw..framebuffer.accumAlphaBits = value;
             return;
         case GLFW_AUX_BUFFERS:
-            _glfw.hints.framebuffer.auxBuffers = value;
+            _glfw..framebuffer.auxBuffers = value;
             return;
         case GLFW_STEREO:
-            _glfw.hints.framebuffer.stereo = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..framebuffer.stereo = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_DOUBLEBUFFER:
-            _glfw.hints.framebuffer.doublebuffer = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..framebuffer.doublebuffer = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_TRANSPARENT_FRAMEBUFFER:
-            _glfw.hints.framebuffer.transparent = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..framebuffer.transparent = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_SAMPLES:
-            _glfw.hints.framebuffer.samples = value;
+            _glfw..framebuffer.samples = value;
             return;
         case GLFW_SRGB_CAPABLE:
-            _glfw.hints.framebuffer.sRGB = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..framebuffer.sRGB = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_RESIZABLE:
-            _glfw.hints.window.resizable = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.resizable = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_DECORATED:
-            _glfw.hints.window.decorated = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.decorated = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_FOCUSED:
-            _glfw.hints.window.focused = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.focused = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_AUTO_ICONIFY:
-            _glfw.hints.window.autoIconify = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.autoIconify = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_FLOATING:
-            _glfw.hints.window.floating = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.floating = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_MAXIMIZED:
-            _glfw.hints.window.maximized = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.maximized = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_VISIBLE:
-            _glfw.hints.window.visible = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.visible = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_COCOA_RETINA_FRAMEBUFFER:
-            _glfw.hints.window.ns.retina = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.ns.retina = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_COCOA_GRAPHICS_SWITCHING:
-            _glfw.hints.context.nsgl.offline = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..context.nsgl.offline = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_SCALE_TO_MONITOR:
-            _glfw.hints.window.scaleToMonitor = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.scaleToMonitor = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_CENTER_CURSOR:
-            _glfw.hints.window.centerCursor = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.centerCursor = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_FOCUS_ON_SHOW:
-            _glfw.hints.window.focusOnShow = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..window.focusOnShow = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_CLIENT_API:
-            _glfw.hints.context.client = value;
+            _glfw..context.client = value;
             return;
         case GLFW_CONTEXT_CREATION_API:
-            _glfw.hints.context.source = value;
+            _glfw..context.source = value;
             return;
         case GLFW_CONTEXT_VERSION_MAJOR:
-            _glfw.hints.context.major = value;
+            _glfw..context.major = value;
             return;
         case GLFW_CONTEXT_VERSION_MINOR:
-            _glfw.hints.context.minor = value;
+            _glfw..context.minor = value;
             return;
         case GLFW_CONTEXT_ROBUSTNESS:
-            _glfw.hints.context.robustness = value;
+            _glfw..context.robustness = value;
             return;
         case GLFW_OPENGL_FORWARD_COMPAT:
-            _glfw.hints.context.forward = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..context.forward = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_OPENGL_DEBUG_CONTEXT:
-            _glfw.hints.context.debug = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..context.debug = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_CONTEXT_NO_ERROR:
-            _glfw.hints.context.noerror = value ? GLFW_TRUE : GLFW_FALSE;
+            _glfw..context.noerror = value ? GLFW_TRUE : GLFW_FALSE;
             return;
         case GLFW_OPENGL_PROFILE:
-            _glfw.hints.context.profile = value;
+            _glfw..context.profile = value;
             return;
         case GLFW_CONTEXT_RELEASE_BEHAVIOR:
-            _glfw.hints.context.release = value;
+            _glfw..context.release = value;
             return;
         case GLFW_REFRESH_RATE:
-            _glfw.hints.refreshRate = value;
+            _glfw..refreshRate = value;
             return;
     }
 
-    _glfwInputError(GLFW_INVALID_ENUM, "Invalid window hint 0x%08X", hint);
+    _glfwInputError(GLFW_INVALID_ENUM, "Invalid window  0x%08X", );
 }
 
-GLFWAPI void glfwWindowHintString(int hint, const char* value)
+GLFWAPI void ( , const char* value)
 {
     assert(value != NULL);
 
     _GLFW_REQUIRE_INIT();
 
-    switch (hint)
+    switch ()
     {
         case GLFW_COCOA_FRAME_NAME:
-            strncpy(_glfw.hints.window.ns.frameName, value,
-                    sizeof(_glfw.hints.window.ns.frameName) - 1);
+            strncpy(_glfw..window.ns.frameName, value,
+                    sizeof(_glfw..window.ns.frameName) - 1);
             return;
         case GLFW_X11_CLASS_NAME:
-            strncpy(_glfw.hints.window.x11.className, value,
-                    sizeof(_glfw.hints.window.x11.className) - 1);
+            strncpy(_glfw..window.x11.className, value,
+                    sizeof(_glfw..window.x11.className) - 1);
             return;
         case GLFW_X11_INSTANCE_NAME:
-            strncpy(_glfw.hints.window.x11.instanceName, value,
-                    sizeof(_glfw.hints.window.x11.instanceName) - 1);
+            strncpy(_glfw..window.x11.instanceName, value,
+                    sizeof(_glfw..window.x11.instanceName) - 1);
             return;
     }
 
-    _glfwInputError(GLFW_INVALID_ENUM, "Invalid window hint string 0x%08X", hint);
+    _glfwInputError(GLFW_INVALID_ENUM, "Invalid window  string 0x%08X", );
 }
 
 GLFWAPI void glfwDestroyWindow(GLFWwindow* handle)
@@ -469,7 +469,7 @@ GLFWAPI void glfwDestroyWindow(GLFWwindow* handle)
     free(window);
 }
 
-GLFWAPI int glfwWindowShouldClose(GLFWwindow* handle)
+GLFWAPI  glfwWindowShouldClose(GLFWwindow* handle)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -478,7 +478,7 @@ GLFWAPI int glfwWindowShouldClose(GLFWwindow* handle)
     return window->shouldClose;
 }
 
-GLFWAPI void glfwSetWindowShouldClose(GLFWwindow* handle, int value)
+GLFWAPI void glfwSetWindowShouldClose(GLFWwindow* handle,  value)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -498,7 +498,7 @@ GLFWAPI void glfwSetWindowTitle(GLFWwindow* handle, const char* title)
 }
 
 GLFWAPI void glfwSetWindowIcon(GLFWwindow* handle,
-                               int count, const GLFWimage* images)
+                                count, const GLFWimage* images)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -509,7 +509,7 @@ GLFWAPI void glfwSetWindowIcon(GLFWwindow* handle,
     _glfwPlatformSetWindowIcon(window, count, images);
 }
 
-GLFWAPI void glfwGetWindowPos(GLFWwindow* handle, int* xpos, int* ypos)
+GLFWAPI void glfwGetWindowPos(GLFWwindow* handle, * xpos, * ypos)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -523,7 +523,7 @@ GLFWAPI void glfwGetWindowPos(GLFWwindow* handle, int* xpos, int* ypos)
     _glfwPlatformGetWindowPos(window, xpos, ypos);
 }
 
-GLFWAPI void glfwSetWindowPos(GLFWwindow* handle, int xpos, int ypos)
+GLFWAPI void glfwSetWindowPos(GLFWwindow* handle,  xpos,  ypos)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -536,7 +536,7 @@ GLFWAPI void glfwSetWindowPos(GLFWwindow* handle, int xpos, int ypos)
     _glfwPlatformSetWindowPos(window, xpos, ypos);
 }
 
-GLFWAPI void glfwGetWindowSize(GLFWwindow* handle, int* width, int* height)
+GLFWAPI void glfwGetWindowSize(GLFWwindow* handle, * width, * height)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -550,7 +550,7 @@ GLFWAPI void glfwGetWindowSize(GLFWwindow* handle, int* width, int* height)
     _glfwPlatformGetWindowSize(window, width, height);
 }
 
-GLFWAPI void glfwSetWindowSize(GLFWwindow* handle, int width, int height)
+GLFWAPI void glfwSetWindowSize(GLFWwindow* handle,  width,  height)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -566,8 +566,8 @@ GLFWAPI void glfwSetWindowSize(GLFWwindow* handle, int width, int height)
 }
 
 GLFWAPI void glfwSetWindowSizeLimits(GLFWwindow* handle,
-                                     int minwidth, int minheight,
-                                     int maxwidth, int maxheight)
+                                      minwidth,  minheight,
+                                      maxwidth,  maxheight)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -610,7 +610,7 @@ GLFWAPI void glfwSetWindowSizeLimits(GLFWwindow* handle,
                                      maxwidth, maxheight);
 }
 
-GLFWAPI void glfwSetWindowAspectRatio(GLFWwindow* handle, int numer, int denom)
+GLFWAPI void glfwSetWindowAspectRatio(GLFWwindow* handle,  numer,  denom)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -639,7 +639,7 @@ GLFWAPI void glfwSetWindowAspectRatio(GLFWwindow* handle, int numer, int denom)
     _glfwPlatformSetWindowAspectRatio(window, numer, denom);
 }
 
-GLFWAPI void glfwGetFramebufferSize(GLFWwindow* handle, int* width, int* height)
+GLFWAPI void glfwGetFramebufferSize(GLFWwindow* handle, * width, * height)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -654,8 +654,8 @@ GLFWAPI void glfwGetFramebufferSize(GLFWwindow* handle, int* width, int* height)
 }
 
 GLFWAPI void glfwGetWindowFrameSize(GLFWwindow* handle,
-                                    int* left, int* top,
-                                    int* right, int* bottom)
+                                    * left, * top,
+                                    * right, * bottom)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -796,7 +796,7 @@ GLFWAPI void glfwFocusWindow(GLFWwindow* handle)
     _glfwPlatformFocusWindow(window);
 }
 
-GLFWAPI int glfwGetWindowAttrib(GLFWwindow* handle, int attrib)
+GLFWAPI  glfwGetWindowAttrib(GLFWwindow* handle,  attrib)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -855,7 +855,7 @@ GLFWAPI int glfwGetWindowAttrib(GLFWwindow* handle, int attrib)
     return 0;
 }
 
-GLFWAPI void glfwSetWindowAttrib(GLFWwindow* handle, int attrib, int value)
+GLFWAPI void glfwSetWindowAttrib(GLFWwindow* handle,  attrib,  value)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -910,9 +910,9 @@ GLFWAPI GLFWmonitor* glfwGetWindowMonitor(GLFWwindow* handle)
 
 GLFWAPI void glfwSetWindowMonitor(GLFWwindow* wh,
                                   GLFWmonitor* mh,
-                                  int xpos, int ypos,
-                                  int width, int height,
-                                  int refreshRate)
+                                   xpos,  ypos,
+                                   width,  height,
+                                   refreshRate)
 {
     _GLFWwindow* window = (_GLFWwindow*) wh;
     _GLFWmonitor* monitor = (_GLFWmonitor*) mh;
@@ -947,22 +947,22 @@ GLFWAPI void glfwSetWindowMonitor(GLFWwindow* wh,
                                   refreshRate);
 }
 
-GLFWAPI void glfwSetWindowUserPointer(GLFWwindow* handle, void* pointer)
+GLFWAPI void (GLFWwindow* handle, void* )
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT();
-    window->userPointer = pointer;
+    window-> = ;
 }
 
-GLFWAPI void* glfwGetWindowUserPointer(GLFWwindow* handle)
+GLFWAPI void* (GLFWwindow* handle)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    return window->userPointer;
+    return window->;
 }
 
 GLFWAPI GLFWwindowposfun glfwSetWindowPosCallback(GLFWwindow* handle,
@@ -972,7 +972,7 @@ GLFWAPI GLFWwindowposfun glfwSetWindowPosCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.pos, cbfun);
+    (window->callbacks.pos, cbfun);
     return cbfun;
 }
 
@@ -983,7 +983,7 @@ GLFWAPI GLFWwindowsizefun glfwSetWindowSizeCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.size, cbfun);
+    (window->callbacks.size, cbfun);
     return cbfun;
 }
 
@@ -994,7 +994,7 @@ GLFWAPI GLFWwindowclosefun glfwSetWindowCloseCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.close, cbfun);
+    (window->callbacks.close, cbfun);
     return cbfun;
 }
 
@@ -1005,7 +1005,7 @@ GLFWAPI GLFWwindowrefreshfun glfwSetWindowRefreshCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.refresh, cbfun);
+    (window->callbacks.refresh, cbfun);
     return cbfun;
 }
 
@@ -1016,7 +1016,7 @@ GLFWAPI GLFWwindowfocusfun glfwSetWindowFocusCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.focus, cbfun);
+    (window->callbacks.focus, cbfun);
     return cbfun;
 }
 
@@ -1027,7 +1027,7 @@ GLFWAPI GLFWwindowiconifyfun glfwSetWindowIconifyCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.iconify, cbfun);
+    (window->callbacks.iconify, cbfun);
     return cbfun;
 }
 
@@ -1038,7 +1038,7 @@ GLFWAPI GLFWwindowmaximizefun glfwSetWindowMaximizeCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.maximize, cbfun);
+    (window->callbacks.maximize, cbfun);
     return cbfun;
 }
 
@@ -1049,7 +1049,7 @@ GLFWAPI GLFWframebuffersizefun glfwSetFramebufferSizeCallback(GLFWwindow* handle
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.fbsize, cbfun);
+    (window->callbacks.fbsize, cbfun);
     return cbfun;
 }
 
@@ -1060,7 +1060,7 @@ GLFWAPI GLFWwindowcontentscalefun glfwSetWindowContentScaleCallback(GLFWwindow* 
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.scale, cbfun);
+    (window->callbacks.scale, cbfun);
     return cbfun;
 }
 

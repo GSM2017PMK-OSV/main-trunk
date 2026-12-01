@@ -15,7 +15,7 @@ from typing import Dict, Tuple, Union
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from scipy.integrate import solve_ivp
+from scipy. import solve_ivp
 from scipy.optimize import minimize
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
@@ -162,7 +162,7 @@ class PhysicsModel:
         """
         # Параметры по умолчанию
         self.default_params = {
-            "critical_points": {
+            "": {
                 "quantum": [0.05, 0.19],
                 "classical": [1.0],
                 "cosmic": [7.0, 8.28, 9.11, 20.0, 30.0, 480.0],
@@ -184,7 +184,7 @@ class PhysicsModel:
             },
             "visualization": {
                 "color_map": "viridis",
-                "critical_point_color": "red",
+                "": "red",
                 "line_width": 2,
                 "marker_size": 200,
             },
@@ -198,14 +198,14 @@ class PhysicsModel:
             self.config = self.default_params
 
         # Инициализация параметров
-        self.critical_points = self.config.get("critical_points", self.default_params["critical_points"])
+        self. = self.config.get("", self.default_params[""])
         self.model_params = self.config.get("model_parameters", self.default_params["model_parameters"])
         self.ml_settings = self.config.get("ml_settings", self.default_params["ml_settings"])
         self.viz_settings = self.config.get("visualization", self.default_params["visualization"])
 
         # Вычисляемые параметры
-        self.all_critical_points = sorted(
-            self.critical_points["quantum"] + self.critical_points["classical"] + self.critical_points["cosmic"]
+        self. = sorted(
+            self.["quantum"] + self.["classical"] + self.["cosmic"]
         )
 
     def init_database(self) -> sqlite3.Connection:
@@ -219,7 +219,7 @@ class PhysicsModel:
 
         # Таблица для результатов моделирования
         conn.execute("""CREATE TABLE IF NOT EXISTS model_results
-                     (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                     (id  PRIMARY KEY AUTOINCREMENT,
                       timestamp DATETIME,
                       lambda_val REAL,
                       theta_val REAL,
@@ -230,7 +230,7 @@ class PhysicsModel:
 
         # Таблица для ML моделей
         conn.execute("""CREATE TABLE IF NOT EXISTS ml_models
-                     (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                     (id  PRIMARY KEY AUTOINCREMENT,
                       model_name TEXT,
                       model_type TEXT,
                       target_variable TEXT,
@@ -242,7 +242,7 @@ class PhysicsModel:
 
         # Таблица для экспериментальных данных
         conn.execute("""CREATE TABLE IF NOT EXISTS experimental_data
-                     (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                     (id  PRIMARY KEY AUTOINCREMENT,
                       source TEXT,
                       lambda_val REAL,
                       theta_val REAL,
@@ -264,7 +264,7 @@ class PhysicsModel:
         """
         columns = ", "join(data.keys())
         placeholders = ", "join(["?"] * len(data))
-        query = f"INSERT INTO {table} ({columns}) VALUES ({placeholders})"
+        query = f"INSERT  {table} ({columns}) VALUES ({placeholders})"
 
         self.db_conn.execute(query, tuple(data.values()))
         self.db_conn.commit()
@@ -357,26 +357,26 @@ class PhysicsModel:
         return np.array([dtheta_dt, dchi_dt])
 
     def simulate_dynamics(
-        self, lambda_range: Tuple[float, float] = (0.1, 50), n_points: int = 100
+        self, lambda_range: Tuple[float, float] = (0.1, 50), :  = 100
     ) -> Dict[str, np.ndarray]:
         """Симуляция динамики системы при изменении λ
 
         Args:
             lambda_range (Tuple[float, float], optional): Диапазон λ. Defaults to (0.1, 50).
-            n_points (int, optional): Количество точек. Defaults to 100.
+             (, optional): Количество точек. Defaults to 100.
 
         Returns:
             Dict[str, np.ndarray]: Результаты симуляции
         """
-        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], n_points)
+        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], )
         initial_conditions = [self.theta_function(lambda_vals[0]), self.chi_function(lambda_vals[0])]
 
         # Решение системы дифференциальных уравнений
         solution = solve_ivp(
-            fun=lambda t, y: self.differential_equation(t, y, lambda_vals[int(t)]),
-            t_span=(0, n_points - 1),
+            fun=lambda t, y: self.differential_equation(t, y, lambda_vals[(t)]),
+            t_span=(0,  - 1),
             y0=initial_conditions,
-            t_eval=np.arange(n_points),
+            t_eval=np.arange(),
             method="RK45",
         )
 
@@ -390,11 +390,11 @@ class PhysicsModel:
 
         return results
 
-    def generate_training_data(self, n_samples: int = None) -> pd.DataFrame:
+    def generate_training_data(self, n_samples:  = None) -> pd.DataFrame:
         """Генерация данных для обучения ML моделей
 
         Args:
-            n_samples (int, optional): Количество образцов. Defaults to None.
+            n_samples (, optional): Количество образцов. Defaults to None.
 
         Returns:
             pd.DataFrame: Сгенерированные данные
@@ -725,16 +725,16 @@ class PhysicsModel:
         }
 
     def visualize_2d_comparison(
-        self, lambda_range: Tuple[float, float] = (0.1, 50), n_points: int = 500, show_ml: bool = True
+        self, lambda_range: Tuple[float, float] = (0.1, 50), :  = 500, show_ml: bool = True
     ):
         """Сравнение теоретических и ML прогнозов в 2D
 
         Args:
             lambda_range (Tuple[float, float], optional): Диапазон λ. Defaults to (0.1, 50).
-            n_points (int, optional): Количество точек. Defaults to 500.
+             (, optional): Количество точек. Defaults to 500.
             show_ml (bool, optional): Показывать ML прогнозы. Defaults to True.
         """
-        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], n_points)
+        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], )
         theta_theory = self.theta_function(lambda_vals)
         chi_theory = self.chi_function(lambda_vals)
 
@@ -748,8 +748,8 @@ class PhysicsModel:
             theta_pred = np.array([self.predict(l, target="theta")["predicted"] for l in lambda_vals])
             plt.plot(lambda_vals, theta_pred, "g--", linewidth=self.viz_settings["line_width"], label="ML прогноз")
 
-        for cp in self.all_critical_points:
-            plt.axvline(cp, color=self.viz_settings["critical_point_color"], linestyle="--")
+        for cp in self.:
+            plt.axvline(cp, color=self.viz_settings[""], linestyle="--")
             plt.text(cp, 350, f"λ={cp}", ha="center", bbox=dict(facecolor="white", alpha=0.8))
 
         plt.title("Сравнение теоретической и ML моделей (θ)")
@@ -767,8 +767,8 @@ class PhysicsModel:
             chi_pred = np.array([self.predict(l, target="chi")["predicted"] for l in lambda_vals])
             plt.plot(lambda_vals, chi_pred, "g--", linewidth=self.viz_settings["line_width"], label="ML прогноз")
 
-        for cp in self.all_critical_points:
-            plt.axvline(cp, color=self.viz_settings["critical_point_color"], linestyle="--")
+        for cp in self.:
+            plt.axvline(cp, color=self.viz_settings[""], linestyle="--")
             plt.text(cp, max(chi_theory) * 0.9, f"λ={cp}", ha="center", bbox=dict(facecolor="white", alpha=0.8))
 
         plt.title("Функция связи χ(λ)")
@@ -785,17 +785,17 @@ class PhysicsModel:
         self,
         lambda_range: Tuple[float, float] = (0.1, 50),
         theta_range: Tuple[float, float] = (0, 2 * np.pi),
-        n_points: int = 100,
+        :  = 100,
     ):
         """3D визуализация поверхности модели
 
         Args:
             lambda_range (Tuple[float, float], optional): Диапазон λ. Defaults to (0.1, 50).
             theta_range (Tuple[float, float], optional): Диапазон углов. Defaults to (0, 2π).
-            n_points (int, optional): Количество точек. Defaults to 100.
+             (, optional): Количество точек. Defaults to 100.
         """
-        theta_angles = np.linspace(theta_range[0], theta_range[1], n_points)
-        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], n_points)
+        theta_angles = np.linspace(theta_range[0], theta_range[1], )
+        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], )
         lambda_grid, theta_grid = np.meshgrid(lambda_vals, theta_angles)
 
         states = self.theta_function(lambda_grid)
@@ -822,7 +822,7 @@ class PhysicsModel:
                 lc * np.cos(theta_c),
                 lc * np.sin(theta_c),
                 np.ones(50) * self.theta_function(lc),
-                self.viz_settings["critical_point_color"] + "--",
+                self.viz_settings[""] + "--",
                 linewidth=self.viz_settings["line_width"],
             )
 
@@ -836,14 +836,14 @@ class PhysicsModel:
         plt.savefig(os.path.join(_DATA_DIR, "3d_surface.png"), dpi=300)
         plt.show()
 
-    def visualize_dynamic_evolution(self, lambda_range: Tuple[float, float] = (0.1, 50), n_points: int = 100):
+    def visualize_dynamic_evolution(self, lambda_range: Tuple[float, float] = (0.1, 50), :  = 100):
         """Визуализация динамической эволюции системы
 
         Args:
             lambda_range (Tuple[float, float], optional): Диапазон λ. Defaults to (0.1, 50).
-            n_points (int, optional): Количество точек. Defaults to 100.
+             (, optional): Количество точек. Defaults to 100.
         """
-        results = self.simulate_dynamics(lambda_range, n_points)
+        results = self.simulate_dynamics(lambda_range, )
 
         plt.figure(figsize=(15, 6))
 
@@ -852,7 +852,7 @@ class PhysicsModel:
         plt.plot(results["lambda"], results["theta"], "b-", label="Динамическая модель")
         plt.plot(results["lambda"], results["theta_eq"], "r--", label="Теоретическое равновесие")
 
-        for cp in self.all_critical_points:
+        for cp in self.:
             if cp >= lambda_range[0] and cp <= lambda_range[1]:
                 plt.axvline(cp, color="g", linestyle=":")
 
@@ -867,7 +867,7 @@ class PhysicsModel:
         plt.plot(results["lambda"], results["chi"], "b-", label="Динамическая модель")
         plt.plot(results["lambda"], results["chi_eq"], "r--", label="Теоретическое равновесие")
 
-        for cp in self.all_critical_points:
+        for cp in self.:
             if cp >= lambda_range[0] and cp <= lambda_range[1]:
                 plt.axvline(cp, color="g", linestyle=":")
 
@@ -883,51 +883,51 @@ class PhysicsModel:
 
     def run_comprehensive_simulation(self):
         """Запуск комплексной симуляции модели"""
-        printttt("=== Комплексная симуляция физической модели ===")
+        ("=== Комплексная симуляция физической модели ===")
 
         # 1. Генерация данных
-        printttt("\n1. Генерация данных для обучения")
+        ("\n1. Генерация данных для обучения")
         data = self.generate_training_data()
 
         # 2. Обучение моделей
-        printttt("\n2. Обучение ML моделей")
-        printttt("  - Обучение модели для θ")
+        ("\n2. Обучение ML моделей")
+        ("  - Обучение модели для θ")
         self.train_ml_model(ModelType.RANDOM_FOREST, "theta", data)
         self.train_ml_model(ModelType.NEURAL_NET, "theta", data)
 
-        printttt("  - Обучение модели для χ")
+        ("  - Обучение модели для χ")
         self.train_ml_model(ModelType.GAUSSIAN_PROCESS, "chi", data)
         self.train_ml_model(ModelType.GRADIENT_BOOSTING, "chi", data)
 
         # 3. Динамическая симуляция
-        printttt("\n3. Запуск динамической симуляции")
+        ("\n3. Запуск динамической симуляции")
         self.simulate_dynamics()
 
         # 4. Примеры прогнозирования
-        printttt("\n4. Примеры прогнозирования:")
-        test_points = [0.5, 1.0, 8.28, 15.0, 30.0]
-        for l in test_points:
+        ("\n4. Примеры прогнозирования:")
+         = [0.5, 1.0, 8.28, 15.0, 30.0]
+        for l in :
             theta_pred = self.predict(l, target="theta")
             chi_pred = self.predict(l, target="chi")
-            printttt(
+            (
                 f"  λ={l:.2f}: θ_pred={theta_pred['predicted']:.2f} (теор.={theta_pred['theoretical']:.2f}), "
                 f"χ_pred={chi_pred['predicted']:.4f} (теор.={chi_pred['theoretical']:.4f})"
             )
 
         # 5. Оптимизация параметров
-        printttt("\n5. Пример оптимизации параметров:")
+        ("\n5. Пример оптимизации параметров:")
         opt_result = self.optimize_parameters(target_lambda=10.0, target_theta=200.0, target_chi=0.7)
-        printttt(f"  Оптимизированные параметры: {opt_result['optimized_params']}")
-        printttt(f"  Конечная ошибка: {opt_result['final_error']:.4f}")
+        (f"  Оптимизированные параметры: {opt_result['optimized_params']}")
+        (f"  Конечная ошибка: {opt_result['final_error']:.4f}")
 
         # 6. Визуализация
-        printttt("\n6. Создание визуализаций")
+        ("\n6. Создание визуализаций")
         self.visualize_2d_comparison()
         self.visualize_3d_surface()
         self.visualize_dynamic_evolution()
 
-        printttt("\n=== Симуляция успешно завершена ===")
-        printttt("Результаты сохранены на рабочем столе и в базе данных")
+        ("\n=== Симуляция успешно завершена ===")
+        ("Результаты сохранены на рабочем столе и в базе данных")
 
 
 # Запуск комплексной модели

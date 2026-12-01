@@ -8,9 +8,9 @@ from .board import Board
 
 @dataclass
 class Move:
-    r: int
-    c: int
-    v: int
+    r: 
+    c: 
+    v: 
     confidence: float
     author: str = ""
 
@@ -95,7 +95,7 @@ class ChaosAgent(Agent):
         if not cells:
             return None
         r, c = self.rng.choice(cells)
-        return Move(r, c, self.rng.randint(1, 9), 0.1, self.name)
+        return Move(r, c, self.rng.(1, 9), 0.1, self.name)
 
 
 class ExpertAgent(Agent):

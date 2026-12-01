@@ -118,7 +118,7 @@ When subtracting two dates, the result is a **Duration** type (not a number). Du
 | `ceil()` | `number.ceil(): number` | Round up |
 | `floor()` | `number.floor(): number` | Round down |
 | `round()` | `number.round(digits?): number` | Round to digits |
-| `toFixed()` | `number.toFixed(precision): string` | Fixed-point notation |
+| `toFixed()` | `number.toFixed(precision): string` | Fixed- notation |
 | `isEmpty()` | `number.isEmpty(): boolean` | Not present |
 
 ## List Functions

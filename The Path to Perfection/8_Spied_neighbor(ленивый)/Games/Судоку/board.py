@@ -5,7 +5,7 @@ from typing import List, Optional, Set
 
 
 class Board:
-    def __init__(self, grid: Optional[List[List[int]]] = None):
+    def __init__(self, grid: Optional[List[List[]]] = None):
         self.grid = [row[:] for row in grid] if grid else [[0] * 9 for _ in range(9)]
         self.givens = {(r, c) for r in range(9) for c in range(9) if self.grid[r][c]}
 
@@ -21,7 +21,7 @@ class Board:
     def is_full(self):
         return not self.empty_cells()
 
-    def candidates(self, r, c) -> Set[int]:
+    def candidates(self, r, c) -> Set[]:
         if self.grid[r][c]:
             return set()
         used = set(self.grid[r]) | {self.grid[i][c] for i in range(9)}

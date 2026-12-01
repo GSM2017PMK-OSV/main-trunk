@@ -7,26 +7,26 @@ static struct DebugSpherePrecomp
 {
     DebugSpherePrecomp()
     {
-        auto PointOnSphere = [](float theta, float phi) -> glm::vec3
+        auto  = [](float theta, float phi) -> glm::vec3
         {
-            glm::vec3 point;
+            glm::vec3 ;
             theta = glm::radians(theta);
             phi = glm::radians(phi);
-            point.x = sinf(theta) * sinf(phi);
-            point.y = cosf(phi);
-            point.z = cosf(theta) * sinf(phi);
-            return point;
+            .x = sinf(theta) * sinf(phi);
+            .y = cosf(phi);
+            .z = cosf(theta) * sinf(phi);
+            return ;
         };
 
-        int iline = 0;
+         iline = 0;
         for (float j = 0.0f; j < 180.0f; j += 45.0f)
         {
             for (float i = 0.0f; i < 360.0f; i += 45.0f)
             {
-                glm::vec3 p1 = PointOnSphere(i, j);
-                glm::vec3 p2 = PointOnSphere(i + 45.0f, j);
-                glm::vec3 p3 = PointOnSphere(i, j + 45.0f);
-                glm::vec3 p4 = PointOnSphere(i + 45.0f, j + 45.0f);
+                glm::vec3 p1 = (i, j);
+                glm::vec3 p2 = (i + 45.0f, j);
+                glm::vec3 p3 = (i, j + 45.0f);
+                glm::vec3 p4 = (i + 45.0f, j + 45.0f);
             
                 lines[iline++] = { p1, p2 };
                 lines[iline++] = { p3, p4 };
@@ -78,7 +78,7 @@ void DebugRenderer::RenderFrame(RenderView* renderview)
 
 void DebugRenderer::FlushPrimitives()
 {
-    int numLines = mDebugLines.size();
+     numLines = mDebugLines.size();
     // push line vertices
     {
         for (const DebugLine& currLine: mDebugLines)
@@ -86,19 +86,19 @@ void DebugRenderer::FlushPrimitives()
             mVerticesBuffer.emplace_back();
             {
                 Vertex3D_Debug& vertex = mVerticesBuffer.back();
-                vertex.mPosition = currLine.mPointA;
+                vertex.mPosition = currLine.;
                 vertex.mColor = currLine.mColor;
             }
             mVerticesBuffer.emplace_back();
             {
                 Vertex3D_Debug& vertex = mVerticesBuffer.back();
-                vertex.mPosition = currLine.mPointB;
+                vertex.mPosition = currLine.;
                 vertex.mColor = currLine.mColor;
             }
         }
     }
 
-    int numTriangles = mDebugTriangles.size();
+     numTriangles = mDebugTriangles.size();
     // push triangle vertices
     {
         for (const DebugTriangle& currTriangle: mDebugTriangles)
@@ -106,25 +106,25 @@ void DebugRenderer::FlushPrimitives()
             mVerticesBuffer.emplace_back();
             {
                 Vertex3D_Debug& vertex = mVerticesBuffer.back();
-                vertex.mPosition = currTriangle.mPointA;
+                vertex.mPosition = currTriangle.;
                 vertex.mColor = currTriangle.mColor;
             }
             mVerticesBuffer.emplace_back();
             {
                 Vertex3D_Debug& vertex = mVerticesBuffer.back();
-                vertex.mPosition = currTriangle.mPointB;
+                vertex.mPosition = currTriangle.;
                 vertex.mColor = currTriangle.mColor;
             }
             mVerticesBuffer.emplace_back();
             {
                 Vertex3D_Debug& vertex = mVerticesBuffer.back();
-                vertex.mPosition = currTriangle.mPointC;
+                vertex.mPosition = currTriangle.;
                 vertex.mColor = currTriangle.mColor;
             }
         }
     }
 
-    int numVertices = mVerticesBuffer.size();
+     numVertices = mVerticesBuffer.size();
 
     if (numVertices == 0)
         return;
@@ -148,74 +148,74 @@ void DebugRenderer::FlushPrimitives()
     mDebugTriangles.clear();
 }
 
-void DebugRenderer::DrawLine(const glm::vec3& point_a, const glm::vec3& point_b, unsigned int line_color)
+void DebugRenderer::DrawLine(const glm::vec3& , const glm::vec3& , unsigned  line_color)
 {
-    push_line_verts(point_a, point_b, line_color);
+    push_line_verts(, , line_color);
 }
 
-void DebugRenderer::FillTriangle(const glm::vec3& point_a, const glm::vec3& point_b, const glm::vec3...
+void DebugRenderer::FillTriangle(const glm::vec3& , const glm::vec3& , const glm::vec3...
 {
-    push_tri_verts(point_a, point_b, point_c, tri_color);
+    push_tri_verts(, , , tri_color);
 }
 
-void DebugRenderer::DrawCube(const glm::vec3& point_center, const glm::vec3& cube_dimensions, unsigned int line_color)
+void DebugRenderer::DrawCube(const glm::vec3& , const glm::vec3& cube_dimensions, unsigned  line_color)
 {
-    glm::vec3 t_points[4] = // top quad points
+    glm::vec3 [4] = // top quad 
     {
         // near left
-        { point_center.x - cube_dimensions.x * 0.5f, point_center.y + cube_dimensions.y * 0.5f, poin...
+        { .x - cube_dimensions.x * 0.5f, .y + cube_dimensions.y * 0.5f, poin...
         // near right
-        { point_center.x + cube_dimensions.x * 0.5f, point_center.y + cube_dimensions.y * 0.5f, poin...
+        { .x + cube_dimensions.x * 0.5f, .y + cube_dimensions.y * 0.5f, poin...
         // far left
-        { point_center.x - cube_dimensions.x * 0.5f, point_center.y + cube_dimensions.y * 0.5f, poin...
+        { .x - cube_dimensions.x * 0.5f, .y + cube_dimensions.y * 0.5f, poin...
         // far right
-        { point_center.x + cube_dimensions.x * 0.5f, point_center.y + cube_dimensions.y * 0.5f, poin...
+        { .x + cube_dimensions.x * 0.5f, .y + cube_dimensions.y * 0.5f, poin...
     };
 
-    glm::vec3 b_points[4] = // bottom quad points
+    glm::vec3 [4] = // bottom quad 
     {
         // near left
-        { point_center.x - cube_dimensions.x * 0.5f, point_center.y - cube_dimensions.y * 0.5f, poin...
+        { .x - cube_dimensions.x * 0.5f, .y - cube_dimensions.y * 0.5f, poin...
         // near right
-        { point_center.x + cube_dimensions.x * 0.5f, point_center.y - cube_dimensions.y * 0.5f, poin...
+        { .x + cube_dimensions.x * 0.5f, .y - cube_dimensions.y * 0.5f, poin...
         // far left
-        { point_center.x - cube_dimensions.x * 0.5f, point_center.y - cube_dimensions.y * 0.5f, poin...
+        { .x - cube_dimensions.x * 0.5f, .y - cube_dimensions.y * 0.5f, poin...
         // far right
-        { point_center.x + cube_dimensions.x * 0.5f, point_center.y - cube_dimensions.y * 0.5f, poin...
+        { .x + cube_dimensions.x * 0.5f, .y - cube_dimensions.y * 0.5f, poin...
     };
 
     // near quad
-    push_line_verts(t_points[0], t_points[1], line_color); // top line
-    push_line_verts(b_points[0], b_points[1], line_color); // bottom line
-    push_line_verts(t_points[0], b_points[0], line_color); // left line
-    push_line_verts(t_points[1], b_points[1], line_color); // right line
+    push_line_verts([0], [1], line_color); // top line
+    push_line_verts([0], [1], line_color); // bottom line
+    push_line_verts([0], [0], line_color); // left line
+    push_line_verts([1], [1], line_color); // right line
 
     // far quad
-    push_line_verts(t_points[2], t_points[3], line_color); // top line
-    push_line_verts(b_points[2], b_points[3], line_color); // bottom line
-    push_line_verts(t_points[2], b_points[2], line_color); // left line
-    push_line_verts(t_points[3], b_points[3], line_color); // right line
+    push_line_verts([2], [3], line_color); // top line
+    push_line_verts([2], [3], line_color); // bottom line
+    push_line_verts([2], [2], line_color); // left line
+    push_line_verts([3], [3], line_color); // right line
 
     // edges
-    push_line_verts(t_points[0], t_points[2], line_color); // top left edge
-    push_line_verts(b_points[0], b_points[2], line_color); // bottom left edge
-    push_line_verts(t_points[1], t_points[3], line_color); // top right edge
-    push_line_verts(b_points[1], b_points[3], line_color); // bottom right edge
+    push_line_verts([0], [2], line_color); // top left edge
+    push_line_verts([0], [2], line_color); // bottom left edge
+    push_line_verts([1], [3], line_color); // top right edge
+    push_line_verts([1], [3], line_color); // bottom right edge
 }
 
-void DebugRenderer::DrawSphere(const glm::vec3& point_center, float radius, unsigned int line_color)
+void DebugRenderer::DrawSphere(const glm::vec3& , float radius, unsigned  line_color)
 {
     for (const auto& sphereLine : sg_sphere.lines)
     {
         const glm::vec3 startp (
-            sphereLine.p0.x * radius + point_center.x,
-            sphereLine.p0.y * radius + point_center.y,
-            sphereLine.p0.z * radius + point_center.z
+            sphereLine.p0.x * radius + .x,
+            sphereLine.p0.y * radius + .y,
+            sphereLine.p0.z * radius + .z
         );
         const glm::vec3 endp (
-            sphereLine.p1.x * radius + point_center.x,
-            sphereLine.p1.y * radius + point_center.y,
-            sphereLine.p1.z * radius + point_center.z
+            sphereLine.p1.x * radius + .x,
+            sphereLine.p1.y * radius + .y,
+            sphereLine.p1.z * radius + .z
         );
         push_line_verts(startp, endp, line_color);
     }

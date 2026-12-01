@@ -38,8 +38,8 @@ public:
     glm::vec2 GetLinearVelocity() const;
     glm::vec2 GetSignVector() const;
     // convert coordinate from local to world space and vice versa
-    glm::vec2 GetWorldPoint(const glm::vec2& localPosition) const;
-    glm::vec2 GetLocalPoint(const glm::vec2& worldPosition) const;
+    glm::vec2 (const glm::vec2& localPosition) const;
+    glm::vec2 (const glm::vec2& worldPosition) const;
     // apply an impulse to the center of mass
     // @param impulse: The world impulse vector, usually in N-seconds or kg-m/s
     void AddLinearImpulse(const glm::vec2& impulse);
@@ -70,9 +70,9 @@ class PedPhysicsComponent: public PhysicsComponent
 public:
     Pedestrian* mReferencePed = nullptr;
 
-    glm::vec2 mCarPointLocal; // when driving car, pedestrian body will be attached to that point
+    glm::vec2 ; // when driving car, pedestrian body will be attached to that 
 
-    int mContactingCars = 0; // number of contacting cars
+     mContactingCars = 0; // number of contacting cars
     bool mFalling = false; // falling from a height
 
 public:
@@ -87,11 +87,11 @@ public:
     void HandleCarContactEnd();
     // test whether pedestrian should collide with other objects depending on its current state
     // @param objCatBits: object categories bits see PHYSICS_OBJCAT_* bits
-    bool ShouldCollideWith(unsigned int objCatBits) const;
+    bool ShouldCollideWith(unsigned  objCatBits) const;
 
 private:
-    // internal stuff that can be touched only by PhysicsManager
-    cxx::intrusive_node<PedPhysicsComponent> mPhysicsComponentsListNode;
+    //  stuff that can be touched only by PhysicsManager
+    cxx::<PedPhysicsComponent> mPhysicsComponentsListNode;
 };
 
 enum eCarWheelID
@@ -101,9 +101,9 @@ enum eCarWheelID
     eCarWheelID_COUNT
 };
 
-const int CarSteeringDirectionLeft = -1;
-const int CarSteeringDirectionRight = 1;
-const int CarSteeringDirectionNone = 0;
+const  CarSteeringDirectionLeft = -1;
+const  CarSteeringDirectionRight = 1;
+const  CarSteeringDirectionNone = 0;
 
 // car chassis physics component
 class CarPhysicsComponent: public PhysicsComponent
@@ -130,7 +130,7 @@ public:
 
     // steering
     // @param steerDirection: see CarSteeringDirection* constants
-    void SetSteering(int steerDirection);
+    void SetSteering( steerDirection);
 
     void SetAcceleration(bool isEnabled);
     void SetDeceleration(bool isEnabled);
@@ -141,7 +141,7 @@ public:
     glm::vec2 GetWheelPosition(eCarWheelID wheelID) const;
 
 private:
-    // car internals wheel data
+    // car  wheel data
     struct WheelData
     {
     public:
@@ -165,18 +165,18 @@ private:
     CarStyle* mCarDesc = nullptr;
 
     b2Fixtrue* mChassisFixtrue = nullptr;
-    b2RevoluteJoint* mFrontWheelJoint = nullptr;
-    b2RevoluteJoint* mRearWheelJoint = nullptr;
+    *  = nullptr;
+    *  = nullptr;
     WheelData mCarWheels[eCarWheelID_COUNT];
 
     // current drive state
-    int mSteeringDirection;
+     mSteeringDirection;
     bool mAccelerationEnabled : 1;
     bool mDecelerationEnabled : 1;
     bool mHandBrakeEnabled : 1;
 
     float mCurrentTraction;
 
-    // internal stuff that can be touched only by PhysicsManager
-    cxx::intrusive_node<CarPhysicsComponent> mPhysicsComponentsListNode;
+    //  stuff that can be touched only by PhysicsManager
+    cxx::<CarPhysicsComponent> mPhysicsComponentsListNode;
 };

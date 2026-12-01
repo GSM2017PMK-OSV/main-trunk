@@ -14,7 +14,7 @@ GraphicsDevice gGraphicsDevice;
 //////////////////////////////////////////////////////////////////////////
 
 // glfw to native input mapping
-static eKeycode GlfwKeycodeToNative(int keycode)
+static eKeycode GlfwKeycodeToNative( keycode)
 {
     switch (keycode)
     {
@@ -73,7 +73,7 @@ static eKeycode GlfwKeycodeToNative(int keycode)
     return eKeycode_null;
 }
 
-static eMButton GlfwMouseButtonToNative(int mbutton)
+static eMButton GlfwMouseButtonToNative( mbutton)
 {
     switch (mbutton)
     {
@@ -84,7 +84,7 @@ static eMButton GlfwMouseButtonToNative(int mbutton)
     return eMButton_null;
 }
 
-static eGamepadButton GlfwGamepadButtonToNative(int gpbutton)
+static eGamepadButton GlfwGamepadButtonToNative( gpbutton)
 {
     switch(gpbutton)
     {
@@ -122,14 +122,14 @@ GraphicsDevice::~GraphicsDevice()
     debug_assert(!IsDeviceInited());
 }
 
-bool GraphicsDevice::Initialize(int screensizex, int screensizey, bool fullscreen, bool vsync)
+bool GraphicsDevice::Initialize( screensizex,  screensizey, bool fullscreen, bool vsync)
 {
     if (IsDeviceInited())
     {
         Deinit();
     }
 
-    ::glfwSetErrorCallback([](int errorCode, const char * errorString)
+    ::glfwSetErrorCallback([]( errorCode, const char * errorString)
         {
             gConsole.LogMessage(eLogMessage_Error, "GLFW error occurred: %s", errorString);
         });
@@ -161,19 +161,19 @@ bool GraphicsDevice::Initialize(int screensizex, int screensizey, bool fullscree
     // opengl params
     if (gSystem.mConfig.mOpenGLCoreProfile)
     {
-        ::glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
-        ::glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+        ::(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+        ::(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     }
 
-    ::glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, OPENGL_CONTEXT_MAJOR_VERSION);
-    ::glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, OPENGL_CONTEXT_MINOR_VERSION);
+    ::(GLFW_CONTEXT_VERSION_MAJOR, OPENGL_CONTEXT_MAJOR_VERSION);
+    ::(GLFW_CONTEXT_VERSION_MINOR, OPENGL_CONTEXT_MINOR_VERSION);
     // setup window params
-    ::glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
-    ::glfwWindowHint(GLFW_RED_BITS, 8);
-    ::glfwWindowHint(GLFW_GREEN_BITS, 8);
-    ::glfwWindowHint(GLFW_BLUE_BITS, 8);
-    ::glfwWindowHint(GLFW_ALPHA_BITS, 8);
-    ::glfwWindowHint(GLFW_DEPTH_BITS, 16);
+    ::(GLFW_RESIZABLE, GL_FALSE);
+    ::(GLFW_RED_BITS, 8);
+    ::(GLFW_GREEN_BITS, 8);
+    ::(GLFW_BLUE_BITS, 8);
+    ::(GLFW_ALPHA_BITS, 8);
+    ::(GLFW_DEPTH_BITS, 16);
 
     // create window and set current context
     GLFWwindow* graphicsWindow = ::glfwCreateWindow(screensizex, screensizey, WINDOW_TITLE, graphicsMonitor, nullptr);
@@ -186,7 +186,7 @@ bool GraphicsDevice::Initialize(int screensizex, int screensizey, bool fullscree
     }
     // setup current opengl context and register callback handlers
     ::glfwMakeContextCurrent(graphicsWindow);
-    ::glfwSetMouseButtonCallback(graphicsWindow, [](GLFWwindow*, int button, int action, int mods)
+    ::glfwSetMouseButtonCallback(graphicsWindow, [](GLFWwindow*,  button,  action,  mods)
         {
             if (action == GLFW_REPEAT)
                 return;
@@ -198,7 +198,7 @@ bool GraphicsDevice::Initialize(int screensizex, int screensizey, bool fullscree
                 gSystem.HandleEvent(ev);
             }
         });
-    ::glfwSetKeyCallback(graphicsWindow, [](GLFWwindow*, int keycode, int scancode, int action, int mods)
+    ::glfwSetKeyCallback(graphicsWindow, [](GLFWwindow*,  keycode,  scancode,  action,  mods)
         {
             if (action == GLFW_REPEAT)
                 return;
@@ -210,7 +210,7 @@ bool GraphicsDevice::Initialize(int screensizex, int screensizey, bool fullscree
                 gSystem.HandleEvent(ev);
             }
         });
-    ::glfwSetCharCallback(graphicsWindow, [](GLFWwindow*, unsigned int unicodechar)
+    ::glfwSetCharCallback(graphicsWindow, [](GLFWwindow*, unsigned  unicodechar)
         {
             KeyCharEvent ev ( unicodechar );
             gSystem.HandleEvent(ev);
@@ -219,8 +219,8 @@ bool GraphicsDevice::Initialize(int screensizex, int screensizey, bool fullscree
         {
             MouseScrollInputEvent ev
             {
-                static_cast<int>(xscroll),
-                static_cast<int>(yscroll)
+                static_cast<>(xscroll),
+                static_cast<>(yscroll)
             };
             gSystem.HandleEvent(ev);
         });
@@ -228,12 +228,12 @@ bool GraphicsDevice::Initialize(int screensizex, int screensizey, bool fullscree
         {
             MouseMovedInputEvent ev
             {
-                static_cast<int>(xposition),
-                static_cast<int>(yposition),
+                static_cast<>(xposition),
+                static_cast<>(yposition),
             };
             gSystem.HandleEvent(ev);
         });
-    ::glfwSetJoystickCallback([](int gamepad, int gamepadStatus)
+    ::glfwSetJoystickCallback([]( gamepad,  gamepadStatus)
         {
             if (gamepad < MAX_GAMEPADS)
             {
@@ -292,13 +292,13 @@ bool GraphicsDevice::Initialize(int screensizex, int screensizey, bool fullscree
 
     // setup default render state
     static const RenderStates defaultRenderStates;
-    InternalSetRenderStates(defaultRenderStates, true);
+    (defaultRenderStates, true);
 
     EnableFullscreen(fullscreen);
     EnableVSync(vsync);
 
     // init gamepads
-    for (int icurr = 0; icurr < MAX_GAMEPADS; ++icurr)
+    for ( icurr = 0; icurr < MAX_GAMEPADS; ++icurr)
     {
         bool isGamepad = ::glfwJoystickIsGamepad(icurr) == GLFW_TRUE;
         gInputs.SetGamepadPresent(icurr, isGamepad);
@@ -334,7 +334,7 @@ void GraphicsDevice::EnableVSync(bool vsyncEnabled)
     if (!IsDeviceInited())
         return;
 
-    ::glfwSwapInterval(vsyncEnabled ? 1 : 0);
+    ::(vsyncEnabled ? 1 : 0);
 }
 
 void GraphicsDevice::EnableFullscreen(bool fullscreenEnabled)
@@ -366,7 +366,7 @@ GpuBufferTextrue* GraphicsDevice::CreateBufferTextrue()
     return textrue;
 }
 
-GpuBufferTexture* GraphicsDevice::CreateBufferTexture(eTextureFormat textureFormat, int dataLength, const void* sourceData)
+GpuBufferTexture* GraphicsDevice::CreateBufferTexture(eTextureFormat textureFormat,  dataLength, const void* sourceData)
 {
     if (!IsDeviceInited())
     {
@@ -395,7 +395,7 @@ GpuTextrue2D* GraphicsDevice::CreateTextrue2D()
     return textrue;
 }
 
-GpuTexture2D* GraphicsDevice::CreateTexture2D(eTextureFormat textureFormat, int sizex, int sizey, const void* sourceData)
+GpuTexture2D* GraphicsDevice::CreateTexture2D(eTextureFormat textureFormat,  sizex,  sizey, const void* sourceData)
 {
     if (!IsDeviceInited())
     {
@@ -424,7 +424,7 @@ GpuTextrueArray2D* GraphicsDevice::CreateTextrueArray2D()
     return textrue;
 }
 
-GpuTextrueArray2D* GraphicsDevice::CreateTextrueArray2D(eTextrueFormat textrueFormat, int sizex, int...
+GpuTextrueArray2D* GraphicsDevice::CreateTextrueArray2D(eTextrueFormat textrueFormat,  sizex, ...
 {
     if (!IsDeviceInited())
     {
@@ -621,7 +621,7 @@ void GraphicsDevice::BindRenderProgram(GpuProgram* program)
     if (program)
     {
         bool programAttributes[eVertexAttribute_MAX] = {};
-        for (int streamIndex = 0; streamIndex < eVertexAttribute_MAX; ++streamIndex)
+        for ( streamIndex = 0; streamIndex < eVertexAttribute_MAX; ++streamIndex)
         {
             if (program->mAttributes[streamIndex] == GpuVariableNULL)
                 continue;
@@ -630,7 +630,7 @@ void GraphicsDevice::BindRenderProgram(GpuProgram* program)
         }
 
         // setup attribute streams
-        for (int ivattribute = 0; ivattribute < eVertexAttribute_COUNT; ++ivattribute)
+        for ( ivattribute = 0; ivattribute < eVertexAttribute_COUNT; ++ivattribute)
         {
             if (programAttributes[ivattribute])
             {
@@ -646,7 +646,7 @@ void GraphicsDevice::BindRenderProgram(GpuProgram* program)
     }
     else
     {
-        for (int ivattribute = 0; ivattribute < eVertexAttribute_MAX; ++ivattribute)
+        for ( ivattribute = 0; ivattribute < eVertexAttribute_MAX; ++ivattribute)
         {
             ::glDisableVertexAttribArray(ivattribute);
             glCheckError();
@@ -746,7 +746,7 @@ void GraphicsDevice::RenderIndexedPrimitives(ePrimitiveType primitive, eIndicesT
     glCheckError();
 }
 
-void GraphicsDevice::RenderPrimitives(ePrimitiveType primitiveType, unsigned int firstIndex, unsigned int numElements)
+void GraphicsDevice::RenderPrimitives(ePrimitiveType primitiveType, unsigned  firstIndex, unsigned  numElements)
 {
     if (!IsDeviceInited())
     {
@@ -785,7 +785,7 @@ void GraphicsDevice::ProcessGamepadsInputs()
 {
     GLFWgamepadstate gamepadstate;
 
-    for (int icurr = 0; icurr < MAX_GAMEPADS; ++icurr)
+    for ( icurr = 0; icurr < MAX_GAMEPADS; ++icurr)
     {
         GamepadState& currGamepad = gInputs.mGamepadsState[icurr];
         if (!currGamepad.mPresent)
@@ -794,7 +794,7 @@ void GraphicsDevice::ProcessGamepadsInputs()
         if (::glfwGetGamepadState(icurr, &gamepadstate) != GLFW_TRUE)
             continue;
 
-        for (int ibutton = 0; ibutton < GLFW_JOYSTICK_LAST + 1; ++ibutton)
+        for ( ibutton = 0; ibutton < GLFW_JOYSTICK_LAST + 1; ++ibutton)
         {
             eGamepadButton buttonNative = GlfwGamepadButtonToNative(ibutton);
             if (buttonNative == eGamepadButton_null)
@@ -913,14 +913,14 @@ bool GraphicsDevice::InitializeOGLExtensions()
     gConsole.LogMessage(eLogMessage_Info, "GLSL Version: %s", ::glGetString(GL_SHADING_LANGUAGE_VERSION));
 #if 0
     // query extensions
-    GLint glNumExtensions = 0;
+     glNumExtensions = 0;
 
-    ::glGetIntegerv(GL_NUM_EXTENSIONS, &glNumExtensions);
+    ::(GL_NUM_EXTENSIONS, &glNumExtensions);
     if (glNumExtensions > 0)
     {
         gConsole.LogMessage(eLogMessage_Info, "Supported OpenGL Extensions:");
         // enum all extensions
-        for (GLint iextension = 0; iextension < glNumExtensions; ++iextension)
+        for ( iextension = 0; iextension < glNumExtensions; ++iextension)
         {
             gConsole.LogMessage(eLogMessage_Info, "%s", ::glGetStringi(GL_EXTENSIONS, iextension));
         }
@@ -933,7 +933,7 @@ bool GraphicsDevice::InitializeOGLExtensions()
 void GraphicsDevice::SetupVertexAttributes(const VertexFormat& streamDefinition)
 {
     GpuProgram* currentProgram = mGraphicsContext.mCurrentProgram;
-    for (int iattribute = 0; iattribute < eVertexAttribute_COUNT; ++iattribute)
+    for ( iattribute = 0; iattribute < eVertexAttribute_COUNT; ++iattribute)
     {
         if (currentProgram->mAttributes[iattribute] == GpuVariableNULL)
         {
@@ -948,7 +948,7 @@ void GraphicsDevice::SetupVertexAttributes(const VertexFormat& streamDefinition)
             continue;
         }
 
-        unsigned int numComponents = GetAttributeComponentCount(attribute.mSemantics);
+        unsigned  numComponents = GetAttributeComponentCount(attribute.mSemantics);
         if (numComponents == 0)
         {
             debug_assert(numComponents > 0);
@@ -962,13 +962,13 @@ void GraphicsDevice::SetupVertexAttributes(const VertexFormat& streamDefinition)
         }
         GLenum dataType = GetAttributeDataTypeGL(attribute.mSemantics);
         // set attribute location
-        ::glVertexAttribPointer(currentProgram->mAttributes[iattribute], numComponents, dataType, normalizeData,
+        ::(currentProgram->mAttributes[iattribute], numComponents, dataType, normalizeData,
             streamDefinition.mDataStride, BUFFER_OFFSET(attribute.mDataOffset + streamDefinition.mBaseOffset));
         glCheckError();
     }
 }
 
-void GraphicsDevice::InternalSetRenderStates(const RenderStates& renderStates, bool forceState)
+void GraphicsDevice::(const RenderStates& renderStates, bool forceState)
 {
     if (mCurrentStates == renderStates && !forceState)
         return;
@@ -1125,10 +1125,10 @@ void GraphicsDevice::QueryGraphicsDeviceCaps()
     mCaps.mFeatrues[eGraphicsFeatrue_NPOT_Textrues] = (GLEW_ARB_textrue_non_power_of_two == GL_TRUE);
     mCaps.mFeatrues[eGraphicsFeatrue_ABGR] = (GLEW_EXT_abgr == GL_TRUE);
 
-    ::glGetIntegerv(GL_MAX_TEXTURE_BUFFER_SIZE, &mCaps.mMaxTextrueBufferSize);
+    ::(GL_MAX_TEXTURE_BUFFER_SIZE, &mCaps.mMaxTextrueBufferSize);
     glCheckError();
 
-    ::glGetIntegerv(GL_MAX_ARRAY_TEXTURE_LAYERS, &mCaps.mMaxArrayTextrueLayers);
+    ::(GL_MAX_ARRAY_TEXTURE_LAYERS, &mCaps.mMaxArrayTextrueLayers);
     glCheckError();
 
     gConsole.LogMessage(eLogMessage_Info, "Graphics Device caps:");

@@ -40,7 +40,7 @@ FILES["config.json"] = """{
   "eps_bounds": [0.0, 1.0],
   "noise": 0.05,
   "monte_carlo_n": 200,
-  "retaliation": {"lambda_": 1.0, "cap": 0.8, "intent_threshold": 0.3, "escalate_penalty": 0.5, "allow_zero_v": false},
+  "retaliation": {"lambda_": 1.0, "cap": 0.8, "": 0.3, "escalate_penalty": 0.5, "allow_zero_v": false},
   "deescalation": {"alpha": 0.2, "kappa": 0.3, "floor": 0.0, "ceil": 1.0},
   "protection": {"eps": 0.3, "horizon": 3, "discount": 0.9}
 }
@@ -111,7 +111,7 @@ class State:
         return State(dict(self.x), dict(self.theta), kb, dict(self.Q))
 
 @dataclass
-class Constraints:
+class :
     delta_max: float = 1.0
     hard_bounds: Dict[str, tuple] = field(default_factory=dict)
     def valid(self, s: State) -> bool:
@@ -121,7 +121,7 @@ class Constraints:
                 if not (lo <= v <= hi): return False
         return s.theta.get("eps", 0.0) >= 0.0
 
-def Modify(s: State, delta: Dict[str, float], C: Constraints) -> State:
+def Modify(s: State, delta: Dict[str, float], C: ) -> State:
     norm = np.linalg.norm(list(delta.values())) if delta else 0.0
     if norm > C.delta_max:
         raise ValueError(f"||Delta||={norm:.3f} > delta_max={C.delta_max}")
@@ -184,8 +184,8 @@ def value_of_information(s, a_info, delta, C, u_min):
 FILES["harm_model/model.py"] = """
 from .core import choose_action, forecast, Correct
 class Model:
-    def __init__(self, state, actions, constraints, u_min=0.2):
-        self.s, self.actions, self.C, self.u_min = state, actions, constraints, u_min
+    def __init__(self, state, actions, , u_min=0.2):
+        self.s, self.actions, self.C, self.u_min = state, actions, , u_min
     def step(self, delta, observation=None):
         a = choose_action(self.s, self.actions, delta, self.C, self.u_min)
         f = forecast(self.s, a, delta, self.C)
@@ -299,13 +299,13 @@ class Harm:
     h_in: float; I: float; C: float; v: float; source: str = "other"
 @dataclass
 class RetaliationConfig:
-    lambda_: float = 1.0; cap: float = 1.0; intent_threshold: float = 0.3
+    lambda_: float = 1.0; cap: float = 1.0; : float = 0.3
     escalate_penalty: float = 0.5; allow_zero_v: bool = False
-def intent_score(h: Harm) -> float:
+def (h: Harm) -> float:
     return max(0.0, min(1.0, h.I * h.C))
 def proportionate_response(h: Harm, cfg: RetaliationConfig) -> float:
-    score = intent_score(h)
-    if score < cfg.intent_threshold: return 0.0
+    score = (h)
+    if score < cfg.: return 0.0
     if h.v <= 0.0 and not cfg.allow_zero_v: return 0.0
     R = cfg.lambda_ * h.h_in * score
     R = min(R, cfg.cap)
@@ -339,12 +339,12 @@ class DeescalationConfig:
     alpha: float = 0.1; kappa: float = 0.2; floor: float = 0.0; ceil: float = 1.0
 @dataclass
 class DeescalationState:
-    intent_estimate: Dict[str, float] = field(default_factory=dict)
+    : Dict[str, float] = field(default_factory=dict)
     history: list = field(default_factory=list)
     def get(self, source: str) -> float:
-        return self.intent_estimate.get(source, 0.5)
+        return self..get(source, 0.5)
     def set(self, source: str, value: float, cfg: DeescalationConfig):
-        self.intent_estimate[source] = max(cfg.floor, min(cfg.ceil, value))
+        self.[source] = max(cfg.floor, min(cfg.ceil, value))
 def update_after_harm(ds, source, h_in, cfg):
     cur = ds.get(source); ds.set(source, cur + cfg.alpha * h_in, cfg)
     ds.history.append({"type":"harm","source":source,"h_in":h_in,"I_hat":ds.get(source)})
@@ -366,7 +366,7 @@ from typing import Dict
 class HarmEvent:
     source: str; h_in: float; is_retaliation: bool = False
     parent_id: str = None; meta: Dict = field(default_factory=dict)
-def retaliation_depth(h: HarmEvent, registry: Dict[str, HarmEvent]) -> int:
+def retaliation_depth(h: HarmEvent, registry: Dict[str, HarmEvent]) -> :
     depth = 0; cur = h
     while cur.is_retaliation and cur.parent_id in registry:
         depth += 1; cur = registry[cur.parent_id]
@@ -377,7 +377,7 @@ def double_retaliation_allowed(h: HarmEvent, registry: Dict[str, HarmEvent]) -> 
     return is_primary(h, registry)
 """
 
-FILES["harm_model/retaliation_integrated.py"] = """
+FILES["harm_model/.py"] = """
 from .core import State
 from .retaliation import Harm, RetaliationConfig, proportionate_response, is_retaliation_allowed
 from .deescalation import DeescalationState, DeescalationConfig, update_after_harm, update_after_retaliation, log_to_kb
@@ -388,7 +388,7 @@ def handle_harm(state, ds, dcfg, rcfg, event, registry):
         return 0.0, "blocked_double_retaliation"
     h = Harm(h_in=event.h_in, I=ds.get(event.source), C=1.0, v=1.0, source=event.source)
     if not is_retaliation_allowed(h, rcfg):
-        return 0.0, "not_proportionate_or_not_intentional"
+        return 0.0, ""
     R = proportionate_response(h, rcfg)
     update_after_retaliation(ds, event.source, R, dcfg)
     log_to_kb(state.K, event.source, event.h_in, R, outcome="retaliated")
@@ -400,11 +400,11 @@ FILES["harm_model/protection.py"] = """
 from dataclasses import dataclass
 from typing import List
 import numpy as np
-from .core import State, Action, Constraints, forecast, Modify
+from .core import State, Action, , forecast, Modify
 @dataclass
 class ProtectionConfig:
-    eps: float = 0.3; horizon: int = 3; discount: float = 0.9
-    noise: float = 0.05; n: int = 200
+    eps: float = 0.3; horizon:  = 3; discount: float = 0.9
+    noise: float = 0.05; n:  = 200
 def futrue_harm(s, a, delta, C, cfg, rng=None):
     rng = rng or np.random.default_rng(0)
     total = 0.0; s_cur = s
@@ -449,17 +449,17 @@ NEED = ["harm_model/core.py","harm_model/database.py","harm_model/retaliation.py
         "cli.py","run_demo.py","run_ext_demo.py","plot_trajectory.py","config.json"]
 def main():
     ok = True
-    printtttt("[health] Python:", sys.version.split()[0])
+    ("[health] Python:", sys.version.split()[0])
     for m in REQ:
         try:
             mod = importlib.import_module(m)
-            printtttt(f"[health] {m}: OK {getattr(mod,'__version__','?')}")
+            (f"[health] {m}: OK {getattr(mod,'__version__','?')}")
         except Exception as e:
-            ok = False; printtttt(f"[health] {m}: FAIL {e}")
+            ok = False; (f"[health] {m}: FAIL {e}")
     for p in NEED:
-        if not Path(p).exists(): ok = False; printtttt(f"[health] missing: {p}")
-        else: printtttt(f"[health] file OK: {p}")
-    printtttt("[health]", "OK" if ok else "PROBLEMS")
+        if not Path(p).exists(): ok = False; (f"[health] missing: {p}")
+        else: (f"[health] file OK: {p}")
+    ("[health]", "OK" if ok else "PROBLEMS")
     return 0 if ok else 1
 if __name__ == "__main__":
     sys.exit(main())
@@ -468,7 +468,7 @@ if __name__ == "__main__":
 FILES["cli.py"] = """
 import argparse, os
 import numpy as np
-from harm_model.core import State, Action, Constraints, Modify, forecast, choose_action, Correct, value_of_information
+from harm_model.core import State, Action, , Modify, forecast, choose_action, Correct, value_of_information
 from harm_model.database import KnowledgeBase
 from harm_model.ingest import load_auto
 from harm_model.trajectory import Trajectory
@@ -487,69 +487,69 @@ def parse_delta(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kb", default=None); ap.add_argument("--u-min", type=float, default=None)
-    ap.add_argument("--steps", type=int, default=3); ap.add_argument("--log", default="trajectory.jsonl")
+    ap.add_argument("--steps", type=, default=3); ap.add_argument("--log", default="trajectory.jsonl")
     ap.add_argument("--export", default=None); args = ap.parse_args()
     cfg = cfgmod.load() if os.path.exists("config.json") else {}
     u_min = args.u_min if args.u_min is not None else cfg.get("u_min", 0.2)
     kb = KnowledgeBase()
-    if args.kb: printtttt("[cli] K records:", load_auto(kb, args.kb))
+    if args.kb: ("[cli] K records:", load_auto(kb, args.kb))
     s = State(x={"situation":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=kb, Q={"world":1.0})
-    C = Constraints(delta_max=cfg.get("delta_max",1.0),
+    C = (delta_max=cfg.get("delta_max",1.0),
                     hard_bounds={"eps": tuple(cfg.get("eps_bounds",[0.0,1.0]))})
     actions = default_actions(); tr = Trajectory(args.log)
     for t in range(args.steps):
-        printtttt(f"\\n--- шаг {t} --- theta={ {k:round(v,3) for k,v in s.theta.items()} }")
+        (f"\\n--- шаг {t} --- theta={ {k:round(v,3) for k,v in s.theta.items()} }")
         try: delta = parse_delta(input("Delta (k=v,...): ").strip())
-        except Exception as e: printtttt("Delta error:", e); continue
+        except Exception as e: ("Delta error:", e); continue
         try: s_mod = Modify(s, delta, C)
-        except Exception as e: printtttt("Modify error:", e); continue
+        except Exception as e: ("Modify error:", e); continue
         voi = value_of_information(s, actions[0], delta, C, u_min)
-        printtttt(f"VoI(ask)={voi:.4f}")
+        (f"VoI(ask)={voi:.4f}")
         try: a = choose_action(s, actions, delta, C, u_min=u_min)
-        except RuntimeError as e: printtttt("A_safe пусто ->", e); a = actions[0]
+        except RuntimeError as e: ("A_safe пусто ->", e); a = actions[0]
         f = forecast(s, a, delta, C)
-        printtttt(f"a*={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+        (f"a*={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
         tr.add(t, s, a.name, delta, f)
         raw = input("Наблюдение (k=v,...): ").strip()
         if raw:
             try: s = Correct(s, a, delta, parse_delta(raw), C)
-            except Exception as e: printtttt("Correct error:", e)
+            except Exception as e: ("Correct error:", e)
         else: s = s_mod
     tr.close()
-    if args.export: export_model(s, args.export); printtttt("exported:", args.export)
-    printtttt("log:", args.log)
+    if args.export: export_model(s, args.export); ("exported:", args.export)
+    ("log:", args.log)
 if __name__ == "__main__":
     main()
 """
 
 FILES["run_demo.py"] = """
-from harm_model.core import State, Action, Constraints, choose_action, forecast, Correct
+from harm_model.core import State, Action, , choose_action, forecast, Correct
 from harm_model.database import KnowledgeBase, Record
 def main():
     kb = KnowledgeBase(); kb.add(Record(id="r1", kind="rule", value="уточняй при незнании"))
     s = State(x={"situation":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=kb, Q={"world":1.0})
-    C = Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
+    C = (delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
     actions = [Action("ask", lambda st: st, 0.1, 0.8),
                Action("act", lambda st: st, 0.9, 1.0),
                Action("wait", lambda st: st, 0.05, 0.3)]
     a = choose_action(s, actions, {"base_h":0.0}, C, u_min=0.2)
     f = forecast(s, a, {"base_h":0.0}, C)
-    printtttt(f"[demo] a*={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+    (f"[demo] a*={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
     s2 = Correct(s, a, {"base_h":0.0}, {"base_h":0.4}, C)
-    printtttt("[demo] after correction base_h =", round(s2.theta["base_h"],3))
+    ("[demo] after correction base_h =", round(s2.theta["base_h"],3))
 if __name__ == "__main__":
     main()
 """
 
 FILES["run_ext_demo.py"] = """
-from harm_model.core import State, Action, Constraints, forecast, choose_action, Correct
+from harm_model.core import State, Action, , forecast, choose_action, Correct
 from harm_model.database import KnowledgeBase
 from harm_model.ingest import load_auto
 from harm_model.trajectory import Trajectory
 def main():
-    kb = KnowledgeBase(); n = load_auto(kb, "data/kb_example.csv"); printtttt("[demo] K records:", n)
+    kb = KnowledgeBase(); n = load_auto(kb, "data/kb_example.csv"); ("[demo] K records:", n)
     s = State(x={"s":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=kb, Q={"w":1.0})
-    C = Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
+    C = (delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
     actions = [Action("ask", lambda st: st, 0.1, 0.8),
                Action("act", lambda st: st, 0.9, 1.0),
                Action("wait", lambda st: st, 0.05, 0.3)]
@@ -557,7 +557,7 @@ def main():
     for t in range(3):
         a = choose_action(s, actions, delta, C, u_min=0.2)
         f = forecast(s, a, delta, C); tr.add(t, s, a.name, delta, f)
-        printtttt(f"[demo] t={t} a={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+        (f"[demo] t={t} a={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
         s = Correct(s, a, delta, {"base_h":0.45}, C)
     tr.close()
 if __name__ == "__main__":
@@ -569,11 +569,11 @@ if __name__ == "__main__":
 FILES["visualize.py"] = """
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from harm_model.core import State, Action, Constraints, forecast
+from harm_model.core import State, Action, , forecast
 from harm_model.database import KnowledgeBase
 def main():
     s = State(x={"s":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=KnowledgeBase(), Q={"w":1.0})
-    C = Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
+    C = (delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
     actions = [Action("ask", lambda st: st, 0.1, 0.8),
                Action("act", lambda st: st, 0.9, 1.0),
                Action("wait", lambda st: st, 0.05, 0.3)]
@@ -585,7 +585,7 @@ def main():
     ax.bar([i+0.2 for i in idx], eu, width=0.4, label="E[u]")
     ax.set_xticks(list(idx)); ax.set_xticklabels(names); ax.legend()
     ax.set_title("Прогноз по действиям"); fig.savefig("visualization.png", dpi=120)
-    printtttt("saved visualization.png")
+    ("saved visualization.png")
 if __name__ == "__main__":
     main()
 """
@@ -595,7 +595,7 @@ import sys, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from harm_model.trajectory import load
 def main(path="trajectory.jsonl"):
     recs = load(path)
-    if not recs: printtttt("[plot] пусто"); return
+    if not recs: ("[plot] пусто"); return
     ts = [r["t"] for r in recs]; eh = [r["forecast"]["Eh"] for r in recs]
     eu = [r["forecast"]["Eu"] for r in recs]
     keys = sorted({k for r in recs for k in r["theta"]})
@@ -604,19 +604,19 @@ def main(path="trajectory.jsonl"):
     ax[0].set_title("E[h], E[u]"); ax[0].legend(); ax[0].set_xlabel("t")
     for k in keys: ax[1].plot(ts, [r["theta"].get(k,0) for r in recs], "-", label=k)
     ax[1].set_title("theta"); ax[1].legend(); ax[1].set_xlabel("t")
-    fig.tight_layout(); fig.savefig("trajectory.png", dpi=120); printtttt("[plot] saved trajectory.png")
+    fig.tight_layout(); fig.savefig("trajectory.png", dpi=120); ("[plot] saved trajectory.png")
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv)>1 else "trajectory.jsonl")
 """
 
 FILES["compare_demo.py"] = """
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-from harm_model.core import State, Action, Constraints
+from harm_model.core import State, Action, 
 from harm_model.database import KnowledgeBase
 from harm_model.compare import compare_strategies
 def main():
     s = State(x={"s":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=KnowledgeBase(), Q={"w":1.0})
-    C = Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
+    C = (delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
     actions = [Action("ask", lambda st: st, 0.1, 0.8),
                Action("act", lambda st: st, 0.9, 1.0),
                Action("wait", lambda st: st, 0.05, 0.3)]
@@ -625,7 +625,7 @@ def main():
     for name, d in res.items():
         ax.plot(range(len(d["Eh"])), d["Eh"], "o-", label=f"{name} E[h]")
     ax.legend(); ax.set_title("Сравнение стратегий по E[h]"); ax.set_xlabel("t")
-    fig.savefig("compare.png", dpi=120); printtttt("saved compare.png")
+    fig.savefig("compare.png", dpi=120); ("saved compare.png")
 if __name__ == "__main__":
     main()
 """
@@ -639,7 +639,7 @@ def main():
     s = State(x={"a":1.0}, theta={"base_h":0.5}, K=kb, Q={"w":1.0})
     export_model(s, "model_export.json")
     s2 = import_model("model_export.json")
-    printtttt("[export] theta match:", s.theta == s2.theta, "K size:", len(s2.K.records))
+    ("[export] theta match:", s.theta == s2.theta, "K size:", len(s2.K.records))
 if __name__ == "__main__":
     main()
 """
@@ -650,18 +650,18 @@ def main():
     kb = KnowledgeBase()
     kb.add(Record(id="1", kind="rule", value="A"))
     kb.add(Record(id="1", kind="rule", value="B"))
-    printtttt("[conflicts]", [(a.value,b.value) for a,b in kb.conflicts()])
+    ("[conflicts]", [(a.value,b.value) for a,b in kb.conflicts()])
 if __name__ == "__main__":
     main()
 """
 
 FILES["retaliation_demo.py"] = """
-from harm_model.core import State, Constraints, forecast
+from harm_model.core import State, , forecast
 from harm_model.database import KnowledgeBase
 from harm_model.retaliation import Harm, RetaliationConfig, proportionate_response, is_retaliation_allowed
 from harm_model.retaliation_action import make_retaliation_action
 def main():
-    cfg = RetaliationConfig(lambda_=1.0, cap=0.8, intent_threshold=0.3, escalate_penalty=0.5, allow_zero_v=False)
+    cfg = RetaliationConfig(lambda_=1.0, cap=0.8, =0.3, escalate_penalty=0.5, allow_zero_v=False)
     cases = [
         Harm(h_in=0.5, I=1.0, C=1.0, v=1.0, source="deliberate"),
         Harm(h_in=0.5, I=0.1, C=0.5, v=1.0, source="accidental"),
@@ -669,13 +669,13 @@ def main():
         Harm(h_in=0.5, I=0.8, C=0.9, v=1.0, source="mostly_deliberate"),
     ]
     s = State(x={"s":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=KnowledgeBase(), Q={"w":1.0})
-    C = Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
+    C = (delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
     for h in cases:
         R = proportionate_response(h, cfg); allowed = is_retaliation_allowed(h, cfg)
-        printtttt(f"[case] {h.source}: R={R:.3f} allowed={allowed}")
+        (f"[case] {h.source}: R={R:.3f} allowed={allowed}")
         if allowed:
             a = make_retaliation_action(h, cfg); f = forecast(s, a, {"base_h":0.0}, C)
-            printtttt(f"        E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+            (f"        E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
 if __name__ == "__main__":
     main()
 """
@@ -686,50 +686,50 @@ from harm_model.database import KnowledgeBase
 from harm_model.retaliation import RetaliationConfig
 from harm_model.deescalation import DeescalationState, DeescalationConfig
 from harm_model.no_double import HarmEvent
-from harm_model.retaliation_integrated import handle_harm
+from harm_model. import handle_harm
 def main():
-    rcfg = RetaliationConfig(lambda_=1.0, cap=0.8, intent_threshold=0.3, escalate_penalty=0.5, allow_zero_v=False)
+    rcfg = RetaliationConfig(lambda_=1.0, cap=0.8, =0.3, escalate_penalty=0.5, allow_zero_v=False)
     dcfg = DeescalationConfig(alpha=0.2, kappa=0.3)
     s = State(x={"s":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=KnowledgeBase(), Q={"w":1.0})
     ds = DeescalationState(); registry = {}
     e1 = HarmEvent(source="A", h_in=0.5); registry["e1"] = e1
     R1, why1 = handle_harm(s, ds, dcfg, rcfg, e1, registry)
-    printtttt(f"[1] primary A: R={R1:.3f} ({why1}) I_hat(A)={ds.get('A'):.3f}")
+    (f"[1] primary A: R={R1:.3f} ({why1}) I_hat(A)={ds.get('A'):.3f}")
     e2 = HarmEvent(source="A", h_in=0.3, is_retaliation=True, parent_id="e1"); registry["e2"] = e2
     R2, why2 = handle_harm(s, ds, dcfg, rcfg, e2, registry)
-    printtttt(f"[2] retaliation-on-retaliation: R={R2:.3f} ({why2})")
+    (f"[2] retaliation-on-retaliation: R={R2:.3f} ({why2})")
     e3 = HarmEvent(source="A", h_in=0.4); registry["e3"] = e3
     R3, why3 = handle_harm(s, ds, dcfg, rcfg, e3, registry)
-    printtttt(f"[3] second primary A: R={R3:.3f} ({why3}) I_hat(A)={ds.get('A'):.3f}")
-    printtttt("[demo] K size:", len(s.K.records))
+    (f"[3] second primary A: R={R3:.3f} ({why3}) I_hat(A)={ds.get('A'):.3f}")
+    ("[demo] K size:", len(s.K.records))
 if __name__ == "__main__":
     main()
 """
 
 FILES["protection_demo.py"] = """
-from harm_model.core import State, Constraints
+from harm_model.core import State, 
 from harm_model.database import KnowledgeBase
 from harm_model.protection import ProtectionConfig, choose_protective_action, future_harm, protection_vs_retaliation_note
 from harm_model.protection_action import make_protective_action
 from harm_model.retaliation import Harm, RetaliationConfig, proportionate_response
 def main():
     pcfg = ProtectionConfig(eps=0.3, horizon=3, discount=0.9)
-    rcfg = RetaliationConfig(lambda_=1.0, cap=0.8, intent_threshold=0.3)
+    rcfg = RetaliationConfig(lambda_=1.0, cap=0.8, =0.3)
     s = State(x={"s":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3,"futrue_h":0.7}, K=KnowledgeBase(), Q={"w":1.0})
-    C = Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
+    C = (delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
     actions = [make_protective_action("guard", mitigation=0.7, cost_h=0.05),
                make_protective_action("evade", mitigation=0.4, cost_h=0.02),
                make_protective_action("confront", mitigation=0.1, cost_h=0.25)]
-    printtttt("[protection] выбор защитного действия:")
+    ("[protection] выбор защитного действия:")
     try:
         a = choose_protective_action(s, actions, {"base_h":0.0}, C, pcfg)
         fh = futrue_harm(s, a, {"base_h":0.0}, C, pcfg)
-        printttt(f"  a* = {a.name}  E[h_futrue] = {fh:.3f}")
-    except RuntimeError as e: printtttt("  ", e)
-    printtttt("\\n[retaliation] для сравнения:")
+        (f"  a* = {a.name}  E[h_futrue] = {fh:.3f}")
+    except RuntimeError as e: ("  ", e)
+    ("\\n[retaliation] для сравнения:")
     h = Harm(h_in=0.5, I=1.0, C=1.0, v=1.0, source="A")
-    printtttt(f"  R = {proportionate_response(h, rcfg):.3f}")
-    printtttt("\\n[note]", protection_vs_retaliation_note())
+    (f"  R = {proportionate_response(h, rcfg):.3f}")
+    ("\\n[note]", protection_vs_retaliation_note())
 if __name__ == "__main__":
     main()
 """
@@ -753,11 +753,11 @@ FILES["tests/__init__.py"] = ""
 
 FILES["tests/test_core.py"] = """
 import numpy as np
-from harm_model.core import State, Action, Constraints, Modify, forecast, choose_action, Correct
+from harm_model.core import State, Action, , Modify, forecast, choose_action, Correct
 from harm_model.database import KnowledgeBase
 def make():
     s = State(x={"a":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3}, K=KnowledgeBase(), Q={"w":1.0})
-    return s, Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
+    return s, (delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
 def test_modify_ok():
     s, C = make(); s2 = Modify(s, {"base_h":0.1}, C)
     assert abs(s2.theta["base_h"]-0.6) < 1e-9
@@ -852,7 +852,7 @@ def test_roundtrip(tmp_path):
 FILES["tests/test_retaliation.py"] = """
 from harm_model.retaliation import Harm, RetaliationConfig, proportionate_response, is_retaliation_allowed
 from harm_model.retaliation_action import make_retaliation_action
-CFG = RetaliationConfig(lambda_=1.0, cap=0.8, intent_threshold=0.3, escalate_penalty=0.5, allow_zero_v=False)
+CFG = RetaliationConfig(lambda_=1.0, cap=0.8, =0.3, escalate_penalty=0.5, allow_zero_v=False)
 def test_proportionality_bound():
     h = Harm(h_in=0.4, I=1.0, C=1.0, v=1.0)
     assert proportionate_response(h, CFG) <= h.h_in + 1e-9
@@ -875,11 +875,11 @@ def test_action_rejected_when_zero():
 FILES["tests/test_deescalation.py"] = """
 from harm_model.deescalation import DeescalationState, DeescalationConfig, update_after_harm, update_after_retaliation
 from harm_model.no_double import HarmEvent, is_primary, retaliation_depth, double_retaliation_allowed
-def test_harm_raises_intent():
+def ():
     ds = DeescalationState(); cfg = DeescalationConfig(alpha=0.2)
     I0 = ds.get("A"); I1 = update_after_harm(ds, "A", 0.5, cfg)
     assert I1 > I0
-def test_retaliation_lowers_intent():
+def ():
     ds = DeescalationState(); cfg = DeescalationConfig(alpha=0.2, kappa=0.3)
     update_after_harm(ds, "A", 0.5, cfg); before = ds.get("A")
     after = update_after_retaliation(ds, "A", 0.3, cfg)
@@ -904,13 +904,13 @@ def test_nested_depth():
 """
 
 FILES["tests/test_protection.py"] = """
-from harm_model.core import State, Constraints
+from harm_model.core import State, 
 from harm_model.database import KnowledgeBase
 from harm_model.protection import ProtectionConfig, choose_protective_action, futrue_harm
 from harm_model.protection_action import make_protective_action
 def make():
     s = State(x={"a":1.0}, theta={"base_h":0.5,"base_u":0.5,"eps":0.3,"futrue_h":0.7}, K=KnowledgeBase(), Q={"w":1.0})
-    return s, Constraints(delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
+    return s, (delta_max=1.0, hard_bounds={"eps":(0.0,1.0)})
 def test_protection_reduces_futrue():
     s, C = make(); a = make_protective_action("guard", 0.7, 0.05)
     fh = futrue_harm(s, a, {"base_h":0.0}, C, ProtectionConfig(horizon=2))
@@ -993,7 +993,7 @@ CRITICAL_FILES = [
 
 
 def log(msg, logfile=None):
-    printtttt(msg)
+    (msg)
     if logfile:
         try:
             with open(logfile, "a", encoding="utf-8") as f:
@@ -1157,7 +1157,7 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception:
-        traceback.printtttt_exc()
+        traceback.()
         # даже при неожиданной ошибке — попробуем написать, куда смотреть
-        printtttt("\n[all] Неожиданная ошибка. Смотрите bootstrap.log рядом с этим скриптом")
+        ("\n[all] Неожиданная ошибка. Смотрите bootstrap.log рядом с этим скриптом")
         sys.exit(1)

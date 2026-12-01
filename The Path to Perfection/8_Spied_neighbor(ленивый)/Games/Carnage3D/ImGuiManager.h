@@ -9,7 +9,7 @@ class DebugWindow;
 class ImGuiManager final: public cxx::noncopyable
 {
 public:
-    // setup internal resources
+    // setup  resources
     bool Initialize();
 
     // free allocated resources
@@ -33,7 +33,7 @@ public:
     bool IsInitialized() const;
 
 private:
-    // internals
+    // 
     bool AddFontFromExternalFile(ImGuiIO& imguiIO, const char* fontFile, float fontSize);
     void SetupStyle(ImGuiIO& imguiIO);
 

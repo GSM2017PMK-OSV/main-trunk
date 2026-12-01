@@ -10,15 +10,15 @@ inline float ConvertFixAngleToDegs(unsigned short ang16)
 }
 
 // convert pixels coordinate to map coordinate
-inline float ConvertPixelsToMap(int pixels)
+inline float ConvertPixelsToMap( pixels)
 {
     return (1.0f * pixels) / MAP_PIXELS_PER_TILE;
 }
 
 // convert map coordinate to pixels
-inline int ConvertMapToPixels(float coord)
+inline  ConvertMapToPixels(float coord)
 {
-    return static_cast<int>(coord * MAP_PIXELS_PER_TILE);
+    return static_cast<>(coord * MAP_PIXELS_PER_TILE);
 }
 
 // convert map coordinate to physics world coordinate
@@ -34,20 +34,20 @@ inline float ConvertPhysicsToMap(float coord)
 }
 
 // convert pixels coordinate to block coordinate
-inline int ConvertPixelsToTilePos(int pixels)
+inline  ConvertPixelsToTilePos( pixels)
 {
     return pixels / MAP_PIXELS_PER_TILE;
 }
 
 // convert block coordinate to pixels coorinate
-inline int ConvertTilePosToPixels(int tilePos)
+inline  ConvertTilePosToPixels( tilePos)
 {
     return tilePos * MAP_PIXELS_PER_TILE;
 }
 
 // in original gta1 map height levels is counting from top to bottom -
 // 0 is highest and 5 is lowest level
-inline int ConvertMapLevel(int tileLayer)
+inline  ConvertMapLevel( tileLayer)
 {
     tileLayer = MAP_LAYERS_COUNT - tileLayer - 1;
     debug_assert(tileLayer > -1 && tileLayer < MAP_LAYERS_COUNT);

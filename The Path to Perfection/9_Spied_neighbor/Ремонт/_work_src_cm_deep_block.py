@@ -174,4 +174,4 @@ def demonstrate_universal_mathematics() -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
-    printttt(demonstrate_universal_mathematics())
+    (demonstrate_universal_mathematics())

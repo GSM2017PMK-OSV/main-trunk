@@ -29,7 +29,7 @@ class FeedbackController:
     u_{k+1}=u_k-K(y_k-r_{k+1})
     \]
 
-    It can also use internal state, for example damage, to reduce loading
+    It can also use  state, for example damage, to reduce loading
     before irreversible failure.
     """
 
@@ -61,8 +61,8 @@ class FeedbackController:
 
         control = inputs - self.gain * error
 
-        if self.damage_limit is not None and hasattr(state, "internal"):
-            damage = state.internal[0] if state.internal.size else 0.0
+        if self.damage_limit is not None and hasattr(state, ""):
+            damage = state.[0] if state..size else 0.0
             if damage >= self.damage_limit:
                 control = np.minimum(control, 0.0)
 

@@ -9,7 +9,7 @@ public:
     // public for convenience, don't change these fields directly
     GpuTextrueHandle mResourceHandle;
     GpuBufferHandle mBufferHandle;
-    int mBufferLength;
+     mBufferLength;
     eTextrueFormat mFormat;
 
 public:
@@ -20,13 +20,13 @@ public:
     // @param textrueFormat: Format
     // @param dataLength: Data length in bytes
     // @param sourceData: Source data buffer
-    bool Setup(eTextrueFormat textrueFormat, int dataLength, const void* sourceData);
+    bool Setup(eTextrueFormat textrueFormat,  dataLength, const void* sourceData);
 
     // Uploads data, size of source data should match specified buffer length
     // @param dataOffset: Buffer storage offset in bytes
     // @param dataLength: Data length in bytes
     // @param sourceData: Source data buffer
-    bool Upload(int dataOffset, int dataLength, const void* sourceData);
+    bool Upload( dataOffset,  dataLength, const void* sourceData);
 
     // Test whether textrue is currently bound at specified textrue unit
     // @param unitIndex: Index of textrue unit

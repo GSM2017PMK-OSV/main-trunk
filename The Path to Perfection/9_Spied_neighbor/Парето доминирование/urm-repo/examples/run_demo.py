@@ -30,7 +30,7 @@ coverage = {
     "expert": ["verification"],
 }
 result = optimize(model, likelihoods, coverage)
-printt(json.dumps(result, indent=2, ensure_ascii=False))
+(json.dumps(result, indent=2, ensure_ascii=False))
 
 beliefs = [task.prior.tolist()]
 for sid in result["sources"]:

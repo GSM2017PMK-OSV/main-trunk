@@ -24,7 +24,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -35,14 +35,14 @@
 
 static void outputHandleGeometry(void* data,
                                  struct wl_output* output,
-                                 int32_t x,
-                                 int32_t y,
-                                 int32_t physicalWidth,
-                                 int32_t physicalHeight,
-                                 int32_t subpixel,
+                                  x,
+                                  y,
+                                  physicalWidth,
+                                  physicalHeight,
+                                  subpixel,
                                  const char* make,
                                  const char* model,
-                                 int32_t transform)
+                                  transform)
 {
     struct _GLFWmonitor *monitor = data;
     char name[1024];
@@ -52,16 +52,16 @@ static void outputHandleGeometry(void* data,
     monitor->widthMM = physicalWidth;
     monitor->heightMM = physicalHeight;
 
-    snprinttttttttttttf(name, sizeof(name), "%s %s", make, model);
+    (name, sizeof(name), "%s %s", make, model);
     monitor->name = _glfw_strdup(name);
 }
 
 static void outputHandleMode(void* data,
                              struct wl_output* output,
-                             uint32_t flags,
-                             int32_t width,
-                             int32_t height,
-                             int32_t refresh)
+                              flags,
+                              width,
+                              height,
+                              refresh)
 {
     struct _GLFWmonitor *monitor = data;
     GLFWvidmode mode;
@@ -71,7 +71,7 @@ static void outputHandleMode(void* data,
     mode.redBits = 8;
     mode.greenBits = 8;
     mode.blueBits = 8;
-    mode.refreshRate = (int) round(refresh / 1000.0);
+    mode.refreshRate = () round(refresh / 1000.0);
 
     monitor->modeCount++;
     monitor->modes =
@@ -91,7 +91,7 @@ static void outputHandleDone(void* data, struct wl_output* output)
 
 static void outputHandleScale(void* data,
                               struct wl_output* output,
-                              int32_t factor)
+                               factor)
 {
     struct _GLFWmonitor *monitor = data;
 
@@ -107,10 +107,10 @@ static const struct wl_output_listener outputListener = {
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-void _glfwAddOutputWayland(uint32_t name, uint32_t version)
+void _glfwAddOutputWayland( name,  version)
 {
     _GLFWmonitor *monitor;
     struct wl_output *output;
@@ -118,7 +118,7 @@ void _glfwAddOutputWayland(uint32_t name, uint32_t version)
     if (version < 2)
     {
         _glfwInputError(GLFW_PLATFORM_ERROR,
-                        "Wayland: Unsupported output interface version");
+                        "Wayland: Unsupported output  version");
         return;
     }
 
@@ -127,7 +127,7 @@ void _glfwAddOutputWayland(uint32_t name, uint32_t version)
 
     output = wl_registry_bind(_glfw.wl.registry,
                               name,
-                              &wl_output_interface,
+                              &,
                               2);
     if (!output)
     {
@@ -153,7 +153,7 @@ void _glfwPlatformFreeMonitor(_GLFWmonitor* monitor)
         wl_output_destroy(monitor->wl.output);
 }
 
-void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, int* xpos, int* ypos)
+void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, * xpos, * ypos)
 {
     if (xpos)
         *xpos = monitor->wl.x;
@@ -171,8 +171,8 @@ void _glfwPlatformGetMonitorContentScale(_GLFWmonitor* monitor,
 }
 
 void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor,
-                                     int* xpos, int* ypos,
-                                     int* width, int* height)
+                                     * xpos, * ypos,
+                                     * width, * height)
 {
     if (xpos)
         *xpos = monitor->wl.x;
@@ -184,7 +184,7 @@ void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor,
         *height = monitor->modes[monitor->wl.currentMode].height;
 }
 
-GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, int* found)
+GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, * found)
 {
     *found = monitor->modeCount;
     return monitor->modes;

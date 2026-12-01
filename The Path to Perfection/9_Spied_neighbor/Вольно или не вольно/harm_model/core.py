@@ -20,7 +20,7 @@ class State:
 
 
 @dataclass
-class Constraints:
+class :
     delta_max: float = 1.0
     hard_bounds: Dict[str, tuple] = field(default_factory=dict)
 
@@ -33,7 +33,7 @@ class Constraints:
         return s.theta.get("eps", 0.0) >= 0.0
 
 
-def Modify(s: State, delta: Dict[str, float], C: Constraints) -> State:
+def Modify(s: State, delta: Dict[str, float], C: ) -> State:
     norm = np.linalg.norm(list(delta.values())) if delta else 0.0
     if norm > C.delta_max:
         raise ValueError(f"||Delta||={norm:.3f} > delta_max={C.delta_max}")

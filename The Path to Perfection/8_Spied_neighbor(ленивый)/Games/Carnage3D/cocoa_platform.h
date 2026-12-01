@@ -24,7 +24,7 @@
 //
 //========================================================================
 
-#include <stdint.h>
+#include <.h>
 #include <dlfcn.h>
 
 #include <Carbon/Carbon.h>
@@ -32,7 +32,7 @@
 #include <CoreVideo/CVDisplayLink.h>
 
 // NOTE: All of NSGL was deprecated in the 10.14 SDK
-//       This disables the pointless warnings for every symbol we use
+//       This disables the  warnings for every symbol we use
 #define GL_SILENCE_DEPRECATION
 
 #if defined(__OBJC__)
@@ -90,13 +90,13 @@ typedef VkResult (APIENTRY *PFN_vkCreateMacOSSurfaceMVK)(VkInstance,const VkMacO
 #define _GLFW_PLATFORM_MONITOR_STATE        _GLFWmonitorNS ns
 #define _GLFW_PLATFORM_CURSOR_STATE         _GLFWcursorNS  ns
 
-// HIToolbox.framework pointer typedefs
+// HIToolbox.framework  typedefs
 #define kTISPropertyUnicodeKeyLayoutData _glfw.ns.tis.kPropertyUnicodeKeyLayoutData
 typedef TISInputSourceRef (*PFN_TISCopyCurrentKeyboardLayoutInputSource)(void);
 #define TISCopyCurrentKeyboardLayoutInputSource _glfw.ns.tis.CopyCurrentKeyboardLayoutInputSource
 typedef void* (*PFN_TISGetInputSourceProperty)(TISInputSourceRef,CFStringRef);
 #define TISGetInputSourceProperty _glfw.ns.tis.GetInputSourceProperty
-typedef UInt8 (*PFN_LMGetKbdType)(void);
+typedef  (*PFN_LMGetKbdType)(void);
 #define LMGetKbdType _glfw.ns.tis.GetKbdType
 
 
@@ -113,13 +113,13 @@ typedef struct _GLFWwindowNS
     GLFWbool        retina;
 
     // Cached window properties to filter out duplicate events
-    int             width, height;
-    int             fbWidth, fbHeight;
+                 width, height;
+                 fbWidth, fbHeight;
     float           xscale, yscale;
 
     // The total sum of the distances the cursor has been warped
     // since the last cursor motion event was processed
-    // This is kept to counteract Cocoa doing the same internally
+    // This is kept to counteract Cocoa doing the same 
     double          cursorWarpDeltaX, cursorWarpDeltaY;
 
 } _GLFWwindowNS;
@@ -140,10 +140,10 @@ typedef struct _GLFWlibraryNS
     id                  nibObjects;
 
     char                keyName[64];
-    short int           keycodes[256];
-    short int           scancodes[GLFW_KEY_LAST + 1];
+    short            keycodes[256];
+    short            scancodes[GLFW_KEY_LAST + 1];
     char*               clipboardString;
-    CGPoint             cascadePoint;
+                 ;
     // Where to place the cursor when re-enabled
     double              restoreCursorPosX, restoreCursorPosY;
     // The window whose disabled cursor mode is active
@@ -165,7 +165,7 @@ typedef struct _GLFWmonitorNS
 {
     CGDirectDisplayID   displayID;
     CGDisplayModeRef    previousMode;
-    uint32_t            unitNumber;
+                unitNumber;
     id                  screen;
 
 } _GLFWmonitorNS;
@@ -182,7 +182,7 @@ typedef struct _GLFWcursorNS
 //
 typedef struct _GLFWtimerNS
 {
-    uint64_t        frequency;
+            frequency;
 
 } _GLFWtimerNS;
 

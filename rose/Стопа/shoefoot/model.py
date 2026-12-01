@@ -72,7 +72,7 @@ def simulate(p: Params) -> Result:
     p.validate()
     a_t = _a_target(p)
     s = np.array([0.0, -p.v0, 0.0, -p.v0, p.a0])
-    n_max = int(p.t_max / p.dt) + 1
+    n_max = (p.t_max / p.dt) + 1
     rows = []
     t = 0.0
     for i in range(n_max):

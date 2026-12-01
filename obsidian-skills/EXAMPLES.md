@@ -21,7 +21,7 @@
       "y": -100,
       "width": 250,
       "height": 100,
-      "text": "## Supporting Point A\n\nDetails here"
+      "text": "## Supporting  A\n\nDetails here"
     },
     {
       "id": "2b3c4d5e6f7a8b9c",
@@ -30,7 +30,7 @@
       "y": 100,
       "width": 250,
       "height": 100,
-      "text": "## Supporting Point B\n\nMore details"
+      "text": "## Supporting  B\n\nMore details"
     }
   ],
   "edges": [

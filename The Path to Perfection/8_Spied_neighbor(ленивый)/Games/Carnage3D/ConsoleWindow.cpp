@@ -30,17 +30,17 @@ void ConsoleWindow::DoUI(Timespan deltaTime)
     // Display every line as a separate entry so we can change their color or add custom widgets. If...
     // NB- if you have thousands of entries this approach may be too inefficient and may require use...
     // You can seek and display only the lines that are visible using the ImGuiListClipper helper, i...
-    // To use the clipper we could replace the 'for (int i = 0; i < Items.Size; i++)' loop with:
+    // To use the clipper we could replace the 'for ( i = 0; i < Items.Size; i++)' loop with:
     //     ImGuiListClipper clipper(Items.Size);
     //     while (clipper.Step())
-    //         for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+    //         for ( i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
     // However, note that you can not use this code as is if a filter is active because it breaks th...
     // A typical application wanting coarse clipping and filtering may want to pre-compute an array ...
     // and appending newly elements as they are inserted. This is left as a task to the user until w...
     // If your items are of variable size you may want to implement code similar to what ImGuiListCl...
     ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(4,1)); // Tighten spacing
 
-    for (unsigned int i = 0; i < gConsole.mLines.size(); i++)
+    for (unsigned  i = 0; i < gConsole.mLines.size(); i++)
     {
         const ConsoleLine& currentLine = gConsole.mLines[i];
         const char* item = currentLine.mString.c_str();
@@ -79,7 +79,7 @@ void ConsoleWindow::DoUI(Timespan deltaTime)
     ImGui::EndChild();
     ImGui::Separator();
 
-    auto TextEditCallbackStub = [](ImGuiInputTextCallbackData* data) -> int
+    auto TextEditCallbackStub = [](ImGuiInputTextCallbackData* data) -> 
         {
             ConsoleWindow* this_ = (ConsoleWindow*) data->UserData;
             debug_assert(this_);
@@ -114,10 +114,10 @@ void ConsoleWindow::ExecCommand(const char* command_line)
 {
     gConsole.LogMessage(eLogMessage_Debug, "# %s\n", command_line);
 
-    int historySize = mHistory.size();
-    // Insert into history. First find match and delete it so it can be pushed to the back. This isn...
+     historySize = mHistory.size();
+    // Insert  history. First find match and delete it so it can be pushed to the back. This isn...
     mHistoryPos = -1;
-    for (int i = historySize - 1; i >= 0; i--)
+    for ( i = historySize - 1; i >= 0; i--)
         if (cxx_stricmp(mHistory[i].c_str(), command_line) == 0)
         {
             mHistory.erase(mHistory.begin() + i);
@@ -131,7 +131,7 @@ void ConsoleWindow::ExecCommand(const char* command_line)
     ScrollToBottom = true;
 }
 
-int ConsoleWindow::TextEditCallback(ImGuiInputTextCallbackData* data)
+ ConsoleWindow::TextEditCallback(ImGuiInputTextCallbackData* data)
 {
     switch (data->EventFlag)
     {
@@ -150,34 +150,34 @@ int ConsoleWindow::TextEditCallback(ImGuiInputTextCallbackData* data)
 
             // Build a list of candidates
             std::vector<const char*> candidates;
-            for (int i = 0; i < mCommands.size(); i++)
-                if (::strncmp(mCommands[i].c_str(), word_start, (int)(word_end-word_start)) == 0)
+            for ( i = 0; i < mCommands.size(); i++)
+                if (::strncmp(mCommands[i].c_str(), word_start, ()(word_end-word_start)) == 0)
                 {
                     candidates.push_back(mCommands[i].c_str());
                 }
 
-            int candidatesCount = candidates.size();
+             candidatesCount = candidates.size();
             if (candidatesCount == 0)
             {
                 // No match
-                gConsole.LogMessage(eLogMessage_Debug, "No match for \"%.*s\"!\n", (int)(word_end-word_start), word_start);
+                gConsole.LogMessage(eLogMessage_Debug, "No match for \"%.*s\"!\n", ()(word_end-word_start), word_start);
             }
             else if (candidatesCount == 1)
             {
                 // Single match. Delete the beginning of the word and replace it entirely so we've got nice casing
-                data->DeleteChars((int)(word_start-data->Buf), (int)(word_end-word_start));
+                data->DeleteChars(()(word_start-data->Buf), ()(word_end-word_start));
                 data->InsertChars(data->CursorPos, candidates[0]);
                 data->InsertChars(data->CursorPos, " ");
             }
             else
             {
                 // Multiple matches. Complete as much as we can, so inputing "C" will complete to "C...
-                int match_len = (int)(word_end - word_start);
+                 match_len = ()(word_end - word_start);
                 for (;;)
                 {
-                    int c = 0;
+                     c = 0;
                     bool all_candidates_matches = true;
-                    for (int i = 0; i < candidatesCount && all_candidates_matches; i++)
+                    for ( i = 0; i < candidatesCount && all_candidates_matches; i++)
                         if (i == 0)
                             c = toupper(candidates[i][match_len]);
                         else if (c == 0 || c != toupper(candidates[i][match_len]))
@@ -189,13 +189,13 @@ int ConsoleWindow::TextEditCallback(ImGuiInputTextCallbackData* data)
 
                 if (match_len > 0)
                 {
-                    data->DeleteChars((int)(word_start - data->Buf), (int)(word_end-word_start));
+                    data->DeleteChars(()(word_start - data->Buf), ()(word_end-word_start));
                     data->InsertChars(data->CursorPos, candidates[0], candidates[0] + match_len);
                 }
 
                 // List matches
                 gConsole.LogMessage(eLogMessage_Debug, "Possible matches:\n");
-                for (int i = 0; i < candidatesCount; i++)
+                for ( i = 0; i < candidatesCount; i++)
                 {
                     gConsole.LogMessage(eLogMessage_Debug, "- %s\n", candidates[i]);
                 }
@@ -205,9 +205,9 @@ int ConsoleWindow::TextEditCallback(ImGuiInputTextCallbackData* data)
         }
     case ImGuiInputTextFlags_CallbackHistory:
         {
-            int historySize = mHistory.size();
+             historySize = mHistory.size();
             // Example of HISTORY
-            const int prev_history_pos = mHistoryPos;
+            const  prev_history_pos = mHistoryPos;
             if (data->EventKey == ImGuiKey_UpArrow)
             {
                 if (mHistoryPos == -1)

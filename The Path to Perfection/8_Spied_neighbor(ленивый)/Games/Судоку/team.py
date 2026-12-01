@@ -22,8 +22,8 @@ class Team:
         return cls(name, [make_agent(strategy, f"{name}-{strategy}", seed)])
 
     def choose_move(self, board, active=None):
-        """active — выборочное число агентов роя (список индексов или int = первые N)"""
-        if isinstance(active, int):
+        """active — выборочное число агентов роя (список индексов или  = первые N)"""
+        if isinstance(active, ):
             pool = self.agents[: max(1, active)]
         elif active:
             pool = [self.agents[i] for i in active]

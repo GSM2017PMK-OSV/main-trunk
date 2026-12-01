@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -60,7 +60,7 @@ static _GLFWmonitor* createMonitor(DISPLAY_DEVICEW* adapter,
                                    DISPLAY_DEVICEW* display)
 {
     _GLFWmonitor* monitor;
-    int widthMM, heightMM;
+     widthMM, heightMM;
     char* name;
     HDC dc;
     DEVMODEW dm;
@@ -79,15 +79,15 @@ static _GLFWmonitor* createMonitor(DISPLAY_DEVICEW* adapter,
 
     dc = CreateDCW(L"DISPLAY", adapter->DeviceName, NULL, NULL);
 
-    if (IsWindows8Point1OrGreater())
+    if (())
     {
         widthMM  = GetDeviceCaps(dc, HORZSIZE);
         heightMM = GetDeviceCaps(dc, VERTSIZE);
     }
     else
     {
-        widthMM  = (int) (dm.dmPelsWidth * 25.4f / GetDeviceCaps(dc, LOGPIXELSX));
-        heightMM = (int) (dm.dmPelsHeight * 25.4f / GetDeviceCaps(dc, LOGPIXELSY));
+        widthMM  = () (dm.dmPelsWidth * 25.4f / GetDeviceCaps(dc, LOGPIXELSX));
+        heightMM = () (dm.dmPelsHeight * 25.4f / GetDeviceCaps(dc, LOGPIXELSY));
     }
 
     DeleteDC(dc);
@@ -126,14 +126,14 @@ static _GLFWmonitor* createMonitor(DISPLAY_DEVICEW* adapter,
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Poll for changes in the set of connected monitors
 //
 void _glfwPollMonitorsWin32(void)
 {
-    int i, disconnectedCount;
+     i, disconnectedCount;
     _GLFWmonitor** disconnected = NULL;
     DWORD adapterIndex, displayIndex;
     DISPLAY_DEVICEW adapter, display;
@@ -150,7 +150,7 @@ void _glfwPollMonitorsWin32(void)
 
     for (adapterIndex = 0;  ;  adapterIndex++)
     {
-        int type = _GLFW_INSERT_LAST;
+         type = _GLFW_INSERT_LAST;
 
         ZeroMemory(&adapter, sizeof(adapter));
         adapter.cb = sizeof(adapter);
@@ -311,9 +311,9 @@ void _glfwRestoreVideoModeWin32(_GLFWmonitor* monitor)
 
 void _glfwGetMonitorContentScaleWin32(HMONITOR handle, float* xscale, float* yscale)
 {
-    UINT xdpi, ydpi;
+     xdpi, ydpi;
 
-    if (IsWindows8Point1OrGreater())
+    if (())
         GetDpiForMonitor(handle, MDT_EFFECTIVE_DPI, &xdpi, &ydpi);
     else
     {
@@ -338,7 +338,7 @@ void _glfwPlatformFreeMonitor(_GLFWmonitor* monitor)
 {
 }
 
-void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, int* xpos, int* ypos)
+void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, * xpos, * ypos)
 {
     DEVMODEW dm;
     ZeroMemory(&dm, sizeof(dm));
@@ -362,8 +362,8 @@ void _glfwPlatformGetMonitorContentScale(_GLFWmonitor* monitor,
 }
 
 void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor,
-                                     int* xpos, int* ypos,
-                                     int* width, int* height)
+                                     * xpos, * ypos,
+                                     * width, * height)
 {
     MONITORINFO mi = { sizeof(mi) };
     GetMonitorInfo(monitor->win32.handle, &mi);
@@ -378,16 +378,16 @@ void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor,
         *height = mi.rcWork.bottom - mi.rcWork.top;
 }
 
-GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, int* count)
+GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, * count)
 {
-    int modeIndex = 0, size = 0;
+     modeIndex = 0, size = 0;
     GLFWvidmode* result = NULL;
 
     *count = 0;
 
     for (;;)
     {
-        int i;
+         i;
         GLFWvidmode mode;
         DEVMODEW dm;
 

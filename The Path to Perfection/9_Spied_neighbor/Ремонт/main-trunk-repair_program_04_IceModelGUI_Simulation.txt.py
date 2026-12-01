@@ -13,13 +13,13 @@ except ImportError:  # необязательная зависимость
     jsonify = None  # нужен пакет flask
     request = None  # нужен пакет flask
 try:
-    import tkinter as tk
+    import  as tk
 except ImportError:  # необязательная зависимость
-    tk = None  # нужен пакет tkinter
+    tk = None  # нужен пакет 
 try:
-    from tkinter import ttk
+    from  import ttk
 except ImportError:  # необязательная зависимость
-    ttk = None  # нужен пакет tkinter
+    ttk = None  # нужен пакет 
 import json
 import os
 
@@ -76,7 +76,7 @@ class IceCrystalModel:
         cursor = self.db_conn.cursor()
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS simulations (
-                id INTEGER PRIMARY KEY,
+                id  PRIMARY KEY,
                 params TEXT,
                 results TEXT,
                 timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -121,7 +121,7 @@ class IceCrystalModel:
         cursor = self.db_conn.cursor()
         cursor.execute(
             """
-            INSERT INTO simulations (params, results)
+            INSERT  simulations (params, results)
             VALUES (?, ?)
         """,
             (

@@ -203,11 +203,11 @@ void GameObjectsManager::DestroyGameObject(Vehicle* object)
     mCarsPool.destroy(object);
 }
 
-void GameObjectsManager::DestroyObjectsInList(cxx::intrusive_list<Pedestrian>& objectsList)
+void GameObjectsManager::DestroyObjectsInList(cxx::<Pedestrian>& objectsList)
 {
     while (objectsList.has_elements())
     {
-        cxx::intrusive_node<Pedestrian>* pedestrianNode = objectsList.get_head_node();
+        cxx::<Pedestrian>* pedestrianNode = objectsList.get_head_node();
         objectsList.remove(pedestrianNode);
 
         Pedestrian* pedestrian = pedestrianNode->get_element();
@@ -215,11 +215,11 @@ void GameObjectsManager::DestroyObjectsInList(cxx::intrusive_list<Pedestrian>& o
     }
 }
 
-void GameObjectsManager::DestroyObjectsInList(cxx::intrusive_list<Vehicle>& objectsList)
+void GameObjectsManager::DestroyObjectsInList(cxx::<Vehicle>& objectsList)
 {
     while (objectsList.has_elements())
     {
-        cxx::intrusive_node<Vehicle>* carNode = objectsList.get_head_node();
+        cxx::<Vehicle>* carNode = objectsList.get_head_node();
         objectsList.remove(carNode);
 
         Vehicle* carInstance = carNode->get_element();
@@ -289,19 +289,19 @@ bool GameObjectsManager::CreateStartupObjects()
 
     StyleData& styleData = gGameMap.mStyleData;
 
-    int numCars = 0;
+     numCars = 0;
     for (const StartupObjectPosStruct& currObject: gGameMap.mStartupObjects)
     {
         // create startup cars
         if (currObject.IsCarObject())
         {
             eCarModel carModel;
-            if (!cxx::parse_enum_int(currObject.mType, carModel))
+            if (!cxx::(currObject.mType, carModel))
             {
                 debug_assert(false);
                 continue;
             }
-            int mapLevel = ConvertMapLevel(ConvertPixelsToTilePos(currObject.mZ));
+             mapLevel = ConvertMapLevel(ConvertPixelsToTilePos(currObject.mZ));
             glm::vec3 carPosition
             {
                 ConvertPixelsToMap(currObject.mX),

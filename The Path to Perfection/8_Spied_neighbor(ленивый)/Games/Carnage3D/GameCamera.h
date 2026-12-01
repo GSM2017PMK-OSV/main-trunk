@@ -47,10 +47,10 @@ public:
     // @param dirForward, dirRight, dirUp: Axes, should be normalized
     void SetOrientation(const glm::vec3& dirForward, const glm::vec3& dirRight, const glm::vec3& dirUp);
 
-    // Setup camera orientation, look at specified point
-    // @param point: Point world
+    // Setup camera orientation, look at specified 
+    // @param :  world
     // @param upward: Up vector, should be normalized
-    void FocusAt(const glm::vec3& point, const glm::vec3& upward);
+    void FocusAt(const glm::vec3& , const glm::vec3& upward);
 
     // Set camera position
     // @param position: Camera new position
@@ -67,7 +67,7 @@ public:
     // Cast ray in specific viewport coordinate, make sure to ComputeMatricesAndFrustum
     // @param screenCoordinate: 2d coordinates on screen
     // @param resultRay: Output ray info
-    bool CastRayFromScreenPoint(const glm::ivec2& screenCoordinate, cxx::ray3d_t& resultRay);
+    bool (const glm::ivec2& screenCoordinate, cxx::ray3d_t& resultRay);
 
     // Will swap Z and Y direction vectors
     void SetTopDownOrientation();

@@ -22,7 +22,7 @@ public:
 private:
     bool mMoveLeft, mMoveRight;
     bool mMoveForward, mMoveBackward;
-    int mLastMouseX, mLastMouseY;
-    int mRotateDeltaX, mRotateDeltaY;
+     mLastMouseX, mLastMouseY;
+     mRotateDeltaX, mRotateDeltaY;
     bool mMouseDragCamera;
 };

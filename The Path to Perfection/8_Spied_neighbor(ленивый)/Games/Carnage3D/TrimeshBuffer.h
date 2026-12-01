@@ -6,8 +6,8 @@ public:
     TrimeshBuffer() = default;
     ~TrimeshBuffer();
 
-    void SetVertices(unsigned int dataLength, const void* dataSource);
-    void SetIndices(unsigned int dataLength, const void* dataSource);
+    void SetVertices(unsigned  dataLength, const void* dataSource);
+    void SetIndices(unsigned  dataLength, const void* dataSource);
     void Bind(const VertexFormat& vertexFormat);
     void Deinit();
 

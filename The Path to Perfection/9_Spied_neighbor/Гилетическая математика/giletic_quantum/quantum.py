@@ -18,7 +18,7 @@ import numpy as np
 class QuantumPath:
     """Путь-история из шагов +1 и -1"""
 
-    steps: tuple[int, ...]
+    steps: tuple[, ...]
 
     def __post_init__(self) -> None:
         if not self.steps:
@@ -27,7 +27,7 @@ class QuantumPath:
             raise ValueError("Шаг должен быть +1 или -1")
 
     @property
-    def value(self) -> int:
+    def value(self) -> :
         return sum(self.steps)
 
     @property
@@ -37,7 +37,7 @@ class QuantumPath:
     def __eq__(self, other: object) -> bool:
         return isinstance(other, QuantumPath) and self.steps == other.steps
 
-    def __hash__(self) -> int:
+    def __hash__(self) -> :
         return hash(self.steps)
 
 
@@ -94,7 +94,7 @@ class QuantumGilet:
         self.amplitudes = gate.matrix @ self.amplitudes
         self._normalize()
 
-    def interfere(self, target_value: int, strength: float = 0.8) -> None:
+    def (self, target_value: , strength: float = 0.8) -> None:
         """Усиливает пути с заданным значением, подавляет остальные"""
         for i, path in enumerate(self.paths):
             if path.value == target_value:
@@ -140,7 +140,7 @@ class QuantumGate:
         return cls(np.diag([phase(p) for p in []]))
 
     @classmethod
-    def identity(cls, size: int) -> "QuantumGate":
+    def identity(cls, size: ) -> "QuantumGate":
         return cls(np.eye(size, dtype=complex))
 
 
@@ -164,12 +164,12 @@ class QuantumComputer:
     def apply(self, gate: QuantumGate) -> None:
         self.state.apply(gate)
 
-    def interfere(self, target_value: int) -> None:
-        self.state.interfere(target_value)
+    def (self, target_value: ) -> None:
+        self.state.(target_value)
 
     def measure(self) -> tuple[QuantumPath, float]:
         probabilities = self.state.probabilities()
-        index = int(np.random.choice(len(self.paths), p=probabilities))
+        index = (np.random.choice(len(self.paths), p=probabilities))
         return self.paths[index], float(probabilities[index])
 
     def resonance(self, other: "QuantumComputer") -> float:
@@ -183,7 +183,7 @@ class QuantumDevelopmentAlgorithm:
     computer: QuantumComputer
     epsilon: float = 0.1
 
-    def develop(self, steps: int = 1) -> dict:
+    def develop(self, steps:  = 1) -> dict:
         if steps < 1:
             raise ValueError("Число шагов должно быть не меньше 1")
 

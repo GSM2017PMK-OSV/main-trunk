@@ -147,10 +147,10 @@ enum eBlockFace : unsigned short
 
 decl_enum_strings(eBlockFace);
 
-using SpriteDeltaBits = unsigned int;
+using SpriteDeltaBits = unsigned ;
 static_assert(sizeof(SpriteDeltaBits) * 8 >= MAX_SPRITE_DELTAS, "Delta bits underlying type is too small, see MAX_SPRITE_DELTAS");
 
-using GameObjectID = unsigned int;
+using GameObjectID = unsigned ;
 
 // defines draw vertex of city mesh
 struct CityVertex3D
@@ -186,7 +186,7 @@ public:
     unsigned short mTransparency; // 2 bytes
 };
 
-const unsigned int Sizeof_CityVertex3D = sizeof(CityVertex3D);
+const unsigned  Sizeof_CityVertex3D = sizeof(CityVertex3D);
 
 // defines draw vertex format of city mesh
 struct CityVertex3D_Format: public VertexFormat
@@ -238,7 +238,7 @@ public:
     unsigned short mClutIndex; // 2 bytes
 };
 
-const unsigned int Sizeof_SpriteVertex3D = sizeof(SpriteVertex3D);
+const unsigned  Sizeof_SpriteVertex3D = sizeof(SpriteVertex3D);
 
 // defines draw vertex format of sprite
 struct SpriteVertex3D_Format: public VertexFormat
@@ -402,30 +402,30 @@ public:
     bool mIsRailway : 1;
 };
 
-const unsigned int Sizeof_BlockStyle = sizeof(BlockStyle);
+const unsigned  Sizeof_BlockStyle = sizeof(BlockStyle);
 
 // define map block anim information
 struct BlockAnimationStyle
 {
 public:
-    int mBlock = 0; // the block number
-    int mWhich = 0; // the area type ( 0 for side, 1 for lid )
-    int mSpeed = 0; // the number of game cycles to display each frame
-    int mFrameCount = 0; // the number of auxilliary frames
-    int mFrames[MAX_MAP_BLOCK_ANIM_FRAMES]; // an array of block numbers, these refer to aux_block
+     mBlock = 0; // the block number
+     mWhich = 0; // the area type ( 0 for side, 1 for lid )
+     mSpeed = 0; // the number of game cycles to display each frame
+     mFrameCount = 0; // the number of auxilliary frames
+     mFrames[MAX_MAP_BLOCK_ANIM_FRAMES]; // an array of block numbers, these refer to aux_block
 };
 
 // define map object information
 struct ObjectStyle
 {
 public:
-    int mWidth;
-    int mHeight;
-    int mDepth;
-    int mSpriteIndex;
-    int mWeight;
-    int mAux;
-    int mStatus;
+     mWidth;
+     mHeight;
+     mDepth;
+     mSpriteIndex;
+     mWeight;
+     mAux;
+     mStatus;
 };
 
 // define car door information
@@ -548,11 +548,11 @@ public:
     HLSRemap mRemap[MAX_CAR_REMAPS];
     eCarVType mVType; // is a descriptor of the type of car / vehicle
     eCarModel mModelId;
-    int mTurning;
-    int mDamagable;
-    int mValue[4];
+     mTurning;
+     mDamagable;
+     mValue[4];
     char mCx, mCy; // pixel co-ordinates of the centre of mass of the car, relative to the graphical centre
-    int mMoment;
+     mMoment;
     float mRbpMass;
     float mG1Thrust;
     float mTyreAdhesionX, mTyreAdhesionY;
@@ -565,11 +565,11 @@ public:
     float mBackEndSlideValue;
     float mHandbrakeSlideValue;
     eCarConvertible mConvertible;
-    int mEngine;
-    int mRadio;
-    int mHorn;
-    int mSoundFunction;
-    int mFastChangeFlag;
+     mEngine;
+     mRadio;
+     mHorn;
+     mSoundFunction;
+     mFastChangeFlag;
     short mDoorsCount;
     CarDoorStyle mDoors[MAX_CAR_DOORS];
 };
@@ -578,19 +578,19 @@ public:
 struct SpriteStyle
 {
 public:
-    int mWidth;
-    int mHeight;
-    int mSize; // bytes per frame w x h
-    int mClut;
-    int mPageOffsetX, mPageOffsetY;
-    int mPageNumber;
-    int mDeltaCount;
+     mWidth;
+     mHeight;
+     mSize; // bytes per frame w x h
+     mClut;
+     mPageOffsetX, mPageOffsetY;
+     mPageNumber;
+     mDeltaCount;
 
     // delta information for sprite
     struct DeltaInfo
     {
-        int mSize; // bytes for this delta
-        int mOffset;
+         mSize; // bytes for this delta
+         mOffset;
     };
     DeltaInfo mDeltas[MAX_SPRITE_DELTAS];
 
@@ -598,7 +598,7 @@ public:
     inline SpriteDeltaBits GetDeltaBits() const
     {
         SpriteDeltaBits deltaBits = 0;
-        for (int idelta = 0; idelta < mDeltaCount; ++idelta)
+        for ( idelta = 0; idelta < mDeltaCount; ++idelta)
         {
             deltaBits |= BIT(idelta);
         }

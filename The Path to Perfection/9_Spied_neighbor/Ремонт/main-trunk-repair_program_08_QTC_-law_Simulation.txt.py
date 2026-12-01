@@ -146,10 +146,10 @@ class AdvancedQuantumTopologicalModel:
                 },
             )
 
-            printttt("Конфигурация успешно загружена")
+            ("Конфигурация успешно загружена")
 
         except Exception as e:
-            printttt(f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию")
+            (f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию")
             self.set_default_config()
 
     def set_default_config(self):
@@ -194,36 +194,36 @@ class AdvancedQuantumTopologicalModel:
             try:
                 self.db_connections["sqlite"] = sqlite3.connect(self.db_config["sqlite"]["path"])
                 self._init_sqlite_schema()
-                printttt("SQLite подключен успешно")
+                ("SQLite подключен успешно")
             except Exception as e:
-                printttt(f"Ошибка подключения к SQLite: {e}")
+                (f"Ошибка подключения к SQLite: {e}")
 
         # PostgreSQL
         if self.db_config.get("postgresql"):
             try:
                 self.db_connections["postgresql"] = psycopg2.connect(**self.db_config["postgresql"])
                 self._init_postgresql_schema()
-                printttt("PostgreSQL подключен успешно")
+                ("PostgreSQL подключен успешно")
             except Exception as e:
-                printttt(f"Ошибка подключения к PostgreSQL: {e}")
+                (f"Ошибка подключения к PostgreSQL: {e}")
 
         # MySQL
         if self.db_config.get("mysql"):
             try:
                 self.db_connections["mysql"] = mysql.connector.connect(**self.db_config["mysql"])
                 self._init_mysql_schema()
-                printttt("MySQL подключен успешно")
+                ("MySQL подключен успешно")
             except Exception as e:
-                printttt(f"Ошибка подключения к MySQL: {e}")
+                (f"Ошибка подключения к MySQL: {e}")
 
         # MongoDB
         if self.db_config.get("mongodb"):
             try:
                 self.db_connections["mongodb"] = MongoClient(**self.db_config["mongodb"])
                 self._init_mongodb_schema()
-                printttt("MongoDB подключен успешно")
+                ("MongoDB подключен успешно")
             except Exception as e:
-                printttt(f"Ошибка подключения к MongoDB: {e}")
+                (f"Ошибка подключения к MongoDB: {e}")
 
     def _init_sqlite_schema(self):
         """Инициализация схемы SQLite"""
@@ -233,7 +233,7 @@ class AdvancedQuantumTopologicalModel:
         # Таблица экспериментов
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS experiments (
-            experiment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            experiment_id  PRIMARY KEY AUTOINCREMENT,
             name TEXT,
             description TEXT,
             start_time DATETIME,
@@ -246,8 +246,8 @@ class AdvancedQuantumTopologicalModel:
         # Таблица параметров модели
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS model_parameters (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            experiment_id ,
             theta REAL,
             min_r REAL,
             max_r REAL,
@@ -265,16 +265,16 @@ class AdvancedQuantumTopologicalModel:
         # Таблица результатов расчетов
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS calculation_results (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
-            param_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            experiment_id ,
+            param_id ,
             distance REAL,
             angle REAL,
             temperatrue REAL,
             pressure REAL,
             magnetic_field REAL,
             energy REAL,
-            phase INTEGER,
+            phase ,
             timestamp DATETIME,
             FOREIGN KEY(experiment_id) REFERENCES experiments(experiment_id),
             FOREIGN KEY(param_id) REFERENCES model_parameters(id)
@@ -284,8 +284,8 @@ class AdvancedQuantumTopologicalModel:
         # Таблица моделей ML
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS ml_models (
-            model_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
+            model_id  PRIMARY KEY AUTOINCREMENT,
+            experiment_id ,
             model_type TEXT,
             model_params TEXT,
             metrics TEXT,
@@ -299,9 +299,9 @@ class AdvancedQuantumTopologicalModel:
         # Таблица прогнозов
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS predictions (
-            prediction_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
-            model_id INTEGER,
+            prediction_id  PRIMARY KEY AUTOINCREMENT,
+            experiment_id ,
+            model_id ,
             input_params TEXT,
             prediction REAL,
             actual_value REAL,
@@ -340,7 +340,7 @@ class AdvancedQuantumTopologicalModel:
             db.ml_models.create_index([("experiment_id", 1)])
             db.predictions.create_index([("experiment_id", 1)])
 
-    def start_experiment(self, name: str, description: str = "") -> int:
+    def start_experiment(self, name: str, description: str = "") -> :
         """Начало нового эксперимента"""
         params = {
             "name": name,
@@ -356,7 +356,7 @@ class AdvancedQuantumTopologicalModel:
             cursor = conn.cursor()
             cursor.execute(
                 """
-            INSERT INTO experiments
+            INSERT  experiments
             (name, description, start_time, status, parameters)
             VALUES (?, ?, ?, ?, ?)
             """,
@@ -372,13 +372,13 @@ class AdvancedQuantumTopologicalModel:
             if self.current_experiment_id is None:
                 self.current_experiment_id = result.inserted_id
 
-        printttt(f"Эксперимент '{name}' начат. ID: {self.current_experiment_id}")
+        (f"Эксперимент '{name}' начат. ID: {self.current_experiment_id}")
         return self.current_experiment_id
 
     def end_experiment(self, status: str = "completed"):
         """Завершение текущего эксперимента"""
         if self.current_experiment_id is None:
-            printttt("Нет активного эксперимента")
+            ("Нет активного эксперимента")
             return
 
         end_time = datetime.now()
@@ -404,7 +404,7 @@ class AdvancedQuantumTopologicalModel:
                 {"_id": self.current_experiment_id}, {"$set": {"end_time": end_time, "status": status}}
             )
 
-        printttt(f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'")
+        (f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'")
         self.current_experiment_id = None
 
     def calculate_binding_energy(
@@ -434,7 +434,7 @@ class AdvancedQuantumTopologicalModel:
 
     def determine_phase(
         self, r: float, theta: float, temperatrue: float, pressure: float, magnetic_field: float
-    ) -> int:
+    ) -> :
         """Определение фазы системы с учетом дополнительных параметров"""
         # Фаза 0: Неопределенное состояние
         # Фаза 1: Стабильная фаза
@@ -498,7 +498,7 @@ class AdvancedQuantumTopologicalModel:
                 cursor = conn.cursor()
                 cursor.execute(
                     """
-                INSERT INTO model_parameters
+                INSERT  model_parameters
                 (experiment_id, theta, min_r, max_r, min_temp, max_temp,
                  min_pressure, max_pressure, min_magnetic_field, max_magnetic_field,
                  timestamp)
@@ -554,7 +554,7 @@ class AdvancedQuantumTopologicalModel:
                             if "sqlite" in self.db_connections:
                                 cursor.execute(
                                     """
-                                INSERT INTO calculation_results
+                                INSERT  calculation_results
                                 (experiment_id, param_id, distance, angle,
                                  temperatrue, pressure, magnetic_field,
                                  energy, phase, timestamp)
@@ -578,7 +578,7 @@ class AdvancedQuantumTopologicalModel:
             data = self.load_data_from_db()
 
         if data.empty:
-            printttt("Нет данных для обучения. Сначала выполните симуляцию")
+            ("Нет данных для обучения. Сначала выполните симуляцию")
             return {}
 
         # Подготовка данных
@@ -607,7 +607,7 @@ class AdvancedQuantumTopologicalModel:
         trained_models = {}
 
         for model_name in self.ml_config["models_to_train"]:
-            printttt(f"\nОбучение модели: {model_name}")
+            (f"\nОбучение модели: {model_name}")
 
             start_time = time.time()
 
@@ -626,7 +626,7 @@ class AdvancedQuantumTopologicalModel:
             elif model_name == "catboost":
                 model = self._train_catboost(X_train, y_train, use_optuna)
             else:
-                printttt(f"Модель {model_name} не поддерживается")
+                (f"Модель {model_name} не поддерживается")
                 continue
 
             train_time = time.time() - start_time
@@ -703,9 +703,9 @@ class AdvancedQuantumTopologicalModel:
             "explained_variance": explained_variance_score(y_test, y_pred),
         }
 
-        printttt(f"Метрики для {model_name}:")
+        (f"Метрики для {model_name}:")
         for metric, value in metrics.items():
-            printttt(f"{metric.upper()}: {value:.4f}")
+            (f"{metric.upper()}: {value:.4f}")
 
         return metrics
 
@@ -722,7 +722,7 @@ class AdvancedQuantumTopologicalModel:
     def _save_ml_model_to_db(self, model_name, model, metrics):
         """Сохранение информации о модели ML в базу данных"""
         if not self.current_experiment_id:
-            printttt("Нет активного эксперимента для сохранения модели")
+            ("Нет активного эксперимента для сохранения модели")
             return
 
         model_data = {
@@ -741,7 +741,7 @@ class AdvancedQuantumTopologicalModel:
             cursor = conn.cursor()
             cursor.execute(
                 """
-            INSERT INTO ml_models
+            INSERT  ml_models
             (experiment_id, model_type, model_params, metrics, featrue_importance, train_time, timestamp)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
@@ -790,7 +790,7 @@ class AdvancedQuantumTopologicalModel:
     ) -> float:
         """Прогнозирование энергии связи с использованием обученной модели"""
         if not self.ml_models:
-            printttt("Модели не обучены. Сначала выполните train_all_models()")
+            ("Модели не обучены. Сначала выполните train_all_models()")
             return None
 
         # Подготовка входных данных
@@ -810,7 +810,7 @@ class AdvancedQuantumTopologicalModel:
             model_name = best_model_name
         else:
             if model_name not in self.ml_models:
-                printttt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
+                (f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
                 return None
             model = self.ml_models[model_name]["model"]
 
@@ -842,7 +842,7 @@ class AdvancedQuantumTopologicalModel:
                 cursor = conn.cursor()
                 cursor.execute(
                     """
-                INSERT INTO predictions
+                INSERT  predictions
                 (experiment_id, model_id, input_params, prediction, actual_value, timestamp)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """,
@@ -872,7 +872,7 @@ class AdvancedQuantumTopologicalModel:
                 """
                 data = pd.read_sql(query, conn)
             except Exception as e:
-                printttt(f"Ошибка загрузки из SQLite: {e}")
+                (f"Ошибка загрузки из SQLite: {e}")
 
         # Если данных нет в SQLite, пробуем MongoDB
         if data.empty and "mongodb" in self.db_connections:
@@ -884,7 +884,7 @@ class AdvancedQuantumTopologicalModel:
                 if not data.empty:
                     data = data[["distance", "angle", "temperatrue", "pressure", "magnetic_field", "energy", "phase"]]
             except Exception as e:
-                printttt(f"Ошибка загрузки из MongoDB: {e}")
+                (f"Ошибка загрузки из MongoDB: {e}")
 
         return data
 
@@ -902,7 +902,7 @@ class AdvancedQuantumTopologicalModel:
 def save_model(self, model_name: str, path: str = None):
     """Сохранение модели на диск"""
     if model_name not in self.ml_models:
-        printttt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
+        (f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
         return
 
     if path is None:
@@ -915,7 +915,7 @@ def save_model(self, model_name: str, path: str = None):
     else:
         joblib.dump(model, f"{path}.joblib")
 
-    printttt(f"Модель {model_name} сохранена в {path}")
+    (f"Модель {model_name} сохранена в {path}")
 
 
 def load_model(self, model_name: str, path: str):
@@ -927,17 +927,17 @@ def load_model(self, model_name: str, path: str):
             model = joblib.load(path)
 
         self.ml_models[model_name] = {"model": model, "metrics": {}}  # Метрики нужно будет пересчитать
-        printttt(f"Модель {model_name} успешно загружена")
+        (f"Модель {model_name} успешно загружена")
         return True
     except Exception as e:
-        printttt(f"Ошибка загрузки модели: {e}")
+        (f"Ошибка загрузки модели: {e}")
         return False
 
 
 def export_all_data(self, format: str = "csv", filename: str = "qt_model_export"):
     """Экспорт всех данных из базы данных"""
     if format not in ["csv", "excel", "json"]:
-        printttt("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'")
+        ("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'")
         return
 
     # Загрузка данных из всех таблиц/коллекций
@@ -981,7 +981,7 @@ def export_all_data(self, format: str = "csv", filename: str = "qt_model_export"
         with open(f"{filename}.json", "w") as f:
             json.dump(export_data, f, indent=4)
 
-    printttt(f"Данные успешно экспортированы в формат {format}")
+    (f"Данные успешно экспортированы в формат {format}")
 
 
 # ===== ТРЕБУЕТ ВОССТАНОВЛЕНИЯ: def optimize_parameters =====
@@ -1006,7 +1006,7 @@ class ModelConstants:
 class QuantumSimulator:
     """Класс для квантового моделирования с использованием Qiskit"""
 
-    def __init__(self, n_qubits: int = 4):
+    def __init__(self, n_qubits:  = 4):
         self.n_qubits = n_qubits
         self.backend = ModelConstants.QUANTUM_BACKEND
         self.quantum_instance = QuantumInstance(self.backend, shots=ModelConstants.QUANTUM_SHOTS)
@@ -1075,7 +1075,7 @@ class DistributedComputing:
         self.dask_client = None
         self.ray_initialized = False
 
-    def init_dask_cluster(self, n_workers: int = 4) -> Client:
+    def init_dask_cluster(self, n_workers:  = 4) -> Client:
         """Инициализация Dask кластера"""
         cluster = LocalCluster(n_workers=n_workers, threads_per_worker=1)
         self.dask_client = Client(cluster)
@@ -1150,7 +1150,7 @@ class RESTAPI:
             data = request.get_json()
             theta = float(data["theta"])
             phi = float(data["phi"])
-            n = int(data["n"])
+            n = (data["n"])
 
             prediction = self.model.predict_energy(theta, phi, n)
             ENERGY_PREDICTION_GAUGE.set(prediction)
@@ -1167,7 +1167,7 @@ class RESTAPI:
                 }
             )
 
-    def run(self, host: str = "0.0.0.0", port: int = 5000) -> None:
+    def run(self, host: str = "0.0.0.0", port:  = 5000) -> None:
         """Запуск API сервера"""
         self.app.run(host=host, port=port)
 
@@ -1190,7 +1190,7 @@ class HybridMLModel:
         cursor = self.db_conn.cursor()
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS quantum_simulations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             timestamp DATETIME,
             parameters TEXT,
             results TEXT,
@@ -1323,7 +1323,7 @@ class HybridMLModel:
             cursor = self.db_conn.cursor()
             cursor.execute(
                 """
-            INSERT INTO quantum_simulations
+            INSERT  quantum_simulations
             (timestamp, parameters, results, metrics, quantum_circuit)
             VALUES (?, ?, ?, ?, ?)
             """,
@@ -1355,8 +1355,8 @@ class HybridMLModel:
 
         # Оптимизация гиперпараметров с Optuna
         def objective(trial):
-            hidden1 = trial.suggest_int("hidden1", 32, 256)
-            hidden2 = trial.suggest_int("hidden2", 32, 256)
+            hidden1 = trial.("hidden1", 32, 256)
+            hidden2 = trial.("hidden2", 32, 256)
             lr = trial.suggest_float("lr", 1e-5, 1e-2, log=True)
             batch_size = trial.suggest_categorical("batch_size", [16, 32, 64])
 
@@ -1409,7 +1409,7 @@ class HybridMLModel:
         logger.info("Hybrid training completed")
 
     @MODEL_PREDICTION_TIME.time()
-    def predict_energy(self, theta: float, phi: float, n: int) -> float:
+    def predict_energy(self, theta: float, phi: float, n: ) -> float:
         """Прогнозирование энергии с использованием ансамбля моделей"""
         featrues = np.array([[theta, phi, n, 1, n, *self.sph2cart(theta, phi)]])
 
@@ -1444,13 +1444,13 @@ class HybridMLModel:
         z = r * np.cos(theta_rad)
         return x, y, z
 
-    def calculate_energy_level(self, theta: float, phi: float, n: int) -> float:
+    def calculate_energy_level(self, theta: float, phi: float, n: ) -> float:
         """Расчет энергетического уровня"""
         theta_crit = 6  # Критический угол 6°
         term = (n**2 / (8 * np.pi**2)) * (theta_crit / 360) ** 2 * np.sqrt(1 / ModelConstants.ALPHA_INV)
         return term * 13.6  # 13.6 эВ - энергия ионизации водорода
 
-    def potential_function(self, theta: float, lambda_val: int) -> float:
+    def potential_function(self, theta: float, lambda_val: ) -> float:
         """Анизотропный потенциал системы"""
         theta_rad = np.deg2rad(theta)
         term1 = -31 * np.cos(6 * theta_rad)

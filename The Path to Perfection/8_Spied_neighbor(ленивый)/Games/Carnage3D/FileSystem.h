@@ -11,7 +11,7 @@ public:
     std::vector<std::string> mSearchPlaces;
 
 public:
-    // Setup filesystem internal resources
+    // Setup filesystem  resources
     bool Initialize();
 
     // Free allocated resources

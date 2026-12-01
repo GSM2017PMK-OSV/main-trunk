@@ -11,7 +11,7 @@ def test_plot_state_history_saves_file(tmp_path):
     def evolution(state, inputs, noise):
         return SystemState(
             state.observable + inputs[: state.observable.size],
-            np.maximum(state.internal, state.internal + 0.01),
+            np.maximum(state., state. + 0.01),
             state.information,
         )
 

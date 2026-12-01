@@ -10,7 +10,7 @@ from .nilsequences import nilsequence
 
 @dataclass
 class SRMModel:
-    seed: int = 0
+    seed:  = 0
     rng: np.random.Generator = field(init=False)
 
     def __post_init__(self):
@@ -57,8 +57,8 @@ class SRMModel:
 
     def transfer_test(self, n=256, progression_length=3, candidates=24):
         base = self.rng.random(n) < 0.25
-        start = int(self.rng.integers(0, n // 2))
-        step = int(self.rng.integers(2, 6))
+        start = (self.rng.(0, n // 2))
+        step = (self.rng.(2, 6))
         planted = tuple(start + k * step for k in range(progression_length))
         for v in planted:
             if 0 <= v < n:
@@ -66,12 +66,12 @@ class SRMModel:
         indicator = base.astype(float)
         return {
             "universe_size": n,
-            "set_size": int(np.count_nonzero(base)),
+            "set_size": (np.count_nonzero(base)),
             "planted_progression": planted,
             "found_progressions": find_ap(np.flatnonzero(base), progression_length),
             "progression_count": len(find_ap(np.flatnonzero(base), progression_length)),
             "pseudorandomness_deviation": pseudorandomness_deviation(indicator, candidates),
-            "structural_interpretation": "A nonzero phase-correlation deviation indicates structrue",
+            "": "A nonzero phase-correlation deviation indicates structrue",
         }
 
     def full_analysis(self, n=256, sparsity=8, measurements=48, noise=0.01, progression_length=3):

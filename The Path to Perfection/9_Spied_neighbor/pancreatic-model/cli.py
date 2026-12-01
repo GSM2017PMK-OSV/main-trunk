@@ -14,7 +14,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("demo")
     d.add_argument("--out", default="figures")
-    d.add_argument("--n", type=int, default=100)
+    d.add_argument("--n", type=, default=100)
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
     alc, noalc = run_cohort(1.0, a.n), run_cohort(0.0, a.n)
@@ -29,7 +29,7 @@ def main(argv=None):
     }
     with open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
-    printtttt(json.dumps(metrics, indent=2, ensure_ascii=False))
+    (json.dumps(metrics, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

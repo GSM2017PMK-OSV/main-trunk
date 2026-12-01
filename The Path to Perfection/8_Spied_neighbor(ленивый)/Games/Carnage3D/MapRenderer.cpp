@@ -125,9 +125,9 @@ void MapRenderer::DrawCityMesh(RenderView* renderview)
 void MapRenderer::BuildMapMesh()
 {
     MapMeshData blocksMesh;
-    for (int batchy = 0; batchy < BlocksBatchesPerSide; ++batchy)
+    for ( batchy = 0; batchy < BlocksBatchesPerSide; ++batchy)
     {
-        for (int batchx = 0; batchx < BlocksBatchesPerSide; ++batchx)
+        for ( batchx = 0; batchx < BlocksBatchesPerSide; ++batchx)
         {
             Rect2D mapArea {
                 batchx * BlocksBatchDims - ExtraBlocksPerSide,
@@ -135,8 +135,8 @@ void MapRenderer::BuildMapMesh()
                 BlocksBatchDims,
                 BlocksBatchDims };
 
-            unsigned int prevVerticesCount = blocksMesh.mBlocksVertices.size();
-            unsigned int prevIndicesCount = blocksMesh.mBlocksIndices.size();
+            unsigned  prevVerticesCount = blocksMesh.mBlocksVertices.size();
+            unsigned  prevIndicesCount = blocksMesh.mBlocksIndices.size();
 
             MapBlocksChunk& currChunk = mMapBlocksChunks[batchy * BlocksBatchesPerSide + batchx];
             currChunk.mBounds.mMin = glm::vec3 { mapArea.x * MAP_BLOCK_LENGTH, 0, mapArea.y * MAP_BLOCK_LENGTH };
@@ -156,8 +156,8 @@ void MapRenderer::BuildMapMesh()
     }
 
     // upload map geometry to video memory
-    int totalVertexDataBytes = blocksMesh.mBlocksVertices.size() * Sizeof_CityVertex3D;
-    int totalIndexDataBytes = blocksMesh.mBlocksIndices.size() * Sizeof_DrawIndex;
+     totalVertexDataBytes = blocksMesh.mBlocksVertices.size() * Sizeof_CityVertex3D;
+     totalIndexDataBytes = blocksMesh.mBlocksIndices.size() * Sizeof_DrawIndex;
 
     // upload vertex data
     mCityMeshBufferV->Setup(eBufferUsage_Static, totalVertexDataBytes, nullptr);

@@ -60,6 +60,6 @@ class PainParams:
     tau_pain_h: float = 2.0
     drive_tau_h: float = 96.0
     threshold: float = 4.0
-    min_interval_h: int = 6
-    max_doses_day: int = 4
-    max_days: int = 5
+    :  = 6
+    max_doses_day:  = 4
+    max_days:  = 5

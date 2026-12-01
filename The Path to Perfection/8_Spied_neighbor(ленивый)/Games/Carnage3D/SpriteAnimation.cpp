@@ -195,7 +195,7 @@ void SpriteAnimation::NextFrame(bool moveForward)
     }
 }
 
-int SpriteAnimation::GetCurrentFrame() const
+ SpriteAnimation::GetCurrentFrame() const
 {
     if (mAnimData.mFramesCount > 0)
     {

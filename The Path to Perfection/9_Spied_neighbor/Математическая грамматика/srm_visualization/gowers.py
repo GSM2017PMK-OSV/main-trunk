@@ -5,7 +5,7 @@ def gowers_u2(f):
     f = np.asarray(f, dtype=complex)
     n = len(f)
     if n < 4:
-        raise ValueError("need at least 4 points")
+        raise ValueError("need at least 4 ")
     total = 0.0
     for h in range(n):
         total += float(

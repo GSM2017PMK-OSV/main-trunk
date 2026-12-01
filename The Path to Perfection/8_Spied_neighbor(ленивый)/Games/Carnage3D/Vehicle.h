@@ -19,7 +19,7 @@ public:
     bool mDead;
 
     float mDrawHeight;
-    int mRemapIndex;
+     mRemapIndex;
 
     CarStyle* mCarStyle; // cannot be null
     std::vector<Pedestrian*> mPassengers;
@@ -36,7 +36,7 @@ public:
     void DrawFrame(SpriteBatch& spriteBatch);
     void DrawDebug();
 
-    // adds passenger into the car
+    // adds passenger  the car
     // @param pedestrian: Pedestrian, cannot be null
     // @param carSeat: Target seat, does not do check if seat is already occupied, cannot be 'any'
     void PutPassenger(Pedestrian* pedestrian, eCarSeat carSeat);
@@ -49,14 +49,14 @@ public:
     Pedestrian* GetFirstPassenger(eCarSeat carSeat) const;
 
     // doors animations
-    void OpenDoor(int doorIndex);
-    void CloseDoor(int doorIndex);
+    void OpenDoor( doorIndex);
+    void CloseDoor( doorIndex);
 
-    bool HasDoorAnimation(int doorIndex) const;
-    bool IsDoorOpened(int doorIndex) const;
-    bool IsDoorClosed(int doorIndex) const;
-    bool IsDoorOpening(int doorIndex) const;
-    bool IsDoorClosing(int doorIndex) const;
+    bool HasDoorAnimation( doorIndex) const;
+    bool IsDoorOpened( doorIndex) const;
+    bool IsDoorClosed( doorIndex) const;
+    bool IsDoorOpening( doorIndex) const;
+    bool IsDoorClosing( doorIndex) const;
 
     // emergency lights animation
     bool HasEmergencyLightsAnimation() const;
@@ -65,13 +65,13 @@ public:
 
     // get door index for specific seat
     // @param carSeat: Seat identifier, 'any' treated as driver
-    int GetDoorIndexForSeat(eCarSeat carSeat) const;
+     GetDoorIndexForSeat(eCarSeat carSeat) const;
 
     // get position of specific door in local or world coords
     // local coords is relative to car center
     // @param doorIndex: Door
-    bool GetDoorPosLocal(int doorIndex, glm::vec2& out) const;
-    bool GetDoorPos(int doorIndex, glm::vec2& out) const;
+    bool GetDoorPosLocal( doorIndex, glm::vec2& out) const;
+    bool GetDoorPos( doorIndex, glm::vec2& out) const;
 
     // get position of specific seat in local or world coords
     // local coords is relative to car center
@@ -94,9 +94,9 @@ private:
     SpriteAnimation mEmergLightsAnim;
     SpriteDeltaBits mDamageDeltaBits;
 
-    int mChassisSpriteIndex = 0;
+     mChassisSpriteIndex = 0;
 
-    // internal stuff that can be touched only by CarsManager
-    cxx::intrusive_node<Vehicle> mActiveCarsNode;
-    cxx::intrusive_node<Vehicle> mDeleteCarsNode;
+    //  stuff that can be touched only by CarsManager
+    cxx::<Vehicle> mActiveCarsNode;
+    cxx::<Vehicle> mDeleteCarsNode;
 };

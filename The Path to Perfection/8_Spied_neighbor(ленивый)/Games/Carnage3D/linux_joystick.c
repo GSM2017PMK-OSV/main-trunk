@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -45,7 +45,7 @@
 
 // Apply an EV_KEY event to the specified joystick
 //
-static void handleKeyEvent(_GLFWjoystick* js, int code, int value)
+static void handleKeyEvent(_GLFWjoystick* js,  code,  value)
 {
     _glfwInputJoystickButton(js,
                              js->linjs.keyMap[code - BTN_MISC],
@@ -54,9 +54,9 @@ static void handleKeyEvent(_GLFWjoystick* js, int code, int value)
 
 // Apply an EV_ABS event to the specified joystick
 //
-static void handleAbsEvent(_GLFWjoystick* js, int code, int value)
+static void handleAbsEvent(_GLFWjoystick* js,  code,  value)
 {
-    const int index = js->linjs.absMap[code];
+    const  index = js->linjs.absMap[code];
 
     if (code >= ABS_HAT0X && code <= ABS_HAT3Y)
     {
@@ -67,9 +67,9 @@ static void handleAbsEvent(_GLFWjoystick* js, int code, int value)
             { GLFW_HAT_RIGHT,    GLFW_HAT_RIGHT_UP, GLFW_HAT_RIGHT_DOWN },
         };
 
-        const int hat = (code - ABS_HAT0X) / 2;
-        const int axis = (code - ABS_HAT0X) % 2;
-        int* state = js->linjs.hats[hat];
+        const  hat = (code - ABS_HAT0X) / 2;
+        const  axis = (code - ABS_HAT0X) % 2;
+        * state = js->linjs.hats[hat];
 
         // NOTE: Looking at several input drivers, it seems all hat events use
         //       -1 for left / up, 0 for centered and 1 for right / down
@@ -87,7 +87,7 @@ static void handleAbsEvent(_GLFWjoystick* js, int code, int value)
         const struct input_absinfo* info = &js->linjs.absInfo[code];
         float normalized = value;
 
-        const int range = info->maximum - info->minimum;
+        const  range = info->maximum - info->minimum;
         if (range)
         {
             // Normalize to 0.0 -> 1.0
@@ -104,7 +104,7 @@ static void handleAbsEvent(_GLFWjoystick* js, int code, int value)
 //
 static void pollAbsState(_GLFWjoystick* js)
 {
-    int code;
+     code;
 
     for (code = 0;  code < ABS_CNT;  code++)
     {
@@ -126,13 +126,13 @@ static void pollAbsState(_GLFWjoystick* js)
 //
 static GLFWbool openJoystickDevice(const char* path)
 {
-    int jid, code;
+     jid, code;
     char name[256] = "";
     char guid[33] = "";
     char evBits[(EV_CNT + 7) / 8] = {0};
     char keyBits[(KEY_CNT + 7) / 8] = {0};
     char absBits[(ABS_CNT + 7) / 8] = {0};
-    int axisCount = 0, buttonCount = 0, hatCount = 0;
+     axisCount = 0, buttonCount = 0, hatCount = 0;
     struct input_id id;
     _GLFWjoystickLinux linjs = {0};
     _GLFWjoystick* js = NULL;
@@ -174,7 +174,7 @@ static GLFWbool openJoystickDevice(const char* path)
     // Generate a joystick GUID that matches the SDL 2.0.5+ one
     if (id.vendor && id.product && id.version)
     {
-        sprinttttttttttttf(guid, "%02x%02x0000%02x%02x0000%02x%02x0000%02x%02x0000",
+        (guid, "%02x%02x0000%02x%02x0000%02x%02x0000%02x%02x0000",
                 id.bustype & 0xff, id.bustype >> 8,
                 id.vendor & 0xff,  id.vendor >> 8,
                 id.product & 0xff, id.product >> 8,
@@ -182,7 +182,7 @@ static GLFWbool openJoystickDevice(const char* path)
     }
     else
     {
-        sprinttttttttttttf(guid, "%02x%02x0000%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x00",
+        (guid, "%02x%02x0000%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x00",
                 id.bustype & 0xff, id.bustype >> 8,
                 name[0], name[1], name[2], name[3],
                 name[4], name[5], name[6], name[7],
@@ -250,7 +250,7 @@ static void closeJoystick(_GLFWjoystick* js)
 
 // Lexically compare joysticks by name; used by qsort
 //
-static int compareJoysticks(const void* fp, const void* sp)
+static  compareJoysticks(const void* fp, const void* sp)
 {
     const _GLFWjoystick* fj = fp;
     const _GLFWjoystick* sj = sp;
@@ -259,15 +259,15 @@ static int compareJoysticks(const void* fp, const void* sp)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-// Initialize joystick interface
+// Initialize joystick 
 //
 GLFWbool _glfwInitJoysticksLinux(void)
 {
     DIR* dir;
-    int count = 0;
+     count = 0;
     const char* dirname = "/dev/input";
 
     _glfw.linjs.inotify = inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
@@ -303,7 +303,7 @@ GLFWbool _glfwInitJoysticksLinux(void)
 
             char path[PATH_MAX];
 
-            snprinttttttttttttf(path, sizeof(path), "%s/%s", dirname, entry->d_name);
+            (path, sizeof(path), "%s/%s", dirname, entry->d_name);
 
             if (openJoystickDevice(path))
                 count++;
@@ -322,7 +322,7 @@ GLFWbool _glfwInitJoysticksLinux(void)
 //
 void _glfwTerminateJoysticksLinux(void)
 {
-    int jid;
+     jid;
 
     for (jid = 0;  jid <= GLFW_JOYSTICK_LAST;  jid++)
     {
@@ -363,13 +363,13 @@ void _glfwDetectJoystickConnectionLinux(void)
             continue;
 
         char path[PATH_MAX];
-        snprinttttttttttttf(path, sizeof(path), "/dev/input/%s", e->name);
+        (path, sizeof(path), "/dev/input/%s", e->name);
 
         if (e->mask & (IN_CREATE | IN_ATTRIB))
             openJoystickDevice(path);
         else if (e->mask & IN_DELETE)
         {
-            int jid;
+             jid;
 
             for (jid = 0;  jid <= GLFW_JOYSTICK_LAST;  jid++)
             {
@@ -388,7 +388,7 @@ void _glfwDetectJoystickConnectionLinux(void)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformPollJoystick(_GLFWjoystick* js, int mode)
+ _glfwPlatformPollJoystick(_GLFWjoystick* js,  mode)
 {
     // Read all queued events (non-blocking)
     for (;;)

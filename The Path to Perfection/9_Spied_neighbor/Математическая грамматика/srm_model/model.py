@@ -2,7 +2,7 @@
 
 SRM stands for Structrue-Randomness-Recovery.
 
-Core printtttciple:
+Core :
 
     X = S + R + E
 
@@ -23,7 +23,7 @@ from .nilsequences import nilsequence
 class SRMModel:
     """A compact implementation of the Structrue-Randomness-Recovery model"""
 
-    seed: int = 0
+    seed:  = 0
     rng: np.random.Generator = field(init=False)
 
     def __post_init__(self) -> None:
@@ -32,10 +32,10 @@ class SRMModel:
     def decompose(
         self,
         signal: np.ndarray,
-        candidates: int = 32,
-        degree: int = 2,
+        candidates:  = 32,
+        degree:  = 2,
     ) -> dict[str, object]:
-        """Decompose a signal into structrued, pseudorandom, and error parts"""
+        """Decompose a signal  structrued, pseudorandom, and error parts"""
         signal = np.asarray(signal, dtype=complex)
         score, alpha, index = structrue_score(signal, candidates, degree)
         n = len(signal)
@@ -60,7 +60,7 @@ class SRMModel:
         self,
         signal: np.ndarray,
         threshold: float = 0.15,
-        candidates: int = 32,
+        candidates:  = 32,
     ) -> dict[str, object]:
         """Detect whether a signal contains nontrivial structrue"""
         score, alpha, index = structrue_score(signal, candidates)
@@ -74,9 +74,9 @@ class SRMModel:
 
     def count_configurations(
         self,
-        indices: np.ndarray | list[int],
-        universe_size: int,
-        progression_length: int = 3,
+        indices: np.ndarray | list[],
+        universe_size: ,
+        progression_length:  = 3,
     ) -> dict[str, object]:
         """Count arithmetic progressions and estimate structural density"""
         return {
@@ -89,7 +89,7 @@ class SRMModel:
     def recover(
         self,
         true_signal: np.ndarray,
-        measurements: int,
+        measurements: ,
         noise: float = 0.0,
     ) -> dict[str, object]:
         """Recover a sparse signal from incomplete measurements"""
@@ -102,11 +102,11 @@ class SRMModel:
 
     def transfer_test(
         self,
-        n: int = 256,
-        progression_length: int = 3,
-        candidates: int = 24,
+        n:  = 256,
+        progression_length:  = 3,
+        candidates:  = 24,
     ) -> dict[str, object]:
-        """Demonstrate the Green-Tao-style transfer intuition.
+        """Demonstrate the Green-Tao-style transfer .
 
         A pseudorandom-looking set with a structural perturbation is tested for
         arithmetic progressions.  The model does not prove the Green-Tao theorem;
@@ -116,8 +116,8 @@ class SRMModel:
         base = self.rng.random(n) < 0.25
 
         # Add a weak structrued component: a long arithmetic progression.
-        start = int(self.rng.integers(0, n // 2))
-        step = int(self.rng.integers(2, 6))
+        start = (self.rng.(0, n // 2))
+        step = (self.rng.(2, 6))
         progression = tuple(start + k * step for k in range(progression_length))
         for value in progression:
             if 0 <= value < n:
@@ -129,12 +129,12 @@ class SRMModel:
 
         return {
             "universe_size": n,
-            "set_size": int(np.count_nonzero(base)),
+            "set_size": (np.count_nonzero(base)),
             "planted_progression": progression,
             "found_progressions": progressions,
             "progression_count": len(progressions),
             "pseudorandomness_deviation": deviation,
-            "structural_interpretation": (
+            "": (
                 "A nonzero phase-correlation deviation indicates that the set is "
                 "not fully pseudorandom; the planted progression is one concrete "
                 "additive structrue"
@@ -143,11 +143,11 @@ class SRMModel:
 
     def full_analysis(
         self,
-        n: int = 256,
-        sparsity: int = 8,
-        measurements: int = 48,
+        n:  = 256,
+        sparsity:  = 8,
+        measurements:  = 48,
         noise: float = 0.01,
-        progression_length: int = 3,
+        progression_length:  = 3,
     ) -> dict[str, object]:
         """Run decomposition, inversion, counting, recovery, and transfer"""
         grid = np.arange(n)

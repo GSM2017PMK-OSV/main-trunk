@@ -8,10 +8,10 @@ from .core import Modify, forecast
 @dataclass
 class ProtectionConfig:
     eps: float = 0.3
-    horizon: int = 3
+    horizon:  = 3
     discount: float = 0.9
     noise: float = 0.05
-    n: int = 200
+    n:  = 200
 
 
 def futrue_harm(s, a, delta, C, cfg, rng=None):

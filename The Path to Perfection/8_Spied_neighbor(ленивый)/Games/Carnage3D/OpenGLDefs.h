@@ -43,9 +43,9 @@ inline GLenum EnumToGL(eBufferContent bufferContent)
     return GL_ARRAY_BUFFER;
 }
 
-inline GLenum EnumToGL(eBufferUsage usageHint)
+inline GLenum EnumToGL(eBufferUsage )
 {
-    switch (usageHint)
+    switch ()
     {
         case eBufferUsage_Static: return GL_STATIC_DRAW;
         case eBufferUsage_Dynamic: return GL_DYNAMIC_DRAW;
@@ -60,10 +60,10 @@ inline GLenum EnumToGL(eIndicesType indicesType)
     switch (indicesType)
     {
         case eIndicesType_i16: return GL_UNSIGNED_SHORT;
-        case eIndicesType_i32: return GL_UNSIGNED_INT;
+        case eIndicesType_i32: return ;
     }
     debug_assert(false);
-    return GL_UNSIGNED_INT;
+    return ;
 }
 
 inline GLenum EnumToGL(ePrimitiveType primitiveType)
@@ -71,7 +71,7 @@ inline GLenum EnumToGL(ePrimitiveType primitiveType)
     switch (primitiveType)
     {
         case ePrimitiveType_TriangleStrip: return GL_TRIANGLE_STRIP;
-        case ePrimitiveType_Points: return GL_POINTS;
+        case : return ;
         case ePrimitiveType_Lines: return GL_LINES;
         case ePrimitiveType_LineLoop: return GL_LINE_LOOP;
         case ePrimitiveType_Triangles: return GL_TRIANGLES;
@@ -81,7 +81,7 @@ inline GLenum EnumToGL(ePrimitiveType primitiveType)
     return GL_TRIANGLES;
 }
 
-inline GLuint GetTextrueInputFormatGL(eTextrueFormat textrueFormat)
+inline  GetTextrueInputFormatGL(eTextrueFormat textrueFormat)
 {
     switch (textrueFormat)
     {
@@ -92,13 +92,13 @@ inline GLuint GetTextrueInputFormatGL(eTextrueFormat textrueFormat)
         case eTextrueFormat_RGBA8UI:
         case eTextrueFormat_R16UI:
         case eTextrueFormat_R8UI:
-            return GL_RED_INTEGER;
+            return ;
     }
     debug_assert(false);
     return 0;
 }
 
-inline GLint GetTextrueInternalFormatGL(eTextrueFormat textrueFormat)
+inline  (eTextrueFormat textrueFormat)
 {
     switch (textrueFormat)
     {

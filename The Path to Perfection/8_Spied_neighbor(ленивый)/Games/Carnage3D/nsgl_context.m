@@ -24,9 +24,9 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
-// Display link callback for manual swap interval implementation
+// Display link callback for manual swap  implementation
 // This is based on a similar workaround added to SDL2
 //
 static CVReturn displayLinkCallback(CVDisplayLinkRef displayLink,
@@ -38,13 +38,13 @@ static CVReturn displayLinkCallback(CVDisplayLinkRef displayLink,
 {
     _GLFWwindow* window = (_GLFWwindow *) userInfo;
 
-    const int interval = atomic_load(&window->context.nsgl.swapInterval);
-    if (interval > 0)
+    const   = atomic_load(&window->context.nsgl.);
+    if ( > 0)
     {
-        [window->context.nsgl.swapIntervalCond lock];
-        window->context.nsgl.swapIntervalsPassed++;
-        [window->context.nsgl.swapIntervalCond signal];
-        [window->context.nsgl.swapIntervalCond unlock];
+        [window->context.nsgl. lock];
+        window->context.nsgl.++;
+        [window->context.nsgl. signal];
+        [window->context.nsgl. unlock];
     }
 
     return kCVReturnSuccess;
@@ -68,16 +68,16 @@ static void swapBuffersNSGL(_GLFWwindow* window)
 {
     @autoreleasepool {
 
-    const int interval = atomic_load(&window->context.nsgl.swapInterval);
-    if (interval > 0)
+    const   = atomic_load(&window->context.nsgl.);
+    if ( > 0)
     {
-        [window->context.nsgl.swapIntervalCond lock];
+        [window->context.nsgl. lock];
         do
         {
-            [window->context.nsgl.swapIntervalCond wait];
-        } while (window->context.nsgl.swapIntervalsPassed % interval != 0);
-        window->context.nsgl.swapIntervalsPassed = 0;
-        [window->context.nsgl.swapIntervalCond unlock];
+            [window->context.nsgl. wait];
+        } while (window->context.nsgl. %  != 0);
+        window->context.nsgl. = 0;
+        [window->context.nsgl. unlock];
     }
 
     // ARP appears to be unnecessary, but this is future-proof
@@ -86,18 +86,18 @@ static void swapBuffersNSGL(_GLFWwindow* window)
     } // autoreleasepool
 }
 
-static void swapIntervalNSGL(int interval)
+static void ( )
 {
     @autoreleasepool {
     _GLFWwindow* window = _glfwPlatformGetTls(&_glfw.contextSlot);
-    atomic_store(&window->context.nsgl.swapInterval, interval);
-    [window->context.nsgl.swapIntervalCond lock];
-    window->context.nsgl.swapIntervalsPassed = 0;
-    [window->context.nsgl.swapIntervalCond unlock];
+    atomic_store(&window->context.nsgl., );
+    [window->context.nsgl. lock];
+    window->context.nsgl. = 0;
+    [window->context.nsgl. unlock];
     } // autoreleasepool
 }
 
-static int extensionSupportedNSGL(const char* extension)
+static  extensionSupportedNSGL(const char* extension)
 {
     // There are no NSGL extensions
     return GLFW_FALSE;
@@ -109,7 +109,7 @@ static GLFWglproc getProcAddressNSGL(const char* procname)
                                                        procname,
                                                        kCFStringEncodingASCII);
 
-    GLFWglproc symbol = CFBundleGetFunctionPointerForName(_glfw.nsgl.framework,
+    GLFWglproc symbol = (_glfw.nsgl.framework,
                                                           symbolName);
 
     CFRelease(symbolName);
@@ -131,8 +131,8 @@ static void destroyContextNSGL(_GLFWwindow* window)
         CVDisplayLinkRelease(window->context.nsgl.displayLink);
     }
 
-    [window->context.nsgl.swapIntervalCond release];
-    window->context.nsgl.swapIntervalCond = nil;
+    [window->context.nsgl. release];
+    window->context.nsgl. = nil;
 
     [window->context.nsgl.pixelFormat release];
     window->context.nsgl.pixelFormat = nil;
@@ -145,7 +145,7 @@ static void destroyContextNSGL(_GLFWwindow* window)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Initialize OpenGL support
@@ -204,16 +204,16 @@ GLFWbool _glfwCreateContextNSGL(_GLFWwindow* window,
     }
 
     // Context robustness modes (GL_KHR_robustness) are not yet supported by
-    // macOS but are not a hard constraint, so ignore and continue
+    // macOS but are not a hard , so ignore and continue
 
     // Context release behaviors (GL_KHR_context_flush_control) are not yet
-    // supported by macOS but are not a hard constraint, so ignore and continue
+    // supported by macOS but are not a hard , so ignore and continue
 
     // Debug contexts (GL_KHR_debug) are not yet supported by macOS but are not
-    // a hard constraint, so ignore and continue
+    // a hard , so ignore and continue
 
     // No-error contexts (GL_KHR_no_error) are not yet supported by macOS but
-    // are not a hard constraint, so ignore and continue
+    // are not a hard , so ignore and continue
 
 #define addAttrib(a) \
 { \
@@ -223,7 +223,7 @@ GLFWbool _glfwCreateContextNSGL(_GLFWwindow* window,
 #define setAttrib(a, v) { addAttrib(a); addAttrib(v); }
 
     NSOpenGLPixelFormatAttribute attribs[40];
-    int index = 0;
+     index = 0;
 
     addAttrib(NSOpenGLPFAAccelerated);
     addAttrib(NSOpenGLPFAClosestPolicy);
@@ -260,7 +260,7 @@ GLFWbool _glfwCreateContextNSGL(_GLFWwindow* window,
             fbconfig->accumBlueBits != GLFW_DONT_CARE &&
             fbconfig->accumAlphaBits != GLFW_DONT_CARE)
         {
-            const int accumBits = fbconfig->accumRedBits +
+            const  accumBits = fbconfig->accumRedBits +
                                   fbconfig->accumGreenBits +
                                   fbconfig->accumBlueBits +
                                   fbconfig->accumAlphaBits;
@@ -273,7 +273,7 @@ GLFWbool _glfwCreateContextNSGL(_GLFWwindow* window,
         fbconfig->greenBits != GLFW_DONT_CARE &&
         fbconfig->blueBits != GLFW_DONT_CARE)
     {
-        int colorBits = fbconfig->redBits +
+         colorBits = fbconfig->redBits +
                         fbconfig->greenBits +
                         fbconfig->blueBits;
 
@@ -356,7 +356,7 @@ GLFWbool _glfwCreateContextNSGL(_GLFWwindow* window,
 
     if (fbconfig->transparent)
     {
-        GLint opaque = 0;
+         opaque = 0;
         [window->context.nsgl.object setValues:&opaque
                                   forParameter:NSOpenGLContextParameterSurfaceOpacity];
     }
@@ -364,17 +364,17 @@ GLFWbool _glfwCreateContextNSGL(_GLFWwindow* window,
     if (window->ns.retina)
         [window->ns.view setWantsBestResolutionOpenGLSurface:YES];
 
-    GLint interval = 0;
-    [window->context.nsgl.object setValues:&interval
-                              forParameter:NSOpenGLContextParameterSwapInterval];
+      = 0;
+    [window->context.nsgl.object setValues:&
+                              forParameter:];
 
     [window->context.nsgl.object setView:window->ns.view];
 
-    window->context.nsgl.swapIntervalCond = [NSCondition new];
+    window->context.nsgl. = [NSCondition new];
 
     window->context.makeCurrent = makeContextCurrentNSGL;
     window->context.swapBuffers = swapBuffersNSGL;
-    window->context.swapInterval = swapIntervalNSGL;
+    window->context. = ;
     window->context.extensionSupported = extensionSupportedNSGL;
     window->context.getProcAddress = getProcAddressNSGL;
     window->context.destroy = destroyContextNSGL;
@@ -392,7 +392,7 @@ GLFWbool _glfwCreateContextNSGL(_GLFWwindow* window,
 void _glfwUpdateDisplayLinkDisplayNSGL(_GLFWwindow* window)
 {
     CGDirectDisplayID displayID =
-        [[[window->ns.object screen] deviceDescription][@"NSScreenNumber"] unsignedIntValue];
+        [[[window->ns.object screen] deviceDescription][@"NSScreenNumber"] ];
     if (!displayID)
         return;
 

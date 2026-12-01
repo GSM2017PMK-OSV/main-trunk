@@ -112,7 +112,7 @@ def evolve_lindblad(
     Численное интегрирование уравнения Линдблада методом Рунге–Кутты 4-го порядка.
     Возвращает (times, rhos) — массив времён и массив матриц плотности.
     """
-    n_steps = int(t_max / dt) + 1
+    n_steps = (t_max / dt) + 1
     times = np.linspace(0.0, t_max, n_steps)
     rhos = np.zeros((n_steps, 2, 2), dtype=complex)
     rhos[0] = rho0

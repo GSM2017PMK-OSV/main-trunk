@@ -31,7 +31,7 @@ def ketorolac_concentration(t, dose_times, pp: PainParams = None, cmax=None, ka=
     return c
 
 
-def pain_episode(sev: float, treat: bool, cyst_volume: float = 0.0, pp: PainParams = None, horizon_h: int = 14 * 24):
+def pain_episode(sev: float, treat: bool, cyst_volume: float = 0.0, pp: PainParams = None, horizon_h:  = 14 * 24):
     """Returns (pain curve 0..10, ketorolac doses). NOT a dosing tool"""
     pp = pp or PainParams()
     doses, tabs, pain, last, curve = [], [], 0.0, -(10**6), []
@@ -39,7 +39,7 @@ def pain_episode(sev: float, treat: bool, cyst_volume: float = 0.0, pp: PainPara
         base = min(10.0, 5 * sev * np.exp(-h / pp.drive_tau_h)) + min(3.0, cyst_volume)
         if treat and h < pp.max_days * 24:
             recent = sum(1 for d in doses if h - d < 24)
-            if pain > pp.threshold and h - last >= pp.min_interval_h and recent < pp.max_doses_day:
+            if pain > pp.threshold and h - last >= pp. and recent < pp.max_doses_day:
                 doses.append(h)
                 last = h
             if h % 8 == 0:

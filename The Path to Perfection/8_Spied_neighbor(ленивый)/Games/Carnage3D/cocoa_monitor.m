@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <stdlib.h>
 #include <limits.h>
@@ -66,9 +66,9 @@ static char* getDisplayName(CGDirectDisplayID displayID)
             continue;
         }
 
-        unsigned int vendorID, productID;
-        CFNumberGetValue(vendorIDRef, kCFNumberIntType, &vendorID);
-        CFNumberGetValue(productIDRef, kCFNumberIntType, &productID);
+        unsigned  vendorID, productID;
+        CFNumberGetValue(vendorIDRef, , &vendorID);
+        CFNumberGetValue(productIDRef, , &productID);
 
         if (CGDisplayVendorNumber(displayID) == vendorID &&
             CGDisplayModelNumber(displayID) == productID)
@@ -116,11 +116,11 @@ static char* getDisplayName(CGDirectDisplayID displayID)
 //
 static GLFWbool modeIsGood(CGDisplayModeRef mode)
 {
-    uint32_t flags = CGDisplayModeGetIOFlags(mode);
+     flags = CGDisplayModeGetIOFlags(mode);
 
     if (!(flags & kDisplayModeValidFlag) || !(flags & kDisplayModeSafeFlag))
         return GLFW_FALSE;
-    if (flags & kDisplayModeInterlacedFlag)
+    if (flags & )
         return GLFW_FALSE;
     if (flags & kDisplayModeStretchedFlag)
         return GLFW_FALSE;
@@ -145,15 +145,15 @@ static GLFWvidmode vidmodeFromCGDisplayMode(CGDisplayModeRef mode,
                                             CVDisplayLinkRef link)
 {
     GLFWvidmode result;
-    result.width = (int) CGDisplayModeGetWidth(mode);
-    result.height = (int) CGDisplayModeGetHeight(mode);
-    result.refreshRate = (int) round(CGDisplayModeGetRefreshRate(mode));
+    result.width = () CGDisplayModeGetWidth(mode);
+    result.height = () CGDisplayModeGetHeight(mode);
+    result.refreshRate = () round(CGDisplayModeGetRefreshRate(mode));
 
     if (result.refreshRate == 0)
     {
         const CVTime time = CVDisplayLinkGetNominalOutputVideoRefreshPeriod(link);
         if (!(time.flags & kCVTimeIsIndefinite))
-            result.refreshRate = (int) (time.timeScale / (double) time.timeValue);
+            result.refreshRate = () (time.timeScale / (double) time.timeValue);
     }
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED <= 101100
@@ -225,7 +225,7 @@ GLFWbool refreshMonitorScreen(_GLFWmonitor* monitor)
         // HACK: Compare unit numbers instead of display IDs to work around
         //       display replacement on machines with automatic graphics
         //       switching
-        if (monitor->ns.unitNumber == CGDisplayUnitNumber([displayID unsignedIntValue]))
+        if (monitor->ns.unitNumber == CGDisplayUnitNumber([displayID ]))
         {
             monitor->ns.screen = screen;
             return GLFW_TRUE;
@@ -238,14 +238,14 @@ GLFWbool refreshMonitorScreen(_GLFWmonitor* monitor)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Poll for changes in the set of connected monitors
 //
 void _glfwPollMonitorsNS(void)
 {
-    uint32_t i, j, displayCount, disconnectedCount;
+     i, j, displayCount, disconnectedCount;
     CGDirectDisplayID* displays;
     _GLFWmonitor** disconnected = NULL;
 
@@ -268,7 +268,7 @@ void _glfwPollMonitorsNS(void)
     for (i = 0;  i < displayCount;  i++)
     {
         _GLFWmonitor* monitor;
-        const uint32_t unitNumber = CGDisplayUnitNumber(displays[i]);
+        const  unitNumber = CGDisplayUnitNumber(displays[i]);
 
         if (CGDisplayIsAsleep(displays[i]))
             continue;
@@ -383,16 +383,16 @@ void _glfwPlatformFreeMonitor(_GLFWmonitor* monitor)
 {
 }
 
-void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, int* xpos, int* ypos)
+void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, * xpos, * ypos)
 {
     @autoreleasepool {
 
     const CGRect bounds = CGDisplayBounds(monitor->ns.displayID);
 
     if (xpos)
-        *xpos = (int) bounds.origin.x;
+        *xpos = () bounds.origin.x;
     if (ypos)
-        *ypos = (int) bounds.origin.y;
+        *ypos = () bounds.origin.y;
 
     } // autoreleasepool
 }
@@ -405,20 +405,20 @@ void _glfwPlatformGetMonitorContentScale(_GLFWmonitor* monitor,
     if (!refreshMonitorScreen(monitor))
         return;
 
-    const NSRect points = [monitor->ns.screen frame];
-    const NSRect pixels = [monitor->ns.screen convertRectToBacking:points];
+    const NSRect  = [monitor->ns.screen frame];
+    const NSRect pixels = [monitor->ns.screen convertRectToBacking:];
 
     if (xscale)
-        *xscale = (float) (pixels.size.width / points.size.width);
+        *xscale = (float) (pixels.size.width / .size.width);
     if (yscale)
-        *yscale = (float) (pixels.size.height / points.size.height);
+        *yscale = (float) (pixels.size.height / .size.height);
 
     } // autoreleasepool
 }
 
 void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor,
-                                     int* xpos, int* ypos,
-                                     int* width, int* height)
+                                     * xpos, * ypos,
+                                     * width, * height)
 {
     @autoreleasepool {
 
@@ -439,7 +439,7 @@ void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor,
     } // autoreleasepool
 }
 
-GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, int* count)
+GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, * count)
 {
     @autoreleasepool {
 
@@ -507,7 +507,7 @@ GLFWbool _glfwPlatformGetGammaRamp(_GLFWmonitor* monitor, GLFWgammaramp* ramp)
 {
     @autoreleasepool {
 
-    uint32_t i, size = CGDisplayGammaTableCapacity(monitor->ns.displayID);
+     i, size = CGDisplayGammaTableCapacity(monitor->ns.displayID);
     CGGammaValue* values = calloc(size * 3, sizeof(CGGammaValue));
 
     CGGetDisplayTransferByTable(monitor->ns.displayID,
@@ -536,7 +536,7 @@ void _glfwPlatformSetGammaRamp(_GLFWmonitor* monitor, const GLFWgammaramp* ramp)
 {
     @autoreleasepool {
 
-    int i;
+     i;
     CGGammaValue* values = calloc(ramp->size * 3, sizeof(CGGammaValue));
 
     for (i = 0;  i < ramp->size;  i++)

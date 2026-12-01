@@ -9,8 +9,8 @@ import (
 	"math"
 	"strings"
 
-	clierrors "github.com/cloud-ru/evo-cmcp/internal/errors"
-	"github.com/cloud-ru/evo-cmcp/internal/i18n"
+	clierrors "github.com/cloud-ru/evo-cmcp//errors"
+	"github.com/cloud-ru/evo-cmcp//i18n"
 )
 
 var ErrUnusable = stderrors.New("no receipt")
@@ -26,14 +26,14 @@ type Field struct {
 // made by a string that is not blank.
 func Text(path string) Field { return Field{path: path} }
 
-// Number is an id the specification types integer (an int32 is a JSON
+// Number is an id the specification types  (an  is a JSON
 // number): a receipt names what was made by a whole number above zero — a
 // zero is what proto3 omits, so it names nothing.
 func Number(path string) Field { return Field{path: path, number: true} }
 
 // Decode reads data, the body of a create's 2xx, as a receipt named by
 // field. Without one it answers API_ERROR wrapping ErrUnusable, which leaves
-// the record of the call open (intent.OutcomeUnknown): the cloud may have
+// the record of the call open (.OutcomeUnknown): the cloud may have
 // made it.
 func Decode(data []byte, field Field) (map[string]any, error) {
 	var out map[string]any

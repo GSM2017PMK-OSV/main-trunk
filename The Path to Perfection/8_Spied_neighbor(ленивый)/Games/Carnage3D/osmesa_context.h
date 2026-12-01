@@ -39,12 +39,12 @@
 typedef void* OSMesaContext;
 typedef void (*OSMESAproc)(void);
 
-typedef OSMesaContext (GLAPIENTRY * PFN_OSMesaCreateContextExt)(GLenum,GLint,GLint,GLint,OSMesaContext);
-typedef OSMesaContext (GLAPIENTRY * PFN_OSMesaCreateContextAttribs)(const int*,OSMesaContext);
+typedef OSMesaContext (GLAPIENTRY * PFN_OSMesaCreateContextExt)(GLenum,,,,OSMesaContext);
+typedef OSMesaContext (GLAPIENTRY * PFN_OSMesaCreateContextAttribs)(const *,OSMesaContext);
 typedef void (GLAPIENTRY * PFN_OSMesaDestroyContext)(OSMesaContext);
-typedef int (GLAPIENTRY * PFN_OSMesaMakeCurrent)(OSMesaContext,void*,int,int,int);
-typedef int (GLAPIENTRY * PFN_OSMesaGetColorBuffer)(OSMesaContext,int*,int*,int*,void**);
-typedef int (GLAPIENTRY * PFN_OSMesaGetDepthBuffer)(OSMesaContext,int*,int*,int*,void**);
+typedef  (GLAPIENTRY * PFN_OSMesaMakeCurrent)(OSMesaContext,void*,,,);
+typedef  (GLAPIENTRY * PFN_OSMesaGetColorBuffer)(OSMesaContext,*,*,*,void**);
+typedef  (GLAPIENTRY * PFN_OSMesaGetDepthBuffer)(OSMesaContext,*,*,*,void**);
 typedef GLFWglproc (GLAPIENTRY * PFN_OSMesaGetProcAddress)(const char*);
 #define OSMesaCreateContextExt _glfw.osmesa.CreateContextExt
 #define OSMesaCreateContextAttribs _glfw.osmesa.CreateContextAttribs
@@ -63,8 +63,8 @@ typedef GLFWglproc (GLAPIENTRY * PFN_OSMesaGetProcAddress)(const char*);
 typedef struct _GLFWcontextOSMesa
 {
     OSMesaContext       handle;
-    int                 width;
-    int                 height;
+                     width;
+                     height;
     void*               buffer;
 
 } _GLFWcontextOSMesa;

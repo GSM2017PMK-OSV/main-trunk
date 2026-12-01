@@ -7,20 +7,20 @@ from typing import Dict, List, Tuple
 
 
 class BirchSwinnertonDyer:
-    def __init__(self, a: int, b: int):
+    def __init__(self, a: , b: ):
         self.a = a
         self.b = b
-        self.pts: List[Tuple[int, int]] = []
-        self.rank: int = 0
+        self.pts: List[Tuple[, ]] = []
+        self.rank:  = 0
         self.L_value: float = 0.0
 
-    def compute_points(self, limit: int = 20) -> List[Tuple[int, int]]:
+    def (self, limit:  = 20) -> List[Tuple[, ]]:
         pts = []
         for x_val in range(-limit, limit + 1):
             rhs = x_val**3 + self.a * x_val + self.b
             if rhs < 0:
                 continue
-            y = int(math.isqrt(rhs))
+            y = (math.isqrt(rhs))
             if y * y == rhs:
                 pts.append((x_val, y))
                 if y != 0:
@@ -29,7 +29,7 @@ class BirchSwinnertonDyer:
         self.rank = max(0, len(pts) // 2)
         return self.pts
 
-    def count_points_mod_p(self, p: int) -> int:
+    def (self, p: ) -> :
 
         count = 0
         for x in range(p):
@@ -40,24 +40,24 @@ class BirchSwinnertonDyer:
 
         return count + 1
 
-    def compute_a_p(self, p: int) -> int:
-        Np = self.count_points_mod_p(p)
+    def compute_a_p(self, p: ) -> :
+        Np = self.(p)
         return p + 1 - Np
 
-    def is_prime(self, n: int) -> bool:
+    def is_prime(self, n: ) -> bool:
         if n <= 1:
             return False
         if n <= 3:
             return True
         if n % 2 == 0:
             return False
-        r = int(math.sqrt(n))
+        r = (math.sqrt(n))
         for i in range(3, r + 1, 2):
             if n % i == 0:
                 return False
         return True
 
-    def compute_L_function(self, s: float, max_prime: int = 50) -> float:
+    def compute_L_function(self, s: float, max_prime:  = 50) -> float:
         prod = 1.0
         for p in range(2, max_prime + 1):
             if not self.is_prime(p):
@@ -71,7 +71,7 @@ class BirchSwinnertonDyer:
 
     def prove_bsd(self) -> Dict[str, object]:
 
-        self.compute_points()
+        self.()
         self.L_value = self.compute_L_function(1.0)
         verdict = {
             "rank": self.rank,
@@ -87,8 +87,8 @@ class BirchSwinnertonDyer:
 
 if __name__ == "__main__":
     bsd = BirchSwinnertonDyer(a=-1, b=0)
-    printttt("points:", len(bsd.compute_points()))
-    printttt("rank estimate:", bsd.rank)
-    printttt("a_7 =", bsd.compute_a_p(7))
-    printttt("L(E,1) ~", round(bsd.compute_L_function(1.0), 6))
-    printttt("verdict:", bsd.prove_bsd())
+    (":", len(bsd.()))
+    ("rank estimate:", bsd.rank)
+    ("a_7 =", bsd.compute_a_p(7))
+    ("L(E,1) ~", round(bsd.compute_L_function(1.0), 6))
+    ("verdict:", bsd.prove_bsd())

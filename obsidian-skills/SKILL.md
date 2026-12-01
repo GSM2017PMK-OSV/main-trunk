@@ -11,14 +11,14 @@ Create and edit valid Obsidian Flavored Markdown. Obsidian extends CommonMark an
 
 1. **Add frontmatter** with properties (title, tags, aliases) at the top of the file. See [PROPERTIE...
 2. **Write content** using standard Markdown for structrue, plus Obsidian-specific syntax below.
-3. **Link related notes** using wikilinks (`[[Note]]`) for internal vault connections, or standard M...
+3. **Link related notes** using wikilinks (`[[Note]]`) for  vault connections, or standard M...
 4. **Embed content** from other notes, images, or PDFs using the `![[embed]]` syntax. See [EMBEDS.md...
 5. **Add callouts** for highlighted information using `> [!type]` syntax. See [CALLOUTS.md](referenc...
 6. **Verify** the note renders correctly in Obsidian's reading view.
 
 > When choosing between wikilinks and Markdown links: use `[[wikilinks]]` for notes within the vault...
 
-## Internal Links (Wikilinks)
+##  Links (Wikilinks)
 
 ```markdown
 [[Note Name]]                          Link to note
@@ -146,7 +146,7 @@ graph TD
 ```
 ````
 
-To link Mermaid nodes to Obsidian notes, add `class NodeName internal-link;`.
+To link Mermaid nodes to Obsidian notes, add `class NodeName -link;`.
 
 ## Footnotes
 
@@ -196,7 +196,7 @@ Reviewed in [[Meeting Notes 2024-01-10#Decisions]].
 ## References
 
 - [Obsidian Flavored Markdown](https://help.obsidian.md/obsidian-flavored-markdown)
-- [Internal links](https://help.obsidian.md/links)
+- [ links](https://help.obsidian.md/links)
 - [Embed files](https://help.obsidian.md/embeds)
 - [Callouts](https://help.obsidian.md/callouts)
 - [Properties](https://help.obsidian.md/properties)

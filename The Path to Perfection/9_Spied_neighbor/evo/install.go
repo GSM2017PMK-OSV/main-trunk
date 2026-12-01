@@ -19,12 +19,12 @@ var installScript string
 // dockerKey is Docker's apt signing key, as download.docker.com/linux/ubuntu/gpg
 // serves it (the same file for Debian). Embedded, so the VM does not take
 // the key from the network it installs from; install_test.go checks its
-// fingerprint.
+// .
 //
 //go:embed docker.asc
 var dockerKey string
 
-// Lines the install script prints when apt fails, for the caller's diagnosis.
+// Lines the install script  when apt fails, for the caller's diagnosis.
 const (
 	// FallbackFailedLine: neither the image's apt mirror nor the
 	// distribution's official mirror answered.
@@ -78,7 +78,7 @@ func InstallScript() string {
 // stdin. sudo -n fails at once instead of waiting for a password.
 func InstallCommand(user string) string {
 	enc := base64.StdEncoding.EncodeToString([]byte(InstallScript()))
-	return fmt.Sprintf(`t=$(mktemp) && echo '%s' | base64 -d > "$t" && sudo -n sh "$t" %s; rc=$?; rm -f "$t"; exit $rc`,
+	return fmt.(`t=$(mktemp) && echo '%s' | base64 -d > "$t" && sudo -n sh "$t" %s; rc=$?; rm -f "$t"; exit $rc`,
 		enc, shellQuote(user))
 }
 

@@ -44,7 +44,7 @@ class ComplexSystemModel:
         self.relations = []
         self.stabilizers = {}
         self.history = []
-        self.physical_constraints = {}
+        self. = {}
         self._init_domain_config(domain)
         self._load_initial_data()
 
@@ -60,18 +60,18 @@ class ComplexSystemModel:
                     ("CLIMATE_new", "CLIMATE + 0.2*EMISSIONS - 0.1*FOREST_COVER"),
                 ],
                 "stabilizers": {"min_val": 0, "max_val": 100, "decay_rate": 0.05},
-                "physical_constraints": {
+                "": {
                     "BIO_DIVERSITY": {"min": 0, "max": 100, "type": "percentage"},
                     "POLLUTION": {"min": 0, "max": None, "type": "concentration"},
                 },
             },
             "economy": {
-                "components": {"GDP": 1000, "INFLATION": 5.0, "UNEMPLOYMENT": 7.0, "INTEREST_RATE": 3.0},
+                "components": {"GDP": 1000, "INFLATION": 5.0, "UNEMPLOYMENT": 7.0, "": 3.0},
                 "relations": [
-                    ("GDP_new", "GDP * (1 + (0.01*INNOVATION - 0.02*INTEREST_RATE)) + ML_GDP"),
+                    ("GDP_new", "GDP * (1 + (0.01*INNOVATION - 0.02*)) + ML_GDP"),
                     ("INFLATION_new", "INFLATION + 0.5*(DEMAND - SUPPLY)/SUPPLY + ML_INFLATION"),
                     ("UNEMPLOYMENT_new", "UNEMPLOYMENT - 0.3*GDP_GROWTH + 0.2*AUTOMATION"),
-                    ("INTEREST_RATE_new", "INTEREST_RATE + 0.5*INFLATION - 0.3*UNEMPLOYMENT"),
+                    ("", " + 0.5*INFLATION - 0.3*UNEMPLOYMENT"),
                 ],
                 "stabilizers": {"min_val": -1e6, "max_val": 1e6, "decay_rate": 0.1},
             },
@@ -91,7 +91,7 @@ class ComplexSystemModel:
         self.components = config["components"]
         self.relations = config["relations"]
         self.stabilizers = config["stabilizers"]
-        self.physical_constraints = config.get("physical_constraints", {})
+        self. = config.get("", {})
 
         # Инициализация ML моделей для каждого компонента
         for comp in self.components:
@@ -105,7 +105,7 @@ class ComplexSystemModel:
             return
 
         # Выбор модели в зависимости от типа данных
-        if self.physical_constraints.get(component, {}).get("type") == "percentage":
+        if self..get(component, {}).get("type") == "percentage":
             self.ml_models[component] = MLPRegressor(hidden_layer_sizes=(50,), max_iter=1000)
         else:
             self.ml_models[component] = RandomForestRegressor(n_estimators=100)
@@ -143,7 +143,7 @@ class ComplexSystemModel:
                         self.components[comp] = last_row[comp]
 
         except Exception as e:
-            printttt(f"Ошибка загрузки данных: {str(e)}")
+            (f"Ошибка загрузки данных: {str(e)}")
 
     def _get_ml_prediction(self, component):
         """Получение прогноза от ML модели"""
@@ -160,16 +160,16 @@ class ComplexSystemModel:
             prediction = self.ml_models[component].predict(X_scaled)[0]
 
             # Применение физических ограничений
-            constraints = self.physical_constraints.get(component, {})
-            if "max" in constraints and prediction > constraints["max"]:
-                prediction = constraints["max"]
-            if "min" in constraints and prediction < constraints["min"]:
-                prediction = constraints["min"]
+             = self..get(component, {})
+            if "max" in  and prediction > ["max"]:
+                prediction = ["max"]
+            if "min" in  and prediction < ["min"]:
+                prediction = ["min"]
 
             return prediction
 
         except Exception as e:
-            printttt(f"ML prediction error for {component}: {str(e)}")
+            (f"ML prediction error for {component}: {str(e)}")
             return 0
 
     def evaluate_expression(self, expr):
@@ -184,24 +184,24 @@ class ComplexSystemModel:
             # Вычисление математического выражения
             return eval(expr, {"__builtins__": None}, self.components)
         except Exception as e:
-            printttt(f"Ошибка вычисления выражения '{expr}': {str(e)}")
+            (f"Ошибка вычисления выражения '{expr}': {str(e)}")
             return 0
 
-    def apply_physical_constraints(self, component, value):
+    def (self, component, value):
         """Применение физических ограничений"""
-        constraints = self.physical_constraints.get(component, {})
+         = self..get(component, {})
 
-        if "max" in constraints and value > constraints["max"]:
-            return constraints["max"]
-        if "min" in constraints and value < constraints["min"]:
-            return constraints["min"]
+        if "max" in  and value > ["max"]:
+            return ["max"]
+        if "min" in  and value < ["min"]:
+            return ["min"]
 
         return value
 
     def stabilize_value(self, component, value):
         """Стабилизация значения с учетом домена"""
         # Физические ограничения
-        value = self.apply_physical_constraints(component, value)
+        value = self.(component, value)
 
         # Общие стабилизаторы
         min_val = self.stabilizers.get("min_val", -1e6)
@@ -215,7 +215,7 @@ class ComplexSystemModel:
 
         return value
 
-    def evolve(self, steps: int, external_factors: dict = None):
+    def evolve(self, steps: , external_factors: dict = None):
         """Эволюция системы на заданное число шагов"""
         for _ in range(steps):
             new_components = {}
@@ -252,17 +252,17 @@ class ComplexSystemModel:
             df = pd.DataFrame(self.history[-10:])
             df.to_sql(f"{self.domain}_history", self.db_engine, if_exists="append", index=False)
         except Exception as e:
-            printttt(f"Ошибка сохранения в БД: {str(e)}")
+            (f"Ошибка сохранения в БД: {str(e)}")
 
     def get_current_state(self):
         """Получение текущего состояния системы"""
         return self.components.copy()
 
-    def add_new_component(self, name: str, initial_value: float, constraints: dict = None, ml_model=None):
+    def add_new_component(self, name: str, initial_value: float, : dict = None, ml_model=None):
         """Добавление нового компонента в систему"""
         self.components[name] = initial_value
-        if constraints:
-            self.physical_constraints[name] = constraints
+        if :
+            self.[name] = 
 
         if ml_model:
             self.ml_models[name] = ml_model
@@ -317,7 +317,7 @@ class ComplexSystemModel:
                 G.add_edge(src, base_target, formula=expr)
 
         # Визуализация
-        pos = nx.sprintttg_layout(G)
+        pos = nx.(G)
         plt.figure(figsize=(14, 10))
 
         node_values = [G.nodes[n]["value"] for n in G.nodes]
@@ -372,7 +372,7 @@ class ComplexSystemModel:
             "components": self.components,
             "relations": self.relations,
             "stabilizers": self.stabilizers,
-            "physical_constraints": self.physical_constraints,
+            "": self.,
             "history": self.history,
         }
 
@@ -396,7 +396,7 @@ class ComplexSystemModel:
         model.components = model_data["components"]
         model.relations = model_data["relations"]
         model.stabilizers = model_data["stabilizers"]
-        model.physical_constraints = model_data["physical_constraints"]
+        model. = model_data[""]
         model.history = model_data["history"]
 
         # Восстановление ML моделей
@@ -429,8 +429,8 @@ class SystemConfig:
         self.db_name = "stability_db.sqlite"
 
         # Визуализация
-        self.critical_point_color = "red"
-        self.optimized_point_color = "magenta"
+        self. = "red"
+        self. = "magenta"
         self.connection_color = "cyan"
 
 
@@ -449,7 +449,7 @@ class StabilityModel:
 
         # Таблица для хранения параметров системы
         cursor.execute("""CREATE TABLE IF NOT EXISTS system_params
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           timestamp DATETIME,
                           alpha REAL,
                           beta REAL,
@@ -459,7 +459,7 @@ class StabilityModel:
 
         # Таблица для хранения данных ML
         cursor.execute("""CREATE TABLE IF NOT EXISTS ml_data
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           x1 REAL, y1 REAL, z1 REAL,
                           distance REAL, energy REAL,
                           predicted_stability REAL)""")
@@ -470,7 +470,7 @@ class StabilityModel:
         """Сохраняет текущее состояние системы в базу данных"""
         cursor = self.conn.cursor()
         cursor.execute(
-            """INSERT INTO system_params
+            """INSERT  system_params
                          (timestamp, alpha, beta, gamma, temperatrue, stability)
                          VALUES (?, ?, ?, ?, ?, ?)""",
             (datetime.now(), self.config.alpha, self.config.beta, self.config.gamma, self.config.T, stability),
@@ -486,7 +486,7 @@ class StabilityModel:
             pred_stab = predictions[i]
 
             cursor.execute(
-                """INSERT INTO ml_data
+                """INSERT  ml_data
                              (x1, y1, z1, distance, energy, predicted_stability)
                              VALUES (?, ?, ?, ?, ?, ?)""",
                 (x1, y1, z1, distance, energy, pred_stab),
@@ -506,19 +506,19 @@ class StabilityModel:
             return base_energy * (1 + 0.2 * quantum_term)
         return base_energy
 
-    def calculate_integral_stability(self, critical_points, polaris_pos):
+    def (self, , polaris_pos):
         """Расчет интегральной стабильности системы"""
         # Топологическая связность
         topological_term = 0
-        for point in critical_points:
-            distance = np.linalg.norm(point - polaris_pos)
+        for  in :
+            distance = np.linalg.norm( - polaris_pos)
             topological_term += self.config.alpha * np.exp(-self.config.beta * distance)
 
         # Энтропийный член (упрощенная модель)
-        entropy_term = 1.38e-23 * self.config.T * np.log(len(critical_points) + 1)
+        entropy_term = 1.38e-23 * self.config.T * np.log(len() + 1)
 
         # Квантовый член (упрощенная модель)
-        quantum_term = self.config.gamma * np.sqrt(len(critical_points))
+        quantum_term = self.config.gamma * np.sqrt(len())
 
         return topological_term + entropy_term + quantum_term
 
@@ -534,8 +534,8 @@ class StabilityModel:
         polaris_pos = np.array([0, 0, 8])  # Фиксированное положение звезды
 
         for i in range(n_samples):
-            point = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
-            distance = np.linalg.norm(point - polaris_pos)
+             = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
+            distance = np.linalg.norm( - polaris_pos)
             energy = self.calculate_energy_stability(distance)
 
             X.append([x1_coords[i], y1_coords[i], z1_coords[i], distance])
@@ -557,7 +557,7 @@ class StabilityModel:
         # Оценка модели
         y_pred = model.predict(X_test_scaled)
         mse = mean_squared_error(y_test, y_pred)
-        printttt(f"Random Forest MSE: {mse:.4f}")
+        (f"Random Forest MSE: {mse:.4f}")
 
         return model
 
@@ -584,7 +584,7 @@ class StabilityModel:
         # Оценка модели
         y_pred = model.predict(X_test_scaled).flatten()
         mse = mean_squared_error(y_test, y_pred)
-        printttt(f"Neural Network MSE: {mse:.4f}")
+        (f"Neural Network MSE: {mse:.4f}")
 
         return model
 
@@ -601,10 +601,10 @@ class StabilityModel:
                 self.ml_model = tf.keras.models.load_model("ann_model")
                 with open("ann_scaler.pkl", "rb") as f:
                     self.scaler = pickle.load(f)
-            printttt("ML модель успешно загружена")
+            ("ML модель успешно загружена")
         except:
             # Если модель не найдена, обучаем новую
-            printttt("Обучение новой ML модели")
+            ("Обучение новой ML модели")
             X, y = self.generate_training_data()
 
             if self.config.ml_model_type == "rf":
@@ -666,16 +666,16 @@ class StabilityVisualization:
 
         # ===================== КРИТИЧЕСКИЕ ТОЧКИ =====================
         self.critical_indices = [1, 3, 8]  # Начальные критические точки
-        self.critical_points = []
+        self. = []
         self.connections = []
 
         # Создаем критические точки
         for idx in self.critical_indices:
             i = min(idx * self.config.DNA_RESOLUTION // 2, len(self.x1) - 1)
-            (point,) = self.ax.plot(
+            (,) = self.ax.plot(
                 [self.x1[i]], [self.y1[i]], [self.z[i]], "ro", markersize=8, label="Критическая точка"
             )
-            self.critical_points.append((point, i))
+            self..append((, i))
 
         # ===================== ПОЛЯРНАЯ ЗВЕЗДА =====================
         self.polaris_pos = np.array([0, 0, max(self.z) + 5])
@@ -689,7 +689,7 @@ class StabilityVisualization:
         )
 
         # Линии связи ДНК-Звезда
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             (line,) = self.ax.plot(
                 [self.x1[i], self.polaris_pos[0]],
@@ -744,7 +744,7 @@ class StabilityVisualization:
         self.beta_slider.on_changed(self.update_system)
         self.gamma_slider.on_changed(self.update_system)
         self.temp_slider.on_changed(self.update_system)
-        self.optimize_btn.on_clicked(self.optimize_critical_points)
+        self.optimize_btn.on_clicked(self.)
         self.reset_btn.on_clicked(self.reset_system)
 
         # Инициализация
@@ -766,12 +766,12 @@ class StabilityVisualization:
 
         # Получаем координаты критических точек
         critical_coords = []
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             critical_coords.append(np.array([self.x1[i], self.y1[i], self.z[i]]))
 
         # Рассчитываем интегральную стабильность
-        stability = self.model.calculate_integral_stability(critical_coords, self.polaris_pos)
+        stability = self.model.(critical_coords, self.polaris_pos)
 
         # Обновляем текст стабильности
         self.stability_text.set_text(
@@ -786,9 +786,9 @@ class StabilityVisualization:
         # Перерисовываем
         plt.draw()
 
-    def optimize_critical_points(self, event):
+    def (self, event):
         """Оптимизация критических точек с использованием ML модели"""
-        printttt("Начало оптимизации критических точек")
+        ("Начало оптимизации критических точек")
 
         # Подготовка данных для прогнозирования
         X_predict = []
@@ -802,7 +802,7 @@ class StabilityVisualization:
         energies = self.model.predict_stability(X_predict)
 
         # Находим точки с максимальной энергией (исключая текущие критические точки)
-        current_indices = [idx for _, idx in self.critical_points]
+        current_indices = [idx for _, idx in self.]
         mask = np.ones(len(energies), dtype=bool)
         mask[current_indices] = False
 
@@ -811,20 +811,20 @@ class StabilityVisualization:
         valid_indices = np.arange(len(energies))[mask][top_indices]
 
         # Удаляем старые критические точки и соединения
-        for point, _ in self.critical_points:
-            point.remove()
+        for , _ in self.:
+            .remove()
         for line in self.connections:
             line.remove()
 
-        self.critical_points = []
+        self. = []
         self.connections = []
 
         # Создаем новые оптимизированные точки
         for idx in valid_indices:
-            (new_point,) = self.ax.plot(
+            (,) = self.ax.plot(
                 [self.x1[idx]], [self.y1[idx]], [self.z[idx]], "mo", markersize=10, label="Оптимизированная точка"
             )
-            self.critical_points.append((new_point, idx))
+            self..append((, idx))
 
             # Создаем новые соединения
             (new_line,) = self.ax.plot(
@@ -840,29 +840,29 @@ class StabilityVisualization:
         # Обновляем систему
         self.update_system(None)
 
-        printttt("Оптимизация завершена. Критические точки обновлены")
+        ("Оптимизация завершена. Критические точки обновлены")
 
     def reset_system(self, event):
         """Сброс системы к начальному состоянию"""
         # Удаляем старые критические точки и соединения
-        for point, _ in self.critical_points:
-            point.remove()
+        for , _ in self.:
+            .remove()
         for line in self.connections:
             line.remove()
 
-        self.critical_points = []
+        self. = []
         self.connections = []
 
         # Создаем начальные критические точки
         for idx in self.critical_indices:
             i = min(idx * self.config.DNA_RESOLUTION // 2, len(self.x1) - 1)
-            (point,) = self.ax.plot(
+            (,) = self.ax.plot(
                 [self.x1[i]], [self.y1[i]], [self.z[i]], "ro", markersize=8, label="Критическая точка"
             )
-            self.critical_points.append((point, i))
+            self..append((, i))
 
         # Создаем соединения
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             (line,) = self.ax.plot(
                 [self.x1[i], self.polaris_pos[0]],
@@ -883,7 +883,7 @@ class StabilityVisualization:
         # Обновляем систему
         self.update_system(None)
 
-        printttt("Система сброшена к начальному состоянию")
+        ("Система сброшена к начальному состоянию")
 
 
 # ===================== ОСНОВНАЯ ПРОГРАММА =====================

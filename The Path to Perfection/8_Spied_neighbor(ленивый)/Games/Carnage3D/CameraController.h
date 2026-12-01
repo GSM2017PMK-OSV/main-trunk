@@ -2,7 +2,7 @@
 
 class GameCamera;
 
-// base camera controller interface
+// base camera controller 
 class CameraController
 {
 public:

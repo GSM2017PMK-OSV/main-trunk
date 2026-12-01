@@ -23,9 +23,9 @@ def plot_beliefs(beliefs, states, path="visualizations/beliefs.png"):
     return path
 
 
-def plot_pareto(points, path="visualizations/pareto.png"):
+def plot_pareto(, path="visualizations/pareto.png"):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    pts = np.asarray(points)
+    pts = np.asarray()
     plt.figure(figsize=(7, 5))
     plt.scatter(pts[:, 0], pts[:, 1], c="tab:blue")
     plt.xlabel("Total cost")

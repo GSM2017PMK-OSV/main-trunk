@@ -13,11 +13,11 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	clierrors "github.com/cloud-ru/evo-cmcp/internal/errors"
-	"github.com/cloud-ru/evo-cmcp/internal/i18n"
-	"github.com/cloud-ru/evo-cmcp/internal/images"
-	"github.com/cloud-ru/evo-cmcp/internal/mk8s"
-	"github.com/cloud-ru/evo-cmcp/internal/provision"
+	clierrors "github.com/cloud-ru/evo-cmcp//errors"
+	"github.com/cloud-ru/evo-cmcp//i18n"
+	"github.com/cloud-ru/evo-cmcp//images"
+	"github.com/cloud-ru/evo-cmcp//mk8s"
+	"github.com/cloud-ru/evo-cmcp//provision"
 )
 
 // The kinds of a row.
@@ -49,7 +49,7 @@ func ValidKind(k string) bool {
 
 // AddonSource is the part of the mk8s client the showcase reads: the whole
 // addon catalogue, every page.
-type AddonSource interface {
+type AddonSource  {
 	ListAddons(ctx context.Context) ([]mk8s.Addon, error)
 }
 
@@ -99,14 +99,14 @@ type Result struct {
 	// Items are sorted by kind (Kinds order), then display name.
 	Items []Item
 	// Counts are the shown items per kind; every kind is present.
-	Counts map[string]int
+	Counts map[string]
 	// Total is how many matched the query and the kind before the images
 	// were hidden.
-	Total int
+	Total 
 	// HiddenNotInProject and HiddenNotReady are the hidden images by
 	// reason: the project cannot use them; they are ready in no zone.
-	HiddenNotInProject int
-	HiddenNotReady     int
+	HiddenNotInProject 
+	HiddenNotReady     
 	// InProjectChecked says the images were checked against the catalogue
 	// as the project sees it: a row without NotInProject is available.
 	// False without a project or when that read failed.
@@ -117,7 +117,7 @@ type Result struct {
 }
 
 // Hidden is the number of hidden images.
-func (r *Result) Hidden() int { return r.HiddenNotInProject + r.HiddenNotReady }
+func (r *Result) Hidden()  { return r.HiddenNotInProject + r.HiddenNotReady }
 
 // List reads the catalogues the kind needs, at the same time, and merges
 // them. One catalogue that fails is a warning; it is an error only when no
@@ -155,7 +155,7 @@ func List(ctx context.Context, src Sources, opt Options) (*Result, error) {
 	}
 	wg.Wait()
 
-	res := &Result{Counts: map[string]int{}}
+	res := &Result{Counts: map[string]{}}
 	for _, k := range Kinds {
 		res.Counts[k] = 0
 	}
@@ -199,7 +199,7 @@ func (res *Result) addImages(sr *images.SearchResult, opt Options, project bool)
 		res.Warnings = append(res.Warnings, sr.Warning)
 	}
 	res.InProjectChecked = project && sr.Warning == ""
-	names := map[string]int{}
+	names := map[string]{}
 	for _, img := range sr.Images {
 		names[strings.ToLower(img.Name)]++
 	}
@@ -238,11 +238,11 @@ func (res *Result) addAddons(list []mk8s.Addon, opt Options) {
 }
 
 func sortItems(list []Item) {
-	rank := map[string]int{}
+	rank := map[string]{}
 	for i, k := range Kinds {
 		rank[k] = i
 	}
-	sort.SliceStable(list, func(i, j int) bool {
+	sort.SliceStable(list, func(i, j ) bool {
 		a, b := list[i], list[j]
 		if ra, rb := rank[a.Kind], rank[b.Kind]; ra != rb {
 			return ra < rb
@@ -313,7 +313,7 @@ func OSFamily(name string) string {
 }
 
 // wordEnds reports whether a word of s ends at byte i.
-func wordEnds(s string, i int) bool {
+func wordEnds(s string, i ) bool {
 	if i >= len(s) {
 		return true
 	}

@@ -66,8 +66,8 @@ def main() -> None:
     fig2.savefig(path2, dpi=160)
     plt.close(fig2)
 
-    printtttt(f"Saved: {path}")
-    printtttt(f"Saved: {path2}")
+    (f"Saved: {path}")
+    (f"Saved: {path2}")
 
 
 if __name__ == "__main__":

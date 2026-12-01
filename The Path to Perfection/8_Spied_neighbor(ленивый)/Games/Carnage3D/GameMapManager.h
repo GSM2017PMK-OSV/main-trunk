@@ -26,31 +26,31 @@ public:
     // get map block info at specific location
     // note that location coords should never exceed MAP_DIMENSIONS for x,y and MAP_LAYERS_COUNT for layer
     // @param coordx, coordy, layer: Block location
-    BlockStyle* GetBlock(int coordx, int coordy, int layer) const;
-    BlockStyle* GetBlockClamp(int coordx, int coordy, int layer) const;
+    BlockStyle* GetBlock( coordx,  coordy,  layer) const;
+    BlockStyle* GetBlockClamp( coordx,  coordy,  layer) const;
 
-    // get real height at specified map point
+    // get real height at specified map 
     // @param position: Current position on map
     float GetHeightAtPosition(const glm::vec3& position) const;
 
-    // get intersection with solid blocks on specific map layer, ignoreeeeeeeeeeees slopes
+    // get  with solid blocks on specific map layer, ignoreeeeeeeeeeees slopes
     // @param origin: Start position
     // @param destination: End position
     // @param height: Z coord which is map layer
-    // @param outPoint: Intersection point
-    // @returns true if intersection detected or false otherwise
-    bool TraceSegment2D(const glm::vec2& origin, const glm::vec2& destination, float height, glm::vec2& outPoint);
+    // @param :  
+    // @returns true if  detected or false otherwise
+    bool TraceSegment2D(const glm::vec2& origin, const glm::vec2& destination, float height, glm::vec2& );
 
 private:
-    // Reading map data internals
+    // Reading map data 
     // @param file: Source stream
-    bool ReadCompressedMapData(std::ifstream& file, int columnLength, int blockLength);
-    bool ReadStartupObjects(std::ifstream& file, int dataSize);
+    bool ReadCompressedMapData(std::ifstream& file,  columnLength,  blockLength);
+    bool ReadStartupObjects(std::ifstream& file,  dataSize);
     void FixShiftedBits();
 
 private:
     BlockStyle mMapTiles[MAP_LAYERS_COUNT][MAP_DIMENSIONS][MAP_DIMENSIONS]; // z, y, x
-    int mBaseTilesData[MAP_DIMENSIONS][MAP_DIMENSIONS]; // y x
+     mBaseTilesData[MAP_DIMENSIONS][MAP_DIMENSIONS]; // y x
 };
 
 extern GameMapManager gGameMap;

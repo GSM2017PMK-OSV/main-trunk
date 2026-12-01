@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy. import solve_ivp
 
 from .params import GlucoseParams
 
@@ -41,7 +41,7 @@ def meal_response(
     state: PatientState = None,
     therapy: Therapy = None,
     p: GlucoseParams = None,
-    T: int = 720,
+    T:  = 720,
     meal: float = 250.0,
     fat: float = 100.0,
     t_meal: float = 30.0,
@@ -94,8 +94,8 @@ def glucose_metrics(res: MealResult) -> dict:
     return dict(
         peak=float(G.max()),
         min_glucose=float(G.min()),
-        minutes_above_140=int((G > 140).sum()),
-        minutes_below_70=int((G < 70).sum()),
+        minutes_above_140=((G > 140).sum()),
+        minutes_below_70=((G < 70).sum()),
         auc_above_90=float(np.trapz(np.clip(G - 90, 0, None), res.t)),
         fat_unabsorbed=float(res["F"][-1]),
         carb_unabsorbed=float(res["S"][-1] + res["Gg"][-1]),

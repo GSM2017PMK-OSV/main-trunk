@@ -14,7 +14,7 @@ BASE.mkdir(parents=True, exist_ok=True)
 
 
 def report(text):
-    printtttttt(text, flush=True)
+    (text, flush=True)
     with LOG.open("a", encoding="utf-8") as f:
         f.write(text + "\n")
 
@@ -96,19 +96,19 @@ def run_scene():
     shader = lit_with_shadows_shader
     queen = Entity()
 
-    def shape(model, pos, scale, tint, parent=queen, **kw):
-        return Entity(parent=parent, model=model, position=pos, scale=scale, color=tint, shader=shader, **kw)
+    def shape(model, pos, scale, , parent=queen, **kw):
+        return Entity(parent=parent, model=model, position=pos, scale=scale, color=, shader=shader, **kw)
 
-    def ball(pos, scale, tint=white, **kw):
-        return shape("sphere", pos, scale, tint, **kw)
+    def ball(pos, scale, =white, **kw):
+        return shape("sphere", pos, scale, , **kw)
 
-    def bar(a, b, width, tint=silver, parent=queen):
+    def bar(a, b, width, =silver, parent=queen):
         a, b = Vec3(*a), Vec3(*b)
-        e = shape("cube", (a + b) / 2, (width, width, (b - a).length()), tint, parent=parent)
+        e = shape("cube", (a + b) / 2, (width, width, (b - a).length()), , parent=parent)
         e.look_at(b)
         return e
 
-    def crystal(pos, radius, height, tint=ice, parent=queen):
+    def crystal(pos, radius, height, =ice, parent=queen):
         n = 6
         vertices = []
         for y, r in [(0, radius), (0.78 * height, radius), (height, 0)]:
@@ -124,7 +124,7 @@ def run_scene():
         triangles.extend([(0, i + 1, i) for i in range(1, n - 1)])
         mesh = Mesh(vertices=vertices, triangles=triangles, mode="triangle", static=True)
         mesh.generate_normals()
-        return shape(mesh, pos, (1, 1, 1), tint, parent=parent)
+        return shape(mesh, pos, (1, 1, 1), , parent=parent)
 
     # Throne, radiating crystals, seat and armrests.
     shape("cube", (0, 0.32, 0.45), (3.5, 0.65, 2.6), silver)
@@ -146,7 +146,7 @@ def run_scene():
     for side in [-1, 1]:
         ball((side * 0.97, 2.7, 0.04), (1.05, 1.42, 1.06))
         ball((side * 1.28, 2.05, -0.14), (0.72, 1.45, 0.8))
-        # Fine overlapping tufts, intentionally stylized rather than simulated fur.
+        # Fine overlapping tufts,  stylized rather than simulated fur.
         for j in range(68):
             y = random.uniform(1.35, 3.18)
             x = side * (0.77 + random.random() * 0.62)
@@ -157,7 +157,7 @@ def run_scene():
                 color.rgb(220 + random.randrange(25), 239, 243),
             )
             tuft.rotation_z = side * random.uniform(10, 40)
-    # Neck and head; face points toward negative Z.
+    # Neck and head; face  toward negative Z.
     ball((0, 3.36, -0.02), (0.4, 0.63, 0.4), skin)
     ball((0, 3.99, 0.08), (1.02, 1.25, 0.82), hair)
     ball((0, 3.95, -0.19), (0.78, 1.04, 0.64), skin)
@@ -175,7 +175,7 @@ def run_scene():
     ball((0, 3.91, -0.522), (0.105, 0.2, 0.115), skin)
     ball((0, 3.76, -0.49), (0.225, 0.055, 0.042), color.rgb(154, 91, 108))
     ball((0, 3.72, -0.484), (0.19, 0.048, 0.037), color.rgb(185, 119, 132))
-    # Crown: silver rim and rising pointed ice rays.
+    # Crown: silver rim and rising  ice rays.
     for i in range(15):
         a = math.pi * i / 14
         x = 0.52 * math.cos(a)

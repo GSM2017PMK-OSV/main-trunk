@@ -46,7 +46,7 @@ void Inputs::HandleEvent(KeyCharEvent& inputEvent)
 {
 }
 
-void Inputs::SetGamepadPresent(int gamepad, bool isPresent)
+void Inputs::SetGamepadPresent( gamepad, bool isPresent)
 {
     debug_assert(gamepad < MAX_GAMEPADS);
 

@@ -5,9 +5,9 @@ from universal_process_model.core import SystemState, UniversalSystem
 
 def linear_system(state, inputs, noise):
     observable = state.observable + inputs[: state.observable.size] + noise
-    internal = np.maximum(state.internal, state.internal + 0.01 * inputs[0])
+     = np.maximum(state., state. + 0.01 * inputs[0])
     information = state.information
-    return SystemState(observable, internal, information)
+    return SystemState(observable, , information)
 
 
 def output_map(state, inputs):
@@ -24,7 +24,7 @@ def test_state_roundtrip():
 def test_simulation_runs_and_damage_is_monotone():
     system = UniversalSystem(
         n_observable=2,
-        n_internal=1,
+        =1,
         n_information=1,
         evolution=linear_system,
         output_map=output_map,
@@ -33,13 +33,13 @@ def test_simulation_runs_and_damage_is_monotone():
     inputs = [np.array([1.0, 0.0]) for _ in range(5)]
     result = system.simulate(initial, inputs, 5)
     assert result.observable.shape == (5, 2)
-    assert np.all(np.diff(result.internal[:, 0]) >= -1e-12)
+    assert np.all(np.diff(result.[:, 0]) >= -1e-12)
 
 
 def test_dimension_validation():
     system = UniversalSystem(
         n_observable=1,
-        n_internal=1,
+        =1,
         n_information=1,
         evolution=linear_system,
         output_map=output_map,

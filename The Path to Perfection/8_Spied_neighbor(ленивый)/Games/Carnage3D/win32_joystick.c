@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <stdio.h>
 #include <math.h>
@@ -41,11 +41,11 @@ typedef struct _GLFWobjenumWin32
 {
     IDirectInputDevice8W*   device;
     _GLFWjoyobjectWin32*    objects;
-    int                     objectCount;
-    int                     axisCount;
-    int                     sliderCount;
-    int                     buttonCount;
-    int                     povCount;
+                         objectCount;
+                         axisCount;
+                         sliderCount;
+                         buttonCount;
+                         povCount;
 } _GLFWobjenumWin32;
 
 // Define local copies of the necessary GUIDs
@@ -174,7 +174,7 @@ static const char* getDeviceDescription(const XINPUT_CAPABILITIES* xic)
 
 // Lexically compare device objects
 //
-static int compareJoystickObjects(const void* first, const void* second)
+static  compareJoystickObjects(const void* first, const void* second)
 {
     const _GLFWjoyobjectWin32* fo = first;
     const _GLFWjoyobjectWin32* so = second;
@@ -190,7 +190,7 @@ static int compareJoystickObjects(const void* first, const void* second)
 //
 static GLFWbool supportsXInput(const GUID* guid)
 {
-    UINT i, count = 0;
+     i, count = 0;
     RAWINPUTDEVICELIST* ridl;
     GLFWbool result = GLFW_FALSE;
 
@@ -199,7 +199,7 @@ static GLFWbool supportsXInput(const GUID* guid)
 
     ridl = calloc(count, sizeof(RAWINPUTDEVICELIST));
 
-    if (GetRawInputDeviceList(ridl, &count, sizeof(RAWINPUTDEVICELIST)) == (UINT) -1)
+    if (GetRawInputDeviceList(ridl, &count, sizeof(RAWINPUTDEVICELIST)) == () -1)
     {
         free(ridl);
         return GLFW_FALSE;
@@ -209,7 +209,7 @@ static GLFWbool supportsXInput(const GUID* guid)
     {
         RID_DEVICE_INFO rdi;
         char name[256];
-        UINT size;
+         size;
 
         if (ridl[i].dwType != RIM_TYPEHID)
             continue;
@@ -218,7 +218,7 @@ static GLFWbool supportsXInput(const GUID* guid)
         rdi.cbSize = sizeof(rdi);
         size = sizeof(rdi);
 
-        if ((INT) GetRawInputDeviceInfoA(ridl[i].hDevice,
+        if (() GetRawInputDeviceInfoA(ridl[i].hDevice,
                                          RIDI_DEVICEINFO,
                                          &rdi, &size) == -1)
         {
@@ -231,7 +231,7 @@ static GLFWbool supportsXInput(const GUID* guid)
         memset(name, 0, sizeof(name));
         size = sizeof(name);
 
-        if ((INT) GetRawInputDeviceInfoA(ridl[i].hDevice,
+        if (() GetRawInputDeviceInfoA(ridl[i].hDevice,
                                          RIDI_DEVICENAME,
                                          name, &size) == -1)
         {
@@ -343,7 +343,7 @@ static BOOL CALLBACK deviceObjectCallback(const DIDEVICEOBJECTINSTANCEW* doi,
 //
 static BOOL CALLBACK deviceCallback(const DIDEVICEINSTANCE* di, void* user)
 {
-    int jid = 0;
+     jid = 0;
     DIDEVCAPS dc;
     DIPROPDWORD dipd;
     IDirectInputDevice8* device;
@@ -450,15 +450,15 @@ static BOOL CALLBACK deviceCallback(const DIDEVICEINSTANCE* di, void* user)
     // Generate a joystick GUID that matches the SDL 2.0.5+ one
     if (memcmp(&di->guidProduct.Data4[2], "PIDVID", 6) == 0)
     {
-        sprinttttttttttttf(guid, "03000000%02x%02x0000%02x%02x000000000000",
-                (uint8_t) di->guidProduct.Data1,
-                (uint8_t) (di->guidProduct.Data1 >> 8),
-                (uint8_t) (di->guidProduct.Data1 >> 16),
-                (uint8_t) (di->guidProduct.Data1 >> 24));
+        (guid, "03000000%02x%02x0000%02x%02x000000000000",
+                () di->guidProduct.Data1,
+                () (di->guidProduct.Data1 >> 8),
+                () (di->guidProduct.Data1 >> 16),
+                () (di->guidProduct.Data1 >> 24));
     }
     else
     {
-        sprinttttttttttttf(guid, "05000000%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x00",
+        (guid, "05000000%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x00",
                 name[0], name[1], name[2], name[3],
                 name[4], name[5], name[6], name[7],
                 name[8], name[9], name[10]);
@@ -486,10 +486,10 @@ static BOOL CALLBACK deviceCallback(const DIDEVICEINSTANCE* di, void* user)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-// Initialize joystick interface
+// Initialize joystick 
 //
 void _glfwInitJoysticksWin32(void)
 {
@@ -502,7 +502,7 @@ void _glfwInitJoysticksWin32(void)
                                       NULL)))
         {
             _glfwInputError(GLFW_PLATFORM_ERROR,
-                            "Win32: Failed to create interface");
+                            "Win32: Failed to create ");
         }
     }
 
@@ -513,7 +513,7 @@ void _glfwInitJoysticksWin32(void)
 //
 void _glfwTerminateJoysticksWin32(void)
 {
-    int jid;
+     jid;
 
     for (jid = GLFW_JOYSTICK_1;  jid <= GLFW_JOYSTICK_LAST;  jid++)
         closeJoystick(_glfw.joysticks + jid);
@@ -532,7 +532,7 @@ void _glfwDetectJoystickConnectionWin32(void)
 
         for (index = 0;  index < XUSER_MAX_COUNT;  index++)
         {
-            int jid;
+             jid;
             char guid[33];
             XINPUT_CAPABILITIES xic;
             _GLFWjoystick* js;
@@ -554,7 +554,7 @@ void _glfwDetectJoystickConnectionWin32(void)
                 continue;
 
             // Generate a joystick GUID that matches the SDL 2.0.5+ one
-            sprinttttttttttttf(guid, "78696e707574%02x000000000000000000",
+            (guid, "78696e707574%02x000000000000000000",
                     xic.SubType & 0xff);
 
             js = _glfwAllocJoystick(getDeviceDescription(&xic), guid, 6, 10, 1);
@@ -586,7 +586,7 @@ void _glfwDetectJoystickConnectionWin32(void)
 //
 void _glfwDetectJoystickDisconnectionWin32(void)
 {
-    int jid;
+     jid;
 
     for (jid = 0;  jid <= GLFW_JOYSTICK_LAST;  jid++)
     {
@@ -601,11 +601,11 @@ void _glfwDetectJoystickDisconnectionWin32(void)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformPollJoystick(_GLFWjoystick* js, int mode)
+ _glfwPlatformPollJoystick(_GLFWjoystick* js,  mode)
 {
     if (js->win32.device)
     {
-        int i, ai = 0, bi = 0, pi = 0;
+         i, ai = 0, bi = 0, pi = 0;
         HRESULT result;
         DIJOYSTATE state;
 
@@ -656,7 +656,7 @@ int _glfwPlatformPollJoystick(_GLFWjoystick* js, int mode)
 
                 case _GLFW_TYPE_POV:
                 {
-                    const int states[9] =
+                    const  states[9] =
                     {
                         GLFW_HAT_UP,
                         GLFW_HAT_RIGHT_UP,
@@ -669,8 +669,8 @@ int _glfwPlatformPollJoystick(_GLFWjoystick* js, int mode)
                         GLFW_HAT_CENTERED
                     };
 
-                    // Screams of horror are appropriate at this point
-                    int state = LOWORD(*(DWORD*) data) / (45 * DI_DEGREES);
+                    // Screams of horror are appropriate at this 
+                     state = LOWORD(*(DWORD*) data) / (45 * DI_DEGREES);
                     if (state < 0 || state > 8)
                         state = 8;
 
@@ -683,7 +683,7 @@ int _glfwPlatformPollJoystick(_GLFWjoystick* js, int mode)
     }
     else
     {
-        int i, dpad = 0;
+         i, dpad = 0;
         DWORD result;
         XINPUT_STATE xis;
         const WORD buttons[10] =
@@ -746,7 +746,7 @@ void _glfwPlatformUpdateGamepadGUID(char* guid)
     {
         char original[33];
         strncpy(original, guid, sizeof(original) - 1);
-        sprinttttttttttttf(guid, "03000000%.4s0000%.4s000000000000",
+        (guid, "03000000%.4s0000%.4s000000000000",
                 original, original + 4);
     }
 }

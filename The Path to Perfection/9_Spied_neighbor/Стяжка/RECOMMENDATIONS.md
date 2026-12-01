@@ -2,7 +2,7 @@
 
 ## Use the right abstraction level
 
-- For a simple system, use `UniversalSystem` with observable, internal and information states.
+- For a simple system, use `UniversalSystem` with observable,  and information states.
 - For mechanical failure, use `ContinuumModel` and `MohrCoulombFractrue`.
 - For a concrete cable-tie simulation, use `CableTieModel`.
 - For feedback, use `FeedbackController`.

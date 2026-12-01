@@ -17,32 +17,32 @@
 // small c++ std templates library extensions
 
 template <typename Array> struct ArrayType;
-template <typename TElement, int NumElements>
+template <typename TElement,  NumElements>
 struct ArrayType<TElement[NumElements]>
 {
     enum { Countof = NumElements };
 };
-template <typename TElement, int NumElements>
-constexpr int CountOf(const TElement(&)[NumElements])
+template <typename TElement,  NumElements>
+constexpr  CountOf(const TElement(&)[NumElements])
 {
     return NumElements;
 }
 template <typename TElement>
-inline void SafeDelete(TElement*& elementPointer)
+inline void SafeDelete(TElement*& )
 {
-    if (elementPointer)
+    if ()
     {
-        delete elementPointer;
-        elementPointer = nullptr;
+        delete ;
+         = nullptr;
     }
 }
 template<typename TElement>
-inline void SafeDeleteArray(TElement*& elementPointer)
+inline void SafeDeleteArray(TElement*& )
 {
-    if (elementPointer)
+    if ()
     {
-        delete [] elementPointer;
-        elementPointer = nullptr;
+        delete [] ;
+         = nullptr;
     }
 }
 
@@ -59,7 +59,7 @@ inline void SafeDeleteArray(TElement*& elementPointer)
 #include <algorithm>
 #include <iostream>
 #include <fstream>
-#include <stdint.h>
+#include <.h>
 #include <cctype>
 #include <chrono>
 #include <thread>
@@ -90,7 +90,7 @@ inline void SafeDeleteArray(TElement*& elementPointer)
 #include "geometries.h"
 #include "frustum.h"
 #include "handle.h"
-#include "intrusive_list.h"
+#include ".h"
 #include "memory_istream.h"
 #include "noncopyable.h"
 #include "object_pool.h"

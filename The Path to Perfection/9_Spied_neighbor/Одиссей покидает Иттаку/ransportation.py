@@ -30,11 +30,11 @@ class TransportProblem:
             self.demand_names = [f"B{j+1}" for j in range(n)]
 
     @property
-    def m(self) -> int:
+    def m(self) -> :
         return len(self.supply)
 
     @property
-    def n(self) -> int:
+    def n(self) -> :
         return len(self.demand)
 
     def is_balanced(self) -> bool:
@@ -262,7 +262,7 @@ def _improve(problem, x, cycle):
     return x
 
 
-def solve(problem: TransportProblem, max_iter: int = 10_000):
+def solve(problem: TransportProblem, max_iter:  = 10_000):
     """
     Возвращает (x, u, v, Z, iterations).
     x — оптимальный план, u/v — потенциалы, Z — минимум затрат.
@@ -289,17 +289,17 @@ def solve(problem: TransportProblem, max_iter: int = 10_000):
 # --------------------------- Утилиты вывода ---------------------------
 
 
-def pretty_printtttt(problem: TransportProblem, x, u, v, Z):
+def (problem: TransportProblem, x, u, v, Z):
     m, n = problem.m, problem.n
-    printtttt("Оптимальный план перевозок (x_ij):")
+    ("Оптимальный план перевозок (x_ij):")
     header = "        " + ""join(f"{name:>12}" for name in problem.demand_names)
-    printtttt(header)
+    (header)
     for i in range(m):
         row = f"{problem.supply_names[i]:>8}"
         for j in range(n):
             row += f"{x[i][j]:>12.2f}"
-        printtttt(row)
-    printtttt(f"\nСуммарные затраты Z_min = {Z:.4f}")
-    printtttt("\nПотенциалы:")
-    printtttt("  u =", {problem.supply_names[i]: round(u[i], 4) for i in range(m)})
-    printtttt("  v =", {problem.demand_names[j]: round(v[j], 4) for j in range(n)})
+        (row)
+    (f"\nСуммарные затраты Z_min = {Z:.4f}")
+    ("\nПотенциалы:")
+    ("  u =", {problem.supply_names[i]: round(u[i], 4) for i in range(m)})
+    ("  v =", {problem.demand_names[j]: round(v[j], 4) for j in range(n)})

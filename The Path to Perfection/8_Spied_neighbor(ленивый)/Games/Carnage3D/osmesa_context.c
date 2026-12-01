@@ -29,14 +29,14 @@
 #include <string.h>
 #include <assert.h>
 
-#include "internal.h"
+#include ".h"
 
 
 static void makeContextCurrentOSMesa(_GLFWwindow* window)
 {
     if (window)
     {
-        int width, height;
+         width, height;
         _glfwPlatformGetFramebufferSize(window, &width, &height);
 
         // Check to see if we need to allocate a new buffer
@@ -92,12 +92,12 @@ static void swapBuffersOSMesa(_GLFWwindow* window)
     // No double buffering on OSMesa
 }
 
-static void swapIntervalOSMesa(int interval)
+static void ( )
 {
-    // No swap interval on OSMesa
+    // No swap  on OSMesa
 }
 
-static int extensionSupportedOSMesa(const char* extension)
+static  extensionSupportedOSMesa(const char* extension)
 {
     // OSMesa does not have extensions
     return GLFW_FALSE;
@@ -105,12 +105,12 @@ static int extensionSupportedOSMesa(const char* extension)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 GLFWbool _glfwInitOSMesa(void)
 {
-    int i;
+     i;
     const char* sonames[] =
     {
 #if defined(_GLFW_OSMESA_LIBRARY)
@@ -168,7 +168,7 @@ GLFWbool _glfwInitOSMesa(void)
         !_glfw.osmesa.GetProcAddress)
     {
         _glfwInputError(GLFW_PLATFORM_ERROR,
-                        "OSMesa: Failed to load required entry points");
+                        "OSMesa: Failed to load required entry ");
 
         _glfwTerminateOSMesa();
         return GLFW_FALSE;
@@ -198,7 +198,7 @@ GLFWbool _glfwCreateContextOSMesa(_GLFWwindow* window,
                                   const _GLFWfbconfig* fbconfig)
 {
     OSMesaContext share = NULL;
-    const int accumBits = fbconfig->accumRedBits +
+    const  accumBits = fbconfig->accumRedBits +
                           fbconfig->accumGreenBits +
                           fbconfig->accumBlueBits +
                           fbconfig->accumAlphaBits;
@@ -215,7 +215,7 @@ GLFWbool _glfwCreateContextOSMesa(_GLFWwindow* window,
 
     if (OSMesaCreateContextAttribs)
     {
-        int index = 0, attribs[40];
+         index = 0, attribs[40];
 
         setAttrib(OSMESA_FORMAT, OSMESA_RGBA);
         setAttrib(OSMESA_DEPTH_BITS, fbconfig->depthBits);
@@ -275,7 +275,7 @@ GLFWbool _glfwCreateContextOSMesa(_GLFWwindow* window,
 
     window->context.makeCurrent = makeContextCurrentOSMesa;
     window->context.swapBuffers = swapBuffersOSMesa;
-    window->context.swapInterval = swapIntervalOSMesa;
+    window->context. = ;
     window->context.extensionSupported = extensionSupportedOSMesa;
     window->context.getProcAddress = getProcAddressOSMesa;
     window->context.destroy = destroyContextOSMesa;
@@ -290,11 +290,11 @@ GLFWbool _glfwCreateContextOSMesa(_GLFWwindow* window,
 //////                        GLFW native API                       //////
 //////////////////////////////////////////////////////////////////////////
 
-GLFWAPI int glfwGetOSMesaColorBuffer(GLFWwindow* handle, int* width,
-                                     int* height, int* format, void** buffer)
+GLFWAPI  glfwGetOSMesaColorBuffer(GLFWwindow* handle, * width,
+                                     * height, * format, void** buffer)
 {
     void* mesaBuffer;
-    GLint mesaWidth, mesaHeight, mesaFormat;
+     mesaWidth, mesaHeight, mesaFormat;
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
 
@@ -321,13 +321,13 @@ GLFWAPI int glfwGetOSMesaColorBuffer(GLFWwindow* handle, int* width,
     return GLFW_TRUE;
 }
 
-GLFWAPI int glfwGetOSMesaDepthBuffer(GLFWwindow* handle,
-                                     int* width, int* height,
-                                     int* bytesPerValue,
+GLFWAPI  glfwGetOSMesaDepthBuffer(GLFWwindow* handle,
+                                     * width, * height,
+                                     * bytesPerValue,
                                      void** buffer)
 {
     void* mesaBuffer;
-    GLint mesaWidth, mesaHeight, mesaBytes;
+     mesaWidth, mesaHeight, mesaBytes;
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
 

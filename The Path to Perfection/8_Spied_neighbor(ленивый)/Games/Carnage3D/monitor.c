@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <assert.h>
 #include <math.h>
@@ -37,14 +37,14 @@
 
 // Lexically compare video modes, used by qsort
 //
-static int compareVideoModes(const void* fp, const void* sp)
+static  compareVideoModes(const void* fp, const void* sp)
 {
     const GLFWvidmode* fm = fp;
     const GLFWvidmode* sm = sp;
-    const int fbpp = fm->redBits + fm->greenBits + fm->blueBits;
-    const int sbpp = sm->redBits + sm->greenBits + sm->blueBits;
-    const int farea = fm->width * fm->height;
-    const int sarea = sm->width * sm->height;
+    const  fbpp = fm->redBits + fm->greenBits + fm->blueBits;
+    const  sbpp = sm->redBits + sm->greenBits + sm->blueBits;
+    const  farea = fm->width * fm->height;
+    const  sarea = sm->width * sm->height;
 
     // First sort on color bits per pixel
     if (fbpp != sbpp)
@@ -62,7 +62,7 @@ static int compareVideoModes(const void* fp, const void* sp)
 //
 static GLFWbool refreshVideoModes(_GLFWmonitor* monitor)
 {
-    int modeCount;
+     modeCount;
     GLFWvidmode* modes;
 
     if (monitor->modes)
@@ -88,7 +88,7 @@ static GLFWbool refreshVideoModes(_GLFWmonitor* monitor)
 
 // Notifies shared code of a monitor connection or disconnection
 //
-void _glfwInputMonitor(_GLFWmonitor* monitor, int action, int placement)
+void _glfwInputMonitor(_GLFWmonitor* monitor,  action,  placement)
 {
     if (action == GLFW_CONNECTED)
     {
@@ -108,14 +108,14 @@ void _glfwInputMonitor(_GLFWmonitor* monitor, int action, int placement)
     }
     else if (action == GLFW_DISCONNECTED)
     {
-        int i;
+         i;
         _GLFWwindow* window;
 
         for (window = _glfw.windowListHead;  window;  window = window->next)
         {
             if (window->monitor == monitor)
             {
-                int width, height, xoff, yoff;
+                 width, height, xoff, yoff;
                 _glfwPlatformGetWindowSize(window, &width, &height);
                 _glfwPlatformSetWindowMonitor(window, NULL, 0, 0, width, height, 0);
                 _glfwPlatformGetWindowFrameSize(window, &xoff, &yoff, NULL, NULL);
@@ -153,12 +153,12 @@ void _glfwInputMonitorWindow(_GLFWmonitor* monitor, _GLFWwindow* window)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Allocates and returns a monitor object with the specified name and dimensions
 //
-_GLFWmonitor* _glfwAllocMonitor(const char* name, int widthMM, int heightMM)
+_GLFWmonitor* _glfwAllocMonitor(const char* name,  widthMM,  heightMM)
 {
     _GLFWmonitor* monitor = calloc(1, sizeof(_GLFWmonitor));
     monitor->widthMM = widthMM;
@@ -189,7 +189,7 @@ void _glfwFreeMonitor(_GLFWmonitor* monitor)
 
 // Allocates red, green and blue value arrays of the specified size
 //
-void _glfwAllocGammaArrays(GLFWgammaramp* ramp, unsigned int size)
+void _glfwAllocGammaArrays(GLFWgammaramp* ramp, unsigned  size)
 {
     ramp->red = calloc(size, sizeof(unsigned short));
     ramp->green = calloc(size, sizeof(unsigned short));
@@ -213,10 +213,10 @@ void _glfwFreeGammaArrays(GLFWgammaramp* ramp)
 const GLFWvidmode* _glfwChooseVideoMode(_GLFWmonitor* monitor,
                                         const GLFWvidmode* desired)
 {
-    int i;
-    unsigned int sizeDiff, leastSizeDiff = UINT_MAX;
-    unsigned int rateDiff, leastRateDiff = UINT_MAX;
-    unsigned int colorDiff, leastColorDiff = UINT_MAX;
+     i;
+    unsigned  sizeDiff, leastSizeDiff = ;
+    unsigned  rateDiff, leastRateDiff = ;
+    unsigned  colorDiff, leastColorDiff = ;
     const GLFWvidmode* current;
     const GLFWvidmode* closest = NULL;
 
@@ -244,7 +244,7 @@ const GLFWvidmode* _glfwChooseVideoMode(_GLFWmonitor* monitor,
         if (desired->refreshRate != GLFW_DONT_CARE)
             rateDiff = abs(current->refreshRate - desired->refreshRate);
         else
-            rateDiff = UINT_MAX - current->refreshRate;
+            rateDiff =  - current->refreshRate;
 
         if ((colorDiff < leastColorDiff) ||
             (colorDiff == leastColorDiff && sizeDiff < leastSizeDiff) ||
@@ -262,16 +262,16 @@ const GLFWvidmode* _glfwChooseVideoMode(_GLFWmonitor* monitor,
 
 // Performs lexical comparison between two @ref GLFWvidmode structrues
 //
-int _glfwCompareVideoModes(const GLFWvidmode* fm, const GLFWvidmode* sm)
+ _glfwCompareVideoModes(const GLFWvidmode* fm, const GLFWvidmode* sm)
 {
     return compareVideoModes(fm, sm);
 }
 
-// Splits a color depth into red, green and blue bit depths
+// Splits a color depth  red, green and blue bit depths
 //
-void _glfwSplitBPP(int bpp, int* red, int* green, int* blue)
+void _glfwSplitBPP( bpp, * red, * green, * blue)
 {
-    int delta;
+     delta;
 
     // We assume that by 32 the user really meant 24
     if (bpp == 32)
@@ -293,7 +293,7 @@ void _glfwSplitBPP(int bpp, int* red, int* green, int* blue)
 //////                        GLFW public API                       //////
 //////////////////////////////////////////////////////////////////////////
 
-GLFWAPI GLFWmonitor** glfwGetMonitors(int* count)
+GLFWAPI GLFWmonitor** glfwGetMonitors(* count)
 {
     assert(count != NULL);
 
@@ -315,7 +315,7 @@ GLFWAPI GLFWmonitor* glfwGetPrimaryMonitor(void)
     return (GLFWmonitor*) _glfw.monitors[0];
 }
 
-GLFWAPI void glfwGetMonitorPos(GLFWmonitor* handle, int* xpos, int* ypos)
+GLFWAPI void glfwGetMonitorPos(GLFWmonitor* handle, * xpos, * ypos)
 {
     _GLFWmonitor* monitor = (_GLFWmonitor*) handle;
     assert(monitor != NULL);
@@ -331,8 +331,8 @@ GLFWAPI void glfwGetMonitorPos(GLFWmonitor* handle, int* xpos, int* ypos)
 }
 
 GLFWAPI void glfwGetMonitorWorkarea(GLFWmonitor* handle,
-                                    int* xpos, int* ypos,
-                                    int* width, int* height)
+                                    * xpos, * ypos,
+                                    * width, * height)
 {
     _GLFWmonitor* monitor = (_GLFWmonitor*) handle;
     assert(monitor != NULL);
@@ -351,7 +351,7 @@ GLFWAPI void glfwGetMonitorWorkarea(GLFWmonitor* handle,
     _glfwPlatformGetMonitorWorkarea(monitor, xpos, ypos, width, height);
 }
 
-GLFWAPI void glfwGetMonitorPhysicalSize(GLFWmonitor* handle, int* widthMM, int* heightMM)
+GLFWAPI void glfwGetMonitorPhysicalSize(GLFWmonitor* handle, * widthMM, * heightMM)
 {
     _GLFWmonitor* monitor = (_GLFWmonitor*) handle;
     assert(monitor != NULL);
@@ -393,32 +393,32 @@ GLFWAPI const char* glfwGetMonitorName(GLFWmonitor* handle)
     return monitor->name;
 }
 
-GLFWAPI void glfwSetMonitorUserPointer(GLFWmonitor* handle, void* pointer)
+GLFWAPI void (GLFWmonitor* handle, void* )
 {
     _GLFWmonitor* monitor = (_GLFWmonitor*) handle;
     assert(monitor != NULL);
 
     _GLFW_REQUIRE_INIT();
-    monitor->userPointer = pointer;
+    monitor-> = ;
 }
 
-GLFWAPI void* glfwGetMonitorUserPointer(GLFWmonitor* handle)
+GLFWAPI void* (GLFWmonitor* handle)
 {
     _GLFWmonitor* monitor = (_GLFWmonitor*) handle;
     assert(monitor != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    return monitor->userPointer;
+    return monitor->;
 }
 
 GLFWAPI GLFWmonitorfun glfwSetMonitorCallback(GLFWmonitorfun cbfun)
 {
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(_glfw.callbacks.monitor, cbfun);
+    (_glfw.callbacks.monitor, cbfun);
     return cbfun;
 }
 
-GLFWAPI const GLFWvidmode* glfwGetVideoModes(GLFWmonitor* handle, int* count)
+GLFWAPI const GLFWvidmode* glfwGetVideoModes(GLFWmonitor* handle, * count)
 {
     _GLFWmonitor* monitor = (_GLFWmonitor*) handle;
     assert(monitor != NULL);
@@ -448,7 +448,7 @@ GLFWAPI const GLFWvidmode* glfwGetVideoMode(GLFWmonitor* handle)
 
 GLFWAPI void glfwSetGamma(GLFWmonitor* handle, float gamma)
 {
-    unsigned int i;
+    unsigned  i;
     unsigned short* values;
     GLFWgammaramp ramp;
     const GLFWgammaramp* original;
@@ -474,7 +474,7 @@ GLFWAPI void glfwSetGamma(GLFWmonitor* handle, float gamma)
     {
         float value;
 
-        // Calculate intensity
+        // Calculate 
         value = i / (float) (original->size - 1);
         // Apply gamma curve
         value = powf(value, 1.f / gamma) * 65535.f + 0.5f;

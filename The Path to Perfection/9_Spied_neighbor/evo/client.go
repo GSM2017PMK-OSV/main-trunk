@@ -17,10 +17,10 @@ import (
 	"slices"
 	"time"
 
-	"github.com/cloud-ru/evo-cmcp/internal/httpretry"
-	"github.com/cloud-ru/evo-cmcp/internal/i18n"
-	"github.com/cloud-ru/evo-cmcp/internal/pager"
-	"github.com/cloud-ru/evo-cmcp/internal/secretsent"
+	"github.com/cloud-ru/evo-cmcp//httpretry"
+	"github.com/cloud-ru/evo-cmcp//i18n"
+	"github.com/cloud-ru/evo-cmcp//pager"
+	"github.com/cloud-ru/evo-cmcp//secretsent"
 )
 
 const defaultBaseURL = "https://containers.api.cloud.ru"
@@ -40,7 +40,7 @@ func New(token, projectID, baseURL string) *Client {
 	return &Client{http: httpretry.NewClient(60 * time.Second), base: baseURL, token: token, projectID: projectID}
 }
 
-func (c *Client) do(ctx context.Context, method, path string, query url.Values, body any) ([]byte, int, error) {
+func (c *Client) do(ctx context.Context, method, path string, query url.Values, body any) ([]byte, , error) {
 	if query == nil {
 		query = url.Values{}
 	}
@@ -75,7 +75,7 @@ func (c *Client) do(ctx context.Context, method, path string, query url.Values, 
 	return httpretry.ReadAPIResponse(req, resp, 0)
 }
 
-func apiError(status int, body []byte) error {
+func apiError(status , body []byte) error {
 	var e struct {
 		Message string `json:"message"`
 	}
@@ -114,15 +114,15 @@ type Container struct {
 	Name          string     `json:"name"`
 	Image         string     `json:"image"`
 	Resources     *Resources `json:"resources,omitempty"`
-	ContainerPort int        `json:"containerPort,omitempty"`
+	ContainerPort         `json:"containerPort,omitempty"`
 	Env           []Env      `json:"env,omitempty"`
 	Command       []string   `json:"command,omitempty"`
 	Args          []string   `json:"args,omitempty"`
 }
 
 type Scaling struct {
-	MinInstanceCount int `json:"minInstanceCount"`
-	MaxInstanceCount int `json:"maxInstanceCount"`
+	MinInstanceCount  `json:"minInstanceCount"`
+	MaxInstanceCount  `json:"maxInstanceCount"`
 }
 
 type Template struct {
@@ -273,7 +273,7 @@ type LogsResult struct {
 	// Lines are the newest lines by time, oldest first.
 	Lines []map[string]any
 	// Read is how many lines the API returned in all pages.
-	Read int
+	Read 
 	// Cut reports that logsMaxPages pages were read and the API still
 	// named a next page: older or newer lines (the order of the API is not
 	// described) may be missing.
@@ -286,7 +286,7 @@ type LogsResult struct {
 // empty page or a page already seen (a token the API ignores), as
 // artifact.ListRegistries does. System logs (/systemLogs) have no
 // pagination in the specification: one request.
-func (c *Client) Logs(ctx context.Context, name string, system bool, tail int) (*LogsResult, error) {
+func (c *Client) Logs(ctx context.Context, name string, system bool, tail ) (*LogsResult, error) {
 	var all []map[string]any
 	res := &LogsResult{}
 	if system {
@@ -355,7 +355,7 @@ func (c *Client) logsPage(ctx context.Context, path string, q url.Values) (*logs
 // firstTimestamp (ContainerSystemLog). Lines without a time that parses
 // sort first and keep the order of the API between them; tail <= 0 keeps
 // all.
-func lastByTime(lines []map[string]any, tail int, system bool) []map[string]any {
+func lastByTime(lines []map[string]any, tail , system bool) []map[string]any {
 	keys := []string{"timestamp"}
 	if system {
 		keys = []string{"lastTimestamp", "firstTimestamp"}
@@ -378,7 +378,7 @@ func lastByTime(lines []map[string]any, tail int, system bool) []map[string]any 
 	for i, m := range lines {
 		ls[i] = line{at(m), m}
 	}
-	slices.SortStableFunc(ls, func(a, b line) int { return a.t.Compare(b.t) })
+	slices.SortStableFunc(ls, func(a, b line)  { return a.t.Compare(b.t) })
 	if tail > 0 && len(ls) > tail {
 		ls = ls[len(ls)-tail:]
 	}

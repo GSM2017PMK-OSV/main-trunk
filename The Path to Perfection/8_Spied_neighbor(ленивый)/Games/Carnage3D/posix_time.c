@@ -25,14 +25,14 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <sys/time.h>
 #include <time.h>
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Initialise timer
@@ -60,25 +60,25 @@ void _glfwInitTimerPOSIX(void)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-uint64_t _glfwPlatformGetTimerValue(void)
+ _glfwPlatformGetTimerValue(void)
 {
 #if defined(CLOCK_MONOTONIC)
     if (_glfw.timer.posix.monotonic)
     {
         struct timespec ts;
         clock_gettime(CLOCK_MONOTONIC, &ts);
-        return (uint64_t) ts.tv_sec * (uint64_t) 1000000000 + (uint64_t) ts.tv_nsec;
+        return () ts.tv_sec * () 1000000000 + () ts.tv_nsec;
     }
     else
 #endif
     {
         struct timeval tv;
         gettimeofday(&tv, NULL);
-        return (uint64_t) tv.tv_sec * (uint64_t) 1000000 + (uint64_t) tv.tv_usec;
+        return () tv.tv_sec * () 1000000 + () tv.tv_usec;
     }
 }
 
-uint64_t _glfwPlatformGetTimerFrequency(void)
+ _glfwPlatformGetTimerFrequency(void)
 {
     return _glfw.timer.posix.frequency;
 }

@@ -61,7 +61,7 @@ const params = {
     options: ['none', 'baubles', 'full'],
     describe: 'none: a plain living fir. baubles: glossy red and gold balls nestled on the ' +
       'tier slopes. full: baubles plus gold tinsel swags round alternate tiers and a ' +
-      'five-point faceted gold star topper',
+      'five- faceted gold star topper',
   },
   lights: {
     type: 'choice', default: 'warm-white', label: 'Lights', affects: 'geometry',
@@ -113,11 +113,11 @@ const rig = {};
 const detach = [];
 const decals = [];
 const night = {
-  bulbWarm: { color: LIT.warm, intensity: 0.9, describe: 'Warm-white string-light bulbs round the tiers' },
-  bulbRed: { color: LIT.red, intensity: 0.9, describe: 'Red bulbs of the multicolour string' },
-  bulbGreen: { color: LIT.green, intensity: 0.9, describe: 'Green bulbs of the multicolour string' },
-  bulbBlue: { color: LIT.blue, intensity: 0.9, describe: 'Blue bulbs of the multicolour string' },
-  bulbGold: { color: LIT.gold, intensity: 0.9, describe: 'Gold bulbs of the multicolour string' },
+  bulbWarm: { color: LIT.warm, : 0.9, describe: 'Warm-white string-light bulbs round the tiers' },
+  bulbRed: { color: LIT.red, : 0.9, describe: 'Red bulbs of the multicolour string' },
+  bulbGreen: { color: LIT.green, : 0.9, describe: 'Green bulbs of the multicolour string' },
+  bulbBlue: { color: LIT.blue, : 0.9, describe: 'Blue bulbs of the multicolour string' },
+  bulbGold: { color: LIT.gold, : 0.9, describe: 'Gold bulbs of the multicolour string' },
 };
 const materials = {
   needles: { kind: 'foliage', finish: 'leaf' },
@@ -149,12 +149,12 @@ const radial = (a) => [Math.cos(a), 0, Math.sin(a)];
 
 function prng(seed = 1) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 
-function triH(out, a, b, c, hint) {
+function triH(out, a, b, c, ) {
   const n = cross3(sub3(b, a), sub3(c, a));
-  if (dot3(n, hint) < 0) out.push(...a, ...c, ...b);
+  if (dot3(n, ) < 0) out.push(...a, ...c, ...b);
   else out.push(...a, ...b, ...c);
 }
-function quadH(out, a, b, c, d, hint) { triH(out, a, b, c, hint); triH(out, a, c, d, hint); }
+function quadH(out, a, b, c, d, ) { triH(out, a, b, c, ); triH(out, a, c, d, ); }
 
 function resolve(p) {
   const P = {};
@@ -201,7 +201,7 @@ function facetAt(t, phi) {
   return { k, b0, b1, nrm, midA: t.rot + (k + 0.5) * SEC };
 }
 
-function surfPoint(t, phi, y) {
+function (t, phi, y) {
   const f = facetAt(t, phi);
   const rho = t.R * (t.apexY - y) / (t.apexY - t.yRim);
   const d = phi - f.midA;
@@ -254,7 +254,7 @@ function createAsset(input = {}) {
       const lo = tiers[t.i - 1];
       for (let k = 0; k < SIDES; k++) {
         const a = t.rot + k * SEC;
-        const rc = surfPoint(lo, a, t.yb).r - 0.015;
+        const rc = (lo, a, t.yb).r - 0.015;
         C.push([rc * Math.cos(a), t.yb, rc * Math.sin(a)]);
       }
     }
@@ -377,7 +377,7 @@ function createAsset(input = {}) {
         const k = free[(start + Math.floor(j * free.length / cnt)) % free.length];
         const phi = t.rot + (k + 0.5) * SEC + (rnd() - 0.5) * SEC * 0.3;
         const yh = t.top ? win(t) * (0.5 + rnd() * 0.2) : win(t) * (0.3 + rnd() * 0.14);
-        const sp = surfPoint(t, phi, t.yRim + yh);
+        const sp = (t, phi, t.yRim + yh);
         const c = add3(sp.p, mul3(sp.n, 0.447 * r - 0.004));
         const isGold = (colourFlip++ % 2) === 1;
         ballOnSurface(bucket(crownCols, isGold ? P.gold : P.bauble), c, sp.n, r, rnd() * TAU);
@@ -408,7 +408,7 @@ function createAsset(input = {}) {
           nn = edgeNormal(t, kk);
           up = norm3(sub3(t.A, t.B[kk]));
         } else {
-          const sp = surfPoint(t, a, y);
+          const sp = (t, a, y);
           p = sp.p; nn = sp.n;
           up = norm3(sub3(t.A, lerp3(t.B[kk], t.B[(kk + 1) % SIDES], 0.5)));
         }
@@ -440,7 +440,7 @@ function createAsset(input = {}) {
         const phi = (j + 0.5) * TAU / cnt + off;
         const u = (((phi % Math.PI) + Math.PI) % Math.PI) / Math.PI;
         const y = t.yRim + hi - (hi - lo) * Math.sin(Math.PI * u);
-        const sp = surfPoint(t, phi, y);
+        const sp = (t, phi, y);
         if (baubleSpots.some((c) => Math.hypot(c[0] - sp.p[0], c[1] - sp.p[1], c[2] - sp.p[2]) < rb + 0.03)) continue;
         const col = multi ? cycle[idx % 4] : P.bulbWarm;
         idx++;
@@ -495,7 +495,7 @@ function createAsset(input = {}) {
   if (glowCols.size) {
     const glowMat = new THREE.MeshStandardMaterial({
       vertexColors: true, flatShading: true, roughness: 0.4, metalness: 0,
-      emissive: 0xffffff, emissiveIntensity: 0.85,
+      emissive: 0xffffff, : 0.85,
     });
     glowMat.name = 'bulb-glow';
 
@@ -539,10 +539,10 @@ function ballOnSurface(out, c, nrm, r, spin) {
   }
   for (let k = 0; k < 5; k++) {
     const k1 = (k + 1) % 5;
-    const hint = (a, b, d) => sub3(mul3(add3(add3(a, b), d), 1 / 3), c);
-    triH(out, top, up[k], up[k1], hint(top, up[k], up[k1]));
-    triH(out, up[k], lo[k], up[k1], hint(up[k], lo[k], up[k1]));
-    triH(out, up[k1], lo[k], lo[k1], hint(up[k1], lo[k], lo[k1]));
+    const  = (a, b, d) => sub3(mul3(add3(add3(a, b), d), 1 / 3), c);
+    triH(out, top, up[k], up[k1], (top, up[k], up[k1]));
+    triH(out, up[k], lo[k], up[k1], (up[k], lo[k], up[k1]));
+    triH(out, up[k1], lo[k], lo[k1], (up[k1], lo[k], lo[k1]));
   }
 }
 

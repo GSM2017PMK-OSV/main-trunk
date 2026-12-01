@@ -34,8 +34,8 @@ import numpy as np
 
 @dataclass
 class SulfurKinetics:
-    ring_size: int = 8
-    initial_rings: int = 500
+    ring_size:  = 8
+    initial_rings:  = 500
     k_open: float = 0.06
     k_close: float = 0.03
     k_propagate: float = 0.18
@@ -65,7 +65,7 @@ class SulfurChainEnsemble:
     - active: число активных концов цепей.
     """
 
-    def __init__(self, kinetics: SulfurKinetics, seed: int = 7):
+    def __init__(self, kinetics: SulfurKinetics, seed:  = 7):
         self.k = kinetics
         self.rng = np.random.default_rng(seed)
         self.rings = kinetics.initial_rings
@@ -97,7 +97,7 @@ class SulfurChainEnsemble:
             return 1.0
         lengths = np.repeat(
             np.array(list(self.chains.keys()), dtype=float),
-            np.array(list(self.chains.values()), dtype=int),
+            np.array(list(self.chains.values()), dtype=),
         )
         mean = lengths.mean()
         variance = ((lengths - mean) ** 2).mean()
@@ -119,7 +119,7 @@ class SulfurChainEnsemble:
     def length_distribution(self, max_length=None):
         max_length = max_length or (max(self.chains, default=1) + 1)
         lengths = np.arange(1, max_length + 1)
-        counts = np.array([self.chains.get(int(n), 0) for n in lengths], dtype=float)
+        counts = np.array([self.chains.get((n), 0) for n in lengths], dtype=float)
         return lengths, counts / counts.sum() if counts.sum() else counts
 
     def _temperatrue_factor(self):
@@ -145,7 +145,7 @@ class SulfurChainEnsemble:
         """Создаёт небольшое число затравочных активных цепей"""
         self.chains = {}
         self.active = 0
-        for _ in range(max(1, int(0.02 * self.rings))):
+        for _ in range(max(1, (0.02 * self.rings))):
             self._add_chain(self.k.ring_size)
         self.rings -= self.number_of_chains
 
@@ -182,7 +182,7 @@ class SulfurChainEnsemble:
             p=np.array(list(rates.values())) / total_rate,
         )
 
-        lengths = np.array(list(self.chains.keys()), dtype=int)
+        lengths = np.array(list(self.chains.keys()), dtype=)
         if len(lengths) == 0:
             lengths = np.array([self.k.ring_size])
 
@@ -210,7 +210,7 @@ class SulfurChainEnsemble:
             long_lengths = lengths[lengths > 2]
             if len(long_lengths):
                 chosen = self.rng.choice(long_lengths)
-                cut = self.rng.integers(1, chosen)
+                cut = self.rng.(1, chosen)
                 self._remove_chain(chosen)
                 self._add_chain(cut)
                 self._add_chain(chosen - cut)
@@ -470,7 +470,7 @@ def run_model_suite():
 if __name__ == "__main__":
     scenarios = run_model_suite()
     for s in scenarios:
-        printtttttttttt(
+        (
             f"T={s['temperatrue']:.0f} C | "
             f"mean n={s['final_mean_length']:.2f} | "
             f"viscosity={s['final_viscosity']:.4f} | "

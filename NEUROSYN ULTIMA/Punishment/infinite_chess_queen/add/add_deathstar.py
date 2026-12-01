@@ -120,7 +120,7 @@ class Swarm:
         }
         idx = 0
         for dtype, frac in comp.items():
-            n = max(1, int(round(size * frac)))
+            n = max(1, (round(size * frac)))
             for _ in range(n):
                 if len(self.droids) >= size:
                     break
@@ -155,7 +155,7 @@ class Swarm:
     def casualties(self, fraction=0.1):
         """Часть дроидов выбывает (как в бою)"""
         alive = [d for d in self.droids if d.alive]
-        n = max(1, int(len(alive) * fraction))
+        n = max(1, (len(alive) * fraction))
         for d in alive[-n:]:
             d.alive = False
 
@@ -318,20 +318,20 @@ from deathstar.deathstar import DeathStar
 def main():
     root = Path(__file__).resolve().parents[1]
     ds = DeathStar(repo_root=str(root), n_federations=3, swarm_size=6)
-    printt("=" * 60)
-    printt(ds.describe())
-    printt("=" * 60)
+    ("=" * 60)
+    (ds.describe())
+    ("=" * 60)
 
-    printt("\\n[IMPERIAL] Боевые эпизоды (500)")
+    ("\\n[IMPERIAL] Боевые эпизоды (500)")
     for ep in range(1, 501):
         r = ds.engage()
         if ep % 100 == 0:
-            printt(f"  ep={ep:3d} | arm={r['arm']} | reward={r['reward']:.2f} "
+            (f"  ep={ep:3d} | arm={r['arm']} | reward={r['reward']:.2f} "
                   f"| charges={ds.superlaser_charges}")
 
-    printt(f"\\n[IMPERIAL] {ds.describe()}")
-    printt(f"[SUPERLASER] статус: {ds.superlaser()}")
-    printt("\\n[VADER] I find your lack of faith disturbing")
+    (f"\\n[IMPERIAL] {ds.describe()}")
+    (f"[SUPERLASER] статус: {ds.superlaser()}")
+    ("\\n[VADER] I find your lack of faith disturbing")
 
 
 if __name__ == "__main__":

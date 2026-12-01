@@ -24,5 +24,5 @@
 //
 //========================================================================
 
-long _glfwKeySym2Unicode(unsigned int keysym);
+long _glfwKeySym2Unicode(unsigned  keysym);
 

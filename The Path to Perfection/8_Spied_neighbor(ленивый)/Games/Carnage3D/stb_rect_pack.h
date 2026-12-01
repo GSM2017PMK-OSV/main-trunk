@@ -1,7 +1,7 @@
 // stb_rect_pack.h - v0.11 - public domain - rectangle packing
 // Sean Barrett 2014
 //
-// Useful for e.g. packing rectangular textrues into an atlas.
+// Useful for e.g. packing rectangular textrues  an atlas.
 // Does not do rotation.
 //
 // Not necessarily the awesomest packing method, but better than
@@ -27,7 +27,7 @@
 //    Sean Barrett
 //  Minor featrues
 //    Martins Mozeiko
-//    github:IntellectualKitty
+//    github:
 //
 //  Bugfixes / warning fixes
 //    Jeremy Jaussaud
@@ -73,12 +73,12 @@ typedef struct stbrp_node    stbrp_node;
 typedef struct stbrp_rect    stbrp_rect;
 
 #ifdef STBRP_LARGE_RECTS
-typedef int            stbrp_coord;
+typedef             stbrp_coord;
 #else
 typedef unsigned short stbrp_coord;
 #endif
 
-STBRP_DEF int stbrp_pack_rects (stbrp_context *context, stbrp_rect *rects, int num_rects);
+STBRP_DEF  stbrp_pack_rects (stbrp_context *context, stbrp_rect *rects,  num_rects);
 // Assign packed locations to rectangles. The rectangles are of type
 // 'stbrp_rect' defined below, stored in the array 'rects', and there
 // are 'num_rects' many of them.
@@ -93,8 +93,8 @@ STBRP_DEF int stbrp_pack_rects (stbrp_context *context, stbrp_rect *rects, int n
 // while this function is running, as the function temporarily reorders
 // the array while it executes.
 //
-// To pack into another rectangle, you need to call stbrp_init_target
-// again. To continue packing into the same rectangle, you can call
+// To pack  another rectangle, you need to call stbrp_init_target
+// again. To continue packing  the same rectangle, you can call
 // this function again. Calling this multiple times with multiple rect
 // arrays will probably produce worse packing results than calling it
 // a single time with the full rectangle array, but the option is
@@ -106,24 +106,24 @@ STBRP_DEF int stbrp_pack_rects (stbrp_context *context, stbrp_rect *rects, int n
 struct stbrp_rect
 {
    // reserved for your use:
-   int            id;
+               id;
 
    // input:
    stbrp_coord    w, h;
 
    // output:
    stbrp_coord    x, y;
-   int            was_packed;  // non-zero if valid packing
+               was_packed;  // non-zero if valid packing
 
 }; // 16 bytes, nominally
 
 
-STBRP_DEF void stbrp_init_target (stbrp_context *context, int width, int height, stbrp_node *nodes, int num_nodes);
+STBRP_DEF void stbrp_init_target (stbrp_context *context,  width,  height, stbrp_node *nodes,  num_nodes);
 // Initialize a rectangle packer to:
 //    pack a rectangle that is 'width' by 'height' in dimensions
 //    using temporary storage provided by the array 'nodes', which is 'num_nodes' long
 //
-// You must call this function every time you start packing into a new target.
+// You must call this function every time you start packing  a new target.
 //
 // There is no "shutdown" function. The 'nodes' memory must stay valid for
 // the following stbrp_pack_rects() call (or calls), but can be freed after
@@ -134,18 +134,18 @@ STBRP_DEF void stbrp_init_target (stbrp_context *context, int width, int height,
 //   or  2. call stbrp_allow_out_of_mem() defined below with 'allow_out_of_mem = 1'
 //
 // If you don't do either of the above things, widths will be quantized to multiples
-// of small integers to guarantee the algorithm doesn't run out of temporary storage.
+// of small  to guarantee the algorithm doesn't run out of temporary storage.
 //
 // If you do #2, then the non-quantized algorithm will be used, but the algorithm
 // may run out of temporary storage and be unable to pack some rectangles.
 
-STBRP_DEF void stbrp_setup_allow_out_of_mem (stbrp_context *context, int allow_out_of_mem);
+STBRP_DEF void stbrp_setup_allow_out_of_mem (stbrp_context *context,  allow_out_of_mem);
 // Optionally call this function after init but before doing any packing to
 // change the handling of the out-of-temp-memory scenario, described above.
 // If you call init again, this will be reset to the default (false).
 
 
-STBRP_DEF void stbrp_setup_heuristic (stbrp_context *context, int heuristic);
+STBRP_DEF void stbrp_setup_heuristic (stbrp_context *context,  heuristic);
 // Optionally select which packing heuristic the library should use. Different
 // heuristics will produce better/worse results for different data sets.
 // If you call init again, this will be reset to the default.
@@ -171,12 +171,12 @@ struct stbrp_node
 
 struct stbrp_context
 {
-   int width;
-   int height;
-   int align;
-   int init_mode;
-   int heuristic;
-   int num_nodes;
+    width;
+    height;
+    align;
+    init_mode;
+    heuristic;
+    num_nodes;
    stbrp_node *active_head;
    stbrp_node *free_head;
    stbrp_node extra[2]; // we allocate two extra nodes so optimal user-node-count is 'width' not 'width+2'
@@ -215,7 +215,7 @@ enum
    STBRP__INIT_skyline = 1
 };
 
-STBRP_DEF void stbrp_setup_heuristic(stbrp_context *context, int heuristic)
+STBRP_DEF void stbrp_setup_heuristic(stbrp_context *context,  heuristic)
 {
    switch (context->init_mode) {
       case STBRP__INIT_skyline:
@@ -227,7 +227,7 @@ STBRP_DEF void stbrp_setup_heuristic(stbrp_context *context, int heuristic)
    }
 }
 
-STBRP_DEF void stbrp_setup_allow_out_of_mem(stbrp_context *context, int allow_out_of_mem)
+STBRP_DEF void stbrp_setup_allow_out_of_mem(stbrp_context *context,  allow_out_of_mem)
 {
    if (allow_out_of_mem)
       // if it's ok to run out of memory, then don't bother aligning them;
@@ -247,9 +247,9 @@ STBRP_DEF void stbrp_setup_allow_out_of_mem(stbrp_context *context, int allow_ou
    }
 }
 
-STBRP_DEF void stbrp_init_target(stbrp_context *context, int width, int height, stbrp_node *nodes, int num_nodes)
+STBRP_DEF void stbrp_init_target(stbrp_context *context,  width,  height, stbrp_node *nodes,  num_nodes)
 {
-   int i;
+    i;
 #ifndef STBRP_LARGE_RECTS
    STBRP_ASSERT(width <= 0xffff && height <= 0xffff);
 #endif
@@ -280,11 +280,11 @@ STBRP_DEF void stbrp_init_target(stbrp_context *context, int width, int height, 
 }
 
 // find minimum y position if it starts at x1
-static int stbrp__skyline_find_min_y(stbrp_context *c, stbrp_node *first, int x0, int width, int *pwaste)
+static  stbrp__skyline_find_min_y(stbrp_context *c, stbrp_node *first,  x0,  width,  *pwaste)
 {
    stbrp_node *node = first;
-   int x1 = x0 + width;
-   int min_y, visited_width, waste_area;
+    x1 = x0 + width;
+    min_y, visited_width, waste_area;
 
    STBRP__NOTUSED(c);
 
@@ -317,7 +317,7 @@ static int stbrp__skyline_find_min_y(stbrp_context *c, stbrp_node *first, int x0
             visited_width += node->next->x - node->x;
       } else {
          // add waste area
-         int under_width = node->next->x - node->x;
+          under_width = node->next->x - node->x;
          if (under_width + visited_width > width)
             under_width = width - visited_width;
          waste_area += under_width * (min_y - node->y);
@@ -332,13 +332,13 @@ static int stbrp__skyline_find_min_y(stbrp_context *c, stbrp_node *first, int x0
 
 typedef struct
 {
-   int x,y;
+    x,y;
    stbrp_node **prev_link;
 } stbrp__findresult;
 
-static stbrp__findresult stbrp__skyline_find_best_pos(stbrp_context *c, int width, int height)
+static stbrp__findresult stbrp__skyline_find_best_pos(stbrp_context *c,  width,  height)
 {
-   int best_waste = (1<<30), best_x, best_y = (1 << 30);
+    best_waste = (1<<30), best_x, best_y = (1 << 30);
    stbrp__findresult fr;
    stbrp_node **prev, *node, *tail, **best = NULL;
 
@@ -350,7 +350,7 @@ static stbrp__findresult stbrp__skyline_find_best_pos(stbrp_context *c, int widt
    node = c->active_head;
    prev = &c->active_head;
    while (node->x + width <= c->width) {
-      int y,waste;
+       y,waste;
       y = stbrp__skyline_find_min_y(c, node, node->x, width, &waste);
       if (c->heuristic == STBRP_HEURISTIC_Skyline_BL_sortHeight) { // actually just want to test BL
          // bottom left
@@ -382,7 +382,7 @@ static stbrp__findresult stbrp__skyline_find_best_pos(stbrp_context *c, int widt
    //     ____________________
    //    |____________________|
    //
-   //            into
+   //            
    //
    //   |                         |
    //   |             ____________|
@@ -400,8 +400,8 @@ static stbrp__findresult stbrp__skyline_find_best_pos(stbrp_context *c, int widt
       while (tail->x < width)
          tail = tail->next;
       while (tail) {
-         int xpos = tail->x - width;
-         int y,waste;
+          xpos = tail->x - width;
+          y,waste;
          STBRP_ASSERT(xpos >= 0);
          // find the left position that matches this
          while (node->next->x <= xpos) {
@@ -431,7 +431,7 @@ static stbrp__findresult stbrp__skyline_find_best_pos(stbrp_context *c, int widt
    return fr;
 }
 
-static stbrp__findresult stbrp__skyline_pack_rectangle(stbrp_context *context, int width, int height)
+static stbrp__findresult stbrp__skyline_pack_rectangle(stbrp_context *context,  width,  height)
 {
    // find best position according to heuristic
    stbrp__findresult res = stbrp__skyline_find_best_pos(context, width, height);
@@ -453,8 +453,8 @@ static stbrp__findresult stbrp__skyline_pack_rectangle(stbrp_context *context, i
 
    context->free_head = node->next;
 
-   // insert the new node into the right starting point, and
-   // let 'cur' point to the remaining nodes needing to be
+   // insert the new node  the right starting , and
+   // let 'cur'  to the remaining nodes needing to be
    // stiched back in
 
    cur = *res.prev_link;
@@ -493,7 +493,7 @@ static stbrp__findresult stbrp__skyline_pack_rectangle(stbrp_context *context, i
 
    {
       stbrp_node *L1 = NULL, *L2 = NULL;
-      int count=0;
+       count=0;
       cur = context->active_head;
       while (cur) {
          L1 = cur;
@@ -513,7 +513,7 @@ static stbrp__findresult stbrp__skyline_pack_rectangle(stbrp_context *context, i
    return res;
 }
 
-static int rect_height_compare(const void *a, const void *b)
+static  rect_height_compare(const void *a, const void *b)
 {
    const stbrp_rect *p = (const stbrp_rect *) a;
    const stbrp_rect *q = (const stbrp_rect *) b;
@@ -524,7 +524,7 @@ static int rect_height_compare(const void *a, const void *b)
    return (p->w > q->w) ? -1 : (p->w < q->w);
 }
 
-static int rect_original_order(const void *a, const void *b)
+static  rect_original_order(const void *a, const void *b)
 {
    const stbrp_rect *p = (const stbrp_rect *) a;
    const stbrp_rect *q = (const stbrp_rect *) b;
@@ -537,11 +537,11 @@ static int rect_original_order(const void *a, const void *b)
 #define STBRP__MAXVAL  0xffff
 #endif
 
-STBRP_DEF int stbrp_pack_rects(stbrp_context *context, stbrp_rect *rects, int num_rects)
+STBRP_DEF  stbrp_pack_rects(stbrp_context *context, stbrp_rect *rects,  num_rects)
 {
-   int i, all_rects_packed = 1;
+    i, all_rects_packed = 1;
 
-   // we use the 'was_packed' field internally to allow sorting/unsorting
+   // we use the 'was_packed' field  to allow sorting/unsorting
    for (i=0; i < num_rects; ++i) {
       rects[i].was_packed = i;
       #ifndef STBRP_LARGE_RECTS
@@ -604,14 +604,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ------------------------------------------------------------------------------
 ALTERNATIVE B - Public Domain (www.unlicense.org)
-This is free and unencumbered software released into the public domain.
+This is free and unencumbered software released  the public domain.
 Anyone is free to copy, modify, publish, use, compile, sell, or distribute this
 software, either in source code form or as a compiled binary, for any purpose,
 commercial or non-commercial, and by any means.
 In jurisdictions that recognize copyright laws, the author or authors of this
-software dedicate any and all copyright interest in the software to the public
+software dedicate any and all copyright  in the software to the public
 domain. We make this dedication for the benefit of the public at large and to
-the detriment of our heirs and successors. We intend this dedication to be an
+the detriment of our heirs and successors. We  this dedication to be an
 overt act of relinquishment in perpetuity of all present and futrue rights to
 this software under copyright law.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR

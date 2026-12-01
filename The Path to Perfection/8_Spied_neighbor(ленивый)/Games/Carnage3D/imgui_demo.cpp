@@ -3,7 +3,7 @@
 // dear imgui, v1.73 WIP
 // (demo code)
 
-// Message to the person tempted to delete this file when integrating Dear ImGui into their code base:
+// Message to the person tempted to delete this file when  Dear ImGui  their code base:
 // Do NOT remove this file from your project! Think again! It is the most useful reference code that you and other coders
 // will want to refer to and call. Have the ImGui::ShowDemoWindow() function wired in an always-available debug menu of
 // your game/app! Removing this file from your project is hindering access to documentation for everyone in your team,
@@ -23,11 +23,11 @@
 // reentrant or used in multiple threads. This might be a pattern you will want to use in your code, but most of the real data
 // you would be editing is likely going to be stored outside your functions.
 
-// The Demo code is this file is designed to be easy to copy-and-paste in into your application!
+// The Demo code is this file is designed to be easy to copy-and-paste in  your application!
 // Because of this:
 // - We never omit the ImGui:: namespace when calling functions, even though most of our code is already in the same namespace.
 // - We try to declare static variables in the local scope, as close as possible to the code using them.
-// - We never use any of the helpers/facilities used internally by dear imgui, unless it has been ex...
+// - We never use any of the helpers/facilities used  by dear imgui, unless it has been ex...
 // - We never use maths operators on ImVec2/ImVec4. For other imgui sources files, they are provided...
 //   for your own sources file they are optional and require you either enable those, either provide...
 //   Because we don't want to assume anything about your support of maths operators, we don't use them in imgui_demo.cpp.
@@ -61,28 +61,28 @@ Index of this file:
 
 #include "imgui.h"
 #include <ctype.h>          // toupper
-#include <limits.h>         // INT_MIN, INT_MAX
+#include <limits.h>         // , 
 #include <math.h>           // sqrtf, powf, cosf, sinf, floorf, ceilf
-#include <stdio.h>          // vsnprinttttttttttttf, sscanf, printtttttttttttf
+#include <stdio.h>          // , sscanf, 
 #include <stdlib.h>         // NULL, malloc, free, atoi
 #if defined(_MSC_VER) && _MSC_VER <= 1500 // MSVC 2008 or earlier
-#include <stddef.h>         // intptr_t
+#include <stddef.h>         // 
 #else
-#include <stdint.h>         // intptr_t
+#include <.h>         // 
 #endif
 
 #ifdef _MSC_VER
-#pragma warning (disable: 4996) // 'This function or variable may be unsafe': strcpy, strdup, sprintf, vsnprintf, sscanf, fopen
+#pragma warning (disable: 4996) // 'This function or variable may be unsafe': strcpy, strdup, , , sscanf, fopen
 #endif
 #if defined(__clang__)
 #pragma clang diagnostic ignoreeeeeeeeeeed "-Wold-style-cast"             // warning : use of old-style cast  ...
 #pragma clang diagnostic ignoreeeeeeeeeeed "-Wdeprecated-declarations"    // warning : 'xx' is deprecated: The...
-#pragma clang diagnostic ignored "-Wint-to-void-pointer-cast"   // warning : cast to 'void *' from smaller integer type 'int'
+#pragma clang diagnostic ignored "--to-void--cast"   // warning : cast to 'void *' from smaller  type ''
 #pragma clang diagnostic ignored "-Wformat-security"            // warning : warning: format string is not a string literal
 #pragma clang diagnostic ignoreeeeeeeeeeed "-Wexit-time-destructors"      // warning : declaration requires an...
 #pragma clang diagnostic ignoreeeeeeeeeeed "-Wunused-macros"              // warning : warning: macro is not u...
-#if __has_warning("-Wzero-as-null-pointer-constant")
-#pragma clang diagnostic ignoreeeeeeeeeeed "-Wzero-as-null-pointer-constant"  // warning : zero as null pointe...
+#if __has_warning("-Wzero-as-null--constant")
+#pragma clang diagnostic ignoreeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wdouble-promotion")
 #pragma clang diagnostic ignoreeeeeeeeeeed "-Wdouble-promotion"           // warning: implicit conversion from...
@@ -92,7 +92,7 @@ Index of this file:
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic ignored "-Wpragmas"                      // warning: unknown option after '#pragma GCC diagnostic' kind
-#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"          // warning: cast to pointer from integer of different size
+#pragma GCC diagnostic ignored "--to--cast"          // warning: cast to  from  of different size
 #pragma GCC diagnostic ignoreeeeeeeeeeed "-Wformat-security"              // warning : format string is not a ...
 #pragma GCC diagnostic ignoreeeeeeeeeeed "-Wdouble-promotion"             // warning: implicit conversion from...
 #pragma GCC diagnostic ignored "-Wconversion"                   // warning: conversion to 'xxxx' from 'xxxx' may alter its value
@@ -102,8 +102,8 @@ Index of this file:
 // Play it nice with Windows users. Notepad in 2017 still doesn't display text data with Unix-style \n.
 #ifdef _WIN32
 #define IM_NEWLINE  "\r\n"
-#define snprinttttttttttttf    _snprinttttttttttttf
-#define vsnprinttttttttttttf   _vsnprinttttttttttttf
+#define     
+#define    
 #else
 #define IM_NEWLINE  "\n"
 #endif
@@ -142,7 +142,7 @@ static void HelpMarker(const char* desc)
     ImGui::TextDisabled("(?)");
     if (ImGui::IsItemHovered())
     {
-        ImGui::BeginTooltip();
+        ImGui::();
         ImGui::PushTextWrapPos(ImGui::GetFontSize() * 35.0f);
         ImGui::TextUnformatted(desc);
         ImGui::PopTextWrapPos();
@@ -178,7 +178,7 @@ void ImGui::ShowUserGuide()
 // [SECTION] Demo Window / ShowDemoWindow()
 //-----------------------------------------------------------------------------
 
-// We split the contents of the big ShowDemoWindow() function into smaller functions (because the li...
+// We split the contents of the big ShowDemoWindow() function  smaller functions (because the li...
 static void ShowDemoWindowWidgets();
 static void ShowDemoWindowLayout();
 static void ShowDemoWindowPopups();
@@ -324,12 +324,12 @@ void ImGui::ShowDemoWindow(bool* p_open)
 
         if (ImGui::TreeNode("Configuration##2"))
         {
-            ImGui::CheckboxFlags("io.ConfigFlags: NavEnableKeyboard", (unsigned int *)&io.ConfigFlag...
-            ImGui::CheckboxFlags("io.ConfigFlags: NavEnableGamepad", (unsigned int *)&io.ConfigFlags...
+            ImGui::CheckboxFlags("io.ConfigFlags: NavEnableKeyboard", (unsigned  *)&io.ConfigFlag...
+            ImGui::CheckboxFlags("io.ConfigFlags: NavEnableGamepad", (unsigned  *)&io.ConfigFlags...
             ImGui::SameLine(); HelpMarker("Required back-end to feed in gamepad inputs in io.NavInpu...
-            ImGui::CheckboxFlags("io.ConfigFlags: NavEnableSetMousePos", (unsigned int *)&io.ConfigF...
+            ImGui::CheckboxFlags("io.ConfigFlags: NavEnableSetMousePos", (unsigned  *)&io.ConfigF...
             ImGui::SameLine(); HelpMarker("Instruct navigation to move the mouse cursor. See comment...
-            ImGui::CheckboxFlags("io.ConfigFlags: NoMouse", (unsigned int *)&io.ConfigFlags, ImGuiConfigFlags_NoMouse);
+            ImGui::CheckboxFlags("io.ConfigFlags: NoMouse", (unsigned  *)&io.ConfigFlags, ImGuiConfigFlags_NoMouse);
             if (io.ConfigFlags & ImGuiConfigFlags_NoMouse) // Create a way to restore this flag othe...
             {
                 if (fmodf((float)ImGui::GetTime(), 0.40f) < 0.20f)
@@ -340,7 +340,7 @@ void ImGui::ShowDemoWindow(bool* p_open)
                 if (ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Space)))
                     io.ConfigFlags &= ~ImGuiConfigFlags_NoMouse;
             }
-            ImGui::CheckboxFlags("io.ConfigFlags: NoMouseCursorChange", (unsigned int *)&io.ConfigFl...
+            ImGui::CheckboxFlags("io.ConfigFlags: NoMouseCursorChange", (unsigned  *)&io.ConfigFl...
             ImGui::SameLine(); HelpMarker("Instruct back-end to not alter mouse cursor shape and visibility");
             ImGui::Checkbox("io.ConfigInputTextCursorBlink", &io.ConfigInputTextCursorBlink);
             ImGui::SameLine(); HelpMarker("Set to false to disable blinking cursor, for users who consider it distracting");
@@ -357,10 +357,10 @@ void ImGui::ShowDemoWindow(bool* p_open)
         {
             HelpMarker("Those flags are set by the back-ends (imgui_impl_xxx files) to specify their capabilities");
             ImGuiBackendFlags backend_flags = io.BackendFlags; // Make a local copy to avoid modifying actual back-end flags.
-            ImGui::CheckboxFlags("io.BackendFlags: HasGamepad", (unsigned int *)&backend_flags, ImGuiBackendFlags_HasGamepad);
-            ImGui::CheckboxFlags("io.BackendFlags: HasMouseCursors", (unsigned int *)&backend_flags,...
-            ImGui::CheckboxFlags("io.BackendFlags: HasSetMousePos", (unsigned int *)&backend_flags, ...
-            ImGui::CheckboxFlags("io.BackendFlags: RendererHasVtxOffset", (unsigned int *)&backend_f...
+            ImGui::CheckboxFlags("io.BackendFlags: HasGamepad", (unsigned  *)&backend_flags, ImGuiBackendFlags_HasGamepad);
+            ImGui::CheckboxFlags("io.BackendFlags: HasMouseCursors", (unsigned  *)&backend_flags,...
+            ImGui::CheckboxFlags("io.BackendFlags: HasSetMousePos", (unsigned  *)&backend_flags, ...
+            ImGui::CheckboxFlags("io.BackendFlags: RendererHasVtxOffset", (unsigned  *)&backend_f...
             ImGui::TreePop();
             ImGui::Separator();
         }
@@ -420,7 +420,7 @@ static void ShowDemoWindowWidgets()
 
     if (ImGui::TreeNode("Basic"))
     {
-        static int clicked = 0;
+        static  clicked = 0;
         if (ImGui::Button("Button"))
             clicked++;
         if (clicked & 1)
@@ -432,13 +432,13 @@ static void ShowDemoWindowWidgets()
         static bool check = true;
         ImGui::Checkbox("checkbox", &check);
 
-        static int e = 0;
+        static  e = 0;
         ImGui::RadioButton("radio a", &e, 0); ImGui::SameLine();
         ImGui::RadioButton("radio b", &e, 1); ImGui::SameLine();
         ImGui::RadioButton("radio c", &e, 2);
 
         // Color buttons, demonstrate using PushID() to add unique identifier in the ID stack, and changing style.
-        for (int i = 0; i < 7; i++)
+        for ( i = 0; i < 7; i++)
         {
             if (i > 0)
                 ImGui::SameLine();
@@ -457,7 +457,7 @@ static void ShowDemoWindowWidgets()
         ImGui::SameLine();
 
         // Arrow buttons with Repeater
-        static int counter = 0;
+        static  counter = 0;
         float spacing = ImGui::GetStyle().ItemInnerSpacing.x;
         ImGui::PushButtonRepeat(true);
         if (ImGui::ArrowButton("##left", ImGuiDir_Left)) { counter--; }
@@ -475,7 +475,7 @@ static void ShowDemoWindowWidgets()
         ImGui::Text("- or me");
         if (ImGui::IsItemHovered())
         {
-            ImGui::BeginTooltip();
+            ImGui::();
             ImGui::Text("I am a fancy tooltip");
             static float arr[] = { 0.6f, 0.1f, 1.0f, 0.5f, 0.92f, 0.1f, 0.2f };
             ImGui::PlotLines("Curve", arr, IM_ARRAYSIZE(arr));
@@ -490,7 +490,7 @@ static void ShowDemoWindowWidgets()
             // Using the _simplified_ one-liner Combo() api here
             // See "Combo" section for examples of how to use the more complete BeginCombo()/EndCombo() api.
             const char* items[] = { "AAAA", "BBBB", "CCCC", "DDDD", "EEEE", "FFFF", "GGGG", "HHHH", ...
-            static int item_current = 0;
+            static  item_current = 0;
             ImGui::Combo("combo", &item_current, items, IM_ARRAYSIZE(items));
             ImGui::SameLine(); HelpMarker("Refer to the \"Combo\" section below for an explanation o...
         }
@@ -501,10 +501,10 @@ static void ShowDemoWindowWidgets()
             ImGui::SameLine(); HelpMarker("USER:\nHold SHIFT or use mouse to select text.\n" "CTRL+L...
 
             static char str1[128] = "";
-            ImGui::InputTextWithHint("input text (w/ hint)", "enter text here", str1, IM_ARRAYSIZE(str1));
+            ImGui::("input text (w/ )", "enter text here", str1, IM_ARRAYSIZE(str1));
 
-            static int i0 = 123;
-            ImGui::InputInt("input int", &i0);
+            static  i0 = 123;
+            ImGui::("input ", &i0);
             ImGui::SameLine(); HelpMarker("You can apply arithmetic operators +,*,/ on numerical val...
 
             static float f0 = 0.001f;
@@ -522,11 +522,11 @@ static void ShowDemoWindowWidgets()
         }
 
         {
-            static int i1 = 50, i2 = 42;
-            ImGui::DragInt("drag int", &i1, 1);
+            static  i1 = 50, i2 = 42;
+            ImGui::("drag ", &i1, 1);
             ImGui::SameLine(); HelpMarker("Click and drag to edit value.\nHold SHIFT/ALT for faster/...
 
-            ImGui::DragInt("drag int 0..100", &i2, 1, 0, 100, "%d%%");
+            ImGui::("drag  0..100", &i2, 1, 0, 100, "%d%%");
 
             static float f1=1.00f, f2=0.0067f;
             ImGui::DragFloat("drag float", &f1, 0.005f);
@@ -534,8 +534,8 @@ static void ShowDemoWindowWidgets()
         }
 
         {
-            static int i1=0;
-            ImGui::SliderInt("slider int", &i1, -1, 3);
+            static  i1=0;
+            ImGui::("slider ", &i1, -1, 3);
             ImGui::SameLine(); HelpMarker("CTRL+click to input value");
 
             static float f1=0.123f, f2=0.0f;
@@ -545,14 +545,14 @@ static void ShowDemoWindowWidgets()
             static float angle = 0.0f;
             ImGui::SliderAngle("slider angle", &angle);
 
-            // Using the format string to display a name instead of an integer.
+            // Using the format string to display a name instead of an .
             // Here we completely omit '%d' from the format string, so it'll only display a name.
-            // This technique can also be used with DragInt().
+            // This technique can also be used with ().
             enum Element { Element_Fire, Element_Earth, Element_Air, Element_Water, Element_COUNT };
             const char* element_names[Element_COUNT] = { "Fire", "Earth", "Air", "Water" };
-            static int current_element = Element_Fire;
+            static  current_element = Element_Fire;
             const char* current_element_name = (current_element >= 0 && current_element < Element_CO...
-            ImGui::SliderInt("slider enum", &current_element, 0, Element_COUNT - 1, current_element_name);
+            ImGui::("slider enum", &current_element, 0, Element_COUNT - 1, current_element_name);
             ImGui::SameLine(); HelpMarker("Using the format string parameter to display a name inste...
         }
 
@@ -568,10 +568,10 @@ static void ShowDemoWindowWidgets()
         {
             // List box
             const char* listbox_items[] = { "Apple", "Banana", "Cherry", "Kiwi", "Mango", "Orange", ...
-            static int listbox_item_current = 1;
+            static  listbox_item_current = 1;
             ImGui::ListBox("listbox\n(single select)", &listbox_item_current, listbox_items, IM_ARRAYSIZE(listbox_items), 4);
 
-            //static int listbox_item_current2 = 2;
+            //static  listbox_item_current2 = 2;
             //ImGui::SetNextItemWidth(-1);
             //ImGui::ListBox("##listbox2", &listbox_item_current2, listbox_items, IM_ARRAYSIZE(listbox_items), 4);
         }
@@ -581,7 +581,7 @@ static void ShowDemoWindowWidgets()
 
     // Testing ImGuiOnceUponAFrame helper.
     //static ImGuiOnceUponAFrame once;
-    //for (int i = 0; i < 5; i++)
+    //for ( i = 0; i < 5; i++)
     //    if (once)
     //        ImGui::Text("This will be displayed only once");
 
@@ -589,14 +589,14 @@ static void ShowDemoWindowWidgets()
     {
         if (ImGui::TreeNode("Basic trees"))
         {
-            for (int i = 0; i < 5; i++)
+            for ( i = 0; i < 5; i++)
             {
                 // Use SetNextItemOpen() so set the default state of a node to be open.
                 // We could also use TreeNodeEx() with the ImGuiTreeNodeFlags_DefaultOpen flag to achieve the same thing!
                 if (i == 0)
                     ImGui::SetNextItemOpen(true, ImGuiCond_Once);
 
-                if (ImGui::TreeNode((void*)(intptr_t)i, "Child %d", i))
+                if (ImGui::TreeNode((void*)()i, "Child %d", i))
                 {
                     ImGui::Text("blah blah");
                     ImGui::SameLine();
@@ -616,10 +616,10 @@ static void ShowDemoWindowWidgets()
             if (align_label_with_current_x_position)
                 ImGui::Unindent(ImGui::GetTreeNodeToLabelSpacing());
 
-            static int selection_mask = (1 << 2); // Dumb representation of what may be user-side se...
-            int node_clicked = -1;                // Temporary storage of what node we have clicked ...
+            static  selection_mask = (1 << 2); // Dumb representation of what may be user-side se...
+             node_clicked = -1;                // Temporary storage of what node we have clicked ...
             ImGui::PushStyleVar(ImGuiStyleVar_IndentSpacing, ImGui::GetFontSize()*3); // Increase sp...
-            for (int i = 0; i < 6; i++)
+            for ( i = 0; i < 6; i++)
             {
                 // Disable the default open on single-click behavior and pass in Selected flag according to our selection state.
                 ImGuiTreeNodeFlags node_flags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_OpenOnDoubleClick;
@@ -628,7 +628,7 @@ static void ShowDemoWindowWidgets()
                 if (i < 3)
                 {
                     // Items 0..2 are Tree Node
-                    bool node_open = ImGui::TreeNodeEx((void*)(intptr_t)i, node_flags, "Selectable Node %d", i);
+                    bool node_open = ImGui::TreeNodeEx((void*)()i, node_flags, "Selectable Node %d", i);
                     if (ImGui::IsItemClicked())
                         node_clicked = i;
                     if (node_open)
@@ -643,7 +643,7 @@ static void ShowDemoWindowWidgets()
                     // The only reason we use TreeNode at all is to allow selection of the leaf.
                     // Otherwise we can use BulletText() or advance the cursor by GetTreeNodeToLabelSpacing() and call Text().
                     node_flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen; // ImGuiTreeNodeFlags_Bullet
-                    ImGui::TreeNodeEx((void*)(intptr_t)i, node_flags, "Selectable Leaf %d", i);
+                    ImGui::TreeNodeEx((void*)()i, node_flags, "Selectable Leaf %d", i);
                     if (ImGui::IsItemClicked())
                         node_clicked = i;
                 }
@@ -671,13 +671,13 @@ static void ShowDemoWindowWidgets()
         if (ImGui::CollapsingHeader("Header"))
         {
             ImGui::Text("IsItemHovered: %d", ImGui::IsItemHovered());
-            for (int i = 0; i < 5; i++)
+            for ( i = 0; i < 5; i++)
                 ImGui::Text("Some content %d", i);
         }
         if (ImGui::CollapsingHeader("Header with a close button", &closable_group))
         {
             ImGui::Text("IsItemHovered: %d", ImGui::IsItemHovered());
-            for (int i = 0; i < 5; i++)
+            for ( i = 0; i < 5; i++)
                 ImGui::Text("More content %d", i);
         }
         ImGui::TreePop();
@@ -685,9 +685,9 @@ static void ShowDemoWindowWidgets()
 
     if (ImGui::TreeNode("Bullets"))
     {
-        ImGui::BulletText("Bullet point 1");
-        ImGui::BulletText("Bullet point 2\nOn multiple lines");
-        ImGui::Bullet(); ImGui::Text("Bullet point 3 (two calls)");
+        ImGui::BulletText("Bullet  1");
+        ImGui::BulletText("Bullet  2\nOn multiple lines");
+        ImGui::Bullet(); ImGui::Text("Bullet  3 (two calls)");
         ImGui::Bullet(); ImGui::SmallButton("Button");
         ImGui::TreePop();
     }
@@ -761,7 +761,7 @@ static void ShowDemoWindowWidgets()
         // Here we are grabbing the font textrue because that's the only one we have access to inside the demo code.
         // Remember that ImTextrueID is just storage for whatever you want it to be, it is essential...
         // If you use one of the default imgui_impl_XXXX.cpp renderer, they all have comments at the...
-        // (for example, the imgui_impl_dx11.cpp renderer expect a 'ID3D11ShaderResourceView*' point...
+        // (for example, the imgui_impl_dx11.cpp renderer expect a 'ID3D11ShaderResourceView*' ...
         // If you decided that ImTextrueID = MyEngineTextrue*, then you can pass your MyEngineTextur...
         // Using ShowMetricsWindow() as a "debugger" to inspect the draw data that are being passed ...
         // Consider using the lower-level ImDrawList::AddImage() API, via ImGui::GetWindowDrawList()->AddImage().
@@ -774,7 +774,7 @@ static void ShowDemoWindowWidgets()
         ImGui::Image(my_tex_id, ImVec2(my_tex_w, my_tex_h), ImVec2(0,0), ImVec2(1,1), ImVec4(1.0f,1....
         if (ImGui::IsItemHovered())
         {
-            ImGui::BeginTooltip();
+            ImGui::();
             float region_sz = 32.0f;
             float region_x = io.MousePos.x - pos.x - region_sz * 0.5f; if (region_x < 0.0f) region_x...
             float region_y = io.MousePos.y - pos.y - region_sz * 0.5f; if (region_y < 0.0f) region_y...
@@ -787,11 +787,11 @@ static void ShowDemoWindowWidgets()
             ImGui::EndTooltip();
         }
         ImGui::TextWrapped("And now some textrued buttons");
-        static int pressed_count = 0;
-        for (int i = 0; i < 8; i++)
+        static  pressed_count = 0;
+        for ( i = 0; i < 8; i++)
         {
             ImGui::PushID(i);
-            int frame_padding = -1 + i;     // -1 = uses default padding
+             frame_padding = -1 + i;     // -1 = uses default padding
             if (ImGui::ImageButton(my_tex_id, ImVec2(32,32), ImVec2(0,0), ImVec2(32.0f/my_tex_w,32/m...
                 pressed_count += 1;
             ImGui::PopID();
@@ -806,20 +806,20 @@ static void ShowDemoWindowWidgets()
     {
         // Expose flags as checkbox for the demo
         static ImGuiComboFlags flags = 0;
-        ImGui::CheckboxFlags("ImGuiComboFlags_PopupAlignLeft", (unsigned int*)&flags, ImGuiComboFlags_PopupAlignLeft);
+        ImGui::CheckboxFlags("ImGuiComboFlags_PopupAlignLeft", (unsigned *)&flags, ImGuiComboFlags_PopupAlignLeft);
         ImGui::SameLine(); HelpMarker("Only makes a difference if the popup is larger than the combo");
-        if (ImGui::CheckboxFlags("ImGuiComboFlags_NoArrowButton", (unsigned int*)&flags, ImGuiComboFlags_NoArrowButton))
+        if (ImGui::CheckboxFlags("ImGuiComboFlags_NoArrowButton", (unsigned *)&flags, ImGuiComboFlags_NoArrowButton))
             flags &= ~ImGuiComboFlags_NoPreview;     // Clear the other flag, as we cannot combine both
-        if (ImGui::CheckboxFlags("ImGuiComboFlags_NoPreview", (unsigned int*)&flags, ImGuiComboFlags_NoPreview))
+        if (ImGui::CheckboxFlags("ImGuiComboFlags_NoPreview", (unsigned *)&flags, ImGuiComboFlags_NoPreview))
             flags &= ~ImGuiComboFlags_NoArrowButton; // Clear the other flag, as we cannot combine both
 
         // General BeginCombo() API, you have full control over your selection data and display type.
-        // (your selection data could be an index, a pointer to the object, an id for the object, a ...
+        // (your selection data could be an index, a  to the object, an id for the object, a ...
         const char* items[] = { "AAAA", "BBBB", "CCCC", "DDDD", "EEEE", "FFFF", "GGGG", "HHHH", "III...
         static const char* item_current = items[0];            // Here our selection is a single poi...
         if (ImGui::BeginCombo("combo 1", item_current, flags)) // The second parameter is the label ...
         {
-            for (int n = 0; n < IM_ARRAYSIZE(items); n++)
+            for ( n = 0; n < IM_ARRAYSIZE(items); n++)
             {
                 bool is_selected = (item_current == items[n]);
                 if (ImGui::Selectable(items[n], is_selected))
@@ -831,16 +831,16 @@ static void ShowDemoWindowWidgets()
         }
 
         // Simplified one-liner Combo() API, using values packed in a single constant string
-        static int item_current_2 = 0;
+        static  item_current_2 = 0;
         ImGui::Combo("combo 2 (one-liner)", &item_current_2, "aaaa\0bbbb\0cccc\0dddd\0eeee\0\0");
 
         // Simplified one-liner Combo() using an array of const char*
-        static int item_current_3 = -1; // If the selection isn't within 0..count, Combo won't display a preview
+        static  item_current_3 = -1; // If the selection isn't within 0..count, Combo won't display a preview
         ImGui::Combo("combo 3 (array)", &item_current_3, items, IM_ARRAYSIZE(items));
 
         // Simplified one-liner Combo() using an accessor function
-        struct FuncHolder { static bool ItemGetter(void* data, int idx, const char** out_str) { *out...
-        static int item_current_4 = 0;
+        struct FuncHolder { static bool ItemGetter(void* data,  idx, const char** out_str) { *out...
+        static  item_current_4 = 0;
         ImGui::Combo("combo 4 (function)", &item_current_4, &FuncHolder::ItemGetter, items, IM_ARRAYSIZE(items));
 
         ImGui::TreePop();
@@ -866,11 +866,11 @@ static void ShowDemoWindowWidgets()
         }
         if (ImGui::TreeNode("Selection State: Single Selection"))
         {
-            static int selected = -1;
-            for (int n = 0; n < 5; n++)
+            static  selected = -1;
+            for ( n = 0; n < 5; n++)
             {
                 char buf[32];
-                sprinttttttttttttf(buf, "Object %d", n);
+                (buf, "Object %d", n);
                 if (ImGui::Selectable(buf, selected == n))
                     selected = n;
             }
@@ -880,10 +880,10 @@ static void ShowDemoWindowWidgets()
         {
             HelpMarker("Hold CTRL and click to select multiple items");
             static bool selection[5] = { false, false, false, false, false };
-            for (int n = 0; n < 5; n++)
+            for ( n = 0; n < 5; n++)
             {
                 char buf[32];
-                sprinttttttttttttf(buf, "Object %d", n);
+                (buf, "Object %d", n);
                 if (ImGui::Selectable(buf, selection[n]))
                 {
                     if (!ImGui::GetIO().KeyCtrl)    // Clear selection when CTRL is not held
@@ -893,7 +893,7 @@ static void ShowDemoWindowWidgets()
             }
             ImGui::TreePop();
         }
-        if (ImGui::TreeNode("Rendering more text into the same line"))
+        if (ImGui::TreeNode("Rendering more text  the same line"))
         {
             // Using the Selectable() override that takes "bool* p_selected" parameter and toggle your booleans automatically.
             static bool selected[3] = { false, false, false };
@@ -906,9 +906,9 @@ static void ShowDemoWindowWidgets()
         {
             ImGui::Columns(3, NULL, false);
             static bool selected[16] = { 0 };
-            for (int i = 0; i < 16; i++)
+            for ( i = 0; i < 16; i++)
             {
-                char label[32]; sprinttttttttttttf(label, "Item %d", i);
+                char label[32]; (label, "Item %d", i);
                 if (ImGui::Selectable(label, &selected[i])) {}
                 ImGui::NextColumn();
             }
@@ -918,14 +918,14 @@ static void ShowDemoWindowWidgets()
         if (ImGui::TreeNode("Grid"))
         {
             static bool selected[4*4] = { true, false, false, false, false, true, false, false, fals...
-            for (int i = 0; i < 4*4; i++)
+            for ( i = 0; i < 4*4; i++)
             {
                 ImGui::PushID(i);
                 if (ImGui::Selectable("Sailor", &selected[i], 0, ImVec2(50,50)))
                 {
                     // Note: We _unnecessarily_ test for both x/y and i here only to silence some st...
-                    int x = i % 4;
-                    int y = i / 4;
+                     x = i % 4;
+                     y = i / 4;
                     if (x > 0)           { selected[i - 1] ^= 1; }
                     if (x < 3 && i < 15) { selected[i + 1] ^= 1; }
                     if (y > 0 && i > 3)  { selected[i - 4] ^= 1; }
@@ -940,13 +940,13 @@ static void ShowDemoWindowWidgets()
         {
             HelpMarker("Alignment applies when a selectable is larger than its text content.\nBy def...
             static bool selected[3*3] = { true, false, true, false, true, false, true, false, true };
-            for (int y = 0; y < 3; y++)
+            for ( y = 0; y < 3; y++)
             {
-                for (int x = 0; x < 3; x++)
+                for ( x = 0; x < 3; x++)
                 {
                     ImVec2 alignment = ImVec2((float)x / 2.0f, (float)y / 2.0f);
                     char name[32];
-                    sprinttttttttttttf(name, "(%.1f,%.1f)", alignment.x, alignment.y);
+                    (name, "(%.1f,%.1f)", alignment.x, alignment.y);
                     if (x > 0) ImGui::SameLine();
                     ImGui::PushStyleVar(ImGuiStyleVar_SelectableTextAlign, alignment);
                     ImGui::Selectable(name, &selected[3*y+x], ImGuiSelectableFlags_None, ImVec2(80,80));
@@ -970,7 +970,7 @@ static void ShowDemoWindowWidgets()
                 " the hexadecimal encoding of one offending instruction,\n"
                 " more formally, the invalid operand with locked CMPXCHG8B\n"
                 " instruction bug, is a design flaw in the majority of\n"
-                " Intel Pentium, Pentium MMX, and Pentium OverDrive\n"
+                "  Pentium, Pentium MMX, and Pentium OverDrive\n"
                 " processors (all in the P5 microarchitectrue).\n"
                 "*/\n\n"
                 "label:\n"
@@ -978,9 +978,9 @@ static void ShowDemoWindowWidgets()
 
             static ImGuiInputTextFlags flags = ImGuiInputTextFlags_AllowTabInput;
             HelpMarker("You can use the ImGuiInputTextFlags_CallbackResize facility if you need to w...
-            ImGui::CheckboxFlags("ImGuiInputTextFlags_ReadOnly", (unsigned int*)&flags, ImGuiInputTextFlags_ReadOnly);
-            ImGui::CheckboxFlags("ImGuiInputTextFlags_AllowTabInput", (unsigned int*)&flags, ImGuiInputTextFlags_AllowTabInput);
-            ImGui::CheckboxFlags("ImGuiInputTextFlags_CtrlEnterForNewLine", (unsigned int*)&flags, I...
+            ImGui::CheckboxFlags("ImGuiInputTextFlags_ReadOnly", (unsigned *)&flags, ImGuiInputTextFlags_ReadOnly);
+            ImGui::CheckboxFlags("ImGuiInputTextFlags_AllowTabInput", (unsigned *)&flags, ImGuiInputTextFlags_AllowTabInput);
+            ImGui::CheckboxFlags("ImGuiInputTextFlags_CtrlEnterForNewLine", (unsigned *)&flags, I...
             ImGui::InputTextMultiline("##source", text, IM_ARRAYSIZE(text), ImVec2(-FLT_MIN, ImGui::...
             ImGui::TreePop();
         }
@@ -992,14 +992,14 @@ static void ShowDemoWindowWidgets()
             static char buf3[64] = ""; ImGui::InputText("hexadecimal", buf3, 64, ImGuiInputTextFlags...
             static char buf4[64] = ""; ImGui::InputText("uppercase", buf4, 64, ImGuiInputTextFlags_CharsUppercase);
             static char buf5[64] = ""; ImGui::InputText("no blank", buf5, 64, ImGuiInputTextFlags_CharsNoBlank);
-            struct TextFilters { static int FilterImGuiLetters(ImGuiInputTextCallbackData* data) { i...
+            struct TextFilters { static  FilterImGuiLetters(ImGuiInputTextCallbackData* data) { i...
             static char buf6[64] = ""; ImGui::InputText("\"imgui\" letters", buf6, 64, ImGuiInputTex...
 
             ImGui::Text("Password input");
             static char bufpass[64] = "password123";
             ImGui::InputText("password", bufpass, 64, ImGuiInputTextFlags_Password | ImGuiInputTextFlags_CharsNoBlank);
             ImGui::SameLine(); HelpMarker("Display all characters as '*'\nDisable clipboard cut and copy.\nDisable logging.\n");
-            ImGui::InputTextWithHint("password (w/ hint)", "<password>", bufpass, 64, ImGuiInputText...
+            ImGui::("password (w/ )", "<password>", bufpass, 64, ImGuiInputText...
             ImGui::InputText("password (clear)", bufpass, 64, ImGuiInputTextFlags_CharsNoBlank);
             ImGui::TreePop();
         }
@@ -1011,7 +1011,7 @@ static void ShowDemoWindowWidgets()
             HelpMarker("Demonstrate using ImGuiInputTextFlags_CallbackResize to wire your resizable ...
             struct Funcs
             {
-                static int MyResizeCallback(ImGuiInputTextCallbackData* data)
+                static  MyResizeCallback(ImGuiInputTextCallbackData* data)
                 {
                     if (data->EventFlag == ImGuiInputTextFlags_CallbackResize)
                     {
@@ -1023,7 +1023,7 @@ static void ShowDemoWindowWidgets()
                     return 0;
                 }
 
-                // Tip: Because ImGui:: is a namespace you would typicall add your own function into...
+                // Tip: Because ImGui:: is a namespace you would typicall add your own function ...
                 // For example, you may add a function called ImGui::InputText(const char* label, MyString* my_str).
                 static bool MyInputTextMultiline(const char* label, ImVector<char>* my_str, const Im...
                 {
@@ -1054,9 +1054,9 @@ static void ShowDemoWindowWidgets()
         ImGui::PlotLines("Frame Times", arr, IM_ARRAYSIZE(arr));
 
         // Create a dummy array of contiguous float values to plot
-        // Tip: If your float aren't contiguous but part of a structrue, you can pass a pointer to y...
+        // Tip: If your float aren't contiguous but part of a structrue, you can pass a  to y...
         static float values[90] = { 0 };
-        static int values_offset = 0;
+        static  values_offset = 0;
         static double refresh_time = 0.0;
         if (!animate || refresh_time == 0.0)
             refresh_time = ImGui::GetTime();
@@ -1075,16 +1075,16 @@ static void ShowDemoWindowWidgets()
         // FIXME: This is rather awkward because current plot API only pass in indices. We probably ...
         struct Funcs
         {
-            static float Sin(void*, int i) { return sinf(i * 0.1f); }
-            static float Saw(void*, int i) { return (i & 1) ? 1.0f : -1.0f; }
+            static float Sin(void*,  i) { return sinf(i * 0.1f); }
+            static float Saw(void*,  i) { return (i & 1) ? 1.0f : -1.0f; }
         };
-        static int func_type = 0, display_count = 70;
+        static  func_type = 0, display_count = 70;
         ImGui::Separator();
         ImGui::SetNextItemWidth(100);
         ImGui::Combo("func", &func_type, "Sin\0Saw\0");
         ImGui::SameLine();
-        ImGui::SliderInt("Sample count", &display_count, 1, 400);
-        float (*func)(void*, int) = (func_type == 0) ? Funcs::Sin : Funcs::Saw;
+        ImGui::("Sample count", &display_count, 1, 400);
+        float (*func)(void*, ) = (func_type == 0) ? Funcs::Sin : Funcs::Saw;
         ImGui::PlotLines("Lines", func, NULL, display_count, 0, NULL, -1.0f, 1.0f, ImVec2(0,80));
         ImGui::PlotHistogram("Histogram", func, NULL, display_count, 0, NULL, -1.0f, 1.0f, ImVec2(0,80));
         ImGui::Separator();
@@ -1106,7 +1106,7 @@ static void ShowDemoWindowWidgets()
 
         float progress_saturated = (progress < 0.0f) ? 0.0f : (progress > 1.0f) ? 1.0f : progress;
         char buf[32];
-        sprinttttttttttttf(buf, "%d/%d", (int)(progress_saturated*1753), 1753);
+        (buf, "%d/%d", ()(progress_saturated*1753), 1753);
         ImGui::ProgressBar(progress, ImVec2(0.f,0.f), buf);
         ImGui::TreePop();
     }
@@ -1148,7 +1148,7 @@ static void ShowDemoWindowWidgets()
         static ImVec4 saved_palette[32] = { };
         if (saved_palette_init)
         {
-            for (int n = 0; n < IM_ARRAYSIZE(saved_palette); n++)
+            for ( n = 0; n < IM_ARRAYSIZE(saved_palette); n++)
             {
                 ImGui::ColorConvertHSVtoRGB(n / 31.0f, 0.8f, 0.8f, saved_palette[n].x, saved_palette[n].y, saved_palette[n].z);
                 saved_palette[n].w = 1.0f; // Alpha
@@ -1180,7 +1180,7 @@ static void ShowDemoWindowWidgets()
                 color = backup_color;
             ImGui::Separator();
             ImGui::Text("Palette");
-            for (int n = 0; n < IM_ARRAYSIZE(saved_palette); n++)
+            for ( n = 0; n < IM_ARRAYSIZE(saved_palette); n++)
             {
                 ImGui::PushID(n);
                 if ((n % 8) != 0)
@@ -1188,7 +1188,7 @@ static void ShowDemoWindowWidgets()
                 if (ImGui::ColorButton("##palette", saved_palette[n], ImGuiColorEditFlags_NoAlpha | ...
                     color = ImVec4(saved_palette[n].x, saved_palette[n].y, saved_palette[n].z, color.w); // Preserve alpha!
 
-                // Allow user to drop colors into each palette entry
+                // Allow user to drop colors  each palette entry
                 // (Note that ColorButton is already a drag source by default, unless using ImGuiColorEditFlags_NoDragDrop)
                 if (ImGui::BeginDragDropTarget())
                 {
@@ -1214,8 +1214,8 @@ static void ShowDemoWindowWidgets()
         static bool side_preview = true;
         static bool ref_color = false;
         static ImVec4 ref_color_v(1.0f,0.0f,1.0f,0.5f);
-        static int display_mode = 0;
-        static int picker_mode = 0;
+        static  display_mode = 0;
+        static  picker_mode = 0;
         ImGui::Checkbox("With Alpha", &alpha);
         ImGui::Checkbox("With Alpha Bar", &alpha_bar);
         ImGui::Checkbox("With Side Preview", &side_preview);
@@ -1247,8 +1247,8 @@ static void ShowDemoWindowWidgets()
 
         ImGui::Text("Programmatically set defaults:");
         ImGui::SameLine(); HelpMarker("SetColorEditOptions() is designed to allow you to set boot-ti...
-        if (ImGui::Button("Default: Uint8 + HSV + Hue Bar"))
-            ImGui::SetColorEditOptions(ImGuiColorEditFlags_Uint8 | ImGuiColorEditFlags_DisplayHSV | ...
+        if (ImGui::Button("Default:  + HSV + Hue Bar"))
+            ImGui::SetColorEditOptions( | ImGuiColorEditFlags_DisplayHSV | ...
         if (ImGui::Button("Default: Float + HDR + Hue Wheel"))
             ImGui::SetColorEditOptions(ImGuiColorEditFlags_Float | ImGuiColorEditFlags_HDR | ImGuiColorEditFlags_PickerHueWheel);
 
@@ -1268,9 +1268,9 @@ static void ShowDemoWindowWidgets()
     if (ImGui::TreeNode("Range Widgets"))
     {
         static float begin = 10, end = 90;
-        static int begin_i = 100, end_i = 1000;
+        static  begin_i = 100, end_i = 1000;
         ImGui::DragFloatRange2("range", &begin, &end, 0.25f, 0.0f, 100.0f, "Min: %.1f %%", "Max: %.1f %%");
-        ImGui::DragIntRange2("range int (no bounds)", &begin_i, &end_i, 5, 0, 0, "Min: %d units", "Max: %d units");
+        ImGui::("range  (no bounds)", &begin_i, &end_i, 5, 0, 0, "Min: %d units", "Max: %d units");
         ImGui::TreePop();
     }
 
@@ -1280,7 +1280,7 @@ static void ShowDemoWindowWidgets()
         // To avoid polluting the public API with all possible combinations, we use the ImGuiDataType enum to pass the type,
         // and passing all arguments by address.
         // This is the reason the test code below creates local variables to hold "zero" "one" etc. for each types.
-        // In practice, if you frequently use a given type that is not covered by the normal API entry points, you can wrap it
+        // In practice, if you frequently use a given type that is not covered by the normal API entry , you can wrap it
         // yourself inside a 1 line function which can take typed argument as value instead of void*, and then pass their address
         // to the generic function. For example:
         //   bool MySliderU64(const char *label, u64* value, u64 min = 0, u64 max = 0, const char* format = "%lld")
@@ -1299,7 +1299,7 @@ static void ShowDemoWindowWidgets()
         const ImU8    u8_zero  = 0,   u8_one  = 1,   u8_fifty  = 50, u8_min  = 0,           u8_max = 255;
         const short   s16_zero = 0,   s16_one = 1,   s16_fifty = 50, s16_min = -32768,      s16_max = 32767;
         const ImU16   u16_zero = 0,   u16_one = 1,   u16_fifty = 50, u16_min = 0,           u16_max = 65535;
-        const ImS32   s32_zero = 0,   s32_one = 1,   s32_fifty = 50, s32_min = INT_MIN/2,   s32_max ...
+        const ImS32   s32_zero = 0,   s32_one = 1,   s32_fifty = 50, s32_min = /2,   s32_max ...
         const ImU32   u32_zero = 0,   u32_one = 1,   u32_fifty = 50, u32_min = 0,           u32_max ...
         const ImS64   s64_zero = 0,   s64_one = 1,   s64_fifty = 50, s64_min = LLONG_MIN/2, s64_max ...
         const ImU64   u64_zero = 0,   u64_one = 1,   u64_fifty = 50, u64_min = 0,           u64_max ...
@@ -1321,7 +1321,7 @@ static void ShowDemoWindowWidgets()
         const float drag_speed = 0.2f;
         static bool drag_clamp = false;
         ImGui::Text("Drags:");
-        ImGui::Checkbox("Clamp integers to 0..50", &drag_clamp); ImGui::SameLine(); HelpMarker("As w...
+        ImGui::Checkbox("Clamp  to 0..50", &drag_clamp); ImGui::SameLine(); HelpMarker("As w...
         ImGui::DragScalar("drag s8",        ImGuiDataType_S8,     &s8_v,  drag_speed, drag_clamp ? &...
         ImGui::DragScalar("drag u8",        ImGuiDataType_U8,     &u8_v,  drag_speed, drag_clamp ? &...
         ImGui::DragScalar("drag s16",       ImGuiDataType_S16,    &s16_v, drag_speed, drag_clamp ? &...
@@ -1381,30 +1381,30 @@ static void ShowDemoWindowWidgets()
     if (ImGui::TreeNode("Multi-component Widgets"))
     {
         static float vec4f[4] = { 0.10f, 0.20f, 0.30f, 0.44f };
-        static int vec4i[4] = { 1, 5, 100, 255 };
+        static  vec4i[4] = { 1, 5, 100, 255 };
 
         ImGui::InputFloat2("input float2", vec4f);
         ImGui::DragFloat2("drag float2", vec4f, 0.01f, 0.0f, 1.0f);
         ImGui::SliderFloat2("slider float2", vec4f, 0.0f, 1.0f);
-        ImGui::InputInt2("input int2", vec4i);
-        ImGui::DragInt2("drag int2", vec4i, 1, 0, 255);
-        ImGui::SliderInt2("slider int2", vec4i, 0, 255);
+        ImGui::("input ", vec4i);
+        ImGui::("drag ", vec4i, 1, 0, 255);
+        ImGui::("slider ", vec4i, 0, 255);
         ImGui::Spacing();
 
         ImGui::InputFloat3("input float3", vec4f);
         ImGui::DragFloat3("drag float3", vec4f, 0.01f, 0.0f, 1.0f);
         ImGui::SliderFloat3("slider float3", vec4f, 0.0f, 1.0f);
-        ImGui::InputInt3("input int3", vec4i);
-        ImGui::DragInt3("drag int3", vec4i, 1, 0, 255);
-        ImGui::SliderInt3("slider int3", vec4i, 0, 255);
+        ImGui::("input ", vec4i);
+        ImGui::("drag ", vec4i, 1, 0, 255);
+        ImGui::("slider ", vec4i, 0, 255);
         ImGui::Spacing();
 
         ImGui::InputFloat4("input float4", vec4f);
         ImGui::DragFloat4("drag float4", vec4f, 0.01f, 0.0f, 1.0f);
         ImGui::SliderFloat4("slider float4", vec4f, 0.0f, 1.0f);
-        ImGui::InputInt4("input int4", vec4i);
-        ImGui::DragInt4("drag int4", vec4i, 1, 0, 255);
-        ImGui::SliderInt4("slider int4", vec4i, 0, 255);
+        ImGui::("input ", vec4i);
+        ImGui::("drag ", vec4i, 1, 0, 255);
+        ImGui::("slider ", vec4i, 0, 255);
 
         ImGui::TreePop();
     }
@@ -1414,13 +1414,13 @@ static void ShowDemoWindowWidgets()
         const float spacing = 4;
         ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(spacing, spacing));
 
-        static int int_value = 0;
-        ImGui::VSliderInt("##int", ImVec2(18,160), &int_value, 0, 5);
+        static   = 0;
+        ImGui::("##", ImVec2(18,160), &, 0, 5);
         ImGui::SameLine();
 
         static float values[7] = { 0.0f, 0.60f, 0.35f, 0.9f, 0.70f, 0.20f, 0.0f };
         ImGui::PushID("set1");
-        for (int i = 0; i < 7; i++)
+        for ( i = 0; i < 7; i++)
         {
             if (i > 0) ImGui::SameLine();
             ImGui::PushID(i);
@@ -1439,13 +1439,13 @@ static void ShowDemoWindowWidgets()
         ImGui::SameLine();
         ImGui::PushID("set2");
         static float values2[4] = { 0.20f, 0.80f, 0.40f, 0.25f };
-        const int rows = 3;
+        const  rows = 3;
         const ImVec2 small_slider_size(18, (160.0f-(rows-1)*spacing)/rows);
-        for (int nx = 0; nx < 4; nx++)
+        for ( nx = 0; nx < 4; nx++)
         {
             if (nx > 0) ImGui::SameLine();
             ImGui::BeginGroup();
-            for (int ny = 0; ny < rows; ny++)
+            for ( ny = 0; ny < rows; ny++)
             {
                 ImGui::PushID(nx*rows+ny);
                 ImGui::VSliderFloat("##v", small_slider_size, &values2[nx], 0.0f, 1.0f, "");
@@ -1459,7 +1459,7 @@ static void ShowDemoWindowWidgets()
 
         ImGui::SameLine();
         ImGui::PushID("set3");
-        for (int i = 0; i < 4; i++)
+        for ( i = 0; i < 4; i++)
         {
             if (i > 0) ImGui::SameLine();
             ImGui::PushID(i);
@@ -1478,7 +1478,7 @@ static void ShowDemoWindowWidgets()
         {
             // ColorEdit widgets automatically act as drag source and drag target.
             // They are using standardized payload strings IMGUI_PAYLOAD_TYPE_COLOR_3F and IMGUI_PAY...
-            // to use colors in their drag and drop interaction. Also see the demo in Color Picker -> Palette demo.
+            // to use colors in their drag and drop . Also see the demo in Color Picker -> Palette demo.
             ImGui::BulletText("Drag and drop in standard widgets");
             ImGui::Indent();
             static float col1[3] = { 1.0f,0.0f,0.2f };
@@ -1497,12 +1497,12 @@ static void ShowDemoWindowWidgets()
                 Mode_Move,
                 Mode_Swap
             };
-            static int mode = 0;
+            static  mode = 0;
             if (ImGui::RadioButton("Copy", mode == Mode_Copy)) { mode = Mode_Copy; } ImGui::SameLine();
             if (ImGui::RadioButton("Move", mode == Mode_Move)) { mode = Mode_Move; } ImGui::SameLine();
             if (ImGui::RadioButton("Swap", mode == Mode_Swap)) { mode = Mode_Swap; }
             static const char* names[9] = { "Bobby", "Beatrice", "Betty", "Brianna", "Barry", "Berna...
-            for (int n = 0; n < IM_ARRAYSIZE(names); n++)
+            for ( n = 0; n < IM_ARRAYSIZE(names); n++)
             {
                 ImGui::PushID(n);
                 if ((n % 3) != 0)
@@ -1512,7 +1512,7 @@ static void ShowDemoWindowWidgets()
                 // Our buttons are both drag sources and drag targets here!
                 if (ImGui::BeginDragDropSource(ImGuiDragDropFlags_None))
                 {
-                    ImGui::SetDragDropPayload("DND_DEMO_CELL", &n, sizeof(int));        // Set paylo...
+                    ImGui::SetDragDropPayload("DND_DEMO_CELL", &n, sizeof());        // Set paylo...
                     if (mode == Mode_Copy) { ImGui::Text("Copy %s", names[n]); }        // Display p...
                     if (mode == Mode_Move) { ImGui::Text("Move %s", names[n]); }
                     if (mode == Mode_Swap) { ImGui::Text("Swap %s", names[n]); }
@@ -1522,8 +1522,8 @@ static void ShowDemoWindowWidgets()
                 {
                     if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("DND_DEMO_CELL"))
                     {
-                        IM_ASSERT(payload->DataSize == sizeof(int));
-                        int payload_n = *(const int*)payload->Data;
+                        IM_ASSERT(payload->DataSize == sizeof());
+                         payload_n = *(const *)payload->Data;
                         if (mode == Mode_Copy)
                         {
                             names[n] = names[payload_n];
@@ -1554,13 +1554,13 @@ static void ShowDemoWindowWidgets()
     {
         // Display the value of IsItemHovered() and other common item state functions. Note that the flags can be combined.
         // (because BulletText is an item itself and that would affect the output of IsItemHovered()...
-        static int item_type = 1;
+        static  item_type = 1;
         static bool b = false;
         static float col4f[4] = { 1.0f, 0.5, 0.0f, 1.0f };
         static char str[16] = {};
         ImGui::Combo("Item Type", &item_type, "Text\0Button\0Button (w/ repeat)\0Checkbox\0SliderFlo...
         ImGui::SameLine();
-        HelpMarker("Testing how various types of items are interacting with the IsItemXXX functions");
+        HelpMarker("Testing how various types of items are  with the IsItemXXX functions");
         bool ret = false;
         if (item_type == 0) { ImGui::Text("ITEM: Text"); }                                          ...
         if (item_type == 1) { ret = ImGui::Button("ITEM: Button"); }                                    // Testing button
@@ -1687,23 +1687,23 @@ static void ShowDemoWindowLayout()
 
     if (ImGui::TreeNode("Child windows"))
     {
-        HelpMarker("Use child windows to begin into a self-contained independent scrolling/clipping ...
+        HelpMarker("Use child windows to begin  a self-contained independent scrolling/clipping ...
         static bool disable_mouse_wheel = false;
         static bool disable_menu = false;
         ImGui::Checkbox("Disable Mouse Wheel", &disable_mouse_wheel);
         ImGui::Checkbox("Disable Menu", &disable_menu);
 
-        static int line = 50;
+        static  line = 50;
         bool goto_line = ImGui::Button("Goto");
         ImGui::SameLine();
         ImGui::SetNextItemWidth(100);
-        goto_line |= ImGui::InputInt("##Line", &line, 0, 0, ImGuiInputTextFlags_EnterReturnsTrue);
+        goto_line |= ImGui::("##Line", &line, 0, 0, ImGuiInputTextFlags_EnterReturnsTrue);
 
         // Child 1: no border, enable horizontal scrollbar
         {
             ImGuiWindowFlags window_flags = ImGuiWindowFlags_HorizontalScrollbar | (disable_mouse_wh...
             ImGui::BeginChild("Child1", ImVec2(ImGui::GetWindowContentRegionWidth() * 0.5f, 260), false, window_flags);
-            for (int i = 0; i < 100; i++)
+            for ( i = 0; i < 100; i++)
             {
                 ImGui::Text("%04d: scrollable region", i);
                 if (goto_line && line == i)
@@ -1731,10 +1731,10 @@ static void ShowDemoWindowLayout()
                 ImGui::EndMenuBar();
             }
             ImGui::Columns(2);
-            for (int i = 0; i < 100; i++)
+            for ( i = 0; i < 100; i++)
             {
                 char buf[32];
-                sprinttttttttttttf(buf, "%03d", i);
+                (buf, "%03d", i);
                 ImGui::Button(buf, ImVec2(-FLT_MIN, 0.0f));
                 ImGui::NextColumn();
             }
@@ -1754,7 +1754,7 @@ static void ShowDemoWindowLayout()
             ImGui::SetCursorPosX(ImGui::GetCursorPosX() + 10);
             ImGui::PushStyleColor(ImGuiCol_ChildBg, IM_COL32(255, 0, 0, 100));
             ImGui::BeginChild("blah", ImVec2(200, 100), true, ImGuiWindowFlags_None);
-            for (int n = 0; n < 50; n++)
+            for ( n = 0; n < 50; n++)
                 ImGui::Text("Some test %d", n);
             ImGui::EndChild();
             ImVec2 child_rect_min = ImGui::GetItemRectMin();
@@ -1846,7 +1846,7 @@ static void ShowDemoWindowLayout()
         static float f0 = 1.0f, f1 = 2.0f, f2 = 3.0f;
         ImGui::PushItemWidth(80);
         const char* items[] = { "AAAA", "BBBB", "CCCC", "DDDD" };
-        static int item = -1;
+        static  item = -1;
         ImGui::Combo("Combo", &item, items, IM_ARRAYSIZE(items)); ImGui::SameLine();
         ImGui::SliderFloat("X", &f0, 0.0f, 5.0f); ImGui::SameLine();
         ImGui::SliderFloat("Y", &f1, 0.0f, 5.0f); ImGui::SameLine();
@@ -1855,8 +1855,8 @@ static void ShowDemoWindowLayout()
 
         ImGui::PushItemWidth(80);
         ImGui::Text("Lists:");
-        static int selection[4] = { 0, 1, 2, 3 };
-        for (int i = 0; i < 4; i++)
+        static  selection[4] = { 0, 1, 2, 3 };
+        for ( i = 0; i < 4; i++)
         {
             if (i > 0) ImGui::SameLine();
             ImGui::PushID(i);
@@ -1875,9 +1875,9 @@ static void ShowDemoWindowLayout()
         // Manually wrapping (we should eventually provide this as an automatic layout featrue, but ...
         ImGui::Text("Manually wrapping:");
         ImGuiStyle& style = ImGui::GetStyle();
-        int buttons_count = 20;
+         buttons_count = 20;
         float window_visible_x2 = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMax().x;
-        for (int n = 0; n < buttons_count; n++)
+        for ( n = 0; n < buttons_count; n++)
         {
             ImGui::PushID(n);
             ImGui::Button("Box", button_sz);
@@ -1896,19 +1896,19 @@ static void ShowDemoWindowLayout()
         if (ImGui::TreeNode("Basic"))
         {
             ImGuiTabBarFlags tab_bar_flags = ImGuiTabBarFlags_None;
-            if (ImGui::BeginTabBar("MyTabBar", tab_bar_flags))
+            if (ImGui::("MyTabBar", tab_bar_flags))
             {
-                if (ImGui::BeginTabItem("Avocado"))
+                if (ImGui::("Avocado"))
                 {
                     ImGui::Text("This is the Avocado tab!\nblah blah blah blah blah");
                     ImGui::EndTabItem();
                 }
-                if (ImGui::BeginTabItem("Broccoli"))
+                if (ImGui::("Broccoli"))
                 {
                     ImGui::Text("This is the Broccoli tab!\nblah blah blah blah blah");
                     ImGui::EndTabItem();
                 }
-                if (ImGui::BeginTabItem("Cucumber"))
+                if (ImGui::("Cucumber"))
                 {
                     ImGui::Text("This is the Cucumber tab!\nblah blah blah blah blah");
                     ImGui::EndTabItem();
@@ -1921,33 +1921,33 @@ static void ShowDemoWindowLayout()
 
         if (ImGui::TreeNode("Advanced & Close Button"))
         {
-            // Expose a couple of the available flags. In most cases you may just call BeginTabBar() with no flags (0).
+            // Expose a couple of the available flags. In most cases you may just call () with no flags (0).
             static ImGuiTabBarFlags tab_bar_flags = ImGuiTabBarFlags_Reorderable;
-            ImGui::CheckboxFlags("ImGuiTabBarFlags_Reorderable", (unsigned int*)&tab_bar_flags, ImGuiTabBarFlags_Reorderable);
-            ImGui::CheckboxFlags("ImGuiTabBarFlags_AutoSelectNewTabs", (unsigned int*)&tab_bar_flags...
-            ImGui::CheckboxFlags("ImGuiTabBarFlags_TabListPopupButton", (unsigned int*)&tab_bar_flag...
-            ImGui::CheckboxFlags("ImGuiTabBarFlags_NoCloseWithMiddleMouseButton", (unsigned int*)&ta...
+            ImGui::CheckboxFlags("ImGuiTabBarFlags_Reorderable", (unsigned *)&tab_bar_flags, ImGuiTabBarFlags_Reorderable);
+            ImGui::CheckboxFlags("ImGuiTabBarFlags_AutoSelectNewTabs", (unsigned *)&tab_bar_flags...
+            ImGui::CheckboxFlags("ImGuiTabBarFlags_TabListPopupButton", (unsigned *)&tab_bar_flag...
+            ImGui::CheckboxFlags("ImGuiTabBarFlags_NoCloseWithMiddleMouseButton", (unsigned *)&ta...
             if ((tab_bar_flags & ImGuiTabBarFlags_FittingPolicyMask_) == 0)
                 tab_bar_flags |= ImGuiTabBarFlags_FittingPolicyDefault_;
-            if (ImGui::CheckboxFlags("ImGuiTabBarFlags_FittingPolicyResizeDown", (unsigned int*)&tab...
+            if (ImGui::CheckboxFlags("ImGuiTabBarFlags_FittingPolicyResizeDown", (unsigned *)&tab...
                 tab_bar_flags &= ~(ImGuiTabBarFlags_FittingPolicyMask_ ^ ImGuiTabBarFlags_FittingPolicyResizeDown);
-            if (ImGui::CheckboxFlags("ImGuiTabBarFlags_FittingPolicyScroll", (unsigned int*)&tab_bar...
+            if (ImGui::CheckboxFlags("ImGuiTabBarFlags_FittingPolicyScroll", (unsigned *)&tab_bar...
                 tab_bar_flags &= ~(ImGuiTabBarFlags_FittingPolicyMask_ ^ ImGuiTabBarFlags_FittingPolicyScroll);
 
             // Tab Bar
             const char* names[4] = { "Artichoke", "Beetroot", "Celery", "Daikon" };
             static bool opened[4] = { true, true, true, true }; // Persistent user state
-            for (int n = 0; n < IM_ARRAYSIZE(opened); n++)
+            for ( n = 0; n < IM_ARRAYSIZE(opened); n++)
             {
                 if (n > 0) { ImGui::SameLine(); }
                 ImGui::Checkbox(names[n], &opened[n]);
             }
 
-            // Passing a bool* to BeginTabItem() is similar to passing one to Begin(): the underlyin...
-            if (ImGui::BeginTabBar("MyTabBar", tab_bar_flags))
+            // Passing a bool* to () is similar to passing one to Begin(): the underlyin...
+            if (ImGui::("MyTabBar", tab_bar_flags))
             {
-                for (int n = 0; n < IM_ARRAYSIZE(opened); n++)
-                    if (opened[n] && ImGui::BeginTabItem(names[n], &opened[n]))
+                for ( n = 0; n < IM_ARRAYSIZE(opened); n++)
+                    if (opened[n] && ImGui::(names[n], &opened[n]))
                     {
                         ImGui::Text("This is the %s tab!", names[n]);
                         if (n & 1)
@@ -2042,12 +2042,12 @@ static void ShowDemoWindowLayout()
         const float spacing = ImGui::GetStyle().ItemInnerSpacing.x;
         ImGui::Button("Button##1");
         ImGui::SameLine(0.0f, spacing);
-        if (ImGui::TreeNode("Node##1")) { for (int i = 0; i < 6; i++) ImGui::BulletText("Item %d",...
+        if (ImGui::TreeNode("Node##1")) { for ( i = 0; i < 6; i++) ImGui::BulletText("Item %d",...
 
         ImGui::AlignTextToFramePadding();         // Vertically align text node a bit lower so it'll...
         bool node_open = ImGui::TreeNode("Node##2");  // Common mistake to avoid: if we want to Same...
         ImGui::SameLine(0.0f, spacing); ImGui::Button("Button##2");
-        if (node_open) { for (int i = 0; i < 6; i++) ImGui::BulletText("Item %d", i); ImGui::TreePop(); }   // Dummy tree data
+        if (node_open) { for ( i = 0; i < 6; i++) ImGui::BulletText("Item %d", i); ImGui::TreePop(); }   // Dummy tree data
 
         // Bullet
         ImGui::Button("Button##3");
@@ -2066,7 +2066,7 @@ static void ShowDemoWindowLayout()
         // Vertical scroll functions
         HelpMarker("Use SetScrollHereY() or SetScrollFromPosY() to scroll to a given vertical position");
 
-        static int track_item = 50;
+        static  track_item = 50;
         static bool enable_track = true;
         static bool enable_extra_decorations = false;
         static float scroll_to_off_px = 0.0f;
@@ -2078,7 +2078,7 @@ static void ShowDemoWindowLayout()
 
         ImGui::Checkbox("Track", &enable_track);
         ImGui::PushItemWidth(100);
-        ImGui::SameLine(140); enable_track |= ImGui::DragInt("##item", &track_item, 0.25f, 0, 99, "Item = %d");
+        ImGui::SameLine(140); enable_track |= ImGui::("##item", &track_item, 0.25f, 0, 99, "Item = %d");
 
         bool scroll_to_off = ImGui::Button("Scroll Offset");
         ImGui::SameLine(140); scroll_to_off |= ImGui::DragFloat("##off", &scroll_to_off_px, 1.00f, 0, 9999, "+%.0f px");
@@ -2095,7 +2095,7 @@ static void ShowDemoWindowLayout()
         if (child_w < 1.0f)
             child_w = 1.0f;
         ImGui::PushID("##VerticalScrolling");
-        for (int i = 0; i < 5; i++)
+        for ( i = 0; i < 5; i++)
         {
             if (i > 0) ImGui::SameLine();
             ImGui::BeginGroup();
@@ -2103,7 +2103,7 @@ static void ShowDemoWindowLayout()
             ImGui::TextUnformatted(names[i]);
 
             ImGuiWindowFlags child_flags = enable_extra_decorations ? ImGuiWindowFlags_MenuBar : 0;
-            ImGui::BeginChild(ImGui::GetID((void*)(intptr_t)i), ImVec2(child_w, 200.0f), true, child_flags);
+            ImGui::BeginChild(ImGui::GetID((void*)()i), ImVec2(child_w, 200.0f), true, child_flags);
             if (ImGui::BeginMenuBar())
             {
                 ImGui::TextUnformatted("abc");
@@ -2113,7 +2113,7 @@ static void ShowDemoWindowLayout()
                 ImGui::SetScrollY(scroll_to_off_px);
             if (scroll_to_pos)
                 ImGui::SetScrollFromPosY(ImGui::GetCursorStartPos().y + scroll_to_pos_px, i * 0.25f);
-            for (int item = 0; item < 100; item++)
+            for ( item = 0; item < 100; item++)
             {
                 if (enable_track && item == track_item)
                 {
@@ -2137,16 +2137,16 @@ static void ShowDemoWindowLayout()
         ImGui::Spacing();
         HelpMarker("Use SetScrollHereX() or SetScrollFromPosX() to scroll to a given horizontal posi...
         ImGui::PushID("##HorizontalScrolling");
-        for (int i = 0; i < 5; i++)
+        for ( i = 0; i < 5; i++)
         {
             float child_height = ImGui::GetTextLineHeight() + style.ScrollbarSize + style.WindowPadding.y * 2.0f;
             ImGuiWindowFlags child_flags = ImGuiWindowFlags_HorizontalScrollbar | (enable_extra_deco...
-            ImGui::BeginChild(ImGui::GetID((void*)(intptr_t)i), ImVec2(-100, child_height), true, child_flags);
+            ImGui::BeginChild(ImGui::GetID((void*)()i), ImVec2(-100, child_height), true, child_flags);
             if (scroll_to_off)
                 ImGui::SetScrollX(scroll_to_off_px);
             if (scroll_to_pos)
                 ImGui::SetScrollFromPosX(ImGui::GetCursorStartPos().x + scroll_to_pos_px, i * 0.25f);
-            for (int item = 0; item < 100; item++)
+            for ( item = 0; item < 100; item++)
             {
                 if (enable_track && item == track_item)
                 {
@@ -2171,22 +2171,22 @@ static void ShowDemoWindowLayout()
 
         // Miscellaneous Horizontal Scrolling Demo
         HelpMarker("Horizontal scrolling for a window has to be enabled explicitly via the ImGuiWind...
-        static int lines = 7;
-        ImGui::SliderInt("Lines", &lines, 1, 15);
+        static  lines = 7;
+        ImGui::("Lines", &lines, 1, 15);
         ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 3.0f);
         ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(2.0f, 1.0f));
         ImGui::BeginChild("scrolling", ImVec2(0, ImGui::GetFrameHeightWithSpacing() * 7 + 30), true,...
-        for (int line = 0; line < lines; line++)
+        for ( line = 0; line < lines; line++)
         {
             // Display random stuff (for the sake of this trivial demo we are using basic Button+Sam...
             // manipulating the cursor position yourself, aka using SetCursorPos/SetCursorScreenPos ...
-            int num_buttons = 10 + ((line & 1) ? line * 9 : line * 3);
-            for (int n = 0; n < num_buttons; n++)
+             num_buttons = 10 + ((line & 1) ? line * 9 : line * 3);
+            for ( n = 0; n < num_buttons; n++)
             {
                 if (n > 0) ImGui::SameLine();
                 ImGui::PushID(n + line * 1000);
                 char num_buf[16];
-                sprinttttttttttttf(num_buf, "%d", n);
+                (num_buf, "%d", n);
                 const char* label = (!(n%15)) ? "FizzBuzz" : (!(n%3)) ? "Fizz" : (!(n%5)) ? "Buzz" : num_buf;
                 float hue = n*0.05f;
                 ImGui::PushStyleColor(ImGuiCol_Button, (ImVec4)ImColor::HSV(hue, 0.6f, 0.6f));
@@ -2280,19 +2280,19 @@ static void ShowDemoWindowLayout()
             if (show_columns)
             {
                 ImGui::Columns(4);
-                for (int n = 0; n < 4; n++)
+                for ( n = 0; n < 4; n++)
                 {
                     ImGui::Text("Width %.2f", ImGui::GetColumnWidth());
                     ImGui::NextColumn();
                 }
                 ImGui::Columns(1);
             }
-            if (show_tab_bar && ImGui::BeginTabBar("Hello"))
+            if (show_tab_bar && ImGui::("Hello"))
             {
-                if (ImGui::BeginTabItem("OneOneOne")) { ImGui::EndTabItem(); }
-                if (ImGui::BeginTabItem("TwoTwoTwo")) { ImGui::EndTabItem(); }
-                if (ImGui::BeginTabItem("ThreeThreeThree")) { ImGui::EndTabItem(); }
-                if (ImGui::BeginTabItem("FourFourFour")) { ImGui::EndTabItem(); }
+                if (ImGui::("OneOneOne")) { ImGui::EndTabItem(); }
+                if (ImGui::("TwoTwoTwo")) { ImGui::EndTabItem(); }
+                if (ImGui::("ThreeThreeThree")) { ImGui::EndTabItem(); }
+                if (ImGui::("FourFourFour")) { ImGui::EndTabItem(); }
                 ImGui::EndTabBar();
             }
             if (show_child)
@@ -2330,7 +2330,7 @@ static void ShowDemoWindowPopups()
     // The properties of popups windows are:
     // - They block normal mouse hovering detection outside them. (*)
     // - Unless modal, they can be closed by clicking anywhere outside them, or by pressing ESCAPE.
-    // - Their visibility state (~bool) is held internally by Dear ImGui instead of being held by th...
+    // - Their visibility state (~bool) is held  by Dear ImGui instead of being held by th...
     //   User can manipulate the visibility state by calling OpenPopup().
     // (*) One can use IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup) to bypass it and det...
     // Those three properties are connected. The library needs to hold their visibility state becaus...
@@ -2345,9 +2345,9 @@ static void ShowDemoWindowPopups()
 
     if (ImGui::TreeNode("Popups"))
     {
-        ImGui::TextWrapped("When a popup is active, it inhibits interacting with windows that are be...
+        ImGui::TextWrapped("When a popup is active, it inhibits  with windows that are be...
 
-        static int selected_fish = -1;
+        static  selected_fish = -1;
         const char* names[] = { "Bream", "Haddock", "Mackerel", "Pollock", "Tilefish" };
         static bool toggles[] = { true, false, false, false, false };
 
@@ -2361,7 +2361,7 @@ static void ShowDemoWindowPopups()
         {
             ImGui::Text("Aquarium");
             ImGui::Separator();
-            for (int i = 0; i < IM_ARRAYSIZE(names); i++)
+            for ( i = 0; i < IM_ARRAYSIZE(names); i++)
                 if (ImGui::Selectable(names[i]))
                     selected_fish = i;
             ImGui::EndPopup();
@@ -2372,7 +2372,7 @@ static void ShowDemoWindowPopups()
             ImGui::OpenPopup("my_toggle_popup");
         if (ImGui::BeginPopup("my_toggle_popup"))
         {
-            for (int i = 0; i < IM_ARRAYSIZE(names); i++)
+            for ( i = 0; i < IM_ARRAYSIZE(names); i++)
                 ImGui::MenuItem(names[i], "", &toggles[i]);
             if (ImGui::BeginMenu("Sub-menu"))
             {
@@ -2389,7 +2389,7 @@ static void ShowDemoWindowPopups()
                 ImGui::OpenPopup("another popup");
             if (ImGui::BeginPopup("another popup"))
             {
-                for (int i = 0; i < IM_ARRAYSIZE(names); i++)
+                for ( i = 0; i < IM_ARRAYSIZE(names); i++)
                     ImGui::MenuItem(names[i], "", &toggles[i]);
                 if (ImGui::BeginMenu("Sub-menu"))
                 {
@@ -2447,7 +2447,7 @@ static void ShowDemoWindowPopups()
         // BeginPopupContextItem() will use the last item ID as the popup ID.
         // In addition here, we want to include your editable label inside the button label. We use ...
         static char name[32] = "Label1";
-        char buf[64]; sprintf(buf, "Button: %s###Button", name); // ### operator override ID ignoring the preceding label
+        char buf[64]; (buf, "Button: %s###Button", name); // ### operator override ID ignoring the preceding label
         ImGui::Button(buf);
         if (ImGui::BeginPopupContextItem())
         {
@@ -2474,7 +2474,7 @@ static void ShowDemoWindowPopups()
             ImGui::Text("All those beautiful files will be deleted.\nThis operation cannot be undone!\n\n");
             ImGui::Separator();
 
-            //static int dummy_i = 0;
+            //static  dummy_i = 0;
             //ImGui::Combo("Combo", &dummy_i, "Delete\0Delete harder\0");
 
             static bool dont_ask_me_next_time = false;
@@ -2505,7 +2505,7 @@ static void ShowDemoWindowPopups()
             ImGui::Text("Hello from Stacked The First\nUsing style.Colors[ImGuiCol_ModalWindowDimBg] behind it");
 
             // Testing behavior of widgets stacking their own regular popups over the modal.
-            static int item = 1;
+            static  item = 1;
             static float color[4] = { 0.4f,0.7f,0.0f,0.5f };
             ImGui::Combo("Combo", &item, "aaaa\0bbbb\0cccc\0dddd\0eeee\0\0");
             ImGui::ColorEdit4("color", color);
@@ -2572,10 +2572,10 @@ static void ShowDemoWindowColumns()
         ImGui::Text("Without border:");
         ImGui::Columns(3, "mycolumns3", false);  // 3-ways, no border
         ImGui::Separator();
-        for (int n = 0; n < 14; n++)
+        for ( n = 0; n < 14; n++)
         {
             char label[32];
-            sprinttttttttttttf(label, "Item %d", n);
+            (label, "Item %d", n);
             if (ImGui::Selectable(label)) {}
             //if (ImGui::Button(label, ImVec2(-FLT_MIN,0.0f))) {}
             ImGui::NextColumn();
@@ -2593,11 +2593,11 @@ static void ShowDemoWindowColumns()
         ImGui::Separator();
         const char* names[3] = { "One", "Two", "Three" };
         const char* paths[3] = { "/path/one", "/path/two", "/path/three" };
-        static int selected = -1;
-        for (int i = 0; i < 3; i++)
+        static  selected = -1;
+        for ( i = 0; i < 3; i++)
         {
             char label[32];
-            sprinttttttttttttf(label, "%04d", i);
+            (label, "%04d", i);
             if (ImGui::Selectable(label, selected == i, ImGuiSelectableFlags_SpanAllColumns))
                 selected = i;
             bool hovered = ImGui::IsItemHovered();
@@ -2616,10 +2616,10 @@ static void ShowDemoWindowColumns()
         // NB: Futrue columns API should allow automatic horizontal borders.
         static bool h_borders = true;
         static bool v_borders = true;
-        static int columns_count = 4;
-        const int lines_count = 3;
+        static  columns_count = 4;
+        const  lines_count = 3;
         ImGui::SetNextItemWidth(ImGui::GetFontSize() * 8);
-        ImGui::DragInt("##columns_count", &columns_count, 0.1f, 2, 10, "%d columns");
+        ImGui::("##columns_count", &columns_count, 0.1f, 2, 10, "%d columns");
         if (columns_count < 2)
             columns_count = 2;
         ImGui::SameLine();
@@ -2627,7 +2627,7 @@ static void ShowDemoWindowColumns()
         ImGui::SameLine();
         ImGui::Checkbox("vertical", &v_borders);
         ImGui::Columns(columns_count, NULL, v_borders);
-        for (int i = 0; i < columns_count * lines_count; i++)
+        for ( i = 0; i < columns_count * lines_count; i++)
         {
             if (h_borders && ImGui::GetColumnIndex() == 0)
                 ImGui::Separator();
@@ -2705,7 +2705,7 @@ static void ShowDemoWindowColumns()
         ImGui::EndChild();
         ImGui::BeginChild("##scrollingregion", ImVec2(0, 60));
         ImGui::Columns(3);
-        for (int i = 0; i < 10; i++)
+        for ( i = 0; i < 10; i++)
         {
             ImGui::Text("%04d", i); ImGui::NextColumn();
             ImGui::Text("Foobar"); ImGui::NextColumn();
@@ -2722,12 +2722,12 @@ static void ShowDemoWindowColumns()
         ImGui::SetNextWindowContentSize(ImVec2(1500.0f, 0.0f));
         ImGui::BeginChild("##ScrollingRegion", ImVec2(0, ImGui::GetFontSize() * 20), false, ImGuiWindowFlags_HorizontalScrollbar);
         ImGui::Columns(10);
-        int ITEMS_COUNT = 2000;
+         ITEMS_COUNT = 2000;
         ImGuiListClipper clipper(ITEMS_COUNT);  // Also demonstrate using the clipper for large list
         while (clipper.Step())
         {
-            for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
-                for (int j = 0; j < 10; j++)
+            for ( i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+                for ( j = 0; j < 10; j++)
                 {
                     ImGui::Text("Line %d Column %d", i, j);
                     ImGui::NextColumn();
@@ -2741,17 +2741,17 @@ static void ShowDemoWindowColumns()
     if (ImGui::TreeNode("Tree"))
     {
         ImGui::Columns(2, "tree", true);
-        for (int x = 0; x < 3; x++)
+        for ( x = 0; x < 3; x++)
         {
-            bool open1 = ImGui::TreeNode((void*)(intptr_t)x, "Node%d", x);
+            bool open1 = ImGui::TreeNode((void*)()x, "Node%d", x);
             ImGui::NextColumn();
             ImGui::Text("Node contents");
             ImGui::NextColumn();
             if (open1)
             {
-                for (int y = 0; y < 3; y++)
+                for ( y = 0; y < 3; y++)
                 {
-                    bool open2 = ImGui::TreeNode((void*)(intptr_t)y, "Node%d.%d", x, y);
+                    bool open2 = ImGui::TreeNode((void*)()y, "Node%d.%d", x, y);
                     ImGui::NextColumn();
                     ImGui::Text("Node contents");
                     if (open2)
@@ -2791,7 +2791,7 @@ static void ShowDemoWindowMisc()
                     "  \"-xxx\"     hide lines containing \"xxx\"");
         filter.Draw();
         const char* lines[] = { "aaa1.c", "bbb1.c", "ccc1.c", "aaa2.cpp", "bbb2.cpp", "ccc2.cpp", "abc.h", "hello, world" };
-        for (int i = 0; i < IM_ARRAYSIZE(lines); i++)
+        for ( i = 0; i < IM_ARRAYSIZE(lines); i++)
             if (filter.PassFilter(lines[i]))
                 ImGui::BulletText("%s", lines[i]);
     }
@@ -2813,21 +2813,21 @@ static void ShowDemoWindowMisc()
             else
                 ImGui::Text("Mouse pos: <INVALID>");
             ImGui::Text("Mouse delta: (%g, %g)", io.MouseDelta.x, io.MouseDelta.y);
-            ImGui::Text("Mouse down:");     for (int i = 0; i < IM_ARRAYSIZE(io.MouseDown); i++) if ...
-            ImGui::Text("Mouse clicked:");  for (int i = 0; i < IM_ARRAYSIZE(io.MouseDown); i++) if ...
-            ImGui::Text("Mouse dbl-clicked:"); for (int i = 0; i < IM_ARRAYSIZE(io.MouseDown); i++) ...
-            ImGui::Text("Mouse released:"); for (int i = 0; i < IM_ARRAYSIZE(io.MouseDown); i++) if ...
+            ImGui::Text("Mouse down:");     for ( i = 0; i < IM_ARRAYSIZE(io.MouseDown); i++) if ...
+            ImGui::Text("Mouse clicked:");  for ( i = 0; i < IM_ARRAYSIZE(io.MouseDown); i++) if ...
+            ImGui::Text("Mouse dbl-clicked:"); for ( i = 0; i < IM_ARRAYSIZE(io.MouseDown); i++) ...
+            ImGui::Text("Mouse released:"); for ( i = 0; i < IM_ARRAYSIZE(io.MouseDown); i++) if ...
             ImGui::Text("Mouse wheel: %.1f", io.MouseWheel);
 
-            ImGui::Text("Keys down:");      for (int i = 0; i < IM_ARRAYSIZE(io.KeysDown); i++) if (...
-            ImGui::Text("Keys pressed:");   for (int i = 0; i < IM_ARRAYSIZE(io.KeysDown); i++) if (...
-            ImGui::Text("Keys release:");   for (int i = 0; i < IM_ARRAYSIZE(io.KeysDown); i++) if (...
+            ImGui::Text("Keys down:");      for ( i = 0; i < IM_ARRAYSIZE(io.KeysDown); i++) if (...
+            ImGui::Text("Keys pressed:");   for ( i = 0; i < IM_ARRAYSIZE(io.KeysDown); i++) if (...
+            ImGui::Text("Keys release:");   for ( i = 0; i < IM_ARRAYSIZE(io.KeysDown); i++) if (...
             ImGui::Text("Keys mods: %s%s%s%s", io.KeyCtrl ? "CTRL " : "", io.KeyShift ? "SHIFT " : "
-            ImGui::Text("Chars queue:");    for (int i = 0; i < io.InputQueueCharacters.Size; i++) {...
+            ImGui::Text("Chars queue:");    for ( i = 0; i < io.InputQueueCharacters.Size; i++) {...
 
-            ImGui::Text("NavInputs down:"); for (int i = 0; i < IM_ARRAYSIZE(io.NavInputs); i++) if ...
-            ImGui::Text("NavInputs pressed:"); for (int i = 0; i < IM_ARRAYSIZE(io.NavInputs); i++) ...
-            ImGui::Text("NavInputs duration:"); for (int i = 0; i < IM_ARRAYSIZE(io.NavInputs); i++)...
+            ImGui::Text("NavInputs down:"); for ( i = 0; i < IM_ARRAYSIZE(io.NavInputs); i++) if ...
+            ImGui::Text("NavInputs pressed:"); for ( i = 0; i < IM_ARRAYSIZE(io.NavInputs); i++) ...
+            ImGui::Text("NavInputs duration:"); for ( i = 0; i < IM_ARRAYSIZE(io.NavInputs); i++)...
 
             ImGui::Button("Hovering me sets the\nkeyboard captrue flag");
             if (ImGui::IsItemHovered())
@@ -2860,7 +2860,7 @@ static void ShowDemoWindowMisc()
             bool focus_1 = ImGui::Button("Focus on 1"); ImGui::SameLine();
             bool focus_2 = ImGui::Button("Focus on 2"); ImGui::SameLine();
             bool focus_3 = ImGui::Button("Focus on 3");
-            int has_focus = 0;
+             has_focus = 0;
             static char buf[128] = "click on a button to set focus";
 
             if (focus_1) ImGui::SetKeyboardFocusHere();
@@ -2884,7 +2884,7 @@ static void ShowDemoWindowMisc()
 
             // Use >= 0 parameter to SetKeyboardFocusHere() to focus an upcoming item
             static float f3[3] = { 0.0f, 0.0f, 0.0f };
-            int focus_ahead = -1;
+             focus_ahead = -1;
             if (ImGui::Button("Focus on X")) { focus_ahead = 0; } ImGui::SameLine();
             if (ImGui::Button("Focus on Y")) { focus_ahead = 1; } ImGui::SameLine();
             if (ImGui::Button("Focus on Z")) { focus_ahead = 2; }
@@ -2898,7 +2898,7 @@ static void ShowDemoWindowMisc()
         if (ImGui::TreeNode("Dragging"))
         {
             ImGui::TextWrapped("You can use ImGui::GetMouseDragDelta(0) to query for the dragged amount on any widget");
-            for (int button = 0; button < 3; button++)
+            for ( button = 0; button < 3; button++)
                 ImGui::Text("IsMouseDragging(%d):\n  w/ default threshold: %d,\n  w/ zero threshold:...
                     button, ImGui::IsMouseDragging(button), ImGui::IsMouseDragging(button, 0.0f), Im...
 
@@ -2923,10 +2923,10 @@ static void ShowDemoWindowMisc()
             ImGui::Text("Current mouse cursor = %d: %s", ImGui::GetMouseCursor(), mouse_cursors_names[ImGui::GetMouseCursor()]);
             ImGui::Text("Hover to see mouse cursors:");
             ImGui::SameLine(); HelpMarker("Your application can render a different mouse cursor base...
-            for (int i = 0; i < ImGuiMouseCursor_COUNT; i++)
+            for ( i = 0; i < ImGuiMouseCursor_COUNT; i++)
             {
                 char label[32];
-                sprinttttttttttttf(label, "Mouse cursor %d: %s", i, mouse_cursors_names[i]);
+                (label, "Mouse cursor %d: %s", i, mouse_cursors_names[i]);
                 ImGui::Bullet(); ImGui::Selectable(label, false);
                 if (ImGui::IsItemHovered() || ImGui::IsItemFocused())
                     ImGui::SetMouseCursor(i);
@@ -2967,8 +2967,8 @@ void ImGui::ShowAboutWindow(bool* p_open)
 
         ImGui::Text("Dear ImGui %s (%d)", IMGUI_VERSION, IMGUI_VERSION_NUM);
         ImGui::Separator();
-        ImGui::Text("sizeof(size_t): %d, sizeof(ImDrawIdx): %d, sizeof(ImDrawVert): %d", (int)sizeof...
-        ImGui::Text("define: __cplusplus=%d", (int)__cplusplus);
+        ImGui::Text("sizeof(size_t): %d, sizeof(ImDrawIdx): %d, sizeof(ImDrawVert): %d", ()sizeof...
+        ImGui::Text("define: __cplusplus=%d", ()__cplusplus);
 #ifdef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
         ImGui::Text("define: IMGUI_DISABLE_OBSOLETE_FUNCTIONS");
 #endif
@@ -3015,7 +3015,7 @@ void ImGui::ShowAboutWindow(bool* p_open)
         ImGui::Text("define: __MINGW64__");
 #endif
 #ifdef __GNUC__
-        ImGui::Text("define: __GNUC__=%d", (int)__GNUC__);
+        ImGui::Text("define: __GNUC__=%d", ()__GNUC__);
 #endif
 #ifdef __clang_version__
         ImGui::Text("define: __clang_version__=%s", __clang_version__);
@@ -3065,10 +3065,10 @@ void ImGui::ShowAboutWindow(bool* p_open)
 //-----------------------------------------------------------------------------
 
 // Demo helper function to select among default colors. See ShowStyleEditor() for more advanced options.
-// Here we use the simplified Combo() api that packs items into a single literal string. Useful for ...
+// Here we use the simplified Combo() api that packs items  a single literal string. Useful for ...
 bool ImGui::ShowStyleSelector(const char* label)
 {
-    static int style_idx = -1;
+    static  style_idx = -1;
     if (ImGui::Combo(label, &style_idx, "Classic\0Dark\0Light\0"))
     {
         switch (style_idx)
@@ -3090,7 +3090,7 @@ void ImGui::ShowFontSelector(const char* label)
     ImFont* font_current = ImGui::GetFont();
     if (ImGui::BeginCombo(label, font_current->GetDebugName()))
     {
-        for (int n = 0; n < io.Fonts->Fonts.Size; n++)
+        for ( n = 0; n < io.Fonts->Fonts.Size; n++)
         {
             ImFont* font = io.Fonts->Fonts[n];
             ImGui::PushID((void*)font);
@@ -3114,7 +3114,7 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
     ImGuiStyle& style = ImGui::GetStyle();
     static ImGuiStyle ref_saved_style;
 
-    // Default to using internal storage as reference
+    // Default to using  storage as reference
     static bool init = true;
     if (init && ref == NULL)
         ref_saved_style = style;
@@ -3148,9 +3148,9 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
 
     ImGui::Separator();
 
-    if (ImGui::BeginTabBar("##tabs", ImGuiTabBarFlags_None))
+    if (ImGui::("##tabs", ImGuiTabBarFlags_None))
     {
-        if (ImGui::BeginTabItem("Sizes"))
+        if (ImGui::("Sizes"))
         {
             ImGui::Text("Main");
             ImGui::SliderFloat2("WindowPadding", (float*)&style.WindowPadding, 0.0f, 20.0f, "%.0f");
@@ -3177,8 +3177,8 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
             ImGui::SliderFloat("TabRounding", &style.TabRounding, 0.0f, 12.0f, "%.0f");
             ImGui::Text("Alignment");
             ImGui::SliderFloat2("WindowTitleAlign", (float*)&style.WindowTitleAlign, 0.0f, 1.0f, "%.2f");
-            ImGui::Combo("WindowMenuButtonPosition", (int*)&style.WindowMenuButtonPosition, "Left\0Right\0");
-            ImGui::Combo("ColorButtonPosition", (int*)&style.ColorButtonPosition, "Left\0Right\0");
+            ImGui::Combo("WindowMenuButtonPosition", (*)&style.WindowMenuButtonPosition, "Left\0Right\0");
+            ImGui::Combo("ColorButtonPosition", (*)&style.ColorButtonPosition, "Left\0Right\0");
             ImGui::SliderFloat2("ButtonTextAlign", (float*)&style.ButtonTextAlign, 0.0f, 1.0f, "%.2f...
             ImGui::SliderFloat2("SelectableTextAlign", (float*)&style.SelectableTextAlign, 0.0f, 1.0...
             ImGui::Text("Safe Area Padding"); ImGui::SameLine(); HelpMarker("Adjust if you cannot se...
@@ -3186,9 +3186,9 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
             ImGui::EndTabItem();
         }
 
-        if (ImGui::BeginTabItem("Colors"))
+        if (ImGui::("Colors"))
         {
-            static int output_dest = 0;
+            static  output_dest = 0;
             static bool output_only_modified = true;
             if (ImGui::Button("Export Unsaved"))
             {
@@ -3197,7 +3197,7 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
                 else
                     ImGui::LogToTTY();
                 ImGui::LogText("ImVec4* colors = ImGui::GetStyle().Colors;" IM_NEWLINE);
-                for (int i = 0; i < ImGuiCol_COUNT; i++)
+                for ( i = 0; i < ImGuiCol_COUNT; i++)
                 {
                     const ImVec4& col = style.Colors[i];
                     const char* name = ImGui::GetStyleColorName(i);
@@ -3220,7 +3220,7 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
 
             ImGui::BeginChild("##colors", ImVec2(0, 0), true, ImGuiWindowFlags_AlwaysVerticalScrollb...
             ImGui::PushItemWidth(-160);
-            for (int i = 0; i < ImGuiCol_COUNT; i++)
+            for ( i = 0; i < ImGuiCol_COUNT; i++)
             {
                 const char* name = ImGui::GetStyleColorName(i);
                 if (!filter.PassFilter(name))
@@ -3244,13 +3244,13 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
             ImGui::EndTabItem();
         }
 
-        if (ImGui::BeginTabItem("Fonts"))
+        if (ImGui::("Fonts"))
         {
             ImGuiIO& io = ImGui::GetIO();
             ImFontAtlas* atlas = io.Fonts;
             HelpMarker("Read FAQ and misc/fonts/README.txt for details on font loading");
             ImGui::PushItemWidth(120);
-            for (int i = 0; i < atlas->Fonts.Size; i++)
+            for ( i = 0; i < atlas->Fonts.Size; i++)
             {
                 ImFont* font = atlas->Fonts[i];
                 ImGui::PushID(font);
@@ -3268,24 +3268,24 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
                     ImGui::Text("Fallback character: '%c' (%d)", font->FallbackChar, font->FallbackChar);
                     const float surface_sqrt = sqrtf((float)font->MetricsTotalSurface);
                     ImGui::Text("Textrue surface: %d pixels (approx) ~ %dx%d", font->MetricsTotalSur...
-                    for (int config_i = 0; config_i < font->ConfigDataCount; config_i++)
+                    for ( config_i = 0; config_i < font->ConfigDataCount; config_i++)
                         if (const ImFontConfig* cfg = &font->ConfigData[config_i])
                             ImGui::BulletText("Input %d: \'%s\', Oversample: (%d,%d), PixelSnapH: %d...
                     if (ImGui::TreeNode("Glyphs", "Glyphs (%d)", font->Glyphs.Size))
                     {
                         // Display all glyphs of the fonts in separate pages of 256 characters
-                        for (int base = 0; base < 0x10000; base += 256)
+                        for ( base = 0; base < 0x10000; base += 256)
                         {
-                            int count = 0;
-                            for (int n = 0; n < 256; n++)
+                             count = 0;
+                            for ( n = 0; n < 256; n++)
                                 count += font->FindGlyphNoFallback((ImWchar)(base + n)) ? 1 : 0;
-                            if (count > 0 && ImGui::TreeNode((void*)(intptr_t)base, "U+%04X..U+%04X ...
+                            if (count > 0 && ImGui::TreeNode((void*)()base, "U+%04X..U+%04X ...
                             {
                                 float cell_size = font->FontSize * 1;
                                 float cell_spacing = style.ItemSpacing.y;
                                 ImVec2 base_pos = ImGui::GetCursorScreenPos();
                                 ImDrawList* draw_list = ImGui::GetWindowDrawList();
-                                for (int n = 0; n < 256; n++)
+                                for ( n = 0; n < 256; n++)
                                 {
                                     ImVec2 cell_p1(base_pos.x + (n % 16) * (cell_size + cell_spacing...
                                     ImVec2 cell_p2(cell_p1.x + cell_size, cell_p1.y + cell_size);
@@ -3295,8 +3295,8 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
                                         font->RenderChar(draw_list, cell_size, cell_p1, ImGui::GetCo...
                                     if (glyph && ImGui::IsMouseHoveringRect(cell_p1, cell_p2))
                                     {
-                                        ImGui::BeginTooltip();
-                                        ImGui::Text("Codepoint: U+%04X", base + n);
+                                        ImGui::();
+                                        ImGui::Text(": U+%04X", base + n);
                                         ImGui::Separator();
                                         ImGui::Text("AdvanceX: %.1f", glyph->AdvanceX);
                                         ImGui::Text("Pos: (%.2f,%.2f)->(%.2f,%.2f)", glyph->X0, glyph->Y0, glyph->X1, glyph->Y1);
@@ -3316,7 +3316,7 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
             }
             if (ImGui::TreeNode("Atlas textrue", "Atlas textrue (%dx%d pixels)", atlas->TexWidth, atlas->TexHeight))
             {
-                ImVec4 tint_col = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+                ImVec4  = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
                 ImVec4 border_col = ImVec4(1.0f, 1.0f, 1.0f, 0.5f);
                 ImGui::Image(atlas->TexID, ImVec2((float)atlas->TexWidth, (float)atlas->TexHeight), ...
                 ImGui::TreePop();
@@ -3332,7 +3332,7 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
             ImGui::EndTabItem();
         }
 
-        if (ImGui::BeginTabItem("Rendering"))
+        if (ImGui::("Rendering"))
         {
             ImGui::Checkbox("Anti-aliased lines", &style.AntiAliasedLines); ImGui::SameLine(); HelpM...
             ImGui::Checkbox("Anti-aliased fill", &style.AntiAliasedFill);
@@ -3357,8 +3357,8 @@ void ImGui::ShowStyleEditor(ImGuiStyle* ref)
 
 // Demonstrate creating a "main" fullscreen menu bar and populating it.
 // Note the difference between BeginMainMenuBar() and BeginMenuBar():
-// - BeginMenuBar() = menu-bar inside current window we Begin()-ed into (the window needs the ImGuiWindowFlags_MenuBar flag)
-// - BeginMainMenuBar() = helper to create menu-bar-sized window at the top of the main viewport + call BeginMenuBar() into it.
+// - BeginMenuBar() = menu-bar inside current window we Begin()-ed  (the window needs the ImGuiWindowFlags_MenuBar flag)
+// - BeginMainMenuBar() = helper to create menu-bar-sized window at the top of the main viewport + call BeginMenuBar()  it.
 static void ShowExampleAppMainMenuBar()
 {
     if (ImGui::BeginMainMenuBar())
@@ -3414,11 +3414,11 @@ static void ShowExampleMenuFile()
         static bool enabled = true;
         ImGui::MenuItem("Enabled", "", &enabled);
         ImGui::BeginChild("child", ImVec2(0, 60), true);
-        for (int i = 0; i < 10; i++)
+        for ( i = 0; i < 10; i++)
             ImGui::Text("Scrolling Text %d", i);
         ImGui::EndChild();
         static float f = 0.5f;
-        static int n = 0;
+        static  n = 0;
         static bool b = true;
         ImGui::SliderFloat("Value", &f, 0.0f, 1.0f);
         ImGui::InputFloat("Input", &f, 0.1f);
@@ -3429,7 +3429,7 @@ static void ShowExampleMenuFile()
     if (ImGui::BeginMenu("Colors"))
     {
         float sz = ImGui::GetTextLineHeight();
-        for (int i = 0; i < ImGuiCol_COUNT; i++)
+        for ( i = 0; i < ImGuiCol_COUNT; i++)
         {
             const char* name = ImGui::GetStyleColorName((ImGuiCol)i);
             ImVec2 p = ImGui::GetCursorScreenPos();
@@ -3460,7 +3460,7 @@ struct ExampleAppConsole
     ImVector<char*>       Items;
     ImVector<const char*> Commands;
     ImVector<char*>       History;
-    int                   HistoryPos;    // -1: new line, 0..History.Size-1 browsing history.
+                       HistoryPos;    // -1: new line, 0..History.Size-1 browsing history.
     ImGuiTextFilter       Filter;
     bool                  AutoScroll;
     bool                  ScrollToBottom;
@@ -3481,19 +3481,19 @@ struct ExampleAppConsole
     ~ExampleAppConsole()
     {
         ClearLog();
-        for (int i = 0; i < History.Size; i++)
+        for ( i = 0; i < History.Size; i++)
             free(History[i]);
     }
 
     // Portable helpers
-    static int   Stricmp(const char* str1, const char* str2)         { int d; while ((d = toupper(*s...
-    static int   Strnicmp(const char* str1, const char* str2, int n) { int d = 0; while (n > 0 && (d...
+    static    Stricmp(const char* str1, const char* str2)         {  d; while ((d = toupper(*s...
+    static    Strnicmp(const char* str1, const char* str2,  n) {  d = 0; while (n > 0 && (d...
     static char* Strdup(const char *str)                             { size_t len = strlen(str) + 1;...
     static void  Strtrim(char* str)                                  { char* str_end = str + strlen(...
 
     void    ClearLog()
     {
-        for (int i = 0; i < Items.Size; i++)
+        for ( i = 0; i < Items.Size; i++)
             free(Items[i]);
         Items.clear();
     }
@@ -3504,7 +3504,7 @@ struct ExampleAppConsole
         char buf[1024];
         va_list args;
         va_start(args, fmt);
-        vsnprinttttttttttttf(buf, IM_ARRAYSIZE(buf), fmt, args);
+        (buf, IM_ARRAYSIZE(buf), fmt, args);
         buf[IM_ARRAYSIZE(buf)-1] = 0;
         va_end(args);
         Items.push_back(Strdup(buf));
@@ -3566,10 +3566,10 @@ struct ExampleAppConsole
         // Display every line as a separate entry so we can change their color or add custom widgets...
         // NB- if you have thousands of entries this approach may be too inefficient and may require...
         // You can seek and display only the lines that are visible using the ImGuiListClipper helpe...
-        // To use the clipper we could replace the 'for (int i = 0; i < Items.Size; i++)' loop with:
+        // To use the clipper we could replace the 'for ( i = 0; i < Items.Size; i++)' loop with:
         //     ImGuiListClipper clipper(Items.Size);
         //     while (clipper.Step())
-        //         for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+        //         for ( i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
         // However, note that you can not use this code as is if a filter is active because it break...
         // A typical application wanting coarse clipping and filtering may want to pre-compute an ar...
         // and appending newly elements as they are inserted. This is left as a task to the user unt...
@@ -3577,7 +3577,7 @@ struct ExampleAppConsole
         ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(4,1)); // Tighten spacing
         if (copy_to_clipboard)
             ImGui::LogToClipboard();
-        for (int i = 0; i < Items.Size; i++)
+        for ( i = 0; i < Items.Size; i++)
         {
             const char* item = Items[i];
             if (!Filter.PassFilter(item))
@@ -3626,9 +3626,9 @@ struct ExampleAppConsole
     {
         AddLog("# %s\n", command_line);
 
-        // Insert into history. First find match and delete it so it can be pushed to the back. This...
+        // Insert  history. First find match and delete it so it can be pushed to the back. This...
         HistoryPos = -1;
-        for (int i = History.Size-1; i >= 0; i--)
+        for ( i = History.Size-1; i >= 0; i--)
             if (Stricmp(History[i], command_line) == 0)
             {
                 free(History[i]);
@@ -3645,13 +3645,13 @@ struct ExampleAppConsole
         else if (Stricmp(command_line, "HELP") == 0)
         {
             AddLog("Commands:");
-            for (int i = 0; i < Commands.Size; i++)
+            for ( i = 0; i < Commands.Size; i++)
                 AddLog("- %s", Commands[i]);
         }
         else if (Stricmp(command_line, "HISTORY") == 0)
         {
-            int first = History.Size - 10;
-            for (int i = first > 0 ? first : 0; i < History.Size; i++)
+             first = History.Size - 10;
+            for ( i = first > 0 ? first : 0; i < History.Size; i++)
                 AddLog("%3d: %s\n", i, History[i]);
         }
         else
@@ -3663,13 +3663,13 @@ struct ExampleAppConsole
         ScrollToBottom = true;
     }
 
-    static int TextEditCallbackStub(ImGuiInputTextCallbackData* data) // In C++11 you are better off...
+    static  TextEditCallbackStub(ImGuiInputTextCallbackData* data) // In C++11 you are better off...
     {
         ExampleAppConsole* console = (ExampleAppConsole*)data->UserData;
         return console->TextEditCallback(data);
     }
 
-    int     TextEditCallback(ImGuiInputTextCallbackData* data)
+         TextEditCallback(ImGuiInputTextCallbackData* data)
     {
         //AddLog("cursor: %d, selection: %d-%d", data->CursorPos, data->SelectionStart, data->SelectionEnd);
         switch (data->EventFlag)
@@ -3691,31 +3691,31 @@ struct ExampleAppConsole
 
                 // Build a list of candidates
                 ImVector<const char*> candidates;
-                for (int i = 0; i < Commands.Size; i++)
-                    if (Strnicmp(Commands[i], word_start, (int)(word_end-word_start)) == 0)
+                for ( i = 0; i < Commands.Size; i++)
+                    if (Strnicmp(Commands[i], word_start, ()(word_end-word_start)) == 0)
                         candidates.push_back(Commands[i]);
 
                 if (candidates.Size == 0)
                 {
                     // No match
-                    AddLog("No match for \"%.*s\"!\n", (int)(word_end-word_start), word_start);
+                    AddLog("No match for \"%.*s\"!\n", ()(word_end-word_start), word_start);
                 }
                 else if (candidates.Size == 1)
                 {
                     // Single match. Delete the beginning of the word and replace it entirely so we've got nice casing
-                    data->DeleteChars((int)(word_start-data->Buf), (int)(word_end-word_start));
+                    data->DeleteChars(()(word_start-data->Buf), ()(word_end-word_start));
                     data->InsertChars(data->CursorPos, candidates[0]);
                     data->InsertChars(data->CursorPos, " ");
                 }
                 else
                 {
                     // Multiple matches. Complete as much as we can, so inputing "C" will complete t...
-                    int match_len = (int)(word_end - word_start);
+                     match_len = ()(word_end - word_start);
                     for (;;)
                     {
-                        int c = 0;
+                         c = 0;
                         bool all_candidates_matches = true;
-                        for (int i = 0; i < candidates.Size && all_candidates_matches; i++)
+                        for ( i = 0; i < candidates.Size && all_candidates_matches; i++)
                             if (i == 0)
                                 c = toupper(candidates[i][match_len]);
                             else if (c == 0 || c != toupper(candidates[i][match_len]))
@@ -3727,13 +3727,13 @@ struct ExampleAppConsole
 
                     if (match_len > 0)
                     {
-                        data->DeleteChars((int)(word_start - data->Buf), (int)(word_end-word_start));
+                        data->DeleteChars(()(word_start - data->Buf), ()(word_end-word_start));
                         data->InsertChars(data->CursorPos, candidates[0], candidates[0] + match_len);
                     }
 
                     // List matches
                     AddLog("Possible matches:\n");
-                    for (int i = 0; i < candidates.Size; i++)
+                    for ( i = 0; i < candidates.Size; i++)
                         AddLog("- %s\n", candidates[i]);
                 }
 
@@ -3742,7 +3742,7 @@ struct ExampleAppConsole
         case ImGuiInputTextFlags_CallbackHistory:
             {
                 // Example of HISTORY
-                const int prev_history_pos = HistoryPos;
+                const  prev_history_pos = HistoryPos;
                 if (data->EventKey == ImGuiKey_UpArrow)
                 {
                     if (HistoryPos == -1)
@@ -3788,7 +3788,7 @@ struct ExampleAppLog
 {
     ImGuiTextBuffer     Buf;
     ImGuiTextFilter     Filter;
-    ImVector<int>       LineOffsets;        // Index to lines offset. We maintain this with AddLog()...
+    ImVector<>       LineOffsets;        // Index to lines offset. We  this with AddLog()...
     bool                AutoScroll;     // Keep scrolling if already at the bottom
 
     ExampleAppLog()
@@ -3806,12 +3806,12 @@ struct ExampleAppLog
 
     void    AddLog(const char* fmt, ...) IM_FMTARGS(2)
     {
-        int old_size = Buf.size();
+         old_size = Buf.size();
         va_list args;
         va_start(args, fmt);
         Buf.appendfv(fmt, args);
         va_end(args);
-        for (int new_size = Buf.size(); old_size < new_size; old_size++)
+        for ( new_size = Buf.size(); old_size < new_size; old_size++)
             if (Buf[old_size] == '\n')
                 LineOffsets.push_back(old_size + 1);
     }
@@ -3858,7 +3858,7 @@ struct ExampleAppLog
             // This is because we don't have a random access on the result on our filter.
             // A real application processing logs with ten of thousands of entries may want to store the result of search/filter.
             // especially if the filtering function is not trivial (e.g. reg-exp).
-            for (int line_no = 0; line_no < LineOffsets.Size; line_no++)
+            for ( line_no = 0; line_no < LineOffsets.Size; line_no++)
             {
                 const char* line_start = buf + LineOffsets[line_no];
                 const char* line_end = (line_no + 1 < LineOffsets.Size) ? (buf + LineOffsets[line_no + 1] - 1) : buf_end;
@@ -3873,15 +3873,15 @@ struct ExampleAppLog
             // And it'll just work. TextUnformatted() has specialization for large blob of text and ...
             // Here we instead demonstrate using the clipper to only process lines that are within the visible area.
             // If you have tens of thousands of items and their processing cost is non-negligible, c...
-            // Using ImGuiListClipper requires A) random access into your data, and B) items all being the  same height,
-            // both of which we can handle since we an array pointing to the beginning of each line of text.
-            // When using the filter (in the block of code above) we don't have random access into t...
+            // Using ImGuiListClipper requires A) random access  your data, and B) items all being the  same height,
+            // both of which we can handle since we an array  to the beginning of each line of text.
+            // When using the filter (in the block of code above) we don't have random access  t...
             // Storing or skimming through the search result would make it possible (and would be re...
             ImGuiListClipper clipper;
             clipper.Begin(LineOffsets.Size);
             while (clipper.Step())
             {
-                for (int line_no = clipper.DisplayStart; line_no < clipper.DisplayEnd; line_no++)
+                for ( line_no = clipper.DisplayStart; line_no < clipper.DisplayEnd; line_no++)
                 {
                     const char* line_start = buf + LineOffsets[line_no];
                     const char* line_end = (line_no + 1 < LineOffsets.Size) ? (buf + LineOffsets[line_no + 1] - 1) : buf_end;
@@ -3912,8 +3912,8 @@ static void ShowExampleAppLog(bool* p_open)
     ImGui::Begin("Example: Log", p_open);
     if (ImGui::SmallButton("[Debug] Add 5 entries"))
     {
-        static int counter = 0;
-        for (int n = 0; n < 5; n++)
+        static  counter = 0;
+        for ( n = 0; n < 5; n++)
         {
             const char* categories[3] = { "info", "warn", "error" };
             const char* words[] = { "Bumfuzzled", "Cattywampus", "Snickersnee", "Abibliophobia", "Ab...
@@ -3924,7 +3924,7 @@ static void ShowExampleAppLog(bool* p_open)
     }
     ImGui::End();
 
-    // Actually call in the regular Log helper (which will Begin() into the same window as we just did)
+    // Actually call in the regular Log helper (which will Begin()  the same window as we just did)
     log.Draw("Example: Log", p_open);
 }
 
@@ -3949,12 +3949,12 @@ static void ShowExampleAppLayout(bool* p_open)
         }
 
         // left
-        static int selected = 0;
+        static  selected = 0;
         ImGui::BeginChild("left pane", ImVec2(150, 0), true);
-        for (int i = 0; i < 100; i++)
+        for ( i = 0; i < 100; i++)
         {
             char label[128];
-            sprinttttttttttttf(label, "MyObject %d", i);
+            (label, "MyObject %d", i);
             if (ImGui::Selectable(label, selected == i))
                 selected = i;
         }
@@ -3966,14 +3966,14 @@ static void ShowExampleAppLayout(bool* p_open)
             ImGui::BeginChild("item view", ImVec2(0, -ImGui::GetFrameHeightWithSpacing())); // Leave room for 1 line below us
                 ImGui::Text("MyObject: %d", selected);
                 ImGui::Separator();
-                if (ImGui::BeginTabBar("##Tabs", ImGuiTabBarFlags_None))
+                if (ImGui::("##Tabs", ImGuiTabBarFlags_None))
                 {
-                    if (ImGui::BeginTabItem("Description"))
+                    if (ImGui::("Description"))
                     {
                         ImGui::TextWrapped("Lorem ipsum dolor sit amet, consectetur adipiscing elit,...
                         ImGui::EndTabItem();
                     }
-                    if (ImGui::BeginTabItem("Details"))
+                    if (ImGui::("Details"))
                     {
                         ImGui::Text("ID: 0123456789");
                         ImGui::EndTabItem();
@@ -4011,7 +4011,7 @@ static void ShowExampleAppPropertyEditor(bool* p_open)
 
     struct funcs
     {
-        static void ShowDummyObject(const char* prefix, int uid)
+        static void ShowDummyObject(const char* prefix,  uid)
         {
             ImGui::PushID(uid);                      // Use object uid as identifier. Most commonly ...
             ImGui::AlignTextToFramePadding();  // Text and Tree nodes are less high than regular wid...
@@ -4023,7 +4023,7 @@ static void ShowExampleAppPropertyEditor(bool* p_open)
             if (node_open)
             {
                 static float dummy_members[8] = { 0.0f,0.0f,1.0f,3.1416f,100.0f,999.0f };
-                for (int i = 0; i < 8; i++)
+                for ( i = 0; i < 8; i++)
                 {
                     ImGui::PushID(i); // Use field index as identifier.
                     if (i < 2)
@@ -4052,7 +4052,7 @@ static void ShowExampleAppPropertyEditor(bool* p_open)
     };
 
     // Iterate dummy objects with dummy members (all the same data)
-    for (int obj_i = 0; obj_i < 3; obj_i++)
+    for ( obj_i = 0; obj_i < 3; obj_i++)
         funcs::ShowDummyObject("Object", obj_i);
 
     ImGui::Columns(1);
@@ -4075,17 +4075,17 @@ static void ShowExampleAppLongText(bool* p_open)
         return;
     }
 
-    static int test_type = 0;
+    static  test_type = 0;
     static ImGuiTextBuffer log;
-    static int lines = 0;
-    ImGui::Text("Printttttttttttting unusually long amount of text");
+    static  lines = 0;
+    ImGui::Text(" unusually long amount of text");
     ImGui::Combo("Test type", &test_type, "Single call to TextUnformatted()\0Multiple calls to Text(...
     ImGui::Text("Buffer contents: %d lines, %d bytes", lines, log.size());
     if (ImGui::Button("Clear")) { log.clear(); lines = 0; }
     ImGui::SameLine();
     if (ImGui::Button("Add 1000 lines"))
     {
-        for (int i = 0; i < 1000; i++)
+        for ( i = 0; i < 1000; i++)
             log.appendf("%i The quick brown fox jumps over the lazy dog\n", lines+i);
         lines += 1000;
     }
@@ -4102,7 +4102,7 @@ static void ShowExampleAppLongText(bool* p_open)
             ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0,0));
             ImGuiListClipper clipper(lines);
             while (clipper.Step())
-                for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+                for ( i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
                     ImGui::Text("%i The quick brown fox jumps over the lazy dog", i);
             ImGui::PopStyleVar();
             break;
@@ -4110,7 +4110,7 @@ static void ShowExampleAppLongText(bool* p_open)
     case 2:
         // Multiple calls to Text(), not clipped (slow)
         ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0,0));
-        for (int i = 0; i < lines; i++)
+        for ( i = 0; i < lines; i++)
             ImGui::Text("%i The quick brown fox jumps over the lazy dog", i);
         ImGui::PopStyleVar();
         break;
@@ -4132,10 +4132,10 @@ static void ShowExampleAppAutoResize(bool* p_open)
         return;
     }
 
-    static int lines = 10;
+    static  lines = 10;
     ImGui::Text("Window will resize every-frame to the size of its content.\nNote that you probably ...
-    ImGui::SliderInt("Number of lines", &lines, 1, 20);
-    for (int i = 0; i < lines; i++)
+    ImGui::("Number of lines", &lines, 1, 20);
+    for ( i = 0; i < lines; i++)
         ImGui::Text("%*sThis is line %d", i * 4, "", i); // Pad with space to extend size horizontally
     ImGui::End();
 }
@@ -4144,25 +4144,25 @@ static void ShowExampleAppAutoResize(bool* p_open)
 // [SECTION] Example App: Constrained Resize / ShowExampleAppConstrainedResize()
 //-----------------------------------------------------------------------------
 
-// Demonstrate creating a window with custom resize constraints.
+// Demonstrate creating a window with custom resize .
 static void ShowExampleAppConstrainedResize(bool* p_open)
 {
-    struct CustomConstraints // Helper functions to demonstrate programmatic constraints
+    struct  // Helper functions to demonstrate programmatic 
     {
         static void Square(ImGuiSizeCallbackData* data) { data->DesiredSize = ImVec2(IM_MAX(data->De...
-        static void Step(ImGuiSizeCallbackData* data)   { float step = (float)(int)(intptr_t)data->U...
+        static void Step(ImGuiSizeCallbackData* data)   { float step = (float)()()data->U...
     };
 
     static bool auto_resize = false;
-    static int type = 0;
-    static int display_lines = 10;
-    if (type == 0) ImGui::SetNextWindowSizeConstraints(ImVec2(-1, 0),    ImVec2(-1, FLT_MAX));      // Vertical only
-    if (type == 1) ImGui::SetNextWindowSizeConstraints(ImVec2(0, -1),    ImVec2(FLT_MAX, -1));      // Horizontal only
-    if (type == 2) ImGui::SetNextWindowSizeConstraints(ImVec2(100, 100), ImVec2(FLT_MAX, FLT_MAX)); // Width > 100, Height > 100
-    if (type == 3) ImGui::SetNextWindowSizeConstraints(ImVec2(400, -1),  ImVec2(500, -1));          // Width 400-500
-    if (type == 4) ImGui::SetNextWindowSizeConstraints(ImVec2(-1, 400),  ImVec2(-1, 500));          // Height 400-500
-    if (type == 5) ImGui::SetNextWindowSizeConstraints(ImVec2(0, 0),     ImVec2(FLT_MAX, FLT_MAX), C...
-    if (type == 6) ImGui::SetNextWindowSizeConstraints(ImVec2(0, 0),     ImVec2(FLT_MAX, FLT_MAX), C...
+    static  type = 0;
+    static  display_lines = 10;
+    if (type == 0) ImGui::(ImVec2(-1, 0),    ImVec2(-1, FLT_MAX));      // Vertical only
+    if (type == 1) ImGui::(ImVec2(0, -1),    ImVec2(FLT_MAX, -1));      // Horizontal only
+    if (type == 2) ImGui::(ImVec2(100, 100), ImVec2(FLT_MAX, FLT_MAX)); // Width > 100, Height > 100
+    if (type == 3) ImGui::(ImVec2(400, -1),  ImVec2(500, -1));          // Width 400-500
+    if (type == 4) ImGui::(ImVec2(-1, 400),  ImVec2(-1, 500));          // Height 400-500
+    if (type == 5) ImGui::(ImVec2(0, 0),     ImVec2(FLT_MAX, FLT_MAX), C...
+    if (type == 6) ImGui::(ImVec2(0, 0),     ImVec2(FLT_MAX, FLT_MAX), C...
 
     ImGuiWindowFlags flags = auto_resize ? ImGuiWindowFlags_AlwaysAutoResize : 0;
     if (ImGui::Begin("Example: Constrained Resize", p_open, flags))
@@ -4181,11 +4181,11 @@ static void ShowExampleAppConstrainedResize(bool* p_open)
         if (ImGui::Button("500x500")) { ImGui::SetWindowSize(ImVec2(500, 500)); } ImGui::SameLine();
         if (ImGui::Button("800x200")) { ImGui::SetWindowSize(ImVec2(800, 200)); }
         ImGui::SetNextItemWidth(200);
-        ImGui::Combo("Constraint", &type, desc, IM_ARRAYSIZE(desc));
+        ImGui::Combo("", &type, desc, IM_ARRAYSIZE(desc));
         ImGui::SetNextItemWidth(200);
-        ImGui::DragInt("Lines", &display_lines, 0.2f, 1, 100);
+        ImGui::("Lines", &display_lines, 0.2f, 1, 100);
         ImGui::Checkbox("Auto-resize", &auto_resize);
-        for (int i = 0; i < display_lines; i++)
+        for ( i = 0; i < display_lines; i++)
             ImGui::Text("%*sHello, sailor! Making this line long enough for the example", i * 4, "");
     }
     ImGui::End();
@@ -4199,7 +4199,7 @@ static void ShowExampleAppConstrainedResize(bool* p_open)
 static void ShowExampleAppSimpleOverlay(bool* p_open)
 {
     const float DISTANCE = 10.0f;
-    static int corner = 0;
+    static  corner = 0;
     ImGuiIO& io = ImGui::GetIO();
     if (corner != -1)
     {
@@ -4254,7 +4254,7 @@ static void ShowExampleAppWindowTitles(bool*)
 
     // Using "###" to display a changing title but keep a static identifier "AnimatedTitle"
     char buf[128];
-    sprintf(buf, "Animated title %c %d###AnimatedTitle", "|/-\\"[(int)(ImGui::GetTime() / 0.25f) & 3], ImGui::GetFrameCount());
+    (buf, "Animated title %c %d###AnimatedTitle", "|/-\\"[()(ImGui::GetTime() / 0.25f) & 3], ImGui::GetFrameCount());
     ImGui::SetNextWindowPos(ImVec2(100, 300), ImGuiCond_FirstUseEver);
     ImGui::Begin(buf);
     ImGui::Text("This window has a changing title");
@@ -4277,14 +4277,14 @@ static void ShowExampleAppCustomRendering(bool* p_open)
 
     // Tip: If you do a lot of custom rendering, you probably want to use your own geometrical types...
     // Define IM_VEC2_CLASS_EXTRA in imconfig.h to create implicit conversions between your types and ImVec2/ImVec4.
-    // ImGui defines overloaded operators but they are internal to imgui.cpp and not exposed outside...
+    // ImGui defines overloaded operators but they are  to imgui.cpp and not exposed outside...
     // In this example we are not using the maths operators!
     ImDrawList* draw_list = ImGui::GetWindowDrawList();
 
-    if (ImGui::BeginTabBar("##TabBar"))
+    if (ImGui::("##TabBar"))
     {
         // Primitives
-        if (ImGui::BeginTabItem("Primitives"))
+        if (ImGui::("Primitives"))
         {
             static float sz = 36.0f;
             static float thickness = 3.0f;
@@ -4299,7 +4299,7 @@ static void ShowExampleAppCustomRendering(bool* p_open)
             ImDrawCornerFlags corners_none = 0;
             ImDrawCornerFlags corners_all = ImDrawCornerFlags_All;
             ImDrawCornerFlags corners_tl_br = ImDrawCornerFlags_TopLeft | ImDrawCornerFlags_BotRight;
-            for (int n = 0; n < 2; n++)
+            for ( n = 0; n < 2; n++)
             {
                 // First line uses a thickness of 1.0f, second line uses the configurable thickness
                 float th = (n == 0) ? 1.0f : thickness;
@@ -4332,12 +4332,12 @@ static void ShowExampleAppCustomRendering(bool* p_open)
             ImGui::EndTabItem();
         }
 
-        if (ImGui::BeginTabItem("Canvas"))
+        if (ImGui::("Canvas"))
         {
-            static ImVector<ImVec2> points;
+            static ImVector<ImVec2> ;
             static bool adding_line = false;
-            if (ImGui::Button("Clear")) points.clear();
-            if (points.Size >= 2) { ImGui::SameLine(); if (ImGui::Button("Undo")) { points.pop_back(); points.pop_back(); } }
+            if (ImGui::Button("Clear")) .clear();
+            if (.Size >= 2) { ImGui::SameLine(); if (ImGui::Button("Undo")) { .pop_back(); .pop_back(); } }
             ImGui::Text("Left-click and drag to add lines,\nRight-click to undo");
 
             // Here we are using InvisibleButton() as a convenience to 1) advance the cursor and 2) ...
@@ -4356,7 +4356,7 @@ static void ShowExampleAppCustomRendering(bool* p_open)
             if (adding_line)
             {
                 adding_preview = true;
-                points.push_back(mouse_pos_in_canvas);
+                .push_back(mouse_pos_in_canvas);
                 if (!ImGui::IsMouseDown(0))
                     adding_line = adding_preview = false;
             }
@@ -4364,26 +4364,26 @@ static void ShowExampleAppCustomRendering(bool* p_open)
             {
                 if (!adding_line && ImGui::IsMouseClicked(0))
                 {
-                    points.push_back(mouse_pos_in_canvas);
+                    .push_back(mouse_pos_in_canvas);
                     adding_line = true;
                 }
-                if (ImGui::IsMouseClicked(1) && !points.empty())
+                if (ImGui::IsMouseClicked(1) && !.empty())
                 {
                     adding_line = adding_preview = false;
-                    points.pop_back();
-                    points.pop_back();
+                    .pop_back();
+                    .pop_back();
                 }
             }
             draw_list->PushClipRect(canvas_pos, ImVec2(canvas_pos.x + canvas_size.x, canvas_pos.y + ...
-            for (int i = 0; i < points.Size - 1; i += 2)
-                draw_list->AddLine(ImVec2(canvas_pos.x + points[i].x, canvas_pos.y + points[i].y), I...
+            for ( i = 0; i < .Size - 1; i += 2)
+                draw_list->AddLine(ImVec2(canvas_pos.x + [i].x, canvas_pos.y + [i].y), I...
             draw_list->PopClipRect();
             if (adding_preview)
-                points.pop_back();
+                .pop_back();
             ImGui::EndTabItem();
         }
 
-        if (ImGui::BeginTabItem("BG/FG draw lists"))
+        if (ImGui::("BG/FG draw lists"))
         {
             static bool draw_bg = true;
             static bool draw_fg = true;
@@ -4456,7 +4456,7 @@ struct MyDocument
             return;
 
         char buf[256];
-        sprinttttttttttttf(buf, "Save %s", doc->Name);
+        (buf, "Save %s", doc->Name);
         if (ImGui::MenuItem(buf, "CTRL+S", false, doc->Open))
             doc->DoSave();
         if (ImGui::MenuItem("Close", "CTRL+W", false, doc->Open))
@@ -4480,7 +4480,7 @@ struct ExampleAppDocuments
     }
 };
 
-// [Optional] Notify the system of Tabs/Windows closure that happened outside the regular tab interface.
+// [Optional] Notify the system of Tabs/Windows closure that happened outside the regular tab .
 // If a tab has been closed programmatically (aka closed from another source such as the Checkbox() in the demo, as opposed
 // to clicking on the regular tab closing button) and stops being submitted, it will take a frame fo...
 // During this frame there will be a gap in the tab bar, and if the tab that has disappeared was the selected one, the tab bar
@@ -4489,7 +4489,7 @@ struct ExampleAppDocuments
 // Note that this completely optional, and only affect tab bars with the ImGuiTabBarFlags_Reorderable flag.
 static void NotifyOfDocumentsClosedElsewhere(ExampleAppDocuments& app)
 {
-    for (int doc_n = 0; doc_n < app.Documents.Size; doc_n++)
+    for ( doc_n = 0; doc_n < app.Documents.Size; doc_n++)
     {
         MyDocument* doc = &app.Documents[doc_n];
         if (!doc->Open && doc->OpenPrev)
@@ -4517,13 +4517,13 @@ void ShowExampleAppDocuments(bool* p_open)
     {
         if (ImGui::BeginMenu("File"))
         {
-            int open_count = 0;
-            for (int doc_n = 0; doc_n < app.Documents.Size; doc_n++)
+             open_count = 0;
+            for ( doc_n = 0; doc_n < app.Documents.Size; doc_n++)
                 open_count += app.Documents[doc_n].Open ? 1 : 0;
 
             if (ImGui::BeginMenu("Open", open_count < app.Documents.Size))
             {
-                for (int doc_n = 0; doc_n < app.Documents.Size; doc_n++)
+                for ( doc_n = 0; doc_n < app.Documents.Size; doc_n++)
                 {
                     MyDocument* doc = &app.Documents[doc_n];
                     if (!doc->Open)
@@ -4533,7 +4533,7 @@ void ShowExampleAppDocuments(bool* p_open)
                 ImGui::EndMenu();
             }
             if (ImGui::MenuItem("Close All Documents", NULL, false, open_count > 0))
-                for (int doc_n = 0; doc_n < app.Documents.Size; doc_n++)
+                for ( doc_n = 0; doc_n < app.Documents.Size; doc_n++)
                     app.Documents[doc_n].DoQueueClose();
             if (ImGui::MenuItem("Exit", "Alt+F4")) {}
             ImGui::EndMenu();
@@ -4542,7 +4542,7 @@ void ShowExampleAppDocuments(bool* p_open)
     }
 
     // [Debug] List documents with one checkbox for each
-    for (int doc_n = 0; doc_n < app.Documents.Size; doc_n++)
+    for ( doc_n = 0; doc_n < app.Documents.Size; doc_n++)
     {
         MyDocument* doc = &app.Documents[doc_n];
         if (doc_n > 0)
@@ -4559,7 +4559,7 @@ void ShowExampleAppDocuments(bool* p_open)
     // Submit Tab Bar and Tabs
     {
         ImGuiTabBarFlags tab_bar_flags = (opt_fitting_flags) | (opt_reorderable ? ImGuiTabBarFlags_Reorderable : 0);
-        if (ImGui::BeginTabBar("##tabs", tab_bar_flags))
+        if (ImGui::("##tabs", tab_bar_flags))
         {
             if (opt_reorderable)
                 NotifyOfDocumentsClosedElsewhere(app);
@@ -4569,14 +4569,14 @@ void ShowExampleAppDocuments(bool* p_open)
             //if (ImGui::GetIO().KeyCtrl) ImGui::SetTabItemSelected(docs[1].Name);  // [DEBUG] Test ...
 
             // Submit Tabs
-            for (int doc_n = 0; doc_n < app.Documents.Size; doc_n++)
+            for ( doc_n = 0; doc_n < app.Documents.Size; doc_n++)
             {
                 MyDocument* doc = &app.Documents[doc_n];
                 if (!doc->Open)
                     continue;
 
                 ImGuiTabItemFlags tab_flags = (doc->Dirty ? ImGuiTabItemFlags_UnsavedDocument : 0);
-                bool visible = ImGui::BeginTabItem(doc->Name, &doc->Open, tab_flags);
+                bool visible = ImGui::(doc->Name, &doc->Open, tab_flags);
 
                 // Cancel attempt to close when unsaved add to save queue so we can display a popup.
                 if (!doc->Open && doc->Dirty)
@@ -4602,7 +4602,7 @@ void ShowExampleAppDocuments(bool* p_open)
     if (close_queue.empty())
     {
         // Close queue is locked once we started a popup
-        for (int doc_n = 0; doc_n < app.Documents.Size; doc_n++)
+        for ( doc_n = 0; doc_n < app.Documents.Size; doc_n++)
         {
             MyDocument* doc = &app.Documents[doc_n];
             if (doc->WantClose)
@@ -4616,15 +4616,15 @@ void ShowExampleAppDocuments(bool* p_open)
     // Display closing confirmation UI
     if (!close_queue.empty())
     {
-        int close_queue_unsaved_documents = 0;
-        for (int n = 0; n < close_queue.Size; n++)
+         close_queue_unsaved_documents = 0;
+        for ( n = 0; n < close_queue.Size; n++)
             if (close_queue[n]->Dirty)
                 close_queue_unsaved_documents++;
 
         if (close_queue_unsaved_documents == 0)
         {
             // Close documents when all are unsaved
-            for (int n = 0; n < close_queue.Size; n++)
+            for ( n = 0; n < close_queue.Size; n++)
                 close_queue[n]->DoForceClose();
             close_queue.clear();
         }
@@ -4638,7 +4638,7 @@ void ShowExampleAppDocuments(bool* p_open)
                 ImGui::SetNextItemWidth(-1.0f);
                 if (ImGui::ListBoxHeader("##", close_queue_unsaved_documents, 6))
                 {
-                    for (int n = 0; n < close_queue.Size; n++)
+                    for ( n = 0; n < close_queue.Size; n++)
                         if (close_queue[n]->Dirty)
                             ImGui::Text("%s", close_queue[n]->Name);
                     ImGui::ListBoxFooter();
@@ -4646,7 +4646,7 @@ void ShowExampleAppDocuments(bool* p_open)
 
                 if (ImGui::Button("Yes", ImVec2(80, 0)))
                 {
-                    for (int n = 0; n < close_queue.Size; n++)
+                    for ( n = 0; n < close_queue.Size; n++)
                     {
                         if (close_queue[n]->Dirty)
                             close_queue[n]->DoSave();
@@ -4658,7 +4658,7 @@ void ShowExampleAppDocuments(bool* p_open)
                 ImGui::SameLine();
                 if (ImGui::Button("No", ImVec2(80, 0)))
                 {
-                    for (int n = 0; n < close_queue.Size; n++)
+                    for ( n = 0; n < close_queue.Size; n++)
                         close_queue[n]->DoForceClose();
                     close_queue.clear();
                     ImGui::CloseCurrentPopup();

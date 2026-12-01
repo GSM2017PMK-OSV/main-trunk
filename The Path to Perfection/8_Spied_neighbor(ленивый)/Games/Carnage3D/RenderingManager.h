@@ -7,7 +7,7 @@
 
 class RenderView;
 
-// master render system, it is intended to manage rendering pipeline of the game
+// master render system, it is  to manage rendering pipeline of the game
 class RenderingManager final: public cxx::noncopyable
 {
 public:

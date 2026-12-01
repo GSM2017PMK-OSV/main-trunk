@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <assert.h>
 #include <stdio.h>
@@ -35,7 +35,7 @@
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Checks whether the desired context attributes are valid
@@ -175,12 +175,12 @@ GLFWbool _glfwIsValidContextConfig(const _GLFWctxconfig* ctxconfig)
 //
 const _GLFWfbconfig* _glfwChooseFBConfig(const _GLFWfbconfig* desired,
                                          const _GLFWfbconfig* alternatives,
-                                         unsigned int count)
+                                         unsigned  count)
 {
-    unsigned int i;
-    unsigned int missing, leastMissing = UINT_MAX;
-    unsigned int colorDiff, leastColorDiff = UINT_MAX;
-    unsigned int extraDiff, leastExtraDiff = UINT_MAX;
+    unsigned  i;
+    unsigned  missing, leastMissing = ;
+    unsigned  colorDiff, leastColorDiff = ;
+    unsigned  extraDiff, leastExtraDiff = ;
     const _GLFWfbconfig* current;
     const _GLFWfbconfig* closest = NULL;
 
@@ -190,13 +190,13 @@ const _GLFWfbconfig* _glfwChooseFBConfig(const _GLFWfbconfig* desired,
 
         if (desired->stereo > 0 && current->stereo == 0)
         {
-            // Stereo is a hard constraint
+            // Stereo is a hard 
             continue;
         }
 
         if (desired->doublebuffer != current->doublebuffer)
         {
-            // Double buffering is a hard constraint
+            // Double buffering is a hard 
             continue;
         }
 
@@ -344,7 +344,7 @@ const _GLFWfbconfig* _glfwChooseFBConfig(const _GLFWfbconfig* desired,
 GLFWbool _glfwRefreshContextAttribs(_GLFWwindow* window,
                                     const _GLFWctxconfig* ctxconfig)
 {
-    int i;
+     i;
     _GLFWwindow* previous;
     const char* version;
     const char* prefixes[] =
@@ -361,13 +361,13 @@ GLFWbool _glfwRefreshContextAttribs(_GLFWwindow* window,
     previous = _glfwPlatformGetTls(&_glfw.contextSlot);
     glfwMakeContextCurrent((GLFWwindow*) window);
 
-    window->context.GetIntegerv = (PFNGLGETINTEGERVPROC)
-        window->context.getProcAddress("glGetIntegerv");
+    window->context. = ()
+        window->context.getProcAddress("");
     window->context.GetString = (PFNGLGETSTRINGPROC)
         window->context.getProcAddress("glGetString");
-    if (!window->context.GetIntegerv || !window->context.GetString)
+    if (!window->context. || !window->context.GetString)
     {
-        _glfwInputError(GLFW_PLATFORM_ERROR, "Entry point retrieval is broken");
+        _glfwInputError(GLFW_PLATFORM_ERROR, "Entry  retrieval is broken");
         glfwMakeContextCurrent((GLFWwindow*) previous);
         return GLFW_FALSE;
     }
@@ -463,7 +463,7 @@ GLFWbool _glfwRefreshContextAttribs(_GLFWwindow* window,
         if (!window->context.GetStringi)
         {
             _glfwInputError(GLFW_PLATFORM_ERROR,
-                            "Entry point retrieval is broken");
+                            "Entry  retrieval is broken");
             glfwMakeContextCurrent((GLFWwindow*) previous);
             return GLFW_FALSE;
         }
@@ -474,8 +474,8 @@ GLFWbool _glfwRefreshContextAttribs(_GLFWwindow* window,
         // Read back context flags (OpenGL 3.0 and above)
         if (window->context.major >= 3)
         {
-            GLint flags;
-            window->context.GetIntegerv(GL_CONTEXT_FLAGS, &flags);
+             flags;
+            window->context.(GL_CONTEXT_FLAGS, &flags);
 
             if (flags & GL_CONTEXT_FLAG_FORWARD_COMPATIBLE_BIT)
                 window->context.forward = GLFW_TRUE;
@@ -499,8 +499,8 @@ GLFWbool _glfwRefreshContextAttribs(_GLFWwindow* window,
         if (window->context.major >= 4 ||
             (window->context.major == 3 && window->context.minor >= 2))
         {
-            GLint mask;
-            window->context.GetIntegerv(GL_CONTEXT_PROFILE_MASK, &mask);
+             mask;
+            window->context.(GL_CONTEXT_PROFILE_MASK, &mask);
 
             if (mask & GL_CONTEXT_COMPATIBILITY_PROFILE_BIT)
                 window->context.profile = GLFW_OPENGL_COMPAT_PROFILE;
@@ -522,8 +522,8 @@ GLFWbool _glfwRefreshContextAttribs(_GLFWwindow* window,
             // NOTE: We avoid using the context flags for detection, as they are
             //       only present from 3.0 while the extension applies from 1.1
 
-            GLint strategy;
-            window->context.GetIntegerv(GL_RESET_NOTIFICATION_STRATEGY_ARB,
+             strategy;
+            window->context.(GL_RESET_NOTIFICATION_STRATEGY_ARB,
                                         &strategy);
 
             if (strategy == GL_LOSE_CONTEXT_ON_RESET_ARB)
@@ -540,8 +540,8 @@ GLFWbool _glfwRefreshContextAttribs(_GLFWwindow* window,
             // NOTE: The values of these constants match those of the OpenGL ARB
             //       one, so we can reuse them here
 
-            GLint strategy;
-            window->context.GetIntegerv(GL_RESET_NOTIFICATION_STRATEGY_ARB,
+             strategy;
+            window->context.(GL_RESET_NOTIFICATION_STRATEGY_ARB,
                                         &strategy);
 
             if (strategy == GL_LOSE_CONTEXT_ON_RESET_ARB)
@@ -553,8 +553,8 @@ GLFWbool _glfwRefreshContextAttribs(_GLFWwindow* window,
 
     if (glfwExtensionSupported("GL_KHR_context_flush_control"))
     {
-        GLint behavior;
-        window->context.GetIntegerv(GL_CONTEXT_RELEASE_BEHAVIOR, &behavior);
+         behavior;
+        window->context.(GL_CONTEXT_RELEASE_BEHAVIOR, &behavior);
 
         if (behavior == GL_NONE)
             window->context.release = GLFW_RELEASE_BEHAVIOR_NONE;
@@ -655,7 +655,7 @@ GLFWAPI void glfwSwapBuffers(GLFWwindow* handle)
     window->context.swapBuffers(window);
 }
 
-GLFWAPI void glfwSwapInterval(int interval)
+GLFWAPI void ( )
 {
     _GLFWwindow* window;
 
@@ -665,14 +665,14 @@ GLFWAPI void glfwSwapInterval(int interval)
     if (!window)
     {
         _glfwInputError(GLFW_NO_CURRENT_CONTEXT,
-                        "Cannot set swap interval without a current OpenGL or OpenGL ES context");
+                        "Cannot set swap  without a current OpenGL or OpenGL ES context");
         return;
     }
 
-    window->context.swapInterval(interval);
+    window->context.();
 }
 
-GLFWAPI int glfwExtensionSupported(const char* extension)
+GLFWAPI  glfwExtensionSupported(const char* extension)
 {
     _GLFWwindow* window;
     assert(extension != NULL);
@@ -695,12 +695,12 @@ GLFWAPI int glfwExtensionSupported(const char* extension)
 
     if (window->context.major >= 3)
     {
-        int i;
-        GLint count;
+         i;
+         count;
 
         // Check if extension is in the modern OpenGL extensions string list
 
-        window->context.GetIntegerv(GL_NUM_EXTENSIONS, &count);
+        window->context.(GL_NUM_EXTENSIONS, &count);
 
         for (i = 0;  i < count;  i++)
         {
@@ -749,7 +749,7 @@ GLFWAPI GLFWglproc glfwGetProcAddress(const char* procname)
     if (!window)
     {
         _glfwInputError(GLFW_NO_CURRENT_CONTEXT,
-                        "Cannot query entry point without a current OpenGL or OpenGL ES context");
+                        "Cannot query entry  without a current OpenGL or OpenGL ES context");
         return NULL;
     }
 

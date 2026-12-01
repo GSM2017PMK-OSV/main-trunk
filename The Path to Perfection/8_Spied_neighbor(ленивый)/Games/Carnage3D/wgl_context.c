@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <stdlib.h>
 #include <malloc.h>
@@ -33,12 +33,12 @@
 
 // Return the value corresponding to the specified attribute
 //
-static int findPixelFormatAttribValue(const int* attribs,
-                                      int attribCount,
-                                      const int* values,
-                                      int attrib)
+static  findPixelFormatAttribValue(const * attribs,
+                                       attribCount,
+                                      const * values,
+                                       attrib)
 {
-    int i;
+     i;
 
     for (i = 0;  i < attribCount;  i++)
     {
@@ -61,19 +61,19 @@ static int findPixelFormatAttribValue(const int* attribs,
 
 // Return a list of available and usable framebuffer configs
 //
-static int choosePixelFormat(_GLFWwindow* window,
+static  choosePixelFormat(_GLFWwindow* window,
                              const _GLFWctxconfig* ctxconfig,
                              const _GLFWfbconfig* fbconfig)
 {
     _GLFWfbconfig* usableConfigs;
     const _GLFWfbconfig* closest;
-    int i, pixelFormat, nativeCount, usableCount = 0, attribCount = 0;
-    int attribs[40];
-    int values[sizeof(attribs) / sizeof(attribs[0])];
+     i, pixelFormat, nativeCount, usableCount = 0, attribCount = 0;
+     attribs[40];
+     values[sizeof(attribs) / sizeof(attribs[0])];
 
     if (_glfw.wgl.ARB_pixel_format)
     {
-        const int attrib = WGL_NUMBER_PIXEL_FORMATS_ARB;
+        const  attrib = WGL_NUMBER_PIXEL_FORMATS_ARB;
 
         if (!_glfw.wgl.GetPixelFormatAttribivARB(window->context.wgl.dc,
                                                  1, 0, 1, &attrib, &nativeCount))
@@ -281,7 +281,7 @@ static int choosePixelFormat(_GLFWwindow* window,
         return 0;
     }
 
-    pixelFormat = (int) closest->handle;
+    pixelFormat = () closest->handle;
     free(usableConfigs);
 
     return pixelFormat;
@@ -328,7 +328,7 @@ static void swapBuffersWGL(_GLFWwindow* window)
             if (enabled ||
                 (SUCCEEDED(DwmIsCompositionEnabled(&enabled)) && enabled))
             {
-                int count = abs(window->context.wgl.interval);
+                 count = abs(window->context.wgl.);
                 while (count--)
                     DwmFlush();
             }
@@ -338,11 +338,11 @@ static void swapBuffersWGL(_GLFWwindow* window)
     SwapBuffers(window->context.wgl.dc);
 }
 
-static void swapIntervalWGL(int interval)
+static void ( )
 {
     _GLFWwindow* window = _glfwPlatformGetTls(&_glfw.contextSlot);
 
-    window->context.wgl.interval = interval;
+    window->context.wgl. = ;
 
     if (!window->monitor)
     {
@@ -351,19 +351,19 @@ static void swapIntervalWGL(int interval)
             // DWM Composition is always enabled on Win8+
             BOOL enabled = IsWindows8OrGreater();
 
-            // HACK: Disable WGL swap interval when desktop composition is enabled to
-            //       avoid interfering with DWM vsync
+            // HACK: Disable WGL swap  when desktop composition is enabled to
+            //       avoid  with DWM vsync
             if (enabled ||
                 (SUCCEEDED(DwmIsCompositionEnabled(&enabled)) && enabled))
-                interval = 0;
+                 = 0;
         }
     }
 
     if (_glfw.wgl.EXT_swap_control)
-        _glfw.wgl.SwapIntervalEXT(interval);
+        _glfw.wgl.();
 }
 
-static int extensionSupportedWGL(const char* extension)
+static  extensionSupportedWGL(const char* extension)
 {
     const char* extensions = NULL;
 
@@ -400,7 +400,7 @@ static void destroyContextWGL(_GLFWwindow* window)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Initialize WGL
@@ -486,8 +486,8 @@ GLFWbool _glfwInitWGL(void)
         wglGetProcAddress("wglGetExtensionsStringARB");
     _glfw.wgl.CreateContextAttribsARB = (PFNWGLCREATECONTEXTATTRIBSARBPROC)
         wglGetProcAddress("wglCreateContextAttribsARB");
-    _glfw.wgl.SwapIntervalEXT = (PFNWGLSWAPINTERVALEXTPROC)
-        wglGetProcAddress("wglSwapIntervalEXT");
+    _glfw.wgl. = ()
+        wglGetProcAddress("");
     _glfw.wgl.GetPixelFormatAttribivARB = (PFNWGLGETPIXELFORMATATTRIBIVARBPROC)
         wglGetProcAddress("wglGetPixelFormatAttribivARB");
 
@@ -544,8 +544,8 @@ GLFWbool _glfwCreateContextWGL(_GLFWwindow* window,
                                const _GLFWctxconfig* ctxconfig,
                                const _GLFWfbconfig* fbconfig)
 {
-    int attribs[40];
-    int pixelFormat;
+     attribs[40];
+     pixelFormat;
     PIXELFORMATDESCRIPTOR pfd;
     HGLRC share = NULL;
 
@@ -615,7 +615,7 @@ GLFWbool _glfwCreateContextWGL(_GLFWwindow* window,
 
     if (_glfw.wgl.ARB_create_context)
     {
-        int index = 0, mask = 0, flags = 0;
+         index = 0, mask = 0, flags = 0;
 
         if (ctxconfig->client == GLFW_OPENGL_API)
         {
@@ -766,7 +766,7 @@ GLFWbool _glfwCreateContextWGL(_GLFWwindow* window,
 
     window->context.makeCurrent = makeContextCurrentWGL;
     window->context.swapBuffers = swapBuffersWGL;
-    window->context.swapInterval = swapIntervalWGL;
+    window->context. = ;
     window->context.extensionSupported = extensionSupportedWGL;
     window->context.getProcAddress = getProcAddressWGL;
     window->context.destroy = destroyContextWGL;

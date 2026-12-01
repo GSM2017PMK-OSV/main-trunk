@@ -8,7 +8,7 @@ TrimeshBuffer::~TrimeshBuffer()
     debug_assert(mVertexBuffer == nullptr);
 }
 
-void TrimeshBuffer::SetVertices(unsigned int dataLength, const void* dataSource)
+void TrimeshBuffer::SetVertices(unsigned  dataLength, const void* dataSource)
 {
     if (mVertexBuffer == nullptr)
     {
@@ -23,7 +23,7 @@ void TrimeshBuffer::SetVertices(unsigned int dataLength, const void* dataSource)
     }
 }
 
-void TrimeshBuffer::SetIndices(unsigned int dataLength, const void* dataSource)
+void TrimeshBuffer::SetIndices(unsigned  dataLength, const void* dataSource)
 {
     if (mIndexBuffer == nullptr)
     {

@@ -27,7 +27,7 @@
 
 #include <unistd.h>
 #include <signal.h>
-#include <stdint.h>
+#include <.h>
 #include <dlfcn.h>
 
 #include <X11/Xlib.h>
@@ -47,23 +47,23 @@
 // The XInput extension provides raw mouse motion input
 #include <X11/extensions/XInput2.h>
 
-typedef XRRCrtcGamma* (* PFN_XRRAllocGamma)(int);
+typedef XRRCrtcGamma* (* PFN_XRRAllocGamma)();
 typedef void (* PFN_XRRFreeCrtcInfo)(XRRCrtcInfo*);
 typedef void (* PFN_XRRFreeGamma)(XRRCrtcGamma*);
 typedef void (* PFN_XRRFreeOutputInfo)(XRROutputInfo*);
 typedef void (* PFN_XRRFreeScreenResources)(XRRScreenResources*);
 typedef XRRCrtcGamma* (* PFN_XRRGetCrtcGamma)(Display*,RRCrtc);
-typedef int (* PFN_XRRGetCrtcGammaSize)(Display*,RRCrtc);
+typedef  (* PFN_XRRGetCrtcGammaSize)(Display*,RRCrtc);
 typedef XRRCrtcInfo* (* PFN_XRRGetCrtcInfo) (Display*,XRRScreenResources*,RRCrtc);
 typedef XRROutputInfo* (* PFN_XRRGetOutputInfo)(Display*,XRRScreenResources*,RROutput);
 typedef RROutput (* PFN_XRRGetOutputPrimary)(Display*,Window);
 typedef XRRScreenResources* (* PFN_XRRGetScreenResourcesCurrent)(Display*,Window);
-typedef Bool (* PFN_XRRQueryExtension)(Display*,int*,int*);
-typedef Status (* PFN_XRRQueryVersion)(Display*,int*,int*);
-typedef void (* PFN_XRRSelectInput)(Display*,Window,int);
-typedef Status (* PFN_XRRSetCrtcConfig)(Display*,XRRScreenResources*,RRCrtc,Time,int,int,RRMode,Rotation,RROutput*,int);
+typedef Bool (* PFN_XRRQueryExtension)(Display*,*,*);
+typedef Status (* PFN_XRRQueryVersion)(Display*,*,*);
+typedef void (* PFN_XRRSelectInput)(Display*,Window,);
+typedef Status (* PFN_XRRSetCrtcConfig)(Display*,XRRScreenResources*,RRCrtc,Time,,,RRMode,Rotation,RROutput*,);
 typedef void (* PFN_XRRSetCrtcGamma)(Display*,RRCrtc,XRRCrtcGamma*);
-typedef int (* PFN_XRRUpdateConfiguration)(XEvent*);
+typedef  (* PFN_XRRUpdateConfiguration)(XEvent*);
 #define XRRAllocGamma _glfw.x11.randr.AllocGamma
 #define XRRFreeCrtcInfo _glfw.x11.randr.FreeCrtcInfo
 #define XRRFreeGamma _glfw.x11.randr.FreeGamma
@@ -82,7 +82,7 @@ typedef int (* PFN_XRRUpdateConfiguration)(XEvent*);
 #define XRRSetCrtcGamma _glfw.x11.randr.SetCrtcGamma
 #define XRRUpdateConfiguration _glfw.x11.randr.UpdateConfiguration
 
-typedef XcursorImage* (* PFN_XcursorImageCreate)(int,int);
+typedef XcursorImage* (* PFN_XcursorImageCreate)(,);
 typedef void (* PFN_XcursorImageDestroy)(XcursorImage*);
 typedef Cursor (* PFN_XcursorImageLoadCursor)(Display*,const XcursorImage*);
 #define XcursorImageCreate _glfw.x11.xcursor.ImageCreate
@@ -90,8 +90,8 @@ typedef Cursor (* PFN_XcursorImageLoadCursor)(Display*,const XcursorImage*);
 #define XcursorImageLoadCursor _glfw.x11.xcursor.ImageLoadCursor
 
 typedef Bool (* PFN_XineramaIsActive)(Display*);
-typedef Bool (* PFN_XineramaQueryExtension)(Display*,int*,int*);
-typedef XineramaScreenInfo* (* PFN_XineramaQueryScreens)(Display*,int*);
+typedef Bool (* PFN_XineramaQueryExtension)(Display*,*,*);
+typedef XineramaScreenInfo* (* PFN_XineramaQueryScreens)(Display*,*);
 #define XineramaIsActive _glfw.x11.xinerama.IsActive
 #define XineramaQueryExtension _glfw.x11.xinerama.QueryExtension
 #define XineramaQueryScreens _glfw.x11.xinerama.QueryScreens
@@ -102,22 +102,22 @@ typedef struct xcb_connection_t xcb_connection_t;
 typedef xcb_connection_t* (* PFN_XGetXCBConnection)(Display*);
 #define XGetXCBConnection _glfw.x11.x11xcb.GetXCBConnection
 
-typedef Bool (* PFN_XF86VidModeQueryExtension)(Display*,int*,int*);
-typedef Bool (* PFN_XF86VidModeGetGammaRamp)(Display*,int,int,unsigned short*,unsigned short*,unsigned short*);
-typedef Bool (* PFN_XF86VidModeSetGammaRamp)(Display*,int,int,unsigned short*,unsigned short*,unsigned short*);
-typedef Bool (* PFN_XF86VidModeGetGammaRampSize)(Display*,int,int*);
+typedef Bool (* PFN_XF86VidModeQueryExtension)(Display*,*,*);
+typedef Bool (* PFN_XF86VidModeGetGammaRamp)(Display*,,,unsigned short*,unsigned short*,unsigned short*);
+typedef Bool (* PFN_XF86VidModeSetGammaRamp)(Display*,,,unsigned short*,unsigned short*,unsigned short*);
+typedef Bool (* PFN_XF86VidModeGetGammaRampSize)(Display*,,*);
 #define XF86VidModeQueryExtension _glfw.x11.vidmode.QueryExtension
 #define XF86VidModeGetGammaRamp _glfw.x11.vidmode.GetGammaRamp
 #define XF86VidModeSetGammaRamp _glfw.x11.vidmode.SetGammaRamp
 #define XF86VidModeGetGammaRampSize _glfw.x11.vidmode.GetGammaRampSize
 
-typedef Status (* PFN_XIQueryVersion)(Display*,int*,int*);
-typedef int (* PFN_XISelectEvents)(Display*,Window,XIEventMask*,int);
+typedef Status (* PFN_XIQueryVersion)(Display*,*,*);
+typedef  (* PFN_XISelectEvents)(Display*,Window,XIEventMask*,);
 #define XIQueryVersion _glfw.x11.xi.QueryVersion
 #define XISelectEvents _glfw.x11.xi.SelectEvents
 
-typedef Bool (* PFN_XRenderQueryExtension)(Display*,int*,int*);
-typedef Status (* PFN_XRenderQueryVersion)(Display*dpy,int*,int*);
+typedef Bool (* PFN_XRenderQueryExtension)(Display*,*,*);
+typedef Status (* PFN_XRenderQueryVersion)(Display*dpy,*,*);
 typedef XRenderPictFormat* (* PFN_XRenderFindVisualFormat)(Display*,Visual const*);
 #define XRenderQueryExtension _glfw.x11.xrender.QueryExtension
 #define XRenderQueryVersion _glfw.x11.xrender.QueryVersion
@@ -145,9 +145,9 @@ typedef struct VkXcbSurfaceCreateInfoKHR
 } VkXcbSurfaceCreateInfoKHR;
 
 typedef VkResult (APIENTRY *PFN_vkCreateXlibSurfaceKHR)(VkInstance,const VkXlibSurfaceCreateInfoKHR*...
-typedef VkBool32 (APIENTRY *PFN_vkGetPhysicalDeviceXlibPresentationSupportKHR)(VkPhysicalDevice,uint32_t,Display*,VisualID);
+typedef VkBool32 (APIENTRY *PFN_vkGetPhysicalDeviceXlibPresentationSupportKHR)(VkPhysicalDevice,,Display*,VisualID);
 typedef VkResult (APIENTRY *PFN_vkCreateXcbSurfaceKHR)(VkInstance,const VkXcbSurfaceCreateInfoKHR*,c...
-typedef VkBool32 (APIENTRY *PFN_vkGetPhysicalDeviceXcbPresentationSupportKHR)(VkPhysicalDevice,uint3...
+typedef VkBool32 (APIENTRY *PFN_vkGetPhysicalDeviceXcbPresentationSupportKHR)(VkPhysicalDevice,...
 
 #include "posix_thread.h"
 #include "posix_time.h"
@@ -190,13 +190,13 @@ typedef struct _GLFWwindowX11
     GLFWbool        transparent;
 
     // Cached position and size used to filter out duplicate events
-    int             width, height;
-    int             xpos, ypos;
+                 width, height;
+                 xpos, ypos;
 
     // The last received cursor position, regardless of source
-    int             lastCursorPosX, lastCursorPosY;
+                 lastCursorPosX, lastCursorPosY;
     // The last position the cursor was warped to by GLFW
-    int             warpCursorPosX, warpCursorPosY;
+                 warpCursorPosX, warpCursorPosY;
 
     // The time of the last KeyPress event
     Time            lastKeyTime;
@@ -208,7 +208,7 @@ typedef struct _GLFWwindowX11
 typedef struct _GLFWlibraryX11
 {
     Display*        display;
-    int             screen;
+                 screen;
     Window          root;
 
     // System content scale
@@ -217,12 +217,12 @@ typedef struct _GLFWlibraryX11
     Window          helperWindowHandle;
     // Invisible cursor for hidden cursor mode
     Cursor          hiddenCursorHandle;
-    // Context for mapping window XIDs to _GLFWwindow pointers
+    // Context for mapping window XIDs to _GLFWwindow 
     XContext        context;
     // XIM input method
     XIM             im;
     // Most recent error code received by X error handler
-    int             errorCode;
+                 errorCode;
     // Primary selection string (while the primary selection is owned)
     char*           primarySelectionString;
     // Clipboard string (while the selection is owned)
@@ -230,9 +230,9 @@ typedef struct _GLFWlibraryX11
     // Key name string
     char            keyName[5];
     // X11 keycode to GLFW key LUT
-    short int       keycodes[256];
+    short        keycodes[256];
     // GLFW key to X11 keycode LUT
-    short int       scancodes[GLFW_KEY_LAST + 1];
+    short        scancodes[GLFW_KEY_LAST + 1];
     // Where to place the cursor when re-enabled
     double          restoreCursorPosX, restoreCursorPosY;
     // The window whose disabled cursor mode is active
@@ -264,7 +264,7 @@ typedef struct _GLFWlibraryX11
     Atom            NET_ACTIVE_WINDOW;
     Atom            NET_FRAME_EXTENTS;
     Atom            NET_REQUEST_FRAME_EXTENTS;
-    Atom            MOTIF_WM_HINTS;
+    Atom            ;
 
     // Xdnd (drag and drop) atoms
     Atom            XdndAware;
@@ -295,10 +295,10 @@ typedef struct _GLFWlibraryX11
     struct {
         GLFWbool    available;
         void*       handle;
-        int         eventBase;
-        int         errorBase;
-        int         major;
-        int         minor;
+                 eventBase;
+                 errorBase;
+                 major;
+                 minor;
         GLFWbool    gammaBroken;
         GLFWbool    monitorBroken;
         PFN_XRRAllocGamma AllocGamma;
@@ -323,23 +323,23 @@ typedef struct _GLFWlibraryX11
     struct {
         GLFWbool    available;
         GLFWbool    detectable;
-        int         majorOpcode;
-        int         eventBase;
-        int         errorBase;
-        int         major;
-        int         minor;
+                 majorOpcode;
+                 eventBase;
+                 errorBase;
+                 major;
+                 minor;
     } xkb;
 
     struct {
-        int         count;
-        int         timeout;
-        int         interval;
-        int         blanking;
-        int         exposure;
+                 count;
+                 timeout;
+                 ;
+                 blanking;
+                 exposure;
     } saver;
 
     struct {
-        int         version;
+                 version;
         Window      source;
         Atom        format;
     } xdnd;
@@ -354,8 +354,8 @@ typedef struct _GLFWlibraryX11
     struct {
         GLFWbool    available;
         void*       handle;
-        int         major;
-        int         minor;
+                 major;
+                 minor;
         PFN_XineramaIsActive IsActive;
         PFN_XineramaQueryExtension QueryExtension;
         PFN_XineramaQueryScreens QueryScreens;
@@ -369,8 +369,8 @@ typedef struct _GLFWlibraryX11
     struct {
         GLFWbool    available;
         void*       handle;
-        int         eventBase;
-        int         errorBase;
+                 eventBase;
+                 errorBase;
         PFN_XF86VidModeQueryExtension QueryExtension;
         PFN_XF86VidModeGetGammaRamp GetGammaRamp;
         PFN_XF86VidModeSetGammaRamp SetGammaRamp;
@@ -380,11 +380,11 @@ typedef struct _GLFWlibraryX11
     struct {
         GLFWbool    available;
         void*       handle;
-        int         majorOpcode;
-        int         eventBase;
-        int         errorBase;
-        int         major;
-        int         minor;
+                 majorOpcode;
+                 eventBase;
+                 errorBase;
+                 major;
+                 minor;
         PFN_XIQueryVersion QueryVersion;
         PFN_XISelectEvents SelectEvents;
     } xi;
@@ -392,10 +392,10 @@ typedef struct _GLFWlibraryX11
     struct {
         GLFWbool    available;
         void*       handle;
-        int         major;
-        int         minor;
-        int         eventBase;
-        int         errorBase;
+                 major;
+                 minor;
+                 eventBase;
+                 errorBase;
         PFN_XRenderQueryExtension QueryExtension;
         PFN_XRenderQueryVersion QueryVersion;
         PFN_XRenderFindVisualFormat FindVisualFormat;
@@ -413,7 +413,7 @@ typedef struct _GLFWmonitorX11
 
     // Index of corresponding Xinerama screen,
     // for EWMH full screen window placement
-    int             index;
+                 index;
 
 } _GLFWmonitorX11;
 
@@ -430,7 +430,7 @@ void _glfwPollMonitorsX11(void);
 void _glfwSetVideoModeX11(_GLFWmonitor* monitor, const GLFWvidmode* desired);
 void _glfwRestoreVideoModeX11(_GLFWmonitor* monitor);
 
-Cursor _glfwCreateCursorX11(const GLFWimage* image, int xhot, int yhot);
+Cursor _glfwCreateCursorX11(const GLFWimage* image,  xhot,  yhot);
 
 unsigned long _glfwGetWindowPropertyX11(Window window,
                                         Atom property,
@@ -440,7 +440,7 @@ GLFWbool _glfwIsVisualTransparentX11(Visual* visual);
 
 void _glfwGrabErrorHandlerX11(void);
 void _glfwReleaseErrorHandlerX11(void);
-void _glfwInputErrorX11(int error, const char* message);
+void _glfwInputErrorX11( error, const char* message);
 
 void _glfwPushSelectionToManagerX11(void);
 

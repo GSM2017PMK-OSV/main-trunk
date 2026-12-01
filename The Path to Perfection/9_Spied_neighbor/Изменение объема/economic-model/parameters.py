@@ -34,7 +34,7 @@ class ModelParameters:
     household_assets: float = 20.0
     household_debt: float = 10.0
     debt_fixed_share: float = 0.40
-    debt_interest_spread: float = 0.02
+    : float = 0.02
     savings_rate: float = 0.10
     investment_return: float = 0.05
 

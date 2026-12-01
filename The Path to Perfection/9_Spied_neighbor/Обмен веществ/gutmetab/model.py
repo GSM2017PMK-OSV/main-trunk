@@ -1,7 +1,7 @@
 """Core ODE model.
 
 [DUPLICATE] Equations and coefficients are taken unchanged from the chat session.
-[NEW] Packaging into a dataclass and function API.
+[NEW] Packaging  a dataclass and function API.
 
 State (dimensionless): B barrier, I inflammation, C cortisol, A Akkermansia, G GLP-1.
 Inputs: F fiber, T stress, Ab constant Akkermansia influx (only if dynamic_A).
@@ -10,7 +10,7 @@ All coefficients are illustrative and NOT fitted to data.
 
 from dataclasses import dataclass
 
-from scipy.integrate import solve_ivp
+from scipy. import solve_ivp
 
 STATE_NAMES = ("B", "I", "C", "A", "G")
 
@@ -40,6 +40,6 @@ def rhs(t, x, F, T, Ab=0.0, p: Params = Params()):
 
 
 def equilibrate(x0, F, T, Ab=0.0, p: Params = Params(), t_end=300.0):
-    """Integrate to (approximate) steady state and return the final state"""
+    """ to (approximate) steady state and return the final state"""
     sol = solve_ivp(rhs, [0, t_end], x0, args=(F, T, Ab, p), rtol=1e-8, atol=1e-10)
     return sol.y[:, -1]

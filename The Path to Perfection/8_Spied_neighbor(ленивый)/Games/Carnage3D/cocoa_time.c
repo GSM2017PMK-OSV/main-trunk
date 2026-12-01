@@ -24,13 +24,13 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <mach/mach_time.h>
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Initialise timer
@@ -48,12 +48,12 @@ void _glfwInitTimerNS(void)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-uint64_t _glfwPlatformGetTimerValue(void)
+ _glfwPlatformGetTimerValue(void)
 {
     return mach_absolute_time();
 }
 
-uint64_t _glfwPlatformGetTimerFrequency(void)
+ _glfwPlatformGetTimerFrequency(void)
 {
     return _glfw.timer.ns.frequency;
 }

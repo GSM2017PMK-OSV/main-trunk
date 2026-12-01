@@ -63,8 +63,8 @@ def main() -> None:
     path = OUTPUT_DIR / "03_progressions.png"
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    printtttt(f"Saved: {path}")
-    printtttt(f"Progressions found: {len(progressions)}")
+    (f"Saved: {path}")
+    (f"Progressions found: {len(progressions)}")
 
 
 if __name__ == "__main__":

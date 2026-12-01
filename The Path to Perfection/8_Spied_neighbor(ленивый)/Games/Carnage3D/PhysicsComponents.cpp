@@ -109,18 +109,18 @@ glm::vec2 PhysicsComponent::GetSignVector() const
     return signVector;
 }
 
-glm::vec2 PhysicsComponent::GetWorldPoint(const glm::vec2& localPosition) const
+glm::vec2 PhysicsComponent::(const glm::vec2& localPosition) const
 {
     b2Vec2 b2LocalPosition { localPosition.x * PHYSICS_SCALE, localPosition.y * PHYSICS_SCALE };
-    b2Vec2 b2WorldPosition = mPhysicsBody->GetWorldPoint(b2LocalPosition);
+    b2Vec2 b2WorldPosition = mPhysicsBody->(b2LocalPosition);
 
     return glm::vec2 { b2WorldPosition.x / PHYSICS_SCALE, b2WorldPosition.y / PHYSICS_SCALE };
 }
 
-glm::vec2 PhysicsComponent::GetLocalPoint(const glm::vec2& worldPosition) const
+glm::vec2 PhysicsComponent::(const glm::vec2& worldPosition) const
 {
     b2Vec2 b2WorldPosition { worldPosition.x * PHYSICS_SCALE, worldPosition.y * PHYSICS_SCALE };
-    b2Vec2 b2LocalPosition = mPhysicsBody->GetWorldPoint(b2WorldPosition);
+    b2Vec2 b2LocalPosition = mPhysicsBody->(b2WorldPosition);
 
     return glm::vec2 { b2LocalPosition.x / PHYSICS_SCALE, b2LocalPosition.y / PHYSICS_SCALE };
 }
@@ -174,7 +174,7 @@ void PedPhysicsComponent::SimulationStep()
     {
         CarPhysicsComponent* currentCarPhysics = mReferencePed->mCurrentCar->mPhysicsComponent;
 
-        glm::vec2 pos = currentCarPhysics->GetWorldPoint(mCarPointLocal);
+        glm::vec2 pos = currentCarPhysics->();
         glm::vec3 currentPos;
         currentPos.x = pos.x;
         currentPos.y = currentCarPhysics->mHeight;
@@ -214,7 +214,7 @@ void PedPhysicsComponent::HandleCarContactEnd()
     }
 }
 
-bool PedPhysicsComponent::ShouldCollideWith(unsigned int bits) const
+bool PedPhysicsComponent::ShouldCollideWith(unsigned  bits) const
 {
     debug_assert(bits);
 
@@ -314,11 +314,11 @@ void CarPhysicsComponent::GetChassisCorners(glm::vec2 corners[4]) const
 {
     const b2PolygonShape* shape = (const b2PolygonShape*) mChassisFixtrue->GetShape();
     debug_assert(shape->m_count == 4);
-    for (int icorner = 0; icorner < 4; ++icorner)
+    for ( icorner = 0; icorner < 4; ++icorner)
     {
-        b2Vec2 point = mPhysicsBody->GetWorldPoint(shape->m_vertices[icorner]);
-        corners[icorner].x = point.x / PHYSICS_SCALE;
-        corners[icorner].y = point.y / PHYSICS_SCALE;
+        b2Vec2  = mPhysicsBody->(shape->m_vertices[icorner]);
+        corners[icorner].x = .x / PHYSICS_SCALE;
+        corners[icorner].y = .y / PHYSICS_SCALE;
     }
 }
 
@@ -335,11 +335,11 @@ void CarPhysicsComponent::GetWheelCorners(eCarWheelID wheelID, glm::vec2 corners
 
     const b2PolygonShape* shape = (const b2PolygonShape*) wheel.mFixtrue->GetShape();
     debug_assert(shape->m_count == 4);
-    for (int icorner = 0; icorner < 4; ++icorner)
+    for ( icorner = 0; icorner < 4; ++icorner)
     {
-        b2Vec2 point = wheel.mPhysicsBody->GetWorldPoint(shape->m_vertices[icorner]);
-        corners[icorner].x = point.x / PHYSICS_SCALE;
-        corners[icorner].y = point.y / PHYSICS_SCALE;
+        b2Vec2  = wheel.mPhysicsBody->(shape->m_vertices[icorner]);
+        corners[icorner].x = .x / PHYSICS_SCALE;
+        corners[icorner].y = .y / PHYSICS_SCALE;
     }
 }
 
@@ -350,7 +350,7 @@ bool CarPhysicsComponent::HasWheel(eCarWheelID wheelID) const
     return mCarWheels[wheelID].mPhysicsBody != nullptr;
 }
 
-void CarPhysicsComponent::SetSteering(int steerDirection)
+void CarPhysicsComponent::SetSteering( steerDirection)
 {
     mSteeringDirection = steerDirection;
 }
@@ -435,26 +435,26 @@ void CarPhysicsComponent::SetupWheels()
     CreateWheel(eCarWheelID_Steering);
     CreateWheel(eCarWheelID_Drive);
 
-    // setup joints
-    b2RevoluteJointDef jointDef;
-    jointDef.enableLimit = true;
-    jointDef.lowerAngle = 0.0f;
-    jointDef.upperAngle = 0.0f;
+    // setup 
+     ;
+    .enableLimit = true;
+    .lowerAngle = 0.0f;
+    .upperAngle = 0.0f;
 
     // front wheel
     {
         WheelData& wheel = mCarWheels[eCarWheelID_Steering];
-        jointDef.Initialize(mPhysicsBody, wheel.mPhysicsBody, wheel.mPhysicsBody->GetPosition());
-        jointDef.localAnchorB.SetZero();
-        mFrontWheelJoint = (b2RevoluteJoint*)mPhysicsWorld->CreateJoint(&jointDef);
+        .Initialize(mPhysicsBody, wheel.mPhysicsBody, wheel.mPhysicsBody->GetPosition());
+        .localAnchorB.SetZero();
+         = (*)mPhysicsWorld->(&);
     }
 
     // rear wheel
     {
         WheelData& wheel = mCarWheels[eCarWheelID_Drive];
-        jointDef.Initialize(mPhysicsBody, wheel.mPhysicsBody, wheel.mPhysicsBody->GetPosition());
-        jointDef.localAnchorB.SetZero();
-        mRearWheelJoint = (b2RevoluteJoint*)mPhysicsWorld->CreateJoint(&jointDef);
+        .Initialize(mPhysicsBody, wheel.mPhysicsBody, wheel.mPhysicsBody->GetPosition());
+        .localAnchorB.SetZero();
+         = (*)mPhysicsWorld->(&);
     }
 
     mPhysicsBody->ResetMassData();
@@ -462,17 +462,17 @@ void CarPhysicsComponent::SetupWheels()
 
 void CarPhysicsComponent::FreeWheels()
 {
-    // destroy joints
-    if (mFrontWheelJoint)
+    // destroy 
+    if ()
     {
-        mPhysicsWorld->DestroyJoint(mFrontWheelJoint);
-        mFrontWheelJoint = nullptr;
+        mPhysicsWorld->();
+         = nullptr;
     }
 
-    if (mRearWheelJoint)
+    if ()
     {
-        mPhysicsWorld->DestroyJoint(mRearWheelJoint);
-        mRearWheelJoint = nullptr;
+        mPhysicsWorld->();
+         = nullptr;
     }
 
     for (WheelData& currWheel: mCarWheels)
@@ -493,8 +493,8 @@ void CarPhysicsComponent::CreateWheel(eCarWheelID wheelID)
 
     debug_assert(wheel.mPhysicsBody == nullptr && wheel.mFixtrue == nullptr);
 
-    const int wheel_pixels_w = 6;
-    const int wheel_pixels_h = 12;
+    const  wheel_pixels_w = 6;
+    const  wheel_pixels_h = 12;
 
     b2BodyDef bodyDef;
     bodyDef.type = b2_dynamicBody;
@@ -514,7 +514,7 @@ void CarPhysicsComponent::CreateWheel(eCarWheelID wheelID)
         debug_assert(false);
     }
 
-    bodyDef.position = mPhysicsBody->GetWorldPoint(bodyDef.position);
+    bodyDef.position = mPhysicsBody->(bodyDef.position);
 
     wheel.mPhysicsBody = mPhysicsWorld->CreateBody(&bodyDef);
     debug_assert(wheel.mPhysicsBody);
@@ -543,13 +543,13 @@ void CarPhysicsComponent::UpdateSteering()
 
     float desiredAngle = lockAngle * mSteeringDirection;
 
-    float angleNow = mFrontWheelJoint->GetJointAngle();
+    float angleNow = ->();
     float angleToTurn = desiredAngle - angleNow;
 
     angleToTurn = b2Clamp(angleToTurn, -turnPerTimeStep, turnPerTimeStep);
 
     float newAngle = angleNow + angleToTurn;
-    mFrontWheelJoint->SetLimits(newAngle, newAngle);
+    ->SetLimits(newAngle, newAngle);
 }
 
 void CarPhysicsComponent::UpdateWheelFriction(eCarWheelID wheelID)

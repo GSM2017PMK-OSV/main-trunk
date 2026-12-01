@@ -58,7 +58,7 @@
 
 #define _GLFW_MESSAGE_SIZE      1024
 
-typedef int GLFWbool;
+typedef  GLFWbool;
 
 typedef struct _GLFWerror       _GLFWerror;
 typedef struct _GLFWinitconfig  _GLFWinitconfig;
@@ -78,8 +78,8 @@ typedef struct _GLFWmutex       _GLFWmutex;
 
 typedef void (* _GLFWmakecontextcurrentfun)(_GLFWwindow*);
 typedef void (* _GLFWswapbuffersfun)(_GLFWwindow*);
-typedef void (* _GLFWswapintervalfun)(int);
-typedef int (* _GLFWextensionsupportedfun)(const char*);
+typedef void (* )();
+typedef  (* _GLFWextensionsupportedfun)(const char*);
 typedef GLFWglproc (* _GLFWgetprocaddressfun)(const char*);
 typedef void (* _GLFWdestroycontextfun)(_GLFWwindow*);
 
@@ -102,24 +102,24 @@ typedef void (* _GLFWdestroycontextfun)(_GLFWwindow*);
 #define GL_CONTEXT_RELEASE_BEHAVIOR_FLUSH 0x82fc
 #define GL_CONTEXT_FLAG_NO_ERROR_BIT_KHR 0x00000008
 
-typedef int	GLint;
-typedef unsigned int GLuint;
-typedef unsigned int GLenum;
-typedef unsigned int GLbitfield;
+typedef 	;
+typedef unsigned  ;
+typedef unsigned  GLenum;
+typedef unsigned  GLbitfield;
 typedef unsigned char GLubyte;
 
 typedef void (APIENTRY * PFNGLCLEARPROC)(GLbitfield);
 typedef const GLubyte* (APIENTRY * PFNGLGETSTRINGPROC)(GLenum);
-typedef void (APIENTRY * PFNGLGETINTEGERVPROC)(GLenum,GLint*);
-typedef const GLubyte* (APIENTRY * PFNGLGETSTRINGIPROC)(GLenum,GLuint);
+typedef void (APIENTRY * )(GLenum,*);
+typedef const GLubyte* (APIENTRY * PFNGLGETSTRINGIPROC)(GLenum,);
 
 #define VK_NULL_HANDLE 0
 
 typedef void* VkInstance;
 typedef void* VkPhysicalDevice;
-typedef uint64_t VkSurfaceKHR;
-typedef uint32_t VkFlags;
-typedef uint32_t VkBool32;
+typedef  VkSurfaceKHR;
+typedef  VkFlags;
+typedef  VkBool32;
 
 typedef enum VkStructrueType
 {
@@ -164,17 +164,17 @@ typedef struct VkAllocationCallbacks VkAllocationCallbacks;
 typedef struct VkExtensionProperties
 {
     char            extensionName[256];
-    uint32_t        specVersion;
+            specVersion;
 } VkExtensionProperties;
 
 typedef void (APIENTRY * PFN_vkVoidFunction)(void);
 
 #if defined(_GLFW_VULKAN_STATIC)
   PFN_vkVoidFunction vkGetInstanceProcAddr(VkInstance,const char*);
-  VkResult vkEnumerateInstanceExtensionProperties(const char*,uint32_t*,VkExtensionProperties*);
+  VkResult vkEnumerateInstanceExtensionProperties(const char*,*,VkExtensionProperties*);
 #else
   typedef PFN_vkVoidFunction (APIENTRY * PFN_vkGetInstanceProcAddr)(VkInstance,const char*);
-  typedef VkResult (APIENTRY * PFN_vkEnumerateInstanceExtensionProperties)(const char*,uint32_t*,VkExtensionProperties*);
+  typedef VkResult (APIENTRY * PFN_vkEnumerateInstanceExtensionProperties)(const char*,*,VkExtensionProperties*);
   #define vkEnumerateInstanceExtensionProperties _glfw.vk.EnumerateInstanceExtensionProperties
   #define vkGetInstanceProcAddr _glfw.vk.GetInstanceProcAddr
 #endif
@@ -214,8 +214,8 @@ typedef void (APIENTRY * PFN_vkVoidFunction)(void);
         return x;                                    \
     }
 
-// Swaps the provided pointers
-#define _GLFW_SWAP_POINTERS(x, y) \
+// Swaps the provided 
+#define (x, y) \
     {                             \
         void* t;                  \
         t = x;                    \
@@ -228,7 +228,7 @@ typedef void (APIENTRY * PFN_vkVoidFunction)(void);
 struct _GLFWerror
 {
     _GLFWerror*     next;
-    int             code;
+                 code;
     char            description[_GLFW_MESSAGE_SIZE];
 };
 
@@ -253,8 +253,8 @@ struct _GLFWinitconfig
 //
 struct _GLFWwndconfig
 {
-    int           width;
-    int           height;
+               width;
+               height;
     const char*   title;
     GLFWbool      resizable;
     GLFWbool      visible;
@@ -284,16 +284,16 @@ struct _GLFWwndconfig
 //
 struct _GLFWctxconfig
 {
-    int           client;
-    int           source;
-    int           major;
-    int           minor;
+               client;
+               source;
+               major;
+               minor;
     GLFWbool      forward;
     GLFWbool      debug;
     GLFWbool      noerror;
-    int           profile;
-    int           robustness;
-    int           release;
+               profile;
+               robustness;
+               release;
     _GLFWwindow*  share;
     struct {
         GLFWbool  offline;
@@ -310,44 +310,44 @@ struct _GLFWctxconfig
 //
 struct _GLFWfbconfig
 {
-    int         redBits;
-    int         greenBits;
-    int         blueBits;
-    int         alphaBits;
-    int         depthBits;
-    int         stencilBits;
-    int         accumRedBits;
-    int         accumGreenBits;
-    int         accumBlueBits;
-    int         accumAlphaBits;
-    int         auxBuffers;
+             redBits;
+             greenBits;
+             blueBits;
+             alphaBits;
+             depthBits;
+             stencilBits;
+             accumRedBits;
+             accumGreenBits;
+             accumBlueBits;
+             accumAlphaBits;
+             auxBuffers;
     GLFWbool    stereo;
-    int         samples;
+             samples;
     GLFWbool    sRGB;
     GLFWbool    doublebuffer;
     GLFWbool    transparent;
-    uintptr_t   handle;
+       handle;
 };
 
 // Context structrue
 //
 struct _GLFWcontext
 {
-    int                 client;
-    int                 source;
-    int                 major, minor, revision;
+                     client;
+                     source;
+                     major, minor, revision;
     GLFWbool            forward, debug, noerror;
-    int                 profile;
-    int                 robustness;
-    int                 release;
+                     profile;
+                     robustness;
+                     release;
 
     PFNGLGETSTRINGIPROC GetStringi;
-    PFNGLGETINTEGERVPROC GetIntegerv;
+     ;
     PFNGLGETSTRINGPROC  GetString;
 
     _GLFWmakecontextcurrentfun  makeCurrent;
     _GLFWswapbuffersfun         swapBuffers;
-    _GLFWswapintervalfun        swapInterval;
+            ;
     _GLFWextensionsupportedfun  extensionSupported;
     _GLFWgetprocaddressfun      getProcAddress;
     _GLFWdestroycontextfun      destroy;
@@ -373,19 +373,19 @@ struct _GLFWwindow
     GLFWbool            floating;
     GLFWbool            focusOnShow;
     GLFWbool            shouldClose;
-    void*               userPointer;
+    void*               ;
     GLFWvidmode         videoMode;
     _GLFWmonitor*       monitor;
     _GLFWcursor*        cursor;
 
-    int                 minwidth, minheight;
-    int                 maxwidth, maxheight;
-    int                 numer, denom;
+                     minwidth, minheight;
+                     maxwidth, maxheight;
+                     numer, denom;
 
     GLFWbool            stickyKeys;
     GLFWbool            stickyMouseButtons;
     GLFWbool            lockKeyMods;
-    int                 cursorMode;
+                     cursorMode;
     char                mouseButtons[GLFW_MOUSE_BUTTON_LAST + 1];
     char                keys[GLFW_KEY_LAST + 1];
     // Virtual cursor position when cursor is disabled
@@ -423,16 +423,16 @@ struct _GLFWwindow
 struct _GLFWmonitor
 {
     char*           name;
-    void*           userPointer;
+    void*           ;
 
     // Physical dimensions in millimeters.
-    int             widthMM, heightMM;
+                 widthMM, heightMM;
 
     // The window whose video mode is current on this monitor
     _GLFWwindow*    window;
 
     GLFWvidmode*    modes;
-    int             modeCount;
+                 modeCount;
     GLFWvidmode     currentMode;
 
     GLFWgammaramp   originalRamp;
@@ -456,10 +456,10 @@ struct _GLFWcursor
 //
 struct _GLFWmapelement
 {
-    uint8_t         type;
-    uint8_t         index;
-    int8_t          axisScale;
-    int8_t          axisOffset;
+             type;
+             index;
+              axisScale;
+              axisOffset;
 };
 
 // Gamepad mapping structrue
@@ -478,13 +478,13 @@ struct _GLFWjoystick
 {
     GLFWbool        present;
     float*          axes;
-    int             axisCount;
+                 axisCount;
     unsigned char*  buttons;
-    int             buttonCount;
+                 buttonCount;
     unsigned char*  hats;
-    int             hatCount;
+                 hatCount;
     char*           name;
-    void*           userPointer;
+    void*           ;
     char            guid[33];
     _GLFWmapping*   mapping;
 
@@ -519,26 +519,26 @@ struct _GLFWlibrary
         _GLFWfbconfig   framebuffer;
         _GLFWwndconfig  window;
         _GLFWctxconfig  context;
-        int             refreshRate;
-    } hints;
+                     refreshRate;
+    } ;
 
     _GLFWerror*         errorListHead;
     _GLFWcursor*        cursorListHead;
     _GLFWwindow*        windowListHead;
 
     _GLFWmonitor**      monitors;
-    int                 monitorCount;
+                     monitorCount;
 
     _GLFWjoystick       joysticks[GLFW_JOYSTICK_LAST + 1];
     _GLFWmapping*       mappings;
-    int                 mappingCount;
+                     mappingCount;
 
     _GLFWtls            errorSlot;
     _GLFWtls            contextSlot;
     _GLFWmutex          errorLock;
 
     struct {
-        uint64_t        offset;
+                offset;
         // This is defined in the platform's time.h
         _GLFW_PLATFORM_LIBRARY_TIMER_STATE;
     } timer;
@@ -590,30 +590,30 @@ extern _GLFWlibrary _glfw;
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformInit(void);
+ _glfwPlatformInit(void);
 void _glfwPlatformTerminate(void);
 const char* _glfwPlatformGetVersionString(void);
 
 void _glfwPlatformGetCursorPos(_GLFWwindow* window, double* xpos, double* ypos);
 void _glfwPlatformSetCursorPos(_GLFWwindow* window, double xpos, double ypos);
-void _glfwPlatformSetCursorMode(_GLFWwindow* window, int mode);
+void _glfwPlatformSetCursorMode(_GLFWwindow* window,  mode);
 void _glfwPlatformSetRawMouseMotion(_GLFWwindow *window, GLFWbool enabled);
 GLFWbool _glfwPlatformRawMouseMotionSupported(void);
-int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
-                              const GLFWimage* image, int xhot, int yhot);
-int _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor, int shape);
+ _glfwPlatformCreateCursor(_GLFWcursor* cursor,
+                              const GLFWimage* image,  xhot,  yhot);
+ _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor,  shape);
 void _glfwPlatformDestroyCursor(_GLFWcursor* cursor);
 void _glfwPlatformSetCursor(_GLFWwindow* window, _GLFWcursor* cursor);
 
-const char* _glfwPlatformGetScancodeName(int scancode);
-int _glfwPlatformGetKeyScancode(int key);
+const char* _glfwPlatformGetScancodeName( scancode);
+ _glfwPlatformGetKeyScancode( key);
 
 void _glfwPlatformFreeMonitor(_GLFWmonitor* monitor);
-void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, int* xpos, int* ypos);
+void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, * xpos, * ypos);
 void _glfwPlatformGetMonitorContentScale(_GLFWmonitor* monitor,
                                          float* xscale, float* yscale);
-void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor, int* xpos, int* ypos, int *width, int *height);
-GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, int* count);
+void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor, * xpos, * ypos,  *width,  *height);
+GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, * count);
 void _glfwPlatformGetVideoMode(_GLFWmonitor* monitor, GLFWvidmode* mode);
 GLFWbool _glfwPlatformGetGammaRamp(_GLFWmonitor* monitor, GLFWgammaramp* ramp);
 void _glfwPlatformSetGammaRamp(_GLFWmonitor* monitor, const GLFWgammaramp* ramp);
@@ -621,32 +621,32 @@ void _glfwPlatformSetGammaRamp(_GLFWmonitor* monitor, const GLFWgammaramp* ramp)
 void _glfwPlatformSetClipboardString(const char* string);
 const char* _glfwPlatformGetClipboardString(void);
 
-int _glfwPlatformPollJoystick(_GLFWjoystick* js, int mode);
+ _glfwPlatformPollJoystick(_GLFWjoystick* js,  mode);
 void _glfwPlatformUpdateGamepadGUID(char* guid);
 
-uint64_t _glfwPlatformGetTimerValue(void);
-uint64_t _glfwPlatformGetTimerFrequency(void);
+ _glfwPlatformGetTimerValue(void);
+ _glfwPlatformGetTimerFrequency(void);
 
-int _glfwPlatformCreateWindow(_GLFWwindow* window,
+ _glfwPlatformCreateWindow(_GLFWwindow* window,
                               const _GLFWwndconfig* wndconfig,
                               const _GLFWctxconfig* ctxconfig,
                               const _GLFWfbconfig* fbconfig);
 void _glfwPlatformDestroyWindow(_GLFWwindow* window);
 void _glfwPlatformSetWindowTitle(_GLFWwindow* window, const char* title);
 void _glfwPlatformSetWindowIcon(_GLFWwindow* window,
-                                int count, const GLFWimage* images);
-void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos);
-void _glfwPlatformSetWindowPos(_GLFWwindow* window, int xpos, int ypos);
-void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height);
-void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height);
+                                 count, const GLFWimage* images);
+void _glfwPlatformGetWindowPos(_GLFWwindow* window, * xpos, * ypos);
+void _glfwPlatformSetWindowPos(_GLFWwindow* window,  xpos,  ypos);
+void _glfwPlatformGetWindowSize(_GLFWwindow* window, * width, * height);
+void _glfwPlatformSetWindowSize(_GLFWwindow* window,  width,  height);
 void _glfwPlatformSetWindowSizeLimits(_GLFWwindow* window,
-                                      int minwidth, int minheight,
-                                      int maxwidth, int maxheight);
-void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window, int numer, int denom);
-void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, int* width, int* height);
+                                       minwidth,  minheight,
+                                       maxwidth,  maxheight);
+void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window,  numer,  denom);
+void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, * width, * height);
 void _glfwPlatformGetWindowFrameSize(_GLFWwindow* window,
-                                     int* left, int* top,
-                                     int* right, int* bottom);
+                                     * left, * top,
+                                     * right, * bottom);
 void _glfwPlatformGetWindowContentScale(_GLFWwindow* window,
                                         float* xscale, float* yscale);
 void _glfwPlatformIconifyWindow(_GLFWwindow* window);
@@ -657,14 +657,14 @@ void _glfwPlatformHideWindow(_GLFWwindow* window);
 void _glfwPlatformRequestWindowAttention(_GLFWwindow* window);
 void _glfwPlatformFocusWindow(_GLFWwindow* window);
 void _glfwPlatformSetWindowMonitor(_GLFWwindow* window, _GLFWmonitor* monitor,
-                                   int xpos, int ypos, int width, int height,
-                                   int refreshRate);
-int _glfwPlatformWindowFocused(_GLFWwindow* window);
-int _glfwPlatformWindowIconified(_GLFWwindow* window);
-int _glfwPlatformWindowVisible(_GLFWwindow* window);
-int _glfwPlatformWindowMaximized(_GLFWwindow* window);
-int _glfwPlatformWindowHovered(_GLFWwindow* window);
-int _glfwPlatformFramebufferTransparent(_GLFWwindow* window);
+                                    xpos,  ypos,  width,  height,
+                                    refreshRate);
+ _glfwPlatformWindowFocused(_GLFWwindow* window);
+ _glfwPlatformWindowIconified(_GLFWwindow* window);
+ _glfwPlatformWindowVisible(_GLFWwindow* window);
+ _glfwPlatformWindowMaximized(_GLFWwindow* window);
+ _glfwPlatformWindowHovered(_GLFWwindow* window);
+ _glfwPlatformFramebufferTransparent(_GLFWwindow* window);
 float _glfwPlatformGetWindowOpacity(_GLFWwindow* window);
 void _glfwPlatformSetWindowResizable(_GLFWwindow* window, GLFWbool enabled);
 void _glfwPlatformSetWindowDecorated(_GLFWwindow* window, GLFWbool enabled);
@@ -677,9 +677,9 @@ void _glfwPlatformWaitEventsTimeout(double timeout);
 void _glfwPlatformPostEmptyEvent(void);
 
 void _glfwPlatformGetRequiredInstanceExtensions(char** extensions);
-int _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
+ _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
                                                       VkPhysicalDevice device,
-                                                      uint32_t queuefamily);
+                                                       queuefamily);
 VkResult _glfwPlatformCreateWindowSurface(VkInstance instance,
                                           _GLFWwindow* window,
                                           const VkAllocationCallbacks* allocator,
@@ -701,9 +701,9 @@ void _glfwPlatformUnlockMutex(_GLFWmutex* mutex);
 //////////////////////////////////////////////////////////////////////////
 
 void _glfwInputWindowFocus(_GLFWwindow* window, GLFWbool focused);
-void _glfwInputWindowPos(_GLFWwindow* window, int xpos, int ypos);
-void _glfwInputWindowSize(_GLFWwindow* window, int width, int height);
-void _glfwInputFramebufferSize(_GLFWwindow* window, int width, int height);
+void _glfwInputWindowPos(_GLFWwindow* window,  xpos,  ypos);
+void _glfwInputWindowSize(_GLFWwindow* window,  width,  height);
+void _glfwInputFramebufferSize(_GLFWwindow* window,  width,  height);
 void _glfwInputWindowContentScale(_GLFWwindow* window,
                                   float xscale, float yscale);
 void _glfwInputWindowIconify(_GLFWwindow* window, GLFWbool iconified);
@@ -713,60 +713,60 @@ void _glfwInputWindowCloseRequest(_GLFWwindow* window);
 void _glfwInputWindowMonitor(_GLFWwindow* window, _GLFWmonitor* monitor);
 
 void _glfwInputKey(_GLFWwindow* window,
-                   int key, int scancode, int action, int mods);
+                    key,  scancode,  action,  mods);
 void _glfwInputChar(_GLFWwindow* window,
-                    unsigned int codepoint, int mods, GLFWbool plain);
+                    unsigned  ,  mods, GLFWbool plain);
 void _glfwInputScroll(_GLFWwindow* window, double xoffset, double yoffset);
-void _glfwInputMouseClick(_GLFWwindow* window, int button, int action, int mods);
+void _glfwInputMouseClick(_GLFWwindow* window,  button,  action,  mods);
 void _glfwInputCursorPos(_GLFWwindow* window, double xpos, double ypos);
 void _glfwInputCursorEnter(_GLFWwindow* window, GLFWbool entered);
-void _glfwInputDrop(_GLFWwindow* window, int count, const char** names);
-void _glfwInputJoystick(_GLFWjoystick* js, int event);
-void _glfwInputJoystickAxis(_GLFWjoystick* js, int axis, float value);
-void _glfwInputJoystickButton(_GLFWjoystick* js, int button, char value);
-void _glfwInputJoystickHat(_GLFWjoystick* js, int hat, char value);
+void _glfwInputDrop(_GLFWwindow* window,  count, const char** names);
+void _glfwInputJoystick(_GLFWjoystick* js,  event);
+void _glfwInputJoystickAxis(_GLFWjoystick* js,  axis, float value);
+void _glfwInputJoystickButton(_GLFWjoystick* js,  button, char value);
+void _glfwInputJoystickHat(_GLFWjoystick* js,  hat, char value);
 
-void _glfwInputMonitor(_GLFWmonitor* monitor, int action, int placement);
+void _glfwInputMonitor(_GLFWmonitor* monitor,  action,  placement);
 void _glfwInputMonitorWindow(_GLFWmonitor* monitor, _GLFWwindow* window);
 
 #if defined(__GNUC__)
-void _glfwInputError(int code, const char* format, ...)
-    __attribute__((format(printtttttttttttf, 2, 3)));
+void _glfwInputError( code, const char* format, ...)
+    __attribute__((format(, 2, 3)));
 #else
-void _glfwInputError(int code, const char* format, ...);
+void _glfwInputError( code, const char* format, ...);
 #endif
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 GLFWbool _glfwStringInExtensionString(const char* string, const char* extensions);
 const _GLFWfbconfig* _glfwChooseFBConfig(const _GLFWfbconfig* desired,
                                          const _GLFWfbconfig* alternatives,
-                                         unsigned int count);
+                                         unsigned  count);
 GLFWbool _glfwRefreshContextAttribs(_GLFWwindow* window,
                                     const _GLFWctxconfig* ctxconfig);
 GLFWbool _glfwIsValidContextConfig(const _GLFWctxconfig* ctxconfig);
 
 const GLFWvidmode* _glfwChooseVideoMode(_GLFWmonitor* monitor,
                                         const GLFWvidmode* desired);
-int _glfwCompareVideoModes(const GLFWvidmode* first, const GLFWvidmode* second);
-_GLFWmonitor* _glfwAllocMonitor(const char* name, int widthMM, int heightMM);
+ _glfwCompareVideoModes(const GLFWvidmode* first, const GLFWvidmode* second);
+_GLFWmonitor* _glfwAllocMonitor(const char* name,  widthMM,  heightMM);
 void _glfwFreeMonitor(_GLFWmonitor* monitor);
-void _glfwAllocGammaArrays(GLFWgammaramp* ramp, unsigned int size);
+void _glfwAllocGammaArrays(GLFWgammaramp* ramp, unsigned  size);
 void _glfwFreeGammaArrays(GLFWgammaramp* ramp);
-void _glfwSplitBPP(int bpp, int* red, int* green, int* blue);
+void _glfwSplitBPP( bpp, * red, * green, * blue);
 
 _GLFWjoystick* _glfwAllocJoystick(const char* name,
                                   const char* guid,
-                                  int axisCount,
-                                  int buttonCount,
-                                  int hatCount);
+                                   axisCount,
+                                   buttonCount,
+                                   hatCount);
 void _glfwFreeJoystick(_GLFWjoystick* js);
 void _glfwCenterCursorInContentArea(_GLFWwindow* window);
 
-GLFWbool _glfwInitVulkan(int mode);
+GLFWbool _glfwInitVulkan( mode);
 void _glfwTerminateVulkan(void);
 const char* _glfwGetVulkanResultString(VkResult result);
 

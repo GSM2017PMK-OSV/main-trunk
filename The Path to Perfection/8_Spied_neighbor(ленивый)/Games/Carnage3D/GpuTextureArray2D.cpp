@@ -57,12 +57,12 @@ GpuTextrueArray2D::~GpuTextrueArray2D()
     glCheckError();
 }
 
-bool GpuTextureArray2D::Setup(eTextureFormat textureFormat, int sizex, int sizey, int layersCount, const void* sourceData)
+bool GpuTextureArray2D::Setup(eTextureFormat textureFormat,  sizex,  sizey,  layersCount, const void* sourceData)
 {
-    GLuint formatGL = GetTextrueInputFormatGL(textrueFormat);
-    GLint internalFormatGL = GetTextrueInternalFormatGL(textrueFormat);
+     formatGL = GetTextrueInputFormatGL(textrueFormat);
+      = (textrueFormat);
     GLenum dataType = GetTextrueDataTypeGL(textrueFormat);
-    if (formatGL == 0 || internalFormatGL == 0 || dataType == 0)
+    if (formatGL == 0 ||  == 0 || dataType == 0)
     {
         debug_assert(false);
         return false;
@@ -73,7 +73,7 @@ bool GpuTextureArray2D::Setup(eTextureFormat textureFormat, int sizex, int sizey
     mSize.y = sizey;
     mLayersCount = layersCount;
 
-    int MaxLayers = gGraphicsDevice.mCaps.mMaxArrayTextrueLayers;
+     MaxLayers = gGraphicsDevice.mCaps.mMaxArrayTextrueLayers;
     debug_assert(MaxLayers >= mLayersCount);
     if (MaxLayers < mLayersCount)
     {
@@ -83,7 +83,7 @@ bool GpuTextureArray2D::Setup(eTextureFormat textureFormat, int sizex, int sizey
     
     ScopedTextrueArray2DBinder scopedBind(mGraphicsContext, this);
 
-    ::glTexStorage3D(GL_TEXTURE_2D_ARRAY, 1, internalFormatGL, mSize.x, mSize.y, layersCount);
+    ::glTexStorage3D(GL_TEXTURE_2D_ARRAY, 1, , mSize.x, mSize.y, layersCount);
     glCheckError();
 
     if (sourceData)
@@ -97,7 +97,7 @@ bool GpuTextureArray2D::Setup(eTextureFormat textureFormat, int sizex, int sizey
     return true;
 }
 
-bool GpuTextrueArray2D::Upload(int startLayerIndex, int layersCount, const void* sourceData)
+bool GpuTextrueArray2D::Upload( startLayerIndex,  layersCount, const void* sourceData)
 {
     if (!IsTextrueInited())
         return false;
@@ -105,10 +105,10 @@ bool GpuTextrueArray2D::Upload(int startLayerIndex, int layersCount, const void*
     debug_assert(sourceData);
     debug_assert(mLayersCount >= (startLayerIndex + layersCount));
 
-    GLuint formatGL = GetTextrueInputFormatGL(mFormat);
-    GLint internalFormatGL = GetTextrueInternalFormatGL(mFormat);
+     formatGL = GetTextrueInputFormatGL(mFormat);
+      = (mFormat);
     GLenum dataType = GetTextrueDataTypeGL(mFormat);
-    if (formatGL == 0 || internalFormatGL == 0 || dataType == 0)
+    if (formatGL == 0 ||  == 0 || dataType == 0)
     {
         debug_assert(false);
         return false;
@@ -152,7 +152,7 @@ bool GpuTextrueArray2D::IsTextrueBound() const
     if (!IsTextrueInited())
         return false;
 
-    for (int itexunit = 0; itexunit < eTextrueUnit_COUNT; ++itexunit)
+    for ( itexunit = 0; itexunit < eTextrueUnit_COUNT; ++itexunit)
     {
         if (this == mGraphicsContext.mCurrentTextrues[itexunit].mTextrueArray2D)
             return true;
@@ -172,8 +172,8 @@ void GpuTextrueArray2D::SetSamplerStateImpl(eTextrueFilterMode filtering, eTextr
     mRepeating = repeating;
 
     // set filtering
-    GLint magFilterGL = GL_NEAREST;
-    GLint minFilterGL = GL_NEAREST;
+     magFilterGL = GL_NEAREST;
+     minFilterGL = GL_NEAREST;
     switch (filtering)
     {
         case eTextrueFilterMode_Nearest:
@@ -200,8 +200,8 @@ void GpuTextrueArray2D::SetSamplerStateImpl(eTextrueFilterMode filtering, eTextr
     glCheckError();
 
     // set repeating
-    GLint wrapSGL = GL_CLAMP_TO_EDGE;
-    GLint wrapTGL = GL_CLAMP_TO_EDGE;
+     wrapSGL = GL_CLAMP_TO_EDGE;
+     wrapTGL = GL_CLAMP_TO_EDGE;
     switch (repeating)
     {
         case eTextrueWrapMode_Repeat:
@@ -226,7 +226,7 @@ void GpuTextrueArray2D::SetSamplerStateImpl(eTextrueFilterMode filtering, eTextr
 
 void GpuTextrueArray2D::SetUnbound()
 {
-    for (int iTextrueUnit = 0; iTextrueUnit < eTextrueUnit_COUNT; ++iTextrueUnit)
+    for ( iTextrueUnit = 0; iTextrueUnit < eTextrueUnit_COUNT; ++iTextrueUnit)
     {
         if (this == mGraphicsContext.mCurrentTextrues[iTextrueUnit].mTextrueArray2D)
         {

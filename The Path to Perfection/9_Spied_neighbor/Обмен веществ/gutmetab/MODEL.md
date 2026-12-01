@@ -22,5 +22,5 @@ quasi-potential, Pontryagin optimal control.
 
 Session results (illustrative): at fixed A, the stress threshold of collapse grows with both
 fiber and A (fiber dominates); with dynamic A, inflammation lowers A (~0.56 to 0.16-0.22) and the
-threshold is slightly lower; hysteresis is strong; no single intervention exits the sick state,
+threshold is slightly lower; hysteresis is strong; no single  exits the sick state,
 very high fiber (F>=3) or a combination does.

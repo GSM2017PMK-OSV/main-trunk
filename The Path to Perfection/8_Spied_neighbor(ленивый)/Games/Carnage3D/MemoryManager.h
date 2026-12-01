@@ -8,14 +8,14 @@ class MemoryManager final: public cxx::noncopyable
 public:
     // allocates and deallocates frame heap memory
 
-    // it's intended for objects that only should exist for a short period of time
+    // it's  for objects that only should exist for a short period of time
     // all allocated memory most likely will be invalidated at start of next frame
     cxx::memory_allocator* mFrameHeapAllocator = nullptr;
 
     cxx::memory_allocator* mHeapAllocator = nullptr; // standard heap memory allocator
 
 public:
-    // setup memory manager internal resources
+    // setup memory manager  resources
     // @returns false on error
     bool Initialize();
 

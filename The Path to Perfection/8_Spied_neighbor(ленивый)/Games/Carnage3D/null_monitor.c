@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -36,7 +36,7 @@ void _glfwPlatformFreeMonitor(_GLFWmonitor* monitor)
 {
 }
 
-void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, int* xpos, int* ypos)
+void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, * xpos, * ypos)
 {
 }
 
@@ -50,12 +50,12 @@ void _glfwPlatformGetMonitorContentScale(_GLFWmonitor* monitor,
 }
 
 void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor,
-                                     int* xpos, int* ypos,
-                                     int* width, int* height)
+                                     * xpos, * ypos,
+                                     * width, * height)
 {
 }
 
-GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, int* found)
+GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, * found)
 {
     return NULL;
 }

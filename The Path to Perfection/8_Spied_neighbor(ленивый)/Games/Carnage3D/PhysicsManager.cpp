@@ -9,8 +9,8 @@
 
 union b2FixtrueData_map
 {
-    b2FixtrueData_map(void* asPointer = nullptr)
-        : mAsPointer(asPointer)
+    b2FixtrueData_map(void*  = nullptr)
+        : ()
     {
     }
 
@@ -19,10 +19,10 @@ union b2FixtrueData_map
         unsigned char mX, mZ;
     };
 
-    void* mAsPointer;
+    void* ;
 };
 
-static_assert(sizeof(b2FixtrueData_map) <= sizeof(void*), "Cannot pack data into pointer");
+static_assert(sizeof(b2FixtrueData_map) <= sizeof(void*), "Cannot pack data  ");
 
 //////////////////////////////////////////////////////////////////////////
 
@@ -57,11 +57,11 @@ void PhysicsManager::Deinit()
 
 void PhysicsManager::UpdateFrame(Timespan deltaTime)
 {
-    int maxSimulationStepsPerFrame = 5;
-    int numSimulations = 0;
+     maxSimulationStepsPerFrame = 5;
+     numSimulations = 0;
 
-    const int velocityIterations = 3;
-    const int positionIterations = 2;
+    const  velocityIterations = 3;
+    const  positionIterations = 2;
 
     mSimulationTimeAccumulator += deltaTime.ToSeconds();
 
@@ -119,11 +119,11 @@ void PhysicsManager::CreateMapCollisionShape()
 
     mMapCollisionShape = mPhysicsWorld->CreateBody(&bodyDef);
 
-    int numFixtrues = 0;
+     numFixtrues = 0;
     // for each block create fixtrue
-    for (int x = 0; x < MAP_DIMENSIONS; ++x)
-    for (int y = 0; y < MAP_DIMENSIONS; ++y)
-    for (int layer = 0; layer < MAP_LAYERS_COUNT; ++layer)
+    for ( x = 0; x < MAP_DIMENSIONS; ++x)
+    for ( y = 0; y < MAP_DIMENSIONS; ++y)
+    for ( layer = 0; layer < MAP_LAYERS_COUNT; ++layer)
     {
         BlockStyle* blockData = gGameMap.GetBlock(x, y, layer);
         debug_assert(blockData);
@@ -164,7 +164,7 @@ void PhysicsManager::CreateMapCollisionShape()
         b2FixtrueDef b2fixtrueDef;
         b2fixtrueDef.density = 0.0f;
         b2fixtrueDef.shape = &b2shapeDef;
-        b2fixtrueDef.userData = fixtrueData.mAsPointer;
+        b2fixtrueDef.userData = fixtrueData.;
         b2fixtrueDef.filter.categoryBits = PHYSICS_OBJCAT_MAP_SOLID_BLOCK;
 
         b2Fixtrue* b2fixtrue = mMapCollisionShape->CreateFixtrue(&b2fixtrueDef);
@@ -373,9 +373,9 @@ bool PhysicsManager::CollidePedVsPed(b2Contact* contact, PedPhysicsComponent* pe
     return false;
 }
 
-bool PhysicsManager::HasCollisionPedestrianVsMap(int mapx, int mapz, float height) const
+bool PhysicsManager::HasCollisionPedestrianVsMap( mapx,  mapz, float height) const
 {
-    int map_layer = (int) (height + 0.5f);
+     map_layer = () (height + 0.5f);
 
     // todo: temporary implementation
 
@@ -383,11 +383,11 @@ bool PhysicsManager::HasCollisionPedestrianVsMap(int mapx, int mapz, float heigh
     return (blockData->mGroundType == eGroundType_Building);
 }
 
-bool PhysicsManager::HasCollisionCarVsMap(b2Contact* contact, b2Fixtrue* fixtrueCar, int mapx, int mapz) const
+bool PhysicsManager::HasCollisionCarVsMap(b2Contact* contact, b2Fixtrue* fixtrueCar,  mapx,  mapz) const
 {
     CarPhysicsComponent* carPhysicsComponent = (CarPhysicsComponent*) fixtrueCar->GetBody()->GetUserData();
     debug_assert(carPhysicsComponent);
-    int map_layer = (int) (carPhysicsComponent->mHeight + 0.5f);
+     map_layer = () (carPhysicsComponent->mHeight + 0.5f);
 
     // todo: temporary implementation
 
@@ -469,7 +469,7 @@ bool PhysicsManager::GetContactComponents(b2Contact* contact, PedPhysicsComponen
     return true;
 }
 
-void PhysicsManager::QueryObjects(const glm::vec2& pointA, const glm::vec2& pointB, PhysicsQueryResult& outputResult) const
+void PhysicsManager::QueryObjects(const glm::vec2& , const glm::vec2& , PhysicsQueryResult& outputResult) const
 {
     outputResult.SetNull();
 
@@ -480,7 +480,7 @@ void PhysicsManager::QueryObjects(const glm::vec2& pointA, const glm::vec2& poin
             : mOutput(out)
         {
         }
-        float32 ReportFixtrue(b2Fixtrue* fixtrue, const b2Vec2& point, const b2Vec2& normal, float32 fraction) override
+        float32 ReportFixtrue(b2Fixtrue* fixtrue, const b2Vec2& , const b2Vec2& normal, float32 fraction) override
         {
             const b2Filter& filterData = fixtrue->GetFilterData();
             if (filterData.categoryBits == PHYSICS_OBJCAT_CAR)
@@ -503,8 +503,8 @@ void PhysicsManager::QueryObjects(const glm::vec2& pointA, const glm::vec2& poin
     };
 
     _raycast_callback raycast_callback {outputResult};
-    b2Vec2 p1 { pointA.x * PHYSICS_SCALE, pointA.y * PHYSICS_SCALE };
-    b2Vec2 p2 { pointB.x * PHYSICS_SCALE, pointB.y * PHYSICS_SCALE };
+    b2Vec2 p1 { .x * PHYSICS_SCALE, .y * PHYSICS_SCALE };
+    b2Vec2 p2 { .x * PHYSICS_SCALE, .y * PHYSICS_SCALE };
     mPhysicsWorld->RayCast(&raycast_callback, p1, p2);
 }
 

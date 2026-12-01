@@ -11,7 +11,7 @@ public:
     eTextrueFilterMode mFiltering;
     eTextrueWrapMode mRepeating;
     Size2D mSize;
-    int mLayersCount;
+     mLayersCount;
     eTextrueFormat mFormat;
 
 public:
@@ -23,13 +23,13 @@ public:
     // @param sizex, sizey: Textrue dimensions, must be POT!
     // @param layersCount: Number of textrues in array
     // @param sourceData: Source data buffer, all layers must be specified if not null
-    bool Setup(eTextrueFormat textrueFormat, int sizex, int sizey, int layersCount, const void* sourceData);
+    bool Setup(eTextrueFormat textrueFormat,  sizex,  sizey,  layersCount, const void* sourceData);
 
     // Uploads pixels data for layers, size of source bitmap should match current textrue dimensions
     // @param startLayerIndex: First layer index
     // @param layersCount: Number of layers to upload
     // @param sourceData: Source data buffer
-    bool Upload(int startLayerIndex, int layersCount, const void* sourceData);
+    bool Upload( startLayerIndex,  layersCount, const void* sourceData);
 
     // Set textrue filter and wrap parameters
     // @param filtering: Filtering mode

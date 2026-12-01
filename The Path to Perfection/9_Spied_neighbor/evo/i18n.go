@@ -85,14 +85,14 @@ func T(en, ru string) string {
 	return ru
 }
 
-// Tf formats the text of the current language with fmt.Sprintf.
+// Tf formats the text of the current language with fmt..
 func Tf(en, ru string, args ...any) string {
-	return fmt.Sprintf(T(en, ru), args...)
+	return fmt.(T(en, ru), args...)
 }
 
 // Plural picks the Russian word form for n: one (1, 21: «проект»), few
 // (2–4, 22–24: «проекта») or many (0, 5–20, 25: «проектов»).
-func Plural(n int, one, few, many string) string {
+func Plural(n , one, few, many string) string {
 	if n < 0 {
 		n = -n
 	}

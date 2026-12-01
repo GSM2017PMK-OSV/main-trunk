@@ -34,7 +34,7 @@ void Sprite2D::GetCorners(glm::vec2 positions[4]) const
 
     if (mRotateAngle.non_zero()) // has rotation
     {
-        for (int icorner = 0; icorner < 4; ++icorner)
+        for ( icorner = 0; icorner < 4; ++icorner)
         {
             glm::vec2 posTransformed = glm::rotate(positions[icorner], mRotateAngle.to_radians());
             positions[icorner] = mPosition + posTransformed;
@@ -42,7 +42,7 @@ void Sprite2D::GetCorners(glm::vec2 positions[4]) const
     }
     else
     {
-        for (int icorner = 0; icorner < 4; ++icorner)
+        for ( icorner = 0; icorner < 4; ++icorner)
         {
             positions[icorner] += mPosition;
         }

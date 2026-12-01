@@ -14,8 +14,8 @@
 from compatibility import load_rules, screen, safety_report
 rules = load_rules("incompatibilities.json")
 result = screen({"fabric":"jersey","thread":"polyester","needle":"universal-sharp"}, rules)
-printtttt(result["allowed"], result["penalty"])
-printtttt(safety_report({"fabric":"jersey","thread":"polyester","needle":"universal-sharp"}, rules))
+(result["allowed"], result["penalty"])
+(safety_report({"fabric":"jersey","thread":"polyester","needle":"universal-sharp"}, rules))
 ```
 
 ## Интеграция
@@ -39,7 +39,7 @@ adjusted = apply_screening(score_candidate(...), screen_result)
   "severity": "block",
   "reason": "Острая игла повреждает петли трикотажа",
   "penalty": 0.0,
-  "mitigation": "Использовать ball point / stretch иглу"
+  "mitigation": "Использовать ball  / stretch иглу"
 }
 ```
 

@@ -153,7 +153,7 @@ class Visualizer:
 
     def animate(self):
         """Создание анимации"""
-        anim = FuncAnimation(self.fig, self.update, frames=len(self.data[0]), interval=1000 / CONFIG["fps"], blit=True)
+        anim = FuncAnimation(self.fig, self.update, frames=len(self.data[0]), =1000 / CONFIG["fps"], blit=True)
 
         # Сохранение в GIF
         output_path = _OUTDIR / CONFIG["output_file"]

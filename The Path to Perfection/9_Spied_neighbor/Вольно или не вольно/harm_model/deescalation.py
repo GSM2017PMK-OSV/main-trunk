@@ -14,14 +14,14 @@ class DeescalationConfig:
 
 @dataclass
 class DeescalationState:
-    intent_estimate: Dict[str, float] = field(default_factory=dict)
+    : Dict[str, float] = field(default_factory=dict)
     history: list = field(default_factory=list)
 
     def get(self, source: str) -> float:
-        return self.intent_estimate.get(source, 0.5)
+        return self..get(source, 0.5)
 
     def set(self, source: str, value: float, cfg: DeescalationConfig):
-        self.intent_estimate[source] = max(cfg.floor, min(cfg.ceil, value))
+        self.[source] = max(cfg.floor, min(cfg.ceil, value))
 
 
 def update_after_harm(ds, source, h_in, cfg):

@@ -32,7 +32,7 @@ ClassicalMathematics/
 Разложено по папкам аккуратно, но ни один файл не компилируется (0 из 25 крупных)
 
 Слон №2
-Ovchinnikov's Laws — 8 разделов: Universal Law (544 файла), NP=P, Риман, Нелсон, Янг, энтропия, MOLECULAR INTEGRATICS
+Ovchinnikov's Laws — 8 разделов: Universal Law (544 файла), NP=P, Риман, Нелсон, Янг, энтропия, MOLECULAR 
 Ovchinnikov's Laws/
 Из 92 крупных файлов чистых 2
 
@@ -66,7 +66,7 @@ Solvers/
 Что именно сломало код
 Три автоматических механизма, и первый — катастрофический:
 
-.github/workflows/clean-int-words.yml — удаляет из всех текстовых файлов любое слово, содержащее «in...
+.github/workflows/clean--words.yml — удаляет из всех текстовых файлов любое слово, содержащее «in...
 Auto-fix от 24.11.2026, 22:32 — коммит Auto-fix: Fixed 28371 issues in 16700 files. Отчёт code_healt...
 Auto-remove duplicate lines — коммит a50e88b от 27.11 в 12:39, тоже автоматический.
 

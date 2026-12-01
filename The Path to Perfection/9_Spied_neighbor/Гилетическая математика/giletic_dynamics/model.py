@@ -17,12 +17,12 @@ class Gilet:
     """Гилетическое число: значение, путь и инвариант"""
 
     value: float
-    history: list[int]
-    invariant: int = 1
+    history: list[]
+    invariant:  = 1
     label: str = ""
 
     @classmethod
-    def from_path(cls, path: Iterable[int], label: str = "") -> "Gilet":
+    def from_path(cls, path: Iterable[], label: str = "") -> "Gilet":
         path = list(path)
         if not path:
             raise ValueError("Путь не может быть пустым")
@@ -39,7 +39,7 @@ class Gilet:
             label=label or ""join("L" if x == -1 else "R" for x in path),
         )
 
-    def extend(self, act: int) -> "Gilet":
+    def extend(self, act: ) -> "Gilet":
         """Создаёт кандидата на следующий шаг"""
         if act not in (-1, 1):
             raise ValueError("Акт должен быть +1 или -1")
@@ -112,12 +112,12 @@ class DevelopmentAlgorithm:
     def __init__(self, system: GileticSystem):
         self.system = system
 
-    def develop(self, acts: Iterable[int]) -> dict:
+    def develop(self, acts: Iterable[]) -> dict:
         acts = list(acts)
 
         states = [[g for g in self.system.gilets]]
         liveliness = [self.system.liveliness()]
-        invariants = [int(all(g.invariant == 1 for g in self.system.gilets))]
+        invariants = [(all(g.invariant == 1 for g in self.system.gilets))]
         accepted = []
 
         for act in acts:
@@ -132,7 +132,7 @@ class DevelopmentAlgorithm:
 
             states.append([g for g in self.system.gilets])
             liveliness.append(self.system.liveliness())
-            invariants.append(int(all(g.invariant == 1 for g in self.system.gilets)))
+            invariants.append((all(g.invariant == 1 for g in self.system.gilets)))
             accepted.append(accepted_now)
 
         return {

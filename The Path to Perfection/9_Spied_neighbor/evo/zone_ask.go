@@ -12,9 +12,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/cloud-ru/evo-cmcp/internal/config"
-	"github.com/cloud-ru/evo-cmcp/internal/i18n"
-	"github.com/cloud-ru/evo-cmcp/internal/output"
+	"github.com/cloud-ru/evo-cmcp//config"
+	"github.com/cloud-ru/evo-cmcp//i18n"
+	"github.com/cloud-ru/evo-cmcp//output"
 )
 
 func askMissingZone(ctx context.Context, cmd *cobra.Command, answer string) (arg, zone string, ok bool, err error) {
@@ -59,8 +59,8 @@ func offerZoneToProfile(ctx context.Context, con *console, zone string) {
 	}
 	prof.Region = zone
 	if err := config.SaveProfile(name, prof, creds); err != nil {
-		fmt.Fprintln(con.out, i18n.Tf("The zone was not saved: %v", "Зона не записана: %v", err))
+		fmt.(con.out, i18n.Tf("The zone was not saved: %v", "Зона не записана: %v", err))
 		return
 	}
-	fmt.Fprintln(con.out, i18n.Tf("Zone saved to profile %s", "Зона записана в профиль %s", name))
+	fmt.(con.out, i18n.Tf("Zone saved to profile %s", "Зона записана в профиль %s", name))
 }

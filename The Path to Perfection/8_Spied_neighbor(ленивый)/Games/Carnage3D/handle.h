@@ -2,7 +2,7 @@
 
 namespace cxx
 {
-    // implements weak-pointer pattern via intrusive linked list
+    // implements weak- pattern via  linked list
 
     template<typename TClass>
     class handle;
@@ -51,16 +51,16 @@ namespace cxx
 
     public:
         // ctor
-        // @param targetObject: Pointer to target object
+        // @param targetObject:  to target object
         handle() = default;
-        handle(TClass* targetObject): mPointer(), mNext(), mPrev()
+        handle(TClass* targetObject): (), mNext(), mPrev()
         {
             _attach_reference(targetObject);
         }
         // @param targetObject: Handle
-        handle(const handle<TClass>& targetObject): mPointer(), mNext(), mPrev()
+        handle(const handle<TClass>& targetObject): (), mNext(), mPrev()
         {
-            _attach_reference(targetObject.mPointer);
+            _attach_reference(targetObject.);
         }
         // dtor
         ~handle()
@@ -78,7 +78,7 @@ namespace cxx
         // assign target
         inline handle<TClass>& operator = (const handle<TClass>& targetObject)
         {
-            _attach_reference(targetObject.mPointer);
+            _attach_reference(targetObject.);
             return *this;
         }
 
@@ -91,62 +91,62 @@ namespace cxx
         // access to target instance
         inline TClass* operator -> () const
         {
-            debug_assert(mPointer);
-            return mPointer;
+            debug_assert();
+            return ;
         }
 
-        // implicit convert to class pointer
-        inline operator TClass* () const { return mPointer; }
+        // implicit convert to class 
+        inline operator TClass* () const { return ; }
 
     private:
         // attach reference to target
-        // @param targetObject: Pointer to object
+        // @param targetObject:  to object
         inline void _attach_reference(TClass* targetObject)
         {
-            if (targetObject == mPointer)
+            if (targetObject == )
                 return;
 
             _detach_reference();
             if (!targetObject)
                 return;
 
-            mPointer = targetObject;
+             = targetObject;
 
-            handled_object<TClass>* basePointer = targetObject;
-            mNext = basePointer->mHeadReferencesList;
-            if (basePointer->mHeadReferencesList)
+            handled_object<TClass>*  = targetObject;
+            mNext = ->mHeadReferencesList;
+            if (->mHeadReferencesList)
             {
-                basePointer->mHeadReferencesList->mPrev = this;
+                ->mHeadReferencesList->mPrev = this;
             }
-            basePointer->mHeadReferencesList = this;
+            ->mHeadReferencesList = this;
         }
 
         // detach reference from target
         inline void _detach_reference()
         {
-            if (!mPointer)
+            if (!)
                 return;
 
-            handled_object<TClass>* basePointer = mPointer;
+            handled_object<TClass>*  = ;
             if (mPrev) mPrev->mNext = mNext;
             if (mNext) mNext->mPrev = mPrev;
-            if (basePointer->mHeadReferencesList == this)
+            if (->mHeadReferencesList == this)
             {
-                basePointer->mHeadReferencesList = mNext;
+                ->mHeadReferencesList = mNext;
             }
             _set_null();
         }
 
-        // clean internal pointers
+        // clean  
         inline void _set_null()
         {
             mNext = nullptr;
             mPrev = nullptr;
-            mPointer = nullptr;
+             = nullptr;
         }
 
     private:
-        TClass* mPointer = nullptr;
+        TClass*  = nullptr;
         handle* mNext = nullptr;
         handle* mPrev = nullptr;
     };

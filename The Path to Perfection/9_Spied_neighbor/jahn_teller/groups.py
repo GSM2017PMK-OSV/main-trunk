@@ -1,4 +1,4 @@
-"""Character tables and vibrational representations for common point groups.
+"""Character tables and vibrational representations for common  groups.
 
 The supplied tables use the standard Mulliken notation. The first class is
 always the identity class.
@@ -6,7 +6,7 @@ always the identity class.
 
 from typing import Callable, Dict
 
-from .core import CharacterRow, Irrep, PointGroup
+from .core import CharacterRow, Irrep, 
 
 
 def _rows(pairs):
@@ -16,7 +16,7 @@ def _rows(pairs):
     ]
 
 
-def c3v() -> PointGroup:
+def c3v() -> :
     """C3v, for example NH3"""
     rows = _rows(
         [
@@ -25,7 +25,7 @@ def c3v() -> PointGroup:
             ("E", 2, (2, -1, 0)),
         ]
     )
-    return PointGroup(
+    return (
         name="C3v",
         classes=("E", "2C3", "3sigma_v"),
         rows=rows,
@@ -33,7 +33,7 @@ def c3v() -> PointGroup:
     ).with_class_squares({0: 0, 1: 1, 2: 0})
 
 
-def td() -> PointGroup:
+def td() -> :
     """Td, for example CH4 or a tetrahedral ML4 complex"""
     rows = _rows(
         [
@@ -44,7 +44,7 @@ def td() -> PointGroup:
             ("T2", 3, (3, 0, -1, -1, 1)),
         ]
     )
-    return PointGroup(
+    return (
         name="Td",
         classes=("E", "8C3", "3C2", "6S4", "6sigma_d"),
         rows=rows,
@@ -56,7 +56,7 @@ def td() -> PointGroup:
     ).with_class_squares({0: 0, 1: 1, 2: 0, 3: 2, 4: 0})
 
 
-def oh() -> PointGroup:
+def oh() -> :
     """Oh, for example an octahedral ML6 complex"""
     rows = _rows(
         [
@@ -72,7 +72,7 @@ def oh() -> PointGroup:
             ("T2u", 3, (3, 0, 1, -1, -1, -3, 1, 0, 1, -1)),
         ]
     )
-    return PointGroup(
+    return (
         name="Oh",
         classes=(
             "E",
@@ -110,7 +110,7 @@ def oh() -> PointGroup:
     )
 
 
-BUILTIN_GROUPS: Dict[str, Callable[[], PointGroup]] = {
+BUILTIN_GROUPS: Dict[str, Callable[[], ]] = {
     "C3v": c3v,
     "Td": td,
     "Oh": oh,

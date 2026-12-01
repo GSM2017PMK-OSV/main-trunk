@@ -23,7 +23,7 @@ def plot_scenarios(base: Params, scenarios: dict[str, dict], path: str | None = 
     return fig
 
 
-def heatmap(base: Params, n: int = 41, path: str | None = None):
+def heatmap(base: Params, n:  = 41, path: str | None = None):
     grid = np.linspace(0, 1, n)
     Z = np.full((n, n), np.nan)
     for i, g in enumerate(grid):

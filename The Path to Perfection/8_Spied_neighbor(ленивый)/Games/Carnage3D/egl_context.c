@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <stdio.h>
 #include <string.h>
@@ -35,7 +35,7 @@
 
 // Return a description of the specified EGL error
 //
-static const char* getEGLErrorString(EGLint error)
+static const char* getEGLErrorString( error)
 {
     switch (error)
     {
@@ -76,14 +76,14 @@ static const char* getEGLErrorString(EGLint error)
 
 // Returns the specified attribute of the specified EGLConfig
 //
-static int getEGLConfigAttrib(EGLConfig config, int attrib)
+static  getEGLConfigAttrib(EGLConfig config,  attrib)
 {
-    int value;
+     value;
     eglGetConfigAttrib(_glfw.egl.display, config, attrib, &value);
     return value;
 }
 
-// Return the EGLConfig most closely matching the specified hints
+// Return the EGLConfig most closely matching the specified 
 //
 static GLFWbool chooseEGLConfig(const _GLFWctxconfig* ctxconfig,
                                 const _GLFWfbconfig* desired,
@@ -92,7 +92,7 @@ static GLFWbool chooseEGLConfig(const _GLFWctxconfig* ctxconfig,
     EGLConfig* nativeConfigs;
     _GLFWfbconfig* usableConfigs;
     const _GLFWfbconfig* closest;
-    int i, nativeCount, usableCount;
+     i, nativeCount, usableCount;
 
     eglGetConfigs(_glfw.egl.display, NULL, 0, &nativeCount);
     if (!nativeCount)
@@ -130,7 +130,7 @@ static GLFWbool chooseEGLConfig(const _GLFWctxconfig* ctxconfig,
 
         if (desired->transparent)
         {
-            int count;
+             count;
             XVisualInfo* vis = XGetVisualInfo(_glfw.x11.display,
                                               VisualIDMask, &vi,
                                               &count);
@@ -172,7 +172,7 @@ static GLFWbool chooseEGLConfig(const _GLFWctxconfig* ctxconfig,
         u->samples = getEGLConfigAttrib(n, EGL_SAMPLES);
         u->doublebuffer = GLFW_TRUE;
 
-        u->handle = (uintptr_t) n;
+        u->handle = () n;
         usableCount++;
     }
 
@@ -230,12 +230,12 @@ static void swapBuffersEGL(_GLFWwindow* window)
     eglSwapBuffers(_glfw.egl.display, window->context.egl.surface);
 }
 
-static void swapIntervalEGL(int interval)
+static void ( )
 {
-    eglSwapInterval(_glfw.egl.display, interval);
+    (_glfw.egl.display, );
 }
 
-static int extensionSupportedEGL(const char* extension)
+static  extensionSupportedEGL(const char* extension)
 {
     const char* extensions = eglQueryString(_glfw.egl.display, EGL_EXTENSIONS);
     if (extensions)
@@ -292,14 +292,14 @@ static void destroyContextEGL(_GLFWwindow* window)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Initialize EGL
 //
 GLFWbool _glfwInitEGL(void)
 {
-    int i;
+     i;
     const char* sonames[] =
     {
 #if defined(_GLFW_EGL_LIBRARY)
@@ -361,8 +361,8 @@ GLFWbool _glfwInitEGL(void)
         _glfw_dlsym(_glfw.egl.handle, "eglMakeCurrent");
     _glfw.egl.SwapBuffers = (PFN_eglSwapBuffers)
         _glfw_dlsym(_glfw.egl.handle, "eglSwapBuffers");
-    _glfw.egl.SwapInterval = (PFN_eglSwapInterval)
-        _glfw_dlsym(_glfw.egl.handle, "eglSwapInterval");
+    _glfw.egl. = ()
+        _glfw_dlsym(_glfw.egl.handle, "");
     _glfw.egl.QueryString = (PFN_eglQueryString)
         _glfw_dlsym(_glfw.egl.handle, "eglQueryString");
     _glfw.egl.GetProcAddress = (PFN_eglGetProcAddress)
@@ -381,12 +381,12 @@ GLFWbool _glfwInitEGL(void)
         !_glfw.egl.CreateWindowSurface ||
         !_glfw.egl.MakeCurrent ||
         !_glfw.egl.SwapBuffers ||
-        !_glfw.egl.SwapInterval ||
+        !_glfw.egl. ||
         !_glfw.egl.QueryString ||
         !_glfw.egl.GetProcAddress)
     {
         _glfwInputError(GLFW_PLATFORM_ERROR,
-                        "EGL: Failed to load required entry points");
+                        "EGL: Failed to load required entry ");
 
         _glfwTerminateEGL();
         return GLFW_FALSE;
@@ -457,10 +457,10 @@ GLFWbool _glfwCreateContextEGL(_GLFWwindow* window,
                                const _GLFWctxconfig* ctxconfig,
                                const _GLFWfbconfig* fbconfig)
 {
-    EGLint attribs[40];
+     attribs[40];
     EGLConfig config;
     EGLContext share = NULL;
-    int index = 0;
+     index = 0;
 
     if (!_glfw.egl.display)
     {
@@ -501,7 +501,7 @@ GLFWbool _glfwCreateContextEGL(_GLFWwindow* window,
 
     if (_glfw.egl.KHR_create_context)
     {
-        int mask = 0, flags = 0;
+         mask = 0, flags = 0;
 
         if (ctxconfig->client == GLFW_OPENGL_API)
         {
@@ -586,7 +586,7 @@ GLFWbool _glfwCreateContextEGL(_GLFWwindow* window,
 
     // Set up attributes for surface creation
     {
-        int index = 0;
+         index = 0;
 
         if (fbconfig->sRGB)
         {
@@ -615,7 +615,7 @@ GLFWbool _glfwCreateContextEGL(_GLFWwindow* window,
     // Load the appropriate client library
     if (!_glfw.egl.KHR_get_all_proc_addresses)
     {
-        int i;
+         i;
         const char** sonames;
         const char* es1sonames[] =
         {
@@ -692,7 +692,7 @@ GLFWbool _glfwCreateContextEGL(_GLFWwindow* window,
 
     window->context.makeCurrent = makeContextCurrentEGL;
     window->context.swapBuffers = swapBuffersEGL;
-    window->context.swapInterval = swapIntervalEGL;
+    window->context. = ;
     window->context.extensionSupported = extensionSupportedEGL;
     window->context.getProcAddress = getProcAddressEGL;
     window->context.destroy = destroyContextEGL;
@@ -708,12 +708,12 @@ GLFWbool _glfwCreateContextEGL(_GLFWwindow* window,
 GLFWbool _glfwChooseVisualEGL(const _GLFWwndconfig* wndconfig,
                               const _GLFWctxconfig* ctxconfig,
                               const _GLFWfbconfig* fbconfig,
-                              Visual** visual, int* depth)
+                              Visual** visual, * depth)
 {
     XVisualInfo* result;
     XVisualInfo desired;
     EGLConfig native;
-    EGLint visualID = 0, count = 0;
+     visualID = 0, count = 0;
     const long vimask = VisualScreenMask | VisualIDMask;
 
     if (!chooseEGLConfig(ctxconfig, fbconfig, &native))

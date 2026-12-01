@@ -140,14 +140,14 @@ bool PedestrianBaseState::CanStartSlideOnCarState(Pedestrian* pedestrian) const
 
 void PedestrianBaseState::SetInCarPositionToDoor(Pedestrian* pedestrian)
 {
-    int doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
+     doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
 
-    pedestrian->mCurrentCar->GetDoorPosLocal(doorIndex, pedestrian->mPhysicsComponent->mCarPointLocal);
+    pedestrian->mCurrentCar->GetDoorPosLocal(doorIndex, pedestrian->mPhysicsComponent->);
 }
 
 void PedestrianBaseState::SetInCarPositionToSeat(Pedestrian* pedestrian)
 {
-    pedestrian->mCurrentCar->GetSeatPosLocal(pedestrian->mCurrentSeat, pedestrian->mPhysicsComponent->mCarPointLocal);
+    pedestrian->mCurrentCar->GetSeatPosLocal(pedestrian->mCurrentSeat, pedestrian->mPhysicsComponent->);
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -166,7 +166,7 @@ void PedestrianStateIdleBase::ProcessStateFrame(Pedestrian* pedestrian, Timespan
         TryToShoot(pedestrian);
     }
 
-    if (!CanInterrupCurrentIdleAnim(pedestrian))
+    if (!(pedestrian))
         return;
 
     ProcessRotateActions(pedestrian, deltaTime);
@@ -223,7 +223,7 @@ void PedestrianStateIdleBase::ProcessStateEvent(Pedestrian* pedestrian, const Pe
         return;
     }
 
-    if (!CanInterrupCurrentIdleAnim(pedestrian))
+    if (!(pedestrian))
         return;
 
     if (stateEvent.mID == ePedestrianStateEvent_ActionEnterCar)
@@ -232,7 +232,7 @@ void PedestrianStateIdleBase::ProcessStateEvent(Pedestrian* pedestrian, const Pe
     }
 }
 
-bool PedestrianStateIdleBase::CanInterrupCurrentIdleAnim(Pedestrian* pedestrian) const
+bool PedestrianStateIdleBase::(Pedestrian* pedestrian) const
 {
     if (pedestrian->IsStanding() && pedestrian->IsShooting())
     {
@@ -259,7 +259,7 @@ bool PedestrianStateIdleBase::TryToShoot(Pedestrian* pedestrian)
         // find candidates
         PhysicsQueryResult queryResult;
         gPhysics.QueryObjects(posA, posB, queryResult);
-        for (int iped = 0; iped < queryResult.mPedsCount; ++iped)
+        for ( iped = 0; iped < queryResult.mPedsCount; ++iped)
         {
             Pedestrian* currPedestrian = queryResult.mPedsList[iped]->mReferencePed;
             if (currPedestrian == pedestrian) // ignoreeeeeeeeeeee self
@@ -531,7 +531,7 @@ void PedestrianStateSlideOnCar::ProcessMotionActions(Pedestrian* pedestrian, Tim
 
 void PedestrianStateEnterCar::ProcessStateFrame(Pedestrian* pedestrian, Timespan deltaTime)
 {
-    int doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
+     doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
     if (pedestrian->mCurrentCar->HasDoorAnimation(doorIndex) &&
         pedestrian->mCurrentCar->IsDoorOpened(doorIndex))
     {
@@ -574,7 +574,7 @@ void PedestrianStateEnterCar::ProcessStateEnter(Pedestrian* pedestrian, const Pe
     bool isBike = (pedestrian->mCurrentCar->mCarStyle->mVType == eCarVType_Motorcycle);
     pedestrian->SetAnimation(isBike ? eSpriteAnimationID_Ped_EnterBike : eSpriteAnimationID_Ped_EnterCar, eSpriteAnimLoop_None);
 
-    int doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
+     doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
     SetInCarPositionToDoor(pedestrian);
 
     if (pedestrian->mCurrentCar->HasDoorAnimation(doorIndex))
@@ -595,7 +595,7 @@ void PedestrianStateEnterCar::ProcessStateExit(Pedestrian* pedestrian, const Ped
 
 void PedestrianStateExitCar::ProcessStateFrame(Pedestrian* pedestrian, Timespan deltaTime)
 {
-    int doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
+     doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
     if (pedestrian->mCurrentCar->HasDoorAnimation(doorIndex) &&
         pedestrian->mCurrentCar->IsDoorOpened(doorIndex))
     {
@@ -614,7 +614,7 @@ void PedestrianStateExitCar::ProcessStateEnter(Pedestrian* pedestrian, const Ped
     bool isBike = (pedestrian->mCurrentCar->mCarStyle->mVType == eCarVType_Motorcycle);
     pedestrian->SetAnimation(isBike ? eSpriteAnimationID_Ped_ExitBike : eSpriteAnimationID_Ped_ExitCar, eSpriteAnimLoop_None);
 
-    int doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
+     doorIndex = pedestrian->mCurrentCar->GetDoorIndexForSeat(pedestrian->mCurrentSeat);
     SetInCarPositionToDoor(pedestrian);
 
     if (pedestrian->mCurrentCar->HasDoorAnimation(doorIndex))

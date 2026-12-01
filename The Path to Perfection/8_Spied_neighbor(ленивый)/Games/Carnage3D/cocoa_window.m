@@ -24,16 +24,16 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <float.h>
 #include <string.h>
 
 // Returns the style mask corresponding to the window settings
 //
-static NSUInteger getStyleMask(_GLFWwindow* window)
+static  getStyleMask(_GLFWwindow* window)
 {
-    NSUInteger styleMask = 0;
+     styleMask = 0;
 
     if (window->monitor || !window->decorated)
         styleMask |= NSWindowStyleMaskBorderless;
@@ -54,7 +54,7 @@ static NSUInteger getStyleMask(_GLFWwindow* window)
 //
 static GLFWbool cursorInContentArea(_GLFWwindow* window)
 {
-    const NSPoint pos = [window->ns.object mouseLocationOutsideOfEventStream];
+    const  pos = [window->ns.object mouseLocationOutsideOfEventStream];
     return [window->ns.view mouse:pos inRect:[window->ns.view frame]];
 }
 
@@ -150,11 +150,11 @@ static void releaseMonitor(_GLFWwindow* window)
     _glfwRestoreVideoModeNS(window->monitor);
 }
 
-// Translates macOS key modifiers into GLFW ones
+// Translates macOS key modifiers  GLFW ones
 //
-static int translateFlags(NSUInteger flags)
+static  translateFlags( flags)
 {
-    int mods = 0;
+     mods = 0;
 
     if (flags & NSEventModifierFlagShift)
         mods |= GLFW_MOD_SHIFT;
@@ -172,7 +172,7 @@ static int translateFlags(NSUInteger flags)
 
 // Translates a macOS keycode to a GLFW keycode
 //
-static int translateKey(unsigned int key)
+static  translateKey(unsigned  key)
 {
     if (key >= sizeof(_glfw.ns.keycodes) / sizeof(_glfw.ns.keycodes[0]))
         return GLFW_KEY_UNKNOWN;
@@ -182,7 +182,7 @@ static int translateKey(unsigned int key)
 
 // Translate a GLFW keycode to a Cocoa modifier flag
 //
-static NSUInteger translateKeyToModifierFlag(int key)
+static  translateKeyToModifierFlag( key)
 {
     switch (key)
     {
@@ -214,7 +214,7 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 // Delegate for window related notifications
 //------------------------------------------------------------------------
 
-@interface GLFWWindowDelegate : NSObject
+@ GLFWWindowDelegate : NSObject
 {
     _GLFWwindow* window;
 }
@@ -248,7 +248,7 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
     if (_glfw.ns.disabledCursorWindow == window)
         _glfwCenterCursorInContentArea(window);
 
-    const int maximized = [window->ns.object isZoomed];
+    const  maximized = [window->ns.object isZoomed];
     if (window->ns.maximized != maximized)
     {
         window->ns.maximized = maximized;
@@ -283,7 +283,7 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
     if (_glfw.ns.disabledCursorWindow == window)
         _glfwCenterCursorInContentArea(window);
 
-    int x, y;
+     x, y;
     _glfwPlatformGetWindowPos(window, &x, &y);
     _glfwInputWindowPos(window, x, y);
 }
@@ -334,7 +334,7 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 // Content view class for the GLFW window
 //------------------------------------------------------------------------
 
-@interface GLFWContentView : NSView <NSTextInputClient>
+@ GLFWContentView : NSView <NSTextInputClient>
 {
     _GLFWwindow* window;
     NSTrackingArea* trackingArea;
@@ -446,7 +446,7 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
     {
         const NSRect contentRect = [window->ns.view frame];
         // NOTE: The returned location uses base 0,1 not 0,0
-        const NSPoint pos = [event locationInWindow];
+        const  pos = [event locationInWindow];
 
         _glfwInputCursorPos(window, pos.x, contentRect.size.height - pos.y);
     }
@@ -479,7 +479,7 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 - (void)otherMouseDown:(NSEvent *)event
 {
     _glfwInputMouseClick(window,
-                         (int) [event buttonNumber],
+                         () [event buttonNumber],
                          GLFW_PRESS,
                          translateFlags([event modifierFlags]));
 }
@@ -492,7 +492,7 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 - (void)otherMouseUp:(NSEvent *)event
 {
     _glfwInputMouseClick(window,
-                         (int) [event buttonNumber],
+                         () [event buttonNumber],
                          GLFW_RELEASE,
                          translateFlags([event modifierFlags]));
 }
@@ -571,22 +571,22 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 
 - (void)keyDown:(NSEvent *)event
 {
-    const int key = translateKey([event keyCode]);
-    const int mods = translateFlags([event modifierFlags]);
+    const  key = translateKey([event keyCode]);
+    const  mods = translateFlags([event modifierFlags]);
 
     _glfwInputKey(window, key, [event keyCode], GLFW_PRESS, mods);
 
-    [self interpretKeyEvents:@[event]];
+    [self :@[event]];
 }
 
 - (void)flagsChanged:(NSEvent *)event
 {
-    int action;
-    const unsigned int modifierFlags =
+     action;
+    const unsigned  modifierFlags =
         [event modifierFlags] & NSEventModifierFlagDeviceIndependentFlagsMask;
-    const int key = translateKey([event keyCode]);
-    const int mods = translateFlags(modifierFlags);
-    const NSUInteger keyFlag = translateKeyToModifierFlag(key);
+    const  key = translateKey([event keyCode]);
+    const  mods = translateFlags(modifierFlags);
+    const  keyFlag = translateKeyToModifierFlag(key);
 
     if (keyFlag & modifierFlags)
     {
@@ -603,8 +603,8 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 
 - (void)keyUp:(NSEvent *)event
 {
-    const int key = translateKey([event keyCode]);
-    const int mods = translateFlags([event modifierFlags]);
+    const  key = translateKey([event keyCode]);
+    const  mods = translateFlags([event modifierFlags]);
     _glfwInputKey(window, key, [event keyCode], GLFW_RELEASE, mods);
 }
 
@@ -636,24 +636,24 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 {
     const NSRect contentRect = [window->ns.view frame];
     // NOTE: The returned location uses base 0,1 not 0,0
-    const NSPoint pos = [sender draggingLocation];
+    const  pos = [sender draggingLocation];
     _glfwInputCursorPos(window, pos.x, contentRect.size.height - pos.y);
 
     NSPasteboard* pasteboard = [sender draggingPasteboard];
     NSDictionary* options = @{NSPasteboardURLReadingFileURLsOnlyKey:@YES};
     NSArray* urls = [pasteboard readObjectsForClasses:@[[NSURL class]]
                                               options:options];
-    const NSUInteger count = [urls count];
+    const  count = [urls count];
     if (count)
     {
         char** paths = calloc(count, sizeof(char*));
 
-        for (NSUInteger i = 0;  i < count;  i++)
+        for ( i = 0;  i < count;  i++)
             paths[i] = _glfw_strdup([urls[i] fileSystemRepresentation]);
 
-        _glfwInputDrop(window, (int) count, (const char**) paths);
+        _glfwInputDrop(window, () count, (const char**) paths);
 
-        for (NSUInteger i = 0;  i < count;  i++)
+        for ( i = 0;  i < count;  i++)
             free(paths[i]);
         free(paths);
     }
@@ -701,18 +701,18 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 }
 
 - (NSAttributedString*)attributedSubstringForProposedRange:(NSRange)range
-                                               actualRange:(NSRangePointer)actualRange
+                                               actualRange:()actualRange
 {
     return nil;
 }
 
-- (NSUInteger)characterIndexForPoint:(NSPoint)point
+- ():()
 {
     return 0;
 }
 
 - (NSRect)firstRectForCharacterRange:(NSRange)range
-                         actualRange:(NSRangePointer)actualRange
+                         actualRange:()actualRange
 {
     const NSRect frame = [window->ns.view frame];
     return NSMakeRect(frame.origin.x, frame.origin.y, 0.0, 0.0);
@@ -722,23 +722,23 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 {
     NSString* characters;
     NSEvent* event = [NSApp currentEvent];
-    const int mods = translateFlags([event modifierFlags]);
-    const int plain = !(mods & GLFW_MOD_SUPER);
+    const  mods = translateFlags([event modifierFlags]);
+    const  plain = !(mods & GLFW_MOD_SUPER);
 
     if ([string isKindOfClass:[NSAttributedString class]])
         characters = [string string];
     else
         characters = (NSString*) string;
 
-    NSUInteger i, length = [characters length];
+     i, length = [characters length];
 
     for (i = 0;  i < length;  i++)
     {
-        const unichar codepoint = [characters characterAtIndex:i];
-        if ((codepoint & 0xff00) == 0xf700)
+        const unichar  = [characters characterAtIndex:i];
+        if (( & 0xff00) == 0xf700)
             continue;
 
-        _glfwInputChar(window, codepoint, mods, plain);
+        _glfwInputChar(window, , mods, plain);
     }
 }
 
@@ -753,7 +753,7 @@ static const NSRange kEmptyRange = { NSNotFound, 0 };
 // GLFW window class
 //------------------------------------------------------------------------
 
-@interface GLFWWindow : NSWindow {}
+@ GLFWWindow : NSWindow {}
 @end
 
 @implementation GLFWWindow
@@ -791,7 +791,7 @@ static GLFWbool createNativeWindow(_GLFWwindow* window,
     if (window->monitor)
     {
         GLFWvidmode mode;
-        int xpos, ypos;
+         xpos, ypos;
 
         _glfwPlatformGetVideoMode(window->monitor, &mode);
         _glfwPlatformGetMonitorPos(window->monitor, &xpos, &ypos);
@@ -818,9 +818,9 @@ static GLFWbool createNativeWindow(_GLFWwindow* window,
     else
     {
         [window->ns.object center];
-        _glfw.ns.cascadePoint =
-            NSPointToCGPoint([window->ns.object cascadeTopLeftFromPoint:
-                              NSPointFromCGPoint(_glfw.ns.cascadePoint)]);
+        _glfw.ns. =
+            ([window->ns.object :
+                              (_glfw.ns.)]);
 
         if (wndconfig->resizable)
         {
@@ -870,7 +870,7 @@ static GLFWbool createNativeWindow(_GLFWwindow* window,
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Transforms a y-coordinate between the CG display and NS screen spaces
@@ -885,7 +885,7 @@ float _glfwTransformYNS(float y)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformCreateWindow(_GLFWwindow* window,
+ _glfwPlatformCreateWindow(_GLFWwindow* window,
                               const _GLFWwndconfig* wndconfig,
                               const _GLFWctxconfig* ctxconfig,
                               const _GLFWfbconfig* fbconfig)
@@ -977,12 +977,12 @@ void _glfwPlatformSetWindowTitle(_GLFWwindow* window, const char *title)
 }
 
 void _glfwPlatformSetWindowIcon(_GLFWwindow* window,
-                                int count, const GLFWimage* images)
+                                 count, const GLFWimage* images)
 {
     // Regular windows do not have icons
 }
 
-void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos)
+void _glfwPlatformGetWindowPos(_GLFWwindow* window, * xpos, * ypos)
 {
     @autoreleasepool {
 
@@ -997,7 +997,7 @@ void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos)
     } // autoreleasepool
 }
 
-void _glfwPlatformSetWindowPos(_GLFWwindow* window, int x, int y)
+void _glfwPlatformSetWindowPos(_GLFWwindow* window,  x,  y)
 {
     @autoreleasepool {
 
@@ -1009,7 +1009,7 @@ void _glfwPlatformSetWindowPos(_GLFWwindow* window, int x, int y)
     } // autoreleasepool
 }
 
-void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
+void _glfwPlatformGetWindowSize(_GLFWwindow* window, * width, * height)
 {
     @autoreleasepool {
 
@@ -1023,7 +1023,7 @@ void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
     } // autoreleasepool
 }
 
-void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
+void _glfwPlatformSetWindowSize(_GLFWwindow* window,  width,  height)
 {
     @autoreleasepool {
 
@@ -1039,8 +1039,8 @@ void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
 }
 
 void _glfwPlatformSetWindowSizeLimits(_GLFWwindow* window,
-                                      int minwidth, int minheight,
-                                      int maxwidth, int maxheight)
+                                       minwidth,  minheight,
+                                       maxwidth,  maxheight)
 {
     @autoreleasepool {
 
@@ -1057,7 +1057,7 @@ void _glfwPlatformSetWindowSizeLimits(_GLFWwindow* window,
     } // autoreleasepool
 }
 
-void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window, int numer, int denom)
+void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window,  numer,  denom)
 {
     @autoreleasepool {
     if (numer == GLFW_DONT_CARE || denom == GLFW_DONT_CARE)
@@ -1067,7 +1067,7 @@ void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window, int numer, int denom
     } // autoreleasepool
 }
 
-void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, int* width, int* height)
+void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, * width, * height)
 {
     @autoreleasepool {
 
@@ -1075,16 +1075,16 @@ void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, int* width, int* heigh
     const NSRect fbRect = [window->ns.view convertRectToBacking:contentRect];
 
     if (width)
-        *width = (int) fbRect.size.width;
+        *width = () fbRect.size.width;
     if (height)
-        *height = (int) fbRect.size.height;
+        *height = () fbRect.size.height;
 
     } // autoreleasepool
 }
 
 void _glfwPlatformGetWindowFrameSize(_GLFWwindow* window,
-                                     int* left, int* top,
-                                     int* right, int* bottom)
+                                     * left, * top,
+                                     * right, * bottom)
 {
     @autoreleasepool {
 
@@ -1110,13 +1110,13 @@ void _glfwPlatformGetWindowContentScale(_GLFWwindow* window,
 {
     @autoreleasepool {
 
-    const NSRect points = [window->ns.view frame];
-    const NSRect pixels = [window->ns.view convertRectToBacking:points];
+    const NSRect  = [window->ns.view frame];
+    const NSRect pixels = [window->ns.view convertRectToBacking:];
 
     if (xscale)
-        *xscale = (float) (pixels.size.width / points.size.width);
+        *xscale = (float) (pixels.size.width / .size.width);
     if (yscale)
-        *yscale = (float) (pixels.size.height / points.size.height);
+        *yscale = (float) (pixels.size.height / .size.height);
 
     } // autoreleasepool
 }
@@ -1181,9 +1181,9 @@ void _glfwPlatformFocusWindow(_GLFWwindow* window)
 
 void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
                                    _GLFWmonitor* monitor,
-                                   int xpos, int ypos,
-                                   int width, int height,
-                                   int refreshRate)
+                                    xpos,  ypos,
+                                    width,  height,
+                                    refreshRate)
 {
     @autoreleasepool {
 
@@ -1217,7 +1217,7 @@ void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
     // TODO: Solve this in a less terrible way
     _glfwPlatformPollEvents();
 
-    const NSUInteger styleMask = getStyleMask(window);
+    const  styleMask = getStyleMask(window);
     [window->ns.object setStyleMask:styleMask];
     // HACK: Changing the style mask can cause the first responder to be cleared
     [window->ns.object makeFirstResponder:window->ns.view];
@@ -1272,53 +1272,53 @@ void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
     } // autoreleasepool
 }
 
-int _glfwPlatformWindowFocused(_GLFWwindow* window)
+ _glfwPlatformWindowFocused(_GLFWwindow* window)
 {
     @autoreleasepool {
     return [window->ns.object isKeyWindow];
     } // autoreleasepool
 }
 
-int _glfwPlatformWindowIconified(_GLFWwindow* window)
+ _glfwPlatformWindowIconified(_GLFWwindow* window)
 {
     @autoreleasepool {
     return [window->ns.object isMiniaturized];
     } // autoreleasepool
 }
 
-int _glfwPlatformWindowVisible(_GLFWwindow* window)
+ _glfwPlatformWindowVisible(_GLFWwindow* window)
 {
     @autoreleasepool {
     return [window->ns.object isVisible];
     } // autoreleasepool
 }
 
-int _glfwPlatformWindowMaximized(_GLFWwindow* window)
+ _glfwPlatformWindowMaximized(_GLFWwindow* window)
 {
     @autoreleasepool {
     return [window->ns.object isZoomed];
     } // autoreleasepool
 }
 
-int _glfwPlatformWindowHovered(_GLFWwindow* window)
+ _glfwPlatformWindowHovered(_GLFWwindow* window)
 {
     @autoreleasepool {
 
-    const NSPoint point = [NSEvent mouseLocation];
+    const   = [NSEvent mouseLocation];
 
-    if ([NSWindow windowNumberAtPoint:point belowWindowWithWindowNumber:0] !=
+    if ([NSWindow : belowWindowWithWindowNumber:0] !=
         [window->ns.object windowNumber])
     {
         return GLFW_FALSE;
     }
 
-    return NSMouseInRect(point,
+    return NSMouseInRect(,
         [window->ns.object convertRectToScreen:[window->ns.view frame]], NO);
 
     } // autoreleasepool
 }
 
-int _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
+ _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
 {
     @autoreleasepool {
     return ![window->ns.object isOpaque] && ![window->ns.view isOpaque];
@@ -1414,7 +1414,7 @@ void _glfwPlatformWaitEventsTimeout(double timeout)
 {
     @autoreleasepool {
 
-    NSDate* date = [NSDate dateWithTimeIntervalSinceNow:timeout];
+    NSDate* date = [NSDate :timeout];
     NSEvent* event = [NSApp nextEventMatchingMask:NSEventMaskAny
                                         untilDate:date
                                            inMode:NSDefaultRunLoopMode
@@ -1432,7 +1432,7 @@ void _glfwPlatformPostEmptyEvent(void)
     @autoreleasepool {
 
     NSEvent* event = [NSEvent otherEventWithType:NSEventTypeApplicationDefined
-                                        location:NSMakePoint(0, 0)
+                                        location:(0, 0)
                                    modifierFlags:0
                                        timestamp:0
                                     windowNumber:0
@@ -1451,7 +1451,7 @@ void _glfwPlatformGetCursorPos(_GLFWwindow* window, double* xpos, double* ypos)
 
     const NSRect contentRect = [window->ns.view frame];
     // NOTE: The returned location uses base 0,1 not 0,0
-    const NSPoint pos = [window->ns.object mouseLocationOutsideOfEventStream];
+    const  pos = [window->ns.object mouseLocationOutsideOfEventStream];
 
     if (xpos)
         *xpos = pos.x;
@@ -1469,30 +1469,30 @@ void _glfwPlatformSetCursorPos(_GLFWwindow* window, double x, double y)
 
     const NSRect contentRect = [window->ns.view frame];
     // NOTE: The returned location uses base 0,1 not 0,0
-    const NSPoint pos = [window->ns.object mouseLocationOutsideOfEventStream];
+    const  pos = [window->ns.object mouseLocationOutsideOfEventStream];
 
     window->ns.cursorWarpDeltaX += x - pos.x;
     window->ns.cursorWarpDeltaY += y - contentRect.size.height + pos.y;
 
     if (window->monitor)
     {
-        CGDisplayMoveCursorToPoint(window->monitor->ns.displayID,
-                                   CGPointMake(x, y));
+        (window->monitor->ns.displayID,
+                                   (x, y));
     }
     else
     {
         const NSRect localRect = NSMakeRect(x, contentRect.size.height - y - 1, 0, 0);
         const NSRect globalRect = [window->ns.object convertRectToScreen:localRect];
-        const NSPoint globalPoint = globalRect.origin;
+        const   = globalRect.origin;
 
-        CGWarpMouseCursorPosition(CGPointMake(globalPoint.x,
-                                              _glfwTransformYNS(globalPoint.y)));
+        CGWarpMouseCursorPosition((.x,
+                                              _glfwTransformYNS(.y)));
     }
 
     } // autoreleasepool
 }
 
-void _glfwPlatformSetCursorMode(_GLFWwindow* window, int mode)
+void _glfwPlatformSetCursorMode(_GLFWwindow* window,  mode)
 {
     @autoreleasepool {
     if (_glfwPlatformWindowFocused(window))
@@ -1500,11 +1500,11 @@ void _glfwPlatformSetCursorMode(_GLFWwindow* window, int mode)
     } // autoreleasepool
 }
 
-const char* _glfwPlatformGetScancodeName(int scancode)
+const char* _glfwPlatformGetScancodeName( scancode)
 {
     @autoreleasepool {
 
-    UInt32 deadKeyState = 0;
+     deadKeyState = 0;
     UniChar characters[8];
     UniCharCount characterCount = 0;
 
@@ -1540,14 +1540,14 @@ const char* _glfwPlatformGetScancodeName(int scancode)
     } // autoreleasepool
 }
 
-int _glfwPlatformGetKeyScancode(int key)
+ _glfwPlatformGetKeyScancode( key)
 {
     return _glfw.ns.scancodes[key];
 }
 
-int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
+ _glfwPlatformCreateCursor(_GLFWcursor* cursor,
                               const GLFWimage* image,
-                              int xhot, int yhot)
+                               xhot,  yhot)
 {
     @autoreleasepool {
 
@@ -1576,7 +1576,7 @@ int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
     [native addRepresentation:rep];
 
     cursor->ns.object = [[NSCursor alloc] initWithImage:native
-                                                hotSpot:NSMakePoint(xhot, yhot)];
+                                                hotSpot:(xhot, yhot)];
 
     [native release];
     [rep release];
@@ -1589,7 +1589,7 @@ int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
     } // autoreleasepool
 }
 
-int _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor, int shape)
+ _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor,  shape)
 {
     @autoreleasepool {
 
@@ -1600,7 +1600,7 @@ int _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor, int shape)
     else if (shape == GLFW_CROSSHAIR_CURSOR)
         cursor->ns.object = [NSCursor crosshairCursor];
     else if (shape == GLFW_HAND_CURSOR)
-        cursor->ns.object = [NSCursor pointingHandCursor];
+        cursor->ns.object = [NSCursor ];
     else if (shape == GLFW_HRESIZE_CURSOR)
         cursor->ns.object = [NSCursor resizeLeftRightCursor];
     else if (shape == GLFW_VRESIZE_CURSOR)
@@ -1682,9 +1682,9 @@ void _glfwPlatformGetRequiredInstanceExtensions(char** extensions)
     extensions[1] = "VK_MVK_macos_surface";
 }
 
-int _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
+ _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
                                                       VkPhysicalDevice device,
-                                                      uint32_t queuefamily)
+                                                       queuefamily)
 {
     return GLFW_TRUE;
 }

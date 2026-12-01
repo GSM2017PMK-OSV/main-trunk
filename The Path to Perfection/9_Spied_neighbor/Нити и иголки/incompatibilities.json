@@ -8,7 +8,7 @@
     "severity": "block",
     "reason": "Острая универсальная игла может прокалывать и повреждать петли трикотажа",
     "penalty": 0.0,
-    "mitigation": "Использовать ball point / stretch иглу"
+    "mitigation": "Использовать ball  / stretch иглу"
   },
   {
     "rule_id": "KNIT-COTTON-THREAD",

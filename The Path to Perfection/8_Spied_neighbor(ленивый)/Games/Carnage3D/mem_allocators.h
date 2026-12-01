@@ -3,9 +3,9 @@
 namespace cxx
 {
     // callback proc on overflow
-    using mem_allocator_out_of_memory_proc = void (*)(unsigned int allocation_size_bytes);
+    using mem_allocator_out_of_memory_proc = void (*)(unsigned  allocation_size_bytes);
 
-    // defines memory allocator interface
+    // defines memory allocator 
     class memory_allocator: public cxx::noncopyable
     {
     public:
@@ -14,22 +14,22 @@ namespace cxx
         }
         // setup allocator
         // @returns false on error
-        virtual bool init_allocator(unsigned int bufferSizeTotal) = 0;
+        virtual bool init_allocator(unsigned  bufferSizeTotal) = 0;
 
         // allocate at least dataLength bytes of memory
         // @param dataLength: Data length
         // @returns nullptr on out of memory
-        virtual void* allocate(unsigned int dataLength) = 0;
+        virtual void* allocate(unsigned  dataLength) = 0;
 
         // reallocate previously allocated memory
-        // @param dataPointer: Pointer
+        // @param : 
         // @param dataLength: New length
         // @returns nullptr on out of memory
-        virtual void* reallocate(void* dataPointer, unsigned int dataLength) = 0;
+        virtual void* reallocate(void* , unsigned  dataLength) = 0;
 
         // deallocate memory
-        // @param dataPointer: Pointer
-        virtual void deallocate(void* dataPointer) = 0;
+        // @param : 
+        virtual void deallocate(void* ) = 0;
 
         // some allocators does not frees anything but rather resets free memory cursor
         virtual void reset()
@@ -46,25 +46,25 @@ namespace cxx
         ~linear_memory_allocator();
 
         // setup allocator
-        bool init_allocator(unsigned int bufferSizeTotal) override;
+        bool init_allocator(unsigned  bufferSizeTotal) override;
 
         // allocate at least dataLength bytes of memory
-        void* allocate(unsigned int dataLength) override;
+        void* allocate(unsigned  dataLength) override;
 
         // reallocate previously allocated memory
-        void* reallocate(void* dataPointer, unsigned int dataLength) override;
+        void* reallocate(void* , unsigned  dataLength) override;
 
         // deallocate memory
         // does nothing
-        void deallocate(void* dataPointer) override;
+        void deallocate(void* ) override;
 
         // reset allocations
         void reset() override;
 
     private:
-        unsigned int mMemorySizeTotal = 0;
-        unsigned int mMemorySizeUsed = 0;
-        unsigned int mMemorySizeFree = 0;
+        unsigned  mMemorySizeTotal = 0;
+        unsigned  mMemorySizeUsed = 0;
+        unsigned  mMemorySizeFree = 0;
         unsigned char* mMemoryBuffer = nullptr;
     };
 
@@ -73,17 +73,17 @@ namespace cxx
     {
     public:
         // setup allocator
-        bool init_allocator(unsigned int bufferSizeTotal) override;
+        bool init_allocator(unsigned  bufferSizeTotal) override;
 
         // allocate at least dataLength bytes of memory
-        void* allocate(unsigned int dataLength) override;
+        void* allocate(unsigned  dataLength) override;
 
         // reallocate previously allocated memory
-        void* reallocate(void* dataPointer, unsigned int dataLength) override;
+        void* reallocate(void* , unsigned  dataLength) override;
 
         // deallocate memory
         // does nothing
-        void deallocate(void* dataPointer) override;
+        void deallocate(void* ) override;
     };
 
 } // namespace cxx

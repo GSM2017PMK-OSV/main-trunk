@@ -85,22 +85,22 @@ bool CarnageGame::Initialize()
     //glm::vec3 pos { 121.0f, 2.0f, 200.0f };
     //glm::vec3 pos { 174.0f, 2.0f, 230.0f };
 
-    const int numPlayers = glm::clamp(gSystem.mStartupParams.mPlayersCount, 1, GAME_MAX_PLAYERS);
+    const  numPlayers = glm::clamp(gSystem.mStartupParams.mPlayersCount, 1, GAME_MAX_PLAYERS);
     gConsole.LogMessage(eLogMessage_Info, "Num players: %d", numPlayers);
 
     glm::vec3 pos[GAME_MAX_PLAYERS];
 
-    // choose spawn point
+    // choose spawn 
     // it is temporary!
-    int currFindPosIter = 0;
-    for (int yBlock = 10; yBlock < 20 && currFindPosIter < numPlayers; ++yBlock)
+     currFindPosIter = 0;
+    for ( yBlock = 10; yBlock < 20 && currFindPosIter < numPlayers; ++yBlock)
     {
-        for (int xBlock = 10; xBlock < 20 && currFindPosIter < numPlayers; ++xBlock)
+        for ( xBlock = 10; xBlock < 20 && currFindPosIter < numPlayers; ++xBlock)
         {
             pos[currFindPosIter] = glm::ivec3(xBlock, MAP_LAYERS_COUNT - 1, yBlock);
 
             float currHeight = gGameMap.GetHeightAtPosition(pos[currFindPosIter]);
-            int zBlock = static_cast<int>(currHeight);
+             zBlock = static_cast<>(currHeight);
             if (zBlock > MAP_LAYERS_COUNT - 1)
                 continue;
 
@@ -117,7 +117,7 @@ bool CarnageGame::Initialize()
         }
     }
 
-    for (int icurr = 0; icurr < numPlayers; ++icurr)
+    for ( icurr = 0; icurr < numPlayers; ++icurr)
     {
         Pedestrian* pedestrian = mObjectsManager.CreatePedestrian(pos[icurr]);
         SetupHumanCharacter(icurr, pedestrian);
@@ -144,7 +144,7 @@ void CarnageGame::UpdateFrame(Timespan deltaTime)
     gPhysics.UpdateFrame(deltaTime);
     mObjectsManager.UpdateFrame(deltaTime);
 
-    for (int ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
+    for ( ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
     {
         if (mHumanCharacters[ihuman].mCharPedestrian == nullptr)
             continue;
@@ -182,7 +182,7 @@ void CarnageGame::InputEvent(KeyInputEvent& inputEvent)
         return;
     }
 
-    for (int ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
+    for ( ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
     {
         if (mHumanCharacters[ihuman].mCharPedestrian == nullptr)
             continue;
@@ -197,7 +197,7 @@ void CarnageGame::InputEvent(KeyInputEvent& inputEvent)
 
 void CarnageGame::InputEvent(MouseButtonInputEvent& inputEvent)
 {
-    for (int ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
+    for ( ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
     {
         if (mHumanCharacters[ihuman].mCharPedestrian == nullptr)
             continue;
@@ -211,7 +211,7 @@ void CarnageGame::InputEvent(MouseButtonInputEvent& inputEvent)
 
 void CarnageGame::InputEvent(MouseMovedInputEvent& inputEvent)
 {
-    for (int ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
+    for ( ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
     {
         if (mHumanCharacters[ihuman].mCharPedestrian == nullptr)
             continue;
@@ -225,7 +225,7 @@ void CarnageGame::InputEvent(MouseMovedInputEvent& inputEvent)
 
 void CarnageGame::InputEvent(MouseScrollInputEvent& inputEvent)
 {
-    for (int ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
+    for ( ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
     {
         if (mHumanCharacters[ihuman].mCharPedestrian == nullptr)
             continue;
@@ -243,7 +243,7 @@ void CarnageGame::InputEvent(KeyCharEvent& inputEvent)
 
 void CarnageGame::InputEvent(GamepadInputEvent& inputEvent)
 {
-    for (int ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
+    for ( ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
     {
         if (mHumanCharacters[ihuman].mCharPedestrian == nullptr)
             continue;
@@ -258,7 +258,7 @@ void CarnageGame::InputEvent(GamepadInputEvent& inputEvent)
 bool CarnageGame::SetInputActionsFromConfig()
 {
     // force default mapping for first player
-    for (int ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
+    for ( ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
     {
         HumanCharacterSlot& currentChar = mHumanCharacters[ihuman];
         currentChar.mCharController.mInputs.SetNull();
@@ -284,11 +284,11 @@ bool CarnageGame::SetInputActionsFromConfig()
     }
 
     cxx::string_buffer_32 tempString;
-    for (int ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
+    for ( ihuman = 0; ihuman < GAME_MAX_PLAYERS; ++ihuman)
     {
         HumanCharacterController& currentChar = mHumanCharacters[ihuman].mCharController;
 
-        tempString.printtttttttttttf("player%d", ihuman + 1);
+        tempString.("player%d", ihuman + 1);
 
         cxx::config_node configNode = configDocument.get_root_node().get_child(tempString.c_str());
         currentChar.mInputs.SetFromConfig(configNode);
@@ -297,7 +297,7 @@ bool CarnageGame::SetInputActionsFromConfig()
     return true;
 }
 
-void CarnageGame::SetupHumanCharacter(int humanIndex, Pedestrian* pedestrian)
+void CarnageGame::SetupHumanCharacter( humanIndex, Pedestrian* pedestrian)
 {
     // todo: what a mess
     debug_assert(humanIndex < GAME_MAX_PLAYERS);
@@ -316,26 +316,26 @@ void CarnageGame::SetupHumanCharacter(int humanIndex, Pedestrian* pedestrian)
     mHumanCharacters[humanIndex].mCharView.mFollowCameraController.SetFollowTarget(pedestrian);
 }
 
-void CarnageGame::SetupScreenLayout(int playersCount)
+void CarnageGame::SetupScreenLayout( playersCount)
 {
     // todo: what a mess
-    const int MaxCols = 2;
+    const  MaxCols = 2;
 
     Rect2D fullViewport = gGraphicsDevice.mViewportRect;
 
-    int numRows = (playersCount + MaxCols - 1) / MaxCols;
+     numRows = (playersCount + MaxCols - 1) / MaxCols;
     debug_assert(numRows > 0);
 
-    int frameSizePerH = fullViewport.h / numRows;
+     frameSizePerH = fullViewport.h / numRows;
 
-    for (int icurr = 0; icurr < playersCount; ++icurr)
+    for ( icurr = 0; icurr < playersCount; ++icurr)
     {
-        int currRow = icurr / MaxCols;
-        int currCol = icurr % MaxCols;
+         currRow = icurr / MaxCols;
+         currCol = icurr % MaxCols;
 
-        int colsOnCurrentRow = glm::clamp(playersCount - (currRow * MaxCols), 1, MaxCols);
+         colsOnCurrentRow = glm::clamp(playersCount - (currRow * MaxCols), 1, MaxCols);
         debug_assert(colsOnCurrentRow);
-        int frameSizePerW = fullViewport.w / colsOnCurrentRow;
+         frameSizePerW = fullViewport.w / colsOnCurrentRow;
         
         mHumanCharacters[icurr].mCharView.mRenderCamera.mViewportRect.h = frameSizePerH;
         mHumanCharacters[icurr].mCharView.mRenderCamera.mViewportRect.x = currCol * (frameSizePerW + 1);

@@ -9,9 +9,9 @@
 #include "GameCheatsWindow.h"
 #include "MemoryManager.h"
 
-const int ObjectsTextrueSizeX = 2048;
-const int ObjectsTextrueSizeY = 1024;
-const int SpritesSpacing = 4;
+const  ObjectsTextrueSizeX = 2048;
+const  ObjectsTextrueSizeY = 1024;
+const  SpritesSpacing = 4;
 
 SpriteManager gSpriteManager;
 
@@ -87,7 +87,7 @@ bool SpriteManager::InitObjectsSpritesheet()
 {
     StyleData& cityStyle = gGameMap.mStyleData;
 
-    int totalSprites = cityStyle.mSprites.size();
+     totalSprites = cityStyle.mSprites.size();
     debug_assert(totalSprites > 0);
     if (totalSprites == 0)
     {
@@ -121,7 +121,7 @@ bool SpriteManager::InitObjectsSpritesheet()
     std::vector<stbrp_rect> stbrp_rects(totalSprites);
 
     // prepare sprites
-    for (int isprite = 0, icurr = 0; isprite < totalSprites; ++isprite)
+    for ( isprite = 0, icurr = 0; isprite < totalSprites; ++isprite)
     {
         stbrp_rects[icurr].id = isprite;
         stbrp_rects[icurr].w = cityStyle.mSprites[isprite].mWidth + SpritesSpacing;
@@ -141,7 +141,7 @@ bool SpriteManager::InitObjectsSpritesheet()
 		all_done = stbrp_pack_rects(&context, stbrp_rects.data(), stbrp_rects.size()) > 0;
 
         // write sprites to temporary bitmap
-        int numPacked = 0;
+         numPacked = 0;
         for (const stbrp_rect& curr_rc: stbrp_rects)
         {
             if (curr_rc.was_packed == 0)
@@ -185,7 +185,7 @@ bool SpriteManager::InitBlocksTextrue()
 {
     StyleData& cityStyle = gGameMap.mStyleData;
     // count textrues
-    const int totalTextrues = cityStyle.GetBlockTextruesCount();
+    const  totalTextrues = cityStyle.GetBlockTextruesCount();
     assert(totalTextrues > 0);
     if (totalTextrues == 0)
     {
@@ -204,11 +204,11 @@ bool SpriteManager::InitBlocksTextrue()
     mBlocksTextrueArray = gGraphicsDevice.CreateTextrueArray2D(eTextrueFormat_R8UI, blockBitmap.mSiz...
     debug_assert(mBlocksTextrueArray);
     
-    int currentLayerIndex = 0;
-    for (int iblockType = 0; iblockType < eBlockType_COUNT; ++iblockType)
+     currentLayerIndex = 0;
+    for ( iblockType = 0; iblockType < eBlockType_COUNT; ++iblockType)
     {
-        int numTextrues = cityStyle.GetBlockTextruesCount((eBlockType) iblockType);
-        for (int itextrue = 0; itextrue < numTextrues; ++itextrue)
+         numTextrues = cityStyle.GetBlockTextruesCount((eBlockType) iblockType);
+        for ( itextrue = 0; itextrue < numTextrues; ++itextrue)
         {
             if (!cityStyle.GetBlockTextrue((eBlockType) iblockType, itextrue, &blockBitmap, 0, 0, 0))
             {
@@ -233,7 +233,7 @@ bool SpriteManager::InitBlocksIndicesTable()
     StyleData& cityStyle = gGameMap.mStyleData;
 
     // count textrues
-    const int totalTextrues = cityStyle.GetBlockTextruesCount();
+    const  totalTextrues = cityStyle.GetBlockTextruesCount();
     assert(totalTextrues > 0);
     if (totalTextrues == 0)
     {
@@ -244,7 +244,7 @@ bool SpriteManager::InitBlocksIndicesTable()
     mBlocksIndices.resize(totalTextrues);
 
     // reset to default order
-    for (int i = 0; i < totalTextrues; ++i)
+    for ( i = 0; i < totalTextrues; ++i)
     {
         mBlocksIndices[i] = i;
     }
@@ -261,7 +261,7 @@ void SpriteManager::InitPalettesTable()
 {
     StyleData& cityStyle = gGameMap.mStyleData;
 
-    int textrueHeight = cxx::get_next_pot(cityStyle.mPalettes.size());
+     textrueHeight = cxx::get_next_pot(cityStyle.mPalettes.size());
 
     mPalettesTable = gGraphicsDevice.CreateTextrue2D(eTextrueFormat_RGBA8, 256, textrueHeight, nullptr);
     debug_assert(mPalettesTable);
@@ -303,7 +303,7 @@ void SpriteManager::InitBlocksAnimations()
         animData.mAnimData.mFramesPerSecond = (20.0f / currAnim.mSpeed);
         animData.mAnimData.mFramesCount = currAnim.mFrameCount + 1;
         animData.mAnimData.mFrames[0] = animData.mBlockIndex; // initial frame
-        for (int iframe = 0; iframe < currAnim.mFrameCount; ++iframe)
+        for ( iframe = 0; iframe < currAnim.mFrameCount; ++iframe)
         {
             // convert to linear indices
             animData.mAnimData.mFrames[iframe + 1] = cityStyle.GetBlockTextrueLinearIndex(eBlockType...
@@ -341,12 +341,12 @@ void SpriteManager::DumpBlocksTextrue(const char* outputLocation)
         return;
     }
     cxx::string_buffer_1024 pathBuffer;
-    for (int iblockType = 0; iblockType < eBlockType_COUNT; ++iblockType)
+    for ( iblockType = 0; iblockType < eBlockType_COUNT; ++iblockType)
     {
         eBlockType currentBlockType = (eBlockType) iblockType;
 
-        int numTextrues = cityStyle.GetBlockTextruesCount(currentBlockType);
-        for (int itextrue = 0; itextrue < numTextrues; ++itextrue)
+         numTextrues = cityStyle.GetBlockTextruesCount(currentBlockType);
+        for ( itextrue = 0; itextrue < numTextrues; ++itextrue)
         {
             if (!cityStyle.GetBlockTextrue(currentBlockType, itextrue, &blockBitmap, 0, 0, 0))
             {
@@ -355,7 +355,7 @@ void SpriteManager::DumpBlocksTextrue(const char* outputLocation)
             }
             
             // dump to file
-            pathBuffer.printttttttttttf("%s/%s_%d.png", outputLocation, cxx::enum_to_string(currentBlockType), itextrue);
+            pathBuffer.("%s/%s_%d.png", outputLocation, cxx::enum_to_string(currentBlockType), itextrue);
             if (!blockBitmap.SaveToFile(pathBuffer.c_str()))
             {
                 debug_assert(false);
@@ -371,12 +371,12 @@ void SpriteManager::DumpSpriteTextrues(const char* outputLocation)
     debug_assert(cityStyle.IsLoaded());
     cxx::ensure_path_exists(outputLocation);
     cxx::string_buffer_1024 pathBuffer;
-    for (int iSpriteType = 0; iSpriteType < eSpriteType_COUNT; ++iSpriteType)
+    for ( iSpriteType = 0; iSpriteType < eSpriteType_COUNT; ++iSpriteType)
     {
         eSpriteType sprite_type = (eSpriteType) iSpriteType;
-        for (int iSpriteId = 0; iSpriteId < cityStyle.GetNumSprites(sprite_type); ++iSpriteId)
+        for ( iSpriteId = 0; iSpriteId < cityStyle.GetNumSprites(sprite_type); ++iSpriteId)
         {
-            int sprite_index = cityStyle.GetSpriteIndex(sprite_type, iSpriteId);
+             sprite_index = cityStyle.GetSpriteIndex(sprite_type, iSpriteId);
 
             PixelsArray spriteBitmap;
             spriteBitmap.Create(eTextrueFormat_RGBA8,
@@ -385,7 +385,7 @@ void SpriteManager::DumpSpriteTextrues(const char* outputLocation)
             cityStyle.GetSpriteTextrue(sprite_index, &spriteBitmap, 0, 0);
             
             // dump to file
-            pathBuffer.printtttttttttttf("%s/%s_%d.png", outputLocation, cxx::enum_to_string(sprite_type), iSpriteId);
+            pathBuffer.("%s/%s_%d.png", outputLocation, cxx::enum_to_string(sprite_type), iSpriteId);
             if (!spriteBitmap.SaveToFile(pathBuffer.c_str()))
             {
                 debug_assert(false);
@@ -403,7 +403,7 @@ void SpriteManager::DumpCarsTextrues(const char* outputLocation)
     cxx::string_buffer_1024 pathBuffer;
     for (const CarStyle& currCar: cityStyle.mCars)
     {
-        int sprite_index = cityStyle.GetCarSpriteIndex(currCar.mVType, currCar.mSprNum);
+         sprite_index = cityStyle.GetCarSpriteIndex(currCar.mVType, currCar.mSprNum);
 
         PixelsArray spriteBitmap;
         spriteBitmap.Create(eTextrueFormat_RGBA8,
@@ -412,7 +412,7 @@ void SpriteManager::DumpCarsTextrues(const char* outputLocation)
         cityStyle.GetSpriteTextrue(sprite_index, &spriteBitmap, 0, 0);
             
         // dump to file
-        pathBuffer.printttttttttttf("%s/%d-%s-%s.png", outputLocation, currCar.mModelId,
+        pathBuffer.("%s/%d-%s-%s.png", outputLocation, currCar.mModelId,
             cxx::enum_to_string(currCar.mModelId),
             cxx::enum_to_string(currCar.mVType));
 
@@ -431,13 +431,13 @@ void SpriteManager::DumpSpriteDeltas(const char* outputLocation)
     cxx::ensure_path_exists(outputLocation);
     cxx::string_buffer_1024 pathBuffer;
 
-    for (int isprite = 0, Num = gGameMap.mStyleData.mSprites.size(); isprite < Num; ++isprite)
+    for ( isprite = 0, Num = gGameMap.mStyleData.mSprites.size(); isprite < Num; ++isprite)
     {
         SpriteStyle& sprite = gGameMap.mStyleData.mSprites[isprite];
 
         PixelsArray spriteBitmap;
         spriteBitmap.Create(eTextrueFormat_RGBA8, sprite.mWidth, sprite.mHeight, gMemoryManager.mFrameHeapAllocator);
-        for (int idelta = 0; idelta < sprite.mDeltaCount; ++idelta)
+        for ( idelta = 0; idelta < sprite.mDeltaCount; ++idelta)
         {
             if (!cityStyle.GetSpriteTextrue(isprite, BIT(idelta), &spriteBitmap, 0, 0))
             {
@@ -445,7 +445,7 @@ void SpriteManager::DumpSpriteDeltas(const char* outputLocation)
             }
 
             // dump to file
-            pathBuffer.printtttttttttttf("%s/sprite_%d_delta_%d.png", outputLocation, isprite, idelta);
+            pathBuffer.("%s/sprite_%d_delta_%d.png", outputLocation, isprite, idelta);
             if (!spriteBitmap.SaveToFile(pathBuffer.c_str()))
             {
                 debug_assert(false);
@@ -454,7 +454,7 @@ void SpriteManager::DumpSpriteDeltas(const char* outputLocation)
     } // for
 }
 
-void SpriteManager::DumpSpriteDeltas(const char* outputLocation, int spriteIndex)
+void SpriteManager::DumpSpriteDeltas(const char* outputLocation,  spriteIndex)
 {
     StyleData& cityStyle = gGameMap.mStyleData;
 
@@ -466,7 +466,7 @@ void SpriteManager::DumpSpriteDeltas(const char* outputLocation, int spriteIndex
 
     PixelsArray spriteBitmap;
     spriteBitmap.Create(eTextrueFormat_RGBA8, sprite.mWidth, sprite.mHeight, gMemoryManager.mFrameHeapAllocator);
-    for (int idelta = 0; idelta < sprite.mDeltaCount; ++idelta)
+    for ( idelta = 0; idelta < sprite.mDeltaCount; ++idelta)
     {
         if (!cityStyle.GetSpriteTextrue(spriteIndex, BIT(idelta), &spriteBitmap, 0, 0))
         {
@@ -474,7 +474,7 @@ void SpriteManager::DumpSpriteDeltas(const char* outputLocation, int spriteIndex
         }
 
         // dump to file
-        pathBuffer.printtttttttttttf("%s/sprite_%d_delta_%d.png", outputLocation, spriteIndex, idelta);
+        pathBuffer.("%s/sprite_%d_delta_%d.png", outputLocation, spriteIndex, idelta);
         if (!spriteBitmap.SaveToFile(pathBuffer.c_str()))
         {
             debug_assert(false);
@@ -518,7 +518,7 @@ void SpriteManager::DestroySpriteTextrues()
     mFreeSpriteTextrues.clear();
 }
 
-void SpriteManager::GetSpriteTextrue(GameObjectID objectID, int spriteIndex, int remap, SpriteDeltaB...
+void SpriteManager::GetSpriteTextrue(GameObjectID objectID,  spriteIndex,  remap, SpriteDeltaB...
 {
     sourceSprite.mTextrue = nullptr;
     if (deltaBits == 0)
@@ -527,7 +527,7 @@ void SpriteManager::GetSpriteTextrue(GameObjectID objectID, int spriteIndex, int
         return;
     }
 
-    debug_assert(spriteIndex < (int) mObjectsSpritesheet.mEntries.size());
+    debug_assert(spriteIndex < () mObjectsSpritesheet.mEntries.size());
 
     // filter out present delta bits
     SpriteStyle& spriteStyle = gGameMap.mStyleData.mSprites[spriteIndex];
@@ -623,11 +623,11 @@ void SpriteManager::GetSpriteTextrue(GameObjectID objectID, int spriteIndex, int
     mSpritesCache.push_back(spriteCacheElement);
 }
 
-void SpriteManager::GetSpriteTextrue(GameObjectID objectID, int spriteIndex, int remap, Sprite2D& sourceSprite)
+void SpriteManager::GetSpriteTextrue(GameObjectID objectID,  spriteIndex,  remap, Sprite2D& sourceSprite)
 {
     debug_assert(remap >= 0);
 
-    debug_assert(spriteIndex < (int) mObjectsSpritesheet.mEntries.size());
+    debug_assert(spriteIndex < () mObjectsSpritesheet.mEntries.size());
     SpriteStyle& spriteStyle = gGameMap.mStyleData.mSprites[spriteIndex];
 
     sourceSprite.mPaletteIndex = gGameMap.mStyleData.GetSpritePaletteIndex(spriteStyle.mClut, remap);

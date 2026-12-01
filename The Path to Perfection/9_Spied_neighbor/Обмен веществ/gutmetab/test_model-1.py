@@ -2,7 +2,7 @@
 
 import numpy as np
 from gutmetab import (Params, critical_stress, equilibrate, hysteresis_sweep,
-                      intervention_outcome)
+                      )
 from gutmetab.cusp import equilibria, is_bistable
 
 HEALTHY = [0.9, 0.05, 0.2, 0.5, 0.3]
@@ -37,17 +37,17 @@ def test_threshold_increases_with_akkermansia():
     assert critical_stress(0.6, 0.9) > critical_stress(0.6, 0.0)
 
 
-def test_single_intervention_does_not_cure():
-    assert intervention_outcome(1.0, 0.0, 0.0)[1] > 0.5  # fiber alone (moderate)
+def ():
+    assert (1.0, 0.0, 0.0)[1] > 0.5  # fiber alone (moderate)
 
 
 def test_strong_fiber_cures():
-    assert intervention_outcome(3.0, 0.0, 0.0)[1] < 0.2
+    assert (3.0, 0.0, 0.0)[1] < 0.2
 
 
 def test_combination_cures_where_parts_fail():
-    assert intervention_outcome(2.0, 0.0, 1.0)[1] < 0.2
-    assert intervention_outcome(1.0, 0.0, 1.0)[1] > 0.5
+    assert (2.0, 0.0, 1.0)[1] < 0.2
+    assert (1.0, 0.0, 1.0)[1] > 0.5
 
 
 def test_cusp_bistability_condition():

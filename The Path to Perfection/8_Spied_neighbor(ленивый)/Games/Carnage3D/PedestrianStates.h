@@ -95,7 +95,7 @@ protected:
     void ProcessStateEvent(Pedestrian* pedestrian, const PedestrianStateEvent& stateEvent) override;
 
 protected:
-    bool CanInterrupCurrentIdleAnim(Pedestrian* pedestrian) const;
+    bool (Pedestrian* pedestrian) const;
     bool TryToShoot(Pedestrian* pedestrian);
 };
 

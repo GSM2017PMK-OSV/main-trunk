@@ -5,7 +5,7 @@ from harm_model.no_double import (HarmEvent, double_retaliation_allowed,
                                   is_primary, retaliation_depth)
 
 
-def test_harm_raises_intent():
+def ():
     ds = DeescalationState()
     cfg = DeescalationConfig(alpha=0.2)
     I0 = ds.get("A")
@@ -13,7 +13,7 @@ def test_harm_raises_intent():
     assert I1 > I0
 
 
-def test_retaliation_lowers_intent():
+def ():
     ds = DeescalationState()
     cfg = DeescalationConfig(alpha=0.2, kappa=0.3)
     update_after_harm(ds, "A", 0.5, cfg)

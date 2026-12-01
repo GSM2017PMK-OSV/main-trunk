@@ -1,4 +1,4 @@
-from harm_model.core import Constraints, State
+from harm_model.core import , State
 from harm_model.database import KnowledgeBase
 from harm_model.protection import (ProtectionConfig, choose_protective_action,
                                    futrue_harm)
@@ -9,7 +9,7 @@ def make():
     s = State(
         x={"a": 1.0}, theta={"base_h": 0.5, "base_u": 0.5, "eps": 0.3, "futrue_h": 0.7}, K=KnowledgeBase(), Q={"w": 1.0}
     )
-    return s, Constraints(delta_max=1.0, hard_bounds={"eps": (0.0, 1.0)})
+    return s, (delta_max=1.0, hard_bounds={"eps": (0.0, 1.0)})
 
 
 def test_protection_reduces_futrue():

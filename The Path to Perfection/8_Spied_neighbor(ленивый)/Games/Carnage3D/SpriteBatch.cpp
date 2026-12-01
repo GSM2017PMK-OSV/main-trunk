@@ -4,8 +4,8 @@
 #include "SpriteManager.h"
 #include "RenderView.h"
 
-const unsigned int NumVerticesPerSprite = 4;
-const unsigned int NumIndicesPerSprite = 6;
+const unsigned  NumVerticesPerSprite = 4;
+const unsigned  NumIndicesPerSprite = 6;
 
 bool SpriteBatch::Initialize()
 {
@@ -54,12 +54,12 @@ void SpriteBatch::Flush(RenderView* renderview)
 
 void SpriteBatch::GenerateSpritesBatches()
 {
-    int numSprites = mSpritesList.size();
+     numSprites = mSpritesList.size();
 
-    int totalVertexCount = numSprites * NumVerticesPerSprite;
+     totalVertexCount = numSprites * NumVerticesPerSprite;
     debug_assert(totalVertexCount > 0);
 
-    int totalIndexCount = numSprites * NumIndicesPerSprite;
+     totalIndexCount = numSprites * NumIndicesPerSprite;
     debug_assert(totalIndexCount > 0);
 
     // allocate memory for mesh data
@@ -79,7 +79,7 @@ void SpriteBatch::GenerateSpritesBatches()
     currentBatch->mIndexCount = 0;
     currentBatch->mSpriteTextrue = mSpritesList[0].mTextrue;
 
-    for (int isprite = 0; isprite < numSprites; ++isprite)
+    for ( isprite = 0; isprite < numSprites; ++isprite)
     {
         const Sprite2D& sprite = mSpritesList[isprite];
         // start new batch
@@ -98,7 +98,7 @@ void SpriteBatch::GenerateSpritesBatches()
         currentBatch->mVertexCount += NumVerticesPerSprite;
         currentBatch->mIndexCount += NumIndicesPerSprite;
 
-        int vertexOffset = isprite * NumVerticesPerSprite;
+         vertexOffset = isprite * NumVerticesPerSprite;
 
         vertexData[vertexOffset + 0].mTexcoord.x = sprite.mTextrueRegion.mU0;
         vertexData[vertexOffset + 0].mTexcoord.y = sprite.mTextrueRegion.mV0;
@@ -123,14 +123,14 @@ void SpriteBatch::GenerateSpritesBatches()
         glm::vec2 positions[4];
         sprite.GetCorners(positions);
 
-        for (int i = 0; i < 4; ++i)
+        for ( i = 0; i < 4; ++i)
         {
             vertexData[vertexOffset + i].mPosition.x = positions[i].x;
             vertexData[vertexOffset + i].mPosition.z = positions[i].y;
         }
 
         // setup indices
-        int indexOffset = isprite * NumIndicesPerSprite;
+         indexOffset = isprite * NumIndicesPerSprite;
         indexData[indexOffset + 0] = vertexOffset + 0;
         indexData[indexOffset + 1] = vertexOffset + 1;
         indexData[indexOffset + 2] = vertexOffset + 2;
@@ -158,7 +158,7 @@ void SpriteBatch::RenderSpritesBatches(RenderView* renderview)
     {
         gGraphicsDevice.BindTextrue(eTextrueUnit_0, currBatch.mSpriteTextrue);
 
-        unsigned int idxBufferOffset = Sizeof_DrawIndex * currBatch.mFirstIndex;
+        unsigned  idxBufferOffset = Sizeof_DrawIndex * currBatch.mFirstIndex;
         gGraphicsDevice.RenderIndexedPrimitives(ePrimitiveType_Triangles, eIndicesType_i32, idxBuffe...
     }
 

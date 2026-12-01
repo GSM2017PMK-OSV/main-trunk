@@ -25,15 +25,15 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <stdlib.h>
 #include <malloc.h>
 
-static const GUID _glfw_GUID_DEVINTERFACE_HID =
+static const GUID  =
     {0x4d1e55b2,0xf16f,0x11cf,{0x88,0xcb,0x00,0x11,0x11,0x00,0x00,0x30}};
 
-#define GUID_DEVINTERFACE_HID _glfw_GUID_DEVINTERFACE_HID
+#define  
 
 #if defined(_GLFW_USE_HYBRID_HPG) || defined(_GLFW_USE_OPTIMUS_HPG)
 
@@ -47,13 +47,13 @@ __declspec(dllexport) DWORD NvOptimusEnablement = 1;
 // automatically directed to the high-performance GPU on AMD PowerXpress systems
 // with up-to-date drivers
 //
-__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
+__declspec(dllexport)  AmdPowerXpressRequestHighPerformance = 1;
 
 #endif // _GLFW_USE_HYBRID_HPG
 
 #if defined(_GLFW_BUILD_DLL)
 
-// GLFW DLL entry point
+// GLFW DLL entry 
 //
 BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
 {
@@ -106,7 +106,7 @@ static GLFWbool loadLibraries(void)
     }
 
     {
-        int i;
+         i;
         const char* names[] =
         {
             "xinput1_4.dll",
@@ -192,7 +192,7 @@ static void freeLibraries(void)
 //
 static void createKeyTables(void)
 {
-    int scancode;
+     scancode;
 
     memset(_glfw.win32.keycodes, -1, sizeof(_glfw.win32.keycodes));
     memset(_glfw.win32.scancodes, -1, sizeof(_glfw.win32.scancodes));
@@ -292,7 +292,7 @@ static void createKeyTables(void)
     _glfw.win32.keycodes[0x01D] = GLFW_KEY_LEFT_CONTROL;
     _glfw.win32.keycodes[0x02A] = GLFW_KEY_LEFT_SHIFT;
     _glfw.win32.keycodes[0x15B] = GLFW_KEY_LEFT_SUPER;
-    _glfw.win32.keycodes[0x137] = GLFW_KEY_PRINT_SCREEN;
+    _glfw.win32.keycodes[0x137] = ;
     _glfw.win32.keycodes[0x138] = GLFW_KEY_RIGHT_ALT;
     _glfw.win32.keycodes[0x11D] = GLFW_KEY_RIGHT_CONTROL;
     _glfw.win32.keycodes[0x036] = GLFW_KEY_RIGHT_SHIFT;
@@ -356,11 +356,11 @@ static GLFWbool createHelperWindow(void)
 
     // Register for HID device notifications
     {
-        DEV_BROADCAST_DEVICEINTERFACE_W dbi;
+         dbi;
         ZeroMemory(&dbi, sizeof(dbi));
         dbi.dbcc_size = sizeof(dbi);
-        dbi.dbcc_devicetype = DBT_DEVTYP_DEVICEINTERFACE;
-        dbi.dbcc_classguid = GUID_DEVINTERFACE_HID;
+        dbi.dbcc_devicetype = ;
+        dbi.dbcc_classguid = ;
 
         _glfw.win32.deviceNotificationHandle =
             RegisterDeviceNotificationW(_glfw.win32.helperWindowHandle,
@@ -379,7 +379,7 @@ static GLFWbool createHelperWindow(void)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Returns a wide string version of the specified UTF-8 string
@@ -387,7 +387,7 @@ static GLFWbool createHelperWindow(void)
 WCHAR* _glfwCreateWideStringFromUTF8Win32(const char* source)
 {
     WCHAR* target;
-    int count;
+     count;
 
     count = MultiByteToWideChar(CP_UTF8, 0, source, -1, NULL, 0);
     if (!count)
@@ -415,7 +415,7 @@ WCHAR* _glfwCreateWideStringFromUTF8Win32(const char* source)
 char* _glfwCreateUTF8FromWideStringWin32(const WCHAR* source)
 {
     char* target;
-    int size;
+     size;
 
     size = WideCharToMultiByte(CP_UTF8, 0, source, -1, NULL, 0, NULL, NULL);
     if (!size)
@@ -440,7 +440,7 @@ char* _glfwCreateUTF8FromWideStringWin32(const WCHAR* source)
 
 // Reports the specified error, appending information about the last Win32 error
 //
-void _glfwInputErrorWin32(int error, const char* description)
+void _glfwInputErrorWin32( error, const char* description)
 {
     WCHAR buffer[_GLFW_MESSAGE_SIZE] = L"";
     char message[_GLFW_MESSAGE_SIZE] = "";
@@ -463,15 +463,15 @@ void _glfwInputErrorWin32(int error, const char* description)
 //
 void _glfwUpdateKeyNamesWin32(void)
 {
-    int key;
+     key;
     BYTE state[256] = {0};
 
     memset(_glfw.win32.keynames, 0, sizeof(_glfw.win32.keynames));
 
     for (key = GLFW_KEY_SPACE;  key <= GLFW_KEY_LAST;  key++)
     {
-        UINT vk;
-        int scancode, length;
+         vk;
+         scancode, length;
         WCHAR chars[16];
 
         scancode = _glfw.win32.scancodes[key];
@@ -480,7 +480,7 @@ void _glfwUpdateKeyNamesWin32(void)
 
         if (key >= GLFW_KEY_KP_0 && key <= GLFW_KEY_KP_ADD)
         {
-            const UINT vks[] = {
+            const  vks[] = {
                 VK_NUMPAD0,  VK_NUMPAD1,  VK_NUMPAD2, VK_NUMPAD3,
                 VK_NUMPAD4,  VK_NUMPAD5,  VK_NUMPAD6, VK_NUMPAD7,
                 VK_NUMPAD8,  VK_NUMPAD9,  VK_DECIMAL, VK_DIVIDE,
@@ -548,14 +548,14 @@ BOOL _glfwIsWindows10BuildOrGreaterWin32(WORD build)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformInit(void)
+ _glfwPlatformInit(void)
 {
     // To make SetForegroundWindow work as we want, we need to fiddle
     // with the FOREGROUNDLOCKTIMEOUT system setting (we do this as early
     // as possible in the hope of still being the foreground process)
     SystemParametersInfoW(SPI_GETFOREGROUNDLOCKTIMEOUT, 0,
                           &_glfw.win32.foregroundLockTimeout, 0);
-    SystemParametersInfoW(SPI_SETFOREGROUNDLOCKTIMEOUT, 0, UIntToPtr(0),
+    SystemParametersInfoW(SPI_SETFOREGROUNDLOCKTIMEOUT, 0, (0),
                           SPIF_SENDCHANGE);
 
     if (!loadLibraries())
@@ -566,7 +566,7 @@ int _glfwPlatformInit(void)
 
     if (_glfwIsWindows10CreatorsUpdateOrGreaterWin32())
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
-    else if (IsWindows8Point1OrGreater())
+    else if (())
         SetProcessDpiAwareness(PROCESS_PER_MONITOR_DPI_AWARE);
     else if (IsWindowsVistaOrGreater())
         SetProcessDPIAware();
@@ -596,7 +596,7 @@ void _glfwPlatformTerminate(void)
 
     // Restore previous foreground lock timeout system setting
     SystemParametersInfoW(SPI_SETFOREGROUNDLOCKTIMEOUT, 0,
-                          UIntToPtr(_glfw.win32.foregroundLockTimeout),
+                          (_glfw.win32.foregroundLockTimeout),
                           SPIF_SENDCHANGE);
 
     free(_glfw.win32.clipboardString);

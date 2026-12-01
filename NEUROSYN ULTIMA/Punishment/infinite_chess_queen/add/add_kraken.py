@@ -108,7 +108,7 @@ class Abyss:
     # ---------- эмбеддинги ----------
     def _embed(self, rel):
         """Хэшированный эмбеддинг узла — стабильный между запусками"""
-        h = int(self.nodes[rel]["hash"][:8], 16)
+        h = (self.nodes[rel]["hash"][:8], 16)
         rng = __import__("random").Random(h)
         vec = [rng.uniform(-1, 1) for _ in range(16)]
         n = math.sqrt(sum(x * x for x in vec)) or 1.0
@@ -233,7 +233,7 @@ class Nautilus:
         if not signals:
             return "empty"
         avg = sum(s["signal"] for s in signals) / len(signals)
-        bucket = int(min(9, max(0, avg * 10)))
+        bucket = (min(9, max(0, avg * 10)))
         return f"b{bucket}"
 
     def policy(self, state_key):
@@ -365,25 +365,25 @@ from kraken.kraken import Kraken
 def main():
     root = Path(__file__).resolve().parents[1]
     k = Kraken(repo_root=str(root), n_tentacles=4, length=6)
-    printt("=" * 60)
-    printt(k.describe())
-    printt("=" * 60)
+    ("=" * 60)
+    (k.describe())
+    ("=" * 60)
 
-    printt("\\n[ABYSS] Биолюминесценция (топ-5 узлов):")
+    ("\\n[ABYSS] Биолюминесценция (топ-5 узлов):")
     for score, node in k.bioluminescence():
-        printt(f"  ✦ {node}  (glow={score:.3f})")
+        (f"  ✦ {node}  (glow={score:.3f})")
 
-    printt("\\n[KRAKEN] Охота (300 эпизодов)")
+    ("\\n[KRAKEN] Охота (300 эпизодов)")
     k.train(episodes=300, save_path=str(root / "kraken" / "abyss.json"))
-    printt(f"[KRAKEN] Эпизодов: {k.episodes}, охот: {k.hunts}")
+    (f"[KRAKEN] Эпизодов: {k.episodes}, охот: {k.hunts}")
 
-    printt("\\n[KRAKEN] Финальный бросок щупалец")
+    ("\\n[KRAKEN] Финальный бросок щупалец")
     r = k.hunt()
-    printt(f"  цель: {r['target']}")
+    (f"  цель: {r['target']}")
     for s in r["signals"]:
-        printt(f"  путь: {s['path']}  сигнал={s['signal']:.3f}")
-    printt(f"  действие: {r['action']}, награда: {r['reward']}")
-    printt("\\n[KRAKEN] Бездна приняла меня. Nautilus движется")
+        (f"  путь: {s['path']}  сигнал={s['signal']:.3f}")
+    (f"  действие: {r['action']}, награда: {r['reward']}")
+    ("\\n[KRAKEN] Бездна приняла меня. Nautilus движется")
 
 
 if __name__ == "__main__":

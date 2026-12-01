@@ -54,12 +54,12 @@ def calculate_theta(current):
 def calculate_z_impedance(t_array):
     """
     Численное интегрирование Z-импеданса методом трапеций.
-    Z = Lambda * Integral( (H / I) * e^(-lambda*tau) * e^(i*theta) dtau )
+    Z = Lambda * ( (H / I) * e^(-lambda*tau) * e^(i*theta) dtau )
     """
     z_real = [0.0]
     z_imag = [0.0]
-    integral_real = 0.0
-    integral_imag = 0.0
+     = 0.0
+     = 0.0
 
     def f_real(tau):
         I = max(abs(calculate_current(tau)), 1e-6)
@@ -76,11 +76,11 @@ def calculate_z_impedance(t_array):
         t_cur = t_array[i]
         d_t = t_cur - t_prev
 
-        integral_real += (f_real(t_cur) + f_real(t_prev)) * d_t / 2
-        integral_imag += (f_imag(t_cur) + f_imag(t_prev)) * d_t / 2
+         += (f_real(t_cur) + f_real(t_prev)) * d_t / 2
+         += (f_imag(t_cur) + f_imag(t_prev)) * d_t / 2
 
-        z_real.append(LAMBDA * integral_real)
-        z_imag.append(LAMBDA * integral_imag)
+        z_real.append(LAMBDA * )
+        z_imag.append(LAMBDA * )
 
     return np.array(z_real), np.array(z_imag)
 
@@ -88,7 +88,7 @@ def calculate_z_impedance(t_array):
 # ==========================================
 # 3. РАСЧЁТ
 # ==========================================
-printtttttttttt("[МОДЕЛЬ] Расчёт параметров")
+("[МОДЕЛЬ] Расчёт параметров")
 t = np.arange(0, T_END, DT)
 currents = calculate_current(t)
 charges = calculate_charge(t)
@@ -96,14 +96,14 @@ z_real, z_imag = calculate_z_impedance(t)
 z_mag = np.sqrt(z_real**2 + z_imag**2)
 theta_array = np.array([calculate_theta(i) for i in currents])
 
-printtttttttttt(f"[МОДЕЛЬ] Средний |Z|: {np.mean(z_mag):.2f}")
-printtttttttttt(f"[МОДЕЛЬ] Максимум |Z|: {np.max(z_mag):.2f}")
-printtttttttttt(f"[МОДЕЛЬ] Финальный угол SVO: {theta_array[-1]:.4f} рад")
+(f"[МОДЕЛЬ] Средний |Z|: {np.mean(z_mag):.2f}")
+(f"[МОДЕЛЬ] Максимум |Z|: {np.max(z_mag):.2f}")
+(f"[МОДЕЛЬ] Финальный угол SVO: {theta_array[-1]:.4f} рад")
 
 # ==========================================
 # 4. ВИЗУАЛИЗАЦИЯ
 # ==========================================
-printtttttttttt("[МОДЕЛЬ] Построение графиков")
+("[МОДЕЛЬ] Построение графиков")
 
 # --- График 1: Физика ---
 fig1, ax1 = plt.subplots(figsize=(10, 5))

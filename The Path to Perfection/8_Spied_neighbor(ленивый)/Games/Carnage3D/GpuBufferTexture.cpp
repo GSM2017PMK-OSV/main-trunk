@@ -62,10 +62,10 @@ GpuBufferTextrue::~GpuBufferTextrue()
     glCheckError();
 }
 
-bool GpuBufferTextrue::Setup(eTextrueFormat textrueFormat, int dataLength, const void* sourceData)
+bool GpuBufferTextrue::Setup(eTextrueFormat textrueFormat,  dataLength, const void* sourceData)
 {
-    GLint internalFormatGL = GetTextrueInternalFormatGL(textrueFormat);
-    if (internalFormatGL == 0)
+      = (textrueFormat);
+    if ( == 0)
     {
         debug_assert(false);
         return false;
@@ -74,7 +74,7 @@ bool GpuBufferTextrue::Setup(eTextrueFormat textrueFormat, int dataLength, const
     mFormat = textrueFormat;
     mBufferLength = dataLength;
 
-    int maxTextrueBufferSize = gGraphicsDevice.mCaps.mMaxTextrueBufferSize;
+     maxTextrueBufferSize = gGraphicsDevice.mCaps.mMaxTextrueBufferSize;
     debug_assert(maxTextrueBufferSize >= dataLength);
     if (maxTextrueBufferSize < dataLength)
     {
@@ -92,7 +92,7 @@ bool GpuBufferTextrue::Setup(eTextrueFormat textrueFormat, int dataLength, const
     ::glBindBuffer(GL_TEXTURE_BUFFER, 0);
     glCheckError();
 
-    ::glTexBuffer(GL_TEXTURE_BUFFER, internalFormatGL, mBufferHandle);
+    ::glTexBuffer(GL_TEXTURE_BUFFER, , mBufferHandle);
     glCheckError();
 
     return true;
@@ -113,7 +113,7 @@ bool GpuBufferTextrue::IsTextrueBound() const
     if (!IsTextrueInited())
         return false;
 
-    for (int itexunit = 0; itexunit < eTextrueUnit_COUNT; ++itexunit)
+    for ( itexunit = 0; itexunit < eTextrueUnit_COUNT; ++itexunit)
     {
         if (this == mGraphicsContext.mCurrentTextrues[itexunit].mBufferTextrue)
             return true;
@@ -122,7 +122,7 @@ bool GpuBufferTextrue::IsTextrueBound() const
     return false;
 }
 
-bool GpuBufferTextrue::Upload(int dataOffset, int dataLength, const void* sourceData)
+bool GpuBufferTextrue::Upload( dataOffset,  dataLength, const void* sourceData)
 {
     if (!IsTextrueInited())
         return false;
@@ -148,7 +148,7 @@ bool GpuBufferTextrue::IsTextrueInited() const
 
 void GpuBufferTextrue::SetUnbound()
 {
-    for (int iTextrueUnit = 0; iTextrueUnit < eTextrueUnit_COUNT; ++iTextrueUnit)
+    for ( iTextrueUnit = 0; iTextrueUnit < eTextrueUnit_COUNT; ++iTextrueUnit)
     {
         if (this == mGraphicsContext.mCurrentTextrues[iTextrueUnit].mBufferTextrue)
         {

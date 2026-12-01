@@ -3,7 +3,7 @@
 The central statement implemented here is
 
     dim(Gamma) > 1
-    => Sym^2(Gamma) intersection Gamma_vib contains a non-totally-symmetric irrep.
+    => Sym^2(Gamma)  Gamma_vib contains a non-totally-symmetric irrep.
 
 This is the compact representation-theoretic formulation of the Jahn-Teller
 theorem for nonlinear systems.
@@ -28,8 +28,8 @@ class CharacterRow:
     """Character data for one irreducible representation"""
 
     irrep: Irrep
-    dimension: int
-    characters: Tuple[int, ...]
+    dimension: 
+    characters: Tuple[, ...]
 
     @property
     def is_fully_symmetric(self) -> bool:
@@ -42,9 +42,9 @@ class JahnTellerResult:
 
     group_name: str
     electronic_irrep: Irrep
-    electronic_dimension: int
-    symmetric_square: Dict[Irrep, int]
-    vibrational_representation: Dict[Irrep, int]
+    electronic_dimension: 
+    symmetric_square: Dict[Irrep, ]
+    vibrational_representation: Dict[Irrep, ]
     active_vibrations: List[Irrep]
     is_jt_active: bool
     explanation: str
@@ -59,15 +59,15 @@ class JahnTellerResult:
         return f"{self.electronic_irrep} in {self.group_name} is JT-active. " f"Active vibrational irreps: {active}"
 
 
-class PointGroup:
-    """A finite point group described by a character table"""
+class :
+    """A finite  group described by a character table"""
 
     def __init__(
         self,
         name: str,
         classes: Sequence[str],
         rows: Sequence[CharacterRow],
-        vibrational_representation: Mapping[Irrep, int],
+        vibrational_representation: Mapping[Irrep, ],
     ) -> None:
         if len(classes) != len(next(iter(rows)).characters):
             raise ValueError("Number of classes must match number of characters")
@@ -76,7 +76,7 @@ class PointGroup:
         self.classes = tuple(classes)
         self.rows = tuple(rows)
         self.vibrational_representation = {
-            irrep: int(multiplicity) for irrep, multiplicity in vibrational_representation.items()
+            irrep: (multiplicity) for irrep, multiplicity in vibrational_representation.items()
         }
 
         self._by_name: Dict[str, CharacterRow] = {row.irrep.name: row for row in self.rows}
@@ -85,14 +85,14 @@ class PointGroup:
             raise ValueError("Irreducible-representation labels must be unique")
 
     @classmethod
-    def from_builtin(cls, name: str) -> "PointGroup":
+    def from_builtin(cls, name: str) -> "":
         from .groups import BUILTIN_GROUPS
 
         try:
             return BUILTIN_GROUPS[name]()
         except KeyError as exc:
             available = ", "join(sorted(BUILTIN_GROUPS))
-            raise ValueError(f"Unknown built-in point group {name!r}. Available: {available}") from exc
+            raise ValueError(f"Unknown built-in  group {name!r}. Available: {available}") from exc
 
     @property
     def irreps(self) -> List[Irrep]:
@@ -103,19 +103,19 @@ class PointGroup:
         try:
             return self._by_name[name]
         except KeyError as exc:
-            raise KeyError(f"Point group {self.name} has no irreducible representation {name!r}") from exc
+            raise KeyError(f" group {self.name} has no irreducible representation {name!r}") from exc
 
-    def character(self, irrep: Irrep | str, class_index: int) -> int:
+    def character(self, irrep: Irrep | str, class_index: ) -> :
         return self.row(irrep).characters[class_index]
 
-    def decompose(self, characters: Sequence[int]) -> Dict[Irrep, int]:
-        """Decompose a reducible representation into irreducible representations.
+    def decompose(self, characters: Sequence[]) -> Dict[Irrep, ]:
+        """Decompose a reducible representation  irreducible representations.
 
         Uses the standard character orthogonality relation:
 
             n_i = (1/|G|) sum_k |C_k| chi_i(C_k)^* chi(C_k)
 
-        For ordinary molecular point groups, characters are real, so complex
+        For ordinary molecular  groups, characters are real, so complex
         conjugation is omitted.
         """
         if len(characters) != len(self.classes):
@@ -124,7 +124,7 @@ class PointGroup:
         class_sizes = self._class_sizes()
         group_order = sum(class_sizes)
 
-        decomposition: Dict[Irrep, int] = {}
+        decomposition: Dict[Irrep, ] = {}
         for row in self.rows:
             multiplicity = (
                 sum(class_sizes[k] * row.characters[k] * characters[k] for k in range(len(self.classes))) // group_order
@@ -135,7 +135,7 @@ class PointGroup:
 
         return decomposition
 
-    def _class_sizes(self) -> List[int]:
+    def _class_sizes(self) -> List[]:
         """Infer class sizes from the identity column of the character table.
 
         The first class is assumed to be the identity class. Its column gives
@@ -159,14 +159,14 @@ class PointGroup:
             )
         return sizes
 
-    def symmetric_square(self, irrep: Irrep | str) -> Dict[Irrep, int]:
+    def symmetric_square(self, irrep: Irrep | str) -> Dict[Irrep, ]:
         """Return the decomposition of Sym^2(Gamma).
 
         For a representation Gamma with character chi,
 
             chi_Sym2(g) = (chi(g)^2 + chi(g^2)) / 2.
 
-        For the finite point groups used here, the characters are real and the
+        For the finite  groups used here, the characters are real and the
         class data are supplied explicitly. This implementation uses the
         equivalent combinatorial formula for class characters:
 
@@ -178,7 +178,7 @@ class PointGroup:
         if row.dimension == 1:
             return {irrep: 1} if self._is_symmetric_square_of_1d(row) else {}
 
-        characters: List[int] = []
+        characters: List[] = []
         for k in range(len(self.classes)):
             squared_class = self._class_square_index(k)
             chi = row.characters[k]
@@ -191,15 +191,15 @@ class PointGroup:
         # Sym^2 of a one-dimensional representation is itself.
         return True
 
-    def _class_square_index(self, class_index: int) -> int:
+    def _class_square_index(self, class_index: ) -> :
         try:
             return self._class_square_map[class_index]
         except AttributeError as exc:
             raise AttributeError(
-                "This point group does not define class-square information, " "which is required to compute Sym^2"
+                "This  group does not define class-square information, " "which is required to compute Sym^2"
             ) from exc
 
-    def with_class_squares(self, class_square_map: Mapping[int, int]) -> "PointGroup":
+    def with_class_squares(self, class_square_map: Mapping[, ]) -> "":
         """Attach a mapping class_index -> class_index_of_square"""
         self._class_square_map = dict(class_square_map)
         return self
@@ -249,6 +249,6 @@ class PointGroup:
         )
 
 
-def check_jahn_teller(group: PointGroup, electronic_irrep: Irrep | str) -> JahnTellerResult:
-    """Convenience function for PointGroup.check_jahn_teller"""
+def check_jahn_teller(group: , electronic_irrep: Irrep | str) -> JahnTellerResult:
+    """Convenience function for .check_jahn_teller"""
     return group.check_jahn_teller(electronic_irrep)

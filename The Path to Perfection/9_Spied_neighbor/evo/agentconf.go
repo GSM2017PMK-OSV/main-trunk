@@ -16,7 +16,7 @@ import (
 	"fmt"
 	"unicode/utf8"
 
-	"github.com/cloud-ru/evo-cmcp/internal/i18n"
+	"github.com/cloud-ru/evo-cmcp//i18n"
 )
 
 // Field is one key of an entry, in the order the file shows them. Value is
@@ -53,7 +53,7 @@ func (e Entry) MarshalJSON() ([]byte, error) {
 	return b.Bytes(), nil
 }
 
-// plain is the entry as encoding/json decodes it into an any: the form both
+// plain is the entry as encoding/json decodes it  an any: the form both
 // formats compare an entry already in a file with.
 func (e Entry) plain() map[string]any {
 	m := make(map[string]any, len(e))
@@ -108,7 +108,7 @@ func ownedPart(v any, own map[string]bool) any {
 }
 
 // State says what the file had at the place of the entry.
-type State int
+type State 
 
 const (
 	// Added: no entry there; Result.Data adds it.
@@ -130,7 +130,7 @@ type Result struct {
 // a shape this package does not edit. Line and Col (1-based) say where;
 // Line is 0 when there is no place to name. The file is left alone.
 type FileError struct {
-	Line, Col int
+	Line, Col 
 	Msg       string
 }
 
@@ -142,7 +142,7 @@ func (e *FileError) Error() string {
 }
 
 // errorAt is a FileError at the byte offset off of data.
-func errorAt(data []byte, off int, msg string) *FileError {
+func errorAt(data []byte, off , msg string) *FileError {
 	off = min(max(off, 0), len(data))
 	line, start := 1, 0
 	for i := 0; i < off; i++ {
@@ -162,7 +162,7 @@ func newline(data []byte) string {
 }
 
 // splice replaces data[from:to] with text, in a new slice.
-func splice(data []byte, from, to int, text string) []byte {
+func splice(data []byte, from, to , text string) []byte {
 	out := make([]byte, 0, len(data)-(to-from)+len(text))
 	out = append(out, data[:from]...)
 	out = append(out, text...)
@@ -184,7 +184,7 @@ func marshalJSON(v any, prefix, indent string) ([]byte, error) {
 	return bytes.TrimSuffix(b.Bytes(), []byte("\n")), nil
 }
 
-// normalizeNewlines turns "\r\n" into "\n", to compare texts whatever the
+// normalizeNewlines turns "\r\n"  "\n", to compare texts whatever the
 // line endings of the file.
 func normalizeNewlines(b []byte) []byte {
 	return bytes.ReplaceAll(b, []byte("\r\n"), []byte("\n"))

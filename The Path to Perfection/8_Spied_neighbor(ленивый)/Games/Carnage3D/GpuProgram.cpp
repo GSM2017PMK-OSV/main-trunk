@@ -6,12 +6,12 @@
 static const char* gGLSL_version_string = "#version 330 core\n";
 static const char* gGLSL_vertex_shader_string = "#define VERTEX_SHADER\n";
 static const char* gGLSL_fragment_shader_string = "#define FRAGMENT_SHADER\n";
-const int MaxShaderInfoLength = 2048;
+const  MaxShaderInfoLength = 2048;
 static char ShaderMessageBuffer[MaxShaderInfoLength + 1];
 
 //////////////////////////////////////////////////////////////////////////
 
-// Internal helper class
+//  helper class
 struct GpuShader
 {
 public:
@@ -28,10 +28,10 @@ public:
         glCheckError();
     }
     // compile shader
-    bool Compile(const char** szSource, int numStrings)
+    bool Compile(const char** szSource,  numStrings)
     {
-        GLint resultGL;
-        GLint length;
+         resultGL;
+         length;
 
         ::glShaderSource(mHandle, numStrings, szSource, nullptr);
         glCheckError();
@@ -56,7 +56,7 @@ public:
     };
 public:
     GLenum mTarget;
-    GLuint mHandle;
+     mHandle;
 };
 
 //////////////////////////////////////////////////////////////////////////
@@ -111,7 +111,7 @@ void GpuProgram::SetUniform(eRenderUniform constant, float param0, float param1,
     SetCustomUniform(mConstants[constant], param0, param1, param2);
 }
 
-void GpuProgram::SetUniform(eRenderUniform constant, int param0)
+void GpuProgram::SetUniform(eRenderUniform constant,  param0)
 {
     debug_assert(constant < eRenderUniform_COUNT);
     SetCustomUniform(mConstants[constant], param0);
@@ -168,7 +168,7 @@ void GpuProgram::SetCustomUniform(GpuVariableLocation constantLocation, float pa
     glCheckError();
 }
 
-void GpuProgram::SetCustomUniform(GpuVariableLocation constantLocation, int param0)
+void GpuProgram::SetCustomUniform(GpuVariableLocation constantLocation,  param0)
 {
     debug_assert(constantLocation != GpuVariableNULL);
     ::glProgramUniform1i(mResourceHandle, constantLocation, param0);
@@ -222,7 +222,7 @@ bool GpuProgram::CompileSourceCode(const char* shaderSource)
     if (IsProgramCompiled())
     {
         // create temporary program
-        GLuint programHandleGL = 0;
+         programHandleGL = 0;
         programHandleGL = ::glCreateProgram();
         glCheckError();
 
@@ -257,7 +257,7 @@ bool GpuProgram::CompileSourceCode(const char* shaderSource)
     for (GpuVariableLocation& location: mSamplers) { location = GpuVariableNULL; }
 
     // query attributes
-    for (int iattribute = 0; iattribute < eVertexAttribute_COUNT; ++iattribute)
+    for ( iattribute = 0; iattribute < eVertexAttribute_COUNT; ++iattribute)
     {
         eVertexAttribute vertexAttribute = (eVertexAttribute) iattribute;
         mAttributes[iattribute] = ::glGetAttribLocation(mResourceHandle, cxx::enum_to_string(vertexAttribute));
@@ -269,16 +269,16 @@ bool GpuProgram::CompileSourceCode(const char* shaderSource)
     }
 
     // query standard constants
-    for (int iconst = 0; iconst < eRenderUniform_COUNT; ++iconst)
+    for ( iconst = 0; iconst < eRenderUniform_COUNT; ++iconst)
     {
         mConstants[iconst] = ::glGetUniformLocation(mResourceHandle, cxx::enum_to_string((eRenderUniform) iconst));
         glCheckError();
     }
 
     // query samplers
-    for (int isampler = 0; isampler < eTextrueUnit_COUNT; ++isampler)
+    for ( isampler = 0; isampler < eTextrueUnit_COUNT; ++isampler)
     {
-        GLint ilocation = ::glGetUniformLocation(mResourceHandle, cxx::enum_to_string((eTextrueUnit) isampler));
+         ilocation = ::glGetUniformLocation(mResourceHandle, cxx::enum_to_string((eTextrueUnit) isampler));
         glCheckError();
         if (ilocation != GpuVariableNULL)
         {
@@ -313,8 +313,8 @@ bool GpuProgram::CompileSourceCode(GpuProgramHandle targetHandle, const char* pr
     }
 
     // linking program
-    GLint length;
-    GLint linkResultGL;
+     length;
+     linkResultGL;
     
     ::glAttachShader(targetHandle, vertexShader.mHandle);
     glCheckError();

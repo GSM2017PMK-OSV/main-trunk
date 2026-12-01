@@ -140,7 +140,7 @@ impl_enum_strings(eTextrueFormat)
 
 impl_enum_strings(ePrimitiveType)
 {
-    {ePrimitiveType_Points, "points"},
+    {, ""},
     {ePrimitiveType_Lines, "lines"},
     {ePrimitiveType_LineLoop, "line_loop"},
     {ePrimitiveType_Triangles, "triangles"},

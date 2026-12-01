@@ -1,8 +1,8 @@
 #pragma once
 
-// combine rgba bytes into single unsigned int value
-#define MAKE_RGBA(r,g,b,a) (((unsigned int)(r)) | (((unsigned int)(g)) << 8) | (((unsigned int)(b)) ...
-#define MAKE_RGB_SET_ALPHA(rgb, a) ((((unsigned int)(rgb) & 0x00FFFFFFU)) | (((unsigned int)(a)) << 24))
+// combine rgba bytes  single unsigned  value
+#define MAKE_RGBA(r,g,b,a) (((unsigned )(r)) | (((unsigned )(g)) << 8) | (((unsigned )(b)) ...
+#define MAKE_RGB_SET_ALPHA(rgb, a) ((((unsigned )(rgb) & 0x00FFFFFFU)) | (((unsigned )(a)) << 24))
 
 // predefined rgba colors
 
@@ -23,7 +23,7 @@ struct Color32
 {
 public:
     Color32() = default;
-    Color32(unsigned int rgba): mRGBA(rgba) {}
+    Color32(unsigned  rgba): mRGBA(rgba) {}
     Color32(unsigned char cr, unsigned char cg, unsigned char cb, unsigned char ca)
         : mR(cr)
         , mG(cg)
@@ -65,15 +65,15 @@ public:
             unsigned char mB;
             unsigned char mA;
         };
-        unsigned int mRGBA;
+        unsigned  mRGBA;
     };
 };
 
 inline bool operator == (const Color32& LHS, const Color32& RHS) { return LHS.mRGBA == RHS.mRGBA; }
 inline bool operator != (const Color32& LHS, const Color32& RHS) { return LHS.mRGBA != RHS.mRGBA; }
 
-// defines point in 2d space
-using Point2D = glm::ivec2;
+// defines  in 2d space
+using  = glm::ivec2;
 
 // defines size in 2d space
 using Size2D = glm::ivec2;
@@ -83,7 +83,7 @@ struct Rect2D
 {
 public:
     Rect2D() = default;
-    Rect2D(int posx, int posy, int sizex, int sizey)
+    Rect2D( posx,  posy,  sizex,  sizey)
         : x(posx)
         , y(posy)
         , w(sizex)
@@ -96,8 +96,8 @@ public:
         w = 0; h = 0;
     }
 public:
-    int x, y;
-    int w, h;
+     x, y;
+     w, h;
 };
 
 inline bool operator == (const Rect2D& theL, const Rect2D& theR)
@@ -167,14 +167,14 @@ public:
     // @param fillColor: Fill color
     inline void FillWithColor(Color32 fillColor)
     {
-        for (int icolor = 0; icolor < CountOf(mColors); ++icolor)
+        for ( icolor = 0; icolor < CountOf(mColors); ++icolor)
         {
             mColors[icolor] = fillColor;
         }
     }
     inline void FillWithFadeOut()
     {
-        for (int icolor = 0; icolor < CountOf(mColors); ++icolor)
+        for ( icolor = 0; icolor < CountOf(mColors); ++icolor)
         {
             mColors[icolor].mR = mColors[icolor].mG = mColors[icolor].mB = (255 - icolor);
             mColors[icolor].mA = 255;
@@ -182,7 +182,7 @@ public:
     }
     inline void FillWithFadeIn()
     {
-        for (int icolor = 0; icolor < CountOf(mColors); ++icolor)
+        for ( icolor = 0; icolor < CountOf(mColors); ++icolor)
         {
             mColors[icolor].mR = mColors[icolor].mG = mColors[icolor].mB = (icolor);
             mColors[icolor].mA = 255;
@@ -192,7 +192,7 @@ public:
     Color32 mColors[256];
 };
 
-// defines time interval in milliseconds
+// defines time  in milliseconds
 struct Timespan
 {
 public:
@@ -218,25 +218,25 @@ public:
 	static const long long MillisecondsPerDay = 86400000LL;
 
     // convert time to timespan
-    // @param intime: Input amount of time specified in days/hours/minutes/seconds
-    static Timespan FromDays(float intime)
+    // @param : Input amount of time specified in days/hours/minutes/seconds
+    static Timespan FromDays(float )
     {
-        return (long long)(intime * MillisecondsPerDay);
+        return (long long)( * MillisecondsPerDay);
     }
 
-    static Timespan FromHours(float intime)
+    static Timespan FromHours(float )
     {
-        return (long long)(intime * MillisecondsPerHour);
+        return (long long)( * MillisecondsPerHour);
     }
 
-    static Timespan FromMinutes(float intime)
+    static Timespan FromMinutes(float )
     {
-        return (long long)(intime * MillisecondsPerMinute);
+        return (long long)( * MillisecondsPerMinute);
     }
 
-    static Timespan FromSeconds(float intime)
+    static Timespan FromSeconds(float )
     {
-        return (long long)(intime * MillisecondsPerSecond);
+        return (long long)( * MillisecondsPerSecond);
     }
 
     // convert timespan to specific time values

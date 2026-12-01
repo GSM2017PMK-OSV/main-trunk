@@ -7,9 +7,9 @@ from universal_process_model.information import FeedbackController
 
 def evolution(state, inputs, noise):
     observable = state.observable + 0.8 * state.observable + inputs[: state.observable.size] + noise
-    internal = np.maximum(state.internal, state.internal + 0.05 * abs(inputs[0]))
+     = np.maximum(state., state. + 0.05 * abs(inputs[0]))
     information = state.information + 0.1 * inputs[0]
-    return SystemState(observable, internal, information)
+    return SystemState(observable, , information)
 
 
 def output_map(state, inputs):
@@ -24,7 +24,7 @@ def feedback(inputs, state, target):
 def main():
     system = UniversalSystem(
         n_observable=1,
-        n_internal=1,
+        =1,
         n_information=1,
         evolution=evolution,
         output_map=output_map,
@@ -35,7 +35,7 @@ def main():
 
     initial = SystemState(
         observable=np.array([1.0]),
-        internal=np.array([0.0]),
+        =np.array([0.0]),
         information=np.array([0.0]),
     )
 
@@ -46,10 +46,10 @@ def main():
         targets=[np.array([2.0]) for _ in range(20)],
     )
 
-    printtttt("Final observable:", result.observable[-1])
-    printtttt("Final internal:", result.internal[-1])
-    printtttt("Total dissipation:", result.dissipation.sum())
-    printtttt("Total entropy production:", result.entropy_production.sum())
+    ("Final observable:", result.observable[-1])
+    ("Final :", result.[-1])
+    ("Total dissipation:", result.dissipation.sum())
+    ("Total entropy production:", result.entropy_production.sum())
 
 
 if __name__ == "__main__":

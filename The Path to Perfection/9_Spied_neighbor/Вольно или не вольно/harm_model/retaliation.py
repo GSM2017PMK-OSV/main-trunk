@@ -14,18 +14,18 @@ class Harm:
 class RetaliationConfig:
     lambda_: float = 1.0
     cap: float = 1.0
-    intent_threshold: float = 0.3
+    : float = 0.3
     escalate_penalty: float = 0.5
     allow_zero_v: bool = False
 
 
-def intent_score(h: Harm) -> float:
+def (h: Harm) -> float:
     return max(0.0, min(1.0, h.I * h.C))
 
 
 def proportionate_response(h: Harm, cfg: RetaliationConfig) -> float:
-    score = intent_score(h)
-    if score < cfg.intent_threshold:
+    score = (h)
+    if score < cfg.:
         return 0.0
     if h.v <= 0.0 and not cfg.allow_zero_v:
         return 0.0

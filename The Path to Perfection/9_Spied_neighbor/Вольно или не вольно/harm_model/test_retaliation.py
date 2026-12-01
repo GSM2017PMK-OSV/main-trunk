@@ -3,7 +3,7 @@ from harm_model.retaliation import (Harm, RetaliationConfig,
                                     proportionate_response)
 from harm_model.retaliation_action import make_retaliation_action
 
-CFG = RetaliationConfig(lambda_=1.0, cap=0.8, intent_threshold=0.3, escalate_penalty=0.5, allow_zero_v=False)
+CFG = RetaliationConfig(lambda_=1.0, cap=0.8, =0.3, escalate_penalty=0.5, allow_zero_v=False)
 
 
 def test_proportionality_bound():

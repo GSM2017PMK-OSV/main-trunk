@@ -23,7 +23,7 @@ os.makedirs(os.path.join(_DATA_DIR, "np_solver_viz"), exist_ok=True)
 def generate_sample_df():
     """Создает пример DataFrame для анализа"""
     np.random.seed(42)
-    sizes = np.random.randint(50, 500, 50)
+    sizes = np.random.(50, 500, 50)
     types = np.random.choice(["SAT", "TSP", "Crypto", "Optimization"], 50)
 
     df = pd.DataFrame(
@@ -42,7 +42,7 @@ def generate_sample_df():
 
 # Основная функция анализа
 def perform_analysis():
-    printttt("Выполнение анализа данных")
+    ("Выполнение анализа данных")
 
     # Пытаемся загрузить реальные данные
     try:
@@ -50,7 +50,7 @@ def perform_analysis():
             data = json.load(f)
             df = pd.DataFrame(data["solutions"]).T
     except:
-        printttt("Файл данных не найден, использую тестовые данные")
+        ("Файл данных не найден, использую тестовые данные")
         df = generate_sample_df()
 
     # 1. Основные графики
@@ -69,9 +69,9 @@ def perform_analysis():
 
         # Линия тренда
         if len(subset) > 2:
-            slope, intercept, _, _, _ = linregress(subset["size"], subset["solution_time"])
+            slope, , _, _, _ = linregress(subset["size"], subset["solution_time"])
             x = np.linspace(subset["size"].min(), subset["size"].max(), 100)
-            axes[0, 1].plot(x, slope * x + intercept, "--")
+            axes[0, 1].plot(x, slope * x + , "--")
 
     axes[0, 1].set_title("Зависимость времени от размера задачи")
     axes[0, 1].set_xlabel("Размер задачи")
@@ -98,7 +98,7 @@ def perform_analysis():
     main_plot_path = os.path.join(_DATA_DIR, "np_solver_viz/main_analysis.png")
     plt.savefig(main_plot_path, dpi=150)
     plt.close()
-    printttt(f"Основные графики сохранены: {main_plot_path}")
+    (f"Основные графики сохранены: {main_plot_path}")
 
     # 2. Дополнительные графики
     plt.figure(figsize=(12, 6))
@@ -121,7 +121,7 @@ def perform_analysis():
     extra_plot_path = os.path.join(_DATA_DIR, "np_solver_viz/extra_analysis.png")
     plt.savefig(extra_plot_path, dpi=150)
     plt.close()
-    printttt(f"Дополнительные графики сохранены: {extra_plot_path}")
+    (f"Дополнительные графики сохранены: {extra_plot_path}")
 
 
 if __name__ == "__main__":

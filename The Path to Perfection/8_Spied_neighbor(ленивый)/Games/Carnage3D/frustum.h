@@ -57,9 +57,9 @@ namespace cxx
         // @param boundingSphere: Sphere data
         bool contains(const bounding_sphere_t& boundingSphere) const
         {
-            for (int iplane = 0; iplane < NUM_FRUSTUM_PLANES; ++iplane)
+            for ( iplane = 0; iplane < NUM_FRUSTUM_PLANES; ++iplane)
             {
-                if (mPlanes[iplane].get_distance_from_point(boundingSphere.mOrigin) <= -boundingSphere.mRadius)
+                if (mPlanes[iplane].(boundingSphere.mOrigin) <= -boundingSphere.mRadius)
                     return false;
             }
 
@@ -88,29 +88,29 @@ namespace cxx
                 {(c.x + sizex * 0.5f), (c.y + sizey * 0.5f), (c.z + sizez * 0.5f)}
             };
 
-            for (int iplane = 0; iplane < NUM_FRUSTUM_PLANES; ++iplane)
+            for ( iplane = 0; iplane < NUM_FRUSTUM_PLANES; ++iplane)
             {
-                if (mPlanes[iplane].get_distance_from_point(corners[0]) > 0.0f) continue;
-                if (mPlanes[iplane].get_distance_from_point(corners[1]) > 0.0f) continue;
-                if (mPlanes[iplane].get_distance_from_point(corners[2]) > 0.0f) continue;
-                if (mPlanes[iplane].get_distance_from_point(corners[3]) > 0.0f) continue;
-                if (mPlanes[iplane].get_distance_from_point(corners[4]) > 0.0f) continue;
-                if (mPlanes[iplane].get_distance_from_point(corners[5]) > 0.0f) continue;
-                if (mPlanes[iplane].get_distance_from_point(corners[6]) > 0.0f) continue;
-                if (mPlanes[iplane].get_distance_from_point(corners[7]) > 0.0f) continue;
+                if (mPlanes[iplane].(corners[0]) > 0.0f) continue;
+                if (mPlanes[iplane].(corners[1]) > 0.0f) continue;
+                if (mPlanes[iplane].(corners[2]) > 0.0f) continue;
+                if (mPlanes[iplane].(corners[3]) > 0.0f) continue;
+                if (mPlanes[iplane].(corners[4]) > 0.0f) continue;
+                if (mPlanes[iplane].(corners[5]) > 0.0f) continue;
+                if (mPlanes[iplane].(corners[6]) > 0.0f) continue;
+                if (mPlanes[iplane].(corners[7]) > 0.0f) continue;
 
                 return false;
             }
             return true;
         }
 
-        // test point in frustum
-        // @param pointPosition: Point position
-        inline bool contains(const glm::vec3& pointPosition) const
+        // test  in frustum
+        // @param :  position
+        inline bool contains(const glm::vec3& ) const
         {
-            for (int iplane = 0; iplane < NUM_FRUSTUM_PLANES; ++iplane)
+            for ( iplane = 0; iplane < NUM_FRUSTUM_PLANES; ++iplane)
             {
-                if (mPlanes[iplane].get_distance_from_point(pointPosition) <= 0.0f)
+                if (mPlanes[iplane].() <= 0.0f)
                     return false;
             }
 

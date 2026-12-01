@@ -16,7 +16,7 @@ MODALITY_COLORS = {
 }
 
 
-def _path_coordinates(history: list[int]) -> tuple[list[float], list[float]]:
+def _path_coordinates(history: list[]) -> tuple[list[float], list[float]]:
     x = [0.0]
     y = [0.0]
     for step in history:

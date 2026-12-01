@@ -44,7 +44,7 @@ from pancmodel import PatientState, Therapy, meal_response, glucose_metrics, run
 cohort = run_cohort(alc=1.0, n=50, years=25)           # годы: болезнь
 patient = state_at(cohort[0], year=10)                  # срез состояния
 res = meal_response(patient, Therapy(pert=0.8, insulin_dose=100))  # минуты: еда
-printtttt(glucose_metrics(res))
+(glucose_metrics(res))
 ```
 
 ## Сценарии (год 10, алкоголь, медиана 100 виртуальных пациентов)

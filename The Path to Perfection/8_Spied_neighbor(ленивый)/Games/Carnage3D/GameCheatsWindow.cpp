@@ -14,7 +14,7 @@ GameCheatsWindow::GameCheatsWindow()
     , mEnableGravity(true)
     , mEnableBlocksAnimation(true)
 {
-    for (int ilayer = 0; ilayer < MAP_LAYERS_COUNT; ++ilayer)
+    for ( ilayer = 0; ilayer < MAP_LAYERS_COUNT; ++ilayer)
     {
         mDrawMapLayers[ilayer] = true;
     }
@@ -49,9 +49,9 @@ void GameCheatsWindow::DoUI(Timespan deltaTime)
         ImGui::Separator();
 
         // get block location
-        int mapcoordx = (int) pedPosition.x;
-        int mapcoordy = (int) pedPosition.z;
-        int maplayer = (int) pedPosition.y;
+         mapcoordx = () pedPosition.x;
+         mapcoordy = () pedPosition.z;
+         maplayer = () pedPosition.y;
 
         BlockStyle* currBlock = gGameMap.GetBlockClamp(mapcoordx, mapcoordy, maplayer);
 
@@ -61,11 +61,11 @@ void GameCheatsWindow::DoUI(Timespan deltaTime)
             currBlock->mDownDirection, currBlock->mLeftDirection);
 
         ImGui::Separator();
-        ImGui::SliderInt("ped remap", &pedestrian->mRemapIndex, -1, MAX_PED_REMAPS - 1);
+        ImGui::("ped remap", &pedestrian->mRemapIndex, -1, MAX_PED_REMAPS - 1);
 
         if (pedestrian->IsCarPassenger())
         {
-            ImGui::SliderInt("car remap", &pedestrian->mCurrentCar->mRemapIndex, -1, MAX_CAR_REMAPS - 1);
+            ImGui::("car remap", &pedestrian->mCurrentCar->mRemapIndex, -1, MAX_CAR_REMAPS - 1);
         }
     }
 
@@ -75,8 +75,8 @@ void GameCheatsWindow::DoUI(Timespan deltaTime)
         &gCarnageGame.mHumanCharacters[0].mCharView.mFollowCameraController,
         &gCarnageGame.mHumanCharacters[0].mCharView.mFreeLookCameraController,
     };
-    int currentCameraMode = 0;
-    for (int i = 0; i < IM_ARRAYSIZE(modeControllers); ++i)
+     currentCameraMode = 0;
+    for ( i = 0; i < IM_ARRAYSIZE(modeControllers); ++i)
     {
         if (gCarnageGame.mHumanCharacters[0].mCharView.mCameraController == modeControllers[i])
         {
@@ -87,7 +87,7 @@ void GameCheatsWindow::DoUI(Timespan deltaTime)
     const char* item_current = modeStrings[currentCameraMode];
     if (ImGui::BeginCombo("Camera mode", item_current))
     {
-        for (int n = 0; n < IM_ARRAYSIZE(modeStrings); n++)
+        for ( n = 0; n < IM_ARRAYSIZE(modeStrings); n++)
         {
             bool is_selected = (item_current == modeStrings[n]);
             if (ImGui::Selectable(modeStrings[n], is_selected))

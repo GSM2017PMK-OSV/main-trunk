@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <string.h>
 #include <stdlib.h>
@@ -38,14 +38,14 @@
 
 // Returns the specified attribute of the specified GLXFBConfig
 //
-static int getGLXFBConfigAttrib(GLXFBConfig fbconfig, int attrib)
+static  getGLXFBConfigAttrib(GLXFBConfig fbconfig,  attrib)
 {
-    int value;
+     value;
     glXGetFBConfigAttrib(_glfw.x11.display, fbconfig, attrib, &value);
     return value;
 }
 
-// Return the GLXFBConfig most closely matching the specified hints
+// Return the GLXFBConfig most closely matching the specified 
 //
 static GLFWbool chooseGLXFBConfig(const _GLFWfbconfig* desired,
                                   GLXFBConfig* result)
@@ -53,7 +53,7 @@ static GLFWbool chooseGLXFBConfig(const _GLFWfbconfig* desired,
     GLXFBConfig* nativeConfigs;
     _GLFWfbconfig* usableConfigs;
     const _GLFWfbconfig* closest;
-    int i, nativeCount, usableCount;
+     i, nativeCount, usableCount;
     const char* vendor;
     GLFWbool trustWindowBit = GLFW_TRUE;
 
@@ -126,7 +126,7 @@ static GLFWbool chooseGLXFBConfig(const _GLFWfbconfig* desired,
         if (_glfw.glx.ARB_framebuffer_sRGB || _glfw.glx.EXT_framebuffer_sRGB)
             u->sRGB = getGLXFBConfigAttrib(n, GLX_FRAMEBUFFER_SRGB_CAPABLE_ARB);
 
-        u->handle = (uintptr_t) n;
+        u->handle = () n;
         usableCount++;
     }
 
@@ -184,26 +184,26 @@ static void swapBuffersGLX(_GLFWwindow* window)
     glXSwapBuffers(_glfw.x11.display, window->context.glx.window);
 }
 
-static void swapIntervalGLX(int interval)
+static void ( )
 {
     _GLFWwindow* window = _glfwPlatformGetTls(&_glfw.contextSlot);
 
     if (_glfw.glx.EXT_swap_control)
     {
-        _glfw.glx.SwapIntervalEXT(_glfw.x11.display,
+        _glfw.glx.(_glfw.x11.display,
                                   window->context.glx.window,
-                                  interval);
+                                  );
     }
     else if (_glfw.glx.MESA_swap_control)
-        _glfw.glx.SwapIntervalMESA(interval);
+        _glfw.glx.();
     else if (_glfw.glx.SGI_swap_control)
     {
-        if (interval > 0)
-            _glfw.glx.SwapIntervalSGI(interval);
+        if ( > 0)
+            _glfw.glx.();
     }
 }
 
-static int extensionSupportedGLX(const char* extension)
+static  extensionSupportedGLX(const char* extension)
 {
     const char* extensions =
         glXQueryExtensionsString(_glfw.x11.display, _glfw.x11.screen);
@@ -245,14 +245,14 @@ static void destroyContextGLX(_GLFWwindow* window)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Initialize GLX
 //
 GLFWbool _glfwInitGLX(void)
 {
-    int i;
+     i;
     const char* sonames[] =
     {
 #if defined(_GLFW_GLX_LIBRARY)
@@ -330,7 +330,7 @@ GLFWbool _glfwInitGLX(void)
         !_glfw.glx.GetVisualFromFBConfig)
     {
         _glfwInputError(GLFW_PLATFORM_ERROR,
-                        "GLX: Failed to load required entry points");
+                        "GLX: Failed to load required entry ");
         return GLFW_FALSE;
     }
 
@@ -358,28 +358,28 @@ GLFWbool _glfwInitGLX(void)
 
     if (extensionSupportedGLX("GLX_EXT_swap_control"))
     {
-        _glfw.glx.SwapIntervalEXT = (PFNGLXSWAPINTERVALEXTPROC)
-            getProcAddressGLX("glXSwapIntervalEXT");
+        _glfw.glx. = ()
+            getProcAddressGLX("");
 
-        if (_glfw.glx.SwapIntervalEXT)
+        if (_glfw.glx.)
             _glfw.glx.EXT_swap_control = GLFW_TRUE;
     }
 
     if (extensionSupportedGLX("GLX_SGI_swap_control"))
     {
-        _glfw.glx.SwapIntervalSGI = (PFNGLXSWAPINTERVALSGIPROC)
-            getProcAddressGLX("glXSwapIntervalSGI");
+        _glfw.glx. = ()
+            getProcAddressGLX("");
 
-        if (_glfw.glx.SwapIntervalSGI)
+        if (_glfw.glx.)
             _glfw.glx.SGI_swap_control = GLFW_TRUE;
     }
 
     if (extensionSupportedGLX("GLX_MESA_swap_control"))
     {
-        _glfw.glx.SwapIntervalMESA = (PFNGLXSWAPINTERVALMESAPROC)
-            getProcAddressGLX("glXSwapIntervalMESA");
+        _glfw.glx. = ()
+            getProcAddressGLX("");
 
-        if (_glfw.glx.SwapIntervalMESA)
+        if (_glfw.glx.)
             _glfw.glx.MESA_swap_control = GLFW_TRUE;
     }
 
@@ -446,7 +446,7 @@ GLFWbool _glfwCreateContextGLX(_GLFWwindow* window,
                                const _GLFWctxconfig* ctxconfig,
                                const _GLFWfbconfig* fbconfig)
 {
-    int attribs[40];
+     attribs[40];
     GLXFBConfig native = NULL;
     GLXContext share = NULL;
 
@@ -497,7 +497,7 @@ GLFWbool _glfwCreateContextGLX(_GLFWwindow* window,
 
     if (_glfw.glx.ARB_create_context)
     {
-        int index = 0, mask = 0, flags = 0;
+         index = 0, mask = 0, flags = 0;
 
         if (ctxconfig->client == GLFW_OPENGL_API)
         {
@@ -621,7 +621,7 @@ GLFWbool _glfwCreateContextGLX(_GLFWwindow* window,
 
     window->context.makeCurrent = makeContextCurrentGLX;
     window->context.swapBuffers = swapBuffersGLX;
-    window->context.swapInterval = swapIntervalGLX;
+    window->context. = ;
     window->context.extensionSupported = extensionSupportedGLX;
     window->context.getProcAddress = getProcAddressGLX;
     window->context.destroy = destroyContextGLX;
@@ -636,7 +636,7 @@ GLFWbool _glfwCreateContextGLX(_GLFWwindow* window,
 GLFWbool _glfwChooseVisualGLX(const _GLFWwndconfig* wndconfig,
                               const _GLFWctxconfig* ctxconfig,
                               const _GLFWfbconfig* fbconfig,
-                              Visual** visual, int* depth)
+                              Visual** visual, * depth)
 {
     GLXFBConfig native;
     XVisualInfo* result;

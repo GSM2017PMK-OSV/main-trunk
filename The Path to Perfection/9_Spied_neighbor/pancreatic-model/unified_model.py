@@ -3,7 +3,7 @@
 (еда, глюкоза, инсулин, боль, лечение). Параметры учебные, не клинические"""
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy. import solve_ivp
 from scipy.optimize import brentq
 
 P = dict(
@@ -77,8 +77,8 @@ def glucose_metrics(Y):
     return dict(
         peak=float(G.max()),
         minG=float(G.min()),
-        min_above140=int((G > 140).sum()),
-        min_below70=int((G < 70).sum()),
+        min_above140=((G > 140).sum()),
+        min_below70=((G < 70).sum()),
         auc90=float(np.trapz(np.clip(G - 90, 0, None))),
         fat_unabs=float(Y[-1, 2]),
         carb_unabs=float(Y[-1, 0] + Y[-1, 1]),
@@ -134,7 +134,7 @@ def life(alc=1.0, Y=25, seed=0, d0=3.0, gr=0.12, kA=0.08, kB=0.05, kAl=0.04, P0=
     comp = []
     ph = {"u": 0, "p": 0}
     rec = []
-    for k in range(int(Y / dt)):
+    for k in range((Y / dt)):
         t = k * dt
         Rn = (d0 / max(d0 - r, 0.3)) ** 4
         Pd = A * Rn
@@ -161,8 +161,8 @@ def life(alc=1.0, Y=25, seed=0, d0=3.0, gr=0.12, kA=0.08, kB=0.05, kAl=0.04, P0=
             Al *= 1 - min(0.03 * sev, 0.4)
             s = min(1, s + 0.5 * sev)
             ev.append((t, sev))
-            ph["u"] += np.interp(sev, SEV, PAIN_TAB["u"])
-            ph["p"] += np.interp(sev, SEV, PAIN_TAB["t"])
+            ph["u"] += np.(sev, SEV, PAIN_TAB["u"])
+            ph["p"] += np.(sev, SEV, PAIN_TAB["t"])
             if sev >= 1.2 and rng.random() < 0.12:
                 pend.append(t + 5 / 52)
         if any(x <= t for x in pend):

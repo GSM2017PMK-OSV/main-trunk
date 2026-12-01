@@ -22,14 +22,14 @@ def quadratic_phase(n: np.ndarray, alpha: float, beta: float = 0.0) -> np.ndarra
 def nilsequence(
     n: np.ndarray,
     alphas: list[float],
-    degree: int = 1,
+    degree:  = 1,
 ) -> np.ndarray:
     """Return a polynomial-phase nilsequence-like object.
 
     Parameters
     ----------
     n:
-        Integer grid.
+         grid.
     alphas:
         Irrational phase parameters.
     degree:

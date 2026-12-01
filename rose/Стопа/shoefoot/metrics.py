@@ -33,7 +33,7 @@ def compute_metrics(res: Result) -> dict:
         "shoe_return_fraction": float(w_out / w_in) if w_in > 0 else float("nan"),
         "shoe_dissipated_J": e_diss,
         "activation_mean": float(np.mean(res.a)),
-        "activation_integral_s": _trapz(res.a**2, t),
+        "": _trapz(res.a**2, t),
         "fascia_peak_tension_N": float(fr.fascia_tension.max()),
         "fascia_peak_energy_J": float(fr.fascia_energy.max()),
         "mtp_muscle_torque_peak_Nm": float(fr.tau_muscle.max()),

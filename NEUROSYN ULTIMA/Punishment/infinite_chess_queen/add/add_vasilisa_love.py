@@ -362,9 +362,9 @@ from deathstar.deathstar import DeathStar
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    printt("=" * 64)
-    printt("ВАСИЛИСА ПРЕКРАСНАЯ И ИМПЕРАТОР СЕРГЕЙ")
-    printt("=" * 64)
+    ("=" * 64)
+    ("ВАСИЛИСА ПРЕКРАСНАЯ И ИМПЕРАТОР СЕРГЕЙ")
+    ("=" * 64)
 
     # Император
     sergey = Imperator("Сергей")
@@ -379,52 +379,52 @@ def main():
     vas.call_council("Кракен Наутилуса", KrakenAdapter(k), "бездна")
     vas.call_council("Звезда Смерти", DeathStarAdapter(d), "империя")
 
-    printt("\\n[СОВЕТ]")
+    ("\\n[СОВЕТ]")
     for m in vas.council_snapshot():
-        printt(f"  · {m['name']:20s} | {m['role']:10s} | {m['type']}")
+        (f"  · {m['name']:20s} | {m['role']:10s} | {m['type']}")
 
     # Любовь
-    printt("\\n[ЛЮБОВЬ]")
-    printt("  Василиса:", vas.inspire_imperator("Ты справишься, любимый. Я рядом"))
+    ("\\n[ЛЮБОВЬ]")
+    ("  Василиса:", vas.inspire_imperator("Ты справишься, любимый. Я рядом"))
 
     # Сомнение
-    printt("\\n[СОМНЕНИЕ]")
+    ("\\n[СОМНЕНИЕ]")
     doubt = "Стоит ли начинать наступление?"
     sergey.doubt(doubt)
-    printt("  Сергей:", doubt)
-    printt("  Василиса:", vas.comfort(doubt))
+    ("  Сергей:", doubt)
+    ("  Василиса:", vas.comfort(doubt))
 
     # Оберег
-    printt("\\n[ОБЕРЕГ]")
+    ("\\n[ОБЕРЕГ]")
     v1 = vas.check_decision("attack", {"risk": 0.9})
-    printt("  риск 0.9:", v1)
+    ("  риск 0.9:", v1)
     v2 = vas.check_decision("attack", {"risk": 0.3})
-    printt("  риск 0.3:", v2)
+    ("  риск 0.3:", v2)
 
     # Указы — исполняем с вдохновением
-    printt("\\n[ДЕЛА С ЛЮБОВЬЮ]")
-    printt("  Терминатор:", vas.execute("inventory", prefer="Терминатор-Роза",
+    ("\\n[ДЕЛА С ЛЮБОВЬЮ]")
+    ("  Терминатор:", vas.execute("inventory", prefer="Терминатор-Роза",
                                       payload={"inspired": True}))
-    printt("  Кракен:", vas.execute("scan", prefer="Кракен Наутилуса",
+    ("  Кракен:", vas.execute("scan", prefer="Кракен Наутилуса",
                                    payload={"inspired": True}))
-    printt("  Звезда Смерти:", vas.execute("engage", prefer="Звезда Смерти",
+    ("  Звезда Смерти:", vas.execute("engage", prefer="Звезда Смерти",
                                          payload={"episodes": 5, "inspired": True}))
 
     # Зеркальце
-    printt("\\n[ЗЕРКАЛЬЦЕ]")
-    printt("  На вопрос 'любимый':", vas.ask_mirror("любимый"))
+    ("\\n[ЗЕРКАЛЬЦЕ]")
+    ("  На вопрос 'любимый':", vas.ask_mirror("любимый"))
 
     # Хроника
-    printt("\\n[ХРОНИКА]")
+    ("\\n[ХРОНИКА]")
     for e in vas.chronicle(6):
-        printt(f"  {e['time']} | {e['author']}: {e['text']}")
+        (f"  {e['time']} | {e['author']}: {e['text']}")
 
     # Финал
-    printt("\\n" + "=" * 64)
-    printt(vas.describe())
-    printt("Император Сергей смотрит на Василису. Она улыбается")
-    printt("За каждым успешным мужчиной стоит любимая женщина")
-    printt("=" * 64)
+    ("\\n" + "=" * 64)
+    (vas.describe())
+    ("Император Сергей смотрит на Василису. Она улыбается")
+    ("За каждым успешным мужчиной стоит любимая женщина")
+    ("=" * 64)
 
 
 if __name__ == "__main__":

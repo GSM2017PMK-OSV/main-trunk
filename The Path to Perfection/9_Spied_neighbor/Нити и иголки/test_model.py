@@ -11,7 +11,7 @@ def test_clothing_recommendation():
 def test_knit_recommendation():
     rec = recommend(task="clothing", fabric="jersey", stretch="yes")
     assert "полиэстер" in rec.thread_type.lower()
-    assert "ball point" in rec.machine_needle.lower() or "stretch" in rec.machine_needle.lower()
+    assert "ball " in rec.machine_needle.lower() or "stretch" in rec.machine_needle.lower()
 
 
 def test_embroidery_recommendation():

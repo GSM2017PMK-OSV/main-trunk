@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <X11/Xresource.h>
 
@@ -38,9 +38,9 @@
 
 // Translate an X11 key code to a GLFW key code.
 //
-static int translateKeyCode(int scancode)
+static  translateKeyCode( scancode)
 {
-    int keySym;
+     keySym;
 
     // Valid key code range is  [8,255], according to the Xlib manual
     if (scancode < 8 || scancode > 255)
@@ -49,7 +49,7 @@ static int translateKeyCode(int scancode)
     if (_glfw.x11.xkb.available)
     {
         // Try secondary keysym, for numeric keypad keys
-        // Note: This way we always force "NumLock = ON", which is intentional
+        // Note: This way we always force "NumLock = ON", which is 
         // since the returned key code should correspond to a physical
         // location.
         keySym = XkbKeycodeToKeysym(_glfw.x11.display, scancode, 0, 1);
@@ -72,13 +72,13 @@ static int translateKeyCode(int scancode)
             default:                break;
         }
 
-        // Now try primary keysym for function keys (non-printtttttttttttable keys)
+        // Now try primary keysym for function keys (non- keys)
         // These should not depend on the current keyboard layout
         keySym = XkbKeycodeToKeysym(_glfw.x11.display, scancode, 0, 0);
     }
     else
     {
-        int dummy;
+         dummy;
         KeySym* keySyms;
 
         keySyms = XGetKeyboardMapping(_glfw.x11.display, scancode, 1, &dummy);
@@ -105,7 +105,7 @@ static int translateKeyCode(int scancode)
         case XK_Menu:           return GLFW_KEY_MENU;
         case XK_Num_Lock:       return GLFW_KEY_NUM_LOCK;
         case XK_Caps_Lock:      return GLFW_KEY_CAPS_LOCK;
-        case XK_Printttttttttttt:          return GLFW_KEY_PRINT_SCREEN;
+        case :          return ;
         case XK_Scroll_Lock:    return GLFW_KEY_SCROLL_LOCK;
         case XK_Pause:          return GLFW_KEY_PAUSE;
         case XK_Delete:         return GLFW_KEY_DELETE;
@@ -166,7 +166,7 @@ static int translateKeyCode(int scancode)
         case XK_KP_Equal:       return GLFW_KEY_KP_EQUAL;
         case XK_KP_Enter:       return GLFW_KEY_KP_ENTER;
 
-        // Last resort: Check for printtttttttttttable keys (should not happen if the XKB
+        // Last resort: Check for  keys (should not happen if the XKB
         // extension is available). This will give a layout dependent mapping
         // (which is wrong, and we may miss some keys, especially on non-US
         // keyboards), but it's better than nothing...
@@ -230,7 +230,7 @@ static int translateKeyCode(int scancode)
 //
 static void createKeyTables(void)
 {
-    int scancode, key;
+     scancode, key;
 
     memset(_glfw.x11.keycodes, -1, sizeof(_glfw.x11.keycodes));
     memset(_glfw.x11.scancodes, -1, sizeof(_glfw.x11.scancodes));
@@ -250,7 +250,7 @@ static void createKeyTables(void)
             memcpy(name, desc->names->keys[scancode].name, XkbKeyNameLength);
             name[XkbKeyNameLength] = '\0';
 
-            // Map the key name to a GLFW key code. Note: We only map printtttttttttttable
+            // Map the key name to a GLFW key code. Note: We only map 
             // keys here, and we use the US keyboard layout. The rest of the
             // keys (function keys) are mapped using traditional KeySym
             // translations.
@@ -329,7 +329,7 @@ static void createKeyTables(void)
 //
 static GLFWbool hasUsableInputMethodStyle(void)
 {
-    unsigned int i;
+    unsigned  i;
     GLFWbool found = GLFW_FALSE;
     XIMStyles* styles = NULL;
 
@@ -356,7 +356,7 @@ static Atom getSupportedAtom(Atom* supportedAtoms,
                              const char* atomName)
 {
     unsigned long i;
-    const Atom atom = XInternAtom(_glfw.x11.display, atomName, False);
+    const Atom atom = (_glfw.x11.display, atomName, False);
 
     for (i = 0;  i < atomCount;  i++)
     {
@@ -376,9 +376,9 @@ static void detectEWMH(void)
 
     // First we need a couple of atoms
     const Atom supportingWmCheck =
-        XInternAtom(_glfw.x11.display, "_NET_SUPPORTING_WM_CHECK", False);
+        (_glfw.x11.display, "_NET_SUPPORTING_WM_CHECK", False);
     const Atom wmSupported =
-        XInternAtom(_glfw.x11.display, "_NET_SUPPORTED", False);
+        (_glfw.x11.display, "_NET_SUPPORTED", False);
 
     // Then we look for the _NET_SUPPORTING_WM_CHECK property of the root window
     if (!_glfwGetWindowPropertyX11(_glfw.x11.root,
@@ -711,70 +711,70 @@ static GLFWbool initExtensions(void)
     detectEWMH();
 
     // String format atoms
-    _glfw.x11.NULL_ = XInternAtom(_glfw.x11.display, "NULL", False);
-    _glfw.x11.UTF8_STRING = XInternAtom(_glfw.x11.display, "UTF8_STRING", False);
-    _glfw.x11.ATOM_PAIR = XInternAtom(_glfw.x11.display, "ATOM_PAIR", False);
+    _glfw.x11.NULL_ = (_glfw.x11.display, "NULL", False);
+    _glfw.x11.UTF8_STRING = (_glfw.x11.display, "UTF8_STRING", False);
+    _glfw.x11.ATOM_PAIR = (_glfw.x11.display, "ATOM_PAIR", False);
 
     // Custom selection property atom
     _glfw.x11.GLFW_SELECTION =
-        XInternAtom(_glfw.x11.display, "GLFW_SELECTION", False);
+        (_glfw.x11.display, "GLFW_SELECTION", False);
 
     // ICCCM standard clipboard atoms
-    _glfw.x11.TARGETS = XInternAtom(_glfw.x11.display, "TARGETS", False);
-    _glfw.x11.MULTIPLE = XInternAtom(_glfw.x11.display, "MULTIPLE", False);
-    _glfw.x11.PRIMARY = XInternAtom(_glfw.x11.display, "PRIMARY", False);
-    _glfw.x11.INCR = XInternAtom(_glfw.x11.display, "INCR", False);
-    _glfw.x11.CLIPBOARD = XInternAtom(_glfw.x11.display, "CLIPBOARD", False);
+    _glfw.x11.TARGETS = (_glfw.x11.display, "TARGETS", False);
+    _glfw.x11.MULTIPLE = (_glfw.x11.display, "MULTIPLE", False);
+    _glfw.x11.PRIMARY = (_glfw.x11.display, "PRIMARY", False);
+    _glfw.x11.INCR = (_glfw.x11.display, "INCR", False);
+    _glfw.x11.CLIPBOARD = (_glfw.x11.display, "CLIPBOARD", False);
 
     // Clipboard manager atoms
     _glfw.x11.CLIPBOARD_MANAGER =
-        XInternAtom(_glfw.x11.display, "CLIPBOARD_MANAGER", False);
+        (_glfw.x11.display, "CLIPBOARD_MANAGER", False);
     _glfw.x11.SAVE_TARGETS =
-        XInternAtom(_glfw.x11.display, "SAVE_TARGETS", False);
+        (_glfw.x11.display, "SAVE_TARGETS", False);
 
     // Xdnd (drag and drop) atoms
-    _glfw.x11.XdndAware = XInternAtom(_glfw.x11.display, "XdndAware", False);
-    _glfw.x11.XdndEnter = XInternAtom(_glfw.x11.display, "XdndEnter", False);
-    _glfw.x11.XdndPosition = XInternAtom(_glfw.x11.display, "XdndPosition", False);
-    _glfw.x11.XdndStatus = XInternAtom(_glfw.x11.display, "XdndStatus", False);
-    _glfw.x11.XdndActionCopy = XInternAtom(_glfw.x11.display, "XdndActionCopy", False);
-    _glfw.x11.XdndDrop = XInternAtom(_glfw.x11.display, "XdndDrop", False);
-    _glfw.x11.XdndFinished = XInternAtom(_glfw.x11.display, "XdndFinished", False);
-    _glfw.x11.XdndSelection = XInternAtom(_glfw.x11.display, "XdndSelection", False);
-    _glfw.x11.XdndTypeList = XInternAtom(_glfw.x11.display, "XdndTypeList", False);
-    _glfw.x11.text_uri_list = XInternAtom(_glfw.x11.display, "text/uri-list", False);
+    _glfw.x11.XdndAware = (_glfw.x11.display, "XdndAware", False);
+    _glfw.x11.XdndEnter = (_glfw.x11.display, "XdndEnter", False);
+    _glfw.x11.XdndPosition = (_glfw.x11.display, "XdndPosition", False);
+    _glfw.x11.XdndStatus = (_glfw.x11.display, "XdndStatus", False);
+    _glfw.x11.XdndActionCopy = (_glfw.x11.display, "XdndActionCopy", False);
+    _glfw.x11.XdndDrop = (_glfw.x11.display, "XdndDrop", False);
+    _glfw.x11.XdndFinished = (_glfw.x11.display, "XdndFinished", False);
+    _glfw.x11.XdndSelection = (_glfw.x11.display, "XdndSelection", False);
+    _glfw.x11.XdndTypeList = (_glfw.x11.display, "XdndTypeList", False);
+    _glfw.x11.text_uri_list = (_glfw.x11.display, "text/uri-list", False);
 
     // ICCCM, EWMH and Motif window property atoms
     // These can be set safely even without WM support
     // The EWMH atoms that require WM support are handled in detectEWMH
     _glfw.x11.WM_PROTOCOLS =
-        XInternAtom(_glfw.x11.display, "WM_PROTOCOLS", False);
+        (_glfw.x11.display, "WM_PROTOCOLS", False);
     _glfw.x11.WM_STATE =
-        XInternAtom(_glfw.x11.display, "WM_STATE", False);
+        (_glfw.x11.display, "WM_STATE", False);
     _glfw.x11.WM_DELETE_WINDOW =
-        XInternAtom(_glfw.x11.display, "WM_DELETE_WINDOW", False);
+        (_glfw.x11.display, "WM_DELETE_WINDOW", False);
     _glfw.x11.NET_WM_ICON =
-        XInternAtom(_glfw.x11.display, "_NET_WM_ICON", False);
+        (_glfw.x11.display, "_NET_WM_ICON", False);
     _glfw.x11.NET_WM_PING =
-        XInternAtom(_glfw.x11.display, "_NET_WM_PING", False);
+        (_glfw.x11.display, "_NET_WM_PING", False);
     _glfw.x11.NET_WM_PID =
-        XInternAtom(_glfw.x11.display, "_NET_WM_PID", False);
+        (_glfw.x11.display, "_NET_WM_PID", False);
     _glfw.x11.NET_WM_NAME =
-        XInternAtom(_glfw.x11.display, "_NET_WM_NAME", False);
+        (_glfw.x11.display, "_NET_WM_NAME", False);
     _glfw.x11.NET_WM_ICON_NAME =
-        XInternAtom(_glfw.x11.display, "_NET_WM_ICON_NAME", False);
+        (_glfw.x11.display, "_NET_WM_ICON_NAME", False);
     _glfw.x11.NET_WM_BYPASS_COMPOSITOR =
-        XInternAtom(_glfw.x11.display, "_NET_WM_BYPASS_COMPOSITOR", False);
+        (_glfw.x11.display, "_NET_WM_BYPASS_COMPOSITOR", False);
     _glfw.x11.NET_WM_WINDOW_OPACITY =
-        XInternAtom(_glfw.x11.display, "_NET_WM_WINDOW_OPACITY", False);
-    _glfw.x11.MOTIF_WM_HINTS =
-        XInternAtom(_glfw.x11.display, "_MOTIF_WM_HINTS", False);
+        (_glfw.x11.display, "_NET_WM_WINDOW_OPACITY", False);
+    _glfw.x11. =
+        (_glfw.x11.display, "", False);
 
     // The compositing manager selection name contains the screen number
     {
         char name[32];
-        snprinttttttttttttf(name, sizeof(name), "_NET_WM_CM_S%u", _glfw.x11.screen);
-        _glfw.x11.NET_WM_CM_Sx = XInternAtom(_glfw.x11.display, name, False);
+        (name, sizeof(name), "_NET_WM_CM_S%u", _glfw.x11.screen);
+        _glfw.x11.NET_WM_CM_Sx = (_glfw.x11.display, name, False);
     }
 
     return GLFW_TRUE;
@@ -843,7 +843,7 @@ static Window createHelperWindow(void)
 
 // X error handler
 //
-static int errorHandler(Display *display, XErrorEvent* event)
+static  errorHandler(Display *display, XErrorEvent* event)
 {
     _glfw.x11.errorCode = event->error_code;
     return 0;
@@ -851,7 +851,7 @@ static int errorHandler(Display *display, XErrorEvent* event)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Sets the X error handler callback
@@ -873,7 +873,7 @@ void _glfwReleaseErrorHandlerX11(void)
 
 // Reports the specified error, appending information about the last X error
 //
-void _glfwInputErrorX11(int error, const char* message)
+void _glfwInputErrorX11( error, const char* message)
 {
     char buffer[_GLFW_MESSAGE_SIZE];
     XGetErrorText(_glfw.x11.display, _glfw.x11.errorCode,
@@ -884,9 +884,9 @@ void _glfwInputErrorX11(int error, const char* message)
 
 // Creates a native cursor object from the specified image and hotspot
 //
-Cursor _glfwCreateCursorX11(const GLFWimage* image, int xhot, int yhot)
+Cursor _glfwCreateCursorX11(const GLFWimage* image,  xhot,  yhot)
 {
-    int i;
+     i;
     Cursor cursor;
 
     if (!_glfw.x11.xcursor.handle)
@@ -904,7 +904,7 @@ Cursor _glfwCreateCursorX11(const GLFWimage* image, int xhot, int yhot)
 
     for (i = 0;  i < image->width * image->height;  i++, target++, source += 4)
     {
-        unsigned int alpha = source[3];
+        unsigned  alpha = source[3];
 
         *target = (alpha << 24) |
                   ((unsigned char) ((source[0] * alpha) / 255) << 16) |
@@ -923,7 +923,7 @@ Cursor _glfwCreateCursorX11(const GLFWimage* image, int xhot, int yhot)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformInit(void)
+ _glfwPlatformInit(void)
 {
 #if !defined(X_HAVE_UTF8_STRING)
     // HACK: If the current locale is "C" and the Xlib UTF-8 functions are

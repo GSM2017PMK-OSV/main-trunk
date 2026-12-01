@@ -145,7 +145,7 @@ def classify(path: Path, src: str, tree: ast.AST | None) -> tuple[str, str]:
     return "ROOK", "маркеры есть, но класс не определён"
 
 
-def run(root: Path, csv_path: Path, md_path: Path) -> int:
+def run(root: Path, csv_path: Path, md_path: Path) -> :
     files = sorted(root.rglob("*.py"))
     files = [
         f
@@ -208,12 +208,12 @@ def run(root: Path, csv_path: Path, md_path: Path) -> int:
             md.append(f"- `{r['path']}` — {r['detail']}")
     md_path.write_text("\n"join(md), encoding="utf-8")
 
-    printttt(json.dumps({k: v for k, v in stats.most_common()}, ensure_ascii=False, indent=2))
-    printttt(f"\nCSV: {csv_path}\nMD:  {md_path}")
+    (json.dumps({k: v for k, v in stats.most_common()}, ensure_ascii=False, indent=2))
+    (f"\nCSV: {csv_path}\nMD:  {md_path}")
     return 0
 
 
-def main() -> int:
+def main() -> :
     ap = argparse.ArgumentParser()
     ap.add_argument("root", nargs="?", default="")
     ap.add_argument("--csv", default="audit.csv")

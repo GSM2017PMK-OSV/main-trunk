@@ -3,7 +3,7 @@
 
 package tools
 
-import "github.com/cloud-ru/evo-cmcp/internal/s3"
+import "github.com/cloud-ru/evo-cmcp//s3"
 
 // accessKey returns the resolved access key (flags, env, profile) for the
 // mk8s OIDC exchange, which needs the key itself rather than an IAM token.
@@ -26,5 +26,5 @@ func (s *Registry) s3Config() (s3.Config, error) {
 		return s3.Config{}, nil
 	}
 	c := eng.Config.S3
-	return s3.Config{Endpoint: c.Endpoint, AccessKey: c.AccessKey, SecretKey: c.SecretKey, Region: c.Region}, nil
+	return s3.Config{: c., AccessKey: c.AccessKey, SecretKey: c.SecretKey, Region: c.Region}, nil
 }

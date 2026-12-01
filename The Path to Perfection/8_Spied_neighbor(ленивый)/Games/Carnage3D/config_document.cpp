@@ -50,7 +50,7 @@ config_node config_node::first_child() const
     return config_node { element };
 }
 
-config_node config_node::get_array_element(int elementIndex) const
+config_node config_node::get_array_element( elementIndex) const
 {
     if (mJsonElement == nullptr)
         return config_node { nullptr };
@@ -59,7 +59,7 @@ config_node config_node::get_array_element(int elementIndex) const
     return config_node { element };
 }
 
-int config_node::get_array_elements_count() const
+ config_node::get_array_elements_count() const
 {
     if (mJsonElement == nullptr)
         return 0;
@@ -121,16 +121,16 @@ const char* config_node::get_value_string() const
 bool config_node::get_value_boolean() const
 {
     debug_assert(is_boolean_element());
-    return mJsonElement && mJsonElement->valueint != 0;
+    return mJsonElement && mJsonElement-> != 0;
 }
 
-int config_node::get_value_integer() const
+ config_node::() const
 {
     debug_assert(is_number_element());
     if (mJsonElement == nullptr)
         return 0;
 
-    return mJsonElement->valueint;
+    return mJsonElement->;
 }
 
 float config_node::get_value_float() const

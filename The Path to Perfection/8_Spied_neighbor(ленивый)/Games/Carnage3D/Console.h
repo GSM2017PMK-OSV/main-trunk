@@ -6,7 +6,7 @@
 class Console final: public cxx::noncopyable
 {
 public:
-    // Setup internal resources, returns false on error
+    // Setup  resources, returns false on error
     bool Initialize();
 
     // Free allocated resources

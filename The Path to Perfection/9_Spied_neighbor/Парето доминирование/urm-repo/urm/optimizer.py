@@ -10,7 +10,7 @@ def optimize(
     coverage_map: Dict[str, List[str]],
     quality: float = 1.0,
     critical_risk: float = 0.0,
-    max_steps: int = 10,
+    max_steps:  = 10,
 ) -> Dict:
     ids = list(model.sources)
     best = None

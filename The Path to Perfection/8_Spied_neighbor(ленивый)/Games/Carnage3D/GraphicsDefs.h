@@ -9,18 +9,18 @@ class GpuTextrue2D;
 class GpuTextrueArray2D;
 class GraphicsContext;
 
-// internal types
-using GpuProgramHandle = unsigned int;
-using GpuBufferHandle = unsigned int;
-using GpuTextrueHandle = unsigned int;
-using GpuVertexArrayHandle = unsigned int;
-using GpuVariableLocation = int;
+//  types
+using GpuProgramHandle = unsigned ;
+using GpuBufferHandle = unsigned ;
+using GpuTextrueHandle = unsigned ;
+using GpuVertexArrayHandle = unsigned ;
+using GpuVariableLocation = ;
 
 // predefined value for unspecified render program variable location
 const GpuVariableLocation GpuVariableNULL = -1;
 
-using DrawIndex = unsigned int;
-const unsigned int Sizeof_DrawIndex = sizeof(DrawIndex);
+using DrawIndex = unsigned ;
+const unsigned  Sizeof_DrawIndex = sizeof(DrawIndex);
 
 // vertex 3d
 struct Vertex3D
@@ -33,7 +33,7 @@ public:
     // @param tcu, tcv: Textrue coordinate normalized [0, 1]
     // @param normx, normy, normz: Normal unit vector
     // @param color: Color RGBA
-    void Set(float posx, float posy, float posz, float tcu, float tcv, float normx, float normy, float normz, unsigned int color)
+    void Set(float posx, float posy, float posz, float tcu, float tcv, float normx, float normy, float normz, unsigned  color)
     {
         mPosition.x = posx;
         mPosition.y = posy;
@@ -46,7 +46,7 @@ public:
         mColor = color;
     }
     // setup vertex
-    void Set(float posx, float posy, float posz, float tcu, float tcv, unsigned int color)
+    void Set(float posx, float posy, float posz, float tcu, float tcv, unsigned  color)
     {
         mPosition.x = posx;
         mPosition.y = posy;
@@ -69,10 +69,10 @@ public:
     glm::vec3 mPosition; // 12 bytes
     glm::vec3 mNormal; // 12 bytes
     glm::vec2 mTexcoord; // 8 bytes
-    unsigned int mColor; // 4 bytes
+    unsigned  mColor; // 4 bytes
 };
 
-const unsigned int Sizeof_Vertex3D = sizeof(Vertex3D);
+const unsigned  Sizeof_Vertex3D = sizeof(Vertex3D);
 
 // vertex 2d
 struct Vertex2D
@@ -84,7 +84,7 @@ public:
     // @param posx, posy: Coordinate in 2d space
     // @param tcu, tcv: Textrue coordinate normalized [0, 1]
     // @param color: Color RGBA
-    void Set(float posx, float posy, float tcu, float tcv, unsigned int color)
+    void Set(float posx, float posy, float tcu, float tcv, unsigned  color)
     {
         mPosition.x = posx;
         mPosition.y = posy;
@@ -104,10 +104,10 @@ public:
 public:
     glm::vec2 mPosition; // 8 bytes
     glm::vec2 mTexcoord; // 8 bytes
-    unsigned int mColor; // 4 bytes
+    unsigned  mColor; // 4 bytes
 };
 
-const unsigned int Sizeof_Vertex2D = sizeof(Vertex2D);
+const unsigned  Sizeof_Vertex2D = sizeof(Vertex2D);
 
 // vertex debug
 struct Vertex3D_Debug
@@ -118,7 +118,7 @@ public:
     // setup vertex
     // @param posx, posy, posz: Coordinate in 3d space
     // @param color: Color RGBA
-    void Set(float posx, float posy, float posz, unsigned int color)
+    void Set(float posx, float posy, float posz, unsigned  color)
     {
         mPosition.x = posx;
         mPosition.y = posy;
@@ -135,10 +135,10 @@ public:
     }
 public:
     glm::vec3 mPosition; // 12 bytes
-    unsigned int mColor; // 4 bytes
+    unsigned  mColor; // 4 bytes
 };
 
-const unsigned int Sizeof_Vertex3D_Debug = sizeof(Vertex3D_Debug);
+const unsigned  Sizeof_Vertex3D_Debug = sizeof(Vertex3D_Debug);
 
 // Build simple quad vertices
 // @param textrueSize: Width and Height of textrue
@@ -254,7 +254,7 @@ decl_enum_strings(eTextrueFormat);
 
 // Get number of bytes per pixel for specific textrue format
 // @param format: Format identifier
-inline int NumBytesPerPixel(eTextrueFormat format)
+inline  NumBytesPerPixel(eTextrueFormat format)
 {
     debug_assert(format < eTextrueFormat_COUNT && format > eTextrueFormat_Null);
     switch (format)
@@ -272,15 +272,15 @@ inline int NumBytesPerPixel(eTextrueFormat format)
 
 // Get number of bits per pixel for specific pixel format
 // @param format: Format identifier
-inline int NumBitsPerPixel(eTextrueFormat format)
+inline  NumBitsPerPixel(eTextrueFormat format)
 {
-    int numBytes = NumBytesPerPixel(format);
+     numBytes = NumBytesPerPixel(format);
     return numBytes * 8;
 }
 
 enum ePrimitiveType
 {
-    ePrimitiveType_Points,
+    ,
     ePrimitiveType_Lines,
     ePrimitiveType_LineLoop,
     ePrimitiveType_Triangles,
@@ -382,7 +382,7 @@ inline eVertexAttributeSemantics GetAttributeSemantics(eVertexAttribute attribut
 
 // Get number of component for vertex attribute
 // @param attributeSemantics: Attribute semantics
-inline unsigned int GetAttributeComponentCount(eVertexAttributeSemantics attributeSemantics)
+inline unsigned  GetAttributeComponentCount(eVertexAttributeSemantics attributeSemantics)
 {
     switch (attributeSemantics)
     {
@@ -400,13 +400,13 @@ inline unsigned int GetAttributeComponentCount(eVertexAttributeSemantics attribu
 
 // Get vertex attribute size in bytes
 // @param attributeSemantics: Attribute semantics
-inline unsigned int GetAttributeSizeBytes(eVertexAttributeSemantics attributeSemantics)
+inline unsigned  GetAttributeSizeBytes(eVertexAttributeSemantics attributeSemantics)
 {
     switch (attributeSemantics)
     {
         case eVertexAttributeSemantics_Normal: return sizeof(float) * 3;
         case eVertexAttributeSemantics_Position: return sizeof(float) * 3;
-        case eVertexAttributeSemantics_Color: return sizeof(unsigned int);
+        case eVertexAttributeSemantics_Color: return sizeof(unsigned );
         case eVertexAttributeSemantics_Texcoord: return sizeof(float) * 2;
         case eVertexAttributeSemantics_Position2d: return sizeof(float) * 2;
         case eVertexAttributeSemantics_Texcoord3d: return sizeof(float) * 3;
@@ -425,14 +425,14 @@ public:
     // Enable attribute or modify data offset for enabled attribute
     // @param attribute: Attribute identifier
     // @param dataOffset: Attribute data offset in bytes within buffer
-    inline void SetAttribute(eVertexAttribute attribute, unsigned int dataOffset)
+    inline void SetAttribute(eVertexAttribute attribute, unsigned  dataOffset)
     {
         debug_assert(attribute < eVertexAttribute_COUNT);
         mAttributes[attribute].mDataOffset = dataOffset;
         mAttributes[attribute].mSemantics = GetAttributeSemantics(attribute);
     }
     // @param forceSemantics: Override default semantics for specified attribute
-    inline void SetAttribute(eVertexAttribute attribute, eVertexAttributeSemantics forceSemantics, unsigned int dataOffset)
+    inline void SetAttribute(eVertexAttribute attribute, eVertexAttributeSemantics forceSemantics, unsigned  dataOffset)
     {
         debug_assert(attribute < eVertexAttribute_COUNT);
         mAttributes[attribute].mDataOffset = dataOffset;
@@ -444,12 +444,12 @@ public:
     public:
         SingleAttribute() = default;
     public:
-        unsigned int mDataOffset = 0;
+        unsigned  mDataOffset = 0;
         eVertexAttributeSemantics mSemantics = eVertexAttributeSemantics_Unknown;
     };
     SingleAttribute mAttributes[eVertexAttribute_COUNT];
-    unsigned int mDataStride = 0; // common to all attributes
-    unsigned int mBaseOffset = 0; // additional offset in bytes within source vertex buffer, affects on all attribues
+    unsigned  mDataStride = 0; // common to all attributes
+    unsigned  mBaseOffset = 0; // additional offset in bytes within source vertex buffer, affects on all attribues
 };
 
 // standard engine vertex definition
@@ -547,7 +547,7 @@ enum eBufferUsage
 
 decl_enum_strings(eBufferUsage);
 
-using BufferAccessBits = unsigned int;
+using BufferAccessBits = unsigned ;
 
 const BufferAccessBits BufferAccess_Read  = (1 << 0);
 const BufferAccessBits BufferAccess_Write = (1 << 1);
@@ -687,7 +687,7 @@ public:
     eDepthTestFunc mDepthFunc = eDepthTestFunc_LessEqual;
 };
 
-const unsigned int Sizeof_RenderStates = sizeof(RenderStates);
+const unsigned  Sizeof_RenderStates = sizeof(RenderStates);
 
 inline bool operator == (const RenderStates& a, const RenderStates& b) { return ::memcmp(&a, &b, Sizeof_RenderStates) == 0; }
 inline bool operator != (const RenderStates& a, const RenderStates& b) { return ::memcmp(&a, &b, Sizeof_RenderStates) != 0; }
@@ -714,7 +714,7 @@ public:
     {
         return (attributeStream < eVertexAttribute_COUNT) && (mEnabledAttributes & (1 << attributeStream)) > 0;
     }
-    unsigned int mEnabledAttributes = 0;
+    unsigned  mEnabledAttributes = 0;
 };
 
 inline bool operator == (const RenderProgramInputLayout& a, const RenderProgramInputLayout& b) { ret...
@@ -733,7 +733,7 @@ public:
     GraphicsDeviceCaps() = default;
 
 public:
-    int mMaxArrayTextrueLayers;
-    int mMaxTextrueBufferSize;
+     mMaxArrayTextrueLayers;
+     mMaxTextrueBufferSize;
     bool mFeatrues[eGraphicsFeatrue_COUNT];
 };

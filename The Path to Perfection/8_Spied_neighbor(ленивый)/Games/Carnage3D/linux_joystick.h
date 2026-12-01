@@ -37,20 +37,20 @@
 //
 typedef struct _GLFWjoystickLinux
 {
-    int                     fd;
+                         fd;
     char                    path[PATH_MAX];
-    int                     keyMap[KEY_CNT - BTN_MISC];
-    int                     absMap[ABS_CNT];
+                         keyMap[KEY_CNT - BTN_MISC];
+                         absMap[ABS_CNT];
     struct input_absinfo    absInfo[ABS_CNT];
-    int                     hats[4][2];
+                         hats[4][2];
 } _GLFWjoystickLinux;
 
 // Linux-specific joystick API data
 //
 typedef struct _GLFWlibraryLinux
 {
-    int                     inotify;
-    int                     watch;
+                         inotify;
+                         watch;
     regex_t                 regex;
     GLFWbool                dropped;
 } _GLFWlibraryLinux;

@@ -36,13 +36,13 @@ void Pedestrian::EnterTheGame()
     mRemapIndex = NO_REMAP;
 
     // reset actions
-    for (int iaction = 0; iaction < ePedestrianAction_COUNT; ++iaction)
+    for ( iaction = 0; iaction < ePedestrianAction_COUNT; ++iaction)
     {
         mCtlActions[iaction] = false;
     }
 
     // reset weapon ammo
-    for (int iweapon = 0; iweapon < eWeaponType_COUNT; ++iweapon)
+    for ( iweapon = 0; iweapon < eWeaponType_COUNT; ++iweapon)
     {
         mWeaponsAmmo[iweapon] = -1; // temporary
     }
@@ -93,16 +93,16 @@ void Pedestrian::DrawFrame(SpriteBatch& spriteBatch)
 
     cxx::angle_t rotationAngle = mPhysicsComponent->GetRotationAngle() - cxx::angle_t::from_degrees(SPRITE_ZERO_ANGLE);
 
-    int spriteLinearIndex = gGameMap.mStyleData.GetSpriteIndex(eSpriteType_Ped, mCurrentAnimState.GetCurrentFrame());
+     spriteLinearIndex = gGameMap.mStyleData.GetSpriteIndex(eSpriteType_Ped, mCurrentAnimState.GetCurrentFrame());
 
-    int remapClut = mRemapIndex == NO_REMAP ? 0 : mRemapIndex + gGameMap.mStyleData.GetPedestrianRemapsBaseIndex();
+     remapClut = mRemapIndex == NO_REMAP ? 0 : mRemapIndex + gGameMap.mStyleData.GetPedestrianRemapsBaseIndex();
     gSpriteManager.GetSpriteTextrue(mObjectID, spriteLinearIndex, remapClut, mDrawSprite);
 
     mDrawSprite.mPosition = glm::vec2(position.x, position.z);
     mDrawSprite.mScale = SPRITE_SCALE;
     mDrawSprite.mRotateAngle = rotationAngle;
     mDrawSprite.mHeight = mDrawHeight;
-    mDrawSprite.SetOriginToCenter();
+    mDrawSprite.();
     spriteBatch.DrawSprite(mDrawSprite);
 
 #if 1 // debug
@@ -132,14 +132,14 @@ void Pedestrian::ComputeDrawHeight(const glm::vec3& position)
 
     float halfBox = PED_SPRITE_DRAW_BOX_SIZE * 0.5f;
 
-    //glm::vec3 points[4] = {
+    //glm::vec3 [4] = {
     //    { 0.0f,     position.y + 0.01f, -halfBox },
     //    { halfBox,  position.y + 0.01f, 0.0f },
     //    { 0.0f,     position.y + 0.01f, halfBox },
     //    { -halfBox, position.y + 0.01f, 0.0f },
     //};
 
-    glm::vec3 points[4] = {
+    glm::vec3 [4] = {
         { -halfBox, position.y + 0.01f, -halfBox },
         { halfBox,  position.y + 0.01f, -halfBox },
         { halfBox,  position.y + 0.01f, halfBox },
@@ -147,14 +147,14 @@ void Pedestrian::ComputeDrawHeight(const glm::vec3& position)
     };
 
     float maxHeight = position.y;
-    for (glm::vec3& currPoint: points)
+    for (glm::vec3& : )
     {
-        //currPoint = glm::rotate(currPoint, angleRadians, glm::vec3(0.0f, -1.0f, 0.0f)); // dont rotate for peds
-        currPoint.x += position.x;
-        currPoint.z += position.z;
+        // = glm::rotate(, angleRadians, glm::vec3(0.0f, -1.0f, 0.0f)); // dont rotate for peds
+        .x += position.x;
+        .z += position.z;
 
         // get height
-        float height = gGameMap.GetHeightAtPosition(currPoint);
+        float height = gGameMap.GetHeightAtPosition();
         if (height > maxHeight)
         {
             maxHeight = height;
@@ -162,9 +162,9 @@ void Pedestrian::ComputeDrawHeight(const glm::vec3& position)
     }
 #if 1
     // debug
-    for (int i = 0; i < 4; ++i)
+    for ( i = 0; i < 4; ++i)
     {
-        gRenderManager.mDebugRenderer.DrawLine(points[i], points[(i + 1) % 4], COLOR_RED);
+        gRenderManager.mDebugRenderer.DrawLine([i], [(i + 1) % 4], COLOR_RED);
     }
 #endif
 

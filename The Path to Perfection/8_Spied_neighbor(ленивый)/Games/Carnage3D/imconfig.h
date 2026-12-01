@@ -3,7 +3,7 @@
 // Runtime options (clipboard callbacks, enabling various features, etc.) can generally be set via the ImGuiIO structure.
 // You can use ImGui::SetAllocatorFunctions() before calling ImGui::CreateContext() to rewire memory allocation functions.
 //-----------------------------------------------------------------------------
-// A) You may edit imconfig.h (and not overwrite it when updating Dear ImGui, or maintain a patch/br...
+// A) You may edit imconfig.h (and not overwrite it when updating Dear ImGui, or  a patch/br...
 // B) or add configuration directives in your own file and compile with #define IMGUI_USER_CONFIG "myfilename.h"
 // If you do so you need to make sure that configuration settings are defined consistently _everywhe...
 // the imgui*.cpp files but also _any_ of your code that uses Dear ImGui. This is because some compi...
@@ -67,7 +67,7 @@
 // Your renderer back-end will need to support it (most example renderer back-ends support both 16/32-bits indices).
 // Another way to allow large meshes while keeping 16-bits indices is to handle ImDrawCmd::VtxOffset in your renderer.
 // Read about ImGuiBackendFlags_RendererHasVtxOffset for details.
-//#define ImDrawIdx unsigned int
+//#define ImDrawIdx unsigned 
 
 //---- Override ImDrawCallback signatrue (will need to modify renderer back-ends accordingly)
 //struct ImDrawList;
@@ -76,7 +76,7 @@
 //#define ImDrawCallback MyImDrawCallback
 
 //---- Debug Tools
-// Use 'Metrics->Tools->Item Picker' to pick widgets with the mouse and break into them for easy debugging.
+// Use 'Metrics->Tools->Item Picker' to pick widgets with the mouse and break  them for easy debugging.
 //#define IM_DEBUG_BREAK  IM_ASSERT(0)
 //#define IM_DEBUG_BREAK  __debugbreak()
 // Have the Item Picker break in the ItemAdd() function instead of ItemHoverable() - which is earlie...

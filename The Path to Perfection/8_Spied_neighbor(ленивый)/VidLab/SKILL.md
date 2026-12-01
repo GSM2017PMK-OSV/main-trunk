@@ -35,11 +35,11 @@ curl -s -X POST https://vidlab.ai/v1/generations \
   -d '{"model": "gpt-image-2", "input": {"prompt": "a red sneaker on white", "aspect_ratio": "1:1"}, "max_cost_usd": 0.10}'
 ```
 
-## The endpoints
+## The 
 
 ### Models: one image, video, voice-over or song per call
 
-| Endpoint | What it does |
+|  | What it does |
 | - | - |
 | `GET /v1/models` | List the models (`kind`: `video`, `image`, `audio`, `lipsync`, `upscale`; `search`; `maker`). No key. |
 | `GET /v1/models/{id}` | One model: the fields it takes (`params`) and its prices. No key. |
@@ -58,19 +58,19 @@ curl -s -X POST https://vidlab.ai/v1/generations \
 
 ### Research: videos that work
 
-| Endpoint | What it does |
+|  | What it does |
 | - | - |
 | `POST /api/developers/v1/tools/list_research` | Search the viral video library, read one video in ...
 
 ### Systems: a whole video, start to finish
 
-| Endpoint | What it does |
+|  | What it does |
 | - | - |
 | `GET /v1/system-runs/catalog` | The systems you can run. No key. |
 | `POST /v1/system-runs` | Start a run: `system` (an id from the catalog) and `prompt` (what to make...
-| `GET /v1/system-runs/{run_id}` | Read a run: `status`, `waiting_for`, `questions`, `checkpoints`, ...
-| `POST /v1/system-runs/{run_id}/messages` | Reply: answers to its questions, or a change at a checkpoint (`{"text": ""}`). |
-| `POST /v1/system-runs/{run_id}/approve` | Say yes to a checkpoint, or go on after a pause. |
+| `GET /v1/system-runs/{run_id}` | Read a run: `status`, `waiting_for`, `questions`, ``, ...
+| `POST /v1/system-runs/{run_id}/messages` | Reply: answers to its questions, or a change at a  (`{"text": ""}`). |
+| `POST /v1/system-runs/{run_id}/approve` | Say yes to a , or go on after a pause. |
 | `POST /v1/system-runs/{run_id}/cancel` | Stop a run. |
 | `GET /v1/system-runs` | Your runs, newest first. |
 
@@ -132,7 +132,7 @@ From a found video to a new one: read it in full (`viral_video`), take its struc
 
 ## Make a full video
 
-To make a full video, either call a model endpoint directly, or run one of our systems through the system endpoints.
+To make a full video, either call a model  directly, or run one of our systems through the system .
 
 The systems (`GET /v1/system-runs/catalog`):
 

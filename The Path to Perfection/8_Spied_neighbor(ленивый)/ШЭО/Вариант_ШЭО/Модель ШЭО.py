@@ -39,7 +39,7 @@ def calculate_current(t):
 
 def calculate_charge(t):
     """
-    Интеграл от тока: Q = integral(I dt).
+    Интеграл от тока: Q = (I dt).
     Для простоты будем считать Q = Q_total * (1 - e^(-beta*t)).
     """
     beta = 0.05
@@ -60,13 +60,13 @@ def calculate_theta(current):
 def calculate_z_impedance(t_array):
     """
     Расчет Z-импеданса через интеграл.
-    Z = Lambda * Integral( (H / I(tau)) * e^(-lambda*tau) * e^(i*theta) dtau )
+    Z = Lambda * ( (H / I(tau)) * e^(-lambda*tau) * e^(i*theta) dtau )
     """
     z_real = []
     z_imag = []
 
-    integral_real = 0.0
-    integral_imag = 0.0
+     = 0.0
+     = 0.0
 
     for i in range(1, len(t_array)):
         tau = t_array[i]
@@ -88,7 +88,7 @@ def calculate_z_impedance(t_array):
         f_imag = (H_entropy / abs(I)) * np.exp(-lambda_decay * tau) * np.sin(theta)
 
         # Метод трапеций
-        integral_real += (
+         += (
             (
                 f_real
                 + (H_entropy / abs(calculate_current(t_prev)))
@@ -98,7 +98,7 @@ def calculate_z_impedance(t_array):
             * delta_t
             / 2
         )
-        integral_imag += (
+         += (
             (
                 f_imag
                 + (H_entropy / abs(calculate_current(t_prev)))
@@ -109,8 +109,8 @@ def calculate_z_impedance(t_array):
             / 2
         )
 
-        z_real.append(Lambda * integral_real)
-        z_imag.append(Lambda * integral_imag)
+        z_real.append(Lambda * )
+        z_imag.append(Lambda * )
 
     return np.array(z_real), np.array(z_imag)
 
@@ -179,8 +179,8 @@ plt.show()
 # ==========================================
 # 4. Вывод числовых результатов
 # ==========================================
-printtttttttttt("--- Результаты моделирования ШЭО ---")
-printtttttttttt(f"Средний Z-Импеданс: {np.mean(z_mag):.2f}")
-printtttttttttt(f"Максимальный Z-Импеданс: {np.max(z_mag):.2f}")
-printtttttttttt(f"Финальный фазовый угол (SVO): {calculate_theta(currents[-1]):.4f} рад")
-printtttttttttt(f"Константа нормировки Lambda: {Lambda}")
+("--- Результаты моделирования ШЭО ---")
+(f"Средний Z-Импеданс: {np.mean(z_mag):.2f}")
+(f"Максимальный Z-Импеданс: {np.max(z_mag):.2f}")
+(f"Финальный фазовый угол (SVO): {calculate_theta(currents[-1]):.4f} рад")
+(f"Константа нормировки Lambda: {Lambda}")

@@ -6,7 +6,7 @@ namespace cxx
 
 struct linear_alloc_header
 {
-    unsigned int mAllocationLength; // header size not included
+    unsigned  mAllocationLength; // header size not included
 };
 
 linear_memory_allocator::~linear_memory_allocator()
@@ -18,7 +18,7 @@ linear_memory_allocator::~linear_memory_allocator()
     }
 }
 
-bool linear_memory_allocator::init_allocator(unsigned int bufferSizeTotal)
+bool linear_memory_allocator::init_allocator(unsigned  bufferSizeTotal)
 {
     if (mMemoryBuffer)
     {
@@ -37,20 +37,20 @@ bool linear_memory_allocator::init_allocator(unsigned int bufferSizeTotal)
     return true;
 }
 
-void* linear_memory_allocator::allocate(unsigned int dataLength)
+void* linear_memory_allocator::allocate(unsigned  dataLength)
 {
-    unsigned int allocPos = cxx::align_up(mMemorySizeUsed, 16);
+    unsigned  allocPos = cxx::align_up(mMemorySizeUsed, 16);
     if (allocPos + dataLength + sizeof(linear_alloc_header) <= mMemorySizeFree)
     {
-        unsigned char* dataPointer = ((unsigned char*) mMemoryBuffer) + allocPos;
+        unsigned char*  = ((unsigned char*) mMemoryBuffer) + allocPos;
 
         // write header
-        linear_alloc_header* headerPointer = (linear_alloc_header*) dataPointer;
-        headerPointer->mAllocationLength = dataLength;
+        linear_alloc_header*  = (linear_alloc_header*) ;
+        ->mAllocationLength = dataLength;
 
         mMemorySizeUsed = allocPos + sizeof(linear_alloc_header) + dataLength;
         mMemorySizeFree = mMemorySizeTotal - mMemorySizeUsed;
-        return dataPointer + sizeof(linear_alloc_header);
+        return  + sizeof(linear_alloc_header);
     }
     else
     {
@@ -63,37 +63,37 @@ void* linear_memory_allocator::allocate(unsigned int dataLength)
     return nullptr;
 }
 
-void* linear_memory_allocator::reallocate(void* dataPointer, unsigned int dataLength)
+void* linear_memory_allocator::reallocate(void* , unsigned  dataLength)
 {
-    unsigned char* sourcePointer = (unsigned char*) dataPointer;
+    unsigned char*  = (unsigned char*) ;
 
     // sanity check
-    debug_assert(sourcePointer >= mMemoryBuffer && sourcePointer <= (mMemoryBuffer + mMemorySizeTotal));
+    debug_assert( >= mMemoryBuffer &&  <= (mMemoryBuffer + mMemorySizeTotal));
 
     // get previous allocation header
-    linear_alloc_header* headerPointer = (linear_alloc_header*) (sourcePointer - sizeof(linear_alloc_header));
+    linear_alloc_header*  = (linear_alloc_header*) ( - sizeof(linear_alloc_header));
     // allocate new chunk
-    dataPointer = allocate(dataLength);
-    if (dataPointer) // copy old memory
+     = allocate(dataLength);
+    if () // copy old memory
     {
-        memcpy(dataPointer, sourcePointer, headerPointer->mAllocationLength);
-        return dataPointer;
+        memcpy(, , ->mAllocationLength);
+        return ;
     }
     return nullptr;
 }
 
-void linear_memory_allocator::deallocate(void* dataPointer)
+void linear_memory_allocator::deallocate(void* )
 {
-    unsigned char* sourcePointer = (unsigned char*) dataPointer;
+    unsigned char*  = (unsigned char*) ;
     // sanity check
-    debug_assert(sourcePointer >= mMemoryBuffer && sourcePointer <= (mMemoryBuffer + mMemorySizeTotal));
+    debug_assert( >= mMemoryBuffer &&  <= (mMemoryBuffer + mMemorySizeTotal));
     
     // can only free very last allocation
-    linear_alloc_header* headerPointer = (linear_alloc_header*) (sourcePointer - sizeof(linear_alloc_header));
-    if (sourcePointer + headerPointer->mAllocationLength == mMemoryBuffer + mMemorySizeUsed)
+    linear_alloc_header*  = (linear_alloc_header*) ( - sizeof(linear_alloc_header));
+    if ( + ->mAllocationLength == mMemoryBuffer + mMemorySizeUsed)
     {
-        mMemorySizeUsed -= (headerPointer->mAllocationLength + sizeof(linear_alloc_header));
-        mMemorySizeFree += (headerPointer->mAllocationLength + sizeof(linear_alloc_header));
+        mMemorySizeUsed -= (->mAllocationLength + sizeof(linear_alloc_header));
+        mMemorySizeFree += (->mAllocationLength + sizeof(linear_alloc_header));
     }
 }
 
@@ -105,12 +105,12 @@ void linear_memory_allocator::reset()
 
 //////////////////////////////////////////////////////////////////////////
 
-bool heap_memory_allocator::init_allocator(unsigned int bufferSizeTotal)
+bool heap_memory_allocator::init_allocator(unsigned  bufferSizeTotal)
 {
     return true;
 }
 
-void* heap_memory_allocator::allocate(unsigned int dataLength)
+void* heap_memory_allocator::allocate(unsigned  dataLength)
 {
     void* dataPoitner = malloc(dataLength);
     if (dataPoitner == nullptr && mOutOfMemoryProc)
@@ -121,22 +121,22 @@ void* heap_memory_allocator::allocate(unsigned int dataLength)
     return dataPoitner;
 }
 
-void* heap_memory_allocator::reallocate(void* dataPointer, unsigned int dataLength)
+void* heap_memory_allocator::reallocate(void* , unsigned  dataLength)
 {
-    void* newPointer = realloc(dataPointer, dataLength);
-    if (newPointer == nullptr && mOutOfMemoryProc)
+    void*  = realloc(, dataLength);
+    if ( == nullptr && mOutOfMemoryProc)
     {
         // report overflow
         mOutOfMemoryProc(dataLength);
     }
-    return newPointer;
+    return ;
 }
 
-void heap_memory_allocator::deallocate(void* dataPointer)
+void heap_memory_allocator::deallocate(void* )
 {
-    if (dataPointer)
+    if ()
     {
-        free(dataPointer);
+        free();
     }
 }
 

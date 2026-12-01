@@ -24,7 +24,7 @@ class CrystalDefectModel:
 
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS materials (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             name TEXT UNIQUE,
             a FLOAT,
             c FLOAT
@@ -34,7 +34,7 @@ class CrystalDefectModel:
         # Добавляем параметры графена
         cursor.execute(
             """
-        INSERT OR IGNORE INTO materials (name, a, c)
+        INSERT OR IGNORE  materials (name, a, c)
         VALUES (?, ?, ?)
         """,
             ("graphene", self.default_params["a"], self.default_params["c"]),

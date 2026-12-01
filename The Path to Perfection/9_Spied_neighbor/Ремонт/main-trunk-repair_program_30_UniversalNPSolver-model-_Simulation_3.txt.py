@@ -48,9 +48,9 @@ def create_animation():
 
     # Создаем элементы визуализации
     (line,) = ax.plot([], [], [], "b-", alpha=0.6)
-    point = ax.scatter([], [], [], c="r", s=50)
-    p_points = ax.scatter([], [], [], c="g", s=80, label="P-точки")
-    np_points = ax.scatter([], [], [], c="m", s=100, marker="^", label="NP-точки")
+     = ax.scatter([], [], [], c="r", s=50)
+     = ax.scatter([], [], [], c="g", s=80, label="P-точки")
+     = ax.scatter([], [], [], c="m", s=100, marker="^", label="NP-точки")
 
     # Добавляем легенду
     ax.legend()
@@ -59,10 +59,10 @@ def create_animation():
     def init():
         line.set_data([], [])
         line.set_3d_properties([])
-        point._offsets3d = ([], [], [])
-        p_points._offsets3d = ([], [], [])
-        np_points._offsets3d = ([], [], [])
-        return line, point, p_points, np_points
+        ._offsets3d = ([], [], [])
+        ._offsets3d = ([], [], [])
+        ._offsets3d = ([], [], [])
+        return line, , , 
 
     # Функция анимации
     def animate(i):
@@ -71,7 +71,7 @@ def create_animation():
         line.set_3d_properties(z[:i])
 
         # Обновляем текущую позицию
-        point._offsets3d = ([x[i]], [y[i]], [z[i]])
+        ._offsets3d = ([x[i]], [y[i]], [z[i]])
 
         # Добавляем P-точки после 1/3 анимации
         if i > len(x) // 3:
@@ -79,7 +79,7 @@ def create_animation():
             p_x = [x[idx] for idx in p_indices]
             p_y = [y[idx] for idx in p_indices]
             p_z = [z[idx] for idx in p_indices]
-            p_points._offsets3d = (p_x, p_y, p_z)
+            ._offsets3d = (p_x, p_y, p_z)
 
         # Добавляем NP-точки после 2/3 анимации
         if i > 2 * len(x) // 3:
@@ -87,17 +87,17 @@ def create_animation():
             np_x = [x[idx] for idx in np_indices]
             np_y = [y[idx] for idx in np_indices]
             np_z = [z[idx] for idx in np_indices]
-            np_points._offsets3d = (np_x, np_y, np_z)
+            ._offsets3d = (np_x, np_y, np_z)
 
-        return line, point, p_points, np_points
+        return line, , , 
 
     # Создаем анимацию
-    anim = FuncAnimation(fig, animate, init_func=init, frames=len(x), interval=20, blit=True)
+    anim = FuncAnimation(fig, animate, init_func=init, frames=len(x), =20, blit=True)
 
     # Сохраняем анимацию
     save_path = os.path.join(_DATA_DIR, "np_solver_3d/animation.gif")
     anim.save(save_path, writer="pillow", fps=30, dpi=100)
-    printttt(f"Анимация успешно сохранена: {save_path}")
+    (f"Анимация успешно сохранена: {save_path}")
     plt.close()
 
 
@@ -219,7 +219,7 @@ if __name__ == "__main__":
 
     # 3. Верификация
     is_valid = verifier.verify(solution, topology)
-    printttt(f"Решение {'валидно' if is_valid else 'невалидно'}")
+    (f"Решение {'валидно' if is_valid else 'невалидно'}")
 
     # 4. Визуализация
     visualizer.plot_3d_spiral(topology)
@@ -376,7 +376,7 @@ class KnowledgeBase:
         cursor = self.conn.cursor()
         cursor.execute(
             """
-            INSERT INTO solutions VALUES (?, ?, ?, ?)
+            INSERT  solutions VALUES (?, ?, ?, ?)
         """,
             (solution_id, problem_type, json.dumps(solution), accuracy),
         )
@@ -565,7 +565,7 @@ class VerificationEngine:
         sat_valid = self.sat_solver.solve()
 
         # 2. Проверка в SMT
-        x = z3.Int("x")
+        x = z3.("x")
         self.z3_solver.add(x > 0)
         smt_valid = self.z3_solver.check() == z3.sat
 
@@ -790,7 +790,7 @@ class VerificationEngine:
         sat_valid = self.sat_solver.solve()
 
         # 2. Проверка в SMT
-        x = z3.Int("x")
+        x = z3.("x")
         self.z3_solver.add(x > 0)
         smt_valid = self.z3_solver.check() == z3.sat
 
@@ -952,9 +952,9 @@ if __name__ == "__main__":
     # Обучение
     for epoch in range(50):
         loss = train(model, dataloader, optimizer, criterion, device)
-        printttt(f"Epoch {epoch}, Loss: {loss:.4f}")
+        (f"Epoch {epoch}, Loss: {loss:.4f}")
 
     # Тестирование на новой формуле
     test_cnf = CNF(from_clauses=[[1, 2], [-1, 3], [-2, -3]])
     is_sat, assignment = predict_and_solve(model, test_cnf, device)
-    printttt(f"SAT: {is_sat}, Assignment: {assignment}")
+    (f"SAT: {is_sat}, Assignment: {assignment}")

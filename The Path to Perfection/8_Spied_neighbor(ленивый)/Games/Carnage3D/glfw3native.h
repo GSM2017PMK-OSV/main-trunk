@@ -297,7 +297,7 @@ GLFWAPI Window glfwGetX11Window(GLFWwindow* window);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The specified string is copied before this function
+ *  @ The specified string is copied before this function
  *  returns.
  *
  *  @thread_safety This function must only be called from the main thread.
@@ -323,7 +323,7 @@ GLFWAPI void glfwSetX11SelectionString(const char* string);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned string is allocated and freed by GLFW. You
+ *  @ The returned string is allocated and freed by GLFW. You
  *  should not free it yourself. It is valid until the next call to @ref
  *  glfwGetX11SelectionString or @ref glfwSetX11SelectionString, or until the
  *  library is terminated.
@@ -479,7 +479,7 @@ GLFWAPI EGLSurface glfwGetEGLSurface(GLFWwindow* window);
  *
  *  @ingroup native
  */
-GLFWAPI int glfwGetOSMesaColorBuffer(GLFWwindow* window, int* width, int* height, int* format, void** buffer);
+GLFWAPI  glfwGetOSMesaColorBuffer(GLFWwindow* window, * width, * height, * format, void** buffer);
 
 /*! @brief Retrieves the depth buffer associated with the specified window.
  *
@@ -500,7 +500,7 @@ GLFWAPI int glfwGetOSMesaColorBuffer(GLFWwindow* window, int* width, int* height
  *
  *  @ingroup native
  */
-GLFWAPI int glfwGetOSMesaDepthBuffer(GLFWwindow* window, int* width, int* height, int* bytesPerValue, void** buffer);
+GLFWAPI  glfwGetOSMesaDepthBuffer(GLFWwindow* window, * width, * height, * bytesPerValue, void** buffer);
 
 /*! @brief Returns the `OSMesaContext` of the specified window.
  *

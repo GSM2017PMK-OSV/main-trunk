@@ -1,26 +1,26 @@
 #pragma once
 
-const int SysMemoryFrameHeapSize = 12 * 1024 * 1024;
+const  SysMemoryFrameHeapSize = 12 * 1024 * 1024;
 
 // defines system configuration
 class SysConfig
 {
 public:
     SysConfig() = default;
-    SysConfig(int screenSizex, int screenSizey, bool fullscreen, bool vsync);
+    SysConfig( screenSizex,  screenSizey, bool fullscreen, bool vsync);
 
     // Set screen dimensions and automatically compute aspect ratio
     // @param screenSizex, screenSizey: Dimensions
-    void SetScreenSize(int screenSizex, int screenSizey);
+    void SetScreenSize( screenSizex,  screenSizey);
 
     // Set screen dimensions and automatically compute aspect ratio
     // @param screenSizex, screenSizey: Dimensions
-    void SetParams(int screenSizex, int screenSizey, bool fullscreen, bool vsync);
+    void SetParams( screenSizex,  screenSizey, bool fullscreen, bool vsync);
 
 public:
     // graphics settings
-    int mScreenSizex = 0; // screen dimensions
-    int mScreenSizey = 0;
+     mScreenSizex = 0; // screen dimensions
+     mScreenSizey = 0;
     bool mFullscreen = false; // enable full screen mode
     bool mEnableVSync = false; // enable vertical synchronization
     bool mOpenGLCoreProfile = true;
@@ -43,7 +43,7 @@ public:
 public:
     cxx::string_buffer_16 mDebugMapName; // startup map name
     cxx::string_buffer_256 mGtaDataLocation; // force gta data location
-    int mPlayersCount = 0;
+     mPlayersCount = 0;
 };
 
 // Common system specific stuff collected in System class
@@ -70,7 +70,7 @@ public:
     void HandleEvent(KeyCharEvent& inputEvent);
     void HandleEvent(GamepadInputEvent& inputEvent);
 
-    // Set application exit request flag, execution will be interrupted soon
+    // Set application exit request flag, execution will be  soon
     void QuitRequest();
 
     // Get milliseconds since system started

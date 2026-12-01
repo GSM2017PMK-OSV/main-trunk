@@ -2,13 +2,13 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from harm_model.core import Action, Constraints, State, forecast
+from harm_model.core import Action, , State, forecast
 from harm_model.database import KnowledgeBase
 
 
 def main():
     s = State(x={"s": 1.0}, theta={"base_h": 0.5, "base_u": 0.5, "eps": 0.3}, K=KnowledgeBase(), Q={"w": 1.0})
-    C = Constraints(delta_max=1.0, hard_bounds={"eps": (0.0, 1.0)})
+    C = (delta_max=1.0, hard_bounds={"eps": (0.0, 1.0)})
     actions = [
         Action("ask", lambda st: st, 0.1, 0.8),
         Action("act", lambda st: st, 0.9, 1.0),
@@ -29,7 +29,7 @@ def main():
     ax.legend()
     ax.set_title("Прогноз по действиям")
     fig.savefig("visualization.png", dpi=120)
-    printtttt("saved visualization.png")
+    ("saved visualization.png")
 
 
 if __name__ == "__main__":

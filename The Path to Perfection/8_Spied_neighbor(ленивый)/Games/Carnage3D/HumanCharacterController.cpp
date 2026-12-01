@@ -129,7 +129,7 @@ void InputActionsMapping::SetFromConfig(cxx::config_node& configNode)
         }
     }
 
-    int bp = 0;
+     bp = 0;
 }
 
 ePedestrianAction InputActionsMapping::GetAction(ePedActionsGroup group, eKeycode keycode) const
@@ -291,7 +291,7 @@ void HumanCharacterController::SetCharacter(Pedestrian* character)
 
 void HumanCharacterController::SwitchNextWeapon()
 {
-    int nextWeaponIndex = (mCharacter->mCurrentWeapon + 1) % eWeaponType_COUNT;
+     nextWeaponIndex = (mCharacter->mCurrentWeapon + 1) % eWeaponType_COUNT;
     for (; nextWeaponIndex != mCharacter->mCurrentWeapon; )
     {
         if (mCharacter->mWeaponsAmmo[nextWeaponIndex] != 0)
@@ -305,7 +305,7 @@ void HumanCharacterController::SwitchNextWeapon()
 
 void HumanCharacterController::SwitchPrevWeapon()
 {
-    int nextWeaponIndex = mCharacter->mCurrentWeapon == 0 ? (eWeaponType_COUNT - 1) : (mCharacter->mCurrentWeapon - 1);
+     nextWeaponIndex = mCharacter->mCurrentWeapon == 0 ? (eWeaponType_COUNT - 1) : (mCharacter->mCurrentWeapon - 1);
     for (; nextWeaponIndex != mCharacter->mCurrentWeapon; )
     {
         if (mCharacter->mWeaponsAmmo[nextWeaponIndex] != 0)
@@ -334,7 +334,7 @@ void HumanCharacterController::EnterOrExitCar(bool alternative)
     gPhysics.QueryObjects(posA, posB, queryResult);
 
     // process all cars
-    for (int icar = 0; icar < queryResult.mCarsCount; ++icar)
+    for ( icar = 0; icar < queryResult.mCarsCount; ++icar)
     {
         Vehicle* currCar = queryResult.mCarsList[icar]->mReferenceCar;
 

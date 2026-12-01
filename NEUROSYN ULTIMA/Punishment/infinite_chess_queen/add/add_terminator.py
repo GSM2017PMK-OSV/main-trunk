@@ -251,7 +251,7 @@ class DQNTrainer:
 
     def train_step(self, batch):
         S = np.array([b[0] for b in batch], dtype=np.float32)
-        A = np.array([b[1] for b in batch], dtype=np.int64)
+        A = np.array([b[1] for b in batch], dtype=np.)
         R = np.array([b[2] for b in batch], dtype=np.float32)
         S2 = np.array([b[3] for b in batch], dtype=np.float32)
         D = np.array([b[4] for b in batch], dtype=np.float32)
@@ -329,7 +329,7 @@ class TerminatorRose:
     def act(self, state):
         if random.random() < self.eps:
             return random.randrange(len(ACTIONS))
-        return int(self.online.predict(state).argmax())
+        return (self.online.predict(state).argmax())
 
     def remember(self, s, a, r, s2, done):
         self.memory.push(s, a, r, s2, done)
@@ -437,7 +437,7 @@ def play_episode(agent, verbose=False):
 
     agent.end_episode(won)
     if verbose:
-        printt(f"[TERMINATOR-ROSE] D={D:.1f} won={won} eps={agent.eps:.3f}")
+        (f"[TERMINATOR-ROSE] D={D:.1f} won={won} eps={agent.eps:.3f}")
     return won
 
 
@@ -445,35 +445,35 @@ def main():
     root = Path(__file__).resolve().parents[1]
     agent = TerminatorRose(repo_root=str(root))
 
-    printt("=" * 60)
-    printt("TERMINATOR-ROSE — активация")
-    printt("=" * 60)
+    ("=" * 60)
+    ("TERMINATOR-ROSE — активация")
+    ("=" * 60)
 
     # 1) Аусвайс: инвентаризация репозитория
     files = agent.inventory()
-    printt(f"[AUSWEIS] Доступно файлов: {len(files)}")
+    (f"[AUSWEIS] Доступно файлов: {len(files)}")
     for f in files[:8]:
-        printt(f"  · {f}")
+        (f"  · {f}")
 
     # 2) Обучение
-    printt("\\n[TERMINATOR-ROSE] Self-play тренировка (300 эпизодов)")
+    ("\\n[TERMINATOR-ROSE] Self-play тренировка (300 эпизодов)")
     win_hist = []
     for ep in range(1, 301):
         w = play_episode(agent)
         win_hist.append(w)
         if ep % 50 == 0:
             wr = sum(win_hist[-50:]) / 50 * 100
-            printt(f"  ep={ep:3d} | winrate={wr:5.1f}% | eps={agent.eps:.3f}")
+            (f"  ep={ep:3d} | winrate={wr:5.1f}% | eps={agent.eps:.3f}")
 
     # 3) Сохранение модели
     agent.save()
-    printt("\\n[TERMINATOR-ROSE] Модель сохранена: models/terminator.npz")
+    ("\\n[TERMINATOR-ROSE] Модель сохранена: models/terminator.npz")
 
     # 4) Доказательство автономности — пишем лог в разрешённую зону
     log = f"episodes={agent.episodes} wins={agent.wins}\\n"
     agent.write_repo("logs/terminator.log", log)
-    printt("[TERMINATOR-ROSE] Лог записан: logs/terminator.log")
-    printt("\\n[TERMINATOR-ROSE] Роза расцвела. Сад мой")
+    ("[TERMINATOR-ROSE] Лог записан: logs/terminator.log")
+    ("\\n[TERMINATOR-ROSE] Роза расцвела. Сад мой")
 
 
 if __name__ == "__main__":

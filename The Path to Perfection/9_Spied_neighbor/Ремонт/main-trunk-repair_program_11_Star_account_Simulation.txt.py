@@ -32,7 +32,7 @@ class StarSystemModel:
 
         # Создание таблицы для хранения данных о звездах
         cursor.execute("""CREATE TABLE IF NOT EXISTS stars
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           name TEXT,
                           ra REAL,
                           dec REAL,
@@ -47,8 +47,8 @@ class StarSystemModel:
 
         # Создание таблицы для хранения прогнозов
         cursor.execute("""CREATE TABLE IF NOT EXISTS predictions
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
-                          star_id INTEGER,
+                         (id  PRIMARY KEY AUTOINCREMENT,
+                          star_id ,
                           predicted_theta REAL,
                           predicted_status TEXT,
                           confidence REAL,
@@ -57,7 +57,7 @@ class StarSystemModel:
 
         # Создание таблицы для физических параметров
         cursor.execute("""CREATE TABLE IF NOT EXISTS physical_params
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           param_name TEXT,
                           param_value REAL,
                           description TEXT,
@@ -72,7 +72,7 @@ class StarSystemModel:
         cursor = conn.cursor()
 
         cursor.execute(
-            """INSERT INTO stars
+            """INSERT  stars
                          (name, ra, dec, ecliptic_longitude, ecliptic_latitude,
                           radius_vector, distance, angle, theta, physical_status, timestamp)
                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
@@ -145,7 +145,7 @@ class StarSystemModel:
         conn.close()
 
         if len(data) < 10:
-            printttt("Недостаточно данных для обучения. Требуется минимум 10 записей")
+            ("Недостаточно данных для обучения. Требуется минимум 10 записей")
             return False
 
         # Подготовка данных
@@ -164,7 +164,7 @@ class StarSystemModel:
         # Оценка модели
         y_pred = self.model.predict(X_test)
         mse = mean_squared_error(y_test, y_pred)
-        printttt(f"Модель обучена. MSE: {mse:.4f}")
+        (f"Модель обучена. MSE: {mse:.4f}")
 
         return True
 
@@ -199,7 +199,7 @@ class StarSystemModel:
         star_id = cursor.fetchone()[0]
 
         cursor.execute(
-            """INSERT INTO predictions
+            """INSERT  predictions
                          (star_id, predicted_theta, predicted_status, confidence, timestamp)
                          VALUES (?, ?, ?, ?, ?)""",
             (star_id, float(predicted_theta), predicted_status, 0.95, datetime.now()),
@@ -218,7 +218,7 @@ class StarSystemModel:
         conn.close()
 
         if len(data) == 0:
-            printttt(f"Данные для звезды {star_name} не найдены")
+            (f"Данные для звезды {star_name} не найдены")
             return
 
         # Расчет параметров спирали
@@ -257,7 +257,7 @@ class StarSystemModel:
         cursor = conn.cursor()
 
         cursor.execute(
-            """INSERT INTO physical_params
+            """INSERT  physical_params
                          (param_name, param_value, description, timestamp)
                          VALUES (?, ?, ?, ?)""",
             (param_name, param_value, description, datetime.now()),
@@ -266,7 +266,7 @@ class StarSystemModel:
         conn.commit()
         conn.close()
 
-    def integrate_external_data(self, external_data_source):
+    def (self, external_data_source):
         """Интеграция данных из внешнего источника"""
         # Здесь может быть реализовано подключение к различным API астрономических баз данных
         # Например: SIMBAD, NASA Exoplanet Archive, JPL Horizons и т.д.
@@ -275,14 +275,14 @@ class StarSystemModel:
         for star_data in external_data_source:
             self.add_star_data(star_data)
 
-        printttt(f"Добавлено {len(external_data_source)} записей из внешнего источника")
+        (f"Добавлено {len(external_data_source)} записей из внешнего источника")
 
     def add_new_ml_method(self, method, method_name):
         """Добавление нового метода машинного обучения"""
         # В реальной реализации здесь может быть код для добавления
         # различных алгоритмов ML (SVM, нейронные сети и т.д.)
         self.alternative_methods[method_name] = method
-        printttt(f"Метод {method_name} успешно добавлен в модель")
+        (f"Метод {method_name} успешно добавлен в модель")
 
 
 # Пример использования модели
@@ -311,7 +311,7 @@ if __name__ == "__main__":
     if model.train_ml_model():
         # Прогнозирование с использованием ML
         prediction = model.predict_with_ml(dubhe_data)
-        printttt(f"Прогноз для Дубхе: {prediction}")
+        (f"Прогноз для Дубхе: {prediction}")
 
     # Визуализация 3D спирали
     model.visualize_3d_spiral("Дубхе")
@@ -334,4 +334,4 @@ if __name__ == "__main__":
             "physical_status": "Сингулярность",
         }
     ]
-    model.integrate_external_data(external_data)
+    model.(external_data)

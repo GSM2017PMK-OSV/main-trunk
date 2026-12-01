@@ -10,7 +10,7 @@ namespace cxx
             if (astring.length() != bstring.length())
                 return false;
 
-            const int iresult = cxx_stricmp(astring.c_str(), bstring.c_str());
+            const  iresult = cxx_stricmp(astring.c_str(), bstring.c_str());
             return iresult == 0;
         }
     };
@@ -19,7 +19,7 @@ namespace cxx
     {
         inline bool operator () (const std::string& astring, const std::string& bstring) const
         {
-            const int iresult = cxx_stricmp(astring.c_str(), bstring.c_str());
+            const  iresult = cxx_stricmp(astring.c_str(), bstring.c_str());
             return iresult < 0;
         }
     };
@@ -32,9 +32,9 @@ namespace cxx
             FNV_PRIME = 16777619U
         };
 
-        inline unsigned int operator() (const std::string& theString) const
+        inline unsigned  operator() (const std::string& theString) const
         {
-            unsigned int result_value = FNV_OFFSET_BASIS;
+            unsigned  result_value = FNV_OFFSET_BASIS;
             for (char c: theString)
             {
                 result_value ^= tolower(c);
@@ -67,12 +67,12 @@ namespace cxx
 
     //////////////////////////////////////////////////////////////////////////
 
-    // fast printttttttttttt formatted string into destination buffer
+    // fast  formatted string  destination buffer
     // @param buffer_string: Destination buffer
     // @param buffer_size: Destination buffer size
     // @param format_string: String format
-    int f_snprinttttttttttttf(char* buffer_string, int buffer_size, const char* format_string, ...);
-    int f_vsnprinttttttttttttf(char* buffer_string, int buffer_size, const char* format_string, va_list args_list);
+     (char* buffer_string,  buffer_size, const char* format_string, ...);
+     (char* buffer_string,  buffer_size, const char* format_string, va_list args_list);
 
     //////////////////////////////////////////////////////////////////////////
 
@@ -81,21 +81,21 @@ namespace cxx
     {
     public:
         // get string buffer capacity and content length
-        inline int get_capacity() const { return mBufferCapacity; }
-        inline int get_length() const
+        inline  get_capacity() const { return mBufferCapacity; }
+        inline  get_length() const
         {
             return mBufferEnd - mBufferPtr;
         }
         // clear string buffer content
         void clear();
 
-        // get c-string pointer for read only access
+        // get c-string  for read only access
         inline const char* c_str() const
         {
             debug_assert(mBufferPtr);
             return mBufferPtr;
         }
-        // get c-string pointer for both reading and write data
+        // get c-string  for both reading and write data
         inline char* c_str()
         {
             debug_assert(mBufferPtr);
@@ -113,11 +113,11 @@ namespace cxx
         // set string buffer content
         // @param sourceString: Source string
         // @param length: Source string length, optional
-        void set_content(const char* sourceString, int length = 0);
+        void set_content(const char* sourceString,  length = 0);
 
-        //printttttttttttt formatted
+        // formatted
         // @param szFormatString: Format string
-        int printtttttttttttf(const char* szFormatString, ...);
+         (const char* szFormatString, ...);
 
         // remove whitespace characters on front and back of the string buffer
         void trim_left();
@@ -125,13 +125,13 @@ namespace cxx
         void trim();
 
         // get string buffer character by index
-        inline char& operator [] (int ichar)
+        inline char& operator [] ( ichar)
         {
             debug_assert(ichar > -1 && ichar < get_length());
             return mBufferPtr[ichar];
         }
         // get string buffer character by index
-        inline char operator [] (int ichar) const
+        inline char operator [] ( ichar) const
         {
             debug_assert(ichar > -1 && ichar < get_length());
             return mBufferPtr[ichar];
@@ -142,21 +142,21 @@ namespace cxx
 
     protected:
         // base string buffer could be instantiated only by derived class
-        string_buffer(char* buffer_begin, char* buffer_end, int buffer_capacity);
+        string_buffer(char* buffer_begin, char* buffer_end,  buffer_capacity);
 
     private:
         char* mBufferPtr;
         char* mBufferEnd;
-        int mBufferCapacity;
+         mBufferCapacity;
     };
 
     //////////////////////////////////////////////////////////////////////////
 
     // template string buffer with capacity specialization
-    template<unsigned int BufferCapacity>
+    template<unsigned  BufferCapacity>
     class string_buffer_t: public string_buffer
     {
-        template<unsigned int N> friend class string_buffer_t;
+        template<unsigned  N> friend class string_buffer_t;
 
     public:
         string_buffer_t()
@@ -164,13 +164,13 @@ namespace cxx
         {}
         // @param szString: Initial content
         // @param stringLength: Initial content length, optional
-        string_buffer_t(const char* szString, int stringLength = 0)
+        string_buffer_t(const char* szString,  stringLength = 0)
             : string_buffer(mStringBuffer, mStringBuffer, BufferCapacity)
         {
             set_content(szString, stringLength);
         }
         // @param sourceBuffer: Source buffer with initial content
-        template<unsigned int OtherStringBufferCapacity>
+        template<unsigned  OtherStringBufferCapacity>
         string_buffer_t(const string_buffer_t<OtherStringBufferCapacity>& sourceBuffer)
             : string_buffer(mStringBuffer, mStringBuffer, BufferCapacity)
         {
@@ -178,7 +178,7 @@ namespace cxx
         }
         // set content
         // @param sourceBuffer: Source buffer
-        template<unsigned int OtherStringBufferCapacity>
+        template<unsigned  OtherStringBufferCapacity>
         inline string_buffer_t& operator = (const string_buffer_t<OtherStringBufferCapacity>& sourceBuffer)
         {
             set_content(sourceBuffer.mBufferPtr, sourceBuffer.get_length());
@@ -219,7 +219,7 @@ namespace cxx
         }
         // Parse next argument from input stream
         // @param output: Result
-        bool parse_next(int& output);
+        bool parse_next(& output);
         bool parse_next(float& output);
         bool parse_next(bool& output);
         bool parse_next_string();
@@ -232,7 +232,7 @@ namespace cxx
     //////////////////////////////////////////////////////////////////////////
 
     // get length of common prefix in two strings
-    int count_common_prefix_length(const char* string_a, const char* string_b);
+     count_common_prefix_length(const char* string_a, const char* string_b);
     
     // test whether string has specific suffix or prefix, case sensitive
     bool has_prefix(const char* string_a, const char* prefix_string);

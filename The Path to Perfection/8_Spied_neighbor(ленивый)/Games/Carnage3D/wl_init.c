@@ -24,7 +24,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <assert.h>
 #include <errno.h>
@@ -39,15 +39,15 @@
 #include <wayland-client.h>
 
 
-static inline int min(int n1, int n2)
+static inline  min( n1,  n2)
 {
     return n1 < n2 ? n1 : n2;
 }
 
 static _GLFWwindow* findWindowFromDecorationSurface(struct wl_surface* surface,
-                                                    int* which)
+                                                    * which)
 {
-    int focus;
+     focus;
     _GLFWwindow* window = _glfw.windowListHead;
     if (!which)
         which = &focus;
@@ -78,9 +78,9 @@ static _GLFWwindow* findWindowFromDecorationSurface(struct wl_surface* surface,
     return window;
 }
 
-static void pointerHandleEnter(void* data,
-                               struct wl_pointer* pointer,
-                               uint32_t serial,
+static void (void* data,
+                               struct * ,
+                                serial,
                                struct wl_surface* surface,
                                wl_fixed_t sx,
                                wl_fixed_t sy)
@@ -89,7 +89,7 @@ static void pointerHandleEnter(void* data,
     if (!surface)
         return;
 
-    int focus = 0;
+     focus = 0;
     _GLFWwindow* window = wl_surface_get_user_data(surface);
     if (!window)
     {
@@ -100,7 +100,7 @@ static void pointerHandleEnter(void* data,
 
     window->wl.decorations.focus = focus;
     _glfw.wl.serial = serial;
-    _glfw.wl.pointerFocus = window;
+    _glfw.wl. = window;
 
     window->wl.hovered = GLFW_TRUE;
 
@@ -108,12 +108,12 @@ static void pointerHandleEnter(void* data,
     _glfwInputCursorEnter(window, GLFW_TRUE);
 }
 
-static void pointerHandleLeave(void* data,
-                               struct wl_pointer* pointer,
-                               uint32_t serial,
+static void (void* data,
+                               struct * ,
+                                serial,
                                struct wl_surface* surface)
 {
-    _GLFWwindow* window = _glfw.wl.pointerFocus;
+    _GLFWwindow* window = _glfw.wl.;
 
     if (!window)
         return;
@@ -121,7 +121,7 @@ static void pointerHandleLeave(void* data,
     window->wl.hovered = GLFW_FALSE;
 
     _glfw.wl.serial = serial;
-    _glfw.wl.pointerFocus = NULL;
+    _glfw.wl. = NULL;
     _glfwInputCursorEnter(window, GLFW_FALSE);
 }
 
@@ -132,7 +132,7 @@ static void setCursor(_GLFWwindow* window, const char* name)
     struct wl_cursor_image* image;
     struct wl_surface* surface = _glfw.wl.cursorSurface;
     struct wl_cursor_theme* theme = _glfw.wl.cursorTheme;
-    int scale = 1;
+     scale = 1;
 
     if (window->wl.scale > 1 && _glfw.wl.cursorThemeHiDPI)
     {
@@ -158,7 +158,7 @@ static void setCursor(_GLFWwindow* window, const char* name)
     buffer = wl_cursor_image_get_buffer(image);
     if (!buffer)
         return;
-    wl_pointer_set_cursor(_glfw.wl.pointer, _glfw.wl.serial,
+    (_glfw.wl., _glfw.wl.serial,
                           surface,
                           image->hotspot_x / scale,
                           image->hotspot_y / scale);
@@ -169,13 +169,13 @@ static void setCursor(_GLFWwindow* window, const char* name)
     wl_surface_commit(surface);
 }
 
-static void pointerHandleMotion(void* data,
-                                struct wl_pointer* pointer,
-                                uint32_t time,
+static void (void* data,
+                                struct * ,
+                                 time,
                                 wl_fixed_t sx,
                                 wl_fixed_t sy)
 {
-    _GLFWwindow* window = _glfw.wl.pointerFocus;
+    _GLFWwindow* window = _glfw.wl.;
     const char* cursorName;
 
     if (!window)
@@ -228,18 +228,18 @@ static void pointerHandleMotion(void* data,
     setCursor(window, cursorName);
 }
 
-static void pointerHandleButton(void* data,
-                                struct wl_pointer* pointer,
-                                uint32_t serial,
-                                uint32_t time,
-                                uint32_t button,
-                                uint32_t state)
+static void (void* data,
+                                struct * ,
+                                 serial,
+                                 time,
+                                 button,
+                                 state)
 {
-    _GLFWwindow* window = _glfw.wl.pointerFocus;
-    int glfwButton;
+    _GLFWwindow* window = _glfw.wl.;
+     glfwButton;
 
     // Both xdg-shell and wl_shell use the same values.
-    uint32_t edges = WL_SHELL_SURFACE_RESIZE_NONE;
+     edges = WL_SHELL_SURFACE_RESIZE_NONE;
 
     if (!window)
         return;
@@ -317,21 +317,21 @@ static void pointerHandleButton(void* data,
 
     _glfwInputMouseClick(window,
                          glfwButton,
-                         state == WL_POINTER_BUTTON_STATE_PRESSED
+                         state == 
                                 ? GLFW_PRESS
                                 : GLFW_RELEASE,
                          _glfw.wl.xkb.modifiers);
 }
 
-static void pointerHandleAxis(void* data,
-                              struct wl_pointer* pointer,
-                              uint32_t time,
-                              uint32_t axis,
+static void (void* data,
+                              struct * ,
+                               time,
+                               axis,
                               wl_fixed_t value)
 {
-    _GLFWwindow* window = _glfw.wl.pointerFocus;
+    _GLFWwindow* window = _glfw.wl.;
     double x = 0.0, y = 0.0;
-    // Wayland scroll events are in pointer motion coordinate space (think two
+    // Wayland scroll events are in  motion coordinate space (think two
     // finger scroll).  The factor 10 is commonly used to convert to "scroll
     // step means 1.0.
     const double scrollFactor = 1.0 / 10.0;
@@ -339,30 +339,30 @@ static void pointerHandleAxis(void* data,
     if (!window)
         return;
 
-    assert(axis == WL_POINTER_AXIS_HORIZONTAL_SCROLL ||
-           axis == WL_POINTER_AXIS_VERTICAL_SCROLL);
+    assert(axis ==  ||
+           axis == );
 
-    if (axis == WL_POINTER_AXIS_HORIZONTAL_SCROLL)
+    if (axis == )
         x = wl_fixed_to_double(value) * scrollFactor;
-    else if (axis == WL_POINTER_AXIS_VERTICAL_SCROLL)
+    else if (axis == )
         y = wl_fixed_to_double(value) * scrollFactor;
 
     _glfwInputScroll(window, x, y);
 }
 
-static const struct wl_pointer_listener pointerListener = {
-    pointerHandleEnter,
-    pointerHandleLeave,
-    pointerHandleMotion,
-    pointerHandleButton,
-    pointerHandleAxis,
+static const struct   = {
+    ,
+    ,
+    ,
+    ,
+    ,
 };
 
 static void keyboardHandleKeymap(void* data,
                                  struct wl_keyboard* keyboard,
-                                 uint32_t format,
-                                 int fd,
-                                 uint32_t size)
+                                  format,
+                                  fd,
+                                  size)
 {
     struct xkb_keymap* keymap;
     struct xkb_state* state;
@@ -462,7 +462,7 @@ static void keyboardHandleKeymap(void* data,
 
 static void keyboardHandleEnter(void* data,
                                 struct wl_keyboard* keyboard,
-                                uint32_t serial,
+                                 serial,
                                 struct wl_surface* surface,
                                 struct wl_array* keys)
 {
@@ -485,7 +485,7 @@ static void keyboardHandleEnter(void* data,
 
 static void keyboardHandleLeave(void* data,
                                 struct wl_keyboard* keyboard,
-                                uint32_t serial,
+                                 serial,
                                 struct wl_surface* surface)
 {
     _GLFWwindow* window = _glfw.wl.keyboardFocus;
@@ -498,7 +498,7 @@ static void keyboardHandleLeave(void* data,
     _glfwInputWindowFocus(window, GLFW_FALSE);
 }
 
-static int toGLFWKeyCode(uint32_t key)
+static  toGLFWKeyCode( key)
 {
     if (key < sizeof(_glfw.wl.keycodes) / sizeof(_glfw.wl.keycodes[0]))
         return _glfw.wl.keycodes[key];
@@ -528,9 +528,9 @@ static xkb_keysym_t composeSymbol(xkb_keysym_t sym)
 }
 #endif
 
-static GLFWbool inputChar(_GLFWwindow* window, uint32_t key)
+static GLFWbool inputChar(_GLFWwindow* window,  key)
 {
-    uint32_t code, numSyms;
+     code, numSyms;
     long cp;
     const xkb_keysym_t *syms;
     xkb_keysym_t sym;
@@ -548,8 +548,8 @@ static GLFWbool inputChar(_GLFWwindow* window, uint32_t key)
         cp = _glfwKeySym2Unicode(sym);
         if (cp != -1)
         {
-            const int mods = _glfw.wl.xkb.modifiers;
-            const int plain = !(mods & (GLFW_MOD_CONTROL | GLFW_MOD_ALT));
+            const  mods = _glfw.wl.xkb.modifiers;
+            const  plain = !(mods & (GLFW_MOD_CONTROL | GLFW_MOD_ALT));
             _glfwInputChar(window, cp, mods, plain);
         }
     }
@@ -559,13 +559,13 @@ static GLFWbool inputChar(_GLFWwindow* window, uint32_t key)
 
 static void keyboardHandleKey(void* data,
                               struct wl_keyboard* keyboard,
-                              uint32_t serial,
-                              uint32_t time,
-                              uint32_t key,
-                              uint32_t state)
+                               serial,
+                               time,
+                               key,
+                               state)
 {
-    int keyCode;
-    int action;
+     keyCode;
+     action;
     _GLFWwindow* window = _glfw.wl.keyboardFocus;
     GLFWbool shouldRepeat;
     struct itimerspec timer = {};
@@ -590,9 +590,9 @@ static void keyboardHandleKey(void* data,
             _glfw.wl.keyboardLastKey = keyCode;
             _glfw.wl.keyboardLastScancode = key;
             if (_glfw.wl.keyboardRepeatRate > 1)
-                timer.it_interval.tv_nsec = 1000000000 / _glfw.wl.keyboardRepeatRate;
+                timer..tv_nsec = 1000000000 / _glfw.wl.keyboardRepeatRate;
             else
-                timer.it_interval.tv_sec = 1;
+                timer..tv_sec = 1;
             timer.it_value.tv_sec = _glfw.wl.keyboardRepeatDelay / 1000;
             timer.it_value.tv_nsec = (_glfw.wl.keyboardRepeatDelay % 1000) * 1000000;
         }
@@ -602,14 +602,14 @@ static void keyboardHandleKey(void* data,
 
 static void keyboardHandleModifiers(void* data,
                                     struct wl_keyboard* keyboard,
-                                    uint32_t serial,
-                                    uint32_t modsDepressed,
-                                    uint32_t modsLatched,
-                                    uint32_t modsLocked,
-                                    uint32_t group)
+                                     serial,
+                                     modsDepressed,
+                                     modsLatched,
+                                     modsLocked,
+                                     group)
 {
     xkb_mod_mask_t mask;
-    unsigned int modifiers = 0;
+    unsigned  modifiers = 0;
 
     _glfw.wl.serial = serial;
 
@@ -647,8 +647,8 @@ static void keyboardHandleModifiers(void* data,
 #ifdef WL_KEYBOARD_REPEAT_INFO_SINCE_VERSION
 static void keyboardHandleRepeatInfo(void* data,
                                      struct wl_keyboard* keyboard,
-                                     int32_t rate,
-                                     int32_t delay)
+                                      rate,
+                                      delay)
 {
     if (keyboard != _glfw.wl.keyboard)
         return;
@@ -673,15 +673,15 @@ static void seatHandleCapabilities(void* data,
                                    struct wl_seat* seat,
                                    enum wl_seat_capability caps)
 {
-    if ((caps & WL_SEAT_CAPABILITY_POINTER) && !_glfw.wl.pointer)
+    if ((caps & ) && !_glfw.wl.)
     {
-        _glfw.wl.pointer = wl_seat_get_pointer(seat);
-        wl_pointer_add_listener(_glfw.wl.pointer, &pointerListener, NULL);
+        _glfw.wl. = (seat);
+        (_glfw.wl., &, NULL);
     }
-    else if (!(caps & WL_SEAT_CAPABILITY_POINTER) && _glfw.wl.pointer)
+    else if (!(caps & ) && _glfw.wl.)
     {
-        wl_pointer_destroy(_glfw.wl.pointer);
-        _glfw.wl.pointer = NULL;
+        (_glfw.wl.);
+        _glfw.wl. = NULL;
     }
 
     if ((caps & WL_SEAT_CAPABILITY_KEYBOARD) && !_glfw.wl.keyboard)
@@ -730,7 +730,7 @@ static void dataDeviceHandleDataOffer(void* data,
 
 static void dataDeviceHandleEnter(void* data,
                                   struct wl_data_device* dataDevice,
-                                  uint32_t serial,
+                                   serial,
                                   struct wl_surface *surface,
                                   wl_fixed_t x,
                                   wl_fixed_t y,
@@ -745,7 +745,7 @@ static void dataDeviceHandleLeave(void* data,
 
 static void dataDeviceHandleMotion(void* data,
                                    struct wl_data_device* dataDevice,
-                                   uint32_t time,
+                                    time,
                                    wl_fixed_t x,
                                    wl_fixed_t y)
 {
@@ -773,7 +773,7 @@ static const struct wl_data_device_listener dataDeviceListener = {
 
 static void wmBaseHandlePing(void* data,
                              struct xdg_wm_base* wmBase,
-                             uint32_t serial)
+                              serial)
 {
     xdg_wm_base_pong(wmBase, serial);
 }
@@ -784,102 +784,102 @@ static const struct xdg_wm_base_listener wmBaseListener = {
 
 static void registryHandleGlobal(void* data,
                                  struct wl_registry* registry,
-                                 uint32_t name,
-                                 const char* interface,
-                                 uint32_t version)
+                                  name,
+                                 const char* ,
+                                  version)
 {
-    if (strcmp(interface, "wl_compositor") == 0)
+    if (strcmp(, "wl_compositor") == 0)
     {
         _glfw.wl.compositorVersion = min(3, version);
         _glfw.wl.compositor =
-            wl_registry_bind(registry, name, &wl_compositor_interface,
+            wl_registry_bind(registry, name, &,
                              _glfw.wl.compositorVersion);
     }
-    else if (strcmp(interface, "wl_subcompositor") == 0)
+    else if (strcmp(, "wl_subcompositor") == 0)
     {
         _glfw.wl.subcompositor =
-            wl_registry_bind(registry, name, &wl_subcompositor_interface, 1);
+            wl_registry_bind(registry, name, &, 1);
     }
-    else if (strcmp(interface, "wl_shm") == 0)
+    else if (strcmp(, "wl_shm") == 0)
     {
         _glfw.wl.shm =
-            wl_registry_bind(registry, name, &wl_shm_interface, 1);
+            wl_registry_bind(registry, name, &, 1);
     }
-    else if (strcmp(interface, "wl_shell") == 0)
+    else if (strcmp(, "wl_shell") == 0)
     {
         _glfw.wl.shell =
-            wl_registry_bind(registry, name, &wl_shell_interface, 1);
+            wl_registry_bind(registry, name, &, 1);
     }
-    else if (strcmp(interface, "wl_output") == 0)
+    else if (strcmp(, "wl_output") == 0)
     {
         _glfwAddOutputWayland(name, version);
     }
-    else if (strcmp(interface, "wl_seat") == 0)
+    else if (strcmp(, "wl_seat") == 0)
     {
         if (!_glfw.wl.seat)
         {
             _glfw.wl.seatVersion = min(4, version);
             _glfw.wl.seat =
-                wl_registry_bind(registry, name, &wl_seat_interface,
+                wl_registry_bind(registry, name, &,
                                  _glfw.wl.seatVersion);
             wl_seat_add_listener(_glfw.wl.seat, &seatListener, NULL);
         }
     }
-    else if (strcmp(interface, "wl_data_device_manager") == 0)
+    else if (strcmp(, "wl_data_device_manager") == 0)
     {
         if (!_glfw.wl.dataDeviceManager)
         {
             _glfw.wl.dataDeviceManager =
                 wl_registry_bind(registry, name,
-                                 &wl_data_device_manager_interface, 1);
+                                 &, 1);
         }
     }
-    else if (strcmp(interface, "xdg_wm_base") == 0)
+    else if (strcmp(, "xdg_wm_base") == 0)
     {
         _glfw.wl.wmBase =
-            wl_registry_bind(registry, name, &xdg_wm_base_interface, 1);
+            wl_registry_bind(registry, name, &, 1);
         xdg_wm_base_add_listener(_glfw.wl.wmBase, &wmBaseListener, NULL);
     }
-    else if (strcmp(interface, "zxdg_decoration_manager_v1") == 0)
+    else if (strcmp(, "zxdg_decoration_manager_v1") == 0)
     {
         _glfw.wl.decorationManager =
             wl_registry_bind(registry, name,
-                             &zxdg_decoration_manager_v1_interface,
+                             &,
                              1);
     }
-    else if (strcmp(interface, "wp_viewporter") == 0)
+    else if (strcmp(, "wp_viewporter") == 0)
     {
         _glfw.wl.viewporter =
-            wl_registry_bind(registry, name, &wp_viewporter_interface, 1);
+            wl_registry_bind(registry, name, &, 1);
     }
-    else if (strcmp(interface, "zwp_relative_pointer_manager_v1") == 0)
+    else if (strcmp(, "") == 0)
     {
-        _glfw.wl.relativePointerManager =
+        _glfw.wl. =
             wl_registry_bind(registry, name,
-                             &zwp_relative_pointer_manager_v1_interface,
+                             &,
                              1);
     }
-    else if (strcmp(interface, "zwp_pointer_constraints_v1") == 0)
+    else if (strcmp(, "") == 0)
     {
-        _glfw.wl.pointerConstraints =
+        _glfw.wl. =
             wl_registry_bind(registry, name,
-                             &zwp_pointer_constraints_v1_interface,
+                             &,
                              1);
     }
-    else if (strcmp(interface, "zwp_idle_inhibit_manager_v1") == 0)
+    else if (strcmp(, "zwp_idle_inhibit_manager_v1") == 0)
     {
         _glfw.wl.idleInhibitManager =
             wl_registry_bind(registry, name,
-                             &zwp_idle_inhibit_manager_v1_interface,
+                             &,
                              1);
     }
 }
 
 static void registryHandleGlobalRemove(void *data,
                                        struct wl_registry *registry,
-                                       uint32_t name)
+                                        name)
 {
-    int i;
+     i;
     _GLFWmonitor* monitor;
 
     for (i = 0; i < _glfw.monitorCount; ++i)
@@ -903,7 +903,7 @@ static const struct wl_registry_listener registryListener = {
 //
 static void createKeyTables(void)
 {
-    int scancode;
+     scancode;
 
     memset(_glfw.wl.keycodes, -1, sizeof(_glfw.wl.keycodes));
     memset(_glfw.wl.scancodes, -1, sizeof(_glfw.wl.scancodes));
@@ -969,7 +969,7 @@ static void createKeyTables(void)
     _glfw.wl.keycodes[KEY_MENU]       = GLFW_KEY_MENU;
     _glfw.wl.keycodes[KEY_NUMLOCK]    = GLFW_KEY_NUM_LOCK;
     _glfw.wl.keycodes[KEY_CAPSLOCK]   = GLFW_KEY_CAPS_LOCK;
-    _glfw.wl.keycodes[KEY_PRINT]      = GLFW_KEY_PRINT_SCREEN;
+    _glfw.wl.keycodes[]      = ;
     _glfw.wl.keycodes[KEY_SCROLLLOCK] = GLFW_KEY_SCROLL_LOCK;
     _glfw.wl.keycodes[KEY_PAUSE]      = GLFW_KEY_PAUSE;
     _glfw.wl.keycodes[KEY_DELETE]     = GLFW_KEY_DELETE;
@@ -1038,13 +1038,13 @@ static void createKeyTables(void)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformInit(void)
+ _glfwPlatformInit(void)
 {
     const char *cursorTheme;
     const char *cursorSizeStr;
     char *cursorSizeEnd;
     long cursorSizeLong;
-    int cursorSize;
+     cursorSize;
 
     _glfw.wl.cursor.handle = _glfw_dlopen("libwayland-cursor.so.0");
     if (!_glfw.wl.cursor.handle)
@@ -1164,7 +1164,7 @@ int _glfwPlatformInit(void)
     if (_glfw.wl.seatVersion >= 4)
         _glfw.wl.timerfd = timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC);
 
-    if (_glfw.wl.pointer && _glfw.wl.shm)
+    if (_glfw.wl. && _glfw.wl.shm)
     {
         cursorTheme = getenv("XCURSOR_THEME");
         cursorSizeStr = getenv("XCURSOR_SIZE");
@@ -1173,8 +1173,8 @@ int _glfwPlatformInit(void)
         {
             errno = 0;
             cursorSizeLong = strtol(cursorSizeStr, &cursorSizeEnd, 10);
-            if (!*cursorSizeEnd && !errno && cursorSizeLong > 0 && cursorSizeLong <= INT_MAX)
-                cursorSize = (int)cursorSizeLong;
+            if (!*cursorSizeEnd && !errno && cursorSizeLong > 0 && cursorSizeLong <= )
+                cursorSize = ()cursorSizeLong;
         }
         _glfw.wl.cursorTheme =
             wl_cursor_theme_load(cursorTheme, cursorSize, _glfw.wl.shm);
@@ -1273,16 +1273,16 @@ void _glfwPlatformTerminate(void)
         wl_data_offer_destroy(_glfw.wl.dataOffer);
     if (_glfw.wl.dataDeviceManager)
         wl_data_device_manager_destroy(_glfw.wl.dataDeviceManager);
-    if (_glfw.wl.pointer)
-        wl_pointer_destroy(_glfw.wl.pointer);
+    if (_glfw.wl.)
+        (_glfw.wl.);
     if (_glfw.wl.keyboard)
         wl_keyboard_destroy(_glfw.wl.keyboard);
     if (_glfw.wl.seat)
         wl_seat_destroy(_glfw.wl.seat);
-    if (_glfw.wl.relativePointerManager)
-        zwp_relative_pointer_manager_v1_destroy(_glfw.wl.relativePointerManager);
-    if (_glfw.wl.pointerConstraints)
-        zwp_pointer_constraints_v1_destroy(_glfw.wl.pointerConstraints);
+    if (_glfw.wl.)
+        (_glfw.wl.);
+    if (_glfw.wl.)
+        (_glfw.wl.);
     if (_glfw.wl.idleInhibitManager)
         zwp_idle_inhibit_manager_v1_destroy(_glfw.wl.idleInhibitManager);
     if (_glfw.wl.registry)

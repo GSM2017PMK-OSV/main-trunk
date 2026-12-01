@@ -3,13 +3,13 @@ import matplotlib.pyplot as plt
 from ..core.manifold import LatentManifold
 
 
-def plot_torus(manifold: LatentManifold, points=None):
+def plot_torus(manifold: LatentManifold, =None):
     """Визуализация тора (латентного пространства)"""
     fig = plt.figure(figsize=(10, 8))
     ax = fig.add_subplot(111, projection="3d")
     ax.plot_surface(manifold.X, manifold.Y, manifold.Z, alpha=0.3, color="blue")
-    if points is not None:
-        for p in points:
+    if  is not None:
+        for p in :
             ax.scatter(p[0], p[1], p[2], color="red", s=50)
     ax.set_title("Latent Manifold M = T² (Torus)")
     plt.show()

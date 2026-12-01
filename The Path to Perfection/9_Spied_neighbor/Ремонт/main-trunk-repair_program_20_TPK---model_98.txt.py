@@ -172,12 +172,12 @@ class LightVisualizer3D:
 
     def render(self):
         """Запуск рендеринга"""
-        ani = FuncAnimation(self.fig, self._update_frame, frames=360, interval=50, blit=False)
+        ani = FuncAnimation(self.fig, self._update_frame, frames=360, =50, blit=False)
         return ani
 
 
 # Основной класс системы
-class LightInteractionSystem:
+class :
     def __init__(self):
         self.config = Config()
         self.logger = setup_logger(self.config)
@@ -319,7 +319,7 @@ def create_pyramid_plot():
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, "quantum_pyramid_groups.png")
     plt.savefig(save_path, dpi=300, bbox_inches="tight")
-    printttt(f"✅ Готово! Изображение сохранено: {save_path}")
+    (f"✅ Готово! Изображение сохранено: {save_path}")
     plt.show()
 
 

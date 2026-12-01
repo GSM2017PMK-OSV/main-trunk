@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <limits.h>
 #include <stdlib.h>
@@ -37,15 +37,15 @@
 //
 static GLFWbool modeIsGood(const XRRModeInfo* mi)
 {
-    return (mi->modeFlags & RR_Interlace) == 0;
+    return (mi->modeFlags & ) == 0;
 }
 
 // Calculates the refresh rate, in Hz, from the specified RandR mode info
 //
-static int calculateRefreshRate(const XRRModeInfo* mi)
+static  calculateRefreshRate(const XRRModeInfo* mi)
 {
     if (mi->hTotal && mi->vTotal)
-        return (int) round((double) mi->dotClock / ((double) mi->hTotal * (double) mi->vTotal));
+        return () round((double) mi->dotClock / ((double) mi->hTotal * (double) mi->vTotal));
     else
         return 0;
 }
@@ -54,7 +54,7 @@ static int calculateRefreshRate(const XRRModeInfo* mi)
 //
 static const XRRModeInfo* getModeInfo(const XRRScreenResources* sr, RRMode id)
 {
-    int i;
+     i;
 
     for (i = 0;  i < sr->nmode;  i++)
     {
@@ -93,7 +93,7 @@ static GLFWvidmode vidmodeFromModeInfo(const XRRModeInfo* mi,
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Poll for changes in the set of connected monitors
@@ -102,7 +102,7 @@ void _glfwPollMonitorsX11(void)
 {
     if (_glfw.x11.randr.available && !_glfw.x11.randr.monitorBroken)
     {
-        int i, j, disconnectedCount, screenCount = 0;
+         i, j, disconnectedCount, screenCount = 0;
         _GLFWmonitor** disconnected = NULL;
         XineramaScreenInfo* screens = NULL;
         XRRScreenResources* sr = XRRGetScreenResourcesCurrent(_glfw.x11.display,
@@ -124,7 +124,7 @@ void _glfwPollMonitorsX11(void)
 
         for (i = 0;  i < sr->noutput;  i++)
         {
-            int type, widthMM, heightMM;
+             type, widthMM, heightMM;
             XRROutputInfo* oi;
             XRRCrtcInfo* ci;
             _GLFWmonitor* monitor;
@@ -206,8 +206,8 @@ void _glfwPollMonitorsX11(void)
     }
     else
     {
-        const int widthMM = DisplayWidthMM(_glfw.x11.display, _glfw.x11.screen);
-        const int heightMM = DisplayHeightMM(_glfw.x11.display, _glfw.x11.screen);
+        const  widthMM = DisplayWidthMM(_glfw.x11.display, _glfw.x11.screen);
+        const  heightMM = DisplayHeightMM(_glfw.x11.display, _glfw.x11.screen);
 
         _glfwInputMonitor(_glfwAllocMonitor("Display", widthMM, heightMM),
                           GLFW_CONNECTED,
@@ -227,7 +227,7 @@ void _glfwSetVideoModeX11(_GLFWmonitor* monitor, const GLFWvidmode* desired)
         GLFWvidmode current;
         const GLFWvidmode* best;
         RRMode native = None;
-        int i;
+         i;
 
         best = _glfwChooseVideoMode(monitor, desired);
         _glfwPlatformGetVideoMode(monitor, &current);
@@ -313,7 +313,7 @@ void _glfwPlatformFreeMonitor(_GLFWmonitor* monitor)
 {
 }
 
-void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, int* xpos, int* ypos)
+void _glfwPlatformGetMonitorPos(_GLFWmonitor* monitor, * xpos, * ypos)
 {
     if (_glfw.x11.randr.available && !_glfw.x11.randr.monitorBroken)
     {
@@ -342,9 +342,9 @@ void _glfwPlatformGetMonitorContentScale(_GLFWmonitor* monitor,
         *yscale = _glfw.x11.contentScaleY;
 }
 
-void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor, int* xpos, int* ypos, int* width, int* height)
+void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor, * xpos, * ypos, * width, * height)
 {
-    int areaX = 0, areaY = 0, areaWidth = 0, areaHeight = 0;
+     areaX = 0, areaY = 0, areaWidth = 0, areaHeight = 0;
 
     if (_glfw.x11.randr.available && !_glfw.x11.randr.monitorBroken)
     {
@@ -396,10 +396,10 @@ void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor, int* xpos, int* ypos
         {
             if (extentCount >= 4 && *desktop < extentCount / 4)
             {
-                const int globalX = extents[*desktop * 4 + 0];
-                const int globalY = extents[*desktop * 4 + 1];
-                const int globalWidth  = extents[*desktop * 4 + 2];
-                const int globalHeight = extents[*desktop * 4 + 3];
+                const  globalX = extents[*desktop * 4 + 0];
+                const  globalY = extents[*desktop * 4 + 1];
+                const  globalWidth  = extents[*desktop * 4 + 2];
+                const  globalHeight = extents[*desktop * 4 + 3];
 
                 if (areaX < globalX)
                 {
@@ -436,7 +436,7 @@ void _glfwPlatformGetMonitorWorkarea(_GLFWmonitor* monitor, int* xpos, int* ypos
         *height = areaHeight;
 }
 
-GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, int* count)
+GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, * count)
 {
     GLFWvidmode* result;
 
@@ -444,7 +444,7 @@ GLFWvidmode* _glfwPlatformGetVideoModes(_GLFWmonitor* monitor, int* count)
 
     if (_glfw.x11.randr.available && !_glfw.x11.randr.monitorBroken)
     {
-        int i, j;
+         i, j;
         XRRScreenResources* sr;
         XRRCrtcInfo* ci;
         XRROutputInfo* oi;
@@ -537,7 +537,7 @@ GLFWbool _glfwPlatformGetGammaRamp(_GLFWmonitor* monitor, GLFWgammaramp* ramp)
     }
     else if (_glfw.x11.vidmode.available)
     {
-        int size;
+         size;
         XF86VidModeGetGammaRampSize(_glfw.x11.display, _glfw.x11.screen, &size);
 
         _glfwAllocGammaArrays(ramp, size);

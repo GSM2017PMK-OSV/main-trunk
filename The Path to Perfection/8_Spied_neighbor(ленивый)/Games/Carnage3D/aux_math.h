@@ -3,7 +3,7 @@
 namespace cxx
 {
     // get next power of two value
-    inline unsigned int get_next_pot(unsigned int value)
+    inline unsigned  get_next_pot(unsigned  value)
     {
         if (value > 0)
         {
@@ -19,24 +19,24 @@ namespace cxx
     }
 
     // test whether value is power of two
-    inline bool is_pot(unsigned int value)
+    inline bool is_pot(unsigned  value)
     {
-        unsigned int nextPowerOfTwo = get_next_pot(value);
+        unsigned  nextPowerOfTwo = get_next_pot(value);
         return nextPowerOfTwo == value;
     }
 
     // round up value
-    inline unsigned int round_up_to(unsigned int value, unsigned int pad)
+    inline unsigned  round_up_to(unsigned  value, unsigned  pad)
     {
         if (pad > 0 && (value % pad))
         {
-            const unsigned int value_to_add = pad - (value % pad);
+            const unsigned  value_to_add = pad - (value % pad);
             return value + value_to_add;
         }
         return value;
     }
 
-    inline unsigned int align_up(unsigned int value, unsigned int alignment)
+    inline unsigned  align_up(unsigned  value, unsigned  alignment)
     {
         if (alignment > 0)
         {
@@ -45,7 +45,7 @@ namespace cxx
         return value;
     }
 
-    inline unsigned int aligh_down(unsigned int value, unsigned int alignment)
+    inline unsigned  aligh_down(unsigned  value, unsigned  alignment)
     {
         if (alignment > 0)
         {
@@ -54,7 +54,7 @@ namespace cxx
         return value;
     }
 
-    inline bool is_aligned(unsigned int value, unsigned alignment)
+    inline bool is_aligned(unsigned  value, unsigned alignment)
     {
         return ((value) & (alignment - 1)) == 0;
     }

@@ -6,7 +6,7 @@ $ kubeconform -summary -output json fixtrues/kubeconform.yaml
       "kind": "ReplicationController",
       "version": "v1",
       "status": "INVALID",
-      "msg": "Additional property templates is not allowed - Invalid type. Expected: [integer,null], given: string"
+      "msg": "Additional property templates is not allowed - Invalid type. Expected: [,null], given: string"
     }
   ],
   "summary": {

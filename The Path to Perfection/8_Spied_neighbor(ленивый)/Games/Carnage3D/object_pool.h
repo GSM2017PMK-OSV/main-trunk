@@ -24,7 +24,7 @@ namespace cxx
             template<typename ... TArgs>
             inline TPoolElement* construct(TArgs&& ... args)
             {
-                TPoolElement* element = reinterpret_cast<TPoolElement*>(&mData);
+                TPoolElement* element = <TPoolElement*>(&mData);
                 // placement new
                 new (element) TPoolElement(std::forward<TArgs>(args)...);
                 return element;
@@ -32,17 +32,17 @@ namespace cxx
             // deinitialze element
             inline void destruct()
             {
-                TPoolElement* element = reinterpret_cast<TPoolElement*>(&mData);
+                TPoolElement* element = <TPoolElement*>(&mData);
                 element->~TPoolElement();
             }
         public:
-            // chain pointers, both null if node is in use
+            // chain , both null if node is in use
             pool_node_t* mNextFreeNode;
             pool_node_t* mPrevFreeNode;
         };
 
         // chunk contains fixed number of nodes
-        template<typename TPoolElement, int BlockSize>
+        template<typename TPoolElement,  BlockSize>
         class object_pool_chunk
         {
             using pool_node_t = object_pool_node<TPoolElement>;
@@ -54,7 +54,7 @@ namespace cxx
                 , mNextChunk()
             {
                 // init free nodes chain
-                for (int inode = 0; inode < BlockSize; ++inode)
+                for ( inode = 0; inode < BlockSize; ++inode)
                 {
                     mNodes[inode].mNextFreeNode = (inode < BlockSize - 1) ? &mNodes[inode + 1] : nullptr;
                     mNodes[inode].mPrevFreeNode = (inode > 0) ? &mNodes[inode - 1] : nullptr;
@@ -64,7 +64,7 @@ namespace cxx
             ~object_pool_chunk()
             {
 #ifdef _DEBUG
-                int numFreeNodes = 0;
+                 numFreeNodes = 0;
                 for (pool_node_t* currentNode = mFreeNodesHead; currentNode;
                     currentNode = currentNode->mNextFreeNode)
                 {
@@ -104,7 +104,7 @@ namespace cxx
             inline void deallocate_object(TPoolElement* element)
             {
                 debug_assert(element);
-                pool_node_t* node = reinterpret_cast<pool_node_t*>(element);
+                pool_node_t* node = <pool_node_t*>(element);
                 if (node >= mNodes && node < mNodes + BlockSize)
                 {
                     bool isUsedNode = is_used_node(node);
@@ -175,7 +175,7 @@ namespace cxx
     } // namespace details
 
     // template objects pool class
-    template<typename TPoolElement, int BlockSize = 1024>
+    template<typename TPoolElement,  BlockSize = 1024>
     class object_pool
     {
         using pool_chunk_t = details::object_pool_chunk<TPoolElement, BlockSize>;

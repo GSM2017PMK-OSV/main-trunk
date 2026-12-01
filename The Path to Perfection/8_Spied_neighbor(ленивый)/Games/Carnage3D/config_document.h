@@ -1,6 +1,6 @@
 #pragma once
 
-// internals
+// 
 struct cJSON;
 
 namespace cxx
@@ -21,9 +21,9 @@ namespace cxx
         config_node first_child() const;
         // get array element by index
         // @param elementIndex: Array element index
-        config_node get_array_element(int elementIndex) const;
+        config_node get_array_element( elementIndex) const;
         // get number of elements in array
-        int get_array_elements_count() const;
+         get_array_elements_count() const;
         // test whether child node element is exists
         // @param name: Name
         bool is_child_exists(const char* name) const;
@@ -36,7 +36,7 @@ namespace cxx
         // get element value
         const char* get_value_string() const;
         bool get_value_boolean() const;
-        int get_value_integer() const;
+         () const;
         float get_value_float() const;
         // get name of element
         const char* get_element_name() const;

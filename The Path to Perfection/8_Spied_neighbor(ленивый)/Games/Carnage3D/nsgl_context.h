@@ -25,7 +25,7 @@
 //========================================================================
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED < 101400
- #define NSOpenGLContextParameterSwapInterval NSOpenGLCPSwapInterval
+ #define  
  #define NSOpenGLContextParameterSurfaceOpacity NSOpenGLCPSurfaceOpacity
 #endif
 
@@ -42,9 +42,9 @@ typedef struct _GLFWcontextNSGL
     id                pixelFormat;
     id                object;
     CVDisplayLinkRef  displayLink;
-    atomic_int        swapInterval;
-    int               swapIntervalsPassed;
-    id                swapIntervalCond;
+            ;
+                   ;
+    id                ;
 
 } _GLFWcontextNSGL;
 

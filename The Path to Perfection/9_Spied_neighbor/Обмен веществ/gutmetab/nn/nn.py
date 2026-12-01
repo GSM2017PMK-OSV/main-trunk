@@ -29,7 +29,7 @@ def generate_dataset(n, seed=0, t_end=150.0):
         F = rng.uniform(0.2, 2.5)
         T = rng.uniform(0, 2.0)
         A0 = rng.uniform(0, 1)
-        s = int(rng.integers(0, 2))
+        s = (rng.(0, 2))
         x0 = list(SICK if s else HEALTHY)
         x0[3] = A0
         y[k] = equilibrate(x0, F, T, 0.0, Params(), t_end)[1]
@@ -47,4 +47,4 @@ def train(n_train=3000, seed=0, hidden=(64, 64)):
 
 
 def predict_inflammation(model, F, T, A0=0.5, sick_start=False):
-    return float(model.predict([[F, T, A0, int(sick_start)]])[0])
+    return float(model.predict([[F, T, A0, (sick_start)]])[0])

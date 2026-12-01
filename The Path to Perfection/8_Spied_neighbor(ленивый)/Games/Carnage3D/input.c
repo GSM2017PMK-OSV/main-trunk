@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <assert.h>
 #include <float.h>
@@ -33,10 +33,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Internal key state used for sticky keys
+//  key state used for sticky keys
 #define _GLFW_STICK 3
 
-// Internal constants for gamepad mapping source types
+//  constants for gamepad mapping source types
 #define _GLFW_JOYSTICK_AXIS     1
 #define _GLFW_JOYSTICK_BUTTON   2
 #define _GLFW_JOYSTICK_HATBIT   3
@@ -45,7 +45,7 @@
 //
 static _GLFWmapping* findMapping(const char* guid)
 {
-    int i;
+     i;
 
     for (i = 0;  i < _glfw.mappingCount;  i++)
     {
@@ -78,7 +78,7 @@ static _GLFWmapping* findValidMapping(const _GLFWjoystick* js)
     _GLFWmapping* mapping = findMapping(js->guid);
     if (mapping)
     {
-        int i;
+         i;
 
         for (i = 0;  i <= GLFW_GAMEPAD_BUTTON_LAST;  i++)
         {
@@ -181,8 +181,8 @@ static GLFWbool parseMapping(_GLFWmapping* mapping, const char* string)
             if (fields[i].element)
             {
                 _GLFWmapelement* e = fields[i].element;
-                int8_t minimum = -1;
-                int8_t maximum = 1;
+                 minimum = -1;
+                 maximum = 1;
 
                 if (*c == '+')
                 {
@@ -208,10 +208,10 @@ static GLFWbool parseMapping(_GLFWmapping* mapping, const char* string)
                 {
                     const unsigned long hat = strtoul(c + 1, (char**) &c, 10);
                     const unsigned long bit = strtoul(c + 1, (char**) &c, 10);
-                    e->index = (uint8_t) ((hat << 4) | bit);
+                    e->index = () ((hat << 4) | bit);
                 }
                 else
-                    e->index = (uint8_t) strtoul(c + 1, (char**) &c, 10);
+                    e->index = () strtoul(c + 1, (char**) &c, 10);
 
                 if (e->type == _GLFW_JOYSTICK_AXIS)
                 {
@@ -256,7 +256,7 @@ static GLFWbool parseMapping(_GLFWmapping* mapping, const char* string)
 
 // Notifies shared code of a physical key event
 //
-void _glfwInputKey(_GLFWwindow* window, int key, int scancode, int action, int mods)
+void _glfwInputKey(_GLFWwindow* window,  key,  scancode,  action,  mods)
 {
     if (key >= 0 && key <= GLFW_KEY_LAST)
     {
@@ -284,24 +284,24 @@ void _glfwInputKey(_GLFWwindow* window, int key, int scancode, int action, int m
         window->callbacks.key((GLFWwindow*) window, key, scancode, action, mods);
 }
 
-// Notifies shared code of a Unicode codepoint input event
+// Notifies shared code of a Unicode  input event
 // The 'plain' parameter determines whether to emit a regular character event
 //
-void _glfwInputChar(_GLFWwindow* window, unsigned int codepoint, int mods, GLFWbool plain)
+void _glfwInputChar(_GLFWwindow* window, unsigned  ,  mods, GLFWbool plain)
 {
-    if (codepoint < 32 || (codepoint > 126 && codepoint < 160))
+    if ( < 32 || ( > 126 &&  < 160))
         return;
 
     if (!window->lockKeyMods)
         mods &= ~(GLFW_MOD_CAPS_LOCK | GLFW_MOD_NUM_LOCK);
 
     if (window->callbacks.charmods)
-        window->callbacks.charmods((GLFWwindow*) window, codepoint, mods);
+        window->callbacks.charmods((GLFWwindow*) window, , mods);
 
     if (plain)
     {
         if (window->callbacks.character)
-            window->callbacks.character((GLFWwindow*) window, codepoint);
+            window->callbacks.character((GLFWwindow*) window, );
     }
 }
 
@@ -315,7 +315,7 @@ void _glfwInputScroll(_GLFWwindow* window, double xoffset, double yoffset)
 
 // Notifies shared code of a mouse button click event
 //
-void _glfwInputMouseClick(_GLFWwindow* window, int button, int action, int mods)
+void _glfwInputMouseClick(_GLFWwindow* window,  button,  action,  mods)
 {
     if (button < 0 || button > GLFW_MOUSE_BUTTON_LAST)
         return;
@@ -357,7 +357,7 @@ void _glfwInputCursorEnter(_GLFWwindow* window, GLFWbool entered)
 
 // Notifies shared code of files or directories dropped on a window
 //
-void _glfwInputDrop(_GLFWwindow* window, int count, const char** paths)
+void _glfwInputDrop(_GLFWwindow* window,  count, const char** paths)
 {
     if (window->callbacks.drop)
         window->callbacks.drop((GLFWwindow*) window, count, paths);
@@ -365,9 +365,9 @@ void _glfwInputDrop(_GLFWwindow* window, int count, const char** paths)
 
 // Notifies shared code of a joystick connection or disconnection
 //
-void _glfwInputJoystick(_GLFWjoystick* js, int event)
+void _glfwInputJoystick(_GLFWjoystick* js,  event)
 {
-    const int jid = (int) (js - _glfw.joysticks);
+    const  jid = () (js - _glfw.joysticks);
 
     if (_glfw.callbacks.joystick)
         _glfw.callbacks.joystick(jid, event);
@@ -375,23 +375,23 @@ void _glfwInputJoystick(_GLFWjoystick* js, int event)
 
 // Notifies shared code of the new value of a joystick axis
 //
-void _glfwInputJoystickAxis(_GLFWjoystick* js, int axis, float value)
+void _glfwInputJoystickAxis(_GLFWjoystick* js,  axis, float value)
 {
     js->axes[axis] = value;
 }
 
 // Notifies shared code of the new value of a joystick button
 //
-void _glfwInputJoystickButton(_GLFWjoystick* js, int button, char value)
+void _glfwInputJoystickButton(_GLFWjoystick* js,  button, char value)
 {
     js->buttons[button] = value;
 }
 
 // Notifies shared code of the new value of a joystick hat
 //
-void _glfwInputJoystickHat(_GLFWjoystick* js, int hat, char value)
+void _glfwInputJoystickHat(_GLFWjoystick* js,  hat, char value)
 {
-    const int base = js->buttonCount + hat * 4;
+    const  base = js->buttonCount + hat * 4;
 
     js->buttons[base + 0] = (value & 0x01) ? GLFW_PRESS : GLFW_RELEASE;
     js->buttons[base + 1] = (value & 0x02) ? GLFW_PRESS : GLFW_RELEASE;
@@ -403,18 +403,18 @@ void _glfwInputJoystickHat(_GLFWjoystick* js, int hat, char value)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Returns an available joystick object with arrays and name allocated
 //
 _GLFWjoystick* _glfwAllocJoystick(const char* name,
                                   const char* guid,
-                                  int axisCount,
-                                  int buttonCount,
-                                  int hatCount)
+                                   axisCount,
+                                   buttonCount,
+                                   hatCount)
 {
-    int jid;
+     jid;
     _GLFWjoystick* js;
 
     for (jid = 0;  jid <= GLFW_JOYSTICK_LAST;  jid++)
@@ -457,7 +457,7 @@ void _glfwFreeJoystick(_GLFWjoystick* js)
 //
 void _glfwCenterCursorInContentArea(_GLFWwindow* window)
 {
-    int width, height;
+     width, height;
 
     _glfwPlatformGetWindowSize(window, &width, &height);
     _glfwPlatformSetCursorPos(window, width / 2.0, height / 2.0);
@@ -468,7 +468,7 @@ void _glfwCenterCursorInContentArea(_GLFWwindow* window)
 //////                        GLFW public API                       //////
 //////////////////////////////////////////////////////////////////////////
 
-GLFWAPI int glfwGetInputMode(GLFWwindow* handle, int mode)
+GLFWAPI  glfwGetInputMode(GLFWwindow* handle,  mode)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -493,7 +493,7 @@ GLFWAPI int glfwGetInputMode(GLFWwindow* handle, int mode)
     return 0;
 }
 
-GLFWAPI void glfwSetInputMode(GLFWwindow* handle, int mode, int value)
+GLFWAPI void glfwSetInputMode(GLFWwindow* handle,  mode,  value)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -530,7 +530,7 @@ GLFWAPI void glfwSetInputMode(GLFWwindow* handle, int mode, int value)
 
         if (!value)
         {
-            int i;
+             i;
 
             // Release all sticky keys
             for (i = 0;  i <= GLFW_KEY_LAST;  i++)
@@ -550,7 +550,7 @@ GLFWAPI void glfwSetInputMode(GLFWwindow* handle, int mode, int value)
 
         if (!value)
         {
-            int i;
+             i;
 
             // Release all sticky mouse buttons
             for (i = 0;  i <= GLFW_MOUSE_BUTTON_LAST;  i++)
@@ -586,13 +586,13 @@ GLFWAPI void glfwSetInputMode(GLFWwindow* handle, int mode, int value)
         _glfwInputError(GLFW_INVALID_ENUM, "Invalid input mode 0x%08X", mode);
 }
 
-GLFWAPI int glfwRawMouseMotionSupported(void)
+GLFWAPI  glfwRawMouseMotionSupported(void)
 {
     _GLFW_REQUIRE_INIT_OR_RETURN(GLFW_FALSE);
     return _glfwPlatformRawMouseMotionSupported();
 }
 
-GLFWAPI const char* glfwGetKeyName(int key, int scancode)
+GLFWAPI const char* glfwGetKeyName( key,  scancode)
 {
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
 
@@ -611,7 +611,7 @@ GLFWAPI const char* glfwGetKeyName(int key, int scancode)
     return _glfwPlatformGetScancodeName(scancode);
 }
 
-GLFWAPI int glfwGetKeyScancode(int key)
+GLFWAPI  glfwGetKeyScancode( key)
 {
     _GLFW_REQUIRE_INIT_OR_RETURN(-1);
 
@@ -624,7 +624,7 @@ GLFWAPI int glfwGetKeyScancode(int key)
     return _glfwPlatformGetKeyScancode(key);
 }
 
-GLFWAPI int glfwGetKey(GLFWwindow* handle, int key)
+GLFWAPI  glfwGetKey(GLFWwindow* handle,  key)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -644,10 +644,10 @@ GLFWAPI int glfwGetKey(GLFWwindow* handle, int key)
         return GLFW_PRESS;
     }
 
-    return (int) window->keys[key];
+    return () window->keys[key];
 }
 
-GLFWAPI int glfwGetMouseButton(GLFWwindow* handle, int button)
+GLFWAPI  glfwGetMouseButton(GLFWwindow* handle,  button)
 {
     _GLFWwindow* window = (_GLFWwindow*) handle;
     assert(window != NULL);
@@ -667,7 +667,7 @@ GLFWAPI int glfwGetMouseButton(GLFWwindow* handle, int button)
         return GLFW_PRESS;
     }
 
-    return (int) window->mouseButtons[button];
+    return () window->mouseButtons[button];
 }
 
 GLFWAPI void glfwGetCursorPos(GLFWwindow* handle, double* xpos, double* ypos)
@@ -725,7 +725,7 @@ GLFWAPI void glfwSetCursorPos(GLFWwindow* handle, double xpos, double ypos)
     }
 }
 
-GLFWAPI GLFWcursor* glfwCreateCursor(const GLFWimage* image, int xhot, int yhot)
+GLFWAPI GLFWcursor* glfwCreateCursor(const GLFWimage* image,  xhot,  yhot)
 {
     _GLFWcursor* cursor;
 
@@ -746,7 +746,7 @@ GLFWAPI GLFWcursor* glfwCreateCursor(const GLFWimage* image, int xhot, int yhot)
     return (GLFWcursor*) cursor;
 }
 
-GLFWAPI GLFWcursor* glfwCreateStandardCursor(int shape)
+GLFWAPI GLFWcursor* glfwCreateStandardCursor( shape)
 {
     _GLFWcursor* cursor;
 
@@ -830,7 +830,7 @@ GLFWAPI GLFWkeyfun glfwSetKeyCallback(GLFWwindow* handle, GLFWkeyfun cbfun)
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.key, cbfun);
+    (window->callbacks.key, cbfun);
     return cbfun;
 }
 
@@ -840,7 +840,7 @@ GLFWAPI GLFWcharfun glfwSetCharCallback(GLFWwindow* handle, GLFWcharfun cbfun)
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.character, cbfun);
+    (window->callbacks.character, cbfun);
     return cbfun;
 }
 
@@ -850,7 +850,7 @@ GLFWAPI GLFWcharmodsfun glfwSetCharModsCallback(GLFWwindow* handle, GLFWcharmods
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.charmods, cbfun);
+    (window->callbacks.charmods, cbfun);
     return cbfun;
 }
 
@@ -861,7 +861,7 @@ GLFWAPI GLFWmousebuttonfun glfwSetMouseButtonCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.mouseButton, cbfun);
+    (window->callbacks.mouseButton, cbfun);
     return cbfun;
 }
 
@@ -872,7 +872,7 @@ GLFWAPI GLFWcursorposfun glfwSetCursorPosCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.cursorPos, cbfun);
+    (window->callbacks.cursorPos, cbfun);
     return cbfun;
 }
 
@@ -883,7 +883,7 @@ GLFWAPI GLFWcursorenterfun glfwSetCursorEnterCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.cursorEnter, cbfun);
+    (window->callbacks.cursorEnter, cbfun);
     return cbfun;
 }
 
@@ -894,7 +894,7 @@ GLFWAPI GLFWscrollfun glfwSetScrollCallback(GLFWwindow* handle,
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.scroll, cbfun);
+    (window->callbacks.scroll, cbfun);
     return cbfun;
 }
 
@@ -904,11 +904,11 @@ GLFWAPI GLFWdropfun glfwSetDropCallback(GLFWwindow* handle, GLFWdropfun cbfun)
     assert(window != NULL);
 
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(window->callbacks.drop, cbfun);
+    (window->callbacks.drop, cbfun);
     return cbfun;
 }
 
-GLFWAPI int glfwJoystickPresent(int jid)
+GLFWAPI  glfwJoystickPresent( jid)
 {
     _GLFWjoystick* js;
 
@@ -930,7 +930,7 @@ GLFWAPI int glfwJoystickPresent(int jid)
     return _glfwPlatformPollJoystick(js, _GLFW_POLL_PRESENCE);
 }
 
-GLFWAPI const float* glfwGetJoystickAxes(int jid, int* count)
+GLFWAPI const float* glfwGetJoystickAxes( jid, * count)
 {
     _GLFWjoystick* js;
 
@@ -959,7 +959,7 @@ GLFWAPI const float* glfwGetJoystickAxes(int jid, int* count)
     return js->axes;
 }
 
-GLFWAPI const unsigned char* glfwGetJoystickButtons(int jid, int* count)
+GLFWAPI const unsigned char* glfwGetJoystickButtons( jid, * count)
 {
     _GLFWjoystick* js;
 
@@ -984,7 +984,7 @@ GLFWAPI const unsigned char* glfwGetJoystickButtons(int jid, int* count)
     if (!_glfwPlatformPollJoystick(js, _GLFW_POLL_BUTTONS))
         return NULL;
 
-    if (_glfw.hints.init.hatButtons)
+    if (_glfw..init.hatButtons)
         *count = js->buttonCount + js->hatCount * 4;
     else
         *count = js->buttonCount;
@@ -992,7 +992,7 @@ GLFWAPI const unsigned char* glfwGetJoystickButtons(int jid, int* count)
     return js->buttons;
 }
 
-GLFWAPI const unsigned char* glfwGetJoystickHats(int jid, int* count)
+GLFWAPI const unsigned char* glfwGetJoystickHats( jid, * count)
 {
     _GLFWjoystick* js;
 
@@ -1021,7 +1021,7 @@ GLFWAPI const unsigned char* glfwGetJoystickHats(int jid, int* count)
     return js->hats;
 }
 
-GLFWAPI const char* glfwGetJoystickName(int jid)
+GLFWAPI const char* glfwGetJoystickName( jid)
 {
     _GLFWjoystick* js;
 
@@ -1046,7 +1046,7 @@ GLFWAPI const char* glfwGetJoystickName(int jid)
     return js->name;
 }
 
-GLFWAPI const char* glfwGetJoystickGUID(int jid)
+GLFWAPI const char* glfwGetJoystickGUID( jid)
 {
     _GLFWjoystick* js;
 
@@ -1071,7 +1071,7 @@ GLFWAPI const char* glfwGetJoystickGUID(int jid)
     return js->guid;
 }
 
-GLFWAPI void glfwSetJoystickUserPointer(int jid, void* pointer)
+GLFWAPI void ( jid, void* )
 {
     _GLFWjoystick* js;
 
@@ -1084,10 +1084,10 @@ GLFWAPI void glfwSetJoystickUserPointer(int jid, void* pointer)
     if (!js->present)
         return;
 
-    js->userPointer = pointer;
+    js-> = ;
 }
 
-GLFWAPI void* glfwGetJoystickUserPointer(int jid)
+GLFWAPI void* ( jid)
 {
     _GLFWjoystick* js;
 
@@ -1100,19 +1100,19 @@ GLFWAPI void* glfwGetJoystickUserPointer(int jid)
     if (!js->present)
         return NULL;
 
-    return js->userPointer;
+    return js->;
 }
 
 GLFWAPI GLFWjoystickfun glfwSetJoystickCallback(GLFWjoystickfun cbfun)
 {
     _GLFW_REQUIRE_INIT_OR_RETURN(NULL);
-    _GLFW_SWAP_POINTERS(_glfw.callbacks.joystick, cbfun);
+    (_glfw.callbacks.joystick, cbfun);
     return cbfun;
 }
 
-GLFWAPI int glfwUpdateGamepadMappings(const char* string)
+GLFWAPI  glfwUpdateGamepadMappings(const char* string)
 {
-    int jid;
+     jid;
     const char* c = string;
 
     assert(string != NULL);
@@ -1170,7 +1170,7 @@ GLFWAPI int glfwUpdateGamepadMappings(const char* string)
     return GLFW_TRUE;
 }
 
-GLFWAPI int glfwJoystickIsGamepad(int jid)
+GLFWAPI  glfwJoystickIsGamepad( jid)
 {
     _GLFWjoystick* js;
 
@@ -1195,7 +1195,7 @@ GLFWAPI int glfwJoystickIsGamepad(int jid)
     return js->mapping != NULL;
 }
 
-GLFWAPI const char* glfwGetGamepadName(int jid)
+GLFWAPI const char* glfwGetGamepadName( jid)
 {
     _GLFWjoystick* js;
 
@@ -1223,9 +1223,9 @@ GLFWAPI const char* glfwGetGamepadName(int jid)
     return js->mapping->name;
 }
 
-GLFWAPI int glfwGetGamepadState(int jid, GLFWgamepadstate* state)
+GLFWAPI  glfwGetGamepadState( jid, GLFWgamepadstate* state)
 {
-    int i;
+     i;
     _GLFWjoystick* js;
 
     assert(jid >= GLFW_JOYSTICK_1);
@@ -1258,8 +1258,8 @@ GLFWAPI int glfwGetGamepadState(int jid, GLFWgamepadstate* state)
         if (e->type == _GLFW_JOYSTICK_AXIS)
         {
             const float value = js->axes[e->index] * e->axisScale + e->axisOffset;
-            // HACK: This should be baked into the value transform
-            // TODO: Bake into transform when implementing output modifiers
+            // HACK: This should be baked  the value transform
+            // TODO: Bake  transform when implementing output modifiers
             if (e->axisOffset < 0 || (e->axisOffset == 0 && e->axisScale > 0))
             {
                 if (value >= 0.f)
@@ -1273,8 +1273,8 @@ GLFWAPI int glfwGetGamepadState(int jid, GLFWgamepadstate* state)
         }
         else if (e->type == _GLFW_JOYSTICK_HATBIT)
         {
-            const unsigned int hat = e->index >> 4;
-            const unsigned int bit = e->index & 0xf;
+            const unsigned  hat = e->index >> 4;
+            const unsigned  bit = e->index & 0xf;
             if (js->hats[hat] & bit)
                 state->buttons[i] = GLFW_PRESS;
         }
@@ -1292,8 +1292,8 @@ GLFWAPI int glfwGetGamepadState(int jid, GLFWgamepadstate* state)
         }
         else if (e->type == _GLFW_JOYSTICK_HATBIT)
         {
-            const unsigned int hat = e->index >> 4;
-            const unsigned int bit = e->index & 0xf;
+            const unsigned  hat = e->index >> 4;
+            const unsigned  bit = e->index & 0xf;
             if (js->hats[hat] & bit)
                 state->axes[i] = 1.f;
             else
@@ -1338,16 +1338,16 @@ GLFWAPI void glfwSetTime(double time)
     }
 
     _glfw.timer.offset = _glfwPlatformGetTimerValue() -
-        (uint64_t) (time * _glfwPlatformGetTimerFrequency());
+        () (time * _glfwPlatformGetTimerFrequency());
 }
 
-GLFWAPI uint64_t glfwGetTimerValue(void)
+GLFWAPI  glfwGetTimerValue(void)
 {
     _GLFW_REQUIRE_INIT_OR_RETURN(0);
     return _glfwPlatformGetTimerValue();
 }
 
-GLFWAPI uint64_t glfwGetTimerFrequency(void)
+GLFWAPI  glfwGetTimerFrequency(void)
 {
     _GLFW_REQUIRE_INIT_OR_RETURN(0);
     return _glfwPlatformGetTimerFrequency();

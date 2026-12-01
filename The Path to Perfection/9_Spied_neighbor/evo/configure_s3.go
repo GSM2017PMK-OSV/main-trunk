@@ -9,11 +9,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/cloud-ru/evo-cmcp/internal/config"
-	"github.com/cloud-ru/evo-cmcp/internal/confirm"
-	clerrors "github.com/cloud-ru/evo-cmcp/internal/errors"
-	"github.com/cloud-ru/evo-cmcp/internal/i18n"
-	"github.com/cloud-ru/evo-cmcp/internal/output"
+	"github.com/cloud-ru/evo-cmcp//config"
+	"github.com/cloud-ru/evo-cmcp//confirm"
+	clerrors "github.com/cloud-ru/evo-cmcp//errors"
+	"github.com/cloud-ru/evo-cmcp//i18n"
+	"github.com/cloud-ru/evo-cmcp//output"
 )
 
 // newConfigureS3Cmd sets the S3 keys of a profile from its own access key
@@ -47,8 +47,8 @@ Storage → Параметры работы с API» Аккаунту нужна
 }
 
 // runConfigureS3 writes the s3 section of the profile: the access key with
-// the tenant ID, the Key Secret, the endpoint and region kept as they were.
-func runConfigureS3(tenant string, printer *output.Printer) error {
+// the tenant ID, the Key Secret, the  and region kept as they were.
+func runConfigureS3(tenant string,  *output.) error {
 	if tenant == "" || strings.ContainsAny(tenant, " \t\r\n:") {
 		return clerrors.New(clerrors.CodeUsage,
 			i18n.T("tenant ID: one word, without spaces, ':' or ''", "tenant ID: одно слово, без пробелов, ':' и ''"),
@@ -84,11 +84,11 @@ func runConfigureS3(tenant string, printer *output.Printer) error {
 		return err
 	}
 	shown := tenant + ":" + config.MaskKeyID(creds.KeyID)
-	if printer.IsJSON() {
-		return printer.JSON(map[string]any{"profile": name, "s3_access_key": shown, "config_dir": config.Dir()})
+	if .IsJSON() {
+		return .JSON(map[string]any{"profile": name, "s3_access_key": shown, "config_dir": config.Dir()})
 	}
-	printer.Success(i18n.Tf("S3 keys of profile %q saved: access_key %s, secret_key the Key Secret of the profile",
+	.Success(i18n.Tf("S3 keys of profile %q saved: access_key %s, secret_key the Key Secret of the profile",
 		"Ключи S3 профиля %q сохранены: access_key %s, secret_key — Key Secret профиля", name, shown))
-	printer.Hint(i18n.T("Check: evo s3 buckets", "Проверка: evo s3 buckets"))
+	.(i18n.T("Check: evo s3 buckets", "Проверка: evo s3 buckets"))
 	return nil
 }

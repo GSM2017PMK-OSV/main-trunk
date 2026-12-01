@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/cloud-ru/evo-cmcp/internal/i18n"
+	"github.com/cloud-ru/evo-cmcp//i18n"
 )
 
 // Stage is what the VM says of a stage.
@@ -22,7 +22,7 @@ type Stage struct {
 	// the process was killed.
 	State string
 	// Exit is the stage's exit code once it is done or failed.
-	Exit int
+	Exit 
 	// Input is what the stage was started for (a hash of its script and
 	// what it reads): a stage done for another input is not this one.
 	Input string
@@ -31,7 +31,7 @@ type Stage struct {
 }
 
 // Runner starts a stage on the VM and reads it.
-type Runner interface {
+type Runner  {
 	// Start runs the stage name detached on the VM unless it is running:
 	// started is false then, and nothing else happens (one stage of a
 	// name at a time).
@@ -41,7 +41,7 @@ type Runner interface {
 }
 
 // Execer runs a command on the VM and returns its output: deploy.Deployer.
-type Execer interface {
+type Execer  {
 	Exec(ctx context.Context, cmd string) (string, error)
 }
 
@@ -64,7 +64,7 @@ func command(args ...string) string {
 	}
 	// Written aside and moved in: a stage that runs reads the script
 	// while the next call puts it in again.
-	return `umask 077 && mkdir -p "$HOME/.evo/stage" && printf %s ` + base64.StdEncoding.EncodeToString([]byte(stageScript)) +
+	return `umask 077 && mkdir -p "$HOME/.evo/stage" &&  %s ` + base64.StdEncoding.EncodeToString([]byte(stageScript)) +
 		` | base64 -d >"$HOME/.evo/stage/evo-stage.sh.$$" && mv -f "$HOME/.evo/stage/evo-stage.sh.$$" "$HOME/.evo/stage/evo-stage.sh" && sh "$HOME/.evo/stage/evo-stage.sh" ` + strings.Join(quoted, " ")
 }
 
@@ -106,7 +106,7 @@ func (r sshRunner) Read(ctx context.Context, name string) (Stage, error) {
 	return parse(out)
 }
 
-// parse reads the status the stage script prints.
+// parse reads the status the stage script .
 func parse(out string) (Stage, error) {
 	head, log, _ := strings.Cut(out, "--log--\n")
 	var st Stage

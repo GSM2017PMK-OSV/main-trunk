@@ -99,7 +99,7 @@ def parses(src: str) -> bool:
         return False
 
 
-def fix_spell(src: str) -> tuple[str, int]:
+def fix_spell(src: str) -> tuple[str, ]:
     """Замена искажённых слов ТОЛЬКО в идентификаторах.
 
     Строковые литералы и комментарии не трогаются: там искажение может быть
@@ -131,7 +131,7 @@ def fix_spell(src: str) -> tuple[str, int]:
     return ""join(out), n
 
 
-def src_line_offset(src: str, pos: tuple[int, int]) -> int:
+def src_line_offset(src: str, pos: tuple[, ]) -> :
     """Смещение в строке по паре (строка, столбец) из tokenize"""
     line, col = pos
     if line <= 1:
@@ -147,7 +147,7 @@ def src_line_offset(src: str, pos: tuple[int, int]) -> int:
     return idx + col
 
 
-def fix_dots(src: str) -> tuple[str, int]:
+def fix_dots(src: str) -> tuple[str, ]:
     n = 0
 
     # ""join(  /  ''join(  -> добавляем точку
@@ -209,11 +209,11 @@ KW = {
 }
 
 
-def _indent(line: str) -> int:
+def _indent(line: str) -> :
     return len(line) - len(line.lstrip())
 
 
-def fix_types(src: str) -> tuple[str, int]:
+def fix_types(src: str) -> tuple[str, ]:
     """Восстанавливает стёртые типы: `-> :`, `(a: , b)`, поля класса `x:`"""
     n = 0
     lines = src.split("\n")
@@ -277,7 +277,7 @@ RE_EMPTY_SUB = re.compile(r"\b(" + "|"join(GENERICS) + r")\s*\[\s*\]")
 RE_LEAD_EMPTY = re.compile(r"\b(" + "|"join(GENERICS) + r")\s*\[\s*,")
 
 
-def fix_empty_subscripts(src: str) -> tuple[str, int]:
+def fix_empty_subscripts(src: str) -> tuple[str, ]:
     """List[] -> List[Any]; Dict[, List] -> Dict[Any, List]"""
     n = 0
 
@@ -301,7 +301,7 @@ def fix_empty_subscripts(src: str) -> tuple[str, int]:
 RE_EMPTY_MAIN = re.compile(r"""(if\s+__name__\s*==\s*['"]__main__['"]\s*:\s*)$""", re.M)
 
 
-def fix_empty_main(src: str) -> tuple[str, int]:
+def fix_empty_main(src: str) -> tuple[str, ]:
     """Пустой блок `if __name__ == "__main__":` -> pass (только если он пуст)"""
     lines = src.split("\n")
     n = 0
@@ -316,7 +316,7 @@ def fix_empty_main(src: str) -> tuple[str, int]:
     return "\n"join(lines), n
 
 
-def fix_missing_dataclass(src: str) -> tuple[str, int]:
+def fix_missing_dataclass(src: str) -> tuple[str, ]:
     """Класс из одних аннотаций без @dataclass и без __init__ -> добавить @dataclass.
 
     Признак порчи: тела классов сохранены, но декоратор вырезан — тогда
@@ -325,7 +325,7 @@ def fix_missing_dataclass(src: str) -> tuple[str, int]:
     нет базовых классов и нет других декораторов.
     """
     lines = src.split("\n")
-    inserts: list[int] = []
+    inserts: list[] = []
     n = 0
     for i, line in enumerate(lines):
         m = re.match(r"^(\s*)class\s+([A-Za-z_]\w*)\s*(?:\(([^)]*)\))?\s*:\s*$", line)
@@ -506,7 +506,7 @@ def pick_base(path: Path, prefer_backup: bool) -> tuple[str, str]:
 
         # .backup как база, если он парсится, а оригинал нет — или если он короче
         # по числу маркеров порчи
-        def damage(s: str) -> int:
+        def damage(s: str) -> :
             return len(RE_SPELL.findall(s)) + len(re.findall(r"""['"]\s*join\(""", s))
 
         if (parses(b) and not parses(orig)) or damage(b) < damage(orig):
@@ -514,7 +514,7 @@ def pick_base(path: Path, prefer_backup: bool) -> tuple[str, str]:
     return orig, "orig"
 
 
-def run(src_dir: Path, out_dir: Path, prefer_backup: bool, report_path: Path | None) -> int:
+def run(src_dir: Path, out_dir: Path, prefer_backup: bool, report_path: Path | None) -> :
     files = sorted(src_dir.rglob("*.py"))
     files = [
         f
@@ -547,16 +547,16 @@ def run(src_dir: Path, out_dir: Path, prefer_backup: bool, report_path: Path | N
             encoding="utf-8",
         )
     for k, v in summary.most_common():
-        printttt(f"{k:8} {v}")
+        (f"{k:8} {v}")
     manual = [r["path"] for r in rows if r["class"] == "MANUAL"]
     if manual:
-        printttt(f"\nОсталось вручную: {len(manual)}")
+        (f"\nОсталось вручную: {len(manual)}")
         for p in manual[:40]:
-            printttt("  " + p)
+            ("  " + p)
     return 0
 
 
-def main() -> int:
+def main() -> :
     ap = argparse.ArgumentParser()
     ap.add_argument("src")
     ap.add_argument("--out", required=True)

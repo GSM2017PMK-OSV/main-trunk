@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <X11/cursorfont.h>
 #include <X11/Xmd.h>
@@ -58,8 +58,8 @@
 static GLFWbool waitForEvent(double* timeout)
 {
     fd_set fds;
-    const int fd = ConnectionNumber(_glfw.x11.display);
-    int count = fd + 1;
+    const  fd = ConnectionNumber(_glfw.x11.display);
+     count = fd + 1;
 
 #if defined(__linux__)
     if (_glfw.linjs.inotify > fd)
@@ -79,20 +79,20 @@ static GLFWbool waitForEvent(double* timeout)
             const long seconds = (long) *timeout;
             const long microseconds = (long) ((*timeout - seconds) * 1e6);
             struct timeval tv = { seconds, microseconds };
-            const uint64_t base = _glfwPlatformGetTimerValue();
+            const  base = _glfwPlatformGetTimerValue();
 
-            const int result = select(count, &fds, NULL, NULL, &tv);
-            const int error = errno;
+            const  result = select(count, &fds, NULL, NULL, &tv);
+            const  error = errno;
 
             *timeout -= (_glfwPlatformGetTimerValue() - base) /
                 (double) _glfwPlatformGetTimerFrequency();
 
             if (result > 0)
                 return GLFW_TRUE;
-            if ((result == -1 && error == EINTR) || *timeout <= 0.0)
+            if ((result == -1 && error == ) || *timeout <= 0.0)
                 return GLFW_FALSE;
         }
-        else if (select(count, &fds, NULL, NULL, NULL) != -1 || errno != EINTR)
+        else if (select(count, &fds, NULL, NULL, NULL) != -1 || errno != )
             return GLFW_TRUE;
     }
 }
@@ -119,9 +119,9 @@ static GLFWbool waitForVisibilityNotify(_GLFWwindow* window)
 
 // Returns whether the window is iconified
 //
-static int getWindowState(_GLFWwindow* window)
+static  getWindowState(_GLFWwindow* window)
 {
-    int result = WithdrawnState;
+     result = WithdrawnState;
     struct {
         CARD32 state;
         Window icon;
@@ -143,7 +143,7 @@ static int getWindowState(_GLFWwindow* window)
 
 // Returns whether the event is a selection event
 //
-static Bool isSelectionEvent(Display* display, XEvent* event, XPointer pointer)
+static Bool isSelectionEvent(Display* display, XEvent* event,  )
 {
     if (event->xany.window != _glfw.x11.helperWindowHandle)
         return False;
@@ -155,9 +155,9 @@ static Bool isSelectionEvent(Display* display, XEvent* event, XPointer pointer)
 
 // Returns whether it is a _NET_FRAME_EXTENTS event for the specified window
 //
-static Bool isFrameExtentsEvent(Display* display, XEvent* event, XPointer pointer)
+static Bool isFrameExtentsEvent(Display* display, XEvent* event,  )
 {
-    _GLFWwindow* window = (_GLFWwindow*) pointer;
+    _GLFWwindow* window = (_GLFWwindow*) ;
     return event->type == PropertyNotify &&
            event->xproperty.state == PropertyNewValue &&
            event->xproperty.window == window->x11.handle &&
@@ -166,9 +166,9 @@ static Bool isFrameExtentsEvent(Display* display, XEvent* event, XPointer pointe
 
 // Returns whether it is a property event for the specified selection transfer
 //
-static Bool isSelPropNewValueNotify(Display* display, XEvent* event, XPointer pointer)
+static Bool isSelPropNewValueNotify(Display* display, XEvent* event,  )
 {
-    XEvent* notification = (XEvent*) pointer;
+    XEvent* notification = (XEvent*) ;
     return event->type == PropertyNotify &&
            event->xproperty.state == PropertyNewValue &&
            event->xproperty.window == notification->xselection.requestor &&
@@ -177,9 +177,9 @@ static Bool isSelPropNewValueNotify(Display* display, XEvent* event, XPointer po
 
 // Translates an X event modifier state mask
 //
-static int translateState(int state)
+static  translateState( state)
 {
-    int mods = 0;
+     mods = 0;
 
     if (state & ShiftMask)
         mods |= GLFW_MOD_SHIFT;
@@ -199,7 +199,7 @@ static int translateState(int state)
 
 // Translates an X11 key code to a GLFW key token
 //
-static int translateKey(int scancode)
+static  translateKey( scancode)
 {
     // Use the pre-filled LUT (see createKeyTables() in x11_init.c)
     if (scancode < 0 || scancode > 255)
@@ -232,11 +232,11 @@ static void sendEventToWM(_GLFWwindow* window, Atom type,
                &event);
 }
 
-// Updates the normal hints according to the window settings
+// Updates the normal  according to the window settings
 //
-static void updateNormalHints(_GLFWwindow* window, int width, int height)
+static void (_GLFWwindow* window,  width,  height)
 {
-    XSizeHints* hints = XAllocSizeHints();
+    *  = ();
 
     if (!window->monitor)
     {
@@ -245,40 +245,40 @@ static void updateNormalHints(_GLFWwindow* window, int width, int height)
             if (window->minwidth != GLFW_DONT_CARE &&
                 window->minheight != GLFW_DONT_CARE)
             {
-                hints->flags |= PMinSize;
-                hints->min_width = window->minwidth;
-                hints->min_height = window->minheight;
+                ->flags |= PMinSize;
+                ->min_width = window->minwidth;
+                ->min_height = window->minheight;
             }
 
             if (window->maxwidth != GLFW_DONT_CARE &&
                 window->maxheight != GLFW_DONT_CARE)
             {
-                hints->flags |= PMaxSize;
-                hints->max_width = window->maxwidth;
-                hints->max_height = window->maxheight;
+                ->flags |= PMaxSize;
+                ->max_width = window->maxwidth;
+                ->max_height = window->maxheight;
             }
 
             if (window->numer != GLFW_DONT_CARE &&
                 window->denom != GLFW_DONT_CARE)
             {
-                hints->flags |= PAspect;
-                hints->min_aspect.x = hints->max_aspect.x = window->numer;
-                hints->min_aspect.y = hints->max_aspect.y = window->denom;
+                ->flags |= PAspect;
+                ->min_aspect.x = ->max_aspect.x = window->numer;
+                ->min_aspect.y = ->max_aspect.y = window->denom;
             }
         }
         else
         {
-            hints->flags |= (PMinSize | PMaxSize);
-            hints->min_width  = hints->max_width  = width;
-            hints->min_height = hints->max_height = height;
+            ->flags |= (PMinSize | PMaxSize);
+            ->min_width  = ->max_width  = width;
+            ->min_height = ->max_height = height;
         }
     }
 
-    hints->flags |= PWinGravity;
-    hints->win_gravity = StaticGravity;
+    ->flags |= PWinGravity;
+    ->win_gravity = StaticGravity;
 
-    XSetWMNormalHints(_glfw.x11.display, window->x11.handle, hints);
-    XFree(hints);
+    (_glfw.x11.display, window->x11.handle, );
+    XFree();
 }
 
 // Updates the full screen status of the window
@@ -375,10 +375,10 @@ static void updateWindowMode(_GLFWwindow* window)
     }
 }
 
-// Splits and translates a text/uri-list into separate file paths
+// Splits and translates a text/uri-list  separate file paths
 // NOTE: This function destroys the provided string
 //
-static char** parseUriList(char* text, int* count)
+static char** parseUriList(char* text, * count)
 {
     const char* prefix = "file://";
     char** paths = NULL;
@@ -426,10 +426,10 @@ static char** parseUriList(char* text, int* count)
     return paths;
 }
 
-// Encode a Unicode code point to a UTF-8 stream
+// Encode a Unicode code  to a UTF-8 stream
 // Based on cutef8 by Jeff Bezanson (Public Domain)
 //
-static size_t encodeUTF8(char* s, unsigned int ch)
+static size_t encodeUTF8(char* s, unsigned  ch)
 {
     size_t count = 0;
 
@@ -457,14 +457,14 @@ static size_t encodeUTF8(char* s, unsigned int ch)
     return count;
 }
 
-// Decode a Unicode code point from a UTF-8 stream
+// Decode a Unicode code  from a UTF-8 stream
 // Based on cutef8 by Jeff Bezanson (Public Domain)
 //
 #if defined(X_HAVE_UTF8_STRING)
-static unsigned int decodeUTF8(const char** s)
+static unsigned  decodeUTF8(const char** s)
 {
-    unsigned int ch = 0, count = 0;
-    static const unsigned int offsets[] =
+    unsigned  ch = 0, count = 0;
+    static const unsigned  offsets[] =
     {
         0x00000000u, 0x00003080u, 0x000e2080u,
         0x03c82080u, 0xfa082080u, 0x82082080u
@@ -564,8 +564,8 @@ static void disableCursor(_GLFWwindow* window)
                               &_glfw.x11.restoreCursorPosY);
     updateCursorImage(window);
     _glfwCenterCursorInContentArea(window);
-    XGrabPointer(_glfw.x11.display, window->x11.handle, True,
-                 ButtonPressMask | ButtonReleaseMask | PointerMotionMask,
+    (_glfw.x11.display, window->x11.handle, True,
+                 ButtonPressMask | ButtonReleaseMask | ,
                  GrabModeAsync, GrabModeAsync,
                  window->x11.handle,
                  _glfw.x11.hiddenCursorHandle,
@@ -580,7 +580,7 @@ static void enableCursor(_GLFWwindow* window)
         disableRawMouseMotion(window);
 
     _glfw.x11.disabledCursorWindow = NULL;
-    XUngrabPointer(_glfw.x11.display, CurrentTime);
+    (_glfw.x11.display, CurrentTime);
     _glfwPlatformSetCursorPos(window,
                               _glfw.x11.restoreCursorPosX,
                               _glfw.x11.restoreCursorPosY);
@@ -591,10 +591,10 @@ static void enableCursor(_GLFWwindow* window)
 //
 static GLFWbool createNativeWindow(_GLFWwindow* window,
                                    const _GLFWwndconfig* wndconfig,
-                                   Visual* visual, int depth)
+                                   Visual* visual,  depth)
 {
-    int width = wndconfig->width;
-    int height = wndconfig->height;
+     width = wndconfig->width;
+     height = wndconfig->height;
 
     if (wndconfig->scaleToMonitor)
     {
@@ -618,7 +618,7 @@ static GLFWbool createNativeWindow(_GLFWwindow* window,
         wa.colormap = window->x11.colormap;
         wa.border_pixel = 0;
         wa.event_mask = StructrueNotifyMask | KeyPressMask | KeyReleaseMask |
-                        PointerMotionMask | ButtonPressMask | ButtonReleaseMask |
+                         | ButtonPressMask | ButtonReleaseMask |
                         ExposureMask | FocusChangeMask | VisibilityChangeMask |
                         EnterWindowMask | LeaveWindowMask | PropertyChangeMask;
 
@@ -647,7 +647,7 @@ static GLFWbool createNativeWindow(_GLFWwindow* window,
         XSaveContext(_glfw.x11.display,
                      window->x11.handle,
                      _glfw.x11.context,
-                     (XPointer) window);
+                     () window);
     }
 
     if (!wndconfig->decorated)
@@ -656,7 +656,7 @@ static GLFWbool createNativeWindow(_GLFWwindow* window,
     if (_glfw.x11.NET_WM_STATE && !window->monitor)
     {
         Atom states[3];
-        int count = 0;
+         count = 0;
 
         if (wndconfig->floating)
         {
@@ -713,53 +713,53 @@ static GLFWbool createNativeWindow(_GLFWwindow* window,
                         PropModeReplace, (unsigned char*) &type, 1);
     }
 
-    // Set ICCCM WM_HINTS property
+    // Set ICCCM  property
     {
-        XWMHints* hints = XAllocWMHints();
-        if (!hints)
+        *  = ();
+        if (!)
         {
             _glfwInputError(GLFW_OUT_OF_MEMORY,
-                            "X11: Failed to allocate WM hints");
+                            "X11: Failed to allocate WM ");
             return GLFW_FALSE;
         }
 
-        hints->flags = StateHint;
-        hints->initial_state = NormalState;
+        ->flags = ;
+        ->initial_state = NormalState;
 
-        XSetWMHints(_glfw.x11.display, window->x11.handle, hints);
-        XFree(hints);
+        (_glfw.x11.display, window->x11.handle, );
+        XFree();
     }
 
-    updateNormalHints(window, width, height);
+    (window, width, height);
 
     // Set ICCCM WM_CLASS property
     {
-        XClassHint* hint = XAllocClassHint();
+        *  = ();
 
         if (strlen(wndconfig->x11.instanceName) &&
             strlen(wndconfig->x11.className))
         {
-            hint->res_name = (char*) wndconfig->x11.instanceName;
-            hint->res_class = (char*) wndconfig->x11.className;
+            ->res_name = (char*) wndconfig->x11.instanceName;
+            ->res_class = (char*) wndconfig->x11.className;
         }
         else
         {
             const char* resourceName = getenv("RESOURCE_NAME");
             if (resourceName && strlen(resourceName))
-                hint->res_name = (char*) resourceName;
+                ->res_name = (char*) resourceName;
             else if (strlen(wndconfig->title))
-                hint->res_name = (char*) wndconfig->title;
+                ->res_name = (char*) wndconfig->title;
             else
-                hint->res_name = (char*) "glfw-application";
+                ->res_name = (char*) "glfw-application";
 
             if (strlen(wndconfig->title))
-                hint->res_class = (char*) wndconfig->title;
+                ->res_class = (char*) wndconfig->title;
             else
-                hint->res_class = (char*) "GLFW-Application";
+                ->res_class = (char*) "GLFW-Application";
         }
 
-        XSetClassHint(_glfw.x11.display, window->x11.handle, hint);
-        XFree(hint);
+        (_glfw.x11.display, window->x11.handle, );
+        XFree();
     }
 
     // Announce support for Xdnd (drag and drop)
@@ -794,10 +794,10 @@ static GLFWbool createNativeWindow(_GLFWwindow* window,
 //
 static Atom writeTargetToProperty(const XSelectionRequestEvent* request)
 {
-    int i;
+     i;
     char* selectionString = NULL;
     const Atom formats[] = { _glfw.x11.UTF8_STRING, XA_STRING };
-    const int formatCount = sizeof(formats) / sizeof(formats[0]);
+    const  formatCount = sizeof(formats) / sizeof(formats[0]);
 
     if (request->selection == _glfw.x11.PRIMARY)
         selectionString = _glfw.x11.primarySelectionString;
@@ -846,7 +846,7 @@ static Atom writeTargetToProperty(const XSelectionRequestEvent* request)
 
         for (i = 0;  i < count;  i += 2)
         {
-            int j;
+             j;
 
             for (j = 0;  j < formatCount;  j++)
             {
@@ -974,7 +974,7 @@ static const char* getSelectionString(Atom selection)
         _glfw.x11.helperWindowHandle)
     {
         // Instead of doing a large number of X round-trips just to put this
-        // string into a window property and then read it back, just return it
+        // string  a window property and then read it back, just return it
         return *selectionString;
     }
 
@@ -985,7 +985,7 @@ static const char* getSelectionString(Atom selection)
     {
         char* data;
         Atom actualType;
-        int actualFormat;
+         actualFormat;
         unsigned long itemCount, bytesAfter;
         XEvent notification, dummy;
 
@@ -1010,7 +1010,7 @@ static const char* getSelectionString(Atom selection)
         XCheckIfEvent(_glfw.x11.display,
                       &dummy,
                       isSelPropNewValueNotify,
-                      (XPointer) &notification);
+                      () &notification);
 
         XGetWindowProperty(_glfw.x11.display,
                            notification.xselection.requestor,
@@ -1035,7 +1035,7 @@ static const char* getSelectionString(Atom selection)
                 while (!XCheckIfEvent(_glfw.x11.display,
                                       &dummy,
                                       isSelPropNewValueNotify,
-                                      (XPointer) &notification))
+                                      () &notification))
                 {
                     waitForEvent(NULL);
                 }
@@ -1108,7 +1108,7 @@ static void acquireMonitor(_GLFWwindow* window)
         // Remember old screen saver settings
         XGetScreenSaver(_glfw.x11.display,
                         &_glfw.x11.saver.timeout,
-                        &_glfw.x11.saver.interval,
+                        &_glfw.x11.saver.,
                         &_glfw.x11.saver.blanking,
                         &_glfw.x11.saver.exposure);
 
@@ -1124,7 +1124,7 @@ static void acquireMonitor(_GLFWwindow* window)
 
     if (window->x11.overrideRedirect)
     {
-        int xpos, ypos;
+         xpos, ypos;
         GLFWvidmode mode;
 
         // Manually position the window over its monitor
@@ -1155,7 +1155,7 @@ static void releaseMonitor(_GLFWwindow* window)
         // Restore old screen saver settings
         XSetScreenSaver(_glfw.x11.display,
                         _glfw.x11.saver.timeout,
-                        _glfw.x11.saver.interval,
+                        _glfw.x11.saver.,
                         _glfw.x11.saver.blanking,
                         _glfw.x11.saver.exposure);
     }
@@ -1166,7 +1166,7 @@ static void releaseMonitor(_GLFWwindow* window)
 static void processEvent(XEvent *event)
 {
     _GLFWwindow* window = NULL;
-    int keycode = 0;
+     keycode = 0;
     Bool filtered = False;
 
     // HACK: Save scancode as some IMs clear the field in XFilterEvent
@@ -1238,7 +1238,7 @@ static void processEvent(XEvent *event)
     if (XFindContext(_glfw.x11.display,
                      event->xany.window,
                      _glfw.x11.context,
-                     (XPointer*) &window) != 0)
+                     (*) &window) != 0)
     {
         // This is an event for a window that has already been destroyed
         return;
@@ -1248,9 +1248,9 @@ static void processEvent(XEvent *event)
     {
         case KeyPress:
         {
-            const int key = translateKey(keycode);
-            const int mods = translateState(event->xkey.state);
-            const int plain = !(mods & (GLFW_MOD_CONTROL | GLFW_MOD_ALT));
+            const  key = translateKey(keycode);
+            const  mods = translateState(event->xkey.state);
+            const  plain = !(mods & (GLFW_MOD_CONTROL | GLFW_MOD_ALT));
 
             if (window->x11.ic)
             {
@@ -1268,7 +1268,7 @@ static void processEvent(XEvent *event)
 
                 if (!filtered)
                 {
-                    int count;
+                     count;
                     Status status;
 #if defined(X_HAVE_UTF8_STRING)
                     char buffer[100];
@@ -1317,7 +1317,7 @@ static void processEvent(XEvent *event)
 
                     if (status == XLookupChars || status == XLookupBoth)
                     {
-                        int i;
+                         i;
                         for (i = 0;  i < count;  i++)
                             _glfwInputChar(window, chars[i], mods, plain);
                     }
@@ -1344,8 +1344,8 @@ static void processEvent(XEvent *event)
 
         case KeyRelease:
         {
-            const int key = translateKey(keycode);
-            const int mods = translateState(event->xkey.state);
+            const  key = translateKey(keycode);
+            const  mods = translateState(event->xkey.state);
 
             if (!_glfw.x11.xkb.detectable)
             {
@@ -1385,7 +1385,7 @@ static void processEvent(XEvent *event)
 
         case ButtonPress:
         {
-            const int mods = translateState(event->xbutton.state);
+            const  mods = translateState(event->xbutton.state);
 
             if (event->xbutton.button == Button1)
                 _glfwInputMouseClick(window, GLFW_MOUSE_BUTTON_LEFT, GLFW_PRESS, mods);
@@ -1419,7 +1419,7 @@ static void processEvent(XEvent *event)
 
         case ButtonRelease:
         {
-            const int mods = translateState(event->xbutton.state);
+            const  mods = translateState(event->xbutton.state);
 
             if (event->xbutton.button == Button1)
             {
@@ -1458,8 +1458,8 @@ static void processEvent(XEvent *event)
         case EnterNotify:
         {
             // XEnterWindowEvent is XCrossingEvent
-            const int x = event->xcrossing.x;
-            const int y = event->xcrossing.y;
+            const  x = event->xcrossing.x;
+            const  y = event->xcrossing.y;
 
             // HACK: This is a workaround for WMs (KWM, Fluxbox) that otherwise
             //       ignoreeeeeeeeeeee the defined cursor for hidden cursor mode
@@ -1482,8 +1482,8 @@ static void processEvent(XEvent *event)
 
         case MotionNotify:
         {
-            const int x = event->xmotion.x;
-            const int y = event->xmotion.y;
+            const  x = event->xmotion.x;
+            const  y = event->xmotion.y;
 
             if (x != window->x11.warpCursorPosX ||
                 y != window->x11.warpCursorPosY)
@@ -1497,8 +1497,8 @@ static void processEvent(XEvent *event)
                     if (window->rawMouseMotion)
                         return;
 
-                    const int dx = x - window->x11.lastCursorPosX;
-                    const int dy = y - window->x11.lastCursorPosY;
+                    const  dx = x - window->x11.lastCursorPosX;
+                    const  dy = y - window->x11.lastCursorPosY;
 
                     _glfwInputCursorPos(window,
                                         window->virtualCursorPosX + dx,
@@ -1665,10 +1665,10 @@ static void processEvent(XEvent *event)
             else if (event->xclient.message_type == _glfw.x11.XdndPosition)
             {
                 // The drag operation has moved over the window
-                const int xabs = (event->xclient.data.l[2] >> 16) & 0xffff;
-                const int yabs = (event->xclient.data.l[2]) & 0xffff;
+                const  xabs = (event->xclient.data.l[2] >> 16) & 0xffff;
+                const  yabs = (event->xclient.data.l[2]) & 0xffff;
                 Window dummy;
-                int xpos, ypos;
+                 xpos, ypos;
 
                 if (_glfw.x11.xdnd.version > _GLFW_XDND_VERSION)
                     return;
@@ -1723,7 +1723,7 @@ static void processEvent(XEvent *event)
 
                 if (result)
                 {
-                    int i, count;
+                     i, count;
                     char** paths = parseUriList(data, &count);
 
                     _glfwInputDrop(window, count, (const char**) paths);
@@ -1814,7 +1814,7 @@ static void processEvent(XEvent *event)
 
             if (event->xproperty.atom == _glfw.x11.WM_STATE)
             {
-                const int state = getWindowState(window);
+                const  state = getWindowState(window);
                 if (state != IconicState && state != NormalState)
                     return;
 
@@ -1853,7 +1853,7 @@ static void processEvent(XEvent *event)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Retrieve a single window property of the specified type
@@ -1865,7 +1865,7 @@ unsigned long _glfwGetWindowPropertyX11(Window window,
                                         unsigned char** value)
 {
     Atom actualType;
-    int actualFormat;
+     actualFormat;
     unsigned long itemCount, bytesAfter;
 
     XGetWindowProperty(_glfw.x11.display,
@@ -1946,13 +1946,13 @@ void _glfwPushSelectionToManagerX11(void)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformCreateWindow(_GLFWwindow* window,
+ _glfwPlatformCreateWindow(_GLFWwindow* window,
                               const _GLFWwndconfig* wndconfig,
                               const _GLFWctxconfig* ctxconfig,
                               const _GLFWfbconfig* fbconfig)
 {
     Visual* visual;
-    int depth;
+     depth;
 
     if (ctxconfig->client != GLFW_NO_API)
     {
@@ -2083,11 +2083,11 @@ void _glfwPlatformSetWindowTitle(_GLFWwindow* window, const char* title)
 }
 
 void _glfwPlatformSetWindowIcon(_GLFWwindow* window,
-                                int count, const GLFWimage* images)
+                                 count, const GLFWimage* images)
 {
     if (count)
     {
-        int i, j, longCount = 0;
+         i, j, longCount = 0;
 
         for (i = 0;  i < count;  i++)
             longCount += 2 + images[i].width * images[i].height;
@@ -2127,10 +2127,10 @@ void _glfwPlatformSetWindowIcon(_GLFWwindow* window,
     XFlush(_glfw.x11.display);
 }
 
-void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos)
+void _glfwPlatformGetWindowPos(_GLFWwindow* window, * xpos, * ypos)
 {
     Window dummy;
-    int x, y;
+     x, y;
 
     XTranslateCoordinates(_glfw.x11.display, window->x11.handle, _glfw.x11.root,
                           0, 0, &x, &y, &dummy);
@@ -2141,31 +2141,31 @@ void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos)
         *ypos = y;
 }
 
-void _glfwPlatformSetWindowPos(_GLFWwindow* window, int xpos, int ypos)
+void _glfwPlatformSetWindowPos(_GLFWwindow* window,  xpos,  ypos)
 {
     // HACK: Explicitly setting PPosition to any value causes some WMs, notably
     //       Compiz and Metacity, to honor the position of unmapped windows
     if (!_glfwPlatformWindowVisible(window))
     {
         long supplied;
-        XSizeHints* hints = XAllocSizeHints();
+        *  = ();
 
-        if (XGetWMNormalHints(_glfw.x11.display, window->x11.handle, hints, &supplied))
+        if ((_glfw.x11.display, window->x11.handle, , &supplied))
         {
-            hints->flags |= PPosition;
-            hints->x = hints->y = 0;
+            ->flags |= PPosition;
+            ->x = ->y = 0;
 
-            XSetWMNormalHints(_glfw.x11.display, window->x11.handle, hints);
+            (_glfw.x11.display, window->x11.handle, );
         }
 
-        XFree(hints);
+        XFree();
     }
 
     XMoveWindow(_glfw.x11.display, window->x11.handle, xpos, ypos);
     XFlush(_glfw.x11.display);
 }
 
-void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
+void _glfwPlatformGetWindowSize(_GLFWwindow* window, * width, * height)
 {
     XWindowAttributes attribs;
     XGetWindowAttributes(_glfw.x11.display, window->x11.handle, &attribs);
@@ -2176,7 +2176,7 @@ void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
         *height = attribs.height;
 }
 
-void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
+void _glfwPlatformSetWindowSize(_GLFWwindow* window,  width,  height)
 {
     if (window->monitor)
     {
@@ -2186,7 +2186,7 @@ void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
     else
     {
         if (!window->resizable)
-            updateNormalHints(window, width, height);
+            (window, width, height);
 
         XResizeWindow(_glfw.x11.display, window->x11.handle, width, height);
     }
@@ -2195,31 +2195,31 @@ void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
 }
 
 void _glfwPlatformSetWindowSizeLimits(_GLFWwindow* window,
-                                      int minwidth, int minheight,
-                                      int maxwidth, int maxheight)
+                                       minwidth,  minheight,
+                                       maxwidth,  maxheight)
 {
-    int width, height;
+     width, height;
     _glfwPlatformGetWindowSize(window, &width, &height);
-    updateNormalHints(window, width, height);
+    (window, width, height);
     XFlush(_glfw.x11.display);
 }
 
-void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window, int numer, int denom)
+void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window,  numer,  denom)
 {
-    int width, height;
+     width, height;
     _glfwPlatformGetWindowSize(window, &width, &height);
-    updateNormalHints(window, width, height);
+    (window, width, height);
     XFlush(_glfw.x11.display);
 }
 
-void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, int* width, int* height)
+void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, * width, * height)
 {
     _glfwPlatformGetWindowSize(window, width, height);
 }
 
 void _glfwPlatformGetWindowFrameSize(_GLFWwindow* window,
-                                     int* left, int* top,
-                                     int* right, int* bottom)
+                                     * left, * top,
+                                     * right, * bottom)
 {
     long* extents = NULL;
 
@@ -2248,7 +2248,7 @@ void _glfwPlatformGetWindowFrameSize(_GLFWwindow* window,
         while (!XCheckIfEvent(_glfw.x11.display,
                               &event,
                               isFrameExtentsEvent,
-                              (XPointer) window))
+                              () window))
         {
             if (!waitForEvent(&timeout))
             {
@@ -2392,9 +2392,9 @@ void _glfwPlatformFocusWindow(_GLFWwindow* window)
 
 void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
                                    _GLFWmonitor* monitor,
-                                   int xpos, int ypos,
-                                   int width, int height,
-                                   int refreshRate)
+                                    xpos,  ypos,
+                                    width,  height,
+                                    refreshRate)
 {
     if (window->monitor == monitor)
     {
@@ -2406,7 +2406,7 @@ void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
         else
         {
             if (!window->resizable)
-                updateNormalHints(window, width, height);
+                (window, width, height);
 
             XMoveResizeWindow(_glfw.x11.display, window->x11.handle,
                               xpos, ypos, width, height);
@@ -2420,7 +2420,7 @@ void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
         releaseMonitor(window);
 
     _glfwInputWindowMonitor(window, monitor);
-    updateNormalHints(window, width, height);
+    (window, width, height);
 
     if (window->monitor)
     {
@@ -2443,28 +2443,28 @@ void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
     XFlush(_glfw.x11.display);
 }
 
-int _glfwPlatformWindowFocused(_GLFWwindow* window)
+ _glfwPlatformWindowFocused(_GLFWwindow* window)
 {
     Window focused;
-    int state;
+     state;
 
     XGetInputFocus(_glfw.x11.display, &focused, &state);
     return window->x11.handle == focused;
 }
 
-int _glfwPlatformWindowIconified(_GLFWwindow* window)
+ _glfwPlatformWindowIconified(_GLFWwindow* window)
 {
     return getWindowState(window) == IconicState;
 }
 
-int _glfwPlatformWindowVisible(_GLFWwindow* window)
+ _glfwPlatformWindowVisible(_GLFWwindow* window)
 {
     XWindowAttributes wa;
     XGetWindowAttributes(_glfw.x11.display, window->x11.handle, &wa);
     return wa.map_state == IsViewable;
 }
 
-int _glfwPlatformWindowMaximized(_GLFWwindow* window)
+ _glfwPlatformWindowMaximized(_GLFWwindow* window)
 {
     Atom* states;
     unsigned long i;
@@ -2499,16 +2499,16 @@ int _glfwPlatformWindowMaximized(_GLFWwindow* window)
     return maximized;
 }
 
-int _glfwPlatformWindowHovered(_GLFWwindow* window)
+ _glfwPlatformWindowHovered(_GLFWwindow* window)
 {
     Window w = _glfw.x11.root;
     while (w)
     {
         Window root;
-        int rootX, rootY, childX, childY;
-        unsigned int mask;
+         rootX, rootY, childX, childY;
+        unsigned  mask;
 
-        if (!XQueryPointer(_glfw.x11.display, w,
+        if (!(_glfw.x11.display, w,
                            &root, &w, &rootX, &rootY, &childX, &childY, &mask))
         {
             return GLFW_FALSE;
@@ -2521,7 +2521,7 @@ int _glfwPlatformWindowHovered(_GLFWwindow* window)
     return GLFW_FALSE;
 }
 
-int _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
+ _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
 {
     if (!window->x11.transparent)
         return GLFW_FALSE;
@@ -2531,9 +2531,9 @@ int _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
 
 void _glfwPlatformSetWindowResizable(_GLFWwindow* window, GLFWbool enabled)
 {
-    int width, height;
+     width, height;
     _glfwPlatformGetWindowSize(window, &width, &height);
-    updateNormalHints(window, width, height);
+    (window, width, height);
 }
 
 void _glfwPlatformSetWindowDecorated(_GLFWwindow* window, GLFWbool enabled)
@@ -2542,7 +2542,7 @@ void _glfwPlatformSetWindowDecorated(_GLFWwindow* window, GLFWbool enabled)
     {
         XDeleteProperty(_glfw.x11.display,
                         window->x11.handle,
-                        _glfw.x11.MOTIF_WM_HINTS);
+                        _glfw.x11.);
     }
     else
     {
@@ -2553,17 +2553,17 @@ void _glfwPlatformSetWindowDecorated(_GLFWwindow* window, GLFWbool enabled)
             unsigned long decorations;
             long input_mode;
             unsigned long status;
-        } hints;
+        } ;
 
-        hints.flags = 2;       // Set decorations
-        hints.decorations = 0; // No decorations
+        .flags = 2;       // Set decorations
+        .decorations = 0; // No decorations
 
         XChangeProperty(_glfw.x11.display, window->x11.handle,
-                        _glfw.x11.MOTIF_WM_HINTS,
-                        _glfw.x11.MOTIF_WM_HINTS, 32,
+                        _glfw.x11.,
+                        _glfw.x11., 32,
                         PropModeReplace,
-                        (unsigned char*) &hints,
-                        sizeof(hints) / sizeof(long));
+                        (unsigned char*) &,
+                        sizeof() / sizeof(long));
     }
 }
 
@@ -2701,7 +2701,7 @@ void _glfwPlatformPollEvents(void)
     window = _glfw.x11.disabledCursorWindow;
     if (window)
     {
-        int width, height;
+         width, height;
         _glfwPlatformGetWindowSize(window, &width, &height);
 
         // NOTE: Re-center the cursor only if it has moved since the last call,
@@ -2752,10 +2752,10 @@ void _glfwPlatformPostEmptyEvent(void)
 void _glfwPlatformGetCursorPos(_GLFWwindow* window, double* xpos, double* ypos)
 {
     Window root, child;
-    int rootX, rootY, childX, childY;
-    unsigned int mask;
+     rootX, rootY, childX, childY;
+    unsigned  mask;
 
-    XQueryPointer(_glfw.x11.display, window->x11.handle,
+    (_glfw.x11.display, window->x11.handle,
                   &root, &child,
                   &rootX, &rootY, &childX, &childY,
                   &mask);
@@ -2769,15 +2769,15 @@ void _glfwPlatformGetCursorPos(_GLFWwindow* window, double* xpos, double* ypos)
 void _glfwPlatformSetCursorPos(_GLFWwindow* window, double x, double y)
 {
     // Store the new position so it can be recognized later
-    window->x11.warpCursorPosX = (int) x;
-    window->x11.warpCursorPosY = (int) y;
+    window->x11.warpCursorPosX = () x;
+    window->x11.warpCursorPosY = () y;
 
-    XWarpPointer(_glfw.x11.display, None, window->x11.handle,
-                 0,0,0,0, (int) x, (int) y);
+    (_glfw.x11.display, None, window->x11.handle,
+                 0,0,0,0, () x, () y);
     XFlush(_glfw.x11.display);
 }
 
-void _glfwPlatformSetCursorMode(_GLFWwindow* window, int mode)
+void _glfwPlatformSetCursorMode(_GLFWwindow* window,  mode)
 {
     if (mode == GLFW_CURSOR_DISABLED)
     {
@@ -2792,7 +2792,7 @@ void _glfwPlatformSetCursorMode(_GLFWwindow* window, int mode)
     XFlush(_glfw.x11.display);
 }
 
-const char* _glfwPlatformGetScancodeName(int scancode)
+const char* _glfwPlatformGetScancodeName( scancode)
 {
     if (!_glfw.x11.xkb.available)
         return NULL;
@@ -2805,7 +2805,7 @@ const char* _glfwPlatformGetScancodeName(int scancode)
     if (ch == -1)
         return NULL;
 
-    const size_t count = encodeUTF8(_glfw.x11.keyName, (unsigned int) ch);
+    const size_t count = encodeUTF8(_glfw.x11.keyName, (unsigned ) ch);
     if (count == 0)
         return NULL;
 
@@ -2813,14 +2813,14 @@ const char* _glfwPlatformGetScancodeName(int scancode)
     return _glfw.x11.keyName;
 }
 
-int _glfwPlatformGetKeyScancode(int key)
+ _glfwPlatformGetKeyScancode( key)
 {
     return _glfw.x11.scancodes[key];
 }
 
-int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
+ _glfwPlatformCreateCursor(_GLFWcursor* cursor,
                               const GLFWimage* image,
-                              int xhot, int yhot)
+                               xhot,  yhot)
 {
     cursor->x11.handle = _glfwCreateCursorX11(image, xhot, yhot);
     if (!cursor->x11.handle)
@@ -2829,9 +2829,9 @@ int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
     return GLFW_TRUE;
 }
 
-int _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor, int shape)
+ _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor,  shape)
 {
-    int native = 0;
+     native = 0;
 
     if (shape == GLFW_ARROW_CURSOR)
         native = XC_left_ptr;
@@ -2918,9 +2918,9 @@ void _glfwPlatformGetRequiredInstanceExtensions(char** extensions)
         extensions[1] = "VK_KHR_xlib_surface";
 }
 
-int _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
+ _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
                                                       VkPhysicalDevice device,
-                                                      uint32_t queuefamily)
+                                                       queuefamily)
 {
     VisualID visualID = XVisualIDFromVisual(DefaultVisual(_glfw.x11.display,
                                                           _glfw.x11.screen));

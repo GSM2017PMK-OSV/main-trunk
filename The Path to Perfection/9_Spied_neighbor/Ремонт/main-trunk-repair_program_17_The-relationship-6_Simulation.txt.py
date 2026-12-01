@@ -4,13 +4,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 try:
-    import tkinter as tk
+    import  as tk
 except ImportError:  # необязательная зависимость
-    tk = None  # нужен пакет tkinter
+    tk = None  # нужен пакет 
 try:
-    from tkinter import messagebox
+    from  import messagebox
 except ImportError:  # необязательная зависимость
-    messagebox = None  # нужен пакет tkinter
+    messagebox = None  # нужен пакет 
 import os
 import sys
 

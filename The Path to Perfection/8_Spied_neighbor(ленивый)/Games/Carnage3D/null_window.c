@@ -25,10 +25,10 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 
-static int createNativeWindow(_GLFWwindow* window,
+static  createNativeWindow(_GLFWwindow* window,
                               const _GLFWwndconfig* wndconfig)
 {
     window->null.width = wndconfig->width;
@@ -42,7 +42,7 @@ static int createNativeWindow(_GLFWwindow* window,
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformCreateWindow(_GLFWwindow* window,
+ _glfwPlatformCreateWindow(_GLFWwindow* window,
                               const _GLFWwndconfig* wndconfig,
                               const _GLFWctxconfig* ctxconfig,
                               const _GLFWfbconfig* fbconfig)
@@ -80,28 +80,28 @@ void _glfwPlatformSetWindowTitle(_GLFWwindow* window, const char* title)
 {
 }
 
-void _glfwPlatformSetWindowIcon(_GLFWwindow* window, int count,
+void _glfwPlatformSetWindowIcon(_GLFWwindow* window,  count,
                                 const GLFWimage* images)
 {
 }
 
 void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
                                    _GLFWmonitor* monitor,
-                                   int xpos, int ypos,
-                                   int width, int height,
-                                   int refreshRate)
+                                    xpos,  ypos,
+                                    width,  height,
+                                    refreshRate)
 {
 }
 
-void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos)
+void _glfwPlatformGetWindowPos(_GLFWwindow* window, * xpos, * ypos)
 {
 }
 
-void _glfwPlatformSetWindowPos(_GLFWwindow* window, int xpos, int ypos)
+void _glfwPlatformSetWindowPos(_GLFWwindow* window,  xpos,  ypos)
 {
 }
 
-void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
+void _glfwPlatformGetWindowSize(_GLFWwindow* window, * width, * height)
 {
     if (width)
         *width = window->null.width;
@@ -109,23 +109,23 @@ void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
         *height = window->null.height;
 }
 
-void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
+void _glfwPlatformSetWindowSize(_GLFWwindow* window,  width,  height)
 {
     window->null.width = width;
     window->null.height = height;
 }
 
 void _glfwPlatformSetWindowSizeLimits(_GLFWwindow* window,
-                                      int minwidth, int minheight,
-                                      int maxwidth, int maxheight)
+                                       minwidth,  minheight,
+                                       maxwidth,  maxheight)
 {
 }
 
-void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window, int n, int d)
+void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window,  n,  d)
 {
 }
 
-void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, int* width, int* height)
+void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, * width, * height)
 {
     if (width)
         *width = window->null.width;
@@ -134,8 +134,8 @@ void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, int* width, int* heigh
 }
 
 void _glfwPlatformGetWindowFrameSize(_GLFWwindow* window,
-                                     int* left, int* top,
-                                     int* right, int* bottom)
+                                     * left, * top,
+                                     * right, * bottom)
 {
 }
 
@@ -160,17 +160,17 @@ void _glfwPlatformMaximizeWindow(_GLFWwindow* window)
 {
 }
 
-int _glfwPlatformWindowMaximized(_GLFWwindow* window)
+ _glfwPlatformWindowMaximized(_GLFWwindow* window)
 {
     return GLFW_FALSE;
 }
 
-int _glfwPlatformWindowHovered(_GLFWwindow* window)
+ _glfwPlatformWindowHovered(_GLFWwindow* window)
 {
     return GLFW_FALSE;
 }
 
-int _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
+ _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
 {
     return GLFW_FALSE;
 }
@@ -226,17 +226,17 @@ void _glfwPlatformFocusWindow(_GLFWwindow* window)
 {
 }
 
-int _glfwPlatformWindowFocused(_GLFWwindow* window)
+ _glfwPlatformWindowFocused(_GLFWwindow* window)
 {
     return GLFW_FALSE;
 }
 
-int _glfwPlatformWindowIconified(_GLFWwindow* window)
+ _glfwPlatformWindowIconified(_GLFWwindow* window)
 {
     return GLFW_FALSE;
 }
 
-int _glfwPlatformWindowVisible(_GLFWwindow* window)
+ _glfwPlatformWindowVisible(_GLFWwindow* window)
 {
     return GLFW_FALSE;
 }
@@ -265,18 +265,18 @@ void _glfwPlatformSetCursorPos(_GLFWwindow* window, double x, double y)
 {
 }
 
-void _glfwPlatformSetCursorMode(_GLFWwindow* window, int mode)
+void _glfwPlatformSetCursorMode(_GLFWwindow* window,  mode)
 {
 }
 
-int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
+ _glfwPlatformCreateCursor(_GLFWcursor* cursor,
                               const GLFWimage* image,
-                              int xhot, int yhot)
+                               xhot,  yhot)
 {
     return GLFW_TRUE;
 }
 
-int _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor, int shape)
+ _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor,  shape)
 {
     return GLFW_TRUE;
 }
@@ -298,12 +298,12 @@ const char* _glfwPlatformGetClipboardString(void)
     return NULL;
 }
 
-const char* _glfwPlatformGetScancodeName(int scancode)
+const char* _glfwPlatformGetScancodeName( scancode)
 {
     return "";
 }
 
-int _glfwPlatformGetKeyScancode(int key)
+ _glfwPlatformGetKeyScancode( key)
 {
     return -1;
 }
@@ -312,9 +312,9 @@ void _glfwPlatformGetRequiredInstanceExtensions(char** extensions)
 {
 }
 
-int _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
+ _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
                                                       VkPhysicalDevice device,
-                                                      uint32_t queuefamily)
+                                                       queuefamily)
 {
     return GLFW_FALSE;
 }

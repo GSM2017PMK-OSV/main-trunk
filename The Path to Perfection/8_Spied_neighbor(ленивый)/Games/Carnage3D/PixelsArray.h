@@ -6,8 +6,8 @@ class PixelsArray final: public cxx::noncopyable
 public:
     eTextrueFormat mFormat = eTextrueFormat_Null;
 
-    int mSizex = 0;
-    int mSizey = 0;
+     mSizex = 0;
+     mSizey = 0;
     unsigned char* mData = nullptr;
 
 public:
@@ -17,7 +17,7 @@ public:
     // @param format: Format
     // @param sizex, sizey: Dimensions
     // @param allocator: Custom memory allocator, optional
-    bool Create(eTextrueFormat format, int sizex, int sizey, cxx::memory_allocator* allocator = nullptr);
+    bool Create(eTextrueFormat format,  sizex,  sizey, cxx::memory_allocator* allocator = nullptr);
 
     // Free allocated memory
     void Cleanup();
@@ -50,7 +50,7 @@ public:
     // @param format: Format of pixels array
     // @param sizex, sizey: Pictrue dimensions
     // @param pixels: Source data
-    static bool SaveToFile(const char* fileName, eTextrueFormat format, int sizex, int sizey, unsigned char* pixels);
+    static bool SaveToFile(const char* fileName, eTextrueFormat format,  sizex,  sizey, unsigned char* pixels);
 
 private:
     void SetPixelsAllocator(cxx::memory_allocator* allocator);

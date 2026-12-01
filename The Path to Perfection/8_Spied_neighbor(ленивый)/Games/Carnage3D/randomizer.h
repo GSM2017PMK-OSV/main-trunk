@@ -8,7 +8,7 @@ namespace cxx
     class randomizer
     {
     public:
-        randomizer(unsigned int seed = 0)
+        randomizer(unsigned  seed = 0)
             : mRandomGeneratorEngine(seed)
             , mDistribution()
         {
@@ -16,42 +16,42 @@ namespace cxx
 
         // set random seed
         // @param randomSeed: Seed
-        inline void set_seed(unsigned int randomSeed)
+        inline void set_seed(unsigned  randomSeed)
         {
             mRandomGeneratorEngine.seed(randomSeed);
         }
 
-        // generate random integer
-        // @param maxInt: Max int
-        // @param minInt: Min int
-        inline int generate_int()
+        // generate random 
+        // @param : Max 
+        // @param : Min 
+        inline  ()
         {
             return mDistribution(mRandomGeneratorEngine);
         }
 
-        inline int generate_int(int maxInt)
+        inline  ( )
         {
-            return mDistribution(mRandomGeneratorEngine) % maxInt;
+            return mDistribution(mRandomGeneratorEngine) % ;
         }
 
-        inline int generate_int(int minInt, int maxInt)
+        inline  ( ,  )
         {
-            if (minInt == maxInt)
-                return generate_int(maxInt);
+            if ( == )
+                return ();
 
-            debug_assert(maxInt > minInt);
-            return minInt + (mDistribution(mRandomGeneratorEngine) % (maxInt - minInt + 1));
+            debug_assert( > );
+            return  + (mDistribution(mRandomGeneratorEngine) % ( -  + 1));
         }
 
         // generate random float in range [0; 1]
         inline float generate_float()
         {
-            return generate_int() / (mDistribution.max() * 1.0f + 1.0f);
+            return () / (mDistribution.max() * 1.0f + 1.0f);
         }
 
     private:
         std::mt19937 mRandomGeneratorEngine;
-        std::uniform_int_distribution<> mDistribution;
+        std::<> mDistribution;
     };
 
 } // namespace cxx

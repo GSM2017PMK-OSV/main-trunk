@@ -11,7 +11,7 @@ static const char* SysConfigPath = "config/sys_config.json";
 
 //////////////////////////////////////////////////////////////////////////
 
-SysConfig::SysConfig(int screenSizex, int screenSizey, bool fullscreen, bool vsync)
+SysConfig::SysConfig( screenSizex,  screenSizey, bool fullscreen, bool vsync)
     : mScreenSizex(screenSizex)
     , mScreenSizey(screenSizey)
     , mFullscreen(fullscreen)
@@ -21,14 +21,14 @@ SysConfig::SysConfig(int screenSizex, int screenSizey, bool fullscreen, bool vsy
     mScreenAspectRatio = (mScreenSizey > 0) ? ((mScreenSizex * 1.0f) / (mScreenSizey * 1.0f)) : 1.0f;
 }
 
-void SysConfig::SetScreenSize(int screenSizex, int screenSizey)
+void SysConfig::SetScreenSize( screenSizex,  screenSizey)
 {
     mScreenSizex = screenSizex;
     mScreenSizey = screenSizey;
     mScreenAspectRatio = (mScreenSizey > 0) ? ((mScreenSizex * 1.0f) / (mScreenSizey * 1.0f)) : 1.0f;
 }
 
-void SysConfig::SetParams(int screenSizex, int screenSizey, bool fullscreen, bool vsync)
+void SysConfig::SetParams( screenSizex,  screenSizey, bool fullscreen, bool vsync)
 {
     mEnableVSync = vsync;
     mFullscreen = fullscreen;
@@ -240,8 +240,8 @@ long System::GetSysMilliseconds() const
 
 bool System::LoadConfiguration()
 {
-    const int DefaultResolutionX = 1280;
-    const int DefaultResolutionY = 900;
+    const  DefaultResolutionX = 1280;
+    const  DefaultResolutionY = 900;
 
     // read config
     std::string jsonContent;
@@ -265,12 +265,12 @@ bool System::LoadConfiguration()
         return false;
     }
 
-    int screen_sizex = DefaultResolutionX;
-    int screen_sizey = DefaultResolutionY;
+     screen_sizex = DefaultResolutionX;
+     screen_sizey = DefaultResolutionY;
     if (cxx::config_node screenResolution = screenConfig.get_child("resolution"))
     {
-        screen_sizex = screenResolution.get_array_element(0).get_value_integer();
-        screen_sizey = screenResolution.get_array_element(1).get_value_integer();
+        screen_sizex = screenResolution.get_array_element(0).();
+        screen_sizey = screenResolution.get_array_element(1).();
     }
 
     bool fullscreen_mode = screenConfig.get_child("fullscreen").get_value_boolean();

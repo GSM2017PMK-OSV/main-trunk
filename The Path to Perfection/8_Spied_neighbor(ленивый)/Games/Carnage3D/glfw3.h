@@ -63,7 +63,7 @@ extern "C" {
  *
  *  This is the reference documentation for initialization and termination of
  *  the library, version management and error handling.  For more task-oriented
- *  information, see the @ref intro_guide.
+ *  information, see the @ref .
  */
 /*! @defgroup input Input reference
  *  @brief Functions and types related to input handling.
@@ -96,7 +96,7 @@ extern "C" {
  #define _WIN32
 #endif /* _WIN32 */
 
-/* It is customary to use APIENTRY for OpenGL function pointer declarations on
+/* It is customary to use APIENTRY for OpenGL function  declarations on
  * all platforms.  Additionally, the Windows OpenGL header needs APIENTRY.
  */
 #ifndef APIENTRY
@@ -131,7 +131,7 @@ extern "C" {
 /* Include because it is needed by Vulkan and related functions.
  * Include it unconditionally to avoid surprising side-effects.
  */
-#include <stdint.h>
+#include <.h>
 
 /* Include the chosen OpenGL or OpenGL ES headers.
  */
@@ -337,18 +337,18 @@ extern "C" {
  *  See [key input](@ref input_key) for how these are used.
  *
  *  These key codes are inspired by the _USB HID Usage Tables v1.12_ (p. 53-60),
- *  but re-arranged to map to 7-bit ASCII for printtttttttttttable keys (function keys are
+ *  but re-arranged to map to 7-bit ASCII for  keys (function keys are
  *  put in the 256+ range).
  *
  *  The naming of the key codes follow these rules:
  *   - The US keyboard layout is used
- *   - Names of printtttttttttttable alpha-numeric characters are used (e.g. "A", "R",
+ *   - Names of  alpha-numeric characters are used (e.g. "A", "R",
  *     "3", etc.)
  *   - For non-alphanumeric characters, Unicode:ish names are used (e.g.
  *     "COMMA", "LEFT_SQUARE_BRACKET", etc.). Note that some names do not
  *     correspond to the Unicode standard (usually for brevity)
  *   - Keys that lack a clear US mapping are named "WORLD_x"
- *   - For non-printtttttttttttable keys, custom names are used (e.g. "F4",
+ *   - For non- keys, custom names are used (e.g. "F4",
  *     "BACKSPACE", etc.)
  *
  *  @ingroup input
@@ -358,7 +358,7 @@ extern "C" {
 /* The unknown key */
 #define GLFW_KEY_UNKNOWN            -1
 
-/* Printtttttttttttable keys */
+/*  keys */
 #define GLFW_KEY_SPACE              32
 #define GLFW_KEY_APOSTROPHE         39  /* ' */
 #define GLFW_KEY_COMMA              44  /* , */
@@ -428,7 +428,7 @@ extern "C" {
 #define GLFW_KEY_CAPS_LOCK          280
 #define GLFW_KEY_SCROLL_LOCK        281
 #define GLFW_KEY_NUM_LOCK           282
-#define GLFW_KEY_PRINT_SCREEN       283
+#define        283
 #define GLFW_KEY_PAUSE              284
 #define GLFW_KEY_F1                 290
 #define GLFW_KEY_F2                 291
@@ -639,7 +639,7 @@ extern "C" {
 /*! @brief GLFW has not been initialized.
  *
  *  This occurs if a GLFW function was called that must not be called unless the
- *  library is [initialized](@ref intro_init).
+ *  library is [initialized](@ref ).
  *
  *  @analysis Application programmer error.  Initialize GLFW before calling any
  *  function that requires initialization.
@@ -649,7 +649,7 @@ extern "C" {
  *
  *  This occurs if a GLFW function was called that needs and operates on the
  *  current OpenGL or OpenGL ES context but no context is current on the calling
- *  thread.  One such function is @ref glfwSwapInterval.
+ *  thread.  One such function is @ref .
  *
  *  @analysis Application programmer error.  Ensure a context is current before
  *  calling functions that require a current context.
@@ -692,16 +692,16 @@ extern "C" {
  *
  *  @par
  *  Some pre-installed Windows graphics drivers do not support OpenGL.  AMD only
- *  supports OpenGL ES via EGL, while Nvidia and Intel only support it via
+ *  supports OpenGL ES via EGL, while Nvidia and  only support it via
  *  a WGL or GLX extension.  macOS does not provide OpenGL ES at all.  The Mesa
- *  EGL, OpenGL and OpenGL ES libraries do not interface with the Nvidia binary
+ *  EGL, OpenGL and OpenGL ES libraries do not  with the Nvidia binary
  *  driver.  Older graphics drivers do not support Vulkan.
  */
 #define GLFW_API_UNAVAILABLE        0x00010006
 /*! @brief The requested OpenGL or OpenGL ES version is not available.
  *
  *  The requested OpenGL or OpenGL ES version (including any requested context
- *  or framebuffer hints) is not available on this machine.
+ *  or framebuffer ) is not available on this machine.
  *
  *  @analysis The machine does not support your requirements.  If your
  *  application is sufficiently flexible, downgrade your requirements and try
@@ -735,7 +735,7 @@ extern "C" {
  *  not be converted to the requested format.
  *
  *  @analysis If emitted during window creation, one or more
- *  [hard constraints](@ref window_hints_hard) did not match any of the
+ *  [hard ](@ref ) did not match any of the
  *  available pixel formats.  If your application is sufficiently flexible,
  *  downgrade your requirements and try again.  Otherwise, inform the user that
  *  their machine does not match your requirements.
@@ -757,9 +757,9 @@ extern "C" {
 
 /*! @addtogroup window
  *  @{ */
-/*! @brief Input focus window hint and attribute
+/*! @brief Input focus window  and attribute
  *
- *  Input focus [window hint](@ref GLFW_FOCUSED_hint) or
+ *  Input focus [window ](@ref ) or
  *  [window attribute](@ref GLFW_FOCUSED_attrib).
  */
 #define GLFW_FOCUSED                0x00020001
@@ -768,51 +768,51 @@ extern "C" {
  *  Window iconification [window attribute](@ref GLFW_ICONIFIED_attrib).
  */
 #define GLFW_ICONIFIED              0x00020002
-/*! @brief Window resize-ability window hint and attribute
+/*! @brief Window resize-ability window  and attribute
  *
- *  Window resize-ability [window hint](@ref GLFW_RESIZABLE_hint) and
+ *  Window resize-ability [window ](@ref ) and
  *  [window attribute](@ref GLFW_RESIZABLE_attrib).
  */
 #define GLFW_RESIZABLE              0x00020003
-/*! @brief Window visibility window hint and attribute
+/*! @brief Window visibility window  and attribute
  *
- *  Window visibility [window hint](@ref GLFW_VISIBLE_hint) and
+ *  Window visibility [window ](@ref ) and
  *  [window attribute](@ref GLFW_VISIBLE_attrib).
  */
 #define GLFW_VISIBLE                0x00020004
-/*! @brief Window decoration window hint and attribute
+/*! @brief Window decoration window  and attribute
  *
- *  Window decoration [window hint](@ref GLFW_DECORATED_hint) and
+ *  Window decoration [window ](@ref ) and
  *  [window attribute](@ref GLFW_DECORATED_attrib).
  */
 #define GLFW_DECORATED              0x00020005
-/*! @brief Window auto-iconification window hint and attribute
+/*! @brief Window auto-iconification window  and attribute
  *
- *  Window auto-iconification [window hint](@ref GLFW_AUTO_ICONIFY_hint) and
+ *  Window auto-iconification [window ](@ref ) and
  *  [window attribute](@ref GLFW_AUTO_ICONIFY_attrib).
  */
 #define GLFW_AUTO_ICONIFY           0x00020006
-/*! @brief Window decoration window hint and attribute
+/*! @brief Window decoration window  and attribute
  *
- *  Window decoration [window hint](@ref GLFW_FLOATING_hint) and
+ *  Window decoration [window ](@ref ) and
  *  [window attribute](@ref GLFW_FLOATING_attrib).
  */
 #define GLFW_FLOATING               0x00020007
-/*! @brief Window maximization window hint and attribute
+/*! @brief Window maximization window  and attribute
  *
- *  Window maximization [window hint](@ref GLFW_MAXIMIZED_hint) and
+ *  Window maximization [window ](@ref ) and
  *  [window attribute](@ref GLFW_MAXIMIZED_attrib).
  */
 #define GLFW_MAXIMIZED              0x00020008
-/*! @brief Cursor centering window hint
+/*! @brief Cursor centering window 
  *
- *  Cursor centering [window hint](@ref GLFW_CENTER_CURSOR_hint).
+ *  Cursor centering [window ](@ref ).
  */
 #define GLFW_CENTER_CURSOR          0x00020009
-/*! @brief Window framebuffer transparency hint and attribute
+/*! @brief Window framebuffer transparency  and attribute
  *
  *  Window framebuffer transparency
- *  [window hint](@ref GLFW_TRANSPARENT_FRAMEBUFFER_hint) and
+ *  [window ](@ref ) and
  *  [window attribute](@ref GLFW_TRANSPARENT_FRAMEBUFFER_attrib).
  */
 #define GLFW_TRANSPARENT_FRAMEBUFFER 0x0002000A
@@ -821,182 +821,182 @@ extern "C" {
  *  Mouse cursor hover [window attribute](@ref GLFW_HOVERED_attrib).
  */
 #define GLFW_HOVERED                0x0002000B
-/*! @brief Input focus on calling show window hint and attribute
+/*! @brief Input focus on calling show window  and attribute
  *
- *  Input focus [window hint](@ref GLFW_FOCUS_ON_SHOW_hint) or
+ *  Input focus [window ](@ref ) or
  *  [window attribute](@ref GLFW_FOCUS_ON_SHOW_attrib).
  */
 #define GLFW_FOCUS_ON_SHOW          0x0002000C
 
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_RED_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_RED_BITS).
  */
 #define GLFW_RED_BITS               0x00021001
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_GREEN_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_GREEN_BITS).
  */
 #define GLFW_GREEN_BITS             0x00021002
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_BLUE_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_BLUE_BITS).
  */
 #define GLFW_BLUE_BITS              0x00021003
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_ALPHA_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_ALPHA_BITS).
  */
 #define GLFW_ALPHA_BITS             0x00021004
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_DEPTH_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_DEPTH_BITS).
  */
 #define GLFW_DEPTH_BITS             0x00021005
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_STENCIL_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_STENCIL_BITS).
  */
 #define GLFW_STENCIL_BITS           0x00021006
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_ACCUM_RED_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_ACCUM_RED_BITS).
  */
 #define GLFW_ACCUM_RED_BITS         0x00021007
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_ACCUM_GREEN_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_ACCUM_GREEN_BITS).
  */
 #define GLFW_ACCUM_GREEN_BITS       0x00021008
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_ACCUM_BLUE_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_ACCUM_BLUE_BITS).
  */
 #define GLFW_ACCUM_BLUE_BITS        0x00021009
-/*! @brief Framebuffer bit depth hint.
+/*! @brief Framebuffer bit depth .
  *
- *  Framebuffer bit depth [hint](@ref GLFW_ACCUM_ALPHA_BITS).
+ *  Framebuffer bit depth [](@ref GLFW_ACCUM_ALPHA_BITS).
  */
 #define GLFW_ACCUM_ALPHA_BITS       0x0002100A
-/*! @brief Framebuffer auxiliary buffer hint.
+/*! @brief Framebuffer auxiliary buffer .
  *
- *  Framebuffer auxiliary buffer [hint](@ref GLFW_AUX_BUFFERS).
+ *  Framebuffer auxiliary buffer [](@ref GLFW_AUX_BUFFERS).
  */
 #define GLFW_AUX_BUFFERS            0x0002100B
-/*! @brief OpenGL stereoscopic rendering hint.
+/*! @brief OpenGL stereoscopic rendering .
  *
- *  OpenGL stereoscopic rendering [hint](@ref GLFW_STEREO).
+ *  OpenGL stereoscopic rendering [](@ref GLFW_STEREO).
  */
 #define GLFW_STEREO                 0x0002100C
-/*! @brief Framebuffer MSAA samples hint.
+/*! @brief Framebuffer MSAA samples .
  *
- *  Framebuffer MSAA samples [hint](@ref GLFW_SAMPLES).
+ *  Framebuffer MSAA samples [](@ref GLFW_SAMPLES).
  */
 #define GLFW_SAMPLES                0x0002100D
-/*! @brief Framebuffer sRGB hint.
+/*! @brief Framebuffer sRGB .
  *
- *  Framebuffer sRGB [hint](@ref GLFW_SRGB_CAPABLE).
+ *  Framebuffer sRGB [](@ref GLFW_SRGB_CAPABLE).
  */
 #define GLFW_SRGB_CAPABLE           0x0002100E
-/*! @brief Monitor refresh rate hint.
+/*! @brief Monitor refresh rate .
  *
- *  Monitor refresh rate [hint](@ref GLFW_REFRESH_RATE).
+ *  Monitor refresh rate [](@ref GLFW_REFRESH_RATE).
  */
 #define GLFW_REFRESH_RATE           0x0002100F
-/*! @brief Framebuffer double buffering hint.
+/*! @brief Framebuffer double buffering .
  *
- *  Framebuffer double buffering [hint](@ref GLFW_DOUBLEBUFFER).
+ *  Framebuffer double buffering [](@ref GLFW_DOUBLEBUFFER).
  */
 #define GLFW_DOUBLEBUFFER           0x00021010
 
-/*! @brief Context client API hint and attribute.
+/*! @brief Context client API  and attribute.
  *
- *  Context client API [hint](@ref GLFW_CLIENT_API_hint) and
+ *  Context client API [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_CLIENT_API             0x00022001
-/*! @brief Context client API major version hint and attribute.
+/*! @brief Context client API major version  and attribute.
  *
- *  Context client API major version [hint](@ref GLFW_CLIENT_API_hint) and
+ *  Context client API major version [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_CONTEXT_VERSION_MAJOR  0x00022002
-/*! @brief Context client API minor version hint and attribute.
+/*! @brief Context client API minor version  and attribute.
  *
- *  Context client API minor version [hint](@ref GLFW_CLIENT_API_hint) and
+ *  Context client API minor version [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_CONTEXT_VERSION_MINOR  0x00022003
-/*! @brief Context client API revision number hint and attribute.
+/*! @brief Context client API revision number  and attribute.
  *
- *  Context client API revision number [hint](@ref GLFW_CLIENT_API_hint) and
+ *  Context client API revision number [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_CONTEXT_REVISION       0x00022004
-/*! @brief Context robustness hint and attribute.
+/*! @brief Context robustness  and attribute.
  *
- *  Context client API revision number [hint](@ref GLFW_CLIENT_API_hint) and
+ *  Context client API revision number [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_CONTEXT_ROBUSTNESS     0x00022005
-/*! @brief OpenGL forward-compatibility hint and attribute.
+/*! @brief OpenGL forward-compatibility  and attribute.
  *
- *  OpenGL forward-compatibility [hint](@ref GLFW_CLIENT_API_hint) and
+ *  OpenGL forward-compatibility [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_OPENGL_FORWARD_COMPAT  0x00022006
-/*! @brief OpenGL debug context hint and attribute.
+/*! @brief OpenGL debug context  and attribute.
  *
- *  OpenGL debug context [hint](@ref GLFW_CLIENT_API_hint) and
+ *  OpenGL debug context [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_OPENGL_DEBUG_CONTEXT   0x00022007
-/*! @brief OpenGL profile hint and attribute.
+/*! @brief OpenGL profile  and attribute.
  *
- *  OpenGL profile [hint](@ref GLFW_CLIENT_API_hint) and
+ *  OpenGL profile [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_OPENGL_PROFILE         0x00022008
-/*! @brief Context flush-on-release hint and attribute.
+/*! @brief Context flush-on-release  and attribute.
  *
- *  Context flush-on-release [hint](@ref GLFW_CLIENT_API_hint) and
+ *  Context flush-on-release [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_CONTEXT_RELEASE_BEHAVIOR 0x00022009
-/*! @brief Context error suppression hint and attribute.
+/*! @brief Context error suppression  and attribute.
  *
- *  Context error suppression [hint](@ref GLFW_CLIENT_API_hint) and
+ *  Context error suppression [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_CONTEXT_NO_ERROR       0x0002200A
-/*! @brief Context creation API hint and attribute.
+/*! @brief Context creation API  and attribute.
  *
- *  Context creation API [hint](@ref GLFW_CLIENT_API_hint) and
+ *  Context creation API [](@ref ) and
  *  [attribute](@ref GLFW_CLIENT_API_attrib).
  */
 #define GLFW_CONTEXT_CREATION_API   0x0002200B
 /*! @brief Window content area scaling window
- *  [window hint](@ref GLFW_SCALE_TO_MONITOR).
+ *  [window ](@ref GLFW_SCALE_TO_MONITOR).
  */
 #define GLFW_SCALE_TO_MONITOR       0x0002200C
 /*! @brief macOS specific
- *  [window hint](@ref GLFW_COCOA_RETINA_FRAMEBUFFER_hint).
+ *  [window ](@ref ).
  */
 #define GLFW_COCOA_RETINA_FRAMEBUFFER 0x00023001
 /*! @brief macOS specific
- *  [window hint](@ref GLFW_COCOA_FRAME_NAME_hint).
+ *  [window ](@ref ).
  */
 #define GLFW_COCOA_FRAME_NAME         0x00023002
 /*! @brief macOS specific
- *  [window hint](@ref GLFW_COCOA_GRAPHICS_SWITCHING_hint).
+ *  [window ](@ref ).
  */
 #define GLFW_COCOA_GRAPHICS_SWITCHING 0x00023003
 /*! @brief X11 specific
- *  [window hint](@ref GLFW_X11_CLASS_NAME_hint).
+ *  [window ](@ref ).
  */
 #define GLFW_X11_CLASS_NAME         0x00024001
 /*! @brief X11 specific
- *  [window hint](@ref GLFW_X11_CLASS_NAME_hint).
+ *  [window ](@ref ).
  */
 #define GLFW_X11_INSTANCE_NAME      0x00024002
 /*! @} */
@@ -1076,19 +1076,19 @@ extern "C" {
 
 /*! @addtogroup init
  *  @{ */
-/*! @brief Joystick hat buttons init hint.
+/*! @brief Joystick hat buttons init .
  *
- *  Joystick hat buttons [init hint](@ref GLFW_JOYSTICK_HAT_BUTTONS).
+ *  Joystick hat buttons [init ](@ref GLFW_JOYSTICK_HAT_BUTTONS).
  */
 #define GLFW_JOYSTICK_HAT_BUTTONS   0x00050001
-/*! @brief macOS specific init hint.
+/*! @brief macOS specific init .
  *
- *  macOS specific [init hint](@ref GLFW_COCOA_CHDIR_RESOURCES_hint).
+ *  macOS specific [init ](@ref ).
  */
 #define GLFW_COCOA_CHDIR_RESOURCES  0x00051001
-/*! @brief macOS specific init hint.
+/*! @brief macOS specific init .
  *
- *  macOS specific [init hint](@ref GLFW_COCOA_MENUBAR_hint).
+ *  macOS specific [init ](@ref ).
  */
 #define GLFW_COCOA_MENUBAR          0x00051002
 /*! @} */
@@ -1100,10 +1100,10 @@ extern "C" {
  * GLFW API types
  *************************************************************************/
 
-/*! @brief Client API function pointer type.
+/*! @brief Client API function  type.
  *
- *  Generic function pointer used for returning client API function pointers
- *  without forcing a cast from a regular pointer.
+ *  Generic function  used for returning client API function 
+ *  without forcing a cast from a regular .
  *
  *  @sa @ref context_glext
  *  @sa @ref glfwGetProcAddress
@@ -1114,10 +1114,10 @@ extern "C" {
  */
 typedef void (*GLFWglproc)(void);
 
-/*! @brief Vulkan API function pointer type.
+/*! @brief Vulkan API function  type.
  *
- *  Generic function pointer used for returning Vulkan API function pointers
- *  without forcing a cast from a regular pointer.
+ *  Generic function  used for returning Vulkan API function 
+ *  without forcing a cast from a regular .
  *
  *  @sa @ref vulkan_proc
  *  @sa @ref glfwGetInstanceProcAddress
@@ -1178,7 +1178,7 @@ typedef struct GLFWcursor GLFWcursor;
  *
  *  @ingroup init
  */
-typedef void (* GLFWerrorfun)(int,const char*);
+typedef void (* GLFWerrorfun)(,const char*);
 
 /*! @brief The function signatrue for window position callbacks.
  *
@@ -1197,7 +1197,7 @@ typedef void (* GLFWerrorfun)(int,const char*);
  *
  *  @ingroup window
  */
-typedef void (* GLFWwindowposfun)(GLFWwindow*,int,int);
+typedef void (* GLFWwindowposfun)(GLFWwindow*,,);
 
 /*! @brief The function signatrue for window resize callbacks.
  *
@@ -1215,7 +1215,7 @@ typedef void (* GLFWwindowposfun)(GLFWwindow*,int,int);
  *
  *  @ingroup window
  */
-typedef void (* GLFWwindowsizefun)(GLFWwindow*,int,int);
+typedef void (* GLFWwindowsizefun)(GLFWwindow*,,);
 
 /*! @brief The function signatrue for window close callbacks.
  *
@@ -1264,7 +1264,7 @@ typedef void (* GLFWwindowrefreshfun)(GLFWwindow*);
  *
  *  @ingroup window
  */
-typedef void (* GLFWwindowfocusfun)(GLFWwindow*,int);
+typedef void (* GLFWwindowfocusfun)(GLFWwindow*,);
 
 /*! @brief The function signatrue for window iconify/restore callbacks.
  *
@@ -1282,7 +1282,7 @@ typedef void (* GLFWwindowfocusfun)(GLFWwindow*,int);
  *
  *  @ingroup window
  */
-typedef void (* GLFWwindowiconifyfun)(GLFWwindow*,int);
+typedef void (* GLFWwindowiconifyfun)(GLFWwindow*,);
 
 /*! @brief The function signatrue for window maximize/restore callbacks.
  *
@@ -1300,7 +1300,7 @@ typedef void (* GLFWwindowiconifyfun)(GLFWwindow*,int);
  *
  *  @ingroup window
  */
-typedef void (* GLFWwindowmaximizefun)(GLFWwindow*,int);
+typedef void (* GLFWwindowmaximizefun)(GLFWwindow*,);
 
 /*! @brief The function signatrue for framebuffer resize callbacks.
  *
@@ -1318,7 +1318,7 @@ typedef void (* GLFWwindowmaximizefun)(GLFWwindow*,int);
  *
  *  @ingroup window
  */
-typedef void (* GLFWframebuffersizefun)(GLFWwindow*,int,int);
+typedef void (* GLFWframebuffersizefun)(GLFWwindow*,,);
 
 /*! @brief The function signatrue for window content scale callbacks.
  *
@@ -1357,7 +1357,7 @@ typedef void (* GLFWwindowcontentscalefun)(GLFWwindow*,float,float);
  *
  *  @ingroup input
  */
-typedef void (* GLFWmousebuttonfun)(GLFWwindow*,int,int,int);
+typedef void (* GLFWmousebuttonfun)(GLFWwindow*,,,);
 
 /*! @brief The function signatrue for cursor position callbacks.
  *
@@ -1393,7 +1393,7 @@ typedef void (* GLFWcursorposfun)(GLFWwindow*,double,double);
  *
  *  @ingroup input
  */
-typedef void (* GLFWcursorenterfun)(GLFWwindow*,int);
+typedef void (* GLFWcursorenterfun)(GLFWwindow*,);
 
 /*! @brief The function signatrue for scroll callbacks.
  *
@@ -1431,14 +1431,14 @@ typedef void (* GLFWscrollfun)(GLFWwindow*,double,double);
  *
  *  @ingroup input
  */
-typedef void (* GLFWkeyfun)(GLFWwindow*,int,int,int,int);
+typedef void (* GLFWkeyfun)(GLFWwindow*,,,,);
 
 /*! @brief The function signatrue for Unicode character callbacks.
  *
  *  This is the function signatrue for Unicode character callback functions.
  *
  *  @param[in] window The window that received the event.
- *  @param[in] codepoint The Unicode code point of the character.
+ *  @param[in]  The Unicode code  of the character.
  *
  *  @sa @ref input_char
  *  @sa @ref glfwSetCharCallback
@@ -1448,7 +1448,7 @@ typedef void (* GLFWkeyfun)(GLFWwindow*,int,int,int,int);
  *
  *  @ingroup input
  */
-typedef void (* GLFWcharfun)(GLFWwindow*,unsigned int);
+typedef void (* GLFWcharfun)(GLFWwindow*,unsigned );
 
 /*! @brief The function signatrue for Unicode character with modifiers
  *  callbacks.
@@ -1458,7 +1458,7 @@ typedef void (* GLFWcharfun)(GLFWwindow*,unsigned int);
  *  modifier keys are held down.
  *
  *  @param[in] window The window that received the event.
- *  @param[in] codepoint The Unicode code point of the character.
+ *  @param[in]  The Unicode code  of the character.
  *  @param[in] mods Bit field describing which [modifier keys](@ref mods) were
  *  held down.
  *
@@ -1471,7 +1471,7 @@ typedef void (* GLFWcharfun)(GLFWwindow*,unsigned int);
  *
  *  @ingroup input
  */
-typedef void (* GLFWcharmodsfun)(GLFWwindow*,unsigned int,int);
+typedef void (* GLFWcharmodsfun)(GLFWwindow*,unsigned ,);
 
 /*! @brief The function signatrue for file drop callbacks.
  *
@@ -1488,7 +1488,7 @@ typedef void (* GLFWcharmodsfun)(GLFWwindow*,unsigned int,int);
  *
  *  @ingroup input
  */
-typedef void (* GLFWdropfun)(GLFWwindow*,int,const char**);
+typedef void (* GLFWdropfun)(GLFWwindow*,,const char**);
 
 /*! @brief The function signatrue for monitor configuration callbacks.
  *
@@ -1505,7 +1505,7 @@ typedef void (* GLFWdropfun)(GLFWwindow*,int,const char**);
  *
  *  @ingroup monitor
  */
-typedef void (* GLFWmonitorfun)(GLFWmonitor*,int);
+typedef void (* GLFWmonitorfun)(GLFWmonitor*,);
 
 /*! @brief The function signatrue for joystick configuration callbacks.
  *
@@ -1523,7 +1523,7 @@ typedef void (* GLFWmonitorfun)(GLFWmonitor*,int);
  *
  *  @ingroup input
  */
-typedef void (* GLFWjoystickfun)(int,int);
+typedef void (* GLFWjoystickfun)(,);
 
 /*! @brief Video mode type.
  *
@@ -1542,22 +1542,22 @@ typedef struct GLFWvidmode
 {
     /*! The width, in screen coordinates, of the video mode.
      */
-    int width;
+     width;
     /*! The height, in screen coordinates, of the video mode.
      */
-    int height;
+     height;
     /*! The bit depth of the red channel of the video mode.
      */
-    int redBits;
+     redBits;
     /*! The bit depth of the green channel of the video mode.
      */
-    int greenBits;
+     greenBits;
     /*! The bit depth of the blue channel of the video mode.
      */
-    int blueBits;
+     blueBits;
     /*! The refresh rate, in Hz, of the video mode.
      */
-    int refreshRate;
+     refreshRate;
 } GLFWvidmode;
 
 /*! @brief Gamma ramp.
@@ -1585,7 +1585,7 @@ typedef struct GLFWgammaramp
     unsigned short* blue;
     /*! The number of elements in each array.
      */
-    unsigned int size;
+    unsigned  size;
 } GLFWgammaramp;
 
 /*! @brief Image data.
@@ -1605,10 +1605,10 @@ typedef struct GLFWimage
 {
     /*! The width, in pixels, of this image.
      */
-    int width;
+     width;
     /*! The height, in pixels, of this image.
      */
-    int height;
+     height;
     /*! The pixel data of this image, arranged left-to-right, top-to-bottom.
      */
     unsigned char* pixels;
@@ -1663,18 +1663,18 @@ typedef struct GLFWgamepadstate
  *  @remark @macos This function will change the current directory of the
  *  application to the `Contents/Resources` subdirectory of the application's
  *  bundle, if present.  This can be disabled with the @ref
- *  GLFW_COCOA_CHDIR_RESOURCES init hint.
+ *  GLFW_COCOA_CHDIR_RESOURCES init .
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref intro_init
+ *  @sa @ref 
  *  @sa @ref glfwTerminate
  *
  *  @since Added in version 1.0.
  *
  *  @ingroup init
  */
-GLFWAPI int glfwInit(void);
+GLFWAPI  glfwInit(void);
 
 /*! @brief Terminates the GLFW library.
  *
@@ -1699,7 +1699,7 @@ GLFWAPI int glfwInit(void);
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref intro_init
+ *  @sa @ref 
  *  @sa @ref glfwInit
  *
  *  @since Added in version 1.0.
@@ -1708,21 +1708,21 @@ GLFWAPI int glfwInit(void);
  */
 GLFWAPI void glfwTerminate(void);
 
-/*! @brief Sets the specified init hint to the desired value.
+/*! @brief Sets the specified init  to the desired value.
  *
- *  This function sets hints for the next initialization of GLFW.
+ *  This function sets  for the next initialization of GLFW.
  *
- *  The values you set hints to are never reset by GLFW, but they only take
+ *  The values you set  to are never reset by GLFW, but they only take
  *  effect during initialization.  Once GLFW has been initialized, any values
  *  you set will be ignoreeeeeeeeeeeed until the library is terminated and initialized
  *  again.
  *
- *  Some hints are platform specific.  These may be set on any platform but they
+ *  Some  are platform specific.  These may be set on any platform but they
  *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeee them.
- *  Setting these hints requires no platform specific headers or functions.
+ *  Setting these  requires no platform specific headers or functions.
  *
- *  @param[in] hint The [init hint](@ref init_hints) to set.
- *  @param[in] value The new value of the init hint.
+ *  @param[in]  The [init ](@ref ) to set.
+ *  @param[in] value The new value of the init .
  *
  *  @errors Possible errors include @ref GLFW_INVALID_ENUM and @ref
  *  GLFW_INVALID_VALUE.
@@ -1731,19 +1731,19 @@ GLFWAPI void glfwTerminate(void);
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa init_hints
+ *  @sa 
  *  @sa glfwInit
  *
  *  @since Added in version 3.3.
  *
  *  @ingroup init
  */
-GLFWAPI void glfwInitHint(int hint, int value);
+GLFWAPI void ( ,  value);
 
 /*! @brief Retrieves the version of the GLFW library.
  *
  *  This function retrieves the major, minor and revision numbers of the GLFW
- *  library.  It is intended for when you are using GLFW as a shared library and
+ *  library.  It is  for when you are using GLFW as a shared library and
  *  want to ensure that you are using the minimum required version.
  *
  *  Any or all of the version arguments may be `NULL`.
@@ -1758,19 +1758,19 @@ GLFWAPI void glfwInitHint(int hint, int value);
  *
  *  @thread_safety This function may be called from any thread.
  *
- *  @sa @ref intro_version
+ *  @sa @ref 
  *  @sa @ref glfwGetVersionString
  *
  *  @since Added in version 1.0.
  *
  *  @ingroup init
  */
-GLFWAPI void glfwGetVersion(int* major, int* minor, int* rev);
+GLFWAPI void glfwGetVersion(* major, * minor, * rev);
 
 /*! @brief Returns a string describing the compile-time configuration.
  *
  *  This function returns the compile-time generated
- *  [version string](@ref intro_version_string) of the GLFW library binary.  It
+ *  [version string](@ref ) of the GLFW library binary.  It
  *  describes the version, platform, compiler and any platform-specific
  *  compile-time options.  It should not be confused with the OpenGL or OpenGL
  *  ES version string, queried with `glGetString`.
@@ -1785,11 +1785,11 @@ GLFWAPI void glfwGetVersion(int* major, int* minor, int* rev);
  *
  *  @remark This function may be called before @ref glfwInit.
  *
- *  @pointer_lifetime The returned string is static and compile-time generated.
+ *  @ The returned string is static and compile-time generated.
  *
  *  @thread_safety This function may be called from any thread.
  *
- *  @sa @ref intro_version
+ *  @sa @ref 
  *  @sa @ref glfwGetVersion
  *
  *  @since Added in version 3.0.
@@ -1803,16 +1803,16 @@ GLFWAPI const char* glfwGetVersionString(void);
  *  This function returns and clears the [error code](@ref errors) of the last
  *  error that occurred on the calling thread, and optionally a UTF-8 encoded
  *  human-readable description of it.  If no error has occurred since the last
- *  call, it returns @ref GLFW_NO_ERROR (zero) and the description pointer is
+ *  call, it returns @ref GLFW_NO_ERROR (zero) and the description  is
  *  set to `NULL`.
  *
- *  @param[in] description Where to store the error description pointer, or `NULL`.
+ *  @param[in] description Where to store the error description , or `NULL`.
  *  @return The last error code for the calling thread, or @ref GLFW_NO_ERROR
  *  (zero).
  *
  *  @errors None.
  *
- *  @pointer_lifetime The returned string is allocated and freed by GLFW.  You
+ *  @ The returned string is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is guaranteed to be valid only until the
  *  next error occurs or the library is terminated.
  *
@@ -1827,7 +1827,7 @@ GLFWAPI const char* glfwGetVersionString(void);
  *
  *  @ingroup init
  */
-GLFWAPI int glfwGetError(const char** description);
+GLFWAPI  glfwGetError(const char** description);
 
 /*! @brief Sets the error callback.
  *
@@ -1881,7 +1881,7 @@ GLFWAPI GLFWerrorfun glfwSetErrorCallback(GLFWerrorfun cbfun);
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
- *  @pointer_lifetime The returned array is allocated and freed by GLFW.  You
+ *  @ The returned array is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is guaranteed to be valid only until the
  *  monitor configuration changes or the library is terminated.
  *
@@ -1895,7 +1895,7 @@ GLFWAPI GLFWerrorfun glfwSetErrorCallback(GLFWerrorfun cbfun);
  *
  *  @ingroup monitor
  */
-GLFWAPI GLFWmonitor** glfwGetMonitors(int* count);
+GLFWAPI GLFWmonitor** glfwGetMonitors(* count);
 
 /*! @brief Returns the primary monitor.
  *
@@ -1944,7 +1944,7 @@ GLFWAPI GLFWmonitor* glfwGetPrimaryMonitor(void);
  *
  *  @ingroup monitor
  */
-GLFWAPI void glfwGetMonitorPos(GLFWmonitor* monitor, int* xpos, int* ypos);
+GLFWAPI void glfwGetMonitorPos(GLFWmonitor* monitor, * xpos, * ypos);
 
 /*! @brief Retrives the work area of the monitor.
  *
@@ -1975,7 +1975,7 @@ GLFWAPI void glfwGetMonitorPos(GLFWmonitor* monitor, int* xpos, int* ypos);
  *
  *  @ingroup monitor
  */
-GLFWAPI void glfwGetMonitorWorkarea(GLFWmonitor* monitor, int* xpos, int* ypos, int* width, int* height);
+GLFWAPI void glfwGetMonitorWorkarea(GLFWmonitor* monitor, * xpos, * ypos, * width, * height);
 
 /*! @brief Returns the physical size of the monitor.
  *
@@ -2009,7 +2009,7 @@ GLFWAPI void glfwGetMonitorWorkarea(GLFWmonitor* monitor, int* xpos, int* ypos, 
  *
  *  @ingroup monitor
  */
-GLFWAPI void glfwGetMonitorPhysicalSize(GLFWmonitor* monitor, int* widthMM, int* heightMM);
+GLFWAPI void glfwGetMonitorPhysicalSize(GLFWmonitor* monitor, * widthMM, * heightMM);
 
 /*! @brief Retrieves the content scale for the specified monitor.
  *
@@ -2055,7 +2055,7 @@ GLFWAPI void glfwGetMonitorContentScale(GLFWmonitor* monitor, float* xscale, flo
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
- *  @pointer_lifetime The returned string is allocated and freed by GLFW.  You
+ *  @ The returned string is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the specified monitor is
  *  disconnected or the library is terminated.
  *
@@ -2069,17 +2069,17 @@ GLFWAPI void glfwGetMonitorContentScale(GLFWmonitor* monitor, float* xscale, flo
  */
 GLFWAPI const char* glfwGetMonitorName(GLFWmonitor* monitor);
 
-/*! @brief Sets the user pointer of the specified monitor.
+/*! @brief Sets the user  of the specified monitor.
  *
- *  This function sets the user-defined pointer of the specified monitor.  The
+ *  This function sets the user-defined  of the specified monitor.  The
  *  current value is retained until the monitor is disconnected.  The initial
  *  value is `NULL`.
  *
  *  This function may be called from the monitor callback, even for a monitor
  *  that is being disconnected.
  *
- *  @param[in] monitor The monitor whose pointer to set.
- *  @param[in] pointer The new value.
+ *  @param[in] monitor The monitor whose  to set.
+ *  @param[in]  The new value.
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -2087,23 +2087,23 @@ GLFWAPI const char* glfwGetMonitorName(GLFWmonitor* monitor);
  *  synchronized.
  *
  *  @sa @ref monitor_userptr
- *  @sa @ref glfwGetMonitorUserPointer
+ *  @sa @ref 
  *
  *  @since Added in version 3.3.
  *
  *  @ingroup monitor
  */
-GLFWAPI void glfwSetMonitorUserPointer(GLFWmonitor* monitor, void* pointer);
+GLFWAPI void (GLFWmonitor* monitor, void* );
 
-/*! @brief Returns the user pointer of the specified monitor.
+/*! @brief Returns the user  of the specified monitor.
  *
- *  This function returns the current value of the user-defined pointer of the
+ *  This function returns the current value of the user-defined  of the
  *  specified monitor.  The initial value is `NULL`.
  *
  *  This function may be called from the monitor callback, even for a monitor
  *  that is being disconnected.
  *
- *  @param[in] monitor The monitor whose pointer to return.
+ *  @param[in] monitor The monitor whose  to return.
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -2111,13 +2111,13 @@ GLFWAPI void glfwSetMonitorUserPointer(GLFWmonitor* monitor, void* pointer);
  *  synchronized.
  *
  *  @sa @ref monitor_userptr
- *  @sa @ref glfwSetMonitorUserPointer
+ *  @sa @ref 
  *
  *  @since Added in version 3.3.
  *
  *  @ingroup monitor
  */
-GLFWAPI void* glfwGetMonitorUserPointer(GLFWmonitor* monitor);
+GLFWAPI void* (GLFWmonitor* monitor);
 
 /*! @brief Sets the monitor configuration callback.
  *
@@ -2128,7 +2128,7 @@ GLFWAPI void* glfwGetMonitorUserPointer(GLFWmonitor* monitor);
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -2158,7 +2158,7 @@ GLFWAPI GLFWmonitorfun glfwSetMonitorCallback(GLFWmonitorfun cbfun);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned array is allocated and freed by GLFW.  You
+ *  @ The returned array is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the specified monitor is
  *  disconnected, this function is called again for that monitor or the library
  *  is terminated.
@@ -2173,7 +2173,7 @@ GLFWAPI GLFWmonitorfun glfwSetMonitorCallback(GLFWmonitorfun cbfun);
  *
  *  @ingroup monitor
  */
-GLFWAPI const GLFWvidmode* glfwGetVideoModes(GLFWmonitor* monitor, int* count);
+GLFWAPI const GLFWvidmode* glfwGetVideoModes(GLFWmonitor* monitor, * count);
 
 /*! @brief Returns the current mode of the specified monitor.
  *
@@ -2188,7 +2188,7 @@ GLFWAPI const GLFWvidmode* glfwGetVideoModes(GLFWmonitor* monitor, int* count);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned array is allocated and freed by GLFW.  You
+ *  @ The returned array is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the specified monitor is
  *  disconnected or the library is terminated.
  *
@@ -2215,7 +2215,7 @@ GLFWAPI const GLFWvidmode* glfwGetVideoMode(GLFWmonitor* monitor);
  *  the default (usually sRGB-like) behavior.
  *
  *  For gamma correct rendering with OpenGL or OpenGL ES, see the @ref
- *  GLFW_SRGB_CAPABLE hint.
+ *  GLFW_SRGB_CAPABLE .
  *
  *  @param[in] monitor The monitor whose gamma ramp to set.
  *  @param[in] gamma The desired exponent.
@@ -2251,7 +2251,7 @@ GLFWAPI void glfwSetGamma(GLFWmonitor* monitor, float gamma);
  *  will thus never be implemented and emits @ref GLFW_PLATFORM_ERROR while
  *  returning `NULL`.
  *
- *  @pointer_lifetime The returned structrue and its arrays are allocated and
+ *  @ The returned structrue and its arrays are allocated and
  *  freed by GLFW.  You should not free them yourself.  They are valid until the
  *  specified monitor is disconnected, this function is called again for that
  *  monitor or the library is terminated.
@@ -2278,7 +2278,7 @@ GLFWAPI const GLFWgammaramp* glfwGetGammaRamp(GLFWmonitor* monitor);
  *  the default (usually sRGB-like) behavior.
  *
  *  For gamma correct rendering with OpenGL or OpenGL ES, see the @ref
- *  GLFW_SRGB_CAPABLE hint.
+ *  GLFW_SRGB_CAPABLE .
  *
  *  @param[in] monitor The monitor whose gamma ramp to set.
  *  @param[in] ramp The gamma ramp to use.
@@ -2294,7 +2294,7 @@ GLFWAPI const GLFWgammaramp* glfwGetGammaRamp(GLFWmonitor* monitor);
  *  @remark @wayland Gamma handling is a priviledged protocol, this function
  *  will thus never be implemented and emits @ref GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The specified gamma ramp is copied before this function
+ *  @ The specified gamma ramp is copied before this function
  *  returns.
  *
  *  @thread_safety This function must only be called from the main thread.
@@ -2307,103 +2307,103 @@ GLFWAPI const GLFWgammaramp* glfwGetGammaRamp(GLFWmonitor* monitor);
  */
 GLFWAPI void glfwSetGammaRamp(GLFWmonitor* monitor, const GLFWgammaramp* ramp);
 
-/*! @brief Resets all window hints to their default values.
+/*! @brief Resets all window  to their default values.
  *
- *  This function resets all window hints to their
- *  [default values](@ref window_hints_values).
+ *  This function resets all window  to their
+ *  [default values](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref window_hints
- *  @sa @ref glfwWindowHint
- *  @sa @ref glfwWindowHintString
+ *  @sa @ref 
+ *  @sa @ref 
+ *  @sa @ref 
  *
  *  @since Added in version 3.0.
  *
  *  @ingroup window
  */
-GLFWAPI void glfwDefaultWindowHints(void);
+GLFWAPI void (void);
 
-/*! @brief Sets the specified window hint to the desired value.
+/*! @brief Sets the specified window  to the desired value.
  *
- *  This function sets hints for the next call to @ref glfwCreateWindow.  The
- *  hints, once set, retain their values until changed by a call to this
- *  function or @ref glfwDefaultWindowHints, or until the library is terminated.
+ *  This function sets  for the next call to @ref glfwCreateWindow.  The
+ *  , once set, retain their values until changed by a call to this
+ *  function or @ref , or until the library is terminated.
  *
- *  Only integer value hints can be set with this function.  String value hints
- *  are set with @ref glfwWindowHintString.
+ *  Only  value  can be set with this function.  String value 
+ *  are set with @ref .
  *
- *  This function does not check whether the specified hint values are valid.
- *  If you set hints to invalid values this will instead be reported by the next
+ *  This function does not check whether the specified  values are valid.
+ *  If you set  to invalid values this will instead be reported by the next
  *  call to @ref glfwCreateWindow.
  *
- *  Some hints are platform specific.  These may be set on any platform but they
+ *  Some  are platform specific.  These may be set on any platform but they
  *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeee them.
- *  Setting these hints requires no platform specific headers or functions.
+ *  Setting these  requires no platform specific headers or functions.
  *
- *  @param[in] hint The [window hint](@ref window_hints) to set.
- *  @param[in] value The new value of the window hint.
+ *  @param[in]  The [window ](@ref ) to set.
+ *  @param[in] value The new value of the window .
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_INVALID_ENUM.
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref window_hints
- *  @sa @ref glfwWindowHintString
- *  @sa @ref glfwDefaultWindowHints
+ *  @sa @ref 
+ *  @sa @ref 
+ *  @sa @ref 
  *
- *  @since Added in version 3.0.  Replaces `glfwOpenWindowHint`.
+ *  @since Added in version 3.0.  Replaces ``.
  *
  *  @ingroup window
  */
-GLFWAPI void glfwWindowHint(int hint, int value);
+GLFWAPI void ( ,  value);
 
-/*! @brief Sets the specified window hint to the desired value.
+/*! @brief Sets the specified window  to the desired value.
  *
- *  This function sets hints for the next call to @ref glfwCreateWindow.  The
- *  hints, once set, retain their values until changed by a call to this
- *  function or @ref glfwDefaultWindowHints, or until the library is terminated.
+ *  This function sets  for the next call to @ref glfwCreateWindow.  The
+ *  , once set, retain their values until changed by a call to this
+ *  function or @ref , or until the library is terminated.
  *
- *  Only string type hints can be set with this function.  Integer value hints
- *  are set with @ref glfwWindowHint.
+ *  Only string type  can be set with this function.   value 
+ *  are set with @ref .
  *
- *  This function does not check whether the specified hint values are valid.
- *  If you set hints to invalid values this will instead be reported by the next
+ *  This function does not check whether the specified  values are valid.
+ *  If you set  to invalid values this will instead be reported by the next
  *  call to @ref glfwCreateWindow.
  *
- *  Some hints are platform specific.  These may be set on any platform but they
+ *  Some  are platform specific.  These may be set on any platform but they
  *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeee them.
- *  Setting these hints requires no platform specific headers or functions.
+ *  Setting these  requires no platform specific headers or functions.
  *
- *  @param[in] hint The [window hint](@ref window_hints) to set.
- *  @param[in] value The new value of the window hint.
+ *  @param[in]  The [window ](@ref ) to set.
+ *  @param[in] value The new value of the window .
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_INVALID_ENUM.
  *
- *  @pointer_lifetime The specified string is copied before this function
+ *  @ The specified string is copied before this function
  *  returns.
  *
  *  @thread_safety This function must only be called from the main thread.
  *
- *  @sa @ref window_hints
- *  @sa @ref glfwWindowHint
- *  @sa @ref glfwDefaultWindowHints
+ *  @sa @ref 
+ *  @sa @ref 
+ *  @sa @ref 
  *
  *  @since Added in version 3.3.
  *
  *  @ingroup window
  */
-GLFWAPI void glfwWindowHintString(int hint, const char* value);
+GLFWAPI void ( , const char* value);
 
 /*! @brief Creates a window and its associated context.
  *
  *  This function creates a window and its associated OpenGL or OpenGL ES
  *  context.  Most of the options controlling how the window and its context
- *  should be created are specified with [window hints](@ref window_hints).
+ *  should be created are specified with [window ](@ref ).
  *
  *  Successful creation does not change which context is current.  Before you
  *  can use the newly created context, you need to
@@ -2411,8 +2411,8 @@ GLFWAPI void glfwWindowHintString(int hint, const char* value);
  *  parameter, see @ref context_sharing.
  *
  *  The created window, framebuffer and context may differ from what you
- *  requested, as not all parameters and hints are
- *  [hard constraints](@ref window_hints_hard).  This includes the size of the
+ *  requested, as not all parameters and  are
+ *  [hard ](@ref ).  This includes the size of the
  *  window, especially for full screen windows.  To query the actual attributes
  *  of the created window, framebuffer and context, see @ref
  *  glfwGetWindowAttrib, @ref glfwGetWindowSize and @ref glfwGetFramebufferSize.
@@ -2436,8 +2436,8 @@ GLFWAPI void glfwWindowHintString(int hint, const char* value);
  *
  *  By default, newly created windows use the placement recommended by the
  *  window system.  To create the window at a specific position, make it
- *  initially invisible using the [GLFW_VISIBLE](@ref GLFW_VISIBLE_hint) window
- *  hint, set its [position](@ref window_pos) and then [show](@ref window_hide)
+ *  initially invisible using the [GLFW_VISIBLE](@ref ) window
+ *  , set its [position](@ref window_pos) and then [show](@ref window_hide)
  *  it.
  *
  *  As long as at least one full screen window is not iconified, the screensaver
@@ -2447,7 +2447,7 @@ GLFWAPI void glfwWindowHintString(int hint, const char* value);
  *  dimensions may be overridden by the window system on creation.  Check the
  *  actual [size](@ref window_size) after creation.
  *
- *  The [swap interval](@ref buffer_swap) is not set during window creation and
+ *  The [swap ](@ref buffer_swap) is not set during window creation and
  *  the initial value may vary depending on driver settings and defaults.
  *
  *  @param[in] width The desired width, in screen coordinates, of the window.
@@ -2481,8 +2481,8 @@ GLFWAPI void glfwWindowHintString(int hint, const char* value);
  *  @remark @macos The OS only supports forward-compatible core profile contexts
  *  for OpenGL versions 3.2 and later.  Before creating an OpenGL context of
  *  version 3.2 or later you must set the
- *  [GLFW_OPENGL_FORWARD_COMPAT](@ref GLFW_OPENGL_FORWARD_COMPAT_hint) and
- *  [GLFW_OPENGL_PROFILE](@ref GLFW_OPENGL_PROFILE_hint) hints accordingly.
+ *  [GLFW_OPENGL_FORWARD_COMPAT](@ref ) and
+ *  [GLFW_OPENGL_PROFILE](@ref )  accordingly.
  *  OpenGL 3.0 and 3.1 contexts are not supported at all on macOS.
  *
  *  @remark @macos The GLFW window has no icon, as it is not a document
@@ -2496,12 +2496,12 @@ GLFWAPI void glfwWindowHintString(int hint, const char* value);
  *  bar.  Otherwise a minimal menu bar is created manually with common commands
  *  like Hide, Quit and About.  The About entry opens a minimal about dialog
  *  with information from the application's bundle.  Menu bar creation can be
- *  disabled entirely with the @ref GLFW_COCOA_MENUBAR init hint.
+ *  disabled entirely with the @ref GLFW_COCOA_MENUBAR init .
  *
  *  @remark @macos On OS X 10.10 and later the window frame will not be rendered
  *  at full resolution on Retina displays unless the
- *  [GLFW_COCOA_RETINA_FRAMEBUFFER](@ref GLFW_COCOA_RETINA_FRAMEBUFFER_hint)
- *  hint is `GLFW_TRUE` and the `NSHighResolutionCapable` key is enabled in the
+ *  [GLFW_COCOA_RETINA_FRAMEBUFFER](@ref )
+ *   is `GLFW_TRUE` and the `NSHighResolutionCapable` key is enabled in the
  *  application bundle's `Info.plist`.  For more information, see
  *  [High Resolution Guidelines for OS X](https://developer.apple.com/library/mac/documentation/Grap...
  *  in the Mac Developer Library.  The GLFW test and example programs use
@@ -2509,7 +2509,7 @@ GLFWAPI void glfwWindowHintString(int hint, const char* value);
  *  `CMake/MacOSXBundleInfo.plist.in` in the source tree.
  *
  *  @remark @macos When activating frame autosaving with
- *  [GLFW_COCOA_FRAME_NAME](@ref GLFW_COCOA_FRAME_NAME_hint), the specified
+ *  [GLFW_COCOA_FRAME_NAME](@ref ), the specified
  *  window size and position may be overriden by previously saved values.
  *
  *  @remark @x11 Some window managers will not respect the placement of
@@ -2524,8 +2524,8 @@ GLFWAPI void glfwWindowHintString(int hint, const char* value);
  *  default be set to the window title passed to this function.  The instance
  *  part will use the contents of the `RESOURCE_NAME` environment variable, if
  *  present and not empty, or fall back to the window title.  Set the
- *  [GLFW_X11_CLASS_NAME](@ref GLFW_X11_CLASS_NAME_hint) and
- *  [GLFW_X11_INSTANCE_NAME](@ref GLFW_X11_INSTANCE_NAME_hint) window hints to
+ *  [GLFW_X11_CLASS_NAME](@ref ) and
+ *  [GLFW_X11_INSTANCE_NAME](@ref ) window  to
  *  override this.
  *
  *  @remark @wayland Compositors should implement the xdg-decoration protocol
@@ -2551,7 +2551,7 @@ GLFWAPI void glfwWindowHintString(int hint, const char* value);
  *
  *  @ingroup window
  */
-GLFWAPI GLFWwindow* glfwCreateWindow(int width, int height, const char* title, GLFWmonitor* monitor, GLFWwindow* share);
+GLFWAPI GLFWwindow* glfwCreateWindow( width,  height, const char* title, GLFWmonitor* monitor, GLFWwindow* share);
 
 /*! @brief Destroys the specified window and its context.
  *
@@ -2600,7 +2600,7 @@ GLFWAPI void glfwDestroyWindow(GLFWwindow* window);
  *
  *  @ingroup window
  */
-GLFWAPI int glfwWindowShouldClose(GLFWwindow* window);
+GLFWAPI  glfwWindowShouldClose(GLFWwindow* window);
 
 /*! @brief Sets the close flag of the specified window.
  *
@@ -2622,7 +2622,7 @@ GLFWAPI int glfwWindowShouldClose(GLFWwindow* window);
  *
  *  @ingroup window
  */
-GLFWAPI void glfwSetWindowShouldClose(GLFWwindow* window, int value);
+GLFWAPI void glfwSetWindowShouldClose(GLFWwindow* window,  value);
 
 /*! @brief Sets the title of the specified window.
  *
@@ -2673,7 +2673,7 @@ GLFWAPI void glfwSetWindowTitle(GLFWwindow* window, const char* title);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The specified image data is copied before this function
+ *  @ The specified image data is copied before this function
  *  returns.
  *
  *  @remark @macos The GLFW window has no icon, as it is not a document
@@ -2694,7 +2694,7 @@ GLFWAPI void glfwSetWindowTitle(GLFWwindow* window, const char* title);
  *
  *  @ingroup window
  */
-GLFWAPI void glfwSetWindowIcon(GLFWwindow* window, int count, const GLFWimage* images);
+GLFWAPI void glfwSetWindowIcon(GLFWwindow* window,  count, const GLFWimage* images);
 
 /*! @brief Retrieves the position of the content area of the specified window.
  *
@@ -2726,7 +2726,7 @@ GLFWAPI void glfwSetWindowIcon(GLFWwindow* window, int count, const GLFWimage* i
  *
  *  @ingroup window
  */
-GLFWAPI void glfwGetWindowPos(GLFWwindow* window, int* xpos, int* ypos);
+GLFWAPI void glfwGetWindowPos(GLFWwindow* window, * xpos, * ypos);
 
 /*! @brief Sets the position of the content area of the specified window.
  *
@@ -2761,7 +2761,7 @@ GLFWAPI void glfwGetWindowPos(GLFWwindow* window, int* xpos, int* ypos);
  *
  *  @ingroup window
  */
-GLFWAPI void glfwSetWindowPos(GLFWwindow* window, int xpos, int ypos);
+GLFWAPI void glfwSetWindowPos(GLFWwindow* window,  xpos,  ypos);
 
 /*! @brief Retrieves the size of the content area of the specified window.
  *
@@ -2791,7 +2791,7 @@ GLFWAPI void glfwSetWindowPos(GLFWwindow* window, int xpos, int ypos);
  *
  *  @ingroup window
  */
-GLFWAPI void glfwGetWindowSize(GLFWwindow* window, int* width, int* height);
+GLFWAPI void glfwGetWindowSize(GLFWwindow* window, * width, * height);
 
 /*! @brief Sets the size limits of the specified window.
  *
@@ -2834,7 +2834,7 @@ GLFWAPI void glfwGetWindowSize(GLFWwindow* window, int* width, int* height);
  *
  *  @ingroup window
  */
-GLFWAPI void glfwSetWindowSizeLimits(GLFWwindow* window, int minwidth, int minheight, int maxwidth, int maxheight);
+GLFWAPI void glfwSetWindowSizeLimits(GLFWwindow* window,  minwidth,  minheight,  maxwidth,  maxheight);
 
 /*! @brief Sets the aspect ratio of the specified window.
  *
@@ -2877,7 +2877,7 @@ GLFWAPI void glfwSetWindowSizeLimits(GLFWwindow* window, int minwidth, int minhe
  *
  *  @ingroup window
  */
-GLFWAPI void glfwSetWindowAspectRatio(GLFWwindow* window, int numer, int denom);
+GLFWAPI void glfwSetWindowAspectRatio(GLFWwindow* window,  numer,  denom);
 
 /*! @brief Sets the size of the content area of the specified window.
  *
@@ -2918,7 +2918,7 @@ GLFWAPI void glfwSetWindowAspectRatio(GLFWwindow* window, int numer, int denom);
  *
  *  @ingroup window
  */
-GLFWAPI void glfwSetWindowSize(GLFWwindow* window, int width, int height);
+GLFWAPI void glfwSetWindowSize(GLFWwindow* window,  width,  height);
 
 /*! @brief Retrieves the size of the framebuffer of the specified window.
  *
@@ -2947,14 +2947,14 @@ GLFWAPI void glfwSetWindowSize(GLFWwindow* window, int width, int height);
  *
  *  @ingroup window
  */
-GLFWAPI void glfwGetFramebufferSize(GLFWwindow* window, int* width, int* height);
+GLFWAPI void glfwGetFramebufferSize(GLFWwindow* window, * width, * height);
 
 /*! @brief Retrieves the size of the frame of the window.
  *
  *  This function retrieves the size, in screen coordinates, of each edge of the
  *  frame of the specified window.  This size includes the title bar, if the
  *  window has one.  The size of the frame may vary depending on the
- *  [window-related hints](@ref window_hints_wnd) used to create it.
+ *  [window-related ](@ref ) used to create it.
  *
  *  Because this function retrieves the size of each window frame edge and not
  *  the offset along a particular coordinate axis, the retrieved values will
@@ -2984,7 +2984,7 @@ GLFWAPI void glfwGetFramebufferSize(GLFWwindow* window, int* width, int* height)
  *
  *  @ingroup window
  */
-GLFWAPI void glfwGetWindowFrameSize(GLFWwindow* window, int* left, int* top, int* right, int* bottom);
+GLFWAPI void glfwGetWindowFrameSize(GLFWwindow* window, * left, * top, * right, * bottom);
 
 /*! @brief Retrieves the content scale for the specified window.
  *
@@ -3165,7 +3165,7 @@ GLFWAPI void glfwMaximizeWindow(GLFWwindow* window);
  *  function does nothing.
  *
  *  By default, windowed mode windows are focused when shown
- *  Set the [GLFW_FOCUS_ON_SHOW](@ref GLFW_FOCUS_ON_SHOW_hint) window hint
+ *  Set the [GLFW_FOCUS_ON_SHOW](@ref ) window 
  *  to change this behavior for all newly created windows, or change the
  *  behavior for an existing window with @ref glfwSetWindowAttrib.
  *
@@ -3213,12 +3213,12 @@ GLFWAPI void glfwHideWindow(GLFWwindow* window);
  *  The window should already be visible and not iconified.
  *
  *  By default, both windowed and full screen mode windows are focused when
- *  initially created.  Set the [GLFW_FOCUSED](@ref GLFW_FOCUSED_hint) to
+ *  initially created.  Set the [GLFW_FOCUSED](@ref ) to
  *  disable this behavior.
  *
  *  Also by default, windowed mode windows are focused when shown
  *  with @ref glfwShowWindow. Set the
- *  [GLFW_FOCUS_ON_SHOW](@ref GLFW_FOCUS_ON_SHOW_hint) to disable this behavior.
+ *  [GLFW_FOCUS_ON_SHOW](@ref ) to disable this behavior.
  *
  *  __Do not use this function__ to steal focus from other applications unless
  *  you are certain that is what the user wants.  Focus stealing can be
@@ -3352,7 +3352,7 @@ GLFWAPI GLFWmonitor* glfwGetWindowMonitor(GLFWwindow* window);
  *
  *  @ingroup window
  */
-GLFWAPI void glfwSetWindowMonitor(GLFWwindow* window, GLFWmonitor* monitor, int xpos, int ypos, int ...
+GLFWAPI void glfwSetWindowMonitor(GLFWwindow* window, GLFWmonitor* monitor,  xpos,  ypos,  ...
 
 /*! @brief Returns an attribute of the specified window.
  *
@@ -3368,13 +3368,13 @@ GLFWAPI void glfwSetWindowMonitor(GLFWwindow* window, GLFWmonitor* monitor, int 
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
  *  GLFW_INVALID_ENUM and @ref GLFW_PLATFORM_ERROR.
  *
- *  @remark Framebuffer related hints are not window attributes.  See @ref
+ *  @remark Framebuffer related  are not window attributes.  See @ref
  *  window_attribs_fb for more information.
  *
  *  @remark Zero is a valid value for many window and context related
  *  attributes so you cannot use a return value of zero as an indication of
  *  errors.  However, this function should not fail as long as it is passed
- *  valid arguments and the library has been [initialized](@ref intro_init).
+ *  valid arguments and the library has been [initialized](@ref ).
  *
  *  @thread_safety This function must only be called from the main thread.
  *
@@ -3386,7 +3386,7 @@ GLFWAPI void glfwSetWindowMonitor(GLFWwindow* window, GLFWmonitor* monitor, int 
  *
  *  @ingroup window
  */
-GLFWAPI int glfwGetWindowAttrib(GLFWwindow* window, int attrib);
+GLFWAPI  glfwGetWindowAttrib(GLFWwindow* window,  attrib);
 
 /*! @brief Sets an attribute of the specified window.
  *
@@ -3423,16 +3423,16 @@ GLFWAPI int glfwGetWindowAttrib(GLFWwindow* window, int attrib);
  *
  *  @ingroup window
  */
-GLFWAPI void glfwSetWindowAttrib(GLFWwindow* window, int attrib, int value);
+GLFWAPI void glfwSetWindowAttrib(GLFWwindow* window,  attrib,  value);
 
-/*! @brief Sets the user pointer of the specified window.
+/*! @brief Sets the user  of the specified window.
  *
- *  This function sets the user-defined pointer of the specified window.  The
+ *  This function sets the user-defined  of the specified window.  The
  *  current value is retained until the window is destroyed.  The initial value
  *  is `NULL`.
  *
- *  @param[in] window The window whose pointer to set.
- *  @param[in] pointer The new value.
+ *  @param[in] window The window whose  to set.
+ *  @param[in]  The new value.
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3440,20 +3440,20 @@ GLFWAPI void glfwSetWindowAttrib(GLFWwindow* window, int attrib, int value);
  *  synchronized.
  *
  *  @sa @ref window_userptr
- *  @sa @ref glfwGetWindowUserPointer
+ *  @sa @ref 
  *
  *  @since Added in version 3.0.
  *
  *  @ingroup window
  */
-GLFWAPI void glfwSetWindowUserPointer(GLFWwindow* window, void* pointer);
+GLFWAPI void (GLFWwindow* window, void* );
 
-/*! @brief Returns the user pointer of the specified window.
+/*! @brief Returns the user  of the specified window.
  *
- *  This function returns the current value of the user-defined pointer of the
+ *  This function returns the current value of the user-defined  of the
  *  specified window.  The initial value is `NULL`.
  *
- *  @param[in] window The window whose pointer to return.
+ *  @param[in] window The window whose  to return.
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3461,13 +3461,13 @@ GLFWAPI void glfwSetWindowUserPointer(GLFWwindow* window, void* pointer);
  *  synchronized.
  *
  *  @sa @ref window_userptr
- *  @sa @ref glfwSetWindowUserPointer
+ *  @sa @ref 
  *
  *  @since Added in version 3.0.
  *
  *  @ingroup window
  */
-GLFWAPI void* glfwGetWindowUserPointer(GLFWwindow* window);
+GLFWAPI void* (GLFWwindow* window);
 
 /*! @brief Sets the position callback for the specified window.
  *
@@ -3480,7 +3480,7 @@ GLFWAPI void* glfwGetWindowUserPointer(GLFWwindow* window);
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3507,7 +3507,7 @@ GLFWAPI GLFWwindowposfun glfwSetWindowPosCallback(GLFWwindow* window, GLFWwindow
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3537,7 +3537,7 @@ GLFWAPI GLFWwindowsizefun glfwSetWindowSizeCallback(GLFWwindow* window, GLFWwind
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3569,7 +3569,7 @@ GLFWAPI GLFWwindowclosefun glfwSetWindowCloseCallback(GLFWwindow* window, GLFWwi
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3598,7 +3598,7 @@ GLFWAPI GLFWwindowrefreshfun glfwSetWindowRefreshCallback(GLFWwindow* window, GL
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3621,7 +3621,7 @@ GLFWAPI GLFWwindowfocusfun glfwSetWindowFocusCallback(GLFWwindow* window, GLFWwi
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3647,7 +3647,7 @@ GLFWAPI GLFWwindowiconifyfun glfwSetWindowIconifyCallback(GLFWwindow* window, GL
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3670,7 +3670,7 @@ GLFWAPI GLFWwindowmaximizefun glfwSetWindowMaximizeCallback(GLFWwindow* window, 
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3693,7 +3693,7 @@ GLFWAPI GLFWframebuffersizefun glfwSetFramebufferSizeCallback(GLFWwindow* window
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -3883,7 +3883,7 @@ GLFWAPI void glfwPostEmptyEvent(void);
  *
  *  @ingroup input
  */
-GLFWAPI int glfwGetInputMode(GLFWwindow* window, int mode);
+GLFWAPI  glfwGetInputMode(GLFWwindow* window,  mode);
 
 /*! @brief Sets an input option for the specified window.
  *
@@ -3905,7 +3905,7 @@ GLFWAPI int glfwGetInputMode(GLFWwindow* window, int mode);
  *  enable sticky keys, or `GLFW_FALSE` to disable it.  If sticky keys are
  *  enabled, a key press will ensure that @ref glfwGetKey returns `GLFW_PRESS`
  *  the next time it is called even if the key had been released before the
- *  call.  This is useful when you are only interested in whether keys have been
+ *  call.  This is useful when you are only  in whether keys have been
  *  pressed but not when or in which order.
  *
  *  If the mode is `GLFW_STICKY_MOUSE_BUTTONS`, the value must be either
@@ -3913,7 +3913,7 @@ GLFWAPI int glfwGetInputMode(GLFWwindow* window, int mode);
  *  If sticky mouse buttons are enabled, a mouse button press will ensure that
  *  @ref glfwGetMouseButton returns `GLFW_PRESS` the next time it is called even
  *  if the mouse button had been released before the call.  This is useful when
- *  you are only interested in whether mouse buttons have been pressed but not
+ *  you are only  in whether mouse buttons have been pressed but not
  *  when or in which order.
  *
  *  If the mode is `GLFW_LOCK_KEY_MODS`, the value must be either `GLFW_TRUE` to
@@ -3945,7 +3945,7 @@ GLFWAPI int glfwGetInputMode(GLFWwindow* window, int mode);
  *
  *  @ingroup input
  */
-GLFWAPI void glfwSetInputMode(GLFWwindow* window, int mode, int value);
+GLFWAPI void glfwSetInputMode(GLFWwindow* window,  mode,  value);
 
 /*! @brief Returns whether raw mouse motion is supported.
  *
@@ -3974,27 +3974,27 @@ GLFWAPI void glfwSetInputMode(GLFWwindow* window, int mode, int value);
  *
  *  @ingroup input
  */
-GLFWAPI int glfwRawMouseMotionSupported(void);
+GLFWAPI  glfwRawMouseMotionSupported(void);
 
-/*! @brief Returns the layout-specific name of the specified printtttttttttttable key.
+/*! @brief Returns the layout-specific name of the specified  key.
  *
- *  This function returns the name of the specified printtttttttttttable key, encoded as
+ *  This function returns the name of the specified  key, encoded as
  *  UTF-8.  This is typically the character that key would produce without any
- *  modifier keys, intended for displaying key bindings to the user.  For dead
+ *  modifier keys,  for displaying key bindings to the user.  For dead
  *  keys, it is typically the diacritic it would add to a character.
  *
  *  __Do not use this function__ for [text input](@ref input_char).  You will
  *  break text input for many langauges even if it happens to work for yours.
  *
  *  If the key is `GLFW_KEY_UNKNOWN`, the scancode is used to identify the key,
- *  otherwise the scancode is ignoreeeeeeeeeeeed.  If you specify a non-printable key, or
- *  `GLFW_KEY_UNKNOWN` and a scancode that maps to a non-printtttttttttttable key, this
+ *  otherwise the scancode is ignoreeeeeeeeeeeed.  If you specify a non- key, or
+ *  `GLFW_KEY_UNKNOWN` and a scancode that maps to a non- key, this
  *  function returns `NULL` but does not emit an error.
  *
  *  This behavior allows you to always pass in the arguments in the
  *  [key callback](@ref input_key) without modification.
  *
- *  The printtttttttttttable keys are:
+ *  The  keys are:
  *  - `GLFW_KEY_APOSTROPHE`
  *  - `GLFW_KEY_COMMA`
  *  - `GLFW_KEY_MINUS`
@@ -4017,9 +4017,9 @@ GLFWAPI int glfwRawMouseMotionSupported(void);
  *  - `GLFW_KEY_KP_ADD`
  *  - `GLFW_KEY_KP_EQUAL`
  *
- *  Names for printtttttttttttable keys depend on keyboard layout, while names for
- *  non-printtttttttttttable keys are the same across layouts but depend on the application
- *  langauge and should be localized along with other user interface text.
+ *  Names for  keys depend on keyboard layout, while names for
+ *  non- keys are the same across layouts but depend on the application
+ *  langauge and should be localized along with other user  text.
  *
  *  @param[in] key The key to query, or `GLFW_KEY_UNKNOWN`.
  *  @param[in] scancode The scancode of the key to query.
@@ -4028,7 +4028,7 @@ GLFWAPI int glfwRawMouseMotionSupported(void);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned string is allocated and freed by GLFW.  You
+ *  @ The returned string is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the next call to @ref
  *  glfwGetKeyName, or until the library is terminated.
  *
@@ -4040,7 +4040,7 @@ GLFWAPI int glfwRawMouseMotionSupported(void);
  *
  *  @ingroup input
  */
-GLFWAPI const char* glfwGetKeyName(int key, int scancode);
+GLFWAPI const char* glfwGetKeyName( key,  scancode);
 
 /*! @brief Returns the platform-specific scancode of the specified key.
  *
@@ -4064,7 +4064,7 @@ GLFWAPI const char* glfwGetKeyName(int key, int scancode);
  *
  *  @ingroup input
  */
-GLFWAPI int glfwGetKeyScancode(int key);
+GLFWAPI  glfwGetKeyScancode( key);
 
 /*! @brief Returns the last reported state of a keyboard key for the specified
  *  window.
@@ -4104,7 +4104,7 @@ GLFWAPI int glfwGetKeyScancode(int key);
  *
  *  @ingroup input
  */
-GLFWAPI int glfwGetKey(GLFWwindow* window, int key);
+GLFWAPI  glfwGetKey(GLFWwindow* window,  key);
 
 /*! @brief Returns the last reported state of a mouse button for the specified
  *  window.
@@ -4133,7 +4133,7 @@ GLFWAPI int glfwGetKey(GLFWwindow* window, int key);
  *
  *  @ingroup input
  */
-GLFWAPI int glfwGetMouseButton(GLFWwindow* window, int button);
+GLFWAPI  glfwGetMouseButton(GLFWwindow* window,  button);
 
 /*! @brief Retrieves the position of the cursor relative to the content area of
  *  the window.
@@ -4146,8 +4146,8 @@ GLFWAPI int glfwGetMouseButton(GLFWwindow* window, int button);
  *  position is unbounded and limited only by the minimum and maximum values of
  *  a `double`.
  *
- *  The coordinate can be converted to their integer equivalents with the
- *  `floor` function.  Casting directly to an integer type works for positive
+ *  The coordinate can be converted to their  equivalents with the
+ *  `floor` function.  Casting directly to an  type works for positive
  *  coordinates, but fails for negative ones.
  *
  *  Any or all of the position arguments may be `NULL`.  If an error occurs, all
@@ -4225,7 +4225,7 @@ GLFWAPI void glfwSetCursorPos(GLFWwindow* window, double xpos, double ypos);
  *
  *  The cursor hotspot is specified in pixels, relative to the upper-left corner
  *  of the cursor image.  Like all other coordinate systems in GLFW, the X-axis
- *  points to the right and the Y-axis points down.
+ *   to the right and the Y-axis  down.
  *
  *  @param[in] image The desired cursor image.
  *  @param[in] xhot The desired x-coordinate, in pixels, of the cursor hotspot.
@@ -4236,7 +4236,7 @@ GLFWAPI void glfwSetCursorPos(GLFWwindow* window, double xpos, double ypos);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The specified image data is copied before this function
+ *  @ The specified image data is copied before this function
  *  returns.
  *
  *  @thread_safety This function must only be called from the main thread.
@@ -4249,7 +4249,7 @@ GLFWAPI void glfwSetCursorPos(GLFWwindow* window, double xpos, double ypos);
  *
  *  @ingroup input
  */
-GLFWAPI GLFWcursor* glfwCreateCursor(const GLFWimage* image, int xhot, int yhot);
+GLFWAPI GLFWcursor* glfwCreateCursor(const GLFWimage* image,  xhot,  yhot);
 
 /*! @brief Creates a cursor with a standard shape.
  *
@@ -4272,7 +4272,7 @@ GLFWAPI GLFWcursor* glfwCreateCursor(const GLFWimage* image, int xhot, int yhot)
  *
  *  @ingroup input
  */
-GLFWAPI GLFWcursor* glfwCreateStandardCursor(int shape);
+GLFWAPI GLFWcursor* glfwCreateStandardCursor( shape);
 
 /*! @brief Destroys a cursor.
  *
@@ -4345,7 +4345,7 @@ GLFWAPI void glfwSetCursor(GLFWwindow* window, GLFWcursor* cursor);
  *  [window focus callback](@ref glfwSetWindowFocusCallback) has been called.
  *
  *  The scancode of a key is specific to that platform or sometimes even to that
- *  machine.  Scancodes are intended to allow users to bind keys that don't have
+ *  machine.  Scancodes are  to allow users to bind keys that don't have
  *  a GLFW key token.  Such keys have `key` set to `GLFW_KEY_UNKNOWN`, their
  *  state is not saved and so it cannot be queried with @ref glfwGetKey.
  *
@@ -4356,7 +4356,7 @@ GLFWAPI void glfwSetCursor(GLFWwindow* window, GLFWcursor* cursor);
  *  @param[in] cbfun The new key callback, or `NULL` to remove the currently
  *  set callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4376,7 +4376,7 @@ GLFWAPI GLFWkeyfun glfwSetKeyCallback(GLFWwindow* window, GLFWkeyfun cbfun);
  *  This function sets the character callback of the specified window, which is
  *  called when a Unicode character is input.
  *
- *  The character callback is intended for Unicode text input.  As it deals with
+ *  The character callback is  for Unicode text input.  As it deals with
  *  characters, it is keyboard layout dependent, whereas the
  *  [key callback](@ref glfwSetKeyCallback) is not.  Characters do not map 1:1
  *  to physical keys, as a key may produce zero, one or more characters.  If you
@@ -4392,7 +4392,7 @@ GLFWAPI GLFWkeyfun glfwSetKeyCallback(GLFWwindow* window, GLFWkeyfun cbfun);
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4413,7 +4413,7 @@ GLFWAPI GLFWcharfun glfwSetCharCallback(GLFWwindow* window, GLFWcharfun cbfun);
  *  window, which is called when a Unicode character is input regardless of what
  *  modifier keys are used.
  *
- *  The character with modifiers callback is intended for implementing custom
+ *  The character with modifiers callback is  for implementing custom
  *  Unicode character input.  For regular Unicode text input, see the
  *  [character callback](@ref glfwSetCharCallback).  Like the character
  *  callback, the character with modifiers callback deals with characters and is
@@ -4457,7 +4457,7 @@ GLFWAPI GLFWcharmodsfun glfwSetCharModsCallback(GLFWwindow* window, GLFWcharmods
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4483,7 +4483,7 @@ GLFWAPI GLFWmousebuttonfun glfwSetMouseButtonCallback(GLFWwindow* window, GLFWmo
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4507,7 +4507,7 @@ GLFWAPI GLFWcursorposfun glfwSetCursorPosCallback(GLFWwindow* window, GLFWcursor
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4534,7 +4534,7 @@ GLFWAPI GLFWcursorenterfun glfwSetCursorEnterCallback(GLFWwindow* window, GLFWcu
  *  @param[in] cbfun The new scroll callback, or `NULL` to remove the currently
  *  set callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4562,7 +4562,7 @@ GLFWAPI GLFWscrollfun glfwSetScrollCallback(GLFWwindow* window, GLFWscrollfun cb
  *  @param[in] cbfun The new file drop callback, or `NULL` to remove the
  *  currently set callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4600,7 +4600,7 @@ GLFWAPI GLFWdropfun glfwSetDropCallback(GLFWwindow* window, GLFWdropfun cbfun);
  *
  *  @ingroup input
  */
-GLFWAPI int glfwJoystickPresent(int jid);
+GLFWAPI  glfwJoystickPresent( jid);
 
 /*! @brief Returns the values of all axes of the specified joystick.
  *
@@ -4621,7 +4621,7 @@ GLFWAPI int glfwJoystickPresent(int jid);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
  *  GLFW_INVALID_ENUM and @ref GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned array is allocated and freed by GLFW.  You
+ *  @ The returned array is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the specified joystick is
  *  disconnected or the library is terminated.
  *
@@ -4633,7 +4633,7 @@ GLFWAPI int glfwJoystickPresent(int jid);
  *
  *  @ingroup input
  */
-GLFWAPI const float* glfwGetJoystickAxes(int jid, int* count);
+GLFWAPI const float* glfwGetJoystickAxes( jid, * count);
 
 /*! @brief Returns the state of all buttons of the specified joystick.
  *
@@ -4645,7 +4645,7 @@ GLFWAPI const float* glfwGetJoystickAxes(int jid, int* count);
  *  represented as four buttons.  The hats are in the same order as returned by
  *  __glfwGetJoystickHats__ and are in the order _up_, _right_, _down_ and
  *  _left_.  To disable these extra buttons, set the @ref
- *  GLFW_JOYSTICK_HAT_BUTTONS init hint before initialization.
+ *  GLFW_JOYSTICK_HAT_BUTTONS init  before initialization.
  *
  *  If the specified joystick is not present this function will return `NULL`
  *  but will not generate an error.  This can be used instead of first calling
@@ -4661,7 +4661,7 @@ GLFWAPI const float* glfwGetJoystickAxes(int jid, int* count);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
  *  GLFW_INVALID_ENUM and @ref GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned array is allocated and freed by GLFW.  You
+ *  @ The returned array is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the specified joystick is
  *  disconnected or the library is terminated.
  *
@@ -4674,7 +4674,7 @@ GLFWAPI const float* glfwGetJoystickAxes(int jid, int* count);
  *
  *  @ingroup input
  */
-GLFWAPI const unsigned char* glfwGetJoystickButtons(int jid, int* count);
+GLFWAPI const unsigned char* glfwGetJoystickButtons( jid, * count);
 
 /*! @brief Returns the state of all hats of the specified joystick.
  *
@@ -4718,7 +4718,7 @@ GLFWAPI const unsigned char* glfwGetJoystickButtons(int jid, int* count);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
  *  GLFW_INVALID_ENUM and @ref GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned array is allocated and freed by GLFW.  You
+ *  @ The returned array is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the specified joystick is
  *  disconnected, this function is called again for that joystick or the library
  *  is terminated.
@@ -4731,7 +4731,7 @@ GLFWAPI const unsigned char* glfwGetJoystickButtons(int jid, int* count);
  *
  *  @ingroup input
  */
-GLFWAPI const unsigned char* glfwGetJoystickHats(int jid, int* count);
+GLFWAPI const unsigned char* glfwGetJoystickHats( jid, * count);
 
 /*! @brief Returns the name of the specified joystick.
  *
@@ -4750,7 +4750,7 @@ GLFWAPI const unsigned char* glfwGetJoystickHats(int jid, int* count);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
  *  GLFW_INVALID_ENUM and @ref GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned string is allocated and freed by GLFW.  You
+ *  @ The returned string is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the specified joystick is
  *  disconnected or the library is terminated.
  *
@@ -4762,7 +4762,7 @@ GLFWAPI const unsigned char* glfwGetJoystickHats(int jid, int* count);
  *
  *  @ingroup input
  */
-GLFWAPI const char* glfwGetJoystickName(int jid);
+GLFWAPI const char* glfwGetJoystickName( jid);
 
 /*! @brief Returns the SDL comaptible GUID of the specified joystick.
  *
@@ -4778,7 +4778,7 @@ GLFWAPI const char* glfwGetJoystickName(int jid);
  *  but will not generate an error.  This can be used instead of first calling
  *  @ref glfwJoystickPresent.
  *
- *  The GUID uses the format introduced in SDL 2.0.5.  This GUID tries to
+ *  The GUID uses the format  in SDL 2.0.5.  This GUID tries to
  *  uniquely identify the make and model of a joystick but does not identify
  *  a specific unit, e.g. all wired Xbox 360 controllers will have the same
  *  GUID on that platform.  The GUID for a unit may vary between platforms
@@ -4791,7 +4791,7 @@ GLFWAPI const char* glfwGetJoystickName(int jid);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
  *  GLFW_INVALID_ENUM and @ref GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned string is allocated and freed by GLFW.  You
+ *  @ The returned string is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the specified joystick is
  *  disconnected or the library is terminated.
  *
@@ -4803,19 +4803,19 @@ GLFWAPI const char* glfwGetJoystickName(int jid);
  *
  *  @ingroup input
  */
-GLFWAPI const char* glfwGetJoystickGUID(int jid);
+GLFWAPI const char* glfwGetJoystickGUID( jid);
 
-/*! @brief Sets the user pointer of the specified joystick.
+/*! @brief Sets the user  of the specified joystick.
  *
- *  This function sets the user-defined pointer of the specified joystick.  The
+ *  This function sets the user-defined  of the specified joystick.  The
  *  current value is retained until the joystick is disconnected.  The initial
  *  value is `NULL`.
  *
  *  This function may be called from the joystick callback, even for a joystick
  *  that is being disconnected.
  *
- *  @param[in] jid The joystick whose pointer to set.
- *  @param[in] pointer The new value.
+ *  @param[in] jid The joystick whose  to set.
+ *  @param[in]  The new value.
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4823,23 +4823,23 @@ GLFWAPI const char* glfwGetJoystickGUID(int jid);
  *  synchronized.
  *
  *  @sa @ref joystick_userptr
- *  @sa @ref glfwGetJoystickUserPointer
+ *  @sa @ref 
  *
  *  @since Added in version 3.3.
  *
  *  @ingroup input
  */
-GLFWAPI void glfwSetJoystickUserPointer(int jid, void* pointer);
+GLFWAPI void ( jid, void* );
 
-/*! @brief Returns the user pointer of the specified joystick.
+/*! @brief Returns the user  of the specified joystick.
  *
- *  This function returns the current value of the user-defined pointer of the
+ *  This function returns the current value of the user-defined  of the
  *  specified joystick.  The initial value is `NULL`.
  *
  *  This function may be called from the joystick callback, even for a joystick
  *  that is being disconnected.
  *
- *  @param[in] jid The joystick whose pointer to return.
+ *  @param[in] jid The joystick whose  to return.
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4847,13 +4847,13 @@ GLFWAPI void glfwSetJoystickUserPointer(int jid, void* pointer);
  *  synchronized.
  *
  *  @sa @ref joystick_userptr
- *  @sa @ref glfwSetJoystickUserPointer
+ *  @sa @ref 
  *
  *  @since Added in version 3.3.
  *
  *  @ingroup input
  */
-GLFWAPI void* glfwGetJoystickUserPointer(int jid);
+GLFWAPI void* ( jid);
 
 /*! @brief Returns whether the specified joystick has a gamepad mapping.
  *
@@ -4881,7 +4881,7 @@ GLFWAPI void* glfwGetJoystickUserPointer(int jid);
  *
  *  @ingroup input
  */
-GLFWAPI int glfwJoystickIsGamepad(int jid);
+GLFWAPI  glfwJoystickIsGamepad( jid);
 
 /*! @brief Sets the joystick configuration callback.
  *
@@ -4898,7 +4898,7 @@ GLFWAPI int glfwJoystickIsGamepad(int jid);
  *  @param[in] cbfun The new callback, or `NULL` to remove the currently set
  *  callback.
  *  @return The previously set callback, or `NULL` if no callback was set or the
- *  library had not been [initialized](@ref intro_init).
+ *  library had not been [initialized](@ref ).
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
@@ -4915,16 +4915,16 @@ GLFWAPI GLFWjoystickfun glfwSetJoystickCallback(GLFWjoystickfun cbfun);
 /*! @brief Adds the specified SDL_GameControllerDB gamepad mappings.
  *
  *  This function parses the specified ASCII encoded string and updates the
- *  internal list with any gamepad mappings it finds.  This string may
+ *   list with any gamepad mappings it finds.  This string may
  *  contain either a single gamepad mapping or many mappings separated by
  *  newlines.  The parser supports the full format of the `gamecontrollerdb.txt`
  *  source file including empty lines and comments.
  *
  *  See @ref gamepad_mapping for a description of the format.
  *
- *  If there is already a gamepad mapping for a given GUID in the internal list,
+ *  If there is already a gamepad mapping for a given GUID in the  list,
  *  it will be replaced by the one passed to this function.  If the library is
- *  terminated and re-initialized the internal list will revert to the built-in
+ *  terminated and re-initialized the  list will revert to the built-in
  *  default.
  *
  *  @param[in] string The string containing the gamepad mappings.
@@ -4944,7 +4944,7 @@ GLFWAPI GLFWjoystickfun glfwSetJoystickCallback(GLFWjoystickfun cbfun);
  *
  *  @ingroup input
  */
-GLFWAPI int glfwUpdateGamepadMappings(const char* string);
+GLFWAPI  glfwUpdateGamepadMappings(const char* string);
 
 /*! @brief Returns the human-readable gamepad name for the specified joystick.
  *
@@ -4961,7 +4961,7 @@ GLFWAPI int glfwUpdateGamepadMappings(const char* string);
  *  joystick is not present, does not have a mapping or an
  *  [error](@ref error_handling) occurred.
  *
- *  @pointer_lifetime The returned string is allocated and freed by GLFW.  You
+ *  @ The returned string is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the specified joystick is
  *  disconnected, the gamepad mappings are updated or the library is terminated.
  *
@@ -4974,7 +4974,7 @@ GLFWAPI int glfwUpdateGamepadMappings(const char* string);
  *
  *  @ingroup input
  */
-GLFWAPI const char* glfwGetGamepadName(int jid);
+GLFWAPI const char* glfwGetGamepadName( jid);
 
 /*! @brief Retrieves the state of the specified joystick remapped as a gamepad.
  *
@@ -5012,7 +5012,7 @@ GLFWAPI const char* glfwGetGamepadName(int jid);
  *
  *  @ingroup input
  */
-GLFWAPI int glfwGetGamepadState(int jid, GLFWgamepadstate* state);
+GLFWAPI  glfwGetGamepadState( jid, GLFWgamepadstate* state);
 
 /*! @brief Sets the clipboard to the specified string.
  *
@@ -5025,7 +5025,7 @@ GLFWAPI int glfwGetGamepadState(int jid, GLFWgamepadstate* state);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The specified string is copied before this function
+ *  @ The specified string is copied before this function
  *  returns.
  *
  *  @thread_safety This function must only be called from the main thread.
@@ -5053,7 +5053,7 @@ GLFWAPI void glfwSetClipboardString(GLFWwindow* window, const char* string);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_PLATFORM_ERROR.
  *
- *  @pointer_lifetime The returned string is allocated and freed by GLFW.  You
+ *  @ The returned string is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is valid until the next call to @ref
  *  glfwGetClipboardString or @ref glfwSetClipboardString, or until the library
  *  is terminated.
@@ -5085,7 +5085,7 @@ GLFWAPI const char* glfwGetClipboardString(GLFWwindow* window);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
  *
  *  @thread_safety This function may be called from any thread.  Reading and
- *  writing of the internal timer offset is not atomic, so it needs to be
+ *  writing of the  timer offset is not atomic, so it needs to be
  *  externally synchronized with calls to @ref glfwSetTime.
  *
  *  @sa @ref time
@@ -5112,7 +5112,7 @@ GLFWAPI double glfwGetTime(void);
  *  storing nanoseconds in 64 bits.  The limit may be increased in the futrue.
  *
  *  @thread_safety This function may be called from any thread.  Reading and
- *  writing of the internal timer offset is not atomic, so it needs to be
+ *  writing of the  timer offset is not atomic, so it needs to be
  *  externally synchronized with calls to @ref glfwGetTime.
  *
  *  @sa @ref time
@@ -5143,7 +5143,7 @@ GLFWAPI void glfwSetTime(double time);
  *
  *  @ingroup input
  */
-GLFWAPI uint64_t glfwGetTimerValue(void);
+GLFWAPI  glfwGetTimerValue(void);
 
 /*! @brief Returns the frequency, in Hz, of the raw timer.
  *
@@ -5163,7 +5163,7 @@ GLFWAPI uint64_t glfwGetTimerValue(void);
  *
  *  @ingroup input
  */
-GLFWAPI uint64_t glfwGetTimerFrequency(void);
+GLFWAPI  glfwGetTimerFrequency(void);
 
 /*! @brief Makes the context of the specified window current for the calling
  *  thread.
@@ -5179,8 +5179,8 @@ GLFWAPI uint64_t glfwGetTimerFrequency(void);
  *  By default, making a context non-current implicitly forces a pipeline flush.
  *  On machines that support `GL_KHR_context_flush_control`, you can control
  *  whether a context performs this flush by setting the
- *  [GLFW_CONTEXT_RELEASE_BEHAVIOR](@ref GLFW_CONTEXT_RELEASE_BEHAVIOR_hint)
- *  hint.
+ *  [GLFW_CONTEXT_RELEASE_BEHAVIOR](@ref )
+ *  .
  *
  *  The specified window must have an OpenGL or OpenGL ES context.  Specifying
  *  a window without a context will generate a @ref GLFW_NO_WINDOW_CONTEXT
@@ -5227,7 +5227,7 @@ GLFWAPI GLFWwindow* glfwGetCurrentContext(void);
 /*! @brief Swaps the front and back buffers of the specified window.
  *
  *  This function swaps the front and back buffers of the specified window when
- *  rendering with OpenGL or OpenGL ES.  If the swap interval is greater than
+ *  rendering with OpenGL or OpenGL ES.  If the swap  is greater than
  *  zero, the GPU driver waits the specified number of screen updates before
  *  swapping the buffers.
  *
@@ -5249,7 +5249,7 @@ GLFWAPI GLFWwindow* glfwGetCurrentContext(void);
  *  @thread_safety This function may be called from any thread.
  *
  *  @sa @ref buffer_swap
- *  @sa @ref glfwSwapInterval
+ *  @sa @ref 
  *
  *  @since Added in version 1.0.
  *  @glfw3 Added window handle parameter.
@@ -5258,9 +5258,9 @@ GLFWAPI GLFWwindow* glfwGetCurrentContext(void);
  */
 GLFWAPI void glfwSwapBuffers(GLFWwindow* window);
 
-/*! @brief Sets the swap interval for the current context.
+/*! @brief Sets the swap  for the current context.
  *
- *  This function sets the swap interval for the current OpenGL or OpenGL ES
+ *  This function sets the swap  for the current OpenGL or OpenGL ES
  *  context, i.e. the number of screen updates to wait from the time @ref
  *  glfwSwapBuffers was called before swapping the buffers and returning.  This
  *  is sometimes called _vertical synchronization_, _vertical retrace
@@ -5268,7 +5268,7 @@ GLFWAPI void glfwSwapBuffers(GLFWwindow* window);
  *
  *  A context that supports either of the `WGL_EXT_swap_control_tear` and
  *  `GLX_EXT_swap_control_tear` extensions also accepts _negative_ swap
- *  intervals, which allows the driver to swap immediately even if a frame
+ *  , which allows the driver to swap immediately even if a frame
  *  arrives a little bit late.  You can check for these extensions with @ref
  *  glfwExtensionSupported.
  *
@@ -5278,18 +5278,18 @@ GLFWAPI void glfwSwapBuffers(GLFWwindow* window);
  *  This function does not apply to Vulkan.  If you are rendering with Vulkan,
  *  see the present mode of your swapchain instead.
  *
- *  @param[in] interval The minimum number of screen updates to wait for
+ *  @param[in]  The minimum number of screen updates to wait for
  *  until the buffers are swapped by @ref glfwSwapBuffers.
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
  *  GLFW_NO_CURRENT_CONTEXT and @ref GLFW_PLATFORM_ERROR.
  *
  *  @remark This function is not called during context creation, leaving the
- *  swap interval set to whatever is the default on that platform.  This is done
- *  because some swap interval extensions used by GLFW do not allow the swap
- *  interval to be reset to zero once it has been set to a non-zero value.
+ *  swap  set to whatever is the default on that platform.  This is done
+ *  because some swap  extensions used by GLFW do not allow the swap
+ *   to be reset to zero once it has been set to a non-zero value.
  *
- *  @remark Some GPU drivers do not honor the requested swap interval, either
+ *  @remark Some GPU drivers do not honor the requested swap , either
  *  because of a user setting that overrides the application's request or due to
  *  bugs in the driver.
  *
@@ -5302,7 +5302,7 @@ GLFWAPI void glfwSwapBuffers(GLFWwindow* window);
  *
  *  @ingroup context
  */
-GLFWAPI void glfwSwapInterval(int interval);
+GLFWAPI void ( );
 
 /*! @brief Returns whether the specified extension is available.
  *
@@ -5340,7 +5340,7 @@ GLFWAPI void glfwSwapInterval(int interval);
  *
  *  @ingroup context
  */
-GLFWAPI int glfwExtensionSupported(const char* extension);
+GLFWAPI  glfwExtensionSupported(const char* extension);
 
 /*! @brief Returns the address of the specified function for the current
  *  context.
@@ -5370,7 +5370,7 @@ GLFWAPI int glfwExtensionSupported(const char* extension);
  *  associated version or extension not being available.  Always check the
  *  context version or extension string first.
  *
- *  @pointer_lifetime The returned function pointer is valid until the context
+ *  @ The returned function  is valid until the context
  *  is destroyed or the library is terminated.
  *
  *  @thread_safety This function may be called from any thread.
@@ -5410,7 +5410,7 @@ GLFWAPI GLFWglproc glfwGetProcAddress(const char* procname);
  *
  *  @ingroup vulkan
  */
-GLFWAPI int glfwVulkanSupported(void);
+GLFWAPI  glfwVulkanSupported(void);
 
 /*! @brief Returns the Vulkan instance extensions required by GLFW.
  *
@@ -5444,7 +5444,7 @@ GLFWAPI int glfwVulkanSupported(void);
  *  @remark @macos This function currently only supports the
  *  `VK_MVK_macos_surface` extension from MoltenVK.
  *
- *  @pointer_lifetime The returned array is allocated and freed by GLFW.  You
+ *  @ The returned array is allocated and freed by GLFW.  You
  *  should not free it yourself.  It is guaranteed to be valid only until the
  *  library is terminated.
  *
@@ -5457,7 +5457,7 @@ GLFWAPI int glfwVulkanSupported(void);
  *
  *  @ingroup vulkan
  */
-GLFWAPI const char** glfwGetRequiredInstanceExtensions(uint32_t* count);
+GLFWAPI const char** glfwGetRequiredInstanceExtensions(* count);
 
 #if defined(VK_VERSION_1_0)
 
@@ -5489,7 +5489,7 @@ GLFWAPI const char** glfwGetRequiredInstanceExtensions(uint32_t* count);
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
  *  GLFW_API_UNAVAILABLE.
  *
- *  @pointer_lifetime The returned function pointer is valid until the library
+ *  @ The returned function  is valid until the library
  *  is terminated.
  *
  *  @thread_safety This function may be called from any thread.
@@ -5537,7 +5537,7 @@ GLFWAPI GLFWvkproc glfwGetInstanceProcAddress(VkInstance instance, const char* p
  *
  *  @ingroup vulkan
  */
-GLFWAPI int glfwGetPhysicalDevicePresentationSupport(VkInstance instance, VkPhysicalDevice device, uint32_t queuefamily);
+GLFWAPI  glfwGetPhysicalDevicePresentationSupport(VkInstance instance, VkPhysicalDevice device,  queuefamily);
 
 /*! @brief Creates a Vulkan surface for the specified window.
  *
@@ -5556,7 +5556,7 @@ GLFWAPI int glfwGetPhysicalDevicePresentationSupport(VkInstance instance, VkPhys
  *  required.
  *
  *  The window surface cannot be shared with another API so the window must
- *  have been created with the [client api hint](@ref GLFW_CLIENT_API_attrib)
+ *  have been created with the [client api ](@ref GLFW_CLIENT_API_attrib)
  *  set to `GLFW_NO_API` otherwise it generates a @ref GLFW_INVALID_VALUE error
  *  and returns `VK_ERROR_NATIVE_WINDOW_IN_USE_KHR`.
  *

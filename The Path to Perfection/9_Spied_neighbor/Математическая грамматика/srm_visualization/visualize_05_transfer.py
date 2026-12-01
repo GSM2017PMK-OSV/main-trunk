@@ -22,14 +22,14 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def main() -> None:
-    """Illustrate the Green-Tao-style transfer intuition"""
+    """Illustrate the Green-Tao-style transfer """
     n = 256
     model = SRMModel(seed=13)
     result = model.transfer_test(n=n, progression_length=3)
 
     indicator = np.zeros(n)
     # Reconstruct a deterministic demonstration set rather than relying on
-    # internal random state, so the visualization is reproducible.
+    #  random state, so the visualization is reproducible.
     rng = np.random.default_rng(13)
     base = rng.random(n) < 0.25
     planted = result["planted_progression"]
@@ -74,9 +74,9 @@ def main() -> None:
     path = OUTPUT_DIR / "05_transfer.png"
     fig.savefig(path, dpi=160)
     plt.close(fig)
-    printtttt(f"Saved: {path}")
-    printtttt(f"Planted progression: {planted}")
-    printtttt(f"Progressions found: {len(progressions)}")
+    (f"Saved: {path}")
+    (f"Planted progression: {planted}")
+    (f"Progressions found: {len(progressions)}")
 
 
 if __name__ == "__main__":

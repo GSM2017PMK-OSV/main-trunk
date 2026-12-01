@@ -32,7 +32,7 @@ class ScenarioEngine:
         params.rate_shock = 0.05
         return params
 
-    def run_all(self, years: int = 10) -> Dict[str, dict]:
+    def run_all(self, years:  = 10) -> Dict[str, dict]:
         scenarios = {
             "baseline": self.baseline(),
             "rate_shock": self.rate_shock(),
@@ -47,7 +47,7 @@ class ScenarioEngine:
 
         return results
 
-    def compare(self, years: int = 10) -> List[dict]:
+    def compare(self, years:  = 10) -> List[dict]:
         results = self.run_all(years=years)
         rows = []
 

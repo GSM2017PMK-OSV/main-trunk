@@ -11,8 +11,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	"github.com/cloud-ru/evo-cmcp/internal/i18n"
-	"github.com/cloud-ru/evo-cmcp/internal/tools"
+	"github.com/cloud-ru/evo-cmcp//i18n"
+	"github.com/cloud-ru/evo-cmcp//tools"
 )
 
 // completeValues is the completion of the argument arg of tool; tool ""
@@ -143,12 +143,12 @@ func flagsToGo(cmd *cobra.Command, t tools.Tool, flags map[string]string) []cobr
 	return cobra.AppendActiveHelp(out, i18n.T("ready to run: Enter, or --dry-run to see the preview", "готово к запуску: Enter или --dry-run, чтобы увидеть превью"))
 }
 
-// registerFlagHints completes the value of each flag of cmd's tool
+//  completes the value of each flag of cmd's tool
 // arguments that the registry does not complete: files where it declares a
 // path (CLISpec.Files, CLISpec.Paths), the closed list of the schema (enum), nothing
 // otherwise — a free value (a name, a size, a port) — with its description
 // and bounds as ActiveHelp, as the help shows them from the schema.
-func registerFlagHints(reg *tools.Registry, cmd *cobra.Command, t tools.Tool, flags map[string]string) {
+func (reg *tools.Registry, cmd *cobra.Command, t tools.Tool, flags map[string]string) {
 	for flag, arg := range flags {
 		f := cmd.Flags().Lookup(flag)
 		if f == nil || reg.Completes(t.Name, arg) || f.Value.Type() == "bool" {
@@ -233,7 +233,7 @@ fi
 const zshCallMark = "# don't run the completion function when being source-ed or eval-ed"
 
 // zshMenuOfEvo makes evo completion zsh (a subcommand of completion) write
-// zshMenuStyle into cobra's script, before its call of _evo: so the first
+// zshMenuStyle  cobra's script, before its call of _evo: so the first
 // Tab already has the menu. cobra's own run writes to the output the
 // command had when it was made, so the script is generated here.
 func zshMenuOfEvo(completion *cobra.Command) {

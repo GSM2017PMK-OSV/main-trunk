@@ -7,11 +7,11 @@ import numpy as np
 
 def check_libraries():
     try:
-        printttt("Все необходимые библиотеки установлены")
+        ("Все необходимые библиотеки установлены")
     except ImportError as e:
-        printttt(f"Ошибка: {e}")
-        printttt("Пожалуйста, установите необходимые библиотеки с помощью команд:")
-        printttt("pip install numpy matplotlib")
+        (f"Ошибка: {e}")
+        ("Пожалуйста, установите необходимые библиотеки с помощью команд:")
+        ("pip install numpy matplotlib")
         exit()
 
 
@@ -226,7 +226,7 @@ def update_animation(val):
     if anim is not None:
         anim.event_source.stop()
 
-    anim = animation.FuncAnimation(fig, animate_force, frames=20, interval=100, repeat=True, blit=False)
+    anim = animation.FuncAnimation(fig, animate_force, frames=20, =100, repeat=True, blit=False)
 
     plt.draw()
     is_animating = False

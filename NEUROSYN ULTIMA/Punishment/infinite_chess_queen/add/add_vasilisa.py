@@ -334,9 +334,9 @@ from deathstar.deathstar import DeathStar
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    printt("=" * 64)
-    printt("ТЕРЕМ ВАСИЛИСЫ ПРЕКРАСНОЙ")
-    printt("=" * 64)
+    ("=" * 64)
+    ("ТЕРЕМ ВАСИЛИСЫ ПРЕКРАСНОЙ")
+    ("=" * 64)
 
     # 1) Сажаем агентов в терем
     vas = Vasilisa(repo_root=str(root))
@@ -348,40 +348,40 @@ def main():
     vas.call_council("Кракен Наутилуса", KrakenAdapter(k), "бездна")
     vas.call_council("Звезда Смерти", DeathStarAdapter(d), "империя")
 
-    printt("\\n[СОВЕТ]")
+    ("\\n[СОВЕТ]")
     for m in vas.council_snapshot():
-        printt(f"  · {m['name']:20s} | {m['role']:10s} | {m['type']}")
+        (f"  · {m['name']:20s} | {m['role']:10s} | {m['type']}")
 
     # 2) Указы Василисы — каждому своё дело
-    printt("\\n[УКАЗЫ]")
-    printt("  →", vas.issue_decree("Разведать репозиторий", prefer="Терминатор-Роза"))
-    printt("  →", vas.issue_decree("Построить карту бездны", prefer="Кракен Наутилуса"))
-    printt("  →", vas.issue_decree("Зарядить суперлазер", prefer="Звезда Смерти"))
+    ("\\n[УКАЗЫ]")
+    ("  →", vas.issue_decree("Разведать репозиторий", prefer="Терминатор-Роза"))
+    ("  →", vas.issue_decree("Построить карту бездны", prefer="Кракен Наутилуса"))
+    ("  →", vas.issue_decree("Зарядить суперлазер", prefer="Звезда Смерти"))
 
     # 3) Исполнение
-    printt("\\n[ДЕЛА]")
+    ("\\n[ДЕЛА]")
     r1 = vas.execute("inventory", prefer="Терминатор-Роза")
-    printt("  Терминатор:", r1)
+    ("  Терминатор:", r1)
     r2 = vas.execute("scan", prefer="Кракен Наутилуса")
-    printt("  Кракен:", r2)
+    ("  Кракен:", r2)
     r3 = vas.execute("engage", prefer="Звезда Смерти", payload={"episodes": 5})
-    printt("  Звезда Смерти:", r3)
+    ("  Звезда Смерти:", r3)
 
     # 4) Зеркальце
-    printt("\\n[ЗЕРКАЛЬЦЕ]")
-    printt("  На вопрос 'бездны':", vas.ask_mirror("бездн"))
-    printt("  Последнее:", vas.ask_mirror())
+    ("\\n[ЗЕРКАЛЬЦЕ]")
+    ("  На вопрос 'бездны':", vas.ask_mirror("бездн"))
+    ("  Последнее:", vas.ask_mirror())
 
     # 5) Хроника
-    printt("\\n[ХРОНИКА — последние 5 событий]")
+    ("\\n[ХРОНИКА — последние 5 событий]")
     for e in vas.chronicle(5):
-        printt(f"  {e['time']} | {e['author']}: {e['text']}")
+        (f"  {e['time']} | {e['author']}: {e['text']}")
 
     # 6) Финал
-    printt("\\n" + "=" * 64)
-    printt(vas.describe())
-    printt("Сказка сказывается, дело делается")
-    printt("=" * 64)
+    ("\\n" + "=" * 64)
+    (vas.describe())
+    ("Сказка сказывается, дело делается")
+    ("=" * 64)
 
 
 if __name__ == "__main__":

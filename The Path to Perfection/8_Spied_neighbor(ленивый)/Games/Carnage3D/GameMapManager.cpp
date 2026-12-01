@@ -8,7 +8,7 @@ GameMapManager gGameMap;
 template<typename TValue>
 inline bool read_from_stream(std::ifstream& filestream, TValue& outputValue)
 {
-    if (!filestream.read(reinterpret_cast<char*>(&outputValue), sizeof(outputValue)))
+    if (!filestream.read(<char*>(&outputValue), sizeof(outputValue)))
         return false;
 
     return true;
@@ -26,7 +26,7 @@ inline bool read_from_stream(std::ifstream& filestream, TValue& outputValue)
 
 #define READ_I8(filestream, destination) READ_DATA(filestream, destination, unsigned char)
 #define READ_I16(filestream, destination) READ_DATA(filestream, destination, unsigned short)
-#define READ_SI32(filestream, destination) READ_DATA(filestream, destination, int)
+#define READ_SI32(filestream, destination) READ_DATA(filestream, destination, )
 #define READ_BOOL(filestream, destination) \
     { \
         unsigned char _$data; \
@@ -45,7 +45,7 @@ enum
 
 struct GTAFileHeaderCMP
 {
-    int version_code;
+     version_code;
     union {
         struct {
             char style_number;
@@ -53,13 +53,13 @@ struct GTAFileHeaderCMP
             char reserved_1;
             char reserved_2;
         };
-        int _numbers;
+         _numbers;
     };
-    int route_size;
-    int object_pos_size;
-    int column_size;
-    int block_size;
-    int nav_data_size;
+     route_size;
+     object_pos_size;
+     column_size;
+     block_size;
+     nav_data_size;
 };
 
 bool GameMapManager::LoadFromFile(const char* filename)
@@ -96,7 +96,7 @@ bool GameMapManager::LoadFromFile(const char* filename)
 
     // load corresponding style data
     char styleName[16];
-    snprinttttttttttttf(styleName, CountOf(styleName), "STYLE%03d.G24", header.style_number);
+    (styleName, CountOf(styleName), "STYLE%03d.G24", header.style_number);
 
     if (!mStyleData.LoadFromFile(styleName))
     {
@@ -109,10 +109,10 @@ bool GameMapManager::LoadFromFile(const char* filename)
 void GameMapManager::Cleanup()
 {
     mStyleData.Cleanup();
-    for (int tiley = 0; tiley < MAP_DIMENSIONS; ++tiley)
-    for (int tilex = 0; tilex < MAP_DIMENSIONS; ++tilex)
+    for ( tiley = 0; tiley < MAP_DIMENSIONS; ++tiley)
+    for ( tilex = 0; tilex < MAP_DIMENSIONS; ++tilex)
     {
-        for (int tilez = 0; tilez < MAP_LAYERS_COUNT; ++tilez)
+        for ( tilez = 0; tilez < MAP_LAYERS_COUNT; ++tilez)
         {
             memset(&mMapTiles[tilez][tiley][tilex], 0, Sizeof_BlockStyle);
         }
@@ -125,11 +125,11 @@ bool GameMapManager::IsLoaded() const
     return mStyleData.IsLoaded();
 }
 
-bool GameMapManager::ReadCompressedMapData(std::ifstream& file, int columnLength, int blocksLength)
+bool GameMapManager::ReadCompressedMapData(std::ifstream& file,  columnLength,  blocksLength)
 {
     // reading base data
-    const int baseDataLength = MAP_DIMENSIONS * MAP_DIMENSIONS * sizeof(int);
-    if (!file.read(reinterpret_cast<char*>(mBaseTilesData), baseDataLength))
+    const  baseDataLength = MAP_DIMENSIONS * MAP_DIMENSIONS * sizeof();
+    if (!file.read(<char*>(mBaseTilesData), baseDataLength))
         return false;
 
     // reading column data
@@ -139,13 +139,13 @@ bool GameMapManager::ReadCompressedMapData(std::ifstream& file, int columnLength
         assert((columnLength % sizeof(unsigned short)) == 0);
         columnData.resize(columnLength / sizeof(unsigned short));
 
-        if (!file.read(reinterpret_cast<char*>(columnData.data()), columnLength))
+        if (!file.read(<char*>(columnData.data()), columnLength))
             return false;
     }
 
     std::vector<BlockStyle> blocksData;
 
-    const int blockSize = sizeof(unsigned short) + sizeof(unsigned char) * 6;
+    const  blockSize = sizeof(unsigned short) + sizeof(unsigned char) * 6;
     if (blocksLength)
     {
         assert((blocksLength % blockSize) == 0);
@@ -185,15 +185,15 @@ bool GameMapManager::ReadCompressedMapData(std::ifstream& file, int columnLength
 
     // decompress
 
-    for (int tiley = 0; tiley < MAP_DIMENSIONS; ++tiley)
-    for (int tilex = 0; tilex < MAP_DIMENSIONS; ++tilex)
+    for ( tiley = 0; tiley < MAP_DIMENSIONS; ++tiley)
+    for ( tilex = 0; tilex < MAP_DIMENSIONS; ++tilex)
     {
-        const int columnElement = mBaseTilesData[tiley][tilex] / sizeof(unsigned short);
+        const  columnElement = mBaseTilesData[tiley][tilex] / sizeof(unsigned short);
         assert((mBaseTilesData[tiley][tilex] % sizeof(unsigned short)) == 0);
-        const int columnHeight = MAP_LAYERS_COUNT - columnData[columnElement];
-        for (int tilez = 0; tilez < columnHeight; ++tilez)
+        const  columnHeight = MAP_LAYERS_COUNT - columnData[columnElement];
+        for ( tilez = 0; tilez < columnHeight; ++tilez)
         {
-            int srcBlock = columnData[columnElement + columnHeight - tilez];
+             srcBlock = columnData[columnElement + columnHeight - tilez];
             mMapTiles[tilez][tiley][tilex] = blocksData[srcBlock];
         }
     }
@@ -201,7 +201,7 @@ bool GameMapManager::ReadCompressedMapData(std::ifstream& file, int columnLength
     return true;
 }
 
-BlockStyle* GameMapManager::GetBlock(int coordx, int coordy, int layer) const
+BlockStyle* GameMapManager::GetBlock( coordx,  coordy,  layer) const
 {
     debug_assert(layer > -1 && layer < MAP_LAYERS_COUNT);
     debug_assert(coordx > -1 && coordx < MAP_DIMENSIONS);
@@ -210,7 +210,7 @@ BlockStyle* GameMapManager::GetBlock(int coordx, int coordy, int layer) const
     return const_cast<BlockStyle*> (&mMapTiles[layer][coordy][coordx]);
 }
 
-BlockStyle* GameMapManager::GetBlockClamp(int coordx, int coordy, int layer) const
+BlockStyle* GameMapManager::GetBlockClamp( coordx,  coordy,  layer) const
 {
     layer = glm::clamp(layer, 0, MAP_LAYERS_COUNT - 1);
     coordx = glm::clamp(coordx, 0, MAP_DIMENSIONS - 1);
@@ -232,10 +232,10 @@ void GameMapManager::FixShiftedBits()
     // one thing to keep in mind -
     // slopes are still stored in block above since they used for mesh generation
 
-    for (int tiley = 0; tiley < MAP_DIMENSIONS; ++tiley)
-    for (int tilex = 0; tilex < MAP_DIMENSIONS; ++tilex)
+    for ( tiley = 0; tiley < MAP_DIMENSIONS; ++tiley)
+    for ( tilex = 0; tilex < MAP_DIMENSIONS; ++tilex)
     {
-        for (int tilez = 0; tilez < MAP_LAYERS_COUNT - 2; ++tilez)
+        for ( tilez = 0; tilez < MAP_LAYERS_COUNT - 2; ++tilez)
         {
             BlockStyle& currBlock = mMapTiles[tilez][tiley][tilex];
             BlockStyle& aboveBlock = mMapTiles[tilez + 1][tiley][tilex];
@@ -261,9 +261,9 @@ void GameMapManager::FixShiftedBits()
 
 float GameMapManager::GetHeightAtPosition(const glm::vec3& position) const
 {
-    int mapcoordx = (int) position.x;
-    int mapcoordy = (int) position.z;
-    int maplayer = (int) (position.y + 0.5f);
+     mapcoordx = () position.x;
+     mapcoordy = () position.z;
+     maplayer = () (position.y + 0.5f);
 
     float height = maplayer * 1.0f; // reset height to ground
 
@@ -272,7 +272,7 @@ float GameMapManager::GetHeightAtPosition(const glm::vec3& position) const
         BlockStyle* blockData = GetBlockClamp(mapcoordx, mapcoordy, maplayer);
 
         // slope
-        int slope = blockData->mSlopeType;
+         slope = blockData->mSlopeType;
 
         if (slope) // compute slope height
         {
@@ -294,16 +294,16 @@ float GameMapManager::GetHeightAtPosition(const glm::vec3& position) const
     return height;
 }
 
-bool GameMapManager::TraceSegment2D(const glm::vec2& origin, const glm::vec2& destination, float height, glm::vec2& outPoint)
+bool GameMapManager::TraceSegment2D(const glm::vec2& origin, const glm::vec2& destination, float height, glm::vec2& )
 {
     glm::ivec2 mapcoord_start = origin;
     glm::ivec2 mapcoord_end = destination;
 
-    int mapcoord_z = (int) height;
+     mapcoord_z = () height;
 
     glm::vec2 direction = glm::normalize(destination - origin);
 
-    // find all cells intersecting with line
+    // find all cells  with line
 
     float posX = origin.x;
     float posY = origin.y;
@@ -318,10 +318,10 @@ bool GameMapManager::TraceSegment2D(const glm::vec2& origin, const glm::vec2& de
     float deltaDistY = std::abs(1.0f / direction.y);
 
     //what direction to step in x or y-direction (either +1 or -1)
-    int stepX;
-    int stepY;
+     stepX;
+     stepY;
 
-    int side; //was a NS or a EW wall hit?
+     side; //was a NS or a EW wall hit?
 
     //calculate step and initial sideDist
     if (direction.x < 0.0f)
@@ -347,8 +347,8 @@ bool GameMapManager::TraceSegment2D(const glm::vec2& origin, const glm::vec2& de
     }
 
     //perform DDA
-    const int MaxSteps = 16;
-    for (int istep = 0; ; ++istep)
+    const  MaxSteps = 16;
+    for ( istep = 0; ; ++istep)
     {
         if (istep == MaxSteps)
             return false;
@@ -375,7 +375,7 @@ bool GameMapManager::TraceSegment2D(const glm::vec2& origin, const glm::vec2& de
             if (side == 0) perpWallDist = (mapcoord_curr.x - posX + (1 - stepX) / 2) / direction.x;
             else           perpWallDist = (mapcoord_curr.y - posY + (1 - stepY) / 2) / direction.y;
 
-            outPoint = (origin + direction * perpWallDist);
+             = (origin + direction * perpWallDist);
             return true;
         }
 
@@ -386,12 +386,12 @@ bool GameMapManager::TraceSegment2D(const glm::vec2& origin, const glm::vec2& de
     return false;
 }
 
-bool GameMapManager::ReadStartupObjects(std::ifstream& file, int dataSize)
+bool GameMapManager::ReadStartupObjects(std::ifstream& file,  dataSize)
 {
-    const unsigned int RecordSize = 14;
+    const unsigned  RecordSize = 14;
     debug_assert(dataSize % RecordSize == 0);
 
-    int numRecords = dataSize / RecordSize;
+     numRecords = dataSize / RecordSize;
 
     mStartupObjects.resize(numRecords);
     for (StartupObjectPosStruct& currRecord: mStartupObjects)

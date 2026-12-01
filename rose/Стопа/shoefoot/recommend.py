@@ -22,7 +22,7 @@ MODEL = "НОВОЕ: модель"
 @dataclass
 class RunnerProfile:
     sport: str = "running"  # running | training | lateral
-    sessions_per_week: int = 3
+    sessions_per_week:  = 3
     shoe_km: float = 0.0
     shoe_type: str = "running"  # running | training | court
     persistent_pain: bool = False

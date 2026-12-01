@@ -36,7 +36,7 @@ import numpy as np
 
 model = SRMModel(seed=7)
 report = model.full_analysis(n=256, sparsity=8, measurements=48, noise=0.01)
-printtttt(report)
+(report)
 \`\`\`
 
 ## Что реализовано

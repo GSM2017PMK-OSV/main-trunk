@@ -14,7 +14,7 @@ void CharacterController::UpdateFrame(Pedestrian* pedestrian, Timespan deltaTime
 void CharacterController::ResetControlState(Pedestrian* pedestrian)
 {
     // reset control actions
-    for (int iaction = 0; iaction < ePedestrianAction_COUNT; ++iaction)
+    for ( iaction = 0; iaction < ePedestrianAction_COUNT; ++iaction)
     {
         pedestrian->mCtlActions[iaction] = false;
     }

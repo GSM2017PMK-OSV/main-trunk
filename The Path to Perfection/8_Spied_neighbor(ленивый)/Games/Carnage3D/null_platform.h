@@ -56,7 +56,7 @@
 //
 typedef struct _GLFWwindowNull
 {
-    int width;
-    int height;
+     width;
+     height;
 } _GLFWwindowNull;
 

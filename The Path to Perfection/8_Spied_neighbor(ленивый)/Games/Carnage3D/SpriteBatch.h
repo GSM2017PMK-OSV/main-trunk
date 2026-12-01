@@ -10,7 +10,7 @@ class RenderView;
 class SpriteBatch final: public cxx::noncopyable
 {
 public:
-    // init/deinit internal resources of sprite batch
+    // init/deinit  resources of sprite batch
     bool Initialize();
     void Deinit();
 
@@ -33,10 +33,10 @@ private:
     // single batch of drawing sprites
     struct DrawSpriteBatch
     {
-        unsigned int mFirstVertex;
-        unsigned int mFirstIndex;
-        unsigned int mVertexCount;
-        unsigned int mIndexCount;
+        unsigned  mFirstVertex;
+        unsigned  mFirstIndex;
+        unsigned  mVertexCount;
+        unsigned  mIndexCount;
         GpuTextrue2D* mSpriteTextrue;
     };
     // all sprites stored as is until they needs to be flushed

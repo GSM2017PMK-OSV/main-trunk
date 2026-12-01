@@ -2,7 +2,7 @@ import numpy as np
 
 
 def find_ap(indices, length=3):
-    idx = sorted(set(int(i) for i in indices))
+    idx = sorted(set((i) for i in indices))
     s = set(idx)
     out = []
     if length < 2 or not idx:
@@ -21,7 +21,7 @@ def count_aps(indices, length=3):
 
 
 def density(indices, universe_size):
-    return len(set(int(i) for i in indices)) / universe_size
+    return len(set((i) for i in indices)) / universe_size
 
 
 def pseudorandomness_deviation(indicator, candidates=24):

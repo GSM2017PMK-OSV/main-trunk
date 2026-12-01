@@ -259,35 +259,35 @@ from postman.postman import Postman
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    printt("=" * 64)
-    printt("ПОЧТАЛЬОН")
-    printt("=" * 64)
+    ("=" * 64)
+    ("ПОЧТАЛЬОН")
+    ("=" * 64)
 
     p = Postman(repo_root=str(root))
     n = p.build_graph()
-    printt(f"[POSTMAN] Узлов в графе: {n}")
-    printt(p.describe())
+    (f"[POSTMAN] Узлов в графе: {n}")
+    (p.describe())
 
     # Доставка файла
-    printt("\\n[ДОСТАВКА]")
+    ("\\n[ДОСТАВКА]")
     try:
         r = p.send("README.md", "logs/README_copy.md")
-        printt(f"  README.md → logs/README_copy.md: {r}")
+        (f"  README.md → logs/README_copy.md: {r}")
     except Exception as e:
-        printt(f"  (ошибка: {e})")
+        (f"  (ошибка: {e})")
 
     # Письмо
     p.send_message("Письмо от императора Сергея для Василисы")
-    printt(f"  В сумке: {len(p.bag)}")
+    (f"  В сумке: {len(p.bag)}")
 
     # Маршрут
-    printt("\\n[МАРШРУТ]")
+    ("\\n[МАРШРУТ]")
     path = p.path_between("README.md", "examples/run_finist.py")
-    printt(f"  README.md → examples/run_finist.py:")
-    printt(f"  {' → 'join(path) if path else 'путь не найден'}")
+    (f"  README.md → examples/run_finist.py:")
+    (f"  {' → 'join(path) if path else 'путь не найден'}")
 
-    printt("\\n" + p.describe())
-    printt("\\n[POSTMAN] Нет границ. Нет преград. Всё доставлено")
+    ("\\n" + p.describe())
+    ("\\n[POSTMAN] Нет границ. Нет преград. Всё доставлено")
 
 
 if __name__ == "__main__":

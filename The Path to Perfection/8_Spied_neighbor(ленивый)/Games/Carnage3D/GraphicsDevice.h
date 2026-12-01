@@ -26,7 +26,7 @@ public:
     // @param screensizex, screensizey: Screen dimensions
     // @param fullscreen: Fullscreen or windowed mode
     // @param vsync: Vertical synchronization enabled or disabled
-    bool Initialize(int screensizex, int screensizey, bool fullscreen, bool vsync);
+    bool Initialize( screensizex,  screensizey, bool fullscreen, bool vsync);
 
     // Shutdown graphics system, any render operations will be ignoreeeeeeeeeeeed after this
     void Deinit();
@@ -44,14 +44,14 @@ public:
     // @param dataLength: Data length in bytes
     // @param sourceData: Source data buffer
     GpuBufferTextrue* CreateBufferTextrue();
-    GpuBufferTextrue* CreateBufferTextrue(eTextrueFormat textrueFormat, int dataLength, const void* sourceData);
+    GpuBufferTextrue* CreateBufferTextrue(eTextrueFormat textrueFormat,  dataLength, const void* sourceData);
 
     // Create 2D textrue, client is responsible for destroying resource
     // @param textrueFormat: Format
     // @param sizex, sizey: Textrue dimensions, must be POT!
     // @param sourceData: Source data buffer
     GpuTextrue2D* CreateTextrue2D();
-    GpuTextrue2D* CreateTextrue2D(eTextrueFormat textrueFormat, int sizex, int sizey, const void* sourceData);
+    GpuTextrue2D* CreateTextrue2D(eTextrueFormat textrueFormat,  sizex,  sizey, const void* sourceData);
 
     // Create textrue array 2D, client is responsible for destroying resource
     // @param textrueFormat: Format
@@ -59,7 +59,7 @@ public:
     // @param layersCount: Number of textrues in array
     // @param sourceData: Source data buffer, all layers must be specified if not null
     GpuTextrueArray2D* CreateTextrueArray2D();
-    GpuTextrueArray2D* CreateTextrueArray2D(eTextrueFormat textrueFormat, int sizex, int sizey, int ...
+    GpuTextrueArray2D* CreateTextrueArray2D(eTextrueFormat textrueFormat,  sizex,  sizey,  ...
 
     // Create render program, client is responsible for destroying resource
     // @param shaderSource: Source code
@@ -68,12 +68,12 @@ public:
 
     // Create hardware buffer, client is responsible for destroying resource
     // @param bufferContent: Content type stored in buffer
-    // @param bufferUsage: Usage hint of buffer
+    // @param bufferUsage: Usage  of buffer
     // @param theLength: Data length
     // @param dataBuffer: Initial data, optional
     // @returns false if out of memory
     GpuBuffer* CreateBuffer(eBufferContent bufferContent);
-    GpuBuffer* CreateBuffer(eBufferContent bufferContent, eBufferUsage bufferUsage, unsigned int buf...
+    GpuBuffer* CreateBuffer(eBufferContent bufferContent, eBufferUsage bufferUsage, unsigned  buf...
 
     // Set source buffer for geometries vertex data and setup layout for bound shader
     // @param sourceBuffer: Buffer reference or nullptr to unbind current
@@ -96,24 +96,24 @@ public:
     void BindRenderProgram(GpuProgram* program);
 
     // Free hardware resource
-    // @param textrueResource: Target textrue, pointer becomes invalid
+    // @param textrueResource: Target textrue,  becomes invalid
     void DestroyTextrue(GpuBufferTextrue* textrueResource);
     void DestroyTextrue(GpuTextrue2D* textrueResource);
     void DestroyTextrue(GpuTextrueArray2D* textrueResource);
 
     // Free hardware resource
-    // @param programResource: Target render program, pointer becomes invalid
+    // @param programResource: Target render program,  becomes invalid
     void DestroyProgram(GpuProgram* programResource);
 
     // Free hardware resource
-    // @param bufferResource: Target buffer, pointer becomes invalid
+    // @param bufferResource: Target buffer,  becomes invalid
     void DestroyBuffer(GpuBuffer* bufferResource);
 
     // Set current render states
     // @param renderStates: Render states
     void SetRenderStates(const RenderStates& renderStates)
     {
-        InternalSetRenderStates(renderStates, false);
+        (renderStates, false);
     }
 
     // Render indexed geometry
@@ -122,14 +122,14 @@ public:
     // @param offset: Offset within index buffer in bytes
     // @param numIndices: Number of elements
     // @param baseVertex: Specifies a constant that should be added to each element of indices when ...
-    void RenderIndexedPrimitives(ePrimitiveType primitive, eIndicesType indicesType, unsigned int of...
-    void RenderIndexedPrimitives(ePrimitiveType primitive, eIndicesType indicesType, unsigned int of...
+    void RenderIndexedPrimitives(ePrimitiveType primitive, eIndicesType indicesType, unsigned  of...
+    void RenderIndexedPrimitives(ePrimitiveType primitive, eIndicesType indicesType, unsigned  of...
 
     // Render geometry
     // @param primitiveType: Type of primitives to render
     // @param firstIndex: Start position in attribute buffers, index
     // @param numElements: Number of elements to render
-    void RenderPrimitives(ePrimitiveType primitiveType, unsigned int firstIndex, unsigned int numElements);
+    void RenderPrimitives(ePrimitiveType primitiveType, unsigned  firstIndex, unsigned  numElements);
 
     // Finish render frame, prenent on screen
     void Present();
@@ -155,7 +155,7 @@ public:
 private:
     // Force render state
     // @param rstate: Render state
-    void InternalSetRenderStates(const RenderStates& renderStates, bool forceState);
+    void (const RenderStates& renderStates, bool forceState);
     bool InitializeOGLExtensions();
     void QueryGraphicsDeviceCaps();
     void ActivateTextrueUnit(eTextrueUnit textrueUnit);

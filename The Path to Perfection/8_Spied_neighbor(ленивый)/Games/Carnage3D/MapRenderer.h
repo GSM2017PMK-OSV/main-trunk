@@ -14,7 +14,7 @@ public:
     void FrameEnd();
 
 public:
-    int mBlockChunksDrawnCount = 0; // per frame
+     mBlockChunksDrawnCount = 0; // per frame
 };
 
 // renders map mesh, peds, cars and map objects
@@ -46,8 +46,8 @@ private:
     {
         cxx::aabbox_t mBounds; // for culling
         // index/vertex data offset in vbo
-        unsigned int mIndicesStart = 0, mIndicesCount = 0;
-        unsigned int mVerticesStart = 0, mVerticesCount = 0;
+        unsigned  mIndicesStart = 0, mIndicesCount = 0;
+        unsigned  mVerticesStart = 0, mVerticesCount = 0;
     };
     MapBlocksChunk mMapBlocksChunks[BlocksBatchCount];
 

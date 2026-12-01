@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <assert.h>
 #include <string.h>
@@ -36,14 +36,14 @@
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-GLFWbool _glfwInitVulkan(int mode)
+GLFWbool _glfwInitVulkan( mode)
 {
     VkResult err;
     VkExtensionProperties* ep;
-    uint32_t i, count;
+     i, count;
 
     if (_glfw.vk.available)
         return GLFW_TRUE;
@@ -216,13 +216,13 @@ const char* _glfwGetVulkanResultString(VkResult result)
 //////                        GLFW public API                       //////
 //////////////////////////////////////////////////////////////////////////
 
-GLFWAPI int glfwVulkanSupported(void)
+GLFWAPI  glfwVulkanSupported(void)
 {
     _GLFW_REQUIRE_INIT_OR_RETURN(GLFW_FALSE);
     return _glfwInitVulkan(_GLFW_FIND_LOADER);
 }
 
-GLFWAPI const char** glfwGetRequiredInstanceExtensions(uint32_t* count)
+GLFWAPI const char** glfwGetRequiredInstanceExtensions(* count)
 {
     assert(count != NULL);
 
@@ -266,9 +266,9 @@ GLFWAPI GLFWvkproc glfwGetInstanceProcAddress(VkInstance instance,
     return proc;
 }
 
-GLFWAPI int glfwGetPhysicalDevicePresentationSupport(VkInstance instance,
+GLFWAPI  glfwGetPhysicalDevicePresentationSupport(VkInstance instance,
                                                      VkPhysicalDevice device,
-                                                     uint32_t queuefamily)
+                                                      queuefamily)
 {
     assert(instance != VK_NULL_HANDLE);
     assert(device != VK_NULL_HANDLE);

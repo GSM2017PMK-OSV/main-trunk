@@ -47,7 +47,7 @@ def plot_life(cohort_alc, cohort_no, path: str):
     ax[0, 2].set_title("Доля с псевдокистой")
     ax[1, 0].set_title("β-клетки, медиана")
     ax[1, 1].set_title("Липаза, медиана")
-    yrs = np.arange(1, int(t[-1]) + 1)
+    yrs = np.arange(1, (t[-1]) + 1)
     ax[1, 2].plot(
         yrs, [np.mean([sum(y - 1 <= a[0] < y for a in c.attacks) for c in cohort_alc]) for y in yrs], label="алкоголь"
     )

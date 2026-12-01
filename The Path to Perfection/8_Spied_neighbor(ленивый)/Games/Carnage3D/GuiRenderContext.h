@@ -9,7 +9,7 @@ public:
     Rect2D mScreenViewport;
 
 public:
-    // setup render context internal state and allocate resources
+    // setup render context  state and allocate resources
     // @param screenViewport: gui viewport area
     // returns false on error
     bool Initialize(const Rect2D& screenViewport);

@@ -38,7 +38,7 @@
 | `abstract` | `summary`, `tldr` | Teal, clipboard |
 | `info` | - | Blue, info |
 | `todo` | - | Blue, checkbox |
-| `tip` | `hint`, `important` | Cyan, flame |
+| `tip` | ``, `important` | Cyan, flame |
 | `success` | `check`, `done` | Green, checkmark |
 | `question` | `help`, `faq` | Yellow, question mark |
 | `warning` | `caution`, `attention` | Orange, warning |

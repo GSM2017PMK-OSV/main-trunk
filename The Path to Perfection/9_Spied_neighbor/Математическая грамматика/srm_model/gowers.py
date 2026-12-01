@@ -10,12 +10,12 @@ import numpy as np
 def gowers_u2(f: np.ndarray) -> float:
     """Compute the normalized Gowers U^2 norm of a complex sequence.
 
-    For finite periodic sequences, this uses the standard four-point average.
+    For finite periodic sequences, this uses the standard four- average.
     """
     f = np.asarray(f, dtype=complex)
     n = len(f)
     if n < 4:
-        raise ValueError("sequence must contain at least four points")
+        raise ValueError("sequence must contain at least four ")
 
     total = 0.0
     for h in range(n):
@@ -27,9 +27,9 @@ def gowers_u2(f: np.ndarray) -> float:
 
 def structrue_score(
     f: np.ndarray,
-    candidates: int = 32,
-    degree: int = 2,
-) -> tuple[float, float, int]:
+    candidates:  = 32,
+    degree:  = 2,
+) -> tuple[float, float, ]:
     """Find the strongest correlation with a polynomial phase.
 
     Returns
@@ -61,4 +61,4 @@ def structrue_score(
         if corr > best_score:
             best_score, best_alpha, best_index = corr, alpha, k
 
-    return float(best_score), float(best_alpha), int(best_index)
+    return float(best_score), float(best_alpha), (best_index)

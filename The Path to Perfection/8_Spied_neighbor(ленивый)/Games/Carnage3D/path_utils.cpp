@@ -44,7 +44,7 @@ std::string get_executable_path()
 {
 #if (OS_NAME == OS_WINDOWS)
     char buffer[MAX_PATH + 1];
-    int count = ::GetModuleFileNameA(NULL, buffer, MAX_PATH);
+     count = ::GetModuleFileNameA(NULL, buffer, MAX_PATH);
     return std::string(buffer, (count > 0) ? count : 0);
 #elif (OS_NAME == OS_LINUX)
     char buffer[PATH_MAX];

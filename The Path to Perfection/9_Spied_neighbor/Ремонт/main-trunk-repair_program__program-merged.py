@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from mpl_toolkits.mplot3d import Axes3D
-from scipy.integrate import odeint, solve_ivp
+from scipy. import , solve_ivp
 from scipy.optimize import minimize
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
@@ -165,7 +165,7 @@ class PhysicsModel:
         """
         # Параметры по умолчанию
         self.default_params = {
-            'critical_points': {
+            '': {
                 'quantum': [0.05, 0.19],
                 'classical': [1.0],
                 'cosmic': [7.0, 8.28, 9.11, 20.0, 30.0, 480.0]
@@ -190,7 +190,7 @@ class PhysicsModel:
             },
             'visualization': {
                 'color_map': 'viridis',
-                'critical_point_color': 'red',
+                '': 'red',
                 'line_width': 2,
                 'marker_size': 200
             }
@@ -204,16 +204,16 @@ class PhysicsModel:
             self.config = self.default_params
         
         # Инициализация параметров
-        self.critical_points = self.config.get('critical_points', self.default_params['critical_points'])
+        self. = self.config.get('', self.default_params[''])
         self.model_params = self.config.get('model_parameters', self.default_params['model_parameters'])
         self.ml_settings = self.config.get('ml_settings', self.default_params['ml_settings'])
         self.viz_settings = self.config.get('visualization', self.default_params['visualization'])
         
         # Вычисляемые параметры
-        self.all_critical_points = sorted(
-            self.critical_points['quantum'] +
-            self.critical_points['classical'] +
-            self.critical_points['cosmic']
+        self. = sorted(
+            self.['quantum'] +
+            self.['classical'] +
+            self.['cosmic']
         )
     
     def init_database(self) -> sqlite3.Connection:
@@ -227,7 +227,7 @@ class PhysicsModel:
         
         # Таблица для результатов моделирования
         conn.execute('''CREATE TABLE IF NOT EXISTS model_results
-                     (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                     (id  PRIMARY KEY AUTOINCREMENT,
                       timestamp DATETIME,
                       lambda_val REAL,
                       theta_val REAL,
@@ -238,7 +238,7 @@ class PhysicsModel:
         
         # Таблица для ML моделей
         conn.execute('''CREATE TABLE IF NOT EXISTS ml_models
-                     (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                     (id  PRIMARY KEY AUTOINCREMENT,
                       model_name TEXT,
                       model_type TEXT,
                       target_variable TEXT,
@@ -250,7 +250,7 @@ class PhysicsModel:
         
         # Таблица для экспериментальных данных
         conn.execute('''CREATE TABLE IF NOT EXISTS experimental_data
-                     (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                     (id  PRIMARY KEY AUTOINCREMENT,
                       source TEXT,
                       lambda_val REAL,
                       theta_val REAL,
@@ -272,7 +272,7 @@ class PhysicsModel:
         """
         columns = ', 'join(data.keys())
         placeholders = ', 'join(['?'] * len(data))
-        query = f"INSERT INTO {table} ({columns}) VALUES ({placeholders})"
+        query = f"INSERT  {table} ({columns}) VALUES ({placeholders})"
         
         self.db_conn.execute(query, tuple(data.values()))
         self.db_conn.commit()
@@ -355,26 +355,26 @@ class PhysicsModel:
         return np.array([dtheta_dt, dchi_dt])
     
     def simulate_dynamics(self, lambda_range: Tuple[float, float] = (0.1, 50),
-                         n_points: int = 100) -> Dict[str, np.ndarray]:
+                         :  = 100) -> Dict[str, np.ndarray]:
         """Симуляция динамики системы при изменении λ
         
         Args:
             lambda_range (Tuple[float, float], optional): Диапазон λ. Defaults to (0.1, 50).
-            n_points (int, optional): Количество точек. Defaults to 100.
+             (, optional): Количество точек. Defaults to 100.
             
         Returns:
             Dict[str, np.ndarray]: Результаты симуляции
         """
-        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], n_points)
+        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], )
         initial_conditions = [self.theta_function(lambda_vals[0]),
                              self.chi_function(lambda_vals[0])]
         
         # Решение системы дифференциальных уравнений
         solution = solve_ivp(
-            fun=lambda t, y: self.differential_equation(t, y, lambda_vals[int(t)]),
-            t_span=(0, n_points-1),
+            fun=lambda t, y: self.differential_equation(t, y, lambda_vals[(t)]),
+            t_span=(0, -1),
             y0=initial_conditions,
-            t_eval=np.arange(n_points),
+            t_eval=np.arange(),
             method='RK45'
         )
         
@@ -388,11 +388,11 @@ class PhysicsModel:
         
         return results
     
-    def generate_training_data(self, n_samples: int = None) -> pd.DataFrame:
+    def generate_training_data(self, n_samples:  = None) -> pd.DataFrame:
         """Генерация данных для обучения ML моделей
         
         Args:
-            n_samples (int, optional): Количество образцов. Defaults to None.
+            n_samples (, optional): Количество образцов. Defaults to None.
             
         Returns:
             pd.DataFrame: Сгенерированные данные
@@ -749,15 +749,15 @@ class PhysicsModel:
         }
     
     def visualize_2d_comparison(self, lambda_range: Tuple[float, float] = (0.1, 50),
-                               n_points: int = 500, show_ml: bool = True):
+                               :  = 500, show_ml: bool = True):
         """Сравнение теоретических и ML прогнозов в 2D
         
         Args:
             lambda_range (Tuple[float, float], optional): Диапазон λ. Defaults to (0.1, 50).
-            n_points (int, optional): Количество точек. Defaults to 500.
+             (, optional): Количество точек. Defaults to 500.
             show_ml (bool, optional): Показывать ML прогнозы. Defaults to True.
         """
-        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], n_points)
+        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], )
         theta_theory = self.theta_function(lambda_vals)
         chi_theory = self.chi_function(lambda_vals)
         
@@ -771,8 +771,8 @@ class PhysicsModel:
             theta_pred = np.array([self.predict(l, target='theta')['predicted'] for l in lambda_vals])
             plt.plot(lambda_vals, theta_pred, 'g--', linewidth=self.viz_settings['line_width'], label='ML прогноз')
         
-        for cp in self.all_critical_points:
-            plt.axvline(cp, color=self.viz_settings['critical_point_color'], linestyle='--')
+        for cp in self.:
+            plt.axvline(cp, color=self.viz_settings[''], linestyle='--')
             plt.text(cp, 350, f'λ={cp}', ha='center', bbox=dict(facecolor='white', alpha=0.8))
         
         plt.title('Сравнение теоретической и ML моделей (θ)')
@@ -790,8 +790,8 @@ class PhysicsModel:
             chi_pred = np.array([self.predict(l, target='chi')['predicted'] for l in lambda_vals])
             plt.plot(lambda_vals, chi_pred, 'g--', linewidth=self.viz_settings['line_width'], label='ML прогноз')
         
-        for cp in self.all_critical_points:
-            plt.axvline(cp, color=self.viz_settings['critical_point_color'], linestyle='--')
+        for cp in self.:
+            plt.axvline(cp, color=self.viz_settings[''], linestyle='--')
             plt.text(cp, max(chi_theory)*0.9, f'λ={cp}', ha='center', bbox=dict(facecolor='white', alpha=0.8))
         
         plt.title('Функция связи χ(λ)')
@@ -806,16 +806,16 @@ class PhysicsModel:
     
     def visualize_3d_surface(self, lambda_range: Tuple[float, float] = (0.1, 50),
                            theta_range: Tuple[float, float] = (0, 2*np.pi),
-                           n_points: int = 100):
+                           :  = 100):
         """3D визуализация поверхности модели
         
         Args:
             lambda_range (Tuple[float, float], optional): Диапазон λ. Defaults to (0.1, 50).
             theta_range (Tuple[float, float], optional): Диапазон углов. Defaults to (0, 2π).
-            n_points (int, optional): Количество точек. Defaults to 100.
+             (, optional): Количество точек. Defaults to 100.
         """
-        theta_angles = np.linspace(theta_range[0], theta_range[1], n_points)
-        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], n_points)
+        theta_angles = np.linspace(theta_range[0], theta_range[1], )
+        lambda_vals = np.linspace(lambda_range[0], lambda_range[1], )
         lambda_grid, theta_grid = np.meshgrid(lambda_vals, theta_angles)
         
         states = self.theta_function(lambda_grid)
@@ -840,7 +840,7 @@ class PhysicsModel:
             theta_c = np.linspace(0, 2*np.pi, 50)
             ax.plot(lc*np.cos(theta_c), lc*np.sin(theta_c),
                    np.ones(50)*self.theta_function(lc),
-                   self.viz_settings['critical_point_color'] + '--',
+                   self.viz_settings[''] + '--',
                    linewidth=self.viz_settings['line_width'])
         
         ax.set_title('3D Модель фундаментальных взаимодействий', pad=20)
@@ -854,14 +854,14 @@ class PhysicsModel:
         plt.show()
     
     def visualize_dynamic_evolution(self, lambda_range: Tuple[float, float] = (0.1, 50),
-                                  n_points: int = 100):
+                                  :  = 100):
         """Визуализация динамической эволюции системы
         
         Args:
             lambda_range (Tuple[float, float], optional): Диапазон λ. Defaults to (0.1, 50).
-            n_points (int, optional): Количество точек. Defaults to 100.
+             (, optional): Количество точек. Defaults to 100.
         """
-        results = self.simulate_dynamics(lambda_range, n_points)
+        results = self.simulate_dynamics(lambda_range, )
         
         plt.figure(figsize=(15, 6))
         
@@ -870,7 +870,7 @@ class PhysicsModel:
         plt.plot(results['lambda'], results['theta'], 'b-', label='Динамическая модель')
         plt.plot(results['lambda'], results['theta_eq'], 'r--', label='Теоретическое равновесие')
         
-        for cp in self.all_critical_points:
+        for cp in self.:
             if cp >= lambda_range[0] and cp <= lambda_range[1]:
                 plt.axvline(cp, color='g', linestyle=':')
         
@@ -885,7 +885,7 @@ class PhysicsModel:
         plt.plot(results['lambda'], results['chi'], 'b-', label='Динамическая модель')
         plt.plot(results['lambda'], results['chi_eq'], 'r--', label='Теоретическое равновесие')
         
-        for cp in self.all_critical_points:
+        for cp in self.:
             if cp >= lambda_range[0] and cp <= lambda_range[1]:
                 plt.axvline(cp, color='g', linestyle=':')
         
@@ -901,53 +901,53 @@ class PhysicsModel:
     
     def run_comprehensive_simulation(self):
         """Запуск комплексной симуляции модели"""
-        printttt("=== Комплексная симуляция физической модели ===")
+        ("=== Комплексная симуляция физической модели ===")
         
         # 1. Генерация данных
-        printttt("\n1. Генерация данных для обучения")
+        ("\n1. Генерация данных для обучения")
         data = self.generate_training_data()
         
         # 2. Обучение моделей
-        printttt("\n2. Обучение ML моделей")
-        printttt("  - Обучение модели для θ")
+        ("\n2. Обучение ML моделей")
+        ("  - Обучение модели для θ")
         self.train_ml_model(ModelType.RANDOM_FOREST, 'theta', data)
         self.train_ml_model(ModelType.NEURAL_NET, 'theta', data)
         
-        printttt("  - Обучение модели для χ")
+        ("  - Обучение модели для χ")
         self.train_ml_model(ModelType.GAUSSIAN_PROCESS, 'chi', data)
         self.train_ml_model(ModelType.GRADIENT_BOOSTING, 'chi', data)
         
         # 3. Динамическая симуляция
-        printttt("\n3. Запуск динамической симуляции")
+        ("\n3. Запуск динамической симуляции")
         self.simulate_dynamics()
         
         # 4. Примеры прогнозирования
-        printttt("\n4. Примеры прогнозирования:")
-        test_points = [0.5, 1.0, 8.28, 15.0, 30.0]
-        for l in test_points:
+        ("\n4. Примеры прогнозирования:")
+         = [0.5, 1.0, 8.28, 15.0, 30.0]
+        for l in :
             theta_pred = self.predict(l, target='theta')
             chi_pred = self.predict(l, target='chi')
-            printttt(f"  λ={l:.2f}: θ_pred={theta_pred['predicted']:.2f} (теор.={theta_pred['theoretical']:.2f}), "
+            (f"  λ={l:.2f}: θ_pred={theta_pred['predicted']:.2f} (теор.={theta_pred['theoretical']:.2f}), "
                   f"χ_pred={chi_pred['predicted']:.4f} (теор.={chi_pred['theoretical']:.4f})")
         
         # 5. Оптимизация параметров
-        printttt("\n5. Пример оптимизации параметров:")
+        ("\n5. Пример оптимизации параметров:")
         opt_result = self.optimize_parameters(
             target_lambda=10.0,
             target_theta=200.0,
             target_chi=0.7
         )
-        printttt(f"  Оптимизированные параметры: {opt_result['optimized_params']}")
-        printttt(f"  Конечная ошибка: {opt_result['final_error']:.4f}")
+        (f"  Оптимизированные параметры: {opt_result['optimized_params']}")
+        (f"  Конечная ошибка: {opt_result['final_error']:.4f}")
         
         # 6. Визуализация
-        printttt("\n6. Создание визуализаций")
+        ("\n6. Создание визуализаций")
         self.visualize_2d_comparison()
         self.visualize_3d_surface()
         self.visualize_dynamic_evolution()
         
-        printttt("\n=== Симуляция успешно завершена ===")
-        printttt("Результаты сохранены на рабочем столе и в базе данных")
+        ("\n=== Симуляция успешно завершена ===")
+        ("Результаты сохранены на рабочем столе и в базе данных")
 
 # Запуск комплексной модели
 if __name__ == "__main__":
@@ -1070,13 +1070,13 @@ class CrystalDefectModel:
         # Таблица с экспериментальными данными
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS experiments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             timestamp DATETIME,
             material TEXT,
             t FLOAT,
             f FLOAT,
             E FLOAT,
-            n INTEGER,
+            n ,
             d FLOAT,
             T FLOAT,
             Lambda FLOAT,
@@ -1089,8 +1089,8 @@ class CrystalDefectModel:
         # Таблица с прогнозами моделей
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS predictions (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            experiment_id ,
             model_type TEXT,
             prediction FLOAT,
             actual FLOAT,
@@ -1102,7 +1102,7 @@ class CrystalDefectModel:
         # Таблица с параметрами материалов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS materials (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             name TEXT UNIQUE,
             a FLOAT,
             c FLOAT,
@@ -1117,7 +1117,7 @@ class CrystalDefectModel:
         
         # Добавляем параметры графена по умолчанию
         cursor.execute('''
-        INSERT OR IGNORE INTO materials
+        INSERT OR IGNORE  materials
         (name, a, c, E0, Y, Kx, T0, crit_2D, crit_3D)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''', ('graphene', *self.default_params.values()))
@@ -1177,7 +1177,7 @@ class CrystalDefectModel:
         """Добавление нового материала в базу данных"""
         cursor = self.conn.cursor()
         cursor.execute('''
-        INSERT INTO materials (name, a, c, E0, Y, Kx, T0, crit_2D, crit_3D)
+        INSERT  materials (name, a, c, E0, Y, Kx, T0, crit_2D, crit_3D)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''', (name, a, c, E0, Y, Kx, T0, crit_2D, crit_3D))
         self.conn.commit()
@@ -1200,7 +1200,7 @@ class CrystalDefectModel:
         # Сохранение эксперимента в базу данных
         cursor = self.conn.cursor()
         cursor.execute('''
-        INSERT INTO experiments
+        INSERT  experiments
         (timestamp, material, t, f, E, n, d, T, Lambda, Lambda_crit, result)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''', (datetime.now(), material, t, f, E, n, d, T, Lambda, Lambda_crit, result))
@@ -1267,10 +1267,10 @@ class CrystalDefectModel:
         svm_pred = self.svm_model.predict(X_test_scaled)
         svm_error = mean_squared_error(y_test, svm_pred)
         
-        printttt(f"Обучение завершено. Ошибки моделей:")
-        printttt(f"Random Forest: {rf_error:.4f}")
-        printttt(f"Нейронная сеть: {nn_error:.4f}")
-        printttt(f"SVM: {svm_error:.4f}")
+        (f"Обучение завершено. Ошибки моделей:")
+        (f"Random Forest: {rf_error:.4f}")
+        (f"Нейронная сеть: {nn_error:.4f}")
+        (f"SVM: {svm_error:.4f}")
         
         self.models_trained = True
         
@@ -1294,7 +1294,7 @@ class CrystalDefectModel:
         t = np.random.uniform(*t_range, n_samples)
         f = np.random.uniform(*f_range, n_samples)
         E = np.random.uniform(*E_range, n_samples)
-        n = np.random.randint(*n_range, n_samples)
+        n = np.random.(*n_range, n_samples)
         d = np.random.uniform(*d_range, n_samples)
         T = np.random.uniform(*T_range, n_samples)
         Kx = np.random.uniform(*Kx_range, n_samples)
@@ -1367,10 +1367,10 @@ class CrystalDefectModel:
                 self.scaler = pickle.load(f)
             
             self.models_trained = True
-            printttt("Модели успешно загружены")
+            ("Модели успешно загружены")
             return True
         except Exception as e:
-            printttt(f"Ошибка при загрузке моделей: {e}")
+            (f"Ошибка при загрузке моделей: {e}")
             self.models_trained = False
             return False
     
@@ -1379,7 +1379,7 @@ class CrystalDefectModel:
         Прогнозирование разницы между Λ и Λ_crit с использованием ML моделей
         """
         if not self.models_trained:
-            printttt("Модели не обучены. Сначала выполните train_ml_models() или load_ml_models()")
+            ("Модели не обучены. Сначала выполните train_ml_models() или load_ml_models()")
             return None
         
         # Подготовка входных данных
@@ -1524,7 +1524,7 @@ class CrystalDefectModel:
             return scatter, defect_scatter
         
         # Создаем анимацию
-        ani = FuncAnimation(fig, update, frames=frames, interval=100, blit=False)
+        ani = FuncAnimation(fig, update, frames=frames, =100, blit=False)
         plt.close()
         
         return ani
@@ -1613,7 +1613,7 @@ class CrystalDefectModel:
                   'Lambda', 'Lambda_crit', 'result']
         df = pd.DataFrame(results, columns=columns)
         df.to_csv(filename, index=False)
-        printttt(f"Результаты экспортированы в {filename}")
+        (f"Результаты экспортированы в {filename}")
     
     def add_experimental_data(self, data):
         """
@@ -1624,7 +1624,7 @@ class CrystalDefectModel:
         
         for exp in data:
             cursor.execute('''
-            INSERT INTO experiments
+            INSERT  experiments
             (timestamp, material, t, f, E, n, d, T, Lambda, Lambda_crit, result, notes)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ''', (
@@ -1643,7 +1643,7 @@ class CrystalDefectModel:
             ))
         
         self.conn.commit()
-        printttt(f"Добавлено {len(data)} экспериментов в базу данных")
+        (f"Добавлено {len(data)} экспериментов в базу данных")
 
 # Пример использования
 if __name__ == "__main__":
@@ -1663,20 +1663,20 @@ if __name__ == "__main__":
             crit_2D=0.32,
             crit_3D=0.64
         )
-        printttt("Материал silicon успешно добавлен")
+        ("Материал silicon успешно добавлен")
     except Exception as e:
-        printttt(f"Ошибка при добавлении материала: {e}")
+        (f"Ошибка при добавлении материала: {e}")
     
     # Обучаем модели ML (можно пропустить, если модели уже обучены)
     # model.train_ml_models(n_samples=5000)
     
     # Пытаемся загрузить обученные модели
     if not model.load_ml_models():
-        printttt("Обучение моделей")
+        ("Обучение моделей")
         model.train_ml_models(n_samples=5000)
     
     # Пример симуляции
-    printttt("\nПример симуляции для графена:")
+    ("\nПример симуляции для графена:")
     result = model.simulate_defect_formation(
         t=1e-12,       # время воздействия (с)
         f=1e12,        # частота (Гц)
@@ -1688,12 +1688,12 @@ if __name__ == "__main__":
         dimension='2D'
     )
     
-    printttt("Результат симуляции:")
+    ("Результат симуляции:")
     for key, value in result.items():
-        printttt(f"{key}: {value}")
+        (f"{key}: {value}")
     
     # Прогнозирование с использованием ML
-    printttt("\nПрогнозирование с использованием Random Forest:")
+    ("\nПрогнозирование с использованием Random Forest:")
     prediction = model.predict_defect(
         t=1e-12,
         f=1e12,
@@ -1704,15 +1704,15 @@ if __name__ == "__main__":
         Kx=0.201,
         model_type='rf'
     )
-    printttt(f"Прогнозируемая разница Λ - Λ_crit: {prediction:.4f}")
+    (f"Прогнозируемая разница Λ - Λ_crit: {prediction:.4f}")
     
     # Визуализация решетки
-    printttt("\nВизуализация решетки графена")
+    ("\nВизуализация решетки графена")
     model.visualize_lattice(material='graphene', layers=2, size=5,
                            defect_pos=[6.15e-10, 3.55e-10, 0])
     
     # Построение графика зависимости
-    printttt("\nПостроение графика зависимости Λ от энергии")
+    ("\nПостроение графика зависимости Λ от энергии")
     model.plot_lambda_vs_params(param_name='E', param_range=(1e-20, 1e-18),
                               fixed_params={
                                   't': 1e-12,
@@ -1727,7 +1727,7 @@ if __name__ == "__main__":
     model.export_results_to_csv()
     
     # Пример анимации (раскомментируйте для просмотра)
-    # printttt("\nСоздание анимации образования дефекта")
+    # ("\nСоздание анимации образования дефекта")
     # ani = model.animate_defect_formation()
     # from IPython.display import HTML
     # HTML(ani.to_jshtml())
@@ -1767,11 +1767,11 @@ try:
 except ImportError:  # необязательная зависимость
     Adam = _MissingDependency('Adam', 'tensorflow')
 try:
-    from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
+    from tensorflow.keras.callbacks import EarlyStopping, 
 except ImportError:  # необязательная зависимость
     EarlyStopping = _MissingDependency('EarlyStopping', 'tensorflow')
-    ModelCheckpoint = _MissingDependency('ModelCheckpoint', 'tensorflow')
-from scipy.interpolate import griddata
+     = _MissingDependency('', 'tensorflow')
+from scipy. import griddata
 from scipy.optimize import minimize
 
 try:
@@ -1952,10 +1952,10 @@ class QuantumPhysicsMLModel:
         try:
             self.db_connection = sqlite3.connect(db_path)
             self._init_database_schema()
-            printttt(f"Успешное подключение к базе данных: {db_path}")
+            (f"Успешное подключение к базе данных: {db_path}")
             return True
         except Exception as e:
-            printttt(f"Ошибка подключения: {str(e)}")
+            (f"Ошибка подключения: {str(e)}")
             return False
     
     def _init_database_schema(self):
@@ -1965,7 +1965,7 @@ class QuantumPhysicsMLModel:
         # Таблица параметров
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS parameters (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             n REAL, m REAL, kappa REAL, gamma REAL,
             alpha REAL, h_bar REAL, c REAL,
             timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -1975,8 +1975,8 @@ class QuantumPhysicsMLModel:
         # Таблица результатов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS results (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            param_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            param_id ,
             omega REAL, force REAL, probability REAL,
             prediction_type TEXT,
             model_name TEXT,
@@ -1987,7 +1987,7 @@ class QuantumPhysicsMLModel:
         # Таблица ML моделей
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS ml_models (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             name TEXT UNIQUE,
             type TEXT,
             params TEXT,
@@ -2000,7 +2000,7 @@ class QuantumPhysicsMLModel:
         # Таблица визуализаций
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS visualizations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             viz_type TEXT,
             params TEXT,
             image_path TEXT,
@@ -2016,7 +2016,7 @@ class QuantumPhysicsMLModel:
             
             # Сохраняем параметры
             cursor.execute('''
-            INSERT INTO parameters (n, m, kappa, gamma, alpha, h_bar, c)
+            INSERT  parameters (n, m, kappa, gamma, alpha, h_bar, c)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             ''', (params.get('n', self.physical_params['n']),
                  params.get('m', self.physical_params['m']),
@@ -2043,7 +2043,7 @@ class QuantumPhysicsMLModel:
                 result_data['probability'] = result
             
             cursor.execute('''
-            INSERT INTO results (param_id, omega, force, probability, prediction_type)
+            INSERT  results (param_id, omega, force, probability, prediction_type)
             VALUES (?, ?, ?, ?, ?)
             ''', (param_id, result_data['omega'], result_data['force'],
                  result_data['probability'], calc_type))
@@ -2051,13 +2051,13 @@ class QuantumPhysicsMLModel:
             self.db_connection.commit()
             return True
         except Exception as e:
-            printttt(f"Ошибка сохранения в БД: {str(e)}")
+            (f"Ошибка сохранения в БД: {str(e)}")
             return False
     
     def save_ml_model_to_db(self, model_name):
         """Сохранение ML модели в базу данных"""
         if model_name not in self.ml_models:
-            printttt(f"Модель {model_name} не найдена")
+            (f"Модель {model_name} не найдена")
             return False
         
         model = self.ml_models[model_name]
@@ -2082,7 +2082,7 @@ class QuantumPhysicsMLModel:
             
             cursor = self.db_connection.cursor()
             cursor.execute('''
-            INSERT OR REPLACE INTO ml_models (name, type, params, metrics, model_blob, last_updated)
+            INSERT OR REPLACE  ml_models (name, type, params, metrics, model_blob, last_updated)
             VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
             ''', (model_name,
                  type(model).__name__,
@@ -2091,10 +2091,10 @@ class QuantumPhysicsMLModel:
                  model_blob))
             
             self.db_connection.commit()
-            printttt(f"Модель {model_name} сохранена в БД")
+            (f"Модель {model_name} сохранена в БД")
             return True
         except Exception as e:
-            printttt(f"Ошибка сохранения модели: {str(e)}")
+            (f"Ошибка сохранения модели: {str(e)}")
             return False
     
     def load_ml_model_from_db(self, model_name):
@@ -2107,19 +2107,19 @@ class QuantumPhysicsMLModel:
             
             result = cursor.fetchone()
             if not result:
-                printttt(f"Модель {model_name} не найдена в БД")
+                (f"Модель {model_name} не найдена в БД")
                 return None
             
             model = pickle.loads(result[0])
             self.ml_models[model_name] = model
-            printttt(f"Модель {model_name} загружена из БД")
+            (f"Модель {model_name} загружена из БД")
             return model
         except Exception as e:
-            printttt(f"Ошибка загрузки модели: {str(e)}")
+            (f"Ошибка загрузки модели: {str(e)}")
             return None
     
     # === Генерация данных ===
-    def generate_dataset(self, n_range=(1, 20), m_range=(1, 20), num_points=1000):
+    def generate_dataset(self, n_range=(1, 20), m_range=(1, 20), =1000):
         """
         Генерация расширенного набора данных для обучения
         
@@ -2127,8 +2127,8 @@ class QuantumPhysicsMLModel:
             pd.DataFrame: Датафрейм с сгенерированными данными
         """
         # Генерация параметров
-        n_vals = np.random.uniform(*n_range, num_points)
-        m_vals = np.random.uniform(*m_range, num_points)
+        n_vals = np.random.uniform(*n_range, )
+        m_vals = np.random.uniform(*m_range, )
         
         data = []
         for n, m in zip(n_vals, m_vals):
@@ -2152,19 +2152,19 @@ class QuantumPhysicsMLModel:
         df = pd.DataFrame(data)
         
         # Логирование
-        self._log_data_generation(n_range, m_range, num_points, len(df))
+        self._log_data_generation(n_range, m_range, , len(df))
         
         return df
     
-    def _log_data_generation(self, n_range, m_range, num_points, generated):
+    def _log_data_generation(self, n_range, m_range, , generated):
         """Логирование генерации данных"""
         log_entry = {
             'timestamp': datetime.now(),
             'type': 'data_generation',
             'n_range': n_range,
             'm_range': m_range,
-            'requested_points': num_points,
-            'generated_points': generated,
+            '': ,
+            '': generated,
             'featrues': ['n', 'm', 'omega', 'force', 'probability',
                         'omega_deriv', 'force_deriv', 'n_m_ratio',
                         'n_plus_m', 'log_omega', 'log_force']
@@ -2268,8 +2268,8 @@ class QuantumPhysicsMLModel:
                                scoring='r2', n_jobs=-1)
             grid.fit(X_train, y_train)
             
-            printttt(f"Лучшие параметры: {grid.best_params_}")
-            printttt(f"Лучший R2: {grid.best_score_:.4f}")
+            (f"Лучшие параметры: {grid.best_params_}")
+            (f"Лучший R2: {grid.best_score_:.4f}")
             
             return grid.best_estimator_
         else:
@@ -2301,8 +2301,8 @@ class QuantumPhysicsMLModel:
                               scoring='r2', n_jobs=-1)
             grid.fit(X_train, y_train)
             
-            printttt(f"Лучшие параметры: {grid.best_params_}")
-            printttt(f"Лучший R2: {grid.best_score_:.4f}")
+            (f"Лучшие параметры: {grid.best_params_}")
+            (f"Лучший R2: {grid.best_score_:.4f}")
             
             return grid.best_estimator_
         else:
@@ -2328,7 +2328,7 @@ class QuantumPhysicsMLModel:
         # Коллбэки
         callbacks = [
             EarlyStopping(monitor='val_loss', patience=10, restore_best_weights=True),
-            ModelCheckpoint(f'{model_name}.h5', save_best_only=True)
+            (f'{model_name}.h5', save_best_only=True)
         ]
         
         # Обучение
@@ -2365,8 +2365,8 @@ class QuantumPhysicsMLModel:
                               scoring='r2', n_jobs=-1)
             grid.fit(X_train, y_train)
             
-            printttt(f"Лучшие параметры: {grid.best_params_}")
-            printttt(f"Лучший R2: {grid.best_score_:.4f}")
+            (f"Лучшие параметры: {grid.best_params_}")
+            (f"Лучший R2: {grid.best_score_:.4f}")
             
             return grid.best_estimator_
         else:
@@ -2395,7 +2395,7 @@ class QuantumPhysicsMLModel:
             Прогнозируемое значение (и оценку достоверности, если requested)
         """
         if model_name not in self.ml_models:
-            printttt(f"Модель {model_name} не найдена")
+            (f"Модель {model_name} не найдена")
             return None
         
         model = self.ml_models[model_name]
@@ -2538,7 +2538,7 @@ class QuantumPhysicsMLModel:
         
         if result.success:
             optimized_n, optimized_m = result.x
-            printttt(f"Оптимизированные параметры: n = {optimized_n:.4f}, m = {optimized_m:.4f}")
+            (f"Оптимизированные параметры: n = {optimized_n:.4f}, m = {optimized_m:.4f}")
             
             # Расчет достигнутого значения
             if method == 'theory':
@@ -2547,7 +2547,7 @@ class QuantumPhysicsMLModel:
                 prediction = self.predict_physical(optimized_n, optimized_m, method='ml')
                 achieved = prediction.get(target_type, target_value)
             
-            printttt(f"Достигнутое значение {target_type}: {achieved:.4e}")
+            (f"Достигнутое значение {target_type}: {achieved:.4e}")
             
             # Логирование
             log_entry = {
@@ -2565,7 +2565,7 @@ class QuantumPhysicsMLModel:
             
             return optimized_n, optimized_m
         else:
-            printttt("Оптимизация не удалась")
+            ("Оптимизация не удалась")
             return None
     
     # === Визуализация ===
@@ -2618,7 +2618,7 @@ class QuantumPhysicsMLModel:
         # Сохранение
         if save_path:
             plt.savefig(save_path, dpi=300)
-            printttt(f"Визуализация сохранена в {save_path}")
+            (f"Визуализация сохранена в {save_path}")
         
         plt.show()
     
@@ -2631,7 +2631,7 @@ class QuantumPhysicsMLModel:
             law (str): Закон для визуализации ('omega', 'force', 'probability')
             n_range (tuple): Диапазон для n
             m_range (tuple): Диапазон для m
-            resolution (int): Разрешение сетки
+            resolution (): Разрешение сетки
             use_ml (bool): Использовать ML модели вместо теоретических расчетов
         """
         # Создание сетки
@@ -2690,7 +2690,7 @@ class QuantumPhysicsMLModel:
     def visualize_training_history(self, model_name):
         """Визуализация истории обучения модели"""
         if f'{model_name}_history' not in self.visualization_cache:
-            printttt(f"История обучения для модели {model_name} не найдена")
+            (f"История обучения для модели {model_name} не найдена")
             return
         
         history = self.visualization_cache[f'{model_name}_history']
@@ -2765,7 +2765,7 @@ class QuantumPhysicsMLModel:
             export_dir (str): Директория для экспорта (None - рабочий стол)
         """
         if not self.db_connection:
-            printttt("База данных не подключена")
+            ("База данных не подключена")
             return False
         
         try:
@@ -2787,10 +2787,10 @@ class QuantumPhysicsMLModel:
             
             # Сохраняем
             df.to_csv(filepath, index=False)
-            printttt(f"Данные успешно экспортированы в {filepath}")
+            (f"Данные успешно экспортированы в {filepath}")
             return True
         except Exception as e:
-            printttt(f"Ошибка экспорта: {str(e)}")
+            (f"Ошибка экспорта: {str(e)}")
             return False
     
     def import_data(self, filepath, clear_existing=False):
@@ -2802,7 +2802,7 @@ class QuantumPhysicsMLModel:
             clear_existing (bool): Очистить существующие данные
         """
         if not self.db_connection:
-            printttt("База данных не подключена")
+            ("База данных не подключена")
             return False
         
         try:
@@ -2811,7 +2811,7 @@ class QuantumPhysicsMLModel:
             # Проверка необходимых колонок
             required_cols = ['n', 'm', 'kappa', 'gamma', 'omega', 'force', 'probability']
             if not all(col in df.columns for col in required_cols):
-                printttt("Файл не содержит всех необходимых колонок")
+                ("Файл не содержит всех необходимых колонок")
                 return False
             
             # Очистка существующих данных
@@ -2827,7 +2827,7 @@ class QuantumPhysicsMLModel:
             for _, row in df.iterrows():
                 # Вставляем параметры
                 cursor.execute('''
-                INSERT INTO parameters (n, m, kappa, gamma, alpha, h_bar, c)
+                INSERT  parameters (n, m, kappa, gamma, alpha, h_bar, c)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 ''', (row['n'], row['m'], row['kappa'], row['gamma'],
                      row.get('alpha', self.physical_params['alpha']),
@@ -2838,26 +2838,26 @@ class QuantumPhysicsMLModel:
                 
                 # Вставляем результаты
                 cursor.execute('''
-                INSERT INTO results (param_id, omega, force, probability)
+                INSERT  results (param_id, omega, force, probability)
                 VALUES (?, ?, ?, ?)
                 ''', (param_id, row['omega'], row['force'], row['probability']))
             
             self.db_connection.commit()
-            printttt(f"Успешно импортировано {len(df)} записей")
+            (f"Успешно импортировано {len(df)} записей")
             return True
         except Exception as e:
-            printttt(f"Ошибка импорта: {str(e)}")
+            (f"Ошибка импорта: {str(e)}")
             return False
     
     def close(self):
         """Закрытие модели и освобождение ресурсов"""
         if self.db_connection:
             self.db_connection.close()
-            printttt("Соединение с базой данных закрыто")
+            ("Соединение с базой данных закрыто")
         
         # Очистка моделей
         self.ml_models.clear()
-        printttt("Модель завершила работу")
+        ("Модель завершила работу")
 
 # Пример использования
 if __name__ == "__main__":
@@ -2880,28 +2880,28 @@ if __name__ == "__main__":
     model.connect_database('advanced_quantum_ml.db')
     
     # Генерация и обучение
-    printttt("\nГенерация данных для обучения")
-    df = model.generate_dataset(num_points=5000)
+    ("\nГенерация данных для обучения")
+    df = model.generate_dataset(=5000)
     
-    printttt("\nОбучение моделей")
+    ("\nОбучение моделей")
     model.train_model(df, target='omega', model_type='random_forest', optimize=True)
     model.train_model(df, target='force', model_type='gradient_boosting')
     model.train_model(df, target='probability', model_type='neural_net')
     
     # Прогнозирование
-    printttt("\nПрогнозирование с различными методами:")
-    printttt("Теоретический расчет (n=7, m=11):")
-    printttt(model.predict_physical(7, 11, method='theory'))
+    ("\nПрогнозирование с различными методами:")
+    ("Теоретический расчет (n=7, m=11):")
+    (model.predict_physical(7, 11, method='theory'))
     
-    printttt("\nML прогноз (n=7, m=11):")
-    printttt(model.predict_physical(7, 11, method='ml'))
+    ("\nML прогноз (n=7, m=11):")
+    (model.predict_physical(7, 11, method='ml'))
     
     # Оптимизация
-    printttt("\nОптимизация параметров для omega=1e-50:")
+    ("\nОптимизация параметров для omega=1e-50:")
     optimized_n, optimized_m = model.optimize_parameters(1e-50, 'omega')
     
     # Визуализация
-    printttt("\nВизуализация результатов")
+    ("\nВизуализация результатов")
     model.visualize_quantum_anomalies()
     model.visualize_physical_laws(law='omega', use_ml=False)
     model.visualize_physical_laws(law='omega', use_ml=True)
@@ -2932,13 +2932,13 @@ except ImportError:  # необязательная зависимость
     jsonify = _MissingDependency('jsonify', 'flask')
     request = _MissingDependency('request', 'flask')
 try:
-    import tkinter as tk
+    import  as tk
 except ImportError:  # необязательная зависимость
-    tk = _MissingDependency('tk', 'tkinter')
+    tk = _MissingDependency('tk', '')
 try:
-    from tkinter import ttk
+    from  import ttk
 except ImportError:  # необязательная зависимость
-    ttk = _MissingDependency('ttk', 'tkinter')
+    ttk = _MissingDependency('ttk', '')
 import json
 import os
 
@@ -2964,7 +2964,7 @@ class IceCrystalModel:
         cursor = self.db_conn.cursor()
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS simulations (
-                id INTEGER PRIMARY KEY,
+                id  PRIMARY KEY,
                 params TEXT,
                 results TEXT,
                 timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -3008,7 +3008,7 @@ class IceCrystalModel:
         # Save to database
         cursor = self.db_conn.cursor()
         cursor.execute('''
-            INSERT INTO simulations (params, results)
+            INSERT  simulations (params, results)
             VALUES (?, ?)
         ''', (json.dumps(params), json.dumps({
             'x_rot': x_rot.tolist(),
@@ -3161,7 +3161,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from mpl_toolkits.mplot3d import Axes3D
-from scipy.integrate import odeint
+from scipy. import 
 from scipy.optimize import differential_evolution
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
@@ -3436,7 +3436,7 @@ class HybridDissociationModel:
         self.quantum_model = QuantumDissociationModel()
         self.classical_model = ClassicalDissociationModel()
     
-    def integrate_models(self, params: Dict) -> Dict:
+    def (self, params: Dict) -> Dict:
         """Интеграция двух моделей"""
         pass
 
@@ -3508,7 +3508,7 @@ class MLModelManager:
         self.is_trained = True
         return results
     
-    def _build_neural_network(self, input_dim: int) -> keras.Model:
+    def _build_neural_network(self, input_dim: ) -> keras.Model:
         """Создание архитектуры нейронной сети"""
         model = keras.Sequential([
             layers.Dense(64, activation='relu', input_shape=(input_dim,)),
@@ -3629,7 +3629,7 @@ class MolecularDissociationSystem:
         # Таблица с результатами расчетов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS calculations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             timestamp DATETIME,
             parameters TEXT,
             results TEXT,
@@ -3642,7 +3642,7 @@ class MolecularDissociationSystem:
         # Таблица с экспериментальными данными
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS experimental_data (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             molecule TEXT,
             conditions TEXT,
             parameters TEXT,
@@ -3655,13 +3655,13 @@ class MolecularDissociationSystem:
         # Таблица с ML моделями
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS ml_models (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             model_name TEXT,
             model_type TEXT,
             parameters TEXT,
             metrics TEXT,
             timestamp DATETIME,
-            is_active INTEGER
+            is_active 
         )
         ''')
         
@@ -3818,7 +3818,7 @@ class MolecularDissociationSystem:
         cursor = self.db_connection.cursor()
         
         cursor.execute('''
-        INSERT INTO calculations
+        INSERT  calculations
         (timestamp, parameters, results, model_type, computation_time, notes)
         VALUES (?, ?, ?, ?, ?, ?)
         ''', (
@@ -3836,7 +3836,7 @@ class MolecularDissociationSystem:
         """Генерация ключа для кэша"""
         return str(sorted(params.items()))
     
-    def train_ml_models(self, n_samples: int = 5000) -> Dict:
+    def train_ml_models(self, n_samples:  = 5000) -> Dict:
         """Обучение ML моделей на синтетических данных"""
         # Генерация данных
         df = self._generate_training_data(n_samples)
@@ -3872,7 +3872,7 @@ class MolecularDissociationSystem:
         
         return results
     
-    def _generate_training_data(self, n_samples: int) -> pd.DataFrame:
+    def _generate_training_data(self, n_samples: ) -> pd.DataFrame:
         """Генерация данных для обучения"""
         data = []
         
@@ -3907,7 +3907,7 @@ class MolecularDissociationSystem:
         
         return pd.DataFrame(data)
     
-    def run_web_server(self, host: str = '0.0.0.0', port: int = 8050) -> None:
+    def run_web_server(self, host: str = '0.0.0.0', port:  = 8050) -> None:
         """Запуск веб-сервера"""
         logger.info(f"Starting web server at http://{host}:{port}")
         self.app.run_server(host=host, port=port)
@@ -3940,7 +3940,7 @@ class MolecularDissociationSystem:
             random_state=42
         )
         
-        optimizer.maximize(init_points=5, n_iter=20)
+        optimizer.maximize(=5, n_iter=20)
         
         return optimizer.max
     
@@ -3994,27 +3994,27 @@ if __name__ == "__main__":
     system = MolecularDissociationSystem()
     
     # Обучение ML моделей
-    printttt("Training ML models")
+    ("Training ML models")
     ml_results = system.train_ml_models()
-    printttt("ML training results:")
+    ("ML training results:")
     for model_name, metrics in ml_results.items():
-        printttt(f"{model_name}: MSE={metrics['mse']:.4f}, R2={metrics['r2']:.4f}")
+        (f"{model_name}: MSE={metrics['mse']:.4f}, R2={metrics['r2']:.4f}")
     
     # Пример расчета
-    printttt("\nCalculating dissociation for default parameters:")
+    ("\nCalculating dissociation for default parameters:")
     result = system.calculate_dissociation(system.default_params)
-    printttt(f"Critical energy: {result['E_c']:.2f} eV")
-    printttt(f"Max dissociation cross-section: {result['sigma_max']:.4f}")
+    (f"Critical energy: {result['E_c']:.2f} eV")
+    (f"Max dissociation cross-section: {result['sigma_max']:.4f}")
     
     # Оптимизация параметров
-    printttt("\nOptimizing parameters for stability")
+    ("\nOptimizing parameters for stability")
     optimal_params = system.optimize_parameters(target='stability')
-    printttt("Optimal parameters found:")
+    ("Optimal parameters found:")
     for param, value in optimal_params['params'].items():
-        printttt(f"{param}: {value:.4f}")
+        (f"{param}: {value:.4f}")
     
     # Запуск веб-интерфейса
-    printttt("\nStarting web interface")
+    ("\nStarting web ")
     system.run_web_server()
 
 import matplotlib.pyplot as plt
@@ -4024,13 +4024,13 @@ from matplotlib import cm
 from mpl_toolkits.mplot3d import Axes3D
 
 try:
-    import tkinter as tk
+    import  as tk
 except ImportError:  # необязательная зависимость
-    tk = _MissingDependency('tk', 'tkinter')
+    tk = _MissingDependency('tk', '')
 try:
-    from tkinter import messagebox
+    from  import messagebox
 except ImportError:  # необязательная зависимость
-    messagebox = _MissingDependency('messagebox', 'tkinter')
+    messagebox = _MissingDependency('messagebox', '')
 import time
 
 from scipy import ndimage
@@ -4199,7 +4199,7 @@ def main():
         model = AdvancedProteinModel()
         model.resolution = 60  # Повышение точности
         
-        printttt("Анализ белковой динамики")
+        ("Анализ белковой динамики")
         time.sleep(1)
         
         # Запуск комплексной визуализации
@@ -4292,7 +4292,7 @@ class NichromeSpiralModel:
         cursor = self.db_conn.cursor()
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS experiments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             timestamp TEXT,
             parameters TEXT,
             results TEXT,
@@ -4301,13 +4301,13 @@ class NichromeSpiralModel:
         
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS material_properties (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             material_name TEXT,
             alpha REAL,
             E REAL,
             sigma_yield REAL,
             sigma_uts REAL,
-            melting_point REAL,
+             REAL,
             density REAL,
             specific_heat REAL,
             thermal_conductivity REAL
@@ -4321,16 +4321,16 @@ class NichromeSpiralModel:
         
         self.db_conn.commit()
     
-    def add_material(self, name, alpha, E, sigma_yield, sigma_uts, melting_point,
+    def add_material(self, name, alpha, E, sigma_yield, sigma_uts, ,
                     density, specific_heat, thermal_conductivity):
         """Добавление нового материала в базу данных"""
         cursor = self.db_conn.cursor()
         cursor.execute('''
-        INSERT INTO material_properties (
-            material_name, alpha, E, sigma_yield, sigma_uts, melting_point,
+        INSERT  material_properties (
+            material_name, alpha, E, sigma_yield, sigma_uts, ,
             density, specific_heat, thermal_conductivity
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)''',
-        (name, alpha, E, sigma_yield, sigma_uts, melting_point,
+        (name, alpha, E, sigma_yield, sigma_uts, ,
          density, specific_heat, thermal_conductivity))
         self.db_conn.commit()
     
@@ -4338,7 +4338,7 @@ class NichromeSpiralModel:
         """Получение свойств материала из базы данных"""
         cursor = self.db_conn.cursor()
         cursor.execute('''
-        SELECT alpha, E, sigma_yield, sigma_uts, melting_point,
+        SELECT alpha, E, sigma_yield, sigma_uts, ,
                density, specific_heat, thermal_conductivity
         FROM material_properties WHERE material_name = ?''', (material_name,))
         result = cursor.fetchone()
@@ -4349,7 +4349,7 @@ class NichromeSpiralModel:
                 'E': result[1],
                 'sigma_yield': result[2],
                 'sigma_uts': result[3],
-                'melting_point': result[4],
+                '': result[4],
                 'density': result[5],
                 'specific_heat': result[6],
                 'thermal_conductivity': result[7]
@@ -4389,7 +4389,7 @@ class NichromeSpiralModel:
             self.temp_model.fit(X_train, y_train)
             temp_pred = self.temp_model.predict(X_test)
             temp_rmse = np.sqrt(mean_squared_error(y_test, temp_pred))
-            printtt(f"Temperatrue model RMSE: {temp_rmse:.2f}°C")
+            (f"Temperatrue model RMSE: {temp_rmse:.2f}°C")
             
             # Подготовка данных для модели углов (временные ряды)
             angle_data = data.groupby('experiment_id').apply(self.prepare_angle_data)
@@ -4402,11 +4402,11 @@ class NichromeSpiralModel:
                 epochs=50, batch_size=16,
                 validation_split=0.2, verbose=0)
             
-            printttt("ML models trained successfully")
+            ("ML models trained successfully")
             self.models_trained = True
             
         except Exception as e:
-            printttt(f"Error training ML models: {e}")
+            (f"Error training ML models: {e}")
     
     def prepare_angle_data(self, group):
         """Подготовка данных для модели углов (временные ряды)"""
@@ -4472,9 +4472,9 @@ class NichromeSpiralModel:
         temp = self.calculate_temperatrue(self.config['N']*self.config['P']/2, t)
         
         material = self.get_material_properties(self.config['material'])
-        sigma_uts = material['sigma_uts'] * (1 - temp/material['melting_point'])
+        sigma_uts = material['sigma_uts'] * (1 - temp/material[''])
         
-        if temp > 0.8 * material['melting_point']:
+        if temp > 0.8 * material['']:
             return 1.0  # 100% вероятность разрушения
         
         return min(1.0, max(0.0, stress / sigma_uts))
@@ -4485,7 +4485,7 @@ class NichromeSpiralModel:
         timestamp = datetime.now().isoformat()
         
         cursor.execute('''
-        INSERT INTO experiments (
+        INSERT  experiments (
             timestamp, parameters, results, ml_predictions
         ) VALUES (?, ?, ?, ?)''',
         (
@@ -4513,7 +4513,7 @@ class NichromeSpiralModel:
         fig.patch.set_facecolor(self.COLORS['background'])
         
         # Временные точки
-        time_points = np.linspace(0, self.config['total_time'], 100)
+         = np.linspace(0, self.config['total_time'], 100)
         
         # Инициализация графиков
     def run_3d_simulation(self, save_to_db=True):
@@ -4540,7 +4540,7 @@ class NichromeSpiralModel:
         cbar.set_label('Температура (°C)', fontsize=10)
         
         # Временные точки
-        time_points = np.linspace(0, self.config['total_time'], 100)
+         = np.linspace(0, self.config['total_time'], 100)
         
         # Инициализация
     def __del__(self):
@@ -4572,13 +4572,13 @@ if __name__ == "__main__":
     try:
         model.train_ml_models('experimental_data.csv')
     except:
-        printttt("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель")
+        ("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель")
     
     # Запуск симуляции
-    printttt("Запуск 2D симуляции")
+    ("Запуск 2D симуляции")
     model.run_2d_simulation()
     
-    printttt("\nЗапуск 3D симуляции")
+    ("\nЗапуск 3D симуляции")
     model.run_3d_simulation()
 
 try:
@@ -4602,8 +4602,8 @@ def get_experiments():
     conn = get_db_connection()
     cursor = conn.cursor()
     
-    limit = request.args.get('limit', default=10, type=int)
-    offset = request.args.get('offset', default=0, type=int)
+    limit = request.args.get('limit', default=10, type=)
+    offset = request.args.get('offset', default=0, type=)
     
     cursor.execute('''
     SELECT id, timestamp, parameters, results, ml_predictions
@@ -4614,7 +4614,7 @@ def get_experiments():
     
     return jsonify([dict(exp) for exp in experiments])
 
-@app.route('/api/experiments/<int:exp_id>', methods=['GET'])
+@app.route('/api/experiments/<:exp_id>', methods=['GET'])
 def get_experiment(exp_id):
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -4736,20 +4736,20 @@ class ExperimentManager:
             # Таблица экспериментов
             cursor.execute('''
             CREATE TABLE IF NOT EXISTS experiments (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id  PRIMARY KEY AUTOINCREMENT,
                 name TEXT,
                 description TEXT,
                 timestamp TEXT,
                 parameters TEXT,
                 results TEXT,
                 status TEXT,
-                user_id INTEGER
+                user_id 
             )''')
             
             # Таблица пользователей
             cursor.execute('''
             CREATE TABLE IF NOT EXISTS users (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id  PRIMARY KEY AUTOINCREMENT,
                 username TEXT UNIQUE,
                 email TEXT,
                 role TEXT
@@ -4758,13 +4758,13 @@ class ExperimentManager:
             conn.commit()
     
     def create_experiment(self, name: str, parameters: Dict,
-                         description: str = "", user_id: int = None) -> int:
+                         description: str = "", user_id:  = None) -> :
         """Создание новой записи эксперимента"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
             
             cursor.execute('''
-            INSERT INTO experiments (
+            INSERT  experiments (
                 name, description, timestamp, parameters, status, user_id
             ) VALUES (?, ?, ?, ?, ?, ?)''',
             (name, description, datetime.now().isoformat(),
@@ -4773,7 +4773,7 @@ class ExperimentManager:
             conn.commit()
             return cursor.lastrowid
     
-    def update_experiment_results(self, experiment_id: int, results: Dict):
+    def update_experiment_results(self, experiment_id: , results: Dict):
         """Обновление результатов эксперимента"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -4786,7 +4786,7 @@ class ExperimentManager:
             
             conn.commit()
     
-    def get_experiment(self, experiment_id: int) -> Optional[Dict]:
+    def get_experiment(self, experiment_id: ) -> Optional[Dict]:
         """Получение данных эксперимента"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -4808,7 +4808,7 @@ class ExperimentManager:
                 }
             return None
     
-    def list_experiments(self, limit: int = 10, offset: int = 0) -> List[Dict]:
+    def list_experiments(self, limit:  = 10, offset:  = 0) -> List[Dict]:
         """Список экспериментов"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -4826,22 +4826,22 @@ class ExperimentManager:
                 'status': row[3]
             } for row in cursor.fetchall()]
     
-    def create_user(self, username: str, email: str, role: str = 'user') -> int:
+    def create_user(self, username: str, email: str, role: str = 'user') -> :
         """Создание нового пользователя"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
             
             try:
                 cursor.execute('''
-                INSERT INTO users (username, email, role)
+                INSERT  users (username, email, role)
                 VALUES (?, ?, ?)''', (username, email, role))
                 
                 conn.commit()
                 return cursor.lastrowid
-            except sqlite3.IntegrityError:
+            except sqlite3.:
                 raise ValueError("Username already exists")
     
-    def get_user(self, user_id: int) -> Optional[Dict]:
+    def get_user(self, user_id: ) -> Optional[Dict]:
         """Получение данных пользователя"""
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -4874,7 +4874,7 @@ class MaterialProperties:
     E: float              # Модуль Юнга (Па)
     sigma_yield: float    # Предел текучести (Па)
     sigma_uts: float      # Предел прочности (Па)
-    melting_point: float  # Температура плавления (K)
+    : float  # Температура плавления (K)
     density: float        # Плотность (кг/м³)
     specific_heat: float  # Удельная теплоемкость (Дж/(кг·K))
     thermal_conductivity: float  # Теплопроводность (Вт/(м·K))
@@ -4889,7 +4889,7 @@ class PhysicsEngine:
                 E=220e9,
                 sigma_yield=0.2e9,
                 sigma_uts=1.1e9,
-                melting_point=1673,
+                =1673,
                 density=8400,
                 specific_heat=450,
                 thermal_conductivity=11.3
@@ -4900,7 +4900,7 @@ class PhysicsEngine:
                 E=140e9,
                 sigma_yield=0.28e9,
                 sigma_uts=0.48e9,
-                melting_point=1700,
+                =1700,
                 density=8100,
                 specific_heat=515,
                 thermal_conductivity=10.1
@@ -4924,7 +4924,7 @@ class PhysicsEngine:
         for pos in positions:
             distance = abs(pos - center_pos)
             temp = 20 + 1130 * np.exp(-distance/5) * (1 - np.exp(-heating_time*2))
-            temperatrues.append(min(temp, mat.melting_point - 273))
+            temperatrues.append(min(temp, mat. - 273))
         
         return temperatrues
     
@@ -4945,10 +4945,10 @@ class PhysicsEngine:
         if not mat:
             raise ValueError(f"Unknown material: {material}")
         
-        if temperatrue > 0.8 * mat.melting_point:
+        if temperatrue > 0.8 * mat.:
             return 1.0
         
-        sigma_uts_at_temp = mat.sigma_uts * (1 - temperatrue/mat.melting_point)
+        sigma_uts_at_temp = mat.sigma_uts * (1 - temperatrue/mat.)
         return min(1.0, max(0.0, stress / sigma_uts_at_temp))
     
     def calculate_deformation_angles(self,
@@ -5026,9 +5026,9 @@ try:
 except ImportError:  # необязательная зависимость
     ExperimentManager = _MissingDependency('ExperimentManager', 'experiment_manager')
 try:
-    from cad_integration import CADExporter
+    from  import CADExporter
 except ImportError:  # необязательная зависимость
-    CADExporter = _MissingDependency('CADExporter', 'cad_integration')
+    CADExporter = _MissingDependency('CADExporter', '')
 
 def main():
     parser = argparse.ArgumentParser(description='Nichrome Spiral Heating Simulation')
@@ -5062,9 +5062,9 @@ def main():
 
     # Обучение моделей ML при необходимости
     if args.train:
-        printttt("Training ML models")
+        ("Training ML models")
         model.train_ml_models('experimental_data.csv')
-        printttt("Training completed")
+        ("Training completed")
 
     # Создание записи эксперимента
     exp_id = exp_manager.create_experiment(
@@ -5072,7 +5072,7 @@ def main():
         parameters=config,
         description="Automatic simulation run"
     )
-    printttt(f"Experiment created with ID: {exp_id}")
+    (f"Experiment created with ID: {exp_id}")
 
     # Запуск симуляции
     try:
@@ -5083,7 +5083,7 @@ def main():
 
         # Сохранение результатов
         exp_manager.update_experiment_results(exp_id, results)
-        printttt("Experiment results saved")
+        ("Experiment results saved")
 
         # Экспорт при необходимости
         if args.export:
@@ -5093,10 +5093,10 @@ def main():
             elif args.export.lower() == 'stl':
                 filename = f"experiment_{exp_id}.stl"
                 CADExporter.export_to_stl(config, results, filename)
-            printttt(f"Model exported to {filename}")
+            (f"Model exported to {filename}")
 
     except Exception as e:
-        printttt(f"Error during simulation: {e}")
+        (f"Error during simulation: {e}")
         exp_manager.update_experiment_status(exp_id, 'failed')
 
 # ===== стартовый блок утрачен автоочисткой =====
@@ -5243,10 +5243,10 @@ class AdvancedQuantumTopologicalModel:
                 'fine_structrue': 7.2973525664e-3
             })
             
-            printttt("Конфигурация успешно загружена")
+            ("Конфигурация успешно загружена")
             
         except Exception as e:
-            printttt(f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию")
+            (f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию")
             self.set_default_config()
     
     def set_default_config(self):
@@ -5300,9 +5300,9 @@ class AdvancedQuantumTopologicalModel:
                 self.db_connections['sqlite'] = sqlite3.connect(
                     self.db_config['sqlite']['path'])
                 self._init_sqlite_schema()
-                printttt("SQLite подключен успешно")
+                ("SQLite подключен успешно")
             except Exception as e:
-                printttt(f"Ошибка подключения к SQLite: {e}")
+                (f"Ошибка подключения к SQLite: {e}")
         
         # PostgreSQL
         if self.db_config.get('postgresql'):
@@ -5310,9 +5310,9 @@ class AdvancedQuantumTopologicalModel:
                 self.db_connections['postgresql'] = psycopg2.connect(
                     **self.db_config['postgresql'])
                 self._init_postgresql_schema()
-                printttt("PostgreSQL подключен успешно")
+                ("PostgreSQL подключен успешно")
             except Exception as e:
-                printttt(f"Ошибка подключения к PostgreSQL: {e}")
+                (f"Ошибка подключения к PostgreSQL: {e}")
         
         # MySQL
         if self.db_config.get('mysql'):
@@ -5320,9 +5320,9 @@ class AdvancedQuantumTopologicalModel:
                 self.db_connections['mysql'] = mysql.connector.connect(
                     **self.db_config['mysql'])
                 self._init_mysql_schema()
-                printttt("MySQL подключен успешно")
+                ("MySQL подключен успешно")
             except Exception as e:
-                printttt(f"Ошибка подключения к MySQL: {e}")
+                (f"Ошибка подключения к MySQL: {e}")
         
         # MongoDB
         if self.db_config.get('mongodb'):
@@ -5330,9 +5330,9 @@ class AdvancedQuantumTopologicalModel:
                 self.db_connections['mongodb'] = MongoClient(
                     **self.db_config['mongodb'])
                 self._init_mongodb_schema()
-                printttt("MongoDB подключен успешно")
+                ("MongoDB подключен успешно")
             except Exception as e:
-                printttt(f"Ошибка подключения к MongoDB: {e}")
+                (f"Ошибка подключения к MongoDB: {e}")
     
     def _init_sqlite_schema(self):
         """Инициализация схемы SQLite"""
@@ -5342,7 +5342,7 @@ class AdvancedQuantumTopologicalModel:
         # Таблица экспериментов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS experiments (
-            experiment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            experiment_id  PRIMARY KEY AUTOINCREMENT,
             name TEXT,
             description TEXT,
             start_time DATETIME,
@@ -5355,8 +5355,8 @@ class AdvancedQuantumTopologicalModel:
         # Таблица параметров модели
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS model_parameters (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            experiment_id ,
             theta REAL,
             min_r REAL,
             max_r REAL,
@@ -5374,16 +5374,16 @@ class AdvancedQuantumTopologicalModel:
         # Таблица результатов расчетов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS calculation_results (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
-            param_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            experiment_id ,
+            param_id ,
             distance REAL,
             angle REAL,
             temperatrue REAL,
             pressure REAL,
             magnetic_field REAL,
             energy REAL,
-            phase INTEGER,
+            phase ,
             timestamp DATETIME,
             FOREIGN KEY(experiment_id) REFERENCES experiments(experiment_id),
             FOREIGN KEY(param_id) REFERENCES model_parameters(id)
@@ -5393,8 +5393,8 @@ class AdvancedQuantumTopologicalModel:
         # Таблица моделей ML
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS ml_models (
-            model_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
+            model_id  PRIMARY KEY AUTOINCREMENT,
+            experiment_id ,
             model_type TEXT,
             model_params TEXT,
             metrics TEXT,
@@ -5408,9 +5408,9 @@ class AdvancedQuantumTopologicalModel:
         # Таблица прогнозов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS predictions (
-            prediction_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
-            model_id INTEGER,
+            prediction_id  PRIMARY KEY AUTOINCREMENT,
+            experiment_id ,
+            model_id ,
             input_params TEXT,
             prediction REAL,
             actual_value REAL,
@@ -5449,7 +5449,7 @@ class AdvancedQuantumTopologicalModel:
             db.ml_models.create_index([('experiment_id', 1)])
             db.predictions.create_index([('experiment_id', 1)])
     
-    def start_experiment(self, name: str, description: str = "") -> int:
+    def start_experiment(self, name: str, description: str = "") -> :
         """Начало нового эксперимента"""
         params = {
             'name': name,
@@ -5464,7 +5464,7 @@ class AdvancedQuantumTopologicalModel:
             conn = self.db_connections['sqlite']
             cursor = conn.cursor()
             cursor.execute('''
-            INSERT INTO experiments
+            INSERT  experiments
             (name, description, start_time, status, parameters)
             VALUES (?, ?, ?, ?, ?)
             ''', (params['name'], params['description'],
@@ -5480,13 +5480,13 @@ class AdvancedQuantumTopologicalModel:
             if self.current_experiment_id is None:
                 self.current_experiment_id = result.inserted_id
         
-        printttt(f"Эксперимент '{name}' начат. ID: {self.current_experiment_id}")
+        (f"Эксперимент '{name}' начат. ID: {self.current_experiment_id}")
         return self.current_experiment_id
     
     def end_experiment(self, status: str = "completed"):
         """Завершение текущего эксперимента"""
         if self.current_experiment_id is None:
-            printttt("Нет активного эксперимента")
+            ("Нет активного эксперимента")
             return
         
         end_time = datetime.now()
@@ -5510,7 +5510,7 @@ class AdvancedQuantumTopologicalModel:
                 {'$set': {'end_time': end_time, 'status': status}}
             )
         
-        printttt(f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'")
+        (f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'")
         self.current_experiment_id = None
     
     def calculate_binding_energy(self, r: float, theta: float,
@@ -5542,7 +5542,7 @@ class AdvancedQuantumTopologicalModel:
     
     def determine_phase(self, r: float, theta: float,
                        temperatrue: float, pressure: float,
-                       magnetic_field: float) -> int:
+                       magnetic_field: float) -> :
         """Определение фазы системы с учетом дополнительных параметров"""
         # Фаза 0: Неопределенное состояние
         # Фаза 1: Стабильная фаза
@@ -5609,7 +5609,7 @@ class AdvancedQuantumTopologicalModel:
                 conn = self.db_connections['sqlite']
                 cursor = conn.cursor()
                 cursor.execute('''
-                INSERT INTO model_parameters
+                INSERT  model_parameters
                 (experiment_id, theta, min_r, max_r, min_temp, max_temp,
                  min_pressure, max_pressure, min_magnetic_field, max_magnetic_field,
                  timestamp)
@@ -5664,7 +5664,7 @@ class AdvancedQuantumTopologicalModel:
                             # SQLite
                             if 'sqlite' in self.db_connections:
                                 cursor.execute('''
-                                INSERT INTO calculation_results
+                                INSERT  calculation_results
                                 (experiment_id, param_id, distance, angle,
                                  temperatrue, pressure, magnetic_field,
                                  energy, phase, timestamp)
@@ -5687,7 +5687,7 @@ class AdvancedQuantumTopologicalModel:
             data = self.load_data_from_db()
         
         if data.empty:
-            printttt("Нет данных для обучения. Сначала выполните симуляцию")
+            ("Нет данных для обучения. Сначала выполните симуляцию")
             return {}
         
         # Подготовка данных
@@ -5719,7 +5719,7 @@ class AdvancedQuantumTopologicalModel:
         trained_models = {}
         
         for model_name in self.ml_config['models_to_train']:
-            printttt(f"\nОбучение модели: {model_name}")
+            (f"\nОбучение модели: {model_name}")
             
             start_time = time.time()
             
@@ -5738,7 +5738,7 @@ class AdvancedQuantumTopologicalModel:
             elif model_name == 'catboost':
                 model = self._train_catboost(X_train, y_train, use_optuna)
             else:
-                printttt(f"Модель {model_name} не поддерживается")
+                (f"Модель {model_name} не поддерживается")
                 continue
             
             train_time = time.time() - start_time
@@ -5817,9 +5817,9 @@ class AdvancedQuantumTopologicalModel:
             'explained_variance': explained_variance_score(y_test, y_pred)
         }
         
-        printttt(f"Метрики для {model_name}:")
+        (f"Метрики для {model_name}:")
         for metric, value in metrics.items():
-            printttt(f"{metric.upper()}: {value:.4f}")
+            (f"{metric.upper()}: {value:.4f}")
         
         return metrics
     
@@ -5836,7 +5836,7 @@ class AdvancedQuantumTopologicalModel:
     def _save_ml_model_to_db(self, model_name, model, metrics):
         """Сохранение информации о модели ML в базу данных"""
         if not self.current_experiment_id:
-            printttt("Нет активного эксперимента для сохранения модели")
+            ("Нет активного эксперимента для сохранения модели")
             return
         
         model_data = {
@@ -5854,7 +5854,7 @@ class AdvancedQuantumTopologicalModel:
             conn = self.db_connections['sqlite']
             cursor = conn.cursor()
             cursor.execute('''
-            INSERT INTO ml_models
+            INSERT  ml_models
             (experiment_id, model_type, model_params, metrics, featrue_importance, train_time, timestamp)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             ''', tuple(model_data.values()))
@@ -5895,7 +5895,7 @@ class AdvancedQuantumTopologicalModel:
                       magnetic_field: float = 0, model_name: str = 'best') -> float:
         """Прогнозирование энергии связи с использованием обученной модели"""
         if not self.ml_models:
-            printttt("Модели не обучены. Сначала выполните train_all_models()")
+            ("Модели не обучены. Сначала выполните train_all_models()")
             return None
         
         # Подготовка входных данных
@@ -5918,7 +5918,7 @@ class AdvancedQuantumTopologicalModel:
             model_name = best_model_name
         else:
             if model_name not in self.ml_models:
-                printttt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
+                (f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
                 return None
             model = self.ml_models[model_name]['model']
         
@@ -5947,7 +5947,7 @@ class AdvancedQuantumTopologicalModel:
                 conn = self.db_connections['sqlite']
                 cursor = conn.cursor()
                 cursor.execute('''
-                INSERT INTO predictions
+                INSERT  predictions
                 (experiment_id, model_id, input_params, prediction, actual_value, timestamp)
                 VALUES (?, ?, ?, ?, ?, ?)
                 ''', tuple(prediction_data.values()))
@@ -5975,7 +5975,7 @@ class AdvancedQuantumTopologicalModel:
                 '''
                 data = pd.read_sql(query, conn)
             except Exception as e:
-                printttt(f"Ошибка загрузки из SQLite: {e}")
+                (f"Ошибка загрузки из SQLite: {e}")
         
         # Если данных нет в SQLite, пробуем MongoDB
         if data.empty and 'mongodb' in self.db_connections:
@@ -5988,7 +5988,7 @@ class AdvancedQuantumTopologicalModel:
                     data = data[['distance', 'angle', 'temperatrue',
                                 'pressure', 'magnetic_field', 'energy', 'phase']]
             except Exception as e:
-                printttt(f"Ошибка загрузки из MongoDB: {e}")
+                (f"Ошибка загрузки из MongoDB: {e}")
         
         return data
     
@@ -5999,7 +5999,7 @@ class AdvancedQuantumTopologicalModel:
 def save_model(self, model_name: str, path: str = None):
     """Сохранение модели на диск"""
     if model_name not in self.ml_models:
-        printttt(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
+        (f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
         return
     
     if path is None:
@@ -6012,7 +6012,7 @@ def save_model(self, model_name: str, path: str = None):
     else:
         joblib.dump(model, f"{path}.joblib")
     
-    printttt(f"Модель {model_name} сохранена в {path}")
+    (f"Модель {model_name} сохранена в {path}")
 
 def load_model(self, model_name: str, path: str):
     """Загрузка модели с диска"""
@@ -6026,16 +6026,16 @@ def load_model(self, model_name: str, path: str):
             'model': model,
             'metrics': {}  # Метрики нужно будет пересчитать
         }
-        printttt(f"Модель {model_name} успешно загружена")
+        (f"Модель {model_name} успешно загружена")
         return True
     except Exception as e:
-        printttt(f"Ошибка загрузки модели: {e}")
+        (f"Ошибка загрузки модели: {e}")
         return False
 
 def export_all_data(self, format: str = 'csv', filename: str = 'qt_model_export'):
     """Экспорт всех данных из базы данных"""
     if format not in ['csv', 'excel', 'json']:
-        printttt("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'")
+        ("Неподдерживаемый формат. Используйте 'csv', 'excel' или 'json'")
         return
     
     # Загрузка данных из всех таблиц/коллекций
@@ -6079,7 +6079,7 @@ def export_all_data(self, format: str = 'csv', filename: str = 'qt_model_export'
         with open(f"{filename}.json", 'w') as f:
             json.dump(export_data, f, indent=4)
     
-    printttt(f"Данные успешно экспортированы в формат {format}")
+    (f"Данные успешно экспортированы в формат {format}")
 
 # ===== ТРЕБУЕТ ВОССТАНОВЛЕНИЯ: def optimize_parameters =====
 def optimize_parameters(self, target_energy: float, ):
@@ -6097,7 +6097,7 @@ class ModelConstants:
 class QuantumSimulator:
     """Класс для квантового моделирования с использованием Qiskit"""
     
-    def __init__(self, n_qubits: int = 4):
+    def __init__(self, n_qubits:  = 4):
         self.n_qubits = n_qubits
         self.backend = ModelConstants.QUANTUM_BACKEND
         self.quantum_instance = QuantumInstance(
@@ -6167,7 +6167,7 @@ class DistributedComputing:
         self.dask_client = None
         self.ray_initialized = False
         
-    def init_dask_cluster(self, n_workers: int = 4) -> Client:
+    def init_dask_cluster(self, n_workers:  = 4) -> Client:
         """Инициализация Dask кластера"""
         cluster = LocalCluster(n_workers=n_workers, threads_per_worker=1)
         self.dask_client = Client(cluster)
@@ -6255,7 +6255,7 @@ class RESTAPI:
             data = request.get_json()
             theta = float(data['theta'])
             phi = float(data['phi'])
-            n = int(data['n'])
+            n = (data['n'])
             
             prediction = self.model.predict_energy(theta, phi, n)
             ENERGY_PREDICTION_GAUGE.set(prediction)
@@ -6276,7 +6276,7 @@ class RESTAPI:
                 'featrues': ['theta', 'phi', 'n', 'quantum_featrues']
             })
     
-    def run(self, host: str = '0.0.0.0', port: int = 5000) -> None:
+    def run(self, host: str = '0.0.0.0', port:  = 5000) -> None:
         """Запуск API сервера"""
         self.app.run(host=host, port=port)
 
@@ -6298,7 +6298,7 @@ class HybridMLModel:
         cursor = self.db_conn.cursor()
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS quantum_simulations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             timestamp DATETIME,
             parameters TEXT,
             results TEXT,
@@ -6446,7 +6446,7 @@ class HybridMLModel:
             # Сохранение в базу данных
             cursor = self.db_conn.cursor()
             cursor.execute('''
-            INSERT INTO quantum_simulations
+            INSERT  quantum_simulations
             (timestamp, parameters, results, metrics, quantum_circuit)
             VALUES (?, ?, ?, ?, ?)
             ''', (
@@ -6483,8 +6483,8 @@ class HybridMLModel:
         
         # Оптимизация гиперпараметров с Optuna
         def objective(trial):
-            hidden1 = trial.suggest_int('hidden1', 32, 256)
-            hidden2 = trial.suggest_int('hidden2', 32, 256)
+            hidden1 = trial.('hidden1', 32, 256)
+            hidden2 = trial.('hidden2', 32, 256)
             lr = trial.suggest_float('lr', 1e-5, 1e-2, log=True)
             batch_size = trial.suggest_categorical('batch_size', [16, 32, 64])
             
@@ -6551,7 +6551,7 @@ class HybridMLModel:
         logger.info("Hybrid training completed")
     
     @MODEL_PREDICTION_TIME.time()
-    def predict_energy(self, theta: float, phi: float, n: int) -> float:
+    def predict_energy(self, theta: float, phi: float, n: ) -> float:
         """Прогнозирование энергии с использованием ансамбля моделей"""
         featrues = np.array([[theta, phi, n, 1, n, *self.sph2cart(theta, phi)]])
         
@@ -6587,13 +6587,13 @@ class HybridMLModel:
         z = r * np.cos(theta_rad)
         return x, y, z
     
-    def calculate_energy_level(self, theta: float, phi: float, n: int) -> float:
+    def calculate_energy_level(self, theta: float, phi: float, n: ) -> float:
         """Расчет энергетического уровня"""
         theta_crit = 6  # Критический угол 6°
         term = (n**2 / (8 * np.pi**2)) * (theta_crit / 360)**2 * np.sqrt(1/ModelConstants.ALPHA_INV)
         return term * 13.6  # 13.6 эВ - энергия ионизации водорода
     
-    def potential_function(self, theta: float, lambda_val: int) -> float:
+    def potential_function(self, theta: float, lambda_val: ) -> float:
         """Анизотропный потенциал системы"""
         theta_rad = np.deg2rad(theta)
         term1 = -31 * np.cos(6 * theta_rad)
@@ -6722,7 +6722,7 @@ class BalmerSphereModel:
         cursor = self.db_conn.cursor()
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS simulations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             timestamp DATETIME,
             params TEXT,
             results TEXT,
@@ -6730,8 +6730,8 @@ class BalmerSphereModel:
         )''')
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS predictions (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            sim_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            sim_id ,
             theta REAL,
             phi REAL,
             energy_pred REAL,
@@ -6870,7 +6870,7 @@ class BalmerSphereModel:
         # Сохранение в базу данных
         cursor = self.db_conn.cursor()
         cursor.execute('''
-        INSERT INTO simulations (timestamp, params, metrics)
+        INSERT  simulations (timestamp, params, metrics)
         VALUES (?, ?, ?)
         ''', (datetime.now(), str(self.triangles), str(metrics)))
         self.db_conn.commit()
@@ -6893,16 +6893,16 @@ class BalmerSphereModel:
         # Сохранение прогноза
         cursor = self.db_conn.cursor()
         cursor.execute('''
-        INSERT INTO predictions (sim_id, theta, phi, energy_pred, level_pred)
+        INSERT  predictions (sim_id, theta, phi, energy_pred, level_pred)
         VALUES ((SELECT MAX(id) FROM simulations), ?, ?, ?, ?)
         ''', (theta, phi, final_pred, self.potential_function(theta, n)))
         self.db_conn.commit()
         
         return final_pred
     
-    def visualize_sphere(self, interactive=False):
+    def visualize_sphere(self, =False):
         """Визуализация сферы Бальмера"""
-        if interactive:
+        if :
             return self._plotly_visualization()
         else:
             return self._matplotlib_visualization()
@@ -7127,25 +7127,25 @@ if __name__ == "__main__":
     model = BalmerSphereModel()
     
     # Обучение моделей машинного обучения
-    printttt("Обучение моделей ML")
+    ("Обучение моделей ML")
     history = model.train_ml_models()
     
     # Прогнозирование для новых данных
-    printttt("\nПрогнозирование энергии для theta=45°, phi=60°, n=8:")
+    ("\nПрогнозирование энергии для theta=45°, phi=60°, n=8:")
     energy_pred = model.predict_energy(45, 60, 8)
-    printttt(f"Предсказанная энергия: {energy_pred:.4f} эВ")
+    (f"Предсказанная энергия: {energy_pred:.4f} эВ")
     
     # Визуализации
-    printttt("\nГенерация визуализаций")
+    ("\nГенерация визуализаций")
     
     # Статическая визуализация
-    matplotlib_fig = model.visualize_sphere(interactive=False)
+    matplotlib_fig = model.visualize_sphere(=False)
     matplotlib_fig.savefig('balmer_sphere_static.png')
     plt.close(matplotlib_fig)
     
     # Интерактивная визуализация
-    plotly_fig = model.visualize_sphere(interactive=True)
-    plotly_fig.write_html('balmer_sphere_interactive.html')
+    plotly_fig = model.visualize_sphere(=True)
+    plotly_fig.write_html('.html')
     
     # Энергетическая поверхность
     energy_fig = model.visualize_energy_surface()
@@ -7157,7 +7157,7 @@ if __name__ == "__main__":
     # Закрытие модели
     model.close()
     
-    printttt("\nМодель успешно обучена и визуализации сохранены!")
+    ("\nМодель успешно обучена и визуализации сохранены!")
 
 import sqlite3
 
@@ -7304,11 +7304,11 @@ class EnhancedSynergosModel:
             },
             'ml_models': {
                 'default': 'random_forest',
-                'retrain_interval': 24,  # hours
+                '': 24,  # hours
                 'validation_split': 0.2
             },
             'visualization': {
-                'interactive': True,
+                '': True,
                 'theme': 'dark',
                 'default_colors': {
                     'star': '#FF0000',
@@ -7431,7 +7431,7 @@ class EnhancedSynergosModel:
         # Таблица объектов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS cosmic_objects (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
             type TEXT NOT NULL,
             theta REAL NOT NULL,
@@ -7451,7 +7451,7 @@ class EnhancedSynergosModel:
         # Таблица параметров
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS model_params (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             torus_radius REAL NOT NULL,
             torus_tube REAL NOT NULL,
             spiral_angle REAL NOT NULL,
@@ -7469,8 +7469,8 @@ class EnhancedSynergosModel:
         # Таблица прогнозов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS predictions (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            object_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            object_id ,
             predicted_theta REAL NOT NULL,
             predicted_phi REAL NOT NULL,
             predicted_x REAL NOT NULL,
@@ -7486,9 +7486,9 @@ class EnhancedSynergosModel:
         # Таблица кластеров
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS clusters (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            cluster_id INTEGER NOT NULL,
-            object_id INTEGER NOT NULL,
+            id  PRIMARY KEY AUTOINCREMENT,
+            cluster_id  NOT NULL,
+            object_id  NOT NULL,
             centroid_x REAL NOT NULL,
             centroid_y REAL NOT NULL,
             centroid_z REAL NOT NULL,
@@ -7546,7 +7546,7 @@ class EnhancedSynergosModel:
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS predictions (
             id SERIAL PRIMARY KEY,
-            object_id INTEGER REFERENCES cosmic_objects(id),
+            object_id  REFERENCES cosmic_objects(id),
             predicted_theta REAL NOT NULL,
             predicted_phi REAL NOT NULL,
             predicted_x REAL NOT NULL,
@@ -7562,8 +7562,8 @@ class EnhancedSynergosModel:
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS clusters (
             id SERIAL PRIMARY KEY,
-            cluster_id INTEGER NOT NULL,
-            object_id INTEGER REFERENCES cosmic_objects(id),
+            cluster_id  NOT NULL,
+            object_id  REFERENCES cosmic_objects(id),
             centroid_x REAL NOT NULL,
             centroid_y REAL NOT NULL,
             centroid_z REAL NOT NULL,
@@ -7729,7 +7729,7 @@ class EnhancedSynergosModel:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
                 cursor.execute('''
-                INSERT INTO cosmic_objects
+                INSERT  cosmic_objects
                 (name, type, theta, phi, x, y, z, mass, energy, entropy)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (name, type) DO UPDATE SET
@@ -7754,7 +7754,7 @@ class EnhancedSynergosModel:
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
             cursor.execute('''
-            INSERT OR REPLACE INTO cosmic_objects
+            INSERT OR REPLACE  cosmic_objects
             (name, type, theta, phi, x, y, z, mass, energy, entropy)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ''', (
@@ -7869,7 +7869,7 @@ class EnhancedSynergosModel:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
                 cursor.execute('''
-                INSERT INTO model_params
+                INSERT  model_params
                 (torus_radius, torus_tube, spiral_angle, phase_shift,
                  angular_velocity, scale, quantum_scale, relativistic_scale,
                  golden_ratio, entropy_factor)
@@ -7891,7 +7891,7 @@ class EnhancedSynergosModel:
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
             cursor.execute('''
-            INSERT INTO model_params
+            INSERT  model_params
             (torus_radius, torus_tube, spiral_angle, phase_shift,
              angular_velocity, scale, quantum_scale, relativistic_scale,
              golden_ratio, entropy_factor)
@@ -7916,8 +7916,8 @@ class EnhancedSynergosModel:
             return False
     
     def train_models(self, test_size: float = 0.2,
-                    epochs: int = 100,
-                    batch_size: int = 32,
+                    epochs:  = 100,
+                    batch_size:  = 32,
                     retrain: bool = False) -> Dict:
         """Обучение моделей машинного обучения"""
         if not self.objects or len(self.objects) < 10:
@@ -7927,7 +7927,7 @@ class EnhancedSynergosModel:
         # Проверка необходимости переобучения
         if (self.last_trained and
             (datetime.now(pytz.utc) - self.last_trained).total_seconds() <
-            self.config['ml_models']['retrain_interval'] * 3600 and not retrain):
+            self.config['ml_models'][''] * 3600 and not retrain):
             logger.info("Модели не требуют переобучения")
             return {}
         
@@ -8169,7 +8169,7 @@ class EnhancedSynergosModel:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
                 cursor.execute('''
-                INSERT INTO predictions
+                INSERT  predictions
                 (object_id, predicted_theta, predicted_phi,
                  predicted_x, predicted_y, predicted_z, confidence, model_type)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
@@ -8188,7 +8188,7 @@ class EnhancedSynergosModel:
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
             cursor.execute('''
-            INSERT INTO predictions
+            INSERT  predictions
             (object_id, predicted_theta, predicted_phi,
              predicted_x, predicted_y, predicted_z, confidence, model_type)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -8209,7 +8209,7 @@ class EnhancedSynergosModel:
             logger.error(f"Ошибка сохранения прогноза в базу данных: {str(e)}")
             return False
     
-    def cluster_objects(self, n_clusters: int = 3, method: str = 'kmeans') -> Dict:
+    def cluster_objects(self, n_clusters:  = 3, method: str = 'kmeans') -> Dict:
         """Кластеризация объектов"""
         if not self.objects or len(self.objects) < n_clusters:
             logger.warning(f"Недостаточно объектов для кластеризации на {n_clusters} кластера")
@@ -8237,7 +8237,7 @@ class EnhancedSynergosModel:
             cluster_info = {
                 'object_name': obj['name'],
                 'object_type': obj['type'],
-                'cluster_id': int(clusters[i]),
+                'cluster_id': (clusters[i]),
                 'centroid': centroids[clusters[i]] if centroids is not None else None
             }
             self.clusters.append(cluster_info)
@@ -8260,7 +8260,7 @@ class EnhancedSynergosModel:
             
             # Сохраняем информацию о кластере
             cursor.execute('''
-            INSERT OR REPLACE INTO clusters
+            INSERT OR REPLACE  clusters
             (cluster_id, object_id, centroid_x, centroid_y, centroid_z)
             VALUES (?, ?, ?, ?, ?)
             ''', (
@@ -8383,7 +8383,7 @@ class EnhancedSynergosModel:
     
     def optimize_parameters(self, target_metric: str = 'energy_balance',
                           method: str = 'genetic',
-                          max_iterations: int = 100) -> Dict:
+                          max_iterations:  = 100) -> Dict:
         """Оптимизация параметров модели"""
         if target_metric not in ['energy_balance', 'fine_structrue_relation',
                                'gravitational_potential', 'total_entropy']:
@@ -8393,7 +8393,7 @@ class EnhancedSynergosModel:
         # Определение целевой функции
     def fetch_astronomical_data(self, source: str = 'nasa',
                               object_type: Optional[str] = None,
-                              limit: int = 10) -> List[Dict]:
+                              limit:  = 10) -> List[Dict]:
         """Получение астрономических данных из внешних источников"""
         if source == 'nasa' and self.config['api_keys']['nasa']:
             return self._fetch_nasa_data(object_type, limit)
@@ -8403,7 +8403,7 @@ class EnhancedSynergosModel:
             logger.warning(f"Источник {source} не настроен или не поддерживается")
             return []
     
-    def _fetch_nasa_data(self, object_type: Optional[str], limit: int) -> List[Dict]:
+    def _fetch_nasa_data(self, object_type: Optional[str], limit: ) -> List[Dict]:
         """Получение данных из NASA API"""
         try:
             api_key = self.config['api_keys']['nasa']
@@ -8443,11 +8443,11 @@ class EnhancedSynergosModel:
             logger.error(f"Ошибка при получении данных из NASA API: {str(e)}")
             return []
     
-    def _fetch_esa_data(self, object_type: Optional[str], limit: int) -> List[Dict]:
+    def _fetch_esa_data(self, object_type: Optional[str], limit: ) -> List[Dict]:
         """Получение данных из ESA API"""
         try:
             api_key = self.config['api_keys']['esa']
-            base_url = "https://www.esa.int/ESA_Multimedia/Images"
+            base_url = "https://www.esa./ESA_Multimedia/Images"
             
             params = {
                 'api_key': api_key,
@@ -8798,7 +8798,7 @@ class EnhancedSynergosModel:
             logger.error(f"Ошибка при загрузке модели: {str(e)}")
             return False
     
-    def run_optimization_loop(self, interval: int = 3600):
+    def run_optimization_loop(self, :  = 3600):
         """Запуск цикла непрерывной оптимизации"""
         import time
         from threading import Thread
@@ -8812,7 +8812,7 @@ if __name__ == "__main__":
             'postgresql': None
         },
         'ml_models': {
-            'retrain_interval': 12  # часов
+            '': 12  # часов
         },
         'api_keys': {
             'nasa': 'DEMO_KEY',  # Замените на реальный ключ
@@ -8838,19 +8838,19 @@ if __name__ == "__main__":
     
     # Обучение моделей ML
     training_results = model.train_models(epochs=150)
-    printttt("Результаты обучения:", training_results)
+    ("Результаты обучения:", training_results)
     
     # Прогнозирование
     prediction = model.predict_coordinates(40, 60, model_type='ensemble')
-    printttt("Прогноз координат:", prediction)
+    ("Прогноз координат:", prediction)
     
     # Кластеризация
     clusters = model.cluster_objects(n_clusters=3)
-    printttt("Анализ кластеров:", clusters)
+    ("Анализ кластеров:", clusters)
     
     # Оптимизация параметров
     optimization_result = model.optimize_parameters(target_metric='energy_balance')
-    printttt("Результаты оптимизации:", optimization_result)
+    ("Результаты оптимизации:", optimization_result)
     
     # Визуализация
     model.visualize_3d()
@@ -8895,7 +8895,7 @@ class StarSystemModel:
         
         # Создание таблицы для хранения данных о звездах
         cursor.execute('''CREATE TABLE IF NOT EXISTS stars
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           name TEXT,
                           ra REAL,
                           dec REAL,
@@ -8910,8 +8910,8 @@ class StarSystemModel:
         
         # Создание таблицы для хранения прогнозов
         cursor.execute('''CREATE TABLE IF NOT EXISTS predictions
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
-                          star_id INTEGER,
+                         (id  PRIMARY KEY AUTOINCREMENT,
+                          star_id ,
                           predicted_theta REAL,
                           predicted_status TEXT,
                           confidence REAL,
@@ -8920,7 +8920,7 @@ class StarSystemModel:
         
         # Создание таблицы для физических параметров
         cursor.execute('''CREATE TABLE IF NOT EXISTS physical_params
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           param_name TEXT,
                           param_value REAL,
                           description TEXT,
@@ -8934,7 +8934,7 @@ class StarSystemModel:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         
-        cursor.execute('''INSERT INTO stars
+        cursor.execute('''INSERT  stars
                          (name, ra, dec, ecliptic_longitude, ecliptic_latitude,
                           radius_vector, distance, angle, theta, physical_status, timestamp)
                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
@@ -9001,7 +9001,7 @@ class StarSystemModel:
         conn.close()
         
         if len(data) < 10:
-            printttt("Недостаточно данных для обучения. Требуется минимум 10 записей")
+            ("Недостаточно данных для обучения. Требуется минимум 10 записей")
             return False
         
         # Подготовка данных
@@ -9020,7 +9020,7 @@ class StarSystemModel:
         # Оценка модели
         y_pred = self.model.predict(X_test)
         mse = mean_squared_error(y_test, y_pred)
-        printttt(f"Модель обучена. MSE: {mse:.4f}")
+        (f"Модель обучена. MSE: {mse:.4f}")
         
         return True
     
@@ -9052,7 +9052,7 @@ class StarSystemModel:
         cursor.execute("SELECT id FROM stars ORDER BY id DESC LIMIT 1")
         star_id = cursor.fetchone()[0]
         
-        cursor.execute('''INSERT INTO predictions
+        cursor.execute('''INSERT  predictions
                          (star_id, predicted_theta, predicted_status, confidence, timestamp)
                          VALUES (?, ?, ?, ?, ?)''',
                        (star_id, float(predicted_theta), predicted_status, 0.95, datetime.now()))
@@ -9074,7 +9074,7 @@ class StarSystemModel:
         conn.close()
         
         if len(data) == 0:
-            printttt(f"Данные для звезды {star_name} не найдены")
+            (f"Данные для звезды {star_name} не найдены")
             return
         
         # Расчет параметров спирали
@@ -9113,7 +9113,7 @@ class StarSystemModel:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         
-        cursor.execute('''INSERT INTO physical_params
+        cursor.execute('''INSERT  physical_params
                          (param_name, param_value, description, timestamp)
                          VALUES (?, ?, ?, ?)''',
                        (param_name, param_value, description, datetime.now()))
@@ -9121,7 +9121,7 @@ class StarSystemModel:
         conn.commit()
         conn.close()
     
-    def integrate_external_data(self, external_data_source):
+    def (self, external_data_source):
         """Интеграция данных из внешнего источника"""
         # Здесь может быть реализовано подключение к различным API астрономических баз данных
         # Например: SIMBAD, NASA Exoplanet Archive, JPL Horizons и т.д.
@@ -9130,14 +9130,14 @@ class StarSystemModel:
         for star_data in external_data_source:
             self.add_star_data(star_data)
         
-        printttt(f"Добавлено {len(external_data_source)} записей из внешнего источника")
+        (f"Добавлено {len(external_data_source)} записей из внешнего источника")
     
     def add_new_ml_method(self, method, method_name):
         """Добавление нового метода машинного обучения"""
         # В реальной реализации здесь может быть код для добавления
         # различных алгоритмов ML (SVM, нейронные сети и т.д.)
         self.alternative_methods[method_name] = method
-        printttt(f"Метод {method_name} успешно добавлен в модель")
+        (f"Метод {method_name} успешно добавлен в модель")
 
 # Пример использования модели
 if __name__ == "__main__":
@@ -9165,7 +9165,7 @@ if __name__ == "__main__":
     if model.train_ml_model():
         # Прогнозирование с использованием ML
         prediction = model.predict_with_ml(dubhe_data)
-        printttt(f"Прогноз для Дубхе: {prediction}")
+        (f"Прогноз для Дубхе: {prediction}")
     
     # Визуализация 3D спирали
     model.visualize_3d_spiral('Дубхе')
@@ -9188,7 +9188,7 @@ if __name__ == "__main__":
             'physical_status': 'Сингулярность'
         }
     ]
-    model.integrate_external_data(external_data)
+    model.(external_data)
 
 
 # Source: The-model-of-autostabilization-of-complex-systems-/Simulation.txt
@@ -9235,7 +9235,7 @@ class ComplexSystemModel:
         self.relations = []
         self.stabilizers = {}
         self.history = []
-        self.physical_constraints = {}
+        self. = {}
         self._init_domain_config(domain)
         self._load_initial_data()
         
@@ -9260,7 +9260,7 @@ class ComplexSystemModel:
                     'max_val': 100,
                     'decay_rate': 0.05
                 },
-                'physical_constraints': {
+                '': {
                     'BIO_DIVERSITY': {'min': 0, 'max': 100, 'type': 'percentage'},
                     'POLLUTION': {'min': 0, 'max': None, 'type': 'concentration'}
                 }
@@ -9270,13 +9270,13 @@ class ComplexSystemModel:
                     'GDP': 1000,
                     'INFLATION': 5.0,
                     'UNEMPLOYMENT': 7.0,
-                    'INTEREST_RATE': 3.0
+                    '': 3.0
                 },
                 'relations': [
-                    ('GDP_new', 'GDP * (1 + (0.01*INNOVATION - 0.02*INTEREST_RATE)) + ML_GDP'),
+                    ('GDP_new', 'GDP * (1 + (0.01*INNOVATION - 0.02*)) + ML_GDP'),
                     ('INFLATION_new', 'INFLATION + 0.5*(DEMAND - SUPPLY)/SUPPLY + ML_INFLATION'),
                     ('UNEMPLOYMENT_new', 'UNEMPLOYMENT - 0.3*GDP_GROWTH + 0.2*AUTOMATION'),
-                    ('INTEREST_RATE_new', 'INTEREST_RATE + 0.5*INFLATION - 0.3*UNEMPLOYMENT')
+                    ('', ' + 0.5*INFLATION - 0.3*UNEMPLOYMENT')
                 ],
                 'stabilizers': {
                     'min_val': -1e6,
@@ -9309,7 +9309,7 @@ class ComplexSystemModel:
         self.components = config['components']
         self.relations = config['relations']
         self.stabilizers = config['stabilizers']
-        self.physical_constraints = config.get('physical_constraints', {})
+        self. = config.get('', {})
         
         # Инициализация ML моделей для каждого компонента
         for comp in self.components:
@@ -9326,7 +9326,7 @@ class ComplexSystemModel:
             return
             
         # Выбор модели в зависимости от типа данных
-        if self.physical_constraints.get(component, {}).get('type') == 'percentage':
+        if self..get(component, {}).get('type') == 'percentage':
             self.ml_models[component] = MLPRegressor(hidden_layer_sizes=(50,), max_iter=1000)
         else:
             self.ml_models[component] = RandomForestRegressor(n_estimators=100)
@@ -9364,7 +9364,7 @@ class ComplexSystemModel:
                         self.components[comp] = last_row[comp]
                         
         except Exception as e:
-            printttt(f"Ошибка загрузки данных: {str(e)}")
+            (f"Ошибка загрузки данных: {str(e)}")
             
     def _get_ml_prediction(self, component):
         """ Получение прогноза от ML модели """
@@ -9381,16 +9381,16 @@ class ComplexSystemModel:
             prediction = self.ml_models[component].predict(X_scaled)[0]
             
             # Применение физических ограничений
-            constraints = self.physical_constraints.get(component, {})
-            if 'max' in constraints and prediction > constraints['max']:
-                prediction = constraints['max']
-            if 'min' in constraints and prediction < constraints['min']:
-                prediction = constraints['min']
+             = self..get(component, {})
+            if 'max' in  and prediction > ['max']:
+                prediction = ['max']
+            if 'min' in  and prediction < ['min']:
+                prediction = ['min']
                 
             return prediction
             
         except Exception as e:
-            printttt(f"ML prediction error for {component}: {str(e)}")
+            (f"ML prediction error for {component}: {str(e)}")
             return 0
             
     def evaluate_expression(self, expr):
@@ -9405,24 +9405,24 @@ class ComplexSystemModel:
             # Вычисление математического выражения
             return eval(expr, {'__builtins__': None}, self.components)
         except Exception as e:
-            printttt(f"Ошибка вычисления выражения '{expr}': {str(e)}")
+            (f"Ошибка вычисления выражения '{expr}': {str(e)}")
             return 0
             
-    def apply_physical_constraints(self, component, value):
+    def (self, component, value):
         """ Применение физических ограничений """
-        constraints = self.physical_constraints.get(component, {})
+         = self..get(component, {})
         
-        if 'max' in constraints and value > constraints['max']:
-            return constraints['max']
-        if 'min' in constraints and value < constraints['min']:
-            return constraints['min']
+        if 'max' in  and value > ['max']:
+            return ['max']
+        if 'min' in  and value < ['min']:
+            return ['min']
             
         return value
         
     def stabilize_value(self, component, value):
         """ Стабилизация значения с учетом домена """
         # Физические ограничения
-        value = self.apply_physical_constraints(component, value)
+        value = self.(component, value)
         
         # Общие стабилизаторы
         min_val = self.stabilizers.get('min_val', -1e6)
@@ -9436,7 +9436,7 @@ class ComplexSystemModel:
             
         return value
         
-    def evolve(self, steps: int, external_factors: dict = None):
+    def evolve(self, steps: , external_factors: dict = None):
         """ Эволюция системы на заданное число шагов """
         for _ in range(steps):
             new_components = {}
@@ -9477,18 +9477,18 @@ class ComplexSystemModel:
             df.to_sql(f'{self.domain}_history', self.db_engine,
                      if_exists='append', index=False)
         except Exception as e:
-            printttt(f"Ошибка сохранения в БД: {str(e)}")
+            (f"Ошибка сохранения в БД: {str(e)}")
             
     def get_current_state(self):
         """ Получение текущего состояния системы """
         return self.components.copy()
         
     def add_new_component(self, name: str, initial_value: float,
-                         constraints: dict = None, ml_model=None):
+                         : dict = None, ml_model=None):
         """ Добавление нового компонента в систему """
         self.components[name] = initial_value
-        if constraints:
-            self.physical_constraints[name] = constraints
+        if :
+            self.[name] = 
             
         if ml_model:
             self.ml_models[name] = ml_model
@@ -9544,7 +9544,7 @@ class ComplexSystemModel:
                 G.add_edge(src, base_target, formula=expr)
                 
         # Визуализация
-        pos = nx.sprintttg_layout(G)
+        pos = nx.(G)
         plt.figure(figsize=(14, 10))
         
         node_values = [G.nodes[n]['value'] for n in G.nodes]
@@ -9602,7 +9602,7 @@ class ComplexSystemModel:
             'components': self.components,
             'relations': self.relations,
             'stabilizers': self.stabilizers,
-            'physical_constraints': self.physical_constraints,
+            '': self.,
             'history': self.history
         }
         
@@ -9626,7 +9626,7 @@ class ComplexSystemModel:
         model.components = model_data['components']
         model.relations = model_data['relations']
         model.stabilizers = model_data['stabilizers']
-        model.physical_constraints = model_data['physical_constraints']
+        model. = model_data['']
         model.history = model_data['history']
         
         # Восстановление ML моделей
@@ -9657,8 +9657,8 @@ class SystemConfig:
         self.db_name = 'stability_db.sqlite'
         
         # Визуализация
-        self.critical_point_color = 'red'
-        self.optimized_point_color = 'magenta'
+        self. = 'red'
+        self. = 'magenta'
         self.connection_color = 'cyan'
 class StabilityModel:
     def __init__(self, config):
@@ -9675,7 +9675,7 @@ class StabilityModel:
         
         # Таблица для хранения параметров системы
         cursor.execute('''CREATE TABLE IF NOT EXISTS system_params
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           timestamp DATETIME,
                           alpha REAL,
                           beta REAL,
@@ -9685,7 +9685,7 @@ class StabilityModel:
         
         # Таблица для хранения данных ML
         cursor.execute('''CREATE TABLE IF NOT EXISTS ml_data
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           x1 REAL, y1 REAL, z1 REAL,
                           distance REAL, energy REAL,
                           predicted_stability REAL)''')
@@ -9695,7 +9695,7 @@ class StabilityModel:
     def save_system_state(self, stability):
         """Сохраняет текущее состояние системы в базу данных"""
         cursor = self.conn.cursor()
-        cursor.execute('''INSERT INTO system_params
+        cursor.execute('''INSERT  system_params
                          (timestamp, alpha, beta, gamma, temperatrue, stability)
                          VALUES (?, ?, ?, ?, ?, ?)''',
                       (datetime.now(), self.config.alpha, self.config.beta,
@@ -9710,7 +9710,7 @@ class StabilityModel:
             energy = y[i]
             pred_stab = predictions[i]
             
-            cursor.execute('''INSERT INTO ml_data
+            cursor.execute('''INSERT  ml_data
                              (x1, y1, z1, distance, energy, predicted_stability)
                              VALUES (?, ?, ?, ?, ?, ?)''',
                           (x1, y1, z1, distance, energy, pred_stab))
@@ -9730,19 +9730,19 @@ class StabilityModel:
             return base_energy * (1 + 0.2 * quantum_term)
         return base_energy
     
-    def calculate_integral_stability(self, critical_points, polaris_pos):
+    def (self, , polaris_pos):
         """Расчет интегральной стабильности системы"""
         # Топологическая связность
         topological_term = 0
-        for point in critical_points:
-            distance = np.linalg.norm(point - polaris_pos)
+        for  in :
+            distance = np.linalg.norm( - polaris_pos)
             topological_term += self.config.alpha * np.exp(-self.config.beta * distance)
         
         # Энтропийный член (упрощенная модель)
-        entropy_term = 1.38e-23 * self.config.T * np.log(len(critical_points) + 1)
+        entropy_term = 1.38e-23 * self.config.T * np.log(len() + 1)
         
         # Квантовый член (упрощенная модель)
-        quantum_term = self.config.gamma * np.sqrt(len(critical_points))
+        quantum_term = self.config.gamma * np.sqrt(len())
         
         return topological_term + entropy_term + quantum_term
     
@@ -9758,8 +9758,8 @@ class StabilityModel:
         polaris_pos = np.array([0, 0, 8])  # Фиксированное положение звезды
         
         for i in range(n_samples):
-            point = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
-            distance = np.linalg.norm(point - polaris_pos)
+             = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
+            distance = np.linalg.norm( - polaris_pos)
             energy = self.calculate_energy_stability(distance)
             
             X.append([x1_coords[i], y1_coords[i], z1_coords[i], distance])
@@ -9781,7 +9781,7 @@ class StabilityModel:
         # Оценка модели
         y_pred = model.predict(X_test_scaled)
         mse = mean_squared_error(y_test, y_pred)
-        printttt(f"Random Forest MSE: {mse:.4f}")
+        (f"Random Forest MSE: {mse:.4f}")
         
         return model
     
@@ -9807,7 +9807,7 @@ class StabilityModel:
         # Оценка модели
         y_pred = model.predict(X_test_scaled).flatten()
         mse = mean_squared_error(y_test, y_pred)
-        printttt(f"Neural Network MSE: {mse:.4f}")
+        (f"Neural Network MSE: {mse:.4f}")
         
         return model
     
@@ -9824,10 +9824,10 @@ class StabilityModel:
                 self.ml_model = tf.keras.models.load_model('ann_model')
                 with open('ann_scaler.pkl', 'rb') as f:
                     self.scaler = pickle.load(f)
-            printttt("ML модель успешно загружена")
+            ("ML модель успешно загружена")
         except:
             # Если модель не найдена, обучаем новую
-            printttt("Обучение новой ML модели")
+            ("Обучение новой ML модели")
             X, y = self.generate_training_data()
             
             if self.config.ml_model_type == 'rf':
@@ -9889,15 +9889,15 @@ class StabilityVisualization:
         
         # ===================== КРИТИЧЕСКИЕ ТОЧКИ =====================
         self.critical_indices = [1, 3, 8]  # Начальные критические точки
-        self.critical_points = []
+        self. = []
         self.connections = []
         
         # Создаем критические точки
         for idx in self.critical_indices:
             i = min(idx * self.config.DNA_RESOLUTION // 2, len(self.x1)-1)
-            point, = self.ax.plot([self.x1[i]], [self.y1[i]], [self.z[i]],
+            , = self.ax.plot([self.x1[i]], [self.y1[i]], [self.z[i]],
                                  'ro', markersize=8, label="Критическая точка")
-            self.critical_points.append((point, i))
+            self..append((, i))
         
         # ===================== ПОЛЯРНАЯ ЗВЕЗДА =====================
         self.polaris_pos = np.array([0, 0, max(self.z) + 5])
@@ -9906,7 +9906,7 @@ class StabilityVisualization:
                                    label="Полярная звезда")
         
         # Линии связи ДНК-Звезда
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             line, = self.ax.plot([self.x1[i], self.polaris_pos[0]],
                                 [self.y1[i], self.polaris_pos[1]],
@@ -9962,7 +9962,7 @@ class StabilityVisualization:
         self.beta_slider.on_changed(self.update_system)
         self.gamma_slider.on_changed(self.update_system)
         self.temp_slider.on_changed(self.update_system)
-        self.optimize_btn.on_clicked(self.optimize_critical_points)
+        self.optimize_btn.on_clicked(self.)
         self.reset_btn.on_clicked(self.reset_system)
         
         # Инициализация
@@ -9984,12 +9984,12 @@ class StabilityVisualization:
         
         # Получаем координаты критических точек
         critical_coords = []
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             critical_coords.append(np.array([self.x1[i], self.y1[i], self.z[i]]))
         
         # Рассчитываем интегральную стабильность
-        stability = self.model.calculate_integral_stability(critical_coords, self.polaris_pos)
+        stability = self.model.(critical_coords, self.polaris_pos)
         
         # Обновляем текст стабильности
         self.stability_text.set_text(
@@ -10003,9 +10003,9 @@ class StabilityVisualization:
         # Перерисовываем
         plt.draw()
     
-    def optimize_critical_points(self, event):
+    def (self, event):
         """Оптимизация критических точек с использованием ML модели"""
-        printttt("Начало оптимизации критических точек")
+        ("Начало оптимизации критических точек")
         
         # Подготовка данных для прогнозирования
         X_predict = []
@@ -10019,7 +10019,7 @@ class StabilityVisualization:
         energies = self.model.predict_stability(X_predict)
         
         # Находим точки с максимальной энергией (исключая текущие критические точки)
-        current_indices = [idx for _, idx in self.critical_points]
+        current_indices = [idx for _, idx in self.]
         mask = np.ones(len(energies), dtype=bool)
         mask[current_indices] = False
         
@@ -10028,19 +10028,19 @@ class StabilityVisualization:
         valid_indices = np.arange(len(energies))[mask][top_indices]
         
         # Удаляем старые критические точки и соединения
-        for point, _ in self.critical_points:
-            point.remove()
+        for , _ in self.:
+            .remove()
         for line in self.connections:
             line.remove()
         
-        self.critical_points = []
+        self. = []
         self.connections = []
         
         # Создаем новые оптимизированные точки
         for idx in valid_indices:
-            new_point, = self.ax.plot([self.x1[idx]], [self.y1[idx]], [self.z[idx]],
+            , = self.ax.plot([self.x1[idx]], [self.y1[idx]], [self.z[idx]],
                                      'mo', markersize=10, label="Оптимизированная точка")
-            self.critical_points.append((new_point, idx))
+            self..append((, idx))
             
             # Создаем новые соединения
             new_line, = self.ax.plot([self.x1[idx], self.polaris_pos[0]],
@@ -10052,28 +10052,28 @@ class StabilityVisualization:
         # Обновляем систему
         self.update_system(None)
         
-        printttt("Оптимизация завершена. Критические точки обновлены")
+        ("Оптимизация завершена. Критические точки обновлены")
     
     def reset_system(self, event):
         """Сброс системы к начальному состоянию"""
         # Удаляем старые критические точки и соединения
-        for point, _ in self.critical_points:
-            point.remove()
+        for , _ in self.:
+            .remove()
         for line in self.connections:
             line.remove()
         
-        self.critical_points = []
+        self. = []
         self.connections = []
         
         # Создаем начальные критические точки
         for idx in self.critical_indices:
             i = min(idx * self.config.DNA_RESOLUTION // 2, len(self.x1)-1)
-            point, = self.ax.plot([self.x1[i]], [self.y1[i]], [self.z[i]],
+            , = self.ax.plot([self.x1[i]], [self.y1[i]], [self.z[i]],
                                  'ro', markersize=8, label="Критическая точка")
-            self.critical_points.append((point, i))
+            self..append((, i))
         
         # Создаем соединения
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             line, = self.ax.plot([self.x1[i], self.polaris_pos[0]],
                                 [self.y1[i], self.polaris_pos[1]],
@@ -10090,7 +10090,7 @@ class StabilityVisualization:
         # Обновляем систему
         self.update_system(None)
         
-        printttt("Система сброшена к начальному состоянию")
+        ("Система сброшена к начальному состоянию")
 
 # ===================== ОСНОВНАЯ ПРОГРАММА =====================
 if __name__ == "__main__":
@@ -10204,7 +10204,7 @@ try:
 except ImportError:  # необязательная зависимость
     tune = _MissingDependency('tune', 'ray')
 try:
-    from ray.tune.integration.keras import TuneReportCallback
+    from ray.tune..keras import TuneReportCallback
 except ImportError:  # необязательная зависимость
     TuneReportCallback = _MissingDependency('TuneReportCallback', 'ray')
 try:
@@ -10278,7 +10278,7 @@ class ModelConstants:
 class QuantumSimulator:
     """Класс для квантового моделирования с использованием Qiskit"""
     
-    def __init__(self, n_qubits: int = 4):
+    def __init__(self, n_qubits:  = 4):
         self.n_qubits = n_qubits
         self.backend = ModelConstants.QUANTUM_BACKEND
         self.quantum_instance = QuantumInstance(
@@ -10348,7 +10348,7 @@ class DistributedComputing:
         self.dask_client = None
         self.ray_initialized = False
         
-    def init_dask_cluster(self, n_workers: int = 4) -> Client:
+    def init_dask_cluster(self, n_workers:  = 4) -> Client:
         """Инициализация Dask кластера"""
         cluster = LocalCluster(n_workers=n_workers, threads_per_worker=1)
         self.dask_client = Client(cluster)
@@ -10436,7 +10436,7 @@ class RESTAPI:
             data = request.get_json()
             theta = float(data['theta'])
             phi = float(data['phi'])
-            n = int(data['n'])
+            n = (data['n'])
             
             prediction = self.model.predict_energy(theta, phi, n)
             ENERGY_PREDICTION_GAUGE.set(prediction)
@@ -10457,7 +10457,7 @@ class RESTAPI:
                 'featrues': ['theta', 'phi', 'n', 'quantum_featrues']
             })
     
-    def run(self, host: str = '0.0.0.0', port: int = 5000) -> None:
+    def run(self, host: str = '0.0.0.0', port:  = 5000) -> None:
         """Запуск API сервера"""
         self.app.run(host=host, port=port)
 
@@ -10479,7 +10479,7 @@ class HybridMLModel:
         cursor = self.db_conn.cursor()
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS quantum_simulations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             timestamp DATETIME,
             parameters TEXT,
             results TEXT,
@@ -10627,7 +10627,7 @@ class HybridMLModel:
             # Сохранение в базу данных
             cursor = self.db_conn.cursor()
             cursor.execute('''
-            INSERT INTO quantum_simulations
+            INSERT  quantum_simulations
             (timestamp, parameters, results, metrics, quantum_circuit)
             VALUES (?, ?, ?, ?, ?)
             ''', (
@@ -10664,8 +10664,8 @@ class HybridMLModel:
         
         # Оптимизация гиперпараметров с Optuna
         def objective(trial):
-            hidden1 = trial.suggest_int('hidden1', 32, 256)
-            hidden2 = trial.suggest_int('hidden2', 32, 256)
+            hidden1 = trial.('hidden1', 32, 256)
+            hidden2 = trial.('hidden2', 32, 256)
             lr = trial.suggest_float('lr', 1e-5, 1e-2, log=True)
             batch_size = trial.suggest_categorical('batch_size', [16, 32, 64])
             
@@ -10732,7 +10732,7 @@ class HybridMLModel:
         logger.info("Hybrid training completed")
     
     @MODEL_PREDICTION_TIME.time()
-    def predict_energy(self, theta: float, phi: float, n: int) -> float:
+    def predict_energy(self, theta: float, phi: float, n: ) -> float:
         """Прогнозирование энергии с использованием ансамбля моделей"""
         featrues = np.array([[theta, phi, n, 1, n, *self.sph2cart(theta, phi)]])
         
@@ -10768,13 +10768,13 @@ class HybridMLModel:
         z = r * np.cos(theta_rad)
         return x, y, z
     
-    def calculate_energy_level(self, theta: float, phi: float, n: int) -> float:
+    def calculate_energy_level(self, theta: float, phi: float, n: ) -> float:
         """Расчет энергетического уровня"""
         theta_crit = 6  # Критический угол 6°
         term = (n**2 / (8 * np.pi**2)) * (theta_crit / 360)**2 * np.sqrt(1/ModelConstants.ALPHA_INV)
         return term * 13.6  # 13.6 эВ - энергия ионизации водорода
     
-    def potential_function(self, theta: float, lambda_val: int) -> float:
+    def potential_function(self, theta: float, lambda_val: ) -> float:
         """Анизотропный потенциал системы"""
         theta_rad = np.deg2rad(theta)
         term1 = -31 * np.cos(6 * theta_rad)
@@ -10857,11 +10857,11 @@ def check_libraries():
     try:
         import matplotlib
         import numpy
-        printttt("Все необходимые библиотеки установлены")
+        ("Все необходимые библиотеки установлены")
     except ImportError as e:
-        printttt(f"Ошибка: {e}")
-        printttt("Пожалуйста, установите необходимые библиотеки с помощью команд:")
-        printttt("pip install numpy matplotlib")
+        (f"Ошибка: {e}")
+        ("Пожалуйста, установите необходимые библиотеки с помощью команд:")
+        ("pip install numpy matplotlib")
         exit()
 
 # Проверка библиотек перед запуском
@@ -11065,7 +11065,7 @@ def update_animation(val):
         anim.event_source.stop()
     
     anim = animation.FuncAnimation(
-        fig, animate_force, frames=20, interval=100,
+        fig, animate_force, frames=20, =100,
         repeat=True, blit=False
     )
     
@@ -11119,7 +11119,7 @@ class CrystalDefectModel:
         
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS materials (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             name TEXT UNIQUE,
             a FLOAT,
             c FLOAT
@@ -11128,7 +11128,7 @@ class CrystalDefectModel:
         
         # Добавляем параметры графена
         cursor.execute('''
-        INSERT OR IGNORE INTO materials (name, a, c)
+        INSERT OR IGNORE  materials (name, a, c)
         VALUES (?, ?, ?)
         ''', ('graphene', self.default_params['a'], self.default_params['c']))
         
@@ -11216,13 +11216,13 @@ import numpy as np
 from mpl_toolkits.mplot3d import Axes3D
 
 try:
-    import tkinter as tk
+    import  as tk
 except ImportError:  # необязательная зависимость
-    tk = _MissingDependency('tk', 'tkinter')
+    tk = _MissingDependency('tk', '')
 try:
-    from tkinter import messagebox
+    from  import messagebox
 except ImportError:  # необязательная зависимость
-    messagebox = _MissingDependency('messagebox', 'tkinter')
+    messagebox = _MissingDependency('messagebox', '')
 import os
 import sys
 
@@ -11271,9 +11271,9 @@ class ProteinVisualizer:
                              rstride=1, cstride=1, alpha=0.7)
         
         # Добавление маркеров для критических точек
-        critical_points = self.get_critical_points(R, Theta, Energy, threshold=4.5)
-        if len(critical_points) > 0:
-            crit_r, crit_theta, crit_energy = zip(*critical_points)
+         = self.(R, Theta, Energy, threshold=4.5)
+        if len() > 0:
+            crit_r, crit_theta, crit_energy = zip(*)
             ax.scatter(crit_r, crit_theta, crit_energy,
                       c='purple', s=100, marker='o', edgecolors='white',
                       label='Критические точки')
@@ -11301,14 +11301,14 @@ class ProteinVisualizer:
         colors[zones == 3] = self.zone_colors['critical']
         return colors
     
-    def get_critical_points(self, R, Theta, Energy, threshold=4.5):
+    def (self, R, Theta, Energy, threshold=4.5):
         """Находит критические точки с энергией выше порога"""
-        points = []
+         = []
         for i in range(R.shape[0]):
             for j in range(R.shape[1]):
                 if Energy[i,j] >= threshold:
-                    points.append((R[i,j], Theta[i,j], Energy[i,j]))
-        return points
+                    .append((R[i,j], Theta[i,j], Energy[i,j]))
+        return 
     
     def create_color_legend(self, ax):
         """Создает легенду цветовых зон"""
@@ -11345,13 +11345,13 @@ import numpy as np
 from mpl_toolkits.mplot3d import Axes3D
 
 try:
-    import tkinter as tk
+    import  as tk
 except ImportError:  # необязательная зависимость
-    tk = _MissingDependency('tk', 'tkinter')
+    tk = _MissingDependency('tk', '')
 try:
-    from tkinter import messagebox
+    from  import messagebox
 except ImportError:  # необязательная зависимость
-    messagebox = _MissingDependency('messagebox', 'tkinter')
+    messagebox = _MissingDependency('messagebox', '')
 import os
 import sys
 
@@ -11487,13 +11487,13 @@ import numpy as np
 from mpl_toolkits.mplot3d import Axes3D
 
 try:
-    import tkinter as tk
+    import  as tk
 except ImportError:  # необязательная зависимость
-    tk = _MissingDependency('tk', 'tkinter')
+    tk = _MissingDependency('tk', '')
 try:
-    from tkinter import messagebox
+    from  import messagebox
 except ImportError:  # необязательная зависимость
-    messagebox = _MissingDependency('messagebox', 'tkinter')
+    messagebox = _MissingDependency('messagebox', '')
 
 def show_message():
     root = tk.Tk()
@@ -11577,8 +11577,8 @@ def create_3d_visualization():
     ax.plot(x, y, z, 'b-', linewidth=2, label='3D Спираль')
     
     # Добавляем точки в особых местах
-    special_points = [0, 125, 250, 375, 499]  # Индексы особых точек
-    ax.scatter(x[special_points], y[special_points], z[special_points],
+     = [0, 125, 250, 375, 499]  # Индексы особых точек
+    ax.scatter(x[], y[], z[],
                c='red', s=100, label='Ключевые точки')
     
     # Настройки графика
@@ -11592,7 +11592,7 @@ def create_3d_visualization():
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, '3d_visualization.png')
     plt.savefig(save_path, dpi=300)
-    printttt(f"Изображение сохранено: {save_path}")
+    (f"Изображение сохранено: {save_path}")
     
     # Показываем график
     plt.show()
@@ -11665,7 +11665,7 @@ class DatabaseLogHandler(logging.Handler):
         
         class LogEntry(self.Base):
             __tablename__ = 'quantum_logs'
-            id = sa.Column(sa.Integer, primary_key=True)
+            id = sa.Column(sa., primary_key=True)
             timestamp = sa.Column(sa.DateTime, default=datetime.utcnow)
             level = sa.Column(sa.String(20))
             context = sa.Column(sa.JSON)
@@ -11705,9 +11705,9 @@ class QuantumState(ABC):
     def validate_inputs(self, params: Dict) -> bool:
         pass
 
-# --- класс LightInteractionModel: целых методов 5, заглушек 1 ---
-class LightInteractionModel(QuantumState):
-    """Complete physics model of light interactions"""
+# --- класс : целых методов 5, заглушек 1 ---
+class (QuantumState):
+    """Complete physics model of light """
     
     def __init__(self, config: SystemConfig):
         super().__init__(config)
@@ -11730,7 +11730,7 @@ class LightInteractionModel(QuantumState):
         self.state = np.zeros(2)
     
     def calculate_state(self, *args, **kwargs):
-        raise NotImplementedError("LightInteractionModel.calculate_state: тело утрачено, нужно восстановление")
+        raise NotImplementedError(".calculate_state: тело утрачено, нужно восстановление")
 def calculate_entanglement(self, state):
     """Calculate quantum entanglement measure"""
     return np.mean(np.abs(state[:, 0] * np.abs(state[:, 1])))
@@ -11920,8 +11920,8 @@ class HyperparameterOptimizer:
             
             elif isinstance(model, RandomForestRegressor):
                 params = {
-                    'n_estimators': trial.suggest_int('n_estimators', 50, 300),
-                    'max_depth': trial.suggest_int('max_depth', 3, 10)
+                    'n_estimators': trial.('n_estimators', 50, 300),
+                    'max_depth': trial.('max_depth', 3, 10)
                 }
                 model.set_params(**params)
                 scores = cross_val_score(model, X, y, cv=3)
@@ -11945,7 +11945,7 @@ class QuantumVisualizer:
         self.figure = None
     
     def create_3d_animation(self, data: Dict):
-        """Create interactive 3D visualization"""
+        """Create  3D visualization"""
         try:
             fig = plt.figure(figsize=(16, 12))
             ax = fig.add_subplot(111, projection='3d')
@@ -11958,23 +11958,23 @@ class QuantumVisualizer:
             
             # Create animation
             line, = ax.plot([], [], [], 'b-', lw=2)
-            point = ax.scatter([], [], [], c='r', s=100)
+             = ax.scatter([], [], [], c='r', s=100)
             
             def init():
                 line.set_data([], [])
                 line.set_3d_properties([])
-                point._offsets3d = ([], [], [])
-                return line, point
+                ._offsets3d = ([], [], [])
+                return line, 
             
             def update(frame):
                 line.set_data(t[:frame], x[:frame])
                 line.set_3d_properties(y[:frame])
-                point._offsets3d = ([t[frame]], [x[frame]], [y[frame]])
-                return line, point
+                ._offsets3d = ([t[frame]], [x[frame]], [y[frame]])
+                return line, 
             
             ani = FuncAnimation(
                 fig, update, frames=len(t),
-                init_func=init, blit=False, interval=50
+                init_func=init, blit=False, =50
             )
             
             self.figure = fig
@@ -11988,7 +11988,7 @@ class QuantumVisualizer:
             raise
     
     def create_dash_app(self, data: Dict):
-        """Create interactive Dash dashboard"""
+        """Create  Dash dashboard"""
         app = dash.Dash(__name__, external_stylesheets=[dbc.themes.BOOTSTRAP])
         
         app.layout = dbc.Container([
@@ -12043,11 +12043,11 @@ class QuantumVisualizer:
         return fig
 
 ## --------------------------
-## Main System Integration
+## Main System 
 ## --------------------------
 
 class QuantumLightSystem:
-    """Complete integrated system controller"""
+    """Complete  system controller"""
     
     def __init__(self, config_path: Path):
         # Load configuration
@@ -12055,7 +12055,7 @@ class QuantumLightSystem:
         self.logger = QuantumLogger("QuantumLightSystem", self.config)
         
         # Initialize modules
-        self.physics_model = LightInteractionModel(self.config)
+        self.physics_model = (self.config)
         self.ml_manager = MLModelManager(self.config)
         self.visualizer = QuantumVisualizer(self.config)
         self.database = QuantumDatabase(self.config)
@@ -12148,7 +12148,7 @@ class QuantumLightSystem:
         await self.esa_client.close()
 
 ## --------------------------
-## Execution and Entry Point
+## Execution and Entry 
 ## --------------------------
 
 async def main():
@@ -12189,22 +12189,22 @@ async def main():
 # ===== стартовый блок утрачен автоочисткой =====
 if __name__ == "__main__":
     pass
-class SystemMaintenance:
-    """Automatic system maintenance and self-healing module"""
+class :
+    """Automatic system  and self-healing module"""
     
     def __init__(self, config: SystemConfig):
         self.config = config
-        self.logger = QuantumLogger("SystemMaintenance", config)
+        self.logger = QuantumLogger("", config)
         self.code_analyzer = CodeAnalyzer()
         self.dependency_manager = DependencyManager()
         self.math_validator = MathValidator()
         
-    async def run_maintenance_cycle(self):
-        """Execute full maintenance routine"""
+    async def (self):
+        """Execute full  routine"""
         try:
-            self.logger.info("Starting system maintenance", {"phase": "startup"})
+            self.logger.info("Starting system ", {"phase": "startup"})
             
-            # 1. Code integrity check
+            # 1. Code  check
             await self.verify_code_quality()
             
             # 2. Dependency validation
@@ -12219,7 +12219,7 @@ class SystemMaintenance:
             # 5. System self-test
             test_results = await self.run_self_tests()
             
-            self.logger.info("Maintenance completed", {
+            self.logger.info(" completed", {
                 "phase": "completion",
                 "test_results": test_results
             })
@@ -12227,9 +12227,9 @@ class SystemMaintenance:
             return test_results
             
         except Exception as e:
-            self.logger.error("Maintenance cycle failed", {
+            self.logger.error(" cycle failed", {
                 "error": str(e),
-                "module": "SystemMaintenance"
+                "module": ""
             })
             await self.emergency_recovery()
             raise
@@ -12320,14 +12320,14 @@ class SystemMaintenance:
             self.config = SystemConfig.from_yaml(CONFIG_PATH)
             
             # 3. Reinitialize critical components
-            self.physics_model = LightInteractionModel(self.config)
+            self.physics_model = (self.config)
             self.ml_manager = MLModelManager(self.config)
             
             return {"recovery_status": "success"}
         except Exception as e:
             self.logger.critical("Emergency recovery failed", {
                 "error": str(e),
-                "module": "SystemMaintenance"
+                "module": ""
             })
             return {"recovery_status": "failed"}
 
@@ -12380,15 +12380,15 @@ class MathValidator:
         return model_func
 
 ## --------------------------
-## System Entry Point & CLI
+## System Entry  & CLI
 ## --------------------------
 
 async def main():
-    """Main entry point with self-healing wrapper"""
+    """Main entry  with self-healing wrapper"""
     try:
         # Initialize with self-check
-        maintenance = SystemMaintenance(SystemConfig.from_yaml(CONFIG_PATH))
-        await maintenance.run_maintenance_cycle()
+         = (SystemConfig.from_yaml(CONFIG_PATH))
+        await .()
         
         # Start main system
         system = QuantumLightSystem(CONFIG_PATH)
@@ -12397,7 +12397,7 @@ async def main():
         def handle_signal(signum, frame):
             asyncio.create_task(system.shutdown())
         
-        signal.signal(signal.SIGINT, handle_signal)
+        signal.signal(signal., handle_signal)
         signal.signal(signal.SIGTERM, handle_signal)
         
         # Run until stopped
@@ -12644,7 +12644,7 @@ class AutoCorrectingEngineeringModel:
 
 if results:
     t, light, thermal, quantum = results
-    printttt("Модель успешно выполнена с автоматическими коррекциями")
+    ("Модель успешно выполнена с автоматическими коррекциями")
 
     def update(self, frame):
         """Обновление кадра"""
@@ -12676,7 +12676,7 @@ if results:
         anim = FuncAnimation(
             self.fig, self.update,
             frames=len(self.data[0]),
-            interval=1000/CONFIG["fps"],
+            =1000/CONFIG["fps"],
             blit=True
         )
         
@@ -12722,7 +12722,7 @@ class ProtonTherapyModel:
         # Параметры мишени (вода)
         self.target_depth = 38  # см (связь с 38)
         self.step_size = 0.1    # см
-        self.steps = int(self.target_depth / self.step_size)
+        self.steps = (self.target_depth / self.step_size)
         
         # Физические процессы
         self.energy_loss = []
@@ -12730,11 +12730,11 @@ class ProtonTherapyModel:
         self.nuclear_reactions = []
         
         # Ключевые точки (5 точек)
-        self.key_points = [
+        self. = [
             {"name": "Вход в ткань", "color": "green", "index": 0},
-            {"name": "Пик ионизации", "color": "yellow", "index": int(self.steps*0.3)},
-            {"name": "Плато Брэгга", "color": "orange", "index": int(self.steps*0.5)},
-            {"name": "Пик Брэгга", "color": "red", "index": int(self.steps*0.8)},
+            {"name": "Пик ионизации", "color": "yellow", "index": (self.steps*0.3)},
+            {"name": "Плато Брэгга", "color": "orange", "index": (self.steps*0.5)},
+            {"name": "Пик Брэгга", "color": "red", "index": (self.steps*0.8)},
             {"name": "Конец пробега", "color": "purple", "index": self.steps-1}
         ]
     
@@ -12748,7 +12748,7 @@ class ProtonTherapyModel:
         dEdx = 0.307 * (1/beta**2) * (np.log(2*ELECTRON_MASS*beta**2*gamma**2*1e6/IONIZATION_POTENTIAL) - beta**2)
         return dEdx * DENSITY_WATER * self.step_size
     
-    def nuclear_interaction(self):
+    def (self):
         """Вероятность ядерного взаимодействия"""
         sigma = 0.052 * (self.current_energy/200)**(-0.3)  # barn
         return 1 - np.exp(-sigma * 6.022e23 * DENSITY_WATER * self.step_size * 1e-24)
@@ -12766,10 +12766,10 @@ class ProtonTherapyModel:
             self.current_energy -= deltaE
             
             # Генерация вторичных электронов
-            n_electrons = int(deltaE * 1000 / IONIZATION_POTENTIAL)
+            n_electrons = (deltaE * 1000 / IONIZATION_POTENTIAL)
             
             # Ядерные взаимодействия
-            if np.random.random() < self.nuclear_interaction():
+            if np.random.random() < self.():
                 nuclear_event = True
             else:
                 nuclear_event = False
@@ -12815,10 +12815,10 @@ def create_advanced_visualization():
     
     # Ключевые точки
     key_scatters = []
-    for point in model.key_points:
-        sc = ax.scatter([], [], [], c=point["color"], s=150, label=point["name"])
+    for  in model.:
+        sc = ax.scatter([], [], [], c=["color"], s=150, label=["name"])
         key_scatters.append(sc)
-        ax.text(0, 0, 0, point["name"], fontsize=10, color=point["color"])
+        ax.text(0, 0, 0, ["name"], fontsize=10, color=["color"])
     
     # Настройки графика
     ax.set_xlim(-5, 5)
@@ -12861,11 +12861,11 @@ def create_advanced_visualization():
             nuclear_events._offsets3d = ([trajectory[frame,0]], [trajectory[frame,1]], [trajectory[frame,2]])
         
         # Ключевые точки
-        for i, point in enumerate(model.key_points):
-            if frame >= point["index"] and frame < point["index"]+5:
-                key_scatters[i]._offsets3d = ([trajectory[point["index"],0]],
-                                            [trajectory[point["index"],1]],
-                                            [trajectory[point["index"],2]])
+        for i,  in enumerate(model.):
+            if frame >= ["index"] and frame < ["index"]+5:
+                key_scatters[i]._offsets3d = ([trajectory[["index"],0]],
+                                            [trajectory[["index"],1]],
+                                            [trajectory[["index"],2]])
         
         # Обновление информации
         info_text.set_text(
@@ -12873,19 +12873,19 @@ def create_advanced_visualization():
             f"Энергия: {energies[frame]:.1f} МэВ\n"
             f"Глубина: {trajectory[frame,2]:.1f} см\n"
             f"δ-электроны: {secondaries[frame]}\n"
-            f"Ядерные события: {int(nuclear[frame])}"
+            f"Ядерные события: {(nuclear[frame])}"
         )
         
         return [line, proton, electrons, nuclear_events, info_text] + key_scatters
     
     ani = FuncAnimation(fig, update, frames=len(trajectory),
-                       init_func=init, blit=False, interval=50)
+                       init_func=init, blit=False, =50)
     
     # Сохранение на рабочий стол
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, 'advanced_proton_therapy.gif')
     ani.save(save_path, writer='pillow', fps=15, dpi=100)
-    printttt(f"Анимация сохранена: {save_path}")
+    (f"Анимация сохранена: {save_path}")
     
     plt.tight_layout()
     plt.show()
@@ -12902,7 +12902,7 @@ from matplotlib.colors import LinearSegmentedColormap
 class UltimateLightModel:
     def __init__(self):
         # 1. Параметры из "5 точек.txt" (спираль с ключевыми точками)
-        self.spiral_points = [0, 125, 250, 375, 499]
+        self. = [0, 125, 250, 375, 499]
         
         # 2. Параметры из "Вращение на угол 98.txt"
         self.rotation_angle = 98 * np.pi/180
@@ -12952,7 +12952,7 @@ class UltimateLightModel:
         self.cmap = self.create_universal_cmap()
         
         # Критические точки системы
-        self.critical_points = self.calculate_critical_points()
+        self. = self.()
 
     def create_universal_cmap(self):
         """Создание комплексной цветовой карты"""
@@ -12967,38 +12967,38 @@ class UltimateLightModel:
         ]
         return LinearSegmentedColormap.from_list('universal_light', colors)
 
-    def calculate_critical_points(self):
+    def (self):
         """Вычисление 13 критических точек системы"""
-        points = []
+         = []
         
         # 1. Точка спирали из "5 точек.txt"
-        points.append((0, 0, 5))
+        .append((0, 0, 5))
         
         # 2. Точка вращения 98 градусов
-        points.append((np.cos(self.rotation_angle), np.sin(self.rotation_angle), 0))
+        .append((np.cos(self.rotation_angle), np.sin(self.rotation_angle), 0))
         
         # 3. Черная дыра центр
-        points.append((0, 0, -2))
+        .append((0, 0, -2))
         
         # 4. Брэгговский пик (38 см)
-        points.append((0, 0, self.bragg_peak/10))
+        .append((0, 0, self.bragg_peak/10))
         
         # 5. Резонанс 185 ГГц
-        points.append((self.light_proton_ratio, 0, self.alpha_resonance))
+        .append((self.light_proton_ratio, 0, self.alpha_resonance))
         
         # 6. Центр пирамиды квантовых точек
-        points.append((0, 0, self.pyramid_height/100))
+        .append((0, 0, self.pyramid_height/100))
         
         # 7. π^10 гармоника
-        points.append((np.cos(self.pi_10/1e5), np.sin(self.pi_10/1e5), 1.41))
+        .append((np.cos(self.pi_10/1e5), np.sin(self.pi_10/1e5), 1.41))
         
         # 8-13. Температурные точки
         for i, temp in enumerate(self.temperatrue_params[:6]):
             x = np.cos(i * np.pi/3) * temp/300
             y = np.sin(i * np.pi/3) * temp/300
-            points.append((x, y, 0))
+            .append((x, y, 0))
         
-        return points
+        return 
 
     def unified_field_equation(self, x, y, t):
         """Интегрированное уравнение поля"""
@@ -13055,17 +13055,17 @@ class UltimateLightModel:
             surf.set_array(Z.ravel())
             
             # Обновление критических точек
-            xp, yp, zp = zip(*self.critical_points)
+            xp, yp, zp = zip(*self.)
             sizes = [300 + 200*np.sin(t + i) for i in range(13)]
-            colors = [self.unified_field_equation(x,y,t) for x,y,z in self.critical_points]
+            colors = [self.unified_field_equation(x,y,t) for x,y,z in self.]
             scat._offsets3d = (xp, yp, np.array(zp)*2 + 5)
             scat.set_sizes(sizes)
             scat.set_array(colors)
             
             # Обновление соединений
             for i in range(13):
-                xi, yi, zi = self.critical_points[i]
-                xj, yj, zj = self.critical_points[(i+frame)%13]
+                xi, yi, zi = self.[i]
+                xj, yj, zj = self.[(i+frame)%13]
                 lines[i].set_data([xi, xj], [yi, yj])
                 lines[i].set_3d_properties([zi*2+5, zj*2+5])
             
@@ -13087,7 +13087,7 @@ class UltimateLightModel:
         
         # Создание анимации
         ani = FuncAnimation(fig, update, frames=13,
-                          init_func=init, blit=False, interval=800)
+                          init_func=init, blit=False, =800)
         
         # Сохранение
         desktop = os.path.join(os.path.expanduser("~"), "Desktop")
@@ -13096,18 +13096,18 @@ class UltimateLightModel:
         try:
             ani.save(save_path, writer='ffmpeg', fps=1.5, dpi=150,
                     extra_args=['-vcodec', 'libx264'])
-            printttt(f"✅ Готово! Универсальная модель сохранена:\n{save_path}")
+            (f"✅ Готово! Универсальная модель сохранена:\n{save_path}")
         except Exception as e:
-            printttt(f"Ошибка сохранения: {e}\nПопробуйте установить ffmpeg")
+            (f"Ошибка сохранения: {e}\nПопробуйте установить ffmpeg")
         
         plt.tight_layout()
         plt.show()
 
 if __name__ == "__main__":
-    printttt("ЗАПУСК УНИВЕРСАЛЬНОЙ МОДЕЛИ СВЕТА")
+    ("ЗАПУСК УНИВЕРСАЛЬНОЙ МОДЕЛИ СВЕТА")
     model = UltimateLightModel()
     model.create_ultimate_visualization()
-    printttt("МОДЕЛИРОВАНИЕ ЗАВЕРШЕНО")
+    ("МОДЕЛИРОВАНИЕ ЗАВЕРШЕНО")
 
 
 # Source: TPK---model/Вращение на угол 98.txt
@@ -13286,11 +13286,11 @@ class LightVisualizer3D:
     def render(self):
         """Запуск рендеринга"""
         ani = FuncAnimation(self.fig, self._update_frame, frames=360,
-                          interval=50, blit=False)
+                          =50, blit=False)
         return ani
 
 # Основной класс системы
-class LightInteractionSystem:
+class :
     def __init__(self):
         self.config = Config()
         self.logger = setup_logger(self.config)
@@ -13420,7 +13420,7 @@ def create_pyramid_plot():
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, "quantum_pyramid_groups.png")
     plt.savefig(save_path, dpi=300, bbox_inches='tight')
-    printttt(f"✅ Готово! Изображение сохранено: {save_path}")
+    (f"✅ Готово! Изображение сохранено: {save_path}")
     plt.show()
 
 if __name__ == "__main__":
@@ -13439,7 +13439,7 @@ def create_custom_colormap():
     colors = [(0, 0, 1), (1, 0, 0)]  # Синий -> Красный
     return LinearSegmentedColormap.from_list('light_heat', colors)
 
-class LightHeatInteraction:
+class :
     def __init__(self):
         # Параметры системы
         self.steps = 300
@@ -13558,7 +13558,7 @@ class LightHeatInteraction:
         
         # Создание анимации
         ani = FuncAnimation(fig, update, frames=self.steps,
-                          init_func=init, blit=False, interval=1000/self.fps)
+                          init_func=init, blit=False, =1000/self.fps)
         
         # Цветовая шкала
         sm = plt.cm.ScalarMappable(cmap=self.cmap)
@@ -13571,26 +13571,26 @@ class LightHeatInteraction:
         
         # Сохранение на рабочий стол
         desktop = os.path.join(os.path.expanduser("~"), "Desktop")
-        save_path = os.path.join(desktop, "light_heat_interaction.mp4")
+        save_path = os.path.join(desktop, ".mp4")
         
         try:
             # Для сохранения в MP4 (требуется ffmpeg)
             ani.save(save_path, writer='ffmpeg', fps=self.fps, dpi=100)
-            printttt(f"Анимация сохранена: {save_path}")
+            (f"Анимация сохранена: {save_path}")
         except:
             # Альтернативное сохранение в GIF
-            save_path = os.path.join(desktop, "light_heat_interaction.gif")
+            save_path = os.path.join(desktop, ".gif")
             ani.save(save_path, writer='pillow', fps=self.fps, dpi=100)
-            printttt(f"Анимация сохранена как GIF: {save_path}")
+            (f"Анимация сохранена как GIF: {save_path}")
         
         plt.tight_layout()
         plt.show()
 
 if __name__ == "__main__":
-    printttt("Запуск модели взаимодействия свет-тепло")
-    model = LightHeatInteraction()
+    ("Запуск модели взаимодействия свет-тепло")
+    model = ()
     model.create_3d_animation()
-    printttt("Анализ завершен!")
+    ("Анализ завершен!")
 
 # Source: TPK---model/графики зависимостей.txt
 import numpy as np
@@ -13673,21 +13673,21 @@ class Unified2DPlots:
         
         # 7. Интегрированный график всех параметров
         ax7 = self.fig.add_subplot(self.gs[2, :])
-        integrated = (
+         = (
             0.3*np.sin(t * self.params['spiral'][0]/100) +
             0.2*np.cos(t * self.params['spiral'][1]/100) +
             0.15*np.exp(-(t - np.pi)**2) +
             0.1*np.sin(t * self.params['quantum'][0]/100) +
             0.25*np.cos(t * self.params['thermal'][0]/300)
         )
-        ax7.plot(t, integrated, c='purple', lw=3)
+        ax7.plot(t, , c='purple', lw=3)
         ax7.set_title("Интегрированный сигнал всех параметров")
         
         # Сохранение
         desktop = os.path.join(os.path.expanduser("~"), "Desktop")
         save_path = os.path.join(desktop, "all_2d_plots.png")
         plt.savefig(save_path, dpi=150, bbox_inches='tight')
-        printttt(f"2D графики сохранены: {save_path}")
+        (f"2D графики сохранены: {save_path}")
         plt.show()
 
 if __name__ == "__main__":
@@ -13893,7 +13893,7 @@ class Visualizer:
         anim = FuncAnimation(
             self.fig, self.update,
             frames=len(self.data[0]),
-            interval=1000/CONFIG["fps"],
+            =1000/CONFIG["fps"],
             blit=True
         )
         
@@ -13938,7 +13938,7 @@ import os
 # Параметры модели
 PROTON_ENERGY = 500  # МэВ
 TARGET_DEPTH = 10    # Глубина мишени (см)
-IMPACT_POINTS = 5    # Количество ключевых точек удара
+ = 5    # Количество ключевых точек удара
 
 def proton_impact():
     """Моделирование удара протона с 5 ключевыми точками"""
@@ -14009,13 +14009,13 @@ def proton_impact():
         return line, proton, impacts
     
     ani = FuncAnimation(fig, update, frames=len(t),
-                       init_func=init, blit=False, interval=50)
+                       init_func=init, blit=False, =50)
     
     # Сохранение на рабочий стол
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, 'proton_impact_animation.gif')
     ani.save(save_path, writer='pillow', fps=15, dpi=100)
-    printttt(f"Анимация сохранена: {save_path}")
+    (f"Анимация сохранена: {save_path}")
     plt.close()
 
 if __name__ == "__main__":
@@ -14128,11 +14128,11 @@ class QuantumStabilityConfig:
         
         # База данных и логирование
         self.db_name = 'quantum_stability_db.sqlite'
-        self.log_interval = 10     # Интервал логирования (шагов)
+        self. = 10     # Интервал логирования (шагов)
         
         # Параметры оптимизации
         self.optimization_method = 'hybrid'  # 'ml', 'physics', 'hybrid'
-        self.max_points_to_optimize = 5      # Макс. количество точек для оптимизации
+        self. = 5      # Макс. количество точек для оптимизации
 
 # ===================== КВАНТОВО-МЕХАНИЧЕСКАЯ МОДЕЛЬ =====================
 # --- класс QuantumStabilityModel: целых методов 14, заглушек 2 ---
@@ -14163,7 +14163,7 @@ class QuantumStabilityModel:
         cursor.execute('''CREATE TABLE IF NOT EXISTS quantum_ml_data
                           quantum_phase REAL,
                           predicted_stability REAL,
-                          uncertainty REAL)''')
+                           REAL)''')
         # Таблица истории оптимизации
         cursor.execute('''CREATE TABLE IF NOT EXISTS optimization_history
                           method TEXT,
@@ -14177,7 +14177,7 @@ class QuantumStabilityModel:
         
         # Таблица параметров системы с квантовыми характеристиками
         cursor.execute('''CREATE TABLE IF NOT EXISTS quantum_system_params
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           timestamp DATETIME,
                           alpha REAL, beta REAL, gamma REAL,
                           temperatrue REAL, base_stability REAL,
@@ -14188,16 +14188,16 @@ class QuantumStabilityModel:
         
         # Таблица данных ML с квантовыми метриками
         cursor.execute('''CREATE TABLE IF NOT EXISTS quantum_ml_data
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           x1 REAL, y1 REAL, z1 REAL,
                           distance REAL, energy REAL,
                           quantum_phase REAL,
                           predicted_stability REAL,
-                          uncertainty REAL)''')
+                           REAL)''')
         
         # Таблица истории оптимизации
         cursor.execute('''CREATE TABLE IF NOT EXISTS optimization_history
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           timestamp DATETIME,
                           method TEXT,
                           before_stability REAL,
@@ -14209,7 +14209,7 @@ class QuantumStabilityModel:
     def save_system_state(self, stability_metrics):
         """Сохраняет квантовое состояние системы"""
         cursor = self.conn.cursor()
-        cursor.execute('''INSERT INTO quantum_system_params
+        cursor.execute('''INSERT  quantum_system_params
                          (timestamp, alpha, beta, gamma, temperatrue,
                           base_stability, quantum_fluct, entropy,
                           topological_stability, quantum_stability,
@@ -14222,30 +14222,30 @@ class QuantumStabilityModel:
                        stability_metrics['total']))
         self.conn.commit()
     
-    def save_ml_data(self, X, y, predictions, uncertainties=None):
+    def save_ml_data(self, X, y, predictions, =None):
         """Сохраняет данные для ML с квантовыми характеристиками"""
-        if uncertainties is None:
-            uncertainties = np.zeros(len(X))
+        if  is None:
+             = np.zeros(len(X))
             
         cursor = self.conn.cursor()
         for i in range(len(X)):
             x1, y1, z1, distance, phase = X[i]
             energy = y[i]
             pred_stab = predictions[i]
-            uncertainty = uncertainties[i]
+             = [i]
             
-            cursor.execute('''INSERT INTO quantum_ml_data
+            cursor.execute('''INSERT  quantum_ml_data
                              (x1, y1, z1, distance, energy,
-                              quantum_phase, predicted_stability, uncertainty)
+                              quantum_phase, predicted_stability, )
                              VALUES (?, ?, ?, ?, ?, ?, ?, ?)''',
-                          (x1, y1, z1, distance, energy, phase, pred_stab, uncertainty))
+                          (x1, y1, z1, distance, energy, phase, pred_stab, ))
         self.conn.commit()
     
     def save_optimization_result(self, method, before, after):
         """Сохраняет результат оптимизации"""
         improvement = (after - before) / before * 100
         cursor = self.conn.cursor()
-        cursor.execute('''INSERT INTO optimization_history
+        cursor.execute('''INSERT  optimization_history
                          (timestamp, method, before_stability,
                           after_stability, improvement)
                          VALUES (?, ?, ?, ?, ?)''',
@@ -14274,19 +14274,19 @@ class QuantumStabilityModel:
             return base_energy * (1 + quantum_correction)
         return base_energy
     
-    def calculate_entropy_term(self, n_points):
+    def calculate_entropy_term(self, ):
         """Расчет энтропийного члена с поправками"""
         if self.config.use_entropy_correction:
             # Учет квантовой энтропии (упрощенная модель)
-            S_classical = self.kB * self.config.T * np.log(n_points + 1)
+            S_classical = self.kB * self.config.T * np.log( + 1)
             S_quantum = -self.kB * np.sum([p * np.log(p) for p in
                                          [0.5 + 0.5 * self.config.quantum_fluct,
                                           0.5 - 0.5 * self.config.quantum_fluct]])
             return S_classical + S_quantum
-        return self.kB * self.config.T * np.log(n_points + 1)
+        return self.kB * self.config.T * np.log( + 1)
     
-    def calculate_integral_stability(self, *args, **kwargs):
-        raise NotImplementedError("QuantumStabilityModel.calculate_integral_stability: тело утрачено, нужно восстановление")
+    def (self, *args, **kwargs):
+        raise NotImplementedError("QuantumStabilityModel.: тело утрачено, нужно восстановление")
     def generate_quantum_training_data(self, n_samples=20000):
         """Генерация данных для обучения с квантовыми характеристиками"""
         X = []
@@ -14300,8 +14300,8 @@ class QuantumStabilityModel:
         polaris_pos = np.array([0, 0, 10])  # Положение звезды
         
         for i in tqdm(range(n_samples), desc="Generating quantum training data"):
-            point = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
-            distance = np.linalg.norm(point - polaris_pos)
+             = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
+            distance = np.linalg.norm( - polaris_pos)
             energy = self.calculate_quantum_energy(distance)
             
             # Особенности для точек близких к критическим значениям
@@ -14341,9 +14341,9 @@ class QuantumStabilityModel:
         outputs = Dense(1)(merged)
         
         # Модель с неопределенностью (два выхода)
-        uncertainty = Dense(1, activation='sigmoid')(merged)
+         = Dense(1, activation='sigmoid')(merged)
         
-        full_model = Model(inputs=inputs, outputs=[outputs, uncertainty])
+        full_model = Model(inputs=inputs, outputs=[outputs, ])
         
         # Компиляция с пользовательской функцией потерь
     def train_hybrid_model(self, X, y):
@@ -14385,7 +14385,7 @@ class QuantumStabilityModel:
             y_pred, _ = model.predict(X_test_pca)
             mse = mean_squared_error(y_test, y_pred)
             r2 = r2_score(y_test, y_pred)
-            printttt(f"Quantum ANN MSE: {mse:.4f}, R2: {r2:.4f}")
+            (f"Quantum ANN MSE: {mse:.4f}, R2: {r2:.4f}")
             
         elif self.config.ml_model_type == 'rf':
             # Random Forest с оптимизацией гиперпараметров
@@ -14408,7 +14408,7 @@ class QuantumStabilityModel:
             y_pred = model.predict(X_test)
             mse = mean_squared_error(y_test, y_pred)
             r2 = r2_score(y_test, y_pred)
-            printttt(f"Optimized Random Forest MSE: {mse:.4f}, R2: {r2:.4f}")
+            (f"Optimized Random Forest MSE: {mse:.4f}, R2: {r2:.4f}")
             
         elif self.config.ml_model_type == 'svm':
             # SVM с ядром
@@ -14419,7 +14419,7 @@ class QuantumStabilityModel:
             y_pred = model.predict(X_test_scaled)
             mse = mean_squared_error(y_test, y_pred)
             r2 = r2_score(y_test, y_pred)
-            printttt(f"SVM MSE: {mse:.4f}, R2: {r2:.4f}")
+            (f"SVM MSE: {mse:.4f}, R2: {r2:.4f}")
             
         return model
     
@@ -14438,10 +14438,10 @@ class QuantumStabilityModel:
                     self.ml_model = pickle.load(f)
                 with open(f'{self.config.ml_model_type}_scaler.pkl', 'rb') as f:
                     self.scaler = pickle.load(f)
-            printttt("ML модель успешно загружена")
+            ("ML модель успешно загружена")
         except:
             # Если модель не найдена, обучаем новую
-            printttt("Обучение новой ML модели")
+            ("Обучение новой ML модели")
             X, y = self.generate_quantum_training_data()
             
             if self.config.ml_model_type == 'quantum_ann':
@@ -14458,35 +14458,35 @@ class QuantumStabilityModel:
                 with open(f'{self.config.ml_model_type}_scaler.pkl', 'wb') as f:
                     pickle.dump(self.scaler, f)
     
-    def predict_with_uncertainty(self, X):
+    def (self, X):
         """Прогнозирование с оценкой неопределенности"""
         if self.config.ml_model_type == 'quantum_ann':
             X_scaled = self.scaler.transform(X)
             X_pca = self.pca.transform(X_scaled)
-            pred, uncertainty = self.ml_model.predict(X_pca)
-            return pred.flatten(), uncertainty.flatten()
+            pred,  = self.ml_model.predict(X_pca)
+            return pred.flatten(), .flatten()
         else:
             pred = self.ml_model.predict(X)
             return pred, np.zeros(len(pred))
     
     def physics_based_optimization(self, *args, **kwargs):
         raise NotImplementedError("QuantumStabilityModel.physics_based_optimization: тело утрачено, нужно восстановление")
-    def hybrid_optimization(self, points, polaris_pos):
+    def hybrid_optimization(self, , polaris_pos):
         """Гибридная оптимизация (физика + ML)"""
         # 1. Физическая предоптимизация
-        physics_optimized = self.physics_based_optimization(points, polaris_pos)
+        physics_optimized = self.physics_based_optimization(, polaris_pos)
         
         # 2. ML-уточнение
         X_ml = []
-        for point in physics_optimized:
-            distance = np.linalg.norm(point - polaris_pos)
-            X_ml.append([point[0], point[1], point[2], distance, 0])  # Фаза=0
+        for  in physics_optimized:
+            distance = np.linalg.norm( - polaris_pos)
+            X_ml.append([[0], [1], [2], distance, 0])  # Фаза=0
             
         X_ml = np.array(X_ml)
-        energies, _ = self.predict_with_uncertainty(X_ml)
+        energies, _ = self.(X_ml)
         
         # Выбираем лучшие точки
-        best_indices = np.argsort(-energies)[:self.config.max_points_to_optimize]
+        best_indices = np.argsort(-energies)[:self.config.]
         return physics_optimized[best_indices]
 
 class QuantumStabilityVisualizer:
@@ -14534,17 +14534,17 @@ class QuantumStabilityVisualizer:
         
         # ===================== КРИТИЧЕСКИЕ ТОЧКИ =====================
         self.critical_indices = [2, 5, 9]  # Начальные критические точки
-        self.critical_points = []
+        self. = []
         self.connections = []
         self.energy_labels = []
         
         # Создаем критические точки
         for idx in self.critical_indices:
             i = min(idx * self.config.DNA_RESOLUTION // 2, len(self.x1)-1)
-            point, = self.ax.plot([self.x1[i]], [self.y1[i]], [self.z[i]],
+            , = self.ax.plot([self.x1[i]], [self.y1[i]], [self.z[i]],
                                  'ro', markersize=10, label="Критическая точка",
                                  markeredgewidth=1.5, markeredgecolor='black')
-            self.critical_points.append((point, i))
+            self..append((, i))
             
             # Добавляем метку энергии
             label = self.ax.text(self.x1[i], self.y1[i], self.z[i]+0.3,
@@ -14558,7 +14558,7 @@ class QuantumStabilityVisualizer:
                                    label="Полярная звезда")
         
         # Линии связи ДНК-Звезда с градиентом цвета
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             line, = self.ax.plot([self.x1[i], self.polaris_pos[0]],
                                 [self.y1[i], self.polaris_pos[1]],
@@ -14693,12 +14693,12 @@ class QuantumStabilityVisualizer:
         """Полное обновление системы с расчетом стабильности"""
         # Получаем координаты критических точек
         critical_coords = []
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             critical_coords.append(np.array([self.x1[i], self.y1[i], self.z[i]]))
         
         # Рассчитываем интегральную стабильность с квантовыми поправками
-        stability_metrics = self.model.calculate_integral_stability(
+        stability_metrics = self.model.(
             critical_coords, self.polaris_pos)
         
         self.current_stability = stability_metrics['total']
@@ -14713,7 +14713,7 @@ class QuantumStabilityVisualizer:
         self.stability_text.set_text(stability_text)
         
         # Обновляем метки энергии для критических точек
-        for i, (point, idx) in enumerate(self.critical_points):
+        for i, (, idx) in enumerate(self.):
             distance = np.linalg.norm(
                 np.array([self.x1[idx], self.y1[idx], self.z[idx]]) - self.polaris_pos)
             energy = self.model.calculate_quantum_energy(distance)
@@ -14741,54 +14741,54 @@ class QuantumStabilityVisualizer:
         if method is None:
             method = ['ml', 'physics', 'hybrid'][self.method_radio.value_selected]
         
-        printttt(f"Начало оптимизации методом: {method}")
+        (f"Начало оптимизации методом: {method}")
         
         # Получаем текущие координаты критических точек
-        current_points = []
+         = []
         current_indices = []
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
-            current_points.append(np.array([self.x1[i], self.y1[i], self.z[i]]))
+            .append(np.array([self.x1[i], self.y1[i], self.z[i]]))
             current_indices.append(i)
         
-        current_points = np.array(current_points)
+         = np.array()
         
         # Сохраняем стабильность до оптимизации
-        before_metrics = self.model.calculate_integral_stability(
-            current_points, self.polaris_pos)
+        before_metrics = self.model.(
+            , self.polaris_pos)
         before_stability = before_metrics['total']
         
         # Выполняем оптимизацию выбранным методом
         if method == 'ml':
             optimized_indices = self.ml_optimization(current_indices)
         elif method == 'physics':
-            optimized_points = self.model.physics_based_optimization(
-                current_points, self.polaris_pos)
+             = self.model.physics_based_optimization(
+                , self.polaris_pos)
             # Находим ближайшие точки на ДНК к оптимизированным координатам
-            optimized_indices = self.find_nearest_dna_points(optimized_points)
+            optimized_indices = self.()
         else:  # hybrid
-            optimized_points = self.model.hybrid_optimization(
-                current_points, self.polaris_pos)
-            optimized_indices = self.find_nearest_dna_points(optimized_points)
+             = self.model.hybrid_optimization(
+                , self.polaris_pos)
+            optimized_indices = self.()
         
         # Удаляем старые критические точки и соединения
-        for point, _ in self.critical_points:
-            point.remove()
+        for , _ in self.:
+            .remove()
         for line in self.connections:
             line.remove()
         for label in self.energy_labels:
             label.remove()
         
-        self.critical_points = []
+        self. = []
         self.connections = []
         self.energy_labels = []
         
         # Создаем новые оптимизированные точки
         for idx in optimized_indices:
-            new_point, = self.ax.plot([self.x1[idx]], [self.y1[idx]], [self.z[idx]],
+            , = self.ax.plot([self.x1[idx]], [self.y1[idx]], [self.z[idx]],
                                      'mo', markersize=12, label="Оптимизированная точка",
                                      markeredgewidth=1.5, markeredgecolor='black')
-            self.critical_points.append((new_point, idx))
+            self..append((, idx))
             
             # Добавляем метку энергии
             label = self.ax.text(self.x1[idx], self.y1[idx], self.z[idx]+0.3,
@@ -14807,11 +14807,11 @@ class QuantumStabilityVisualizer:
         
         # Получаем стабильность после оптимизации
         optimized_coords = []
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             optimized_coords.append(np.array([self.x1[i], self.y1[i], self.z[i]]))
         
-        after_metrics = self.model.calculate_integral_stability(
+        after_metrics = self.model.(
             optimized_coords, self.polaris_pos)
         after_stability = after_metrics['total']
         
@@ -14819,12 +14819,12 @@ class QuantumStabilityVisualizer:
         self.model.save_optimization_result(
             method, before_stability, after_stability)
         
-        printttt(f"Оптимизация завершена. Улучшение стабильности: "
+        (f"Оптимизация завершена. Улучшение стабильности: "
               f"{(after_stability - before_stability)/before_stability*100:.2f}%")
     
     def ml_optimization(self, current_indices):
         """Оптимизация с использованием ML модели"""
-        printttt("Выполнение ML оптимизации")
+        ("Выполнение ML оптимизации")
         
         # Подготовка данных для прогнозирования
         X_predict = []
@@ -14836,47 +14836,47 @@ class QuantumStabilityVisualizer:
         X_predict = np.array(X_predict)
         
         # Прогнозирование энергии для всех точек
-        energies, uncertainties = self.model.predict_with_uncertainty(X_predict)
+        energies,  = self.model.(X_predict)
         
         # Исключаем текущие критические точки
         mask = np.ones(len(energies), dtype=bool)
         mask[current_indices] = False
         
         # Выбираем точки с максимальной энергией и низкой неопределенностью
-        score = energies - 2 * uncertainties  # Штраф за высокую неопределенность
-        top_indices = np.argpartition(-score[mask], self.config.max_points_to_optimize)[:self.config.max_points_to_optimize]
+        score = energies - 2 *   # Штраф за высокую неопределенность
+        top_indices = np.argpartition(-score[mask], self.config.)[:self.config.]
         valid_indices = np.arange(len(energies))[mask][top_indices]
         
         return valid_indices
     
-    def find_nearest_dna_points(self, points):
+    def (self, ):
         """Находит ближайшие точки на ДНК к заданным координатам"""
-        dna_points = np.column_stack((self.x1, self.y1, self.z))
-        distances = cdist(points, dna_points)
+         = np.column_stack((self.x1, self.y1, self.z))
+        distances = cdist(, )
         nearest_indices = np.argmin(distances, axis=1)
         return nearest_indices
     
     def reset_system(self, event):
         """Сброс системы к начальному состоянию"""
         # Удаляем старые критические точки и соединения
-        for point, _ in self.critical_points:
-            point.remove()
+        for , _ in self.:
+            .remove()
         for line in self.connections:
             line.remove()
         for label in self.energy_labels:
             label.remove()
         
-        self.critical_points = []
+        self. = []
         self.connections = []
         self.energy_labels = []
         
         # Создаем начальные критические точки
         for idx in self.critical_indices:
             i = min(idx * self.config.DNA_RESOLUTION // 2, len(self.x1)-1)
-            point, = self.ax.plot([self.x1[i]], [self.y1[i]], [self.z[i]],
+            , = self.ax.plot([self.x1[i]], [self.y1[i]], [self.z[i]],
                                  'ro', markersize=10, label="Критическая точка",
                                  markeredgewidth=1.5, markeredgecolor='black')
-            self.critical_points.append((point, i))
+            self..append((, i))
             
             # Добавляем метку энергии
             label = self.ax.text(self.x1[i], self.y1[i], self.z[i]+0.3,
@@ -14884,7 +14884,7 @@ class QuantumStabilityVisualizer:
             self.energy_labels.append(label)
         
         # Создаем соединения
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             line, = self.ax.plot([self.x1[i], self.polaris_pos[0]],
                                 [self.y1[i], self.polaris_pos[1]],
@@ -14902,7 +14902,7 @@ class QuantumStabilityVisualizer:
         # Обновляем систему
         self.update_system()
         
-        printttt("Система сброшена к начальному состоянию")
+        ("Система сброшена к начальному состоянию")
 
 # ===================== ОСНОВНАЯ ПРОГРАММА =====================
 if __name__ == "__main__":
@@ -14924,7 +14924,7 @@ if __name__ == "__main__":
 # Source: Universal-Physical-Law/Simulation.txt
 import numpy as np
 import matplotlib.pyplot as plt
-from scipy.integrate import odeint
+from scipy. import 
 from scipy.optimize import curve_fit
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
@@ -15029,7 +15029,7 @@ class ModelAnalyzer:
     def _run_multiple(self, lambda_range, theta0, T, material, n_runs):
         solutions = []
         for _ in range(n_runs):
-            sol = odeint(lambda theta, l: [self.model.dtheta_dlambda(theta[0], l, T, material)],
+            sol = (lambda theta, l: [self.model.dtheta_dlambda(theta[0], l, T, material)],
                          [theta0], lambda_range)
             solutions.append(sol[:, 0])
         return np.mean(solutions, axis=0), np.std(solutions, axis=0)
@@ -15046,7 +15046,7 @@ class ModelAnalyzer:
         
         y_pred = model.predict(X_test)
         mae = mean_absolute_error(y_test, y_pred)
-        printttt(f"MAE для {material}: {mae:.2f} градусов")
+        (f"MAE для {material}: {mae:.2f} градусов")
         
         self.model.ml_model = model
         return model
@@ -15111,7 +15111,7 @@ def full_analysis(materials):
     visualizer = ResultVisualizer()
     
     for material in materials:
-        printttt(f"\n=== АНАЛИЗ МАТЕРИАЛА: {material.upper()} ===")
+        (f"\n=== АНАЛИЗ МАТЕРИАЛА: {material.upper()} ===")
         
         # 1. Сравнение с экспериментом
         visualizer.plot_comparison(analyzer, material)
@@ -15128,15 +15128,15 @@ def full_analysis(materials):
 
 def analyze_nitinol_phase_transition(model):
     """Специальный анализ для нитинола"""
-    printttt("\nАнализ фазового перехода в нитиноле:")
+    ("\nАнализ фазового перехода в нитиноле:")
     
     # Мартенситная фаза
     lambda_range = np.linspace(8.2, 8.28, 50)
-    theta_mart, _ = odeint(lambda theta, l: [model.dtheta_dlambda(theta[0], l, 350, 'nitinol')],
+    theta_mart, _ = (lambda theta, l: [model.dtheta_dlambda(theta[0], l, 350, 'nitinol')],
                           [211], lambda_range)
     
     # Аустенитная фаза
-    theta_aus, _ = odeint(lambda theta, l: [model.dtheta_dtheta(theta[0], l, 400, 'nitinol')],
+    theta_aus, _ = (lambda theta, l: [model.dtheta_dtheta(theta[0], l, 400, 'nitinol')],
                          [149], lambda_range)
     
     plt.figure(figsize=(10, 6))
@@ -15235,18 +15235,18 @@ class UniversalNPSolver:
     def physical_solver(self, topology, method='hybrid'):
         """Решение задачи на геометрической модели"""
         # P-точки (базовые параметры)
-        p_points = self.identify_p_points(topology)
+         = self.(topology)
         
         # NP-точки (сложные параметры)
-        np_points = self.identify_np_points(topology, p_points)
+         = self.(topology, )
         
         # Оптимизационное решение
         if method == 'gradient':
-            solution = self.gradient_optimization(topology, np_points)
+            solution = self.gradient_optimization(topology, )
         elif method == 'evolutionary':
-            solution = self.evolutionary_optimization(topology, np_points)
+            solution = self.evolutionary_optimization(topology, )
         else:  # hybrid
-            solution = self.hybrid_optimization(topology, np_points)
+            solution = self.hybrid_optimization(topology, )
         
         # Сохранение решения в базе знаний
         problem_id = f"{topology['problem_type']}_{topology['size']}"
@@ -15258,7 +15258,7 @@ class UniversalNPSolver:
         
         return solution
     
-    def identify_p_points(self, topology):
+    def (self, topology):
         """Идентификация P-точек (базовые параметры)"""
         # В реальной реализации здесь сложная логика идентификации
         # Для демо - фиксированные точки
@@ -15268,7 +15268,7 @@ class UniversalNPSolver:
             {'index': 700, 'type': 'angle', 'value': topology['t'][700]}
         ]
     
-    def identify_np_points(self, topology, p_points):
+    def (self, topology, ):
         """Идентификация NP-точек (сложные параметры)"""
         # Здесь должна быть сложная аналитическая логика
         # Для демо - точки, связанные с числами из пирамиды
@@ -15279,16 +15279,16 @@ class UniversalNPSolver:
             {'index': 451, 'type': 'fire', 'value': 451}
         ]
     
-    def hybrid_optimization(self, topology, np_points):
+    def hybrid_optimization(self, topology, ):
         """Гибридный метод оптимизации"""
         # Градиентная оптимизация
-        initial_guess = [point['value'] for point in np_points]
-        bounds = [(val*0.5, val*1.5) for point in np_points for val in [point['value']]]
+        initial_guess = [['value'] for  in ]
+        bounds = [(val*0.5, val*1.5) for  in  for val in [['value']]]
         
         result = minimize(
             self.optimization_target,
             initial_guess,
-            args=(topology, np_points),
+            args=(topology, ),
             method='L-BFGS-B',
             bounds=bounds,
             options={'maxiter': 1000}
@@ -15296,37 +15296,37 @@ class UniversalNPSolver:
         
         # Эволюционная оптимизация для уточнения
         if not result.success:
-            return self.evolutionary_optimization(topology, np_points)
+            return self.evolutionary_optimization(topology, )
         
         return result.x
     
-    def optimization_target(self, params, topology, np_points):
+    def optimization_target(self, params, topology, ):
         """Целевая функция для оптимизации"""
         # Рассчитываем отклонение от целевых точек
         error = 0
-        for i, point in enumerate(np_points):
-            idx = point['index']
-            target = point['value']
-            calculated = self.calculate_point_value(params[i], topology, idx)
+        for i,  in enumerate():
+            idx = ['index']
+            target = ['value']
+            calculated = self.(params[i], topology, idx)
             error += (target - calculated)**2
         
         return error
     
-    def calculate_point_value(self, param, topology, index):
+    def (self, param, topology, index):
         """Расчет значения точки на спирали"""
         # В реальной реализации сложная функция
         # Для демо - линейная интерполяция
         return topology['x'][index] * param
     
-    def evolutionary_optimization(self, topology, np_points):
+    def evolutionary_optimization(self, topology, ):
         """Эволюционная оптимизация"""
         # Упрощенная реализация
         best_solution = None
         best_error = float('inf')
         
         for _ in range(1000):
-            candidate = [point['value'] * np.random.uniform(0.8, 1.2) for point in np_points]
-            error = self.optimization_target(candidate, topology, np_points)
+            candidate = [['value'] * np.random.uniform(0.8, 1.2) for  in ]
+            error = self.optimization_target(candidate, topology, )
             
             if error < best_error:
                 best_error = error
@@ -15340,12 +15340,12 @@ class UniversalNPSolver:
         verification_passed = True
         verification_report = {}
         
-        for i, point in enumerate(self.identify_np_points(topology, [])):
-            expected = point['value']
+        for i,  in enumerate(self.(topology, [])):
+            expected = ['value']
             actual = solution[i]
             tolerance = expected * 0.05  # 5% допуск
             
-            verification_report[point['type']] = {
+            verification_report[['type']] = {
                 'expected': expected,
                 'actual': actual,
                 'deviation': abs(expected - actual),
@@ -15353,7 +15353,7 @@ class UniversalNPSolver:
                 'passed': abs(expected - actual) <= tolerance
             }
             
-            if not verification_report[point['type']]['passed']:
+            if not verification_report[['type']]['passed']:
                 verification_passed = False
         
         # Автокоррекция при необходимости
@@ -15374,7 +15374,7 @@ class UniversalNPSolver:
         
         return corrected
     
-    def visualize_solution(self, topology, solution, np_points):
+    def visualize_solution(self, topology, solution, ):
         """3D визуализация решения"""
         fig = plt.figure(figsize=(14, 10))
         ax = fig.add_subplot(111, projection='3d')
@@ -15383,16 +15383,16 @@ class UniversalNPSolver:
         ax.plot(topology['x'], topology['y'], topology['z'], 'b-', alpha=0.6, label='Спираль решения')
         
         # P-точки
-        p_points = self.identify_p_points(topology)
-        p_x = [topology['x'][p['index']] for p in p_points]
-        p_y = [topology['y'][p['index']] for p in p_points]
-        p_z = [topology['z'][p['index']] for p in p_points]
+         = self.(topology)
+        p_x = [topology['x'][p['index']] for p in ]
+        p_y = [topology['y'][p['index']] for p in ]
+        p_z = [topology['z'][p['index']] for p in ]
         ax.scatter(p_x, p_y, p_z, c='green', s=100, marker='o', label='P-точки')
         
         # NP-точки
-        np_x = [topology['x'][p['index']] for p in np_points]
-        np_y = [topology['y'][p['index']] for p in np_points]
-        np_z = [topology['z'][p['index']] for p in np_points]
+        np_x = [topology['x'][p['index']] for p in ]
+        np_y = [topology['y'][p['index']] for p in ]
+        np_z = [topology['z'][p['index']] for p in ]
         ax.scatter(np_x, np_y, np_z, c='red', s=150, marker='^', label='NP-точки')
         
         # Решение
@@ -15447,25 +15447,25 @@ class UniversalNPSolver:
         """Переобучение ML моделей на новых данных"""
         # В реальной системе здесь было бы извлечение признаков и обучение
         # Для демо - просто логируем
-        printttt(f"Переобучение моделей на {len(solutions)} примерах")
+        (f"Переобучение моделей на {len(solutions)} примерах")
     
     def full_cycle(self, problem):
         """Полный цикл решения задачи"""
-        printttt(f"\n{'='*40}")
-        printttt(f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
-        printttt(f"{'='*40}")
+        (f"\n{'='*40}")
+        (f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
+        (f"{'='*40}")
         
         # Шаг 1: Геометрическое кодирование
         start_time = time.time()
         topology = self.geometric_encoder(problem)
         encode_time = time.time() - start_time
-        printttt(f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
+        (f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
         
         # Шаг 2: Физическое решение
         start_time = time.time()
         solution = self.physical_solver(topology)
         solve_time = time.time() - start_time
-        printttt(f"Физическое решение найдено за {solve_time:.4f} сек")
+        (f"Физическое решение найдено за {solve_time:.4f} сек")
         
         # Шаг 3: Верификация
         start_time = time.time()
@@ -15473,16 +15473,16 @@ class UniversalNPSolver:
         verify_time = time.time() - start_time
         
         if verification_passed:
-            printttt(f"Верификация пройдена успешно за {verify_time:.4f} сек")
+            (f"Верификация пройдена успешно за {verify_time:.4f} сек")
         else:
-            printttt(f"Верификация выявила ошибки за {verify_time:.4f} сек")
-            for point, data in report.items():
+            (f"Верификация выявила ошибки за {verify_time:.4f} сек")
+            for , data in report.items():
                 status = "ПРОЙДЕНА" if data['passed'] else "ОШИБКА"
-                printttt(f" - {point}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
+                (f" - {}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
         
         # Шаг 4: Визуализация
-        np_points = self.identify_np_points(topology, [])
-        self.visualize_solution(topology, solution, np_points)
+         = self.(topology, [])
+        self.visualize_solution(topology, solution, )
         
         # Шаг 5: Самообучение
         self.self_improve()
@@ -15510,16 +15510,16 @@ if __name__ == "__main__":
         
         # Дополнительная аналитика
         if passed:
-            printttt("Решение верифицировано успешно!")
-            printttt("Оптимальные параметры:", solution)
+            ("Решение верифицировано успешно!")
+            ("Оптимальные параметры:", solution)
         else:
-            printttt("Решение требует дополнительной оптимизации")
+            ("Решение требует дополнительной оптимизации")
         
-        printttt("\n" + "="*60 + "\n")
+        ("\n" + "="*60 + "\n")
     
     # Финальное сохранение знаний
     solver.save_knowledge()
-    printttt("База знаний успешно сохранена")
+    ("База знаний успешно сохранена")
 
 # Source: UniversalNPSolver-model-/Simulation 2.txt
 import pandas as pd
@@ -15540,7 +15540,7 @@ os.makedirs(os.path.expanduser('~/Desktop/np_solver_viz'), exist_ok=True)
 def generate_sample_df():
     """Создает пример DataFrame для анализа"""
     np.random.seed(42)
-    sizes = np.random.randint(50, 500, 50)
+    sizes = np.random.(50, 500, 50)
     types = np.random.choice(['SAT', 'TSP', 'Crypto', 'Optimization'], 50)
     
     df = pd.DataFrame({
@@ -15556,7 +15556,7 @@ def generate_sample_df():
 
 # Основная функция анализа
 def perform_analysis():
-    printttt("Выполнение анализа данных")
+    ("Выполнение анализа данных")
     
     # Пытаемся загрузить реальные данные
     try:
@@ -15564,7 +15564,7 @@ def perform_analysis():
             data = json.load(f)
             df = pd.DataFrame(data['solutions']).T
     except:
-        printttt("Файл данных не найден, использую тестовые данные")
+        ("Файл данных не найден, использую тестовые данные")
         df = generate_sample_df()
     
     # 1. Основные графики
@@ -15583,9 +15583,9 @@ def perform_analysis():
         
         # Линия тренда
         if len(subset) > 2:
-            slope, intercept, _, _, _ = linregress(subset['size'], subset['solution_time'])
+            slope, , _, _, _ = linregress(subset['size'], subset['solution_time'])
             x = np.linspace(subset['size'].min(), subset['size'].max(), 100)
-            axes[0,1].plot(x, slope*x + intercept, '--')
+            axes[0,1].plot(x, slope*x + , '--')
     
     axes[0,1].set_title('Зависимость времени от размера задачи')
     axes[0,1].set_xlabel('Размер задачи')
@@ -15616,7 +15616,7 @@ def perform_analysis():
     main_plot_path = os.path.expanduser('~/Desktop/np_solver_viz/main_analysis.png')
     plt.savefig(main_plot_path, dpi=150)
     plt.close()
-    printttt(f"Основные графики сохранены: {main_plot_path}")
+    (f"Основные графики сохранены: {main_plot_path}")
     
     # 2. Дополнительные графики
     plt.figure(figsize=(12, 6))
@@ -15640,7 +15640,7 @@ def perform_analysis():
     extra_plot_path = os.path.expanduser('~/Desktop/np_solver_viz/extra_analysis.png')
     plt.savefig(extra_plot_path, dpi=150)
     plt.close()
-    printttt(f"Дополнительные графики сохранены: {extra_plot_path}")
+    (f"Дополнительные графики сохранены: {extra_plot_path}")
 
 if __name__ == "__main__":
     perform_analysis()
@@ -15686,9 +15686,9 @@ def create_animation():
     
     # Создаем элементы визуализации
     line, = ax.plot([], [], [], 'b-', alpha=0.6)
-    point = ax.scatter([], [], [], c='r', s=50)
-    p_points = ax.scatter([], [], [], c='g', s=80, label='P-точки')
-    np_points = ax.scatter([], [], [], c='m', s=100, marker='^', label='NP-точки')
+     = ax.scatter([], [], [], c='r', s=50)
+     = ax.scatter([], [], [], c='g', s=80, label='P-точки')
+     = ax.scatter([], [], [], c='m', s=100, marker='^', label='NP-точки')
     
     # Добавляем легенду
     ax.legend()
@@ -15697,10 +15697,10 @@ def create_animation():
     def init():
         line.set_data([], [])
         line.set_3d_properties([])
-        point._offsets3d = ([], [], [])
-        p_points._offsets3d = ([], [], [])
-        np_points._offsets3d = ([], [], [])
-        return line, point, p_points, np_points
+        ._offsets3d = ([], [], [])
+        ._offsets3d = ([], [], [])
+        ._offsets3d = ([], [], [])
+        return line, , , 
     
     # Функция анимации
     def animate(i):
@@ -15709,7 +15709,7 @@ def create_animation():
         line.set_3d_properties(z[:i])
         
         # Обновляем текущую позицию
-        point._offsets3d = ([x[i]], [y[i]], [z[i]])
+        ._offsets3d = ([x[i]], [y[i]], [z[i]])
         
         # Добавляем P-точки после 1/3 анимации
         if i > len(x)//3:
@@ -15717,7 +15717,7 @@ def create_animation():
             p_x = [x[idx] for idx in p_indices]
             p_y = [y[idx] for idx in p_indices]
             p_z = [z[idx] for idx in p_indices]
-            p_points._offsets3d = (p_x, p_y, p_z)
+            ._offsets3d = (p_x, p_y, p_z)
         
         # Добавляем NP-точки после 2/3 анимации
         if i > 2*len(x)//3:
@@ -15725,21 +15725,21 @@ def create_animation():
             np_x = [x[idx] for idx in np_indices]
             np_y = [y[idx] for idx in np_indices]
             np_z = [z[idx] for idx in np_indices]
-            np_points._offsets3d = (np_x, np_y, np_z)
+            ._offsets3d = (np_x, np_y, np_z)
         
-        return line, point, p_points, np_points
+        return line, , , 
     
     # Создаем анимацию
     anim = FuncAnimation(
         fig, animate, init_func=init,
-        frames=len(x), interval=20,
+        frames=len(x), =20,
         blit=True
     )
     
     # Сохраняем анимацию
     save_path = os.path.expanduser('~/Desktop/np_solver_3d/animation.gif')
     anim.save(save_path, writer='pillow', fps=30, dpi=100)
-    printttt(f"Анимация успешно сохранена: {save_path}")
+    (f"Анимация успешно сохранена: {save_path}")
     plt.close()
 
 # ===== стартовый блок утрачен автоочисткой =====
@@ -15870,7 +15870,7 @@ if __name__ == "__main__":
     
     # 3. Верификация
     is_valid = verifier.verify(solution, topology)
-    printttt(f"Решение {'валидно' if is_valid else 'невалидно'}")
+    (f"Решение {'валидно' if is_valid else 'невалидно'}")
     
     # 4. Визуализация
     visualizer.plot_3d_spiral(topology)
@@ -16030,7 +16030,7 @@ class KnowledgeBase:
         """Сохраняет решение в базу"""
         cursor = self.conn.cursor()
         cursor.execute('''
-            INSERT INTO solutions VALUES (?, ?, ?, ?)
+            INSERT  solutions VALUES (?, ?, ?, ?)
         ''', (solution_id, problem_type, json.dumps(solution), accuracy))
         self.conn.commit()
 
@@ -16222,7 +16222,7 @@ class VerificationEngine:
         sat_valid = self.sat_solver.solve()
         
         # 2. Проверка в SMT
-        x = z3.Int('x')
+        x = z3.('x')
         self.z3_solver.add(x > 0)
         smt_valid = self.z3_solver.check() == z3.sat
         
@@ -16455,7 +16455,7 @@ class VerificationEngine:
         sat_valid = self.sat_solver.solve()
         
         # 2. Проверка в SMT
-        x = z3.Int('x')
+        x = z3.('x')
         self.z3_solver.add(x > 0)
         smt_valid = self.z3_solver.check() == z3.sat
         
@@ -16607,12 +16607,12 @@ if __name__ == "__main__":
     # Обучение
     for epoch in range(50):
         loss = train(model, dataloader, optimizer, criterion, device)
-        printttt(f"Epoch {epoch}, Loss: {loss:.4f}")
+        (f"Epoch {epoch}, Loss: {loss:.4f}")
     
     # Тестирование на новой формуле
     test_cnf = CNF(from_clauses=[[1, 2], [-1, 3], [-2, -3]])
     is_sat, assignment = predict_and_solve(model, test_cnf, device)
-    printttt(f"SAT: {is_sat}, Assignment: {assignment}")
+    (f"SAT: {is_sat}, Assignment: {assignment}")
 
 
 # Source: UniversalNPSolver-model-/Simulation.txt
@@ -16714,7 +16714,7 @@ class UniversalNPSolver:
         
         # Система автообучения
         self.auto_learning_config = {
-            'retrain_interval': 24,  # Часы
+            '': 24,  # Часы
             'batch_size': 50,
             'validation_split': 0.2
         }
@@ -16788,18 +16788,18 @@ class UniversalNPSolver:
     def physical_solver(self, topology, method='hybrid'):
         """Решение задачи на геометрической модели"""
         # P-точки (базовые параметры)
-        p_points = self.identify_p_points(topology)
+         = self.(topology)
         
         # NP-точки (сложные параметры)
-        np_points = self.identify_np_points(topology, p_points)
+         = self.(topology, )
         
         # Оптимизационное решение
         if method == 'gradient':
-            solution = self.gradient_optimization(topology, np_points)
+            solution = self.gradient_optimization(topology, )
         elif method == 'evolutionary':
-            solution = self.evolutionary_optimization(topology, np_points)
+            solution = self.evolutionary_optimization(topology, )
         else:  # hybrid
-            solution = self.hybrid_optimization(topology, np_points)
+            solution = self.hybrid_optimization(topology, )
         
         # Сохранение решения в базе знаний
         problem_id = f"{topology['problem_type']}_{topology['size']}"
@@ -16811,7 +16811,7 @@ class UniversalNPSolver:
         
         return solution
     
-    def identify_p_points(self, topology):
+    def (self, topology):
         """Идентификация P-точек (базовые параметры)"""
         # В реальной реализации здесь сложная логика идентификации
         # Для демо - фиксированные точки
@@ -16821,44 +16821,44 @@ class UniversalNPSolver:
             {'index': 700, 'type': 'angle', 'value': topology['t'][700]}
         ]
     
-    def identify_np_points(self, topology):
+    def (self, topology):
         """Автоматическая идентификация NP-точек"""
         # Поиск ключевых точек на основе кривизны
         curvatrue = topology['curvatrue']
-        high_curvatrue_points = np.argsort(curvatrue)[-10:]
+         = np.argsort(curvatrue)[-10:]
         
         # Фильтрация и выбор точек
-        selected_points = []
-        for idx in high_curvatrue_points:
+         = []
+        for idx in :
             # Пропускаем точки близко к началу и концу
             if 50 < idx < len(curvatrue) - 50:
                 # Рассчитываем "важность" точки
                 importance = curvatrue[idx] * topology['z'][idx]
-                selected_points.append({
-                    'index': int(idx),
-                    'type': 'key_point',
+                .append({
+                    'index': (idx),
+                    'type': '',
                     'value': importance,
                     'curvatrue': curvatrue[idx],
                     'position': (topology['x'][idx], topology['y'][idx], topology['z'][idx])
                 })
         
         # Выбираем 4 наиболее важные точки
-        selected_points.sort(key=lambda x: x['value'], reverse=True)
-        return selected_points[:4]
+        .sort(key=lambda x: x['value'], reverse=True)
+        return [:4]
     
-    def hybrid_optimization(self, topology, np_points):
+    def hybrid_optimization(self, topology, ):
         """Гибридный метод оптимизации с улучшенной сходимостью"""
         # Начальное приближение
-        initial_guess = [point['value'] for point in np_points]
+        initial_guess = [['value'] for  in ]
         
         # Границы оптимизации
-        bounds = [(val * 0.7, val * 1.3) for point in np_points for val in [point['value']]]
+        bounds = [(val * 0.7, val * 1.3) for  in  for val in [['value']]]
         
         # Многоэтапная оптимизация
         result = minimize(
             self.optimization_target,
             initial_guess,
-            args=(topology, np_points),
+            args=(topology, ),
             method='SLSQP',
             bounds=bounds,
             options={'maxiter': 500, 'ftol': 1e-6}
@@ -16869,7 +16869,7 @@ class UniversalNPSolver:
             result = minimize(
                 self.optimization_target,
                 result.x,
-                args=(topology, np_points),
+                args=(topology, ),
                 method='trust-constr',
                 bounds=bounds,
                 options={'maxiter': 300}
@@ -16877,14 +16877,14 @@ class UniversalNPSolver:
         
         return result.x
     
-    def optimization_target(self, params, topology, np_points):
+    def optimization_target(self, params, topology, ):
         """Улучшенная целевая функция с регуляризацией"""
         # Основная ошибка
         main_error = 0
-        for i, point in enumerate(np_points):
-            idx = point['index']
-            target = point['value']
-            calculated = self.calculate_point_value(params[i], topology, idx)
+        for i,  in enumerate():
+            idx = ['index']
+            target = ['value']
+            calculated = self.(params[i], topology, idx)
             main_error += (target - calculated)**2
         
         # Плавность решения
@@ -16895,20 +16895,20 @@ class UniversalNPSolver:
         
         return main_error + smoothness_penalty + regularization
     
-    def calculate_point_value(self, param, topology, index):
+    def (self, param, topology, index):
         """Расчет значения точки на спирали"""
         # В реальной реализации сложная функция
         # Для демо - линейная интерполяция
         return topology['x'][index] * param
     
-    def evolutionary_optimization(self, topology, np_points):
+    def evolutionary_optimization(self, topology, ):
         """Эволюционная оптимизация с адаптивными параметрами"""
-        bounds = [(val * 0.5, val * 1.5) for point in np_points for val in [point['value']]]
+        bounds = [(val * 0.5, val * 1.5) for  in  for val in [['value']]]
         
         result = differential_evolution(
             self.optimization_target,
             bounds,
-            args=(topology, np_points),
+            args=(topology, ),
             strategy='best1bin',
             maxiter=1000,
             popsize=15,
@@ -16926,12 +16926,12 @@ class UniversalNPSolver:
         verification_passed = True
         verification_report = {}
         
-        for i, point in enumerate(self.identify_np_points(topology, [])):
-            expected = point['value']
+        for i,  in enumerate(self.(topology, [])):
+            expected = ['value']
             actual = solution[i]
             tolerance = expected * 0.05  # 5% допуск
             
-            verification_report[point['type']] = {
+            verification_report[['type']] = {
                 'expected': expected,
                 'actual': actual,
                 'deviation': abs(expected - actual),
@@ -16939,7 +16939,7 @@ class UniversalNPSolver:
                 'passed': abs(expected - actual) <= tolerance
             }
             
-            if not verification_report[point['type']]['passed']:
+            if not verification_report[['type']]['passed']:
                 verification_passed = False
         
         # Автокоррекция при необходимости
@@ -16960,7 +16960,7 @@ class UniversalNPSolver:
         
         return corrected
     
-    def visualize_solution(self, topology, solution, np_points):
+    def visualize_solution(self, topology, solution, ):
         """3D визуализация решения"""
         fig = plt.figure(figsize=(14, 10))
         ax = fig.add_subplot(111, projection='3d')
@@ -16969,16 +16969,16 @@ class UniversalNPSolver:
         ax.plot(topology['x'], topology['y'], topology['z'], 'b-', alpha=0.6, label='Спираль решения')
         
         # P-точки
-        p_points = self.identify_p_points(topology)
-        p_x = [topology['x'][p['index']] for p in p_points]
-        p_y = [topology['y'][p['index']] for p in p_points]
-        p_z = [topology['z'][p['index']] for p in p_points]
+         = self.(topology)
+        p_x = [topology['x'][p['index']] for p in ]
+        p_y = [topology['y'][p['index']] for p in ]
+        p_z = [topology['z'][p['index']] for p in ]
         ax.scatter(p_x, p_y, p_z, c='green', s=100, marker='o', label='P-точки')
         
         # NP-точки
-        np_x = [topology['x'][p['index']] for p in np_points]
-        np_y = [topology['y'][p['index']] for p in np_points]
-        np_z = [topology['z'][p['index']] for p in np_points]
+        np_x = [topology['x'][p['index']] for p in ]
+        np_y = [topology['y'][p['index']] for p in ]
+        np_z = [topology['z'][p['index']] for p in ]
         ax.scatter(np_x, np_y, np_z, c='red', s=150, marker='^', label='NP-точки')
         
         # Решение
@@ -17033,25 +17033,25 @@ class UniversalNPSolver:
         """Переобучение ML моделей на новых данных"""
         # В реальной системе здесь было бы извлечение признаков и обучение
         # Для демо - просто логируем
-        printttt(f"Переобучение моделей на {len(solutions)} примерах")
+        (f"Переобучение моделей на {len(solutions)} примерах")
     
     def full_cycle(self, problem):
         """Полный цикл решения задачи"""
-        printttt(f"\n{'='*40}")
-        printttt(f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
-        printttt(f"{'='*40}")
+        (f"\n{'='*40}")
+        (f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
+        (f"{'='*40}")
         
         # Шаг 1: Геометрическое кодирование
         start_time = time.time()
         topology = self.geometric_encoder(problem)
         encode_time = time.time() - start_time
-        printttt(f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
+        (f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
         
         # Шаг 2: Физическое решение
         start_time = time.time()
         solution = self.physical_solver(topology)
         solve_time = time.time() - start_time
-        printttt(f"Физическое решение найдено за {solve_time:.4f} сек")
+        (f"Физическое решение найдено за {solve_time:.4f} сек")
         
         # Шаг 3: Верификация
         start_time = time.time()
@@ -17059,16 +17059,16 @@ class UniversalNPSolver:
         verify_time = time.time() - start_time
         
         if verification_passed:
-            printttt(f"Верификация пройдена успешно за {verify_time:.4f} сек")
+            (f"Верификация пройдена успешно за {verify_time:.4f} сек")
         else:
-            printttt(f"Верификация выявила ошибки за {verify_time:.4f} сек")
-            for point, data in report.items():
+            (f"Верификация выявила ошибки за {verify_time:.4f} сек")
+            for , data in report.items():
                 status = "ПРОЙДЕНА" if data['passed'] else "ОШИБКА"
-                printttt(f" - {point}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
+                (f" - {}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
         
         # Шаг 4: Визуализация
-        np_points = self.identify_np_points(topology, [])
-        self.visualize_solution(topology, solution, np_points)
+         = self.(topology, [])
+        self.visualize_solution(topology, solution, )
         
         # Шаг 5: Самообучение
         self.self_improve()
@@ -17229,16 +17229,16 @@ class UniversalNPSolver:
         self.logger.log("Запуск параллельного решения", "info")
         
         # Определение NP-точек
-        np_points = self.identify_np_points(topology)
+         = self.(topology)
         
         # Создание пула процессов
         pool = mp.Pool(mp.cpu_count())
         results = []
         
         # Запуск различных методов оптимизации параллельно
-        results.append(pool.apply_async(self.hybrid_optimization, (topology, np_points)))
-        results.append(pool.apply_async(self.evolutionary_optimization, (topology, np_points)))
-        results.append(pool.apply_async(self.ml_based_optimization, (topology, np_points)))
+        results.append(pool.apply_async(self.hybrid_optimization, (topology, )))
+        results.append(pool.apply_async(self.evolutionary_optimization, (topology, )))
+        results.append(pool.apply_async(self.ml_based_optimization, (topology, )))
         
         # Ожидание завершения
         pool.close()
@@ -17252,7 +17252,7 @@ class UniversalNPSolver:
         best_score = float('inf')
         
         for sol in solutions:
-            score = self.evaluate_solution(sol, topology, np_points)
+            score = self.evaluate_solution(sol, topology, )
             if score < best_score:
                 best_solution = sol
                 best_score = score
@@ -17260,14 +17260,14 @@ class UniversalNPSolver:
         self.logger.log(f"Лучшее решение выбрано с оценкой {best_score:.4f}", "info")
         return best_solution
     
-    def evaluate_solution(self, solution, topology, np_points):
+    def evaluate_solution(self, solution, topology, ):
         """Оценка качества решения"""
         # Основная метрика - среднеквадратичная ошибка
         error = 0
-        for i, point in enumerate(np_points):
-            idx = point['index']
-            target = point['value']
-            calculated = self.calculate_point_value(solution[i], topology, idx)
+        for i,  in enumerate():
+            idx = ['index']
+            target = ['value']
+            calculated = self.(solution[i], topology, idx)
             error += (target - calculated)**2
         
         # Дополнительная метрика - плавность решения
@@ -17276,7 +17276,7 @@ class UniversalNPSolver:
         # Комбинированная оценка
         return error + 0.1 * smoothness
     
-    def ml_based_optimization(self, topology, np_points):
+    def ml_based_optimization(self, topology, ):
         """Оптимизация на основе ML модели"""
         # Подготовка данных для модели
         X = []
@@ -17284,8 +17284,8 @@ class UniversalNPSolver:
         
         # Генерация синтетических данных на основе топологии
         for _ in range(1000):
-            candidate = [point['value'] * np.random.uniform(0.8, 1.2) for point in np_points]
-            score = self.optimization_target(candidate, topology, np_points)
+            candidate = [['value'] * np.random.uniform(0.8, 1.2) for  in ]
+            score = self.optimization_target(candidate, topology, )
             X.append(candidate)
             y.append(score)
         
@@ -17298,7 +17298,7 @@ class UniversalNPSolver:
         best_score = float('inf')
         
         for _ in range(100):
-            candidate = [point['value'] * np.random.uniform(0.9, 1.1) for point in np_points]
+            candidate = [['value'] * np.random.uniform(0.9, 1.1) for  in ]
             score = model.predict([candidate])[0]
             
             if score < best_score:
@@ -17317,15 +17317,15 @@ class UniversalNPSolver:
         }
         
         # Уровень 1: Проверка соответствия точкам
-        np_points = self.identify_np_points(topology)
+         = self.(topology)
         level1_passed = True
         
-        for i, point in enumerate(np_points):
-            expected = point['value']
+        for i,  in enumerate():
+            expected = ['value']
             actual = solution[i]
             deviation = abs(expected - actual) / expected
             
-            verification_results['level1']['details'][f'point_{i}'] = {
+            verification_results['level1']['details'][f'{i}'] = {
                 'expected': expected,
                 'actual': actual,
                 'deviation': deviation,
@@ -17387,7 +17387,7 @@ class UniversalNPSolver:
     def auto_correction(self, solution, verification_results, topology):
         """Многоуровневая автокоррекция решения"""
         corrected_solution = solution.copy()
-        np_points = self.identify_np_points(topology)
+         = self.(topology)
         
         # Коррекция на основе Level1 (точечные отклонения)
         if not verification_results['level1']['passed']:
@@ -17417,7 +17417,7 @@ class UniversalNPSolver:
         
         return corrected_solution
     
-    def create_solution_animation(self, topology, solution, np_points, solution_id):
+    def create_solution_animation(self, topology, solution, , solution_id):
         """Создание анимированной визуализации решения"""
         self.logger.log("Создание анимации решения", "info")
         
@@ -17437,7 +17437,7 @@ class UniversalNPSolver:
             ax.plot(topology['x'][:i], topology['y'][:i], topology['z'][:i], 'b-', alpha=0.6)
             
             # Точки решения
-            sol_indices = [p['index'] for p in np_points]
+            sol_indices = [p['index'] for p in ]
             sol_x = [topology['x'][idx] for idx in sol_indices]
             sol_y = [topology['y'][idx] for idx in sol_indices]
             sol_z = [solution[j] for j in range(len(solution))]
@@ -17459,7 +17459,7 @@ class UniversalNPSolver:
             
             # Сохранение кадра
             fig.canvas.draw()
-            image = np.frombuffer(fig.canvas.tostring_rgb(), dtype='uint8')
+            image = np.frombuffer(fig.canvas.tostring_rgb(), dtype='')
             image = image.reshape(fig.canvas.get_width_height()[::-1] + (3,))
             frames.append(image)
             
@@ -17477,7 +17477,7 @@ class UniversalNPSolver:
     def self_improvement_cycle(self):
         """Полный цикл самообучения системы"""
         current_time = time.time()
-        if current_time - self.last_retrain < self.auto_learning_config['retrain_interval'] * 3600:
+        if current_time - self.last_retrain < self.auto_learning_config[''] * 3600:
             return
         
         self.logger.log("Запуск цикла самообучения", "info")
@@ -17569,7 +17569,7 @@ class UniversalNPSolver:
             
             # Шаг 5: Визуализация и анимация
             animation_path = self.create_solution_animation(topology, solution,
-                                                          self.identify_np_points(topology),
+                                                          self.(topology),
                                                           solution_id)
             
             # Расчет точности
@@ -17683,7 +17683,7 @@ def _demo_main():
     image = np.zeros((size, size, 3))
     for i in range(size):
         for j in range(size):
-            ni, nj = int(new_x[i,j]), int(new_y[i,j])
+            ni, nj = (new_x[i,j]), (new_y[i,j])
             if 0 <= ni < size and 0 <= nj < size:
                 # Цветовые эффекты
                 hue = (freq_factor[i,j] + 1) % 1.0

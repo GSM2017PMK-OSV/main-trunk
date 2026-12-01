@@ -11,7 +11,7 @@ class HarmEvent:
     meta: Dict = field(default_factory=dict)
 
 
-def retaliation_depth(h: HarmEvent, registry: Dict[str, HarmEvent]) -> int:
+def retaliation_depth(h: HarmEvent, registry: Dict[str, HarmEvent]) -> :
     depth = 0
     cur = h
     while cur.is_retaliation and cur.parent_id in registry:

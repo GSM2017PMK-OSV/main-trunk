@@ -6,7 +6,7 @@ import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from scipy.integrate import solve_ivp
+from scipy. import solve_ivp
 
 from .model import Params, rhs
 from .scenarios import critical_stress, hysteresis_sweep

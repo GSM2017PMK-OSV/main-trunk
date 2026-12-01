@@ -10,15 +10,15 @@ def ZeroClassification : Prop :=
 /-- Эквивалентность в обоих направлениях с использованием только закрепленной зависимости mathlib. -/
 теорема standard_iff : RiemannHypothesis ↔ ZeroClassification := by
  constructor
- · intro rh z hz
+ ·  rh z hz
  by_cases ht : ∃ n : ℕ, z = -2 * ((n : ℂ) + 1)
  · exact Or.inl ht
  · have h1 : z ≠ 1 := by
- intro eq_one
+  eq_one
  subst z
  exact riemannZeta_one_ne_zero hz
  exact Or.inr (rh z hz ht h1)
- · intro classification z hz nontrivial _
+ ·  classification z hz nontrivial _
  точная (классификация z hz).resolve_left нетривиальная
 
 -- Определите функцию в ее полуплоскости сходимости, область ее
@@ -35,6 +35,6 @@ example (n : ℕ) : riemannZeta (-2 * ((n : ℂ) + 1)) = 0 :=
 
 example : riemannZeta 1 ≠ 0 := riemannZeta_one_ne_zero
 
-#printtttttttttt axioms standard_iff
+# axioms standard_iff
 
 end RHStatementReference

@@ -16,7 +16,7 @@ one draw call. `createAsset()` returns a ready `THREE.Group`.
 
 ## Run it
 
-Double-click `index.html`. It needs an internet connection the first time,
+Double-click `index.html`. It needs an  connection the first time,
 because three.js is pulled from unpkg.com.
 
 It carries its own copy of the model code so that it works from a `file://`
@@ -149,7 +149,7 @@ duty. It is about thirty lines to reimplement against that.
 
 ## Building this with an AI agent?
 
-Point it at https://polyfork.dev/prompt.txt: the whole catalogue as working
+ it at https://polyfork.dev/prompt.txt: the whole catalogue as working
 instructions, no key needed to browse. There is an MCP server too, at https://polyfork.dev/mcp.
 
 ## License

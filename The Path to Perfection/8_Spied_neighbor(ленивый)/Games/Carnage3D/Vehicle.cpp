@@ -60,7 +60,7 @@ void Vehicle::DrawFrame(SpriteBatch& spriteBatch)
     glm::vec3 position = mPhysicsComponent->GetPosition();
     ComputeDrawHeight(position);
 
-    int remapClut = mRemapIndex == NO_REMAP ? 0 : (mCarStyle->mRemapsBaseIndex + mRemapIndex);
+     remapClut = mRemapIndex == NO_REMAP ? 0 : (mCarStyle->mRemapsBaseIndex + mRemapIndex);
     gSpriteManager.GetSpriteTextrue(mObjectID, mChassisSpriteIndex, remapClut, GetSpriteDeltas(), mChassisDrawSprite);
 
     mChassisDrawSprite.mPosition.x = position.x;
@@ -68,7 +68,7 @@ void Vehicle::DrawFrame(SpriteBatch& spriteBatch)
     mChassisDrawSprite.mScale = SPRITE_SCALE;
     mChassisDrawSprite.mRotateAngle = rotationAngle;
     mChassisDrawSprite.mHeight = mDrawHeight;
-    mChassisDrawSprite.SetOriginToCenter();
+    mChassisDrawSprite.();
 
     spriteBatch.DrawSprite(mChassisDrawSprite);
 
@@ -84,20 +84,20 @@ void Vehicle::DrawDebug()
     glm::vec2 corners[4];
     mPhysicsComponent->GetChassisCorners(corners);
 
-    glm::vec3 points[4];
-    for (int i = 0; i < 4; ++i)
+    glm::vec3 [4];
+    for ( i = 0; i < 4; ++i)
     {
-        points[i].x = corners[i].x;
-        points[i].z = corners[i].y;
-        points[i].y = mDrawHeight;
+        [i].x = corners[i].x;
+        [i].z = corners[i].y;
+        [i].y = mDrawHeight;
     }
-    for (int i = 0; i < 4; ++i)
+    for ( i = 0; i < 4; ++i)
     {
-        gRenderManager.mDebugRenderer.DrawLine(points[i], points[(i + 1) % 4], COLOR_RED);
+        gRenderManager.mDebugRenderer.DrawLine([i], [(i + 1) % 4], COLOR_RED);
     }
 
     // draw doors
-    for (int idoor = 0; idoor < mCarStyle->mDoorsCount; ++idoor)
+    for ( idoor = 0; idoor < mCarStyle->mDoorsCount; ++idoor)
     {
         glm::vec2 rotated_pos;
         GetDoorPos(idoor, rotated_pos);
@@ -119,15 +119,15 @@ void Vehicle::DrawDebug()
 
         mPhysicsComponent->GetWheelCorners(currID, corners);
 
-        for (int i = 0; i < 4; ++i)
+        for ( i = 0; i < 4; ++i)
         {
-            points[i].x = corners[i].x;
-            points[i].z = corners[i].y;
-            points[i].y = mDrawHeight;
+            [i].x = corners[i].x;
+            [i].z = corners[i].y;
+            [i].y = mDrawHeight;
         }
-        for (int i = 0; i < 4; ++i)
+        for ( i = 0; i < 4; ++i)
         {
-            gRenderManager.mDebugRenderer.DrawLine(points[i], points[(i + 1) % 4], COLOR_YELLOW);
+            gRenderManager.mDebugRenderer.DrawLine([i], [(i + 1) % 4], COLOR_YELLOW);
         }
         glm::vec2 forwardVelocity = mPhysicsComponent->GetWheelForwardVelocity(currID);
         glm::vec2 lateralVelocity = mPhysicsComponent->GetWheelLateralVelocity(currID);
@@ -149,7 +149,7 @@ void Vehicle::ComputeDrawHeight(const glm::vec3& position)
 
     float maxHeight = position.y;
 
-    for (int icorner = 0; icorner < 4; ++icorner)
+    for ( icorner = 0; icorner < 4; ++icorner)
     {
         glm::vec3 cornerPosition { corners[icorner].x, position.y, corners[icorner].y };
         float cornerHeight = gGameMap.GetHeightAtPosition(cornerPosition);
@@ -167,11 +167,11 @@ SpriteDeltaBits Vehicle::GetSpriteDeltas() const
     SpriteDeltaBits deltaBits = mDamageDeltaBits;
 
     // add doors
-    for (int idoor = 0; idoor < MAX_CAR_DOORS; ++idoor)
+    for ( idoor = 0; idoor < MAX_CAR_DOORS; ++idoor)
     {
         if (!mDoorsAnims[idoor].IsNull())
         {
-            unsigned int deltaBit = mDoorsAnims[idoor].GetCurrentFrame();
+            unsigned  deltaBit = mDoorsAnims[idoor].GetCurrentFrame();
             deltaBits |= deltaBit;
         }
     }
@@ -179,7 +179,7 @@ SpriteDeltaBits Vehicle::GetSpriteDeltas() const
     // add emergency lights
     if (mEmergLightsAnim.IsAnimationActive())
     {
-        unsigned int deltaBit = mEmergLightsAnim.GetCurrentFrame();
+        unsigned  deltaBit = mEmergLightsAnim.GetCurrentFrame();
         deltaBits |= deltaBit;
     }
 
@@ -191,7 +191,7 @@ void Vehicle::SetupDeltaAnimations()
     SpriteDeltaBits deltaBits = gGameMap.mStyleData.mSprites[mChassisSpriteIndex].GetDeltaBits();
 
     mEmergLightsAnim.SetNull();
-    for (int idoor = 0; idoor < MAX_CAR_DOORS; ++idoor)
+    for ( idoor = 0; idoor < MAX_CAR_DOORS; ++idoor)
     {
         mDoorsAnims[idoor].SetNull();
     }
@@ -239,7 +239,7 @@ void Vehicle::SetupDeltaAnimations()
 
 void Vehicle::UpdateDeltaAnimations(Timespan deltaTime)
 {
-    for (int idoor = 0; idoor < MAX_CAR_DOORS; ++idoor)
+    for ( idoor = 0; idoor < MAX_CAR_DOORS; ++idoor)
     {
         if (mDoorsAnims[idoor].IsAnimationActive())
         {
@@ -253,7 +253,7 @@ void Vehicle::UpdateDeltaAnimations(Timespan deltaTime)
     }
 }
 
-void Vehicle::OpenDoor(int doorIndex)
+void Vehicle::OpenDoor( doorIndex)
 {
     if (HasDoorAnimation(doorIndex))
     {
@@ -264,7 +264,7 @@ void Vehicle::OpenDoor(int doorIndex)
     }
 }
 
-void Vehicle::CloseDoor(int doorIndex)
+void Vehicle::CloseDoor( doorIndex)
 {
     if (HasDoorAnimation(doorIndex))
     {
@@ -275,34 +275,34 @@ void Vehicle::CloseDoor(int doorIndex)
     }
 }
 
-bool Vehicle::HasDoorAnimation(int doorIndex) const
+bool Vehicle::HasDoorAnimation( doorIndex) const
 {
     debug_assert(doorIndex < MAX_CAR_DOORS);
     return !mDoorsAnims[doorIndex].IsNull();
 }
 
-bool Vehicle::IsDoorOpened(int doorIndex) const
+bool Vehicle::IsDoorOpened( doorIndex) const
 {
     debug_assert(doorIndex < MAX_CAR_DOORS);
     return HasDoorAnimation(doorIndex) && !mDoorsAnims[doorIndex].IsAnimationActive() &&
         mDoorsAnims[doorIndex].IsLastFrame();
 }
 
-bool Vehicle::IsDoorClosed(int doorIndex) const
+bool Vehicle::IsDoorClosed( doorIndex) const
 {
     debug_assert(doorIndex < MAX_CAR_DOORS);
     return HasDoorAnimation(doorIndex) && !mDoorsAnims[doorIndex].IsAnimationActive() &&
         mDoorsAnims[doorIndex].IsFirstFrame();
 }
 
-bool Vehicle::IsDoorOpening(int doorIndex) const
+bool Vehicle::IsDoorOpening( doorIndex) const
 {
     debug_assert(doorIndex < MAX_CAR_DOORS);
     return HasDoorAnimation(doorIndex) && mDoorsAnims[doorIndex].IsAnimationActive() &&
         mDoorsAnims[doorIndex].IsRunsForwards();
 }
 
-bool Vehicle::IsDoorClosing(int doorIndex) const
+bool Vehicle::IsDoorClosing( doorIndex) const
 {
     debug_assert(doorIndex < MAX_CAR_DOORS);
     return HasDoorAnimation(doorIndex) && mDoorsAnims[doorIndex].IsAnimationActive() &&
@@ -338,7 +338,7 @@ void Vehicle::EnableEmergencyLights(bool isEnabled)
     }
 }
 
-int Vehicle::GetDoorIndexForSeat(eCarSeat carSeat) const
+ Vehicle::GetDoorIndexForSeat(eCarSeat carSeat) const
 {
     switch (carSeat)
     {
@@ -350,7 +350,7 @@ int Vehicle::GetDoorIndexForSeat(eCarSeat carSeat) const
     return 0;
 }
 
-bool Vehicle::GetDoorPosLocal(int doorIndex, glm::vec2& out) const
+bool Vehicle::GetDoorPosLocal( doorIndex, glm::vec2& out) const
 {
     if (doorIndex > -1 && doorIndex < mCarStyle->mDoorsCount)
     {
@@ -363,11 +363,11 @@ bool Vehicle::GetDoorPosLocal(int doorIndex, glm::vec2& out) const
     return false;
 }
 
-bool Vehicle::GetDoorPos(int doorIndex, glm::vec2& out) const
+bool Vehicle::GetDoorPos( doorIndex, glm::vec2& out) const
 {
     if (GetDoorPosLocal(doorIndex, out))
     {
-        out = mPhysicsComponent->GetWorldPoint(out);
+        out = mPhysicsComponent->(out);
         return true;
     }
 
@@ -379,7 +379,7 @@ bool Vehicle::GetSeatPosLocal(eCarSeat carSeat, glm::vec2& out) const
 {
     // todo: handle bike
 
-    int doorIndex = GetDoorIndexForSeat(carSeat);
+     doorIndex = GetDoorIndexForSeat(carSeat);
 
     glm::vec2 doorLocalPos;
     if (GetDoorPosLocal(doorIndex, doorLocalPos))
@@ -403,7 +403,7 @@ bool Vehicle::GetSeatPos(eCarSeat carSeat, glm::vec2& out) const
 {
     if (GetSeatPosLocal(carSeat, out))
     {
-        out = mPhysicsComponent->GetWorldPoint(out);
+        out = mPhysicsComponent->(out);
         return true;
     }
 
@@ -472,7 +472,7 @@ void Vehicle::UpdateDriving(Timespan deltaTime)
     mPhysicsComponent->SetDeceleration(carDriver->mCtlActions[ePedestrianAction_Reverse]);
 
     // steering
-    int currentSteering = CarSteeringDirectionNone;
+     currentSteering = CarSteeringDirectionNone;
     if (carDriver->mCtlActions[ePedestrianAction_SteerLeft])
     {
         currentSteering = CarSteeringDirectionLeft;

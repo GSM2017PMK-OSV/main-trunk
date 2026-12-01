@@ -4,13 +4,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 try:
-    import tkinter as tk
+    import  as tk
 except ImportError:  # необязательная зависимость
-    tk = None  # нужен пакет tkinter
+    tk = None  # нужен пакет 
 try:
-    from tkinter import messagebox
+    from  import messagebox
 except ImportError:  # необязательная зависимость
-    messagebox = None  # нужен пакет tkinter
+    messagebox = None  # нужен пакет 
 import time
 
 from scipy.signal import find_peaks
@@ -179,7 +179,7 @@ def main():
         model = AdvancedProteinModel()
         model.resolution = 60  # Повышение точности
 
-        printttt("Анализ белковой динамики")
+        ("Анализ белковой динамики")
         time.sleep(1)
 
         # Запуск комплексной визуализации

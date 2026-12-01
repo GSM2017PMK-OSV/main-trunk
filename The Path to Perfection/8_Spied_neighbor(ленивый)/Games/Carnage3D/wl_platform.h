@@ -43,7 +43,7 @@ typedef struct VkWaylandSurfaceCreateInfoKHR
 } VkWaylandSurfaceCreateInfoKHR;
 
 typedef VkResult (APIENTRY *PFN_vkCreateWaylandSurfaceKHR)(VkInstance,const VkWaylandSurfaceCreateIn...
-typedef VkBool32 (APIENTRY *PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR)(VkPhysicalDevice,uint32_t,struct wl_display*);
+typedef VkBool32 (APIENTRY *PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR)(VkPhysicalDevice,,struct wl_display*);
 
 #include "posix_thread.h"
 #include "posix_time.h"
@@ -59,8 +59,8 @@ typedef VkBool32 (APIENTRY *PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR
 #include "wayland-xdg-shell-client-protocol.h"
 #include "wayland-xdg-decoration-client-protocol.h"
 #include "wayland-viewporter-client-protocol.h"
-#include "wayland-relative-pointer-unstable-v1-client-protocol.h"
-#include "wayland-pointer-constraints-unstable-v1-client-protocol.h"
+#include "wayland-relative--unstable-v1-client-protocol.h"
+#include "wayland---unstable-v1-client-protocol.h"
 #include "wayland-idle-inhibit-unstable-v1-client-protocol.h"
 
 #define _glfw_dlopen(name) dlopen(name, RTLD_LAZY | RTLD_LOCAL)
@@ -79,18 +79,18 @@ typedef VkBool32 (APIENTRY *PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR
 #define _GLFW_PLATFORM_LIBRARY_CONTEXT_STATE
 
 struct wl_cursor_image {
-    uint32_t width;
-    uint32_t height;
-    uint32_t hotspot_x;
-    uint32_t hotspot_y;
-    uint32_t delay;
+     width;
+     height;
+     hotspot_x;
+     hotspot_y;
+     delay;
 };
 struct wl_cursor {
-    unsigned int image_count;
+    unsigned  image_count;
     struct wl_cursor_image** images;
     char* name;
 };
-typedef struct wl_cursor_theme* (* PFN_wl_cursor_theme_load)(const char*, int, struct wl_shm*);
+typedef struct wl_cursor_theme* (* PFN_wl_cursor_theme_load)(const char*, , struct wl_shm*);
 typedef void (* PFN_wl_cursor_theme_destroy)(struct wl_cursor_theme*);
 typedef struct wl_cursor* (* PFN_wl_cursor_theme_get_cursor)(struct wl_cursor_theme*, const char*);
 typedef struct wl_buffer* (* PFN_wl_cursor_image_get_buffer)(struct wl_cursor_image*);
@@ -99,9 +99,9 @@ typedef struct wl_buffer* (* PFN_wl_cursor_image_get_buffer)(struct wl_cursor_im
 #define wl_cursor_theme_get_cursor _glfw.wl.cursor.theme_get_cursor
 #define wl_cursor_image_get_buffer _glfw.wl.cursor.image_get_buffer
 
-typedef struct wl_egl_window* (* PFN_wl_egl_window_create)(struct wl_surface*, int, int);
+typedef struct wl_egl_window* (* PFN_wl_egl_window_create)(struct wl_surface*, , );
 typedef void (* PFN_wl_egl_window_destroy)(struct wl_egl_window*);
-typedef void (* PFN_wl_egl_window_resize)(struct wl_egl_window*, int, int, int, int);
+typedef void (* PFN_wl_egl_window_resize)(struct wl_egl_window*, , , , );
 #define wl_egl_window_create _glfw.wl.egl.window_create
 #define wl_egl_window_destroy _glfw.wl.egl.window_destroy
 #define wl_egl_window_resize _glfw.wl.egl.window_resize
@@ -111,10 +111,10 @@ typedef void (* PFN_xkb_context_unref)(struct xkb_context*);
 typedef struct xkb_keymap* (* PFN_xkb_keymap_new_from_string)(struct xkb_context*, const char*, enum...
 typedef void (* PFN_xkb_keymap_unref)(struct xkb_keymap*);
 typedef xkb_mod_index_t (* PFN_xkb_keymap_mod_get_index)(struct xkb_keymap*, const char*);
-typedef int (* PFN_xkb_keymap_key_repeats)(struct xkb_keymap*, xkb_keycode_t);
+typedef  (* PFN_xkb_keymap_key_repeats)(struct xkb_keymap*, xkb_keycode_t);
 typedef struct xkb_state* (* PFN_xkb_state_new)(struct xkb_keymap*);
 typedef void (* PFN_xkb_state_unref)(struct xkb_state*);
-typedef int (* PFN_xkb_state_key_get_syms)(struct xkb_state*, xkb_keycode_t, const xkb_keysym_t**);
+typedef  (* PFN_xkb_state_key_get_syms)(struct xkb_state*, xkb_keycode_t, const xkb_keysym_t**);
 typedef enum xkb_state_component (* PFN_xkb_state_update_mask)(struct xkb_state*, xkb_mod_mask_t, xk...
 typedef xkb_mod_mask_t (* PFN_xkb_state_serialize_mods)(struct xkb_state*, enum xkb_state_component);
 #define xkb_context_new _glfw.wl.xkb.context_new
@@ -173,7 +173,7 @@ typedef struct _GLFWdecorationWayland
 //
 typedef struct _GLFWwindowWayland
 {
-    int                         width, height;
+                             width, height;
     GLFWbool                    visible;
     GLFWbool                    maximized;
     GLFWbool                    hovered;
@@ -196,15 +196,15 @@ typedef struct _GLFWwindowWayland
 
     // We need to track the monitors the window spans on to calculate the
     // optimal scaling factor.
-    int                         scale;
+                             scale;
     _GLFWmonitor**              monitors;
-    int                         monitorsCount;
-    int                         monitorsSize;
+                             monitorsCount;
+                             monitorsSize;
 
     struct {
-        struct zwp_relative_pointer_v1*    relativePointer;
-        struct zwp_locked_pointer_v1*      lockedPointer;
-    } pointerLock;
+        struct *    ;
+        struct *      ;
+    } ;
 
     struct zwp_idle_inhibitor_v1*          idleInhibitor;
 
@@ -214,7 +214,7 @@ typedef struct _GLFWwindowWayland
         GLFWbool                           serverSide;
         struct wl_buffer*                  buffer;
         _GLFWdecorationWayland             top, left, right, bottom;
-        int                                focus;
+                                        focus;
     } decorations;
 
 } _GLFWwindowWayland;
@@ -230,7 +230,7 @@ typedef struct _GLFWlibraryWayland
     struct wl_shell*            shell;
     struct wl_shm*              shm;
     struct wl_seat*             seat;
-    struct wl_pointer*          pointer;
+    struct *          ;
     struct wl_keyboard*         keyboard;
     struct wl_data_device_manager*          dataDeviceManager;
     struct wl_data_device*      dataDevice;
@@ -239,30 +239,30 @@ typedef struct _GLFWlibraryWayland
     struct xdg_wm_base*         wmBase;
     struct zxdg_decoration_manager_v1*      decorationManager;
     struct wp_viewporter*       viewporter;
-    struct zwp_relative_pointer_manager_v1* relativePointerManager;
-    struct zwp_pointer_constraints_v1*      pointerConstraints;
+    struct * ;
+    struct *      ;
     struct zwp_idle_inhibit_manager_v1*     idleInhibitManager;
 
-    int                         compositorVersion;
-    int                         seatVersion;
+                             compositorVersion;
+                             seatVersion;
 
     struct wl_cursor_theme*     cursorTheme;
     struct wl_cursor_theme*     cursorThemeHiDPI;
     struct wl_surface*          cursorSurface;
-    int                         cursorTimerfd;
-    uint32_t                    serial;
+                             cursorTimerfd;
+                        serial;
 
-    int32_t                     keyboardRepeatRate;
-    int32_t                     keyboardRepeatDelay;
-    int                         keyboardLastKey;
-    int                         keyboardLastScancode;
+                         keyboardRepeatRate;
+                         keyboardRepeatDelay;
+                             keyboardLastKey;
+                             keyboardLastScancode;
     char*                       clipboardString;
     size_t                      clipboardSize;
     char*                       clipboardSendString;
     size_t                      clipboardSendSize;
-    int                         timerfd;
-    short int                   keycodes[256];
-    short int                   scancodes[GLFW_KEY_LAST + 1];
+                             timerfd;
+    short                    keycodes[256];
+    short                    scancodes[GLFW_KEY_LAST + 1];
 
     struct {
         void*                   handle;
@@ -280,7 +280,7 @@ typedef struct _GLFWlibraryWayland
         xkb_mod_mask_t          superMask;
         xkb_mod_mask_t          capsLockMask;
         xkb_mod_mask_t          numLockMask;
-        unsigned int            modifiers;
+        unsigned             modifiers;
 
         PFN_xkb_context_new context_new;
         PFN_xkb_context_unref context_unref;
@@ -305,7 +305,7 @@ typedef struct _GLFWlibraryWayland
 #endif
     } xkb;
 
-    _GLFWwindow*                pointerFocus;
+    _GLFWwindow*                ;
     _GLFWwindow*                keyboardFocus;
 
     struct {
@@ -332,12 +332,12 @@ typedef struct _GLFWlibraryWayland
 typedef struct _GLFWmonitorWayland
 {
     struct wl_output*           output;
-    int                         name;
-    int                         currentMode;
+                             name;
+                             currentMode;
 
-    int                         x;
-    int                         y;
-    int                         scale;
+                             x;
+                             y;
+                             scale;
 
 } _GLFWmonitorWayland;
 
@@ -348,11 +348,11 @@ typedef struct _GLFWcursorWayland
     struct wl_cursor*           cursor;
     struct wl_cursor*           cursorHiDPI;
     struct wl_buffer*           buffer;
-    int                         width, height;
-    int                         xhot, yhot;
-    int                         currentImage;
+                             width, height;
+                             xhot, yhot;
+                             currentImage;
 } _GLFWcursorWayland;
 
 
-void _glfwAddOutputWayland(uint32_t name, uint32_t version);
+void _glfwAddOutputWayland( name,  version);
 

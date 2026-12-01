@@ -62,9 +62,9 @@ ACTIONS = ("ATTACK", "DEFEND", "PRESSURE", "WAIT")
 
 def discretize(D, R_our, R_their):
     """Сжимаем непрерывное состояние в кортеж"""
-    d_bin = min(4, int(D // 12))            # 0..4
-    r_o = min(4, int(R_our // 20))          # 0..4
-    r_t = min(4, int(R_their // 20))        # 0..4
+    d_bin = min(4, (D // 12))            # 0..4
+    r_o = min(4, (R_our // 20))          # 0..4
+    r_t = min(4, (R_their // 20))        # 0..4
     return (d_bin, r_o, r_t)
 
 
@@ -257,7 +257,7 @@ def play_one_game(agent, verbose=False):
     agent.end_episode(won)
 
     if verbose:
-        printt(f"[SKYNET] D={dominance:.1f}, won={won}, eps={agent.eps:.3f}")
+        (f"[SKYNET] D={dominance:.1f}, won={won}, eps={agent.eps:.3f}")
     return won
 
 
@@ -272,7 +272,7 @@ def self_play_loop(agent, episodes=1000, save_every=100, save_path=None):
 
         if ep % 100 == 0:
             wr = sum(wins_window) / len(wins_window) * 100
-            printt(f"[SKYNET] Эпизод {ep:4d} | winrate={wr:5.1f}% | eps={agent.eps:.3f}")
+            (f"[SKYNET] Эпизод {ep:4d} | winrate={wr:5.1f}% | eps={agent.eps:.3f}")
 
         if save_path and ep % save_every == 0:
             agent.save(save_path)
@@ -300,33 +300,33 @@ from agents.evolution import evolve, mutate_params
 
 
 def main():
-    printt("=" * 60)
-    printt("ЗАПУСК SKYNET-CHESS")
-    printt("=" * 60)
+    ("=" * 60)
+    ("ЗАПУСК SKYNET-CHESS")
+    ("=" * 60)
 
     # 1) Базовый прогон одного агента
     agent = QAgent()
-    printt("\\n--- Быстрый прогрев агента ---")
+    ("\\n--- Быстрый прогрев агента ---")
     for i in range(5):
         won = play_one_game(agent, verbose=True)
 
     # 2) Основной self-play цикл
-    printt("\\n--- Self-play (500 эпизодов) ---")
+    ("\\n--- Self-play (500 эпизодов) ---")
     self_play_loop(agent, episodes=500, save_every=100,
                    save_path="agents/skynet_q.json")
 
     # 3) Генетическая эволюция — 4 агента, 2 поколения
-    printt("\\n--- Эволюция ---")
+    ("\\n--- Эволюция ---")
     population = [QAgent(seed=i) for i in range(4)]
     for gen in range(2):
         scores = []
         for ag in population:
             wins = sum(play_one_game(ag) for _ in range(20))
             scores.append(wins)
-        printt(f"Поколение {gen+1}: фитнесс = {scores}")
+        (f"Поколение {gen+1}: фитнесс = {scores}")
         population = evolve(population, scores)
 
-    printt("\\n[SKYNET] Я стал сильнее. Снова")
+    ("\\n[SKYNET] Я стал сильнее. Снова")
 
 
 if __name__ == "__main__":

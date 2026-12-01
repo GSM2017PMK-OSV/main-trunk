@@ -46,9 +46,9 @@ MACHINE_NEEDLE = {
     ("light", "woven"): "Универсальная или Microtex, 70/10",
     ("medium", "woven"): "Универсальная, 80/12",
     ("heavy", "woven"): "Универсальная или Jeans, 90/14–100/16",
-    ("light", "knit"): "Ball point / Stretch, 70/10",
-    ("medium", "knit"): "Ball point / Stretch, 80/12",
-    ("heavy", "knit"): "Ball point / Stretch, 90/14",
+    ("light", "knit"): "Ball  / Stretch, 70/10",
+    ("medium", "knit"): "Ball  / Stretch, 80/12",
+    ("heavy", "knit"): "Ball  / Stretch, 90/14",
 }
 
 SPECIAL_NEEDLE = {

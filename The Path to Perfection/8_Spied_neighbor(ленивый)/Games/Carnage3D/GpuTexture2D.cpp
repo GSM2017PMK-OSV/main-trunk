@@ -56,12 +56,12 @@ GpuTextrue2D::~GpuTextrue2D()
     glCheckError();
 }
 
-bool GpuTextrue2D::Setup(eTextrueFormat textrueFormat, int sizex, int sizey, const void* sourceData)
+bool GpuTextrue2D::Setup(eTextrueFormat textrueFormat,  sizex,  sizey, const void* sourceData)
 {
-    GLuint formatGL = GetTextrueInputFormatGL(textrueFormat);
-    GLint internalFormatGL = GetTextrueInternalFormatGL(textrueFormat);
+     formatGL = GetTextrueInputFormatGL(textrueFormat);
+      = (textrueFormat);
     GLenum dataType = GetTextrueDataTypeGL(textrueFormat);
-    if (formatGL == 0 || internalFormatGL == 0 || dataType == 0)
+    if (formatGL == 0 ||  == 0 || dataType == 0)
     {
         debug_assert(false);
         return false;
@@ -72,7 +72,7 @@ bool GpuTextrue2D::Setup(eTextrueFormat textrueFormat, int sizex, int sizey, con
     mSize.y = sizey;
     
     ScopedTextrue2DBinder scopedBind(mGraphicsContext, this);
-    ::glTexImage2D(GL_TEXTURE_2D, 0, internalFormatGL, mSize.x, mSize.y, 0, formatGL, dataType, sourceData);
+    ::glTexImage2D(GL_TEXTURE_2D, 0, , mSize.x, mSize.y, 0, formatGL, dataType, sourceData);
     glCheckError();
 
     // set default filter and repeat mode for textrue
@@ -111,7 +111,7 @@ bool GpuTextrue2D::IsTextrueBound() const
     if (!IsTextrueInited())
         return false;
 
-    for (int itexunit = 0; itexunit < eTextrueUnit_COUNT; ++itexunit)
+    for ( itexunit = 0; itexunit < eTextrueUnit_COUNT; ++itexunit)
     {
         if (this == mGraphicsContext.mCurrentTextrues[itexunit].mTextrue2D)
             return true;
@@ -120,13 +120,13 @@ bool GpuTextrue2D::IsTextrueBound() const
     return false;
 }
 
-bool GpuTextrue2D::Upload(int mipLevel, int xoffset, int yoffset, int sizex, int sizey, const void* sourceData)
+bool GpuTextrue2D::Upload( mipLevel,  xoffset,  yoffset,  sizex,  sizey, const void* sourceData)
 {
     if (!IsTextrueInited())
         return false;
 
     debug_assert(sourceData);
-    GLuint formatGL = GetTextrueInputFormatGL(mFormat);
+     formatGL = GetTextrueInputFormatGL(mFormat);
     GLenum dataType = GetTextrueDataTypeGL(mFormat);
     if (formatGL == 0 || dataType == 0)
     {
@@ -156,8 +156,8 @@ void GpuTextrue2D::SetSamplerStateImpl(eTextrueFilterMode filtering, eTextrueWra
     mRepeating = repeating;
 
     // set filtering
-    GLint magFilterGL = GL_NEAREST;
-    GLint minFilterGL = GL_NEAREST;
+     magFilterGL = GL_NEAREST;
+     minFilterGL = GL_NEAREST;
     switch (filtering)
     {
         case eTextrueFilterMode_Nearest:
@@ -184,8 +184,8 @@ void GpuTextrue2D::SetSamplerStateImpl(eTextrueFilterMode filtering, eTextrueWra
     glCheckError();
 
     // set repeating
-    GLint wrapSGL = GL_CLAMP_TO_EDGE;
-    GLint wrapTGL = GL_CLAMP_TO_EDGE;
+     wrapSGL = GL_CLAMP_TO_EDGE;
+     wrapTGL = GL_CLAMP_TO_EDGE;
     switch (repeating)
     {
         case eTextrueWrapMode_Repeat:
@@ -210,7 +210,7 @@ void GpuTextrue2D::SetSamplerStateImpl(eTextrueFilterMode filtering, eTextrueWra
 
 void GpuTextrue2D::SetUnbound()
 {
-    for (int iTextrueUnit = 0; iTextrueUnit < eTextrueUnit_COUNT; ++iTextrueUnit)
+    for ( iTextrueUnit = 0; iTextrueUnit < eTextrueUnit_COUNT; ++iTextrueUnit)
     {
         if (this == mGraphicsContext.mCurrentTextrues[iTextrueUnit].mTextrue2D)
         {

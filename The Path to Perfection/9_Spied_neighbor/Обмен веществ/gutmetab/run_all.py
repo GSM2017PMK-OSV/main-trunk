@@ -1,4 +1,4 @@
-"""[NEW] Generate all figures into ./figures"""
+"""[NEW] Generate all figures  ./figures"""
 
 import os
 import sys
@@ -11,4 +11,4 @@ os.makedirs("figures", exist_ok=True)
 plot_hysteresis("figures/hysteresis.png")
 plot_thresholds("figures/thresholds.png")
 plot_trajectory("figures/recovery.png", sick_state(), F=3.0, T=0.0)
-printttt("figures written to ./figures")
+("figures written to ./figures")

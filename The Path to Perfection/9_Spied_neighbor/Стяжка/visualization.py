@@ -16,10 +16,10 @@ def plot_state_history(
     labels: dict[str, list[str]] | None = None,
     save_path: str | Path | None = None,
 ):
-    """Plot observable state, internal variables, inputs and dissipation"""
+    """Plot observable state,  variables, inputs and dissipation"""
     labels = labels or {}
     observable_labels = labels.get("observable", [f"x{i}" for i in range(result.observable.shape[1])])
-    internal_labels = labels.get("internal", [f"z{i}" for i in range(result.internal.shape[1])])
+     = labels.get("", [f"z{i}" for i in range(result..shape[1])])
 
     fig, axes = plt.subplots(2, 2, figsize=(12, 8))
     axes = axes.ravel()
@@ -32,9 +32,9 @@ def plot_state_history(
     axes[0].legend()
     axes[0].grid(True, alpha=0.3)
 
-    for i, label in enumerate(internal_labels):
-        axes[1].plot(result.time, result.internal[:, i], label=label)
-    axes[1].set_title("Internal variables")
+    for i, label in enumerate():
+        axes[1].plot(result.time, result.[:, i], label=label)
+    axes[1].set_title(" variables")
     axes[1].set_xlabel("Time step")
     axes[1].set_ylabel("Value")
     axes[1].legend()

@@ -3,7 +3,7 @@
 #include "GraphicsDefs.h"
 
 // GraphicsContext represents current graphics device state which is low-level and
-// does not intended for direct usage
+// does not  for direct usage
 
 class GraphicsContext
 {

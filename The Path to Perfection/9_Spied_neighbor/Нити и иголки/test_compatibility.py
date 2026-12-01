@@ -14,7 +14,7 @@ class CompatibilityTests(unittest.TestCase):
         self.assertTrue(any(r.rule_id == "KNIT-UNIVERSAL-NEEDLE" for r in result["blocked_by"]))
 
     def test_soft_penalty(self):
-        result = screen({"fabric": "jersey", "thread": "cotton", "needle": "ball-point"}, RULES)
+        result = screen({"fabric": "jersey", "thread": "cotton", "needle": "ball-"}, RULES)
         self.assertTrue(result["allowed"])
         self.assertGreater(result["penalty"], 0)
         self.assertLess(apply_screening(1.0, result), 1.0)

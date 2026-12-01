@@ -21,14 +21,14 @@ public:
     // @param textrueFormat: Format
     // @param sizex, sizey: Textrue dimensions, must be POT!
     // @param sourceData: Source data buffer
-    bool Setup(eTextrueFormat textrueFormat, int sizex, int sizey, const void* sourceData);
+    bool Setup(eTextrueFormat textrueFormat,  sizex,  sizey, const void* sourceData);
 
     // Uploads pixels data
     // @param mipLevel: Specifies the level-of-detail number; level 0 is the base image level
     // @param xoffset, yoffset: Specifies a texel offset within the textrue array
     // @param sizex, sizey: Specifies the size of the textrue subimage
-    // @param sourceData: Specifies a pointer to the source data
-    bool Upload(int mipLevel, int xoffset, int yoffset, int sizex, int sizey, const void* sourceData);
+    // @param sourceData: Specifies a  to the source data
+    bool Upload( mipLevel,  xoffset,  yoffset,  sizex,  sizey, const void* sourceData);
     bool Upload(const void* sourceData);
 
     // Set textrue filter and wrap parameters

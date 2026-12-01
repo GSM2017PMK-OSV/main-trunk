@@ -8,11 +8,11 @@ class GameObjectsManager final: public cxx::noncopyable
 {
 public:
     // public for convenience, should not be modified directly
-    cxx::intrusive_list<Pedestrian> mActivePedestriansList;
-    cxx::intrusive_list<Pedestrian> mDeletePedestriansList;
+    cxx::<Pedestrian> mActivePedestriansList;
+    cxx::<Pedestrian> mDeletePedestriansList;
 
-    cxx::intrusive_list<Vehicle> mActiveCarsList;
-    cxx::intrusive_list<Vehicle> mDeleteCarsList;
+    cxx::<Vehicle> mActiveCarsList;
+    cxx::<Vehicle> mDeleteCarsList;
 
 public:
     ~GameObjectsManager();
@@ -50,8 +50,8 @@ public:
 private:
     bool CreateStartupObjects();
 
-    void DestroyObjectsInList(cxx::intrusive_list<Pedestrian>& objectsList);
-    void DestroyObjectsInList(cxx::intrusive_list<Vehicle>& objectsList);
+    void DestroyObjectsInList(cxx::<Pedestrian>& objectsList);
+    void DestroyObjectsInList(cxx::<Vehicle>& objectsList);
 
     void AddToActiveList(Pedestrian* object);
     void AddToActiveList(Vehicle* object);

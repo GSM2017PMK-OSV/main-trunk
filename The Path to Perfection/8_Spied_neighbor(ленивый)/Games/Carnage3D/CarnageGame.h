@@ -46,8 +46,8 @@ public:
     void InputEvent(GamepadInputEvent& inputEvent);
 
     // initialize player data
-    void SetupHumanCharacter(int playerIndex, Pedestrian* pedestrian);
-    void SetupScreenLayout(int playersCount);
+    void SetupHumanCharacter( playerIndex, Pedestrian* pedestrian);
+    void SetupScreenLayout( playersCount);
 
 private:
     bool SetInputActionsFromConfig();

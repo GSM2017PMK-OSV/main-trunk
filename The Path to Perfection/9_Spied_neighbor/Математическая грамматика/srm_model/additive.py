@@ -5,9 +5,9 @@ from itertools import combinations
 import numpy as np
 
 
-def find_ap(indices: np.ndarray | list[int], length: int = 3) -> list[tuple[int, ...]]:
+def find_ap(indices: np.ndarray | list[], length:  = 3) -> list[tuple[, ...]]:
     """Find all arithmetic progressions of a given length inside an index set"""
-    idx = sorted(set(int(i) for i in indices))
+    idx = sorted(set((i) for i in indices))
     result = []
     index_set = set(idx)
     for a, d in combinations(idx, 2):
@@ -19,19 +19,19 @@ def find_ap(indices: np.ndarray | list[int], length: int = 3) -> list[tuple[int,
     return result
 
 
-def count_aps(indices: np.ndarray | list[int], length: int = 3) -> int:
+def count_aps(indices: np.ndarray | list[], length:  = 3) -> :
     """Count arithmetic progressions of a given length"""
     return len(find_ap(indices, length=length))
 
 
-def density(indices: np.ndarray | list[int], universe_size: int) -> float:
+def density(indices: np.ndarray | list[], universe_size: ) -> float:
     """Return the relative density of an index set in [0, universe_size)"""
-    return len(set(int(i) for i in indices)) / universe_size
+    return len(set((i) for i in indices)) / universe_size
 
 
 def pseudorandomness_deviation(
     indicator: np.ndarray,
-    candidates: int = 24,
+    candidates:  = 24,
 ) -> float:
     """Measure deviation from pseudorandomness through phase correlations.
 

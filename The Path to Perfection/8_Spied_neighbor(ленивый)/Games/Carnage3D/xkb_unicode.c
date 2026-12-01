@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 
 /*
@@ -35,7 +35,7 @@
  */
 
 /*
- * This module converts keysym values into the corresponding ISO 10646
+ * This module converts keysym values  the corresponding ISO 10646
  * (UCS, Unicode) values.
  *
  * The array keysymtab[] contains pairs of X11 keysym values for graphical
@@ -900,16 +900,16 @@ static const struct codepair {
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Convert XKB KeySym to Unicode
 //
-long _glfwKeySym2Unicode(unsigned int keysym)
+long _glfwKeySym2Unicode(unsigned  keysym)
 {
-    int min = 0;
-    int max = sizeof(keysymtab) / sizeof(struct codepair) - 1;
-    int mid;
+     min = 0;
+     max = sizeof(keysymtab) / sizeof(struct codepair) - 1;
+     mid;
 
     // First check for Latin-1 characters (1:1 mapping)
     if ((keysym >= 0x0020 && keysym <= 0x007e) ||

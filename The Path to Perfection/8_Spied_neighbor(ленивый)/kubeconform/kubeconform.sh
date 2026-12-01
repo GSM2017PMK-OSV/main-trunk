@@ -3,7 +3,7 @@ Usage: kubeconform [OPTION]... [FILE OR FOLDER]...
   -cache string
     	cache schemas downloaded via HTTP to this folder
   -debug
-    	print debug information
+    	 debug information
   -exit-on-error
     	immediately stop execution when the first error is encountered
   -h	show help information
@@ -15,7 +15,7 @@ Usage: kubeconform [OPTION]... [FILE OR FOLDER]...
     	disable verification of the server's SSL certificate. This will make your HTTPS connections insecure
   -kubernetes-version string
     	version of Kubernetes to validate against, e.g.: 1.18.0 (default "master")
-  -n int
+  -n 
     	number of goroutines to run concurrently (default 4)
   -output string
     	output format - json, junit, pretty, tap, text (default "text")
@@ -28,7 +28,7 @@ Usage: kubeconform [OPTION]... [FILE OR FOLDER]...
   -strict
     	disallow additional properties not in schema or duplicated keys
   -summary
-    	print a summary at the end (ignored for junit output)
+    	 a summary at the end (ignored for junit output)
   -v	show version information
   -verbose
-    	print results for all resources (ignored for tap and junit output)
+    	 results for all resources (ignored for tap and junit output)

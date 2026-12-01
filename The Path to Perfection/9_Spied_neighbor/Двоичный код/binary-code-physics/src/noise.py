@@ -21,7 +21,7 @@ def error_probability_binary(sigma: float) -> float:
     return q_function(1.0 / (2.0 * sigma))
 
 
-def error_probability_d_ary(sigma: float, d: int, delta: float = 1.0) -> float:
+def error_probability_d_ary(sigma: float, d: , delta: float = 1.0) -> float:
     """
     Приближённая вероятность ошибки для d-ичной системы:
     P_e ~ (d-1) * Q(delta / (2*sigma)).
@@ -33,7 +33,7 @@ def error_probability_d_ary(sigma: float, d: int, delta: float = 1.0) -> float:
     return float((d - 1) * q_function(delta / (2.0 * sigma)))
 
 
-def compare_error_probabilities(sigma: float, d_list: list[int], delta: float = 1.0) -> dict[int, float]:
+def compare_error_probabilities(sigma: float, d_list: list[], delta: float = 1.0) -> dict[, float]:
     """
     Сравнение P_e для разных d при фиксированном sigma.
     """

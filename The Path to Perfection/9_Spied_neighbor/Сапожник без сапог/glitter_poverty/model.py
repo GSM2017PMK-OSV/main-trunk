@@ -28,7 +28,7 @@ class Params:
     c: float = 5.0
     rho: float = 0.02
     d: float = 0.1
-    T: int = 40
+    T:  = 40
 
     def __post_init__(self):
         if self.sigma < 0 or self.gamma < 0:
@@ -63,7 +63,7 @@ class Result:
     @property
     def bankrupt_period(self):
         idx = np.where(self.R <= 0)[0]
-        return int(idx[0]) if len(idx) else None
+        return (idx[0]) if len(idx) else None
 
     @property
     def final(self) -> float:

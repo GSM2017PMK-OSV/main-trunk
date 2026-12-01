@@ -25,7 +25,7 @@
 //========================================================================
 
 #define _GLFW_PLATFORM_JOYSTICK_STATE         _GLFWjoystickWin32 win32
-#define _GLFW_PLATFORM_LIBRARY_JOYSTICK_STATE int dummy
+#define _GLFW_PLATFORM_LIBRARY_JOYSTICK_STATE  dummy
 
 #define _GLFW_PLATFORM_MAPPING_NAME "Windows"
 
@@ -33,8 +33,8 @@
 //
 typedef struct _GLFWjoyobjectWin32
 {
-    int                     offset;
-    int                     type;
+                         offset;
+                         type;
 } _GLFWjoyobjectWin32;
 
 // Win32-specific per-joystick data
@@ -42,7 +42,7 @@ typedef struct _GLFWjoyobjectWin32
 typedef struct _GLFWjoystickWin32
 {
     _GLFWjoyobjectWin32*    objects;
-    int                     objectCount;
+                         objectCount;
     IDirectInputDevice8W*   device;
     DWORD                   index;
     GUID                    guid;

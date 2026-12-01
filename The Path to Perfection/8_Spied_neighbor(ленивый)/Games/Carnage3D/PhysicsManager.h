@@ -28,20 +28,20 @@ public:
     CarPhysicsComponent* CreatePhysicsComponent(Vehicle* car, const glm::vec3& position, cxx::angle_...
 
     // free physics object
-    // @param object: Object to destroy, pointer becomes invalid
+    // @param object: Object to destroy,  becomes invalid
     void DestroyPhysicsComponent(PedPhysicsComponent* object);
     void DestroyPhysicsComponent(CarPhysicsComponent* object);
 
-    // query all physics objects that intersects with line
-    // note that depth is ignoreeeeeeeeeeeed so pointA and pointB has only 2 components
-    // @param pointA, pointB: Line of intersect points
-    // @param aaboxCenter, aabboxExtents: AABBox area of intersections
+    // query all physics objects that  with line
+    // note that depth is ignoreeeeeeeeeeeed so  and  has only 2 components
+    // @param , : Line of  
+    // @param aaboxCenter, aabboxExtents: AABBox area of 
     // @param outputResult: Output objects
-    void QueryObjects(const glm::vec2& pointA, const glm::vec2& pointB, PhysicsQueryResult& outputResult) const;
+    void QueryObjects(const glm::vec2& , const glm::vec2& , PhysicsQueryResult& outputResult) const;
     void QueryObjectsWithinBox(const glm::vec2& aaboxCenter, const glm::vec2& aabboxExtents, Physics...
 
 private:
-    // create level map body, used internally
+    // create level map body, used 
     void CreateMapCollisionShape();
 
     // apply gravity forces and correct y coord for objects
@@ -54,8 +54,8 @@ private:
 	void PostSolve(b2Contact* contact, const b2ContactImpulse* impulse) override;
 
     bool CollidePedVsPed(b2Contact* contact, PedPhysicsComponent* pedA, PedPhysicsComponent* pedB);
-    bool HasCollisionPedestrianVsMap(int mapx, int mapz, float height) const;
-    bool HasCollisionCarVsMap(b2Contact* contact, b2Fixtrue* fixtrueCar, int mapx, int mapz) const;
+    bool HasCollisionPedestrianVsMap( mapx,  mapz, float height) const;
+    bool HasCollisionCarVsMap(b2Contact* contact, b2Fixtrue* fixtrueCar,  mapx,  mapz) const;
     bool HasCollisionPedestrianVsCar(b2Contact* contact, b2Fixtrue* fixtruePed, b2Fixtrue* fixtrueCar);
 
     bool ProcessSensorContact(b2Contact* contact, bool onBegin);
@@ -71,8 +71,8 @@ private:
     cxx::object_pool<PedPhysicsComponent> mPedsBodiesPool;
     cxx::object_pool<CarPhysicsComponent> mCarsBodiesPool;
 
-    cxx::intrusive_list<PedPhysicsComponent> mPedsBodiesList;
-    cxx::intrusive_list<CarPhysicsComponent> mCarsBodiesList;
+    cxx::<PedPhysicsComponent> mPedsBodiesList;
+    cxx::<CarPhysicsComponent> mCarsBodiesList;
 };
 
 extern PhysicsManager gPhysics;

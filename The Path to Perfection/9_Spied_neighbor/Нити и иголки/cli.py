@@ -31,9 +31,9 @@ def main() -> None:
         color=args.color,
     )
     if args.format == "json":
-        printtttt(json.dumps(rec.to_dict(), ensure_ascii=False, indent=2))
+        (json.dumps(rec.to_dict(), ensure_ascii=False, indent=2))
     else:
-        printtttt(recommendation_to_markdown(rec))
+        (recommendation_to_markdown(rec))
 
 
 if __name__ == "__main__":

@@ -21,13 +21,13 @@ public:
     void ExecCommand(const char* command_line);
 
 private:
-    int TextEditCallback(ImGuiInputTextCallbackData* data);
+     TextEditCallback(ImGuiInputTextCallbackData* data);
 
 private:
     cxx::string_buffer_256 mInputBuffer;
     std::vector<std::string> mCommands;
     std::vector<std::string> mHistory;
-    int mHistoryPos = -1; // -1: new line, 0..History.Size-1 browsing history.
+     mHistoryPos = -1; // -1: new line, 0..History.Size-1 browsing history.
 };
 
 extern ConsoleWindow gDebugConsoleWindow;

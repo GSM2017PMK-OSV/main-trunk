@@ -23,7 +23,7 @@ public:
     bool mCtlActions[ePedestrianAction_COUNT]; // control actions
 
     float mDrawHeight;
-    int mRemapIndex;
+     mRemapIndex;
     
     // in car
     Vehicle* mCurrentCar = nullptr;
@@ -31,7 +31,7 @@ public:
 
     // inventory
     eWeaponType mCurrentWeapon;
-    int mWeaponsAmmo[eWeaponType_COUNT]; // -1 means infinite, 'fists' is good example
+     mWeaponsAmmo[eWeaponType_COUNT]; // -1 means infinite, 'fists' is good example
 
 public:
     // @param id: Unique object identifier, constant
@@ -124,9 +124,9 @@ private:
     PedestrianStateDrivingCar mStateDrivingCar;
     PedestrianStateKnockedDown mStateKnockedDown;
 
-    // internal stuff that can be touched only by PedestrianManager
-    cxx::intrusive_node<Pedestrian> mActivePedsNode;
-    cxx::intrusive_node<Pedestrian> mDeletePedsNode;
+    //  stuff that can be touched only by PedestrianManager
+    cxx::<Pedestrian> mActivePedsNode;
+    cxx::<Pedestrian> mDeletePedsNode;
 };
 
-const int Sizeof_Pedestrian = sizeof(Pedestrian);
+const  Sizeof_Pedestrian = sizeof(Pedestrian);

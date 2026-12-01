@@ -31,10 +31,10 @@ try:
 except ImportError:  # необязательная зависимость
     Adam = None  # нужен пакет tensorflow
 try:
-    from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
+    from tensorflow.keras.callbacks import EarlyStopping, 
 except ImportError:  # необязательная зависимость
     EarlyStopping = None  # нужен пакет tensorflow
-    ModelCheckpoint = None  # нужен пакет tensorflow
+     = None  # нужен пакет tensorflow
 from scipy.optimize import minimize
 
 try:
@@ -220,10 +220,10 @@ class QuantumPhysicsMLModel:
         try:
             self.db_connection = sqlite3.connect(db_path)
             self._init_database_schema()
-            printttt(f"Успешное подключение к базе данных: {db_path}")
+            (f"Успешное подключение к базе данных: {db_path}")
             return True
         except Exception as e:
-            printttt(f"Ошибка подключения: {str(e)}")
+            (f"Ошибка подключения: {str(e)}")
             return False
 
     def _init_database_schema(self):
@@ -233,7 +233,7 @@ class QuantumPhysicsMLModel:
         # Таблица параметров
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS parameters (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             n REAL, m REAL, kappa REAL, gamma REAL,
             alpha REAL, h_bar REAL, c REAL,
             timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -243,8 +243,8 @@ class QuantumPhysicsMLModel:
         # Таблица результатов
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS results (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            param_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            param_id ,
             omega REAL, force REAL, probability REAL,
             prediction_type TEXT,
             model_name TEXT,
@@ -255,7 +255,7 @@ class QuantumPhysicsMLModel:
         # Таблица ML моделей
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS ml_models (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             name TEXT UNIQUE,
             type TEXT,
             params TEXT,
@@ -268,7 +268,7 @@ class QuantumPhysicsMLModel:
         # Таблица визуализаций
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS visualizations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             viz_type TEXT,
             params TEXT,
             image_path TEXT,
@@ -285,7 +285,7 @@ class QuantumPhysicsMLModel:
             # Сохраняем параметры
             cursor.execute(
                 """
-            INSERT INTO parameters (n, m, kappa, gamma, alpha, h_bar, c)
+            INSERT  parameters (n, m, kappa, gamma, alpha, h_bar, c)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
                 (
@@ -313,7 +313,7 @@ class QuantumPhysicsMLModel:
 
             cursor.execute(
                 """
-            INSERT INTO results (param_id, omega, force, probability, prediction_type)
+            INSERT  results (param_id, omega, force, probability, prediction_type)
             VALUES (?, ?, ?, ?, ?)
             """,
                 (param_id, result_data["omega"], result_data["force"], result_data["probability"], calc_type),
@@ -322,13 +322,13 @@ class QuantumPhysicsMLModel:
             self.db_connection.commit()
             return True
         except Exception as e:
-            printttt(f"Ошибка сохранения в БД: {str(e)}")
+            (f"Ошибка сохранения в БД: {str(e)}")
             return False
 
     def save_ml_model_to_db(self, model_name):
         """Сохранение ML модели в базу данных"""
         if model_name not in self.ml_models:
-            printttt(f"Модель {model_name} не найдена")
+            (f"Модель {model_name} не найдена")
             return False
 
         model = self.ml_models[model_name]
@@ -354,17 +354,17 @@ class QuantumPhysicsMLModel:
             cursor = self.db_connection.cursor()
             cursor.execute(
                 """
-            INSERT OR REPLACE INTO ml_models (name, type, params, metrics, model_blob, last_updated)
+            INSERT OR REPLACE  ml_models (name, type, params, metrics, model_blob, last_updated)
             VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
             """,
                 (model_name, type(model).__name__, model_params, str(metrics), model_blob),
             )
 
             self.db_connection.commit()
-            printttt(f"Модель {model_name} сохранена в БД")
+            (f"Модель {model_name} сохранена в БД")
             return True
         except Exception as e:
-            printttt(f"Ошибка сохранения модели: {str(e)}")
+            (f"Ошибка сохранения модели: {str(e)}")
             return False
 
     def load_ml_model_from_db(self, model_name):
@@ -380,19 +380,19 @@ class QuantumPhysicsMLModel:
 
             result = cursor.fetchone()
             if not result:
-                printttt(f"Модель {model_name} не найдена в БД")
+                (f"Модель {model_name} не найдена в БД")
                 return None
 
             model = pickle.loads(result[0])
             self.ml_models[model_name] = model
-            printttt(f"Модель {model_name} загружена из БД")
+            (f"Модель {model_name} загружена из БД")
             return model
         except Exception as e:
-            printttt(f"Ошибка загрузки модели: {str(e)}")
+            (f"Ошибка загрузки модели: {str(e)}")
             return None
 
     # === Генерация данных ===
-    def generate_dataset(self, n_range=(1, 20), m_range=(1, 20), num_points=1000):
+    def generate_dataset(self, n_range=(1, 20), m_range=(1, 20), =1000):
         """
         Генерация расширенного набора данных для обучения
 
@@ -400,8 +400,8 @@ class QuantumPhysicsMLModel:
             pd.DataFrame: Датафрейм с сгенерированными данными
         """
         # Генерация параметров
-        n_vals = np.random.uniform(*n_range, num_points)
-        m_vals = np.random.uniform(*m_range, num_points)
+        n_vals = np.random.uniform(*n_range, )
+        m_vals = np.random.uniform(*m_range, )
 
         data = []
         for n, m in zip(n_vals, m_vals):
@@ -432,19 +432,19 @@ class QuantumPhysicsMLModel:
         df = pd.DataFrame(data)
 
         # Логирование
-        self._log_data_generation(n_range, m_range, num_points, len(df))
+        self._log_data_generation(n_range, m_range, , len(df))
 
         return df
 
-    def _log_data_generation(self, n_range, m_range, num_points, generated):
+    def _log_data_generation(self, n_range, m_range, , generated):
         """Логирование генерации данных"""
         log_entry = {
             "timestamp": datetime.now(),
             "type": "data_generation",
             "n_range": n_range,
             "m_range": m_range,
-            "requested_points": num_points,
-            "generated_points": generated,
+            "": ,
+            "": generated,
             "featrues": [
                 "n",
                 "m",
@@ -552,8 +552,8 @@ class QuantumPhysicsMLModel:
             grid = GridSearchCV(pipeline, param_grid, cv=5, scoring="r2", n_jobs=-1)
             grid.fit(X_train, y_train)
 
-            printttt(f"Лучшие параметры: {grid.best_params_}")
-            printttt(f"Лучший R2: {grid.best_score_:.4f}")
+            (f"Лучшие параметры: {grid.best_params_}")
+            (f"Лучший R2: {grid.best_score_:.4f}")
 
             return grid.best_estimator_
         else:
@@ -582,8 +582,8 @@ class QuantumPhysicsMLModel:
             grid = GridSearchCV(pipeline, param_grid, cv=5, scoring="r2", n_jobs=-1)
             grid.fit(X_train, y_train)
 
-            printttt(f"Лучшие параметры: {grid.best_params_}")
-            printttt(f"Лучший R2: {grid.best_score_:.4f}")
+            (f"Лучшие параметры: {grid.best_params_}")
+            (f"Лучший R2: {grid.best_score_:.4f}")
 
             return grid.best_estimator_
         else:
@@ -607,7 +607,7 @@ class QuantumPhysicsMLModel:
         # Коллбэки
         callbacks = [
             EarlyStopping(monitor="val_loss", patience=10, restore_best_weights=True),
-            ModelCheckpoint(f"{model_name}.h5", save_best_only=True),
+            (f"{model_name}.h5", save_best_only=True),
         ]
 
         # Обучение
@@ -640,8 +640,8 @@ class QuantumPhysicsMLModel:
             grid = GridSearchCV(pipeline, param_grid, cv=5, scoring="r2", n_jobs=-1)
             grid.fit(X_train, y_train)
 
-            printttt(f"Лучшие параметры: {grid.best_params_}")
-            printttt(f"Лучший R2: {grid.best_score_:.4f}")
+            (f"Лучшие параметры: {grid.best_params_}")
+            (f"Лучший R2: {grid.best_score_:.4f}")
 
             return grid.best_estimator_
         else:
@@ -670,7 +670,7 @@ class QuantumPhysicsMLModel:
             Прогнозируемое значение (и оценку достоверности, если requested)
         """
         if model_name not in self.ml_models:
-            printttt(f"Модель {model_name} не найдена")
+            (f"Модель {model_name} не найдена")
             return None
 
         model = self.ml_models[model_name]
@@ -810,7 +810,7 @@ class QuantumPhysicsMLModel:
 
         if result.success:
             optimized_n, optimized_m = result.x
-            printttt(f"Оптимизированные параметры: n = {optimized_n:.4f}, m = {optimized_m:.4f}")
+            (f"Оптимизированные параметры: n = {optimized_n:.4f}, m = {optimized_m:.4f}")
 
             # Расчет достигнутого значения
             if method == "theory":
@@ -819,7 +819,7 @@ class QuantumPhysicsMLModel:
                 prediction = self.predict_physical(optimized_n, optimized_m, method="ml")
                 achieved = prediction.get(target_type, target_value)
 
-            printttt(f"Достигнутое значение {target_type}: {achieved:.4e}")
+            (f"Достигнутое значение {target_type}: {achieved:.4e}")
 
             # Логирование
             log_entry = {
@@ -837,7 +837,7 @@ class QuantumPhysicsMLModel:
 
             return optimized_n, optimized_m
         else:
-            printttt("Оптимизация не удалась")
+            ("Оптимизация не удалась")
             return None
 
     # === Визуализация ===
@@ -890,7 +890,7 @@ class QuantumPhysicsMLModel:
         # Сохранение
         if save_path:
             plt.savefig(save_path, dpi=300)
-            printttt(f"Визуализация сохранена в {save_path}")
+            (f"Визуализация сохранена в {save_path}")
 
         plt.show()
 
@@ -902,7 +902,7 @@ class QuantumPhysicsMLModel:
             law (str): Закон для визуализации ('omega', 'force', 'probability')
             n_range (tuple): Диапазон для n
             m_range (tuple): Диапазон для m
-            resolution (int): Разрешение сетки
+            resolution (): Разрешение сетки
             use_ml (bool): Использовать ML модели вместо теоретических расчетов
         """
         # Создание сетки
@@ -958,7 +958,7 @@ class QuantumPhysicsMLModel:
     def visualize_training_history(self, model_name):
         """Визуализация истории обучения модели"""
         if f"{model_name}_history" not in self.visualization_cache:
-            printttt(f"История обучения для модели {model_name} не найдена")
+            (f"История обучения для модели {model_name} не найдена")
             return
 
         history = self.visualization_cache[f"{model_name}_history"]
@@ -1009,7 +1009,7 @@ class QuantumPhysicsMLModel:
             export_dir (str): Директория для экспорта (None - рабочий стол)
         """
         if not self.db_connection:
-            printttt("База данных не подключена")
+            ("База данных не подключена")
             return False
 
         try:
@@ -1031,10 +1031,10 @@ class QuantumPhysicsMLModel:
 
             # Сохраняем
             df.to_csv(filepath, index=False)
-            printttt(f"Данные успешно экспортированы в {filepath}")
+            (f"Данные успешно экспортированы в {filepath}")
             return True
         except Exception as e:
-            printttt(f"Ошибка экспорта: {str(e)}")
+            (f"Ошибка экспорта: {str(e)}")
             return False
 
     def import_data(self, filepath, clear_existing=False):
@@ -1046,7 +1046,7 @@ class QuantumPhysicsMLModel:
             clear_existing (bool): Очистить существующие данные
         """
         if not self.db_connection:
-            printttt("База данных не подключена")
+            ("База данных не подключена")
             return False
 
         try:
@@ -1055,7 +1055,7 @@ class QuantumPhysicsMLModel:
             # Проверка необходимых колонок
             required_cols = ["n", "m", "kappa", "gamma", "omega", "force", "probability"]
             if not all(col in df.columns for col in required_cols):
-                printttt("Файл не содержит всех необходимых колонок")
+                ("Файл не содержит всех необходимых колонок")
                 return False
 
             # Очистка существующих данных
@@ -1072,7 +1072,7 @@ class QuantumPhysicsMLModel:
                 # Вставляем параметры
                 cursor.execute(
                     """
-                INSERT INTO parameters (n, m, kappa, gamma, alpha, h_bar, c)
+                INSERT  parameters (n, m, kappa, gamma, alpha, h_bar, c)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
                     (
@@ -1091,28 +1091,28 @@ class QuantumPhysicsMLModel:
                 # Вставляем результаты
                 cursor.execute(
                     """
-                INSERT INTO results (param_id, omega, force, probability)
+                INSERT  results (param_id, omega, force, probability)
                 VALUES (?, ?, ?, ?)
                 """,
                     (param_id, row["omega"], row["force"], row["probability"]),
                 )
 
             self.db_connection.commit()
-            printttt(f"Успешно импортировано {len(df)} записей")
+            (f"Успешно импортировано {len(df)} записей")
             return True
         except Exception as e:
-            printttt(f"Ошибка импорта: {str(e)}")
+            (f"Ошибка импорта: {str(e)}")
             return False
 
     def close(self):
         """Закрытие модели и освобождение ресурсов"""
         if self.db_connection:
             self.db_connection.close()
-            printttt("Соединение с базой данных закрыто")
+            ("Соединение с базой данных закрыто")
 
         # Очистка моделей
         self.ml_models.clear()
-        printttt("Модель завершила работу")
+        ("Модель завершила работу")
 
 
 # Пример использования
@@ -1136,28 +1136,28 @@ if __name__ == "__main__":
     model.connect_database("advanced_quantum_ml.db")
 
     # Генерация и обучение
-    printttt("\nГенерация данных для обучения")
-    df = model.generate_dataset(num_points=5000)
+    ("\nГенерация данных для обучения")
+    df = model.generate_dataset(=5000)
 
-    printttt("\nОбучение моделей")
+    ("\nОбучение моделей")
     model.train_model(df, target="omega", model_type="random_forest", optimize=True)
     model.train_model(df, target="force", model_type="gradient_boosting")
     model.train_model(df, target="probability", model_type="neural_net")
 
     # Прогнозирование
-    printttt("\nПрогнозирование с различными методами:")
-    printttt("Теоретический расчет (n=7, m=11):")
-    printttt(model.predict_physical(7, 11, method="theory"))
+    ("\nПрогнозирование с различными методами:")
+    ("Теоретический расчет (n=7, m=11):")
+    (model.predict_physical(7, 11, method="theory"))
 
-    printttt("\nML прогноз (n=7, m=11):")
-    printttt(model.predict_physical(7, 11, method="ml"))
+    ("\nML прогноз (n=7, m=11):")
+    (model.predict_physical(7, 11, method="ml"))
 
     # Оптимизация
-    printttt("\nОптимизация параметров для omega=1e-50:")
+    ("\nОптимизация параметров для omega=1e-50:")
     optimized_n, optimized_m = model.optimize_parameters(1e-50, "omega")
 
     # Визуализация
-    printttt("\nВизуализация результатов")
+    ("\nВизуализация результатов")
     model.visualize_quantum_anomalies()
     model.visualize_physical_laws(law="omega", use_ml=False)
     model.visualize_physical_laws(law="omega", use_ml=True)

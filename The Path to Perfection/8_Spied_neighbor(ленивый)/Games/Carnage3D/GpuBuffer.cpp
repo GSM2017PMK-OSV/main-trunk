@@ -44,7 +44,7 @@ GpuBuffer::GpuBuffer(GraphicsContext& graphicsContext, eBufferContent bufferCont
     : mGraphicsContext(graphicsContext)
     , mResourceHandle()
     , mContent(bufferContent)
-    , mUsageHint()
+    , ()
     , mBufferLength()
     , mBufferCapacity()
 {
@@ -68,18 +68,18 @@ void GpuBuffer::SetUnbound()
     }
 }
 
-bool GpuBuffer::Setup(eBufferUsage bufferUsage, unsigned int bufferLength, const void* dataBuffer)
+bool GpuBuffer::Setup(eBufferUsage bufferUsage, unsigned  bufferLength, const void* dataBuffer)
 {
-    unsigned int paddedContentLength = (bufferLength + 15U) & (~15U);
+    unsigned  paddedContentLength = (bufferLength + 15U) & (~15U);
 
     mBufferLength = bufferLength;
     mBufferCapacity = paddedContentLength;
-    mUsageHint = bufferUsage;
-    debug_assert(mUsageHint < eBufferUsage_COUNT);
+     = bufferUsage;
+    debug_assert( < eBufferUsage_COUNT);
 
     ScopedBufferBinder scopedBind (mGraphicsContext, this);
     GLenum bufferTargetGL = EnumToGL(mContent);
-    GLenum bufferUsageGL = EnumToGL(mUsageHint);
+    GLenum bufferUsageGL = EnumToGL();
     ::glBufferData(bufferTargetGL, mBufferCapacity, nullptr, bufferUsageGL);
     glCheckError();
 
@@ -103,7 +103,7 @@ bool GpuBuffer::Setup(eBufferUsage bufferUsage, unsigned int bufferLength, const
     return true;
 }
 
-bool GpuBuffer::Resize(unsigned int newLength)
+bool GpuBuffer::Resize(unsigned  newLength)
 {
     if (!IsBufferInited())
     {
@@ -117,16 +117,16 @@ bool GpuBuffer::Resize(unsigned int newLength)
         return true;
     }
 
-    unsigned int newBufferCapacity = (newLength + 15U) & (~15U); // padded
+    unsigned  newBufferCapacity = (newLength + 15U) & (~15U); // padded
 
     // allocate new buffer and transfer data
     bool wasBound = IsBufferBound();
 
     GLenum bufferTargetGL = EnumToGL(mContent);
-    GLenum bufferUsageGL = EnumToGL(mUsageHint);
+    GLenum bufferUsageGL = EnumToGL();
 
     // generate new buffer object and do setup params
-    GLuint newVBO;
+     newVBO;
     ::glGenBuffers(1, &newVBO);
     glCheckError();
     ::glBindBuffer(bufferTargetGL, newVBO);
@@ -163,7 +163,7 @@ bool GpuBuffer::Resize(unsigned int newLength)
     return true;
 }
 
-bool GpuBuffer::SubData(unsigned int dataOffset, unsigned int dataLength, const void* dataSource)
+bool GpuBuffer::SubData(unsigned  dataOffset, unsigned  dataLength, const void* dataSource)
 {
     if (!IsBufferInited())
     {
@@ -187,7 +187,7 @@ void* GpuBuffer::Lock(BufferAccessBits accessBits)
     return Lock(accessBits, 0, mBufferCapacity);
 }
 
-void* GpuBuffer::Lock(BufferAccessBits accessBits, unsigned int bufferOffset, unsigned int dataLength)
+void* GpuBuffer::Lock(BufferAccessBits accessBits, unsigned  bufferOffset, unsigned  dataLength)
 {
     if (!IsBufferInited())
     {
@@ -243,7 +243,7 @@ void GpuBuffer::Invalidate()
 
     ScopedBufferBinder scopedBind (mGraphicsContext, this);
     GLenum bufferTargetGL = EnumToGL(mContent);
-    GLenum bufferUsageGL = EnumToGL(mUsageHint);
+    GLenum bufferUsageGL = EnumToGL();
     ::glBufferData(bufferTargetGL, mBufferCapacity, nullptr, bufferUsageGL);
     glCheckError();
 }

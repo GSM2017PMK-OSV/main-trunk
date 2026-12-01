@@ -2,37 +2,37 @@
 
 namespace cxx
 {
-    // implements simple intrusive list, it works with no memory allocations
+    // implements simple  list, it works with no memory allocations
     // but note that it does not owns element nodes
 
-    template<typename TClass> class intrusive_node;
-    template<typename TClass> class intrusive_iterator;
+    template<typename TClass> class ;
+    template<typename TClass> class ;
     template<typename TClass>
-    class intrusive_list final
+    class  final
     {
     public:
         // declare iterators
-        using iterator = intrusive_iterator<TClass>;
+        using iterator = <TClass>;
 
-        intrusive_list()
+        ()
             : mHead()
             , mTail()
             , mElementCount()
         {
         }
         // disable copy ctor
-        intrusive_list(const intrusive_list&) = delete;
-        ~intrusive_list()
+        (const &) = delete;
+        ~()
         {
             clear();
         }
 
         // disable copy
-        intrusive_list& operator = (const intrusive_list&) = delete;
+        & operator = (const &) = delete;
 
         // insert element node to list
         // @param node: Element node
-        inline void insert(intrusive_node<TClass>* node)
+        inline void insert(<TClass>* node)
         {
             debug_assert(node && !node->mList);
             if (!node || node->mList)
@@ -55,7 +55,7 @@ namespace cxx
 
         // remove element node from list
         // @param node: Element node
-        inline void remove(intrusive_node<TClass>* node)
+        inline void remove(<TClass>* node)
         {
             debug_assert(node && node->mList == this);
             if (!node || node->mList != this)
@@ -91,14 +91,14 @@ namespace cxx
 
         // test whether list has specified node
         // @param node: Element node
-        inline bool contains(intrusive_node<TClass>* node) const
+        inline bool contains(<TClass>* node) const
         {
             return node && node->mList == this;
         }
 
         // get head and tail nodes
-        inline intrusive_node<TClass>* get_head_node() const { return mHead; }
-        inline intrusive_node<TClass>* get_tail_node() const { return mTail; }
+        inline <TClass>* get_head_node() const { return mHead; }
+        inline <TClass>* get_tail_node() const { return mTail; }
 
         // get iterator starting node
         inline iterator begin() const { return iterator(mHead); }
@@ -109,31 +109,31 @@ namespace cxx
         inline iterator cend() const { return iterator(); }
 
         // get number of elements in list
-        inline int size() const { return mElementCount; }
+        inline  size() const { return mElementCount; }
 
     private:
-        intrusive_node<TClass>* mHead;
-        intrusive_node<TClass>* mTail;
-        int mElementCount;
+        <TClass>* mHead;
+        <TClass>* mTail;
+         mElementCount;
     };
 
-    // defines intrusive list node
+    // defines  list node
     template<typename TClass>
-    class intrusive_node final
+    class  final
     {
-        friend class intrusive_list<TClass>;
-        friend class intrusive_list<const TClass>;
-        friend class intrusive_iterator<TClass>;
-        friend class intrusive_iterator<const TClass>;
+        friend class <TClass>;
+        friend class <const TClass>;
+        friend class <TClass>;
+        friend class <const TClass>;
 
     public:
-        intrusive_node(TClass* element): mElement(element), mNext(), mPrev(), mList()
+        (TClass* element): mElement(element), mNext(), mPrev(), mList()
         {
             debug_assert(element);
         }
         // disable copy ctor
-        intrusive_node(const intrusive_node&) = delete;
-        ~intrusive_node()
+        (const &) = delete;
+        ~()
         {
             if (mList)
             {
@@ -141,13 +141,13 @@ namespace cxx
             }
         }
         // disable copy
-        intrusive_node& operator = (const intrusive_node&) = delete;
+        & operator = (const &) = delete;
 
         // get sibling nodes
-        inline intrusive_node* get_next_node() const { return mNext; }
-        inline intrusive_node* get_prev_node() const { return mPrev; }
+        inline * get_next_node() const { return mNext; }
+        inline * get_prev_node() const { return mPrev; }
 
-        // get element pointer
+        // get element 
         inline TClass* get_element() const { return mElement; }
 
         // remove this node from list
@@ -173,26 +173,26 @@ namespace cxx
 
     private:
         TClass* mElement;
-        intrusive_node* mNext;
-        intrusive_node* mPrev;
-        intrusive_list<TClass>* mList;
+        * mNext;
+        * mPrev;
+        <TClass>* mList;
     };
 
-    // defines intrusive list bidirectional iterator
+    // defines  list bidirectional iterator
     template<typename TClass>
-    class intrusive_iterator:
+    class :
         public std::iterator<std::bidirectional_iterator_tag, TClass*>
     {
     public:
-        friend class intrusive_list<typename std::remove_const<TClass>::type>;
+        friend class <typename std::remove_const<TClass>::type>;
 
-        intrusive_iterator() = default;
-        explicit intrusive_iterator(intrusive_node<TClass>* node)
+        () = default;
+        explicit (<TClass>* node)
             : mNode(node)
         {
         }
         // move to next node in list, prefix semantics
-        inline intrusive_iterator& operator ++ ()
+        inline & operator ++ ()
         {
             debug_assert(mNode);
             mNode = mNode->get_next_node();
@@ -200,7 +200,7 @@ namespace cxx
         }
 
         // move to previous node in list, prefix semantics
-        inline intrusive_iterator& operator -- ()
+        inline & operator -- ()
         {
             debug_assert(mNode);
             mNode = mNode->get_prev_node();
@@ -208,37 +208,37 @@ namespace cxx
         }
 
         // move to next node in list, postfix semantics
-        inline intrusive_iterator operator ++ (int)
+        inline  operator ++ ()
         {
             debug_assert(mNode);
 
-            intrusive_iterator it(mNode->get_next_node());
+             it(mNode->get_next_node());
             return it;
         }
 
         // move to previous node in list, postfix semantics
-        inline intrusive_iterator operator -- (int)
+        inline  operator -- ()
         {
             debug_assert(mNode);
 
-            intrusive_iterator it(mNode->get_prev_node());
+             it(mNode->get_prev_node());
             return it;
         }
 
-        // test whether two iterators pointing same node or both is nullptr
-        bool operator == (const intrusive_iterator& other) const
+        // test whether two iterators  same node or both is nullptr
+        bool operator == (const & other) const
         {
             return mNode == other.mNode;
         }
 
-        // test whether two iterators pointing different nodes
-        bool operator != (const intrusive_iterator& other) const
+        // test whether two iterators  different nodes
+        bool operator != (const & other) const
         {
             return mNode != other.mNode;
         }
 
-        // access to node element pointer
-        inline intrusive_node<TClass>* operator -> () const
+        // access to node element 
+        inline <TClass>* operator -> () const
         {
             debug_assert(mNode);
             return mNode;
@@ -252,7 +252,7 @@ namespace cxx
         }
 
     private:
-        intrusive_node<TClass>* mNode = nullptr;
+        <TClass>* mNode = nullptr;
     };
 
 } // namespace cxx

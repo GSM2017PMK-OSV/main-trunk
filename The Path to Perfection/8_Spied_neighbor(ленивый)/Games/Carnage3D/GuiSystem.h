@@ -2,14 +2,14 @@
 
 #include "GuiRenderContext.h"
 
-// manages all graphical user interface operation
+// manages all graphical user  operation
 class GuiSystem final: public cxx::noncopyable
 {
 public:
     GuiRenderContext mRenderContext;
 
 public:
-    // setup internal resources
+    // setup  resources
     bool Initialize();
 
     // free allocated resources

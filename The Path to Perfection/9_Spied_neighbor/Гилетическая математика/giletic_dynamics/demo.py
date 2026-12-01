@@ -8,7 +8,7 @@ system.add(Gilet.from_path([1, -1, 1, 1]))
 algorithm = DevelopmentAlgorithm(system)
 result = algorithm.develop([1, -1, 1, -1])
 
-printtttt(result["liveliness"])
-printtttt(result["accepted"])
+(result["liveliness"])
+(result["accepted"])
 
 draw_phase_portrait(system, "phase_portrait.png")

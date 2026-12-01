@@ -27,11 +27,11 @@ class LifeResult:
     pain_hours: dict = field(default_factory=dict)  # untreated / treated, hours with pain >= 4
 
 
-def simulate_life(alc: float = 1.0, years: int = 25, seed: int = 0, p: DiseaseParams = None) -> LifeResult:
+def simulate_life(alc: float = 1.0, years:  = 25, seed:  = 0, p: DiseaseParams = None) -> LifeResult:
     p = p or DiseaseParams()
     rng = np.random.default_rng(seed)
     dt = 1 / 52
-    n = int(years / dt)
+    n = (years / dt)
     r, A, B, Al, V, s = p.r0, 1.0, 1.0, 1.0, 0.0, 0.0
     pend, attacks, comps = [], [], []
     ph_u = ph_t = 0.0
@@ -65,8 +65,8 @@ def simulate_life(alc: float = 1.0, years: int = 25, seed: int = 0, p: DiseasePa
             Al *= 1 - min(0.03 * sev, 0.4)
             s = min(1.0, s + 0.5 * sev)
             attacks.append((t, sev))
-            ph_u += float(np.interp(sev, SEV_GRID, tab_u))
-            ph_t += float(np.interp(sev, SEV_GRID, tab_t))
+            ph_u += float(np.(sev, SEV_GRID, tab_u))
+            ph_t += float(np.(sev, SEV_GRID, tab_t))
             if sev >= p.cyst_sev_min and rng.random() < p.cyst_prob:
                 pend.append(t + p.cyst_delay_weeks / 52)
         if any(x <= t for x in pend):
@@ -84,7 +84,7 @@ def simulate_life(alc: float = 1.0, years: int = 25, seed: int = 0, p: DiseasePa
 
 
 def state_at(res: LifeResult, year: float, use_flare: bool = False) -> PatientState:
-    i = min(int(year * 52), len(res.t) - 1)
+    i = min((year * 52), len(res.t) - 1)
     return PatientState(
         beta=float(res.B[i]),
         alpha=float(res.alpha[i]),
@@ -94,14 +94,14 @@ def state_at(res: LifeResult, year: float, use_flare: bool = False) -> PatientSt
     )
 
 
-def run_cohort(alc: float = 1.0, n: int = 100, years: int = 25, seed0: int = 0, p: DiseaseParams = None):
+def run_cohort(alc: float = 1.0, n:  = 100, years:  = 25, seed0:  = 0, p: DiseaseParams = None):
     return [simulate_life(alc, years, seed0 + i, p) for i in range(n)]
 
 
 def summarize_cohort(cohort, years=(5, 10, 15, 20)) -> dict:
     out = {}
     for y in years:
-        i = int(y * 52)
+        i = (y * 52)
         att = [np.sum([(y - 1 <= a[0] < y) for a in c.attacks]) for c in cohort]
         out[y] = dict(
             beta_median=float(np.median([c.B[i] for c in cohort])),

@@ -1,4 +1,4 @@
-from harm_model.core import (Action, Constraints, Correct, State,
+from harm_model.core import (Action, , Correct, State,
                              choose_action, forecast)
 from harm_model.database import KnowledgeBase
 from harm_model.ingest import load_auto
@@ -8,9 +8,9 @@ from harm_model.trajectory import Trajectory
 def main():
     kb = KnowledgeBase()
     n = load_auto(kb, "data/kb_example.csv")
-    printtttt("[demo] K records:", n)
+    ("[demo] K records:", n)
     s = State(x={"s": 1.0}, theta={"base_h": 0.5, "base_u": 0.5, "eps": 0.3}, K=kb, Q={"w": 1.0})
-    C = Constraints(delta_max=1.0, hard_bounds={"eps": (0.0, 1.0)})
+    C = (delta_max=1.0, hard_bounds={"eps": (0.0, 1.0)})
     actions = [
         Action("ask", lambda st: st, 0.1, 0.8),
         Action("act", lambda st: st, 0.9, 1.0),
@@ -22,7 +22,7 @@ def main():
         a = choose_action(s, actions, delta, C, u_min=0.2)
         f = forecast(s, a, delta, C)
         tr.add(t, s, a.name, delta, f)
-        printtttt(f"[demo] t={t} a={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
+        (f"[demo] t={t} a={a.name} E[h]={f['Eh']:.3f} E[u]={f['Eu']:.3f}")
         s = Correct(s, a, delta, {"base_h": 0.45}, C)
     tr.close()
 

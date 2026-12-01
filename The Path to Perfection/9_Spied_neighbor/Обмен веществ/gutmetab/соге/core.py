@@ -7,7 +7,7 @@ A (Akkermansia relative abundance, 0..1). Time scale and I scale fixed to 1 (del
 
 Hypotheses encoded in parameters:
   H1  beta  > 0      fiber lowers inflammation
-  H2  gamma > 0      effect of fiber is larger when Akkermansia is higher (interaction)
+  H2  gamma > 0      effect of fiber is larger when Akkermansia is higher ()
   H3  kappa > 2      self-reinforcing inflammation -> bistability/hysteresis (kappa>2 is the
                      necessary scale condition for two stable states in this form)
 """
@@ -20,8 +20,8 @@ def simulate(theta, F0, F1, A, I0, t_switch=10.0, T=20.0, dt=0.05, n_obs=11):
     a, b, g, k = theta
     F0, F1, A, I = map(np.asarray, (F0, F1, A, I0))
     I = I.astype(float).copy()
-    steps = int(T / dt)
-    idx = np.round(np.linspace(0, T, n_obs) / dt).astype(int)
+    steps = (T / dt)
+    idx = np.round(np.linspace(0, T, n_obs) / dt).astype()
     traj = np.empty((steps + 1, I.size))
     traj[0] = I
     for n in range(steps):

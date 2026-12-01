@@ -28,4 +28,4 @@ This shows the *procedure* works if the model is right, NOT that the model is ri
 1. Pre-register hypotheses and rejection rules above.
 2. Fit on cohort 1; evaluate on cohort 2 (no refitting).
 3. Compare with a linear baseline (kappa = 0) and report both.
-4. Report profile-likelihood intervals, not only point estimates.
+4. Report profile-likelihood , not only  estimates.

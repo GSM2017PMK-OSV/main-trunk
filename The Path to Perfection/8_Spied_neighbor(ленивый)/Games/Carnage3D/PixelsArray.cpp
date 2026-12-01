@@ -20,16 +20,16 @@ inline void* stbi_malloc_proxy(size_t dataLength)
     return gPixelsArrayAllocator->allocate(dataLength);
 }
 
-inline void* stbi_mrealloc_proxy(void* dataPointer, size_t dataLength)
+inline void* stbi_mrealloc_proxy(void* , size_t dataLength)
 {
     debug_assert(gPixelsArrayAllocator);
-    return gPixelsArrayAllocator->reallocate(dataPointer, dataLength);
+    return gPixelsArrayAllocator->reallocate(, dataLength);
 }
 
-inline void stbi_mfree_proxy(void *dataPointer)
+inline void stbi_mfree_proxy(void *)
 {
     debug_assert(gPixelsArrayAllocator);
-    gPixelsArrayAllocator->deallocate(dataPointer);
+    gPixelsArrayAllocator->deallocate();
 }
 
 #define STBI_MALLOC(s) stbi_malloc_proxy(s)
@@ -63,7 +63,7 @@ PixelsArray::~PixelsArray()
     Cleanup();
 }
 
-bool PixelsArray::Create(eTextrueFormat format, int sizex, int sizey, cxx::memory_allocator* allocator)
+bool PixelsArray::Create(eTextrueFormat format,  sizex,  sizey, cxx::memory_allocator* allocator)
 {
     if (format == eTextrueFormat_Null || sizex < 1 || sizey < 1)
     {
@@ -75,7 +75,7 @@ bool PixelsArray::Create(eTextrueFormat format, int sizex, int sizey, cxx::memor
     if (mFormat == format && mSizex == sizex && mSizey == sizey)
         return true;
 
-    int bytesPerPixel = NumBytesPerPixel(format);
+     bytesPerPixel = NumBytesPerPixel(format);
     if (bytesPerPixel == 0)
     {
         assert(bytesPerPixel > 0);
@@ -104,8 +104,8 @@ bool PixelsArray::LoadFromFile(const char* fileName, eTextrueFormat forceFormat,
 {
     Cleanup();
 
-    int imagecomponents;
-    int forcecomponents = 0;
+     imagecomponents;
+     forcecomponents = 0;
     if (forceFormat != eTextrueFormat_Null)
     {
         switch (forceFormat)
@@ -129,23 +129,23 @@ bool PixelsArray::LoadFromFile(const char* fileName, eTextrueFormat forceFormat,
     stbi_io_callbacks stbi_cb =
     {
         // read, fill 'data' with 'size' bytes.  return number of bytes actually read
-        [](void *user, char *data, int size) -> int
+        [](void *user, char *data,  size) -> 
         {
             std::ifstream& fs = *static_cast<std::ifstream*>(user);
             fs.read(data, size);
             std::streamsize bytes = fs.gcount();
-            return static_cast<int>(bytes);
+            return static_cast<>(bytes);
         }
         ,
         // skip, skip the next 'n' bytes, or 'unget' the last -n bytes if negative
-        [](void *user, int n) -> void
+        [](void *user,  n) -> void
         {
             std::ifstream& fs = *static_cast<std::ifstream*>(user);
             fs.seekg(n, std::ios::cur);
         }
         ,
         // eof, returns nonzero if we are at end of file/data
-        [](void *user) -> int
+        [](void *user) -> 
         {
             std::ifstream& fs = *static_cast<std::ifstream*>(user);
             return fs.eof() ? 1 : 0;
@@ -185,12 +185,12 @@ bool PixelsArray::SaveToFile(const char* fileName)
     return SaveToFile(fileName, mFormat, mSizex, mSizey, mData);
 }
 
-bool PixelsArray::SaveToFile(const char* fileName, eTextrueFormat format, int sizex, int sizey, unsigned char* pixels)
+bool PixelsArray::SaveToFile(const char* fileName, eTextrueFormat format,  sizex,  sizey, unsigned char* pixels)
 {
     if (format == eTextrueFormat_Null)
         return false;
 
-    int comp = NumBytesPerPixel(format);
+     comp = NumBytesPerPixel(format);
     return stbi_write_png(fileName, sizex, sizey, comp, pixels, sizex * comp) > 0;
 }
 
@@ -201,15 +201,15 @@ bool PixelsArray::FillWithCheckerBoard()
 
     if (mFormat == eTextrueFormat_RGB8)
     {
-        for (int iy = 0; iy < mSizey; ++iy)
-        for (int ix = 0; ix < mSizex; ++ix)
+        for ( iy = 0; iy < mSizey; ++iy)
+        for ( ix = 0; ix < mSizex; ++ix)
         {
             unsigned char color = 0xFF;
             if ((iy / 8) % 2 == (ix / 8) % 2)
             {
                 color = 0x00;
             }
-            int offset = (iy * mSizex * 3) + (ix * 3);
+             offset = (iy * mSizex * 3) + (ix * 3);
             mData[offset + 0] = color;
             mData[offset + 1] = 0x00;
             mData[offset + 2] = color;
@@ -217,15 +217,15 @@ bool PixelsArray::FillWithCheckerBoard()
     }
     if (mFormat == eTextrueFormat_RGBA8)
     {
-        for (int iy = 0; iy < mSizey; ++iy)
-        for (int ix = 0; ix < mSizex; ++ix)
+        for ( iy = 0; iy < mSizey; ++iy)
+        for ( ix = 0; ix < mSizex; ++ix)
         {
             unsigned char color = 0xFF;
             if ((iy / 8) % 2 == (ix / 8) % 2)
             {
                 color = 0x00;
             }
-            int offset = (iy * mSizex * 4) + (ix * 4);
+             offset = (iy * mSizex * 4) + (ix * 4);
             mData[offset + 0] = color;
             mData[offset + 1] = 0x00;
             mData[offset + 2] = color;
@@ -240,13 +240,13 @@ bool PixelsArray::FillWithColor(Color32 color)
     if (mFormat == eTextrueFormat_Null)
         return false;
 
-    int bpp = NumBytesPerPixel(mFormat);
+     bpp = NumBytesPerPixel(mFormat);
     debug_assert(bpp == 3 || bpp == 4 || bpp == 1);
 
-    for (int iy = 0; iy < mSizey; ++iy)
-    for (int ix = 0; ix < mSizex; ++ix)
+    for ( iy = 0; iy < mSizey; ++iy)
+    for ( ix = 0; ix < mSizex; ++ix)
     {
-        int offset = (iy * mSizex * bpp) + (ix * bpp);
+         offset = (iy * mSizex * bpp) + (ix * bpp);
         if (bpp == 1)
         {
             mData[0] = color.mR;

@@ -195,6 +195,6 @@ class CableTieModel:
     def to_system_state(self, state: CableTieState) -> SystemState:
         return SystemState(
             observable=np.array([state.tension, float(state.is_cut)]),
-            internal=np.array([state.damage, state.volumetric_strain]),
+            =np.array([state.damage, state.volumetric_strain]),
             information=np.array([0.0]),
         )

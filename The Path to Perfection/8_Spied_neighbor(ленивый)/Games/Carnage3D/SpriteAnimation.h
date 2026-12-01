@@ -1,6 +1,6 @@
 #pragma once
 
-const int MaxSpriteAnimationFrames = 64;
+const  MaxSpriteAnimationFrames = 64;
 
 enum eSpriteAnimStatus
 {
@@ -25,21 +25,21 @@ struct SpriteAnimationData
 {
 public:
     SpriteAnimationData() = default;
-    inline void Setup(int startFrame, int numFrames, float fps = 12.0f)
+    inline void Setup( startFrame,  numFrames, float fps = 12.0f)
     {
         mFramesCount = numFrames;
         debug_assert(mFramesCount <= MaxSpriteAnimationFrames);
-        for (int iframe = 0; iframe < mFramesCount; ++iframe)
+        for ( iframe = 0; iframe < mFramesCount; ++iframe)
         {
             mFrames[iframe] = startFrame + iframe;
         }
         mFramesPerSecond = fps;
     }
-    inline void SetupFrames(std::initializer_list<int> frames, float fps = 12.0f)
+    inline void SetupFrames(std::initializer_list<> frames, float fps = 12.0f)
     {
         mFramesCount = frames.size();
         debug_assert(mFramesCount <= MaxSpriteAnimationFrames);
-        for (int iframe = 0; iframe < mFramesCount; ++iframe)
+        for ( iframe = 0; iframe < mFramesCount; ++iframe)
         {
             mFrames[iframe] = *(frames.begin() + iframe);
         }
@@ -54,8 +54,8 @@ public:
     inline bool NonNull() const { return mFramesCount > 0; }
 
 public:
-    int mFrames[MaxSpriteAnimationFrames];
-    int mFramesCount = 0;
+     mFrames[MaxSpriteAnimationFrames];
+     mFramesCount = 0;
     float mFramesPerSecond = 0.0f;
 };
 
@@ -82,7 +82,7 @@ public:
     void RewindToStart();
     void RewindToEnd();
     void NextFrame(bool moveForward);
-    int GetCurrentFrame() const;
+     GetCurrentFrame() const;
     
     bool IsAnimationActive() const; // test whether animation in progress
     bool IsFirstFrame() const;
@@ -101,6 +101,6 @@ public:
     Timespan mTicksFromFrameStart;
     Timespan mTicksFromAnimStart;
     
-    int mCyclesCounter;
-    int mFrameCursor; // current offset in mAnimData.Frames
+     mCyclesCounter;
+     mFrameCursor; // current offset in mAnimData.Frames
 };

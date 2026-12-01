@@ -6,8 +6,8 @@
 ImGuiManager gImGuiManager;
 
 // imgui specific data size constants
-const unsigned int Sizeof_ImGuiVertex = sizeof(ImDrawVert);
-const unsigned int Sizeof_ImGuiIndex = sizeof(ImDrawIdx);
+const unsigned  Sizeof_ImGuiVertex = sizeof(ImDrawVert);
+const unsigned  Sizeof_ImGuiIndex = sizeof(ImDrawIdx);
 
 bool ImGuiManager::Initialize()
 {
@@ -47,7 +47,7 @@ bool ImGuiManager::Initialize()
 
     SetupStyle(io);
 
-    int iWidth, iHeight;
+     iWidth, iHeight;
     unsigned char *pcPixels;
 
     AddFontFromExternalFile(io, "fonts/cousine_regular.ttf", 15.0f);
@@ -90,8 +90,8 @@ void ImGuiManager::RenderFrame(GuiRenderContext& renderContext)
     ImDrawData* imGuiDrawData = ImGui::GetDrawData();
 
     // Avoid rendering when minimized, scale coordinates for retina displays (screen coordinates != framebuffer coordinates)
-    int fb_width = (int)(imGuiDrawData->DisplaySize.x * imGuiDrawData->FramebufferScale.x);
-    int fb_height = (int)(imGuiDrawData->DisplaySize.y * imGuiDrawData->FramebufferScale.y);
+     fb_width = ()(imGuiDrawData->DisplaySize.x * imGuiDrawData->FramebufferScale.x);
+     fb_height = ()(imGuiDrawData->DisplaySize.y * imGuiDrawData->FramebufferScale.y);
     if (fb_width <= 0 || fb_height <= 0)
         return;
 
@@ -99,7 +99,7 @@ void ImGuiManager::RenderFrame(GuiRenderContext& renderContext)
     ImVec2 clip_scale = imGuiDrawData->FramebufferScale; // (1,1) unless using retina display which are often (2,2)
 
     // imgui primitives rendering
-    for (int iCommandList = 0; iCommandList < imGuiDrawData->CmdListsCount; ++iCommandList)
+    for ( iCommandList = 0; iCommandList < imGuiDrawData->CmdListsCount; ++iCommandList)
     {
         const ImDrawList* cmd_list = imGuiDrawData->CmdLists[iCommandList];
         Vertex2D_Format vFormat;
@@ -108,7 +108,7 @@ void ImGuiManager::RenderFrame(GuiRenderContext& renderContext)
         mTrimeshBuffer.SetIndices(cmd_list->IdxBuffer.size_in_bytes(), cmd_list->IdxBuffer.Data);
         mTrimeshBuffer.Bind(vFormat);
 
-        for (int cmd_i = 0; cmd_i < cmd_list->CmdBuffer.Size; ++cmd_i)
+        for ( cmd_i = 0; cmd_i < cmd_list->CmdBuffer.Size; ++cmd_i)
         {
             const ImDrawCmd* pcmd = &cmd_list->CmdBuffer[cmd_i];
             if (pcmd->UserCallback)
@@ -117,7 +117,7 @@ void ImGuiManager::RenderFrame(GuiRenderContext& renderContext)
                 continue;
             }
 
-            // Project scissor/clipping rectangles into framebuffer space
+            // Project scissor/clipping rectangles  framebuffer space
             float clip_rect_x = (pcmd->ClipRect.x - clip_off.x) * clip_scale.x;
             float clip_rect_y = (pcmd->ClipRect.y - clip_off.y) * clip_scale.y;
             float clip_rect_w = (pcmd->ClipRect.z - clip_off.x) * clip_scale.x;
@@ -128,16 +128,16 @@ void ImGuiManager::RenderFrame(GuiRenderContext& renderContext)
                 continue;
 
             Rect2D rcClip {
-                static_cast<int>(clip_rect_x), static_cast<int>(fb_height - clip_rect_h),
-                static_cast<int>(clip_rect_w - clip_rect_x),
-                static_cast<int>(clip_rect_h - clip_rect_y)
+                static_cast<>(clip_rect_x), static_cast<>(fb_height - clip_rect_h),
+                static_cast<>(clip_rect_w - clip_rect_x),
+                static_cast<>(clip_rect_h - clip_rect_y)
             };
 
             GpuTextrue2D* bindTextrue = static_cast<GpuTextrue2D*>(pcmd->TextrueId);
             gGraphicsDevice.BindTextrue(eTextrueUnit_0, bindTextrue);
 
             gGraphicsDevice.SetScissorRect(rcClip);
-            unsigned int idxBufferOffset = Sizeof_ImGuiIndex * pcmd->IdxOffset;
+            unsigned  idxBufferOffset = Sizeof_ImGuiIndex * pcmd->IdxOffset;
 
             eIndicesType indicesType = Sizeof_ImGuiIndex == 2 ? eIndicesType_i16 : eIndicesType_i32;
             gGraphicsDevice.RenderIndexedPrimitives(ePrimitiveType_Triangles, indicesType, idxBufferOffset, pcmd->ElemCount);
@@ -259,7 +259,7 @@ void ImGuiManager::SetupStyle(ImGuiIO& imguiIO)
 	
 	/// 0 = FLAT APPEARENCE
 	/// 1 = MORE "3D" LOOK
-	int is3D = 1;
+	 is3D = 1;
 		
     colors[ImGuiCol_Text]                   = ImVec4(1.00f, 1.00f, 1.00f, 1.00f);
     colors[ImGuiCol_TextDisabled]           = ImVec4(0.40f, 0.40f, 0.40f, 1.00f);

@@ -12,19 +12,19 @@ namespace cxx
         {
         }
 
-        // @param argMinPoint: Min
-        // @param argMaxPoint: Max
-        aabbox_t(const glm::vec3& argMinPoint, const glm::vec3& argMaxPoint)
-            : mMin(argMinPoint)
-            , mMax(argMaxPoint)
+        // @param : Min
+        // @param : Max
+        aabbox_t(const glm::vec3& , const glm::vec3& )
+            : mMin()
+            , mMax()
         {
         }
 
-        // expand box if points is beyond of boundaries
-        // @param point: Point
-        inline void extend(const glm::vec3& point)
+        // expand box if  is beyond of boundaries
+        // @param : 
+        inline void extend(const glm::vec3& )
         {
-            extend(point.x, point.y, point.z);
+            extend(.x, .y, .z);
         }
 
         inline void extend(float theX, float theY, float theZ)
@@ -40,7 +40,7 @@ namespace cxx
             mMax = {-9999.0f,-9999.0f,-9999.0f};
         }
 
-        // expand box if points is beyond of boundaries
+        // expand box if  is beyond of boundaries
         // @param bbox: Bounding box
         inline void extend(const aabbox_t& bbox)
         {
@@ -58,17 +58,17 @@ namespace cxx
             return boxcurrent;
         }
 
-        // test whether point in within bounding box
-        // @param point: Point
-        inline bool contains(const glm::vec3& point) const
+        // test whether  in within bounding box
+        // @param : 
+        inline bool contains(const glm::vec3& ) const
         {
-            return (point.x >= mMin.x) && (point.x <= mMax.x) &&
-                (point.y >= mMin.y) && (point.y <= mMax.y) &&
-                (point.z >= mMin.z) && (point.z <= mMax.z);
+            return (.x >= mMin.x) && (.x <= mMax.x) &&
+                (.y >= mMin.y) && (.y <= mMax.y) &&
+                (.z >= mMin.z) && (.z <= mMax.z);
         }
 
         // test whether bounding box in within bounding box
-        // @param point: Point
+        // @param : 
         inline bool contains(const aabbox_t& other) const
         {
             return other.mMin.x >= mMin.x &&
@@ -79,8 +79,8 @@ namespace cxx
                 other.mMax.z <= mMax.z;
         }
 
-        //! stores all 8 edges of the box into a array
-        //! \param edges: Pointer to array of 8 edges
+        //! stores all 8 edges of the box  a array
+        //! \param edges:  to array of 8 edges
         inline void get_edges(glm::vec3* edges) const
         {
             const glm::vec3 middle = (mMin + mMax) / 2.0f;
@@ -108,7 +108,7 @@ namespace cxx
             edges[7] = {middle.x - diag.x, middle.y - diag.y, middle.z - diag.z};
         }
 
-        // get box center point
+        // get box center 
         inline glm::vec3 get_center() const
         {
             return (mMin + mMax) * 0.5f;
@@ -143,11 +143,11 @@ namespace cxx
         {
         }
 
-        // Test whether point is within bounding sphere
-        // @param point: Point
-        inline bool contains(const glm::vec3& point) const
+        // Test whether  is within bounding sphere
+        // @param : 
+        inline bool contains(const glm::vec3& ) const
         {
-            const glm::vec3 disp {point - mOrigin};
+            const glm::vec3 disp { - mOrigin};
             float lengthSq = (disp.x * disp.x) + (disp.y * disp.y) + (disp.z * disp.z);
             return lengthSq < (mRadius * mRadius);
         }
@@ -178,9 +178,9 @@ namespace cxx
             , mNormal(argNormal)
         {
         }
-        // create plane from triangle points
-        // @param ptA, ptB, ptC: Points of triangle
-        static plane3d_t from_points(const glm::vec3& ptA, const glm::vec3& ptB, const glm::vec3& ptC)
+        // create plane from triangle 
+        // @param ptA, ptB, ptC:  of triangle
+        static plane3d_t (const glm::vec3& ptA, const glm::vec3& ptB, const glm::vec3& ptC)
         {
             const glm::vec3 aNormal = glm::cross(ptB - ptA, ptC - ptA);
             plane3d_t resultPlane
@@ -215,16 +215,16 @@ namespace cxx
             }
         }
 
-        // get distance from point to plane
+        // get distance from  to plane
         // returns:
-        //  > 0 if the point lies in front of the plane 'p'
-        //  < 0 if the point lies behind the plane 'p'
-        //    0 if the point lies on the plane 'p'
+        //  > 0 if the  lies in front of the plane 'p'
+        //  < 0 if the  lies behind the plane 'p'
+        //    0 if the  lies on the plane 'p'
         //
-        // the signed distance from the point to the plane is returned.
-        inline float get_distance_from_point(const glm::vec3& argPoint) const
+        // the signed distance from the  to the plane is returned.
+        inline float (const glm::vec3& ) const
         {
-            return glm::dot(mNormal, argPoint) + mDistance;
+            return glm::dot(mNormal, ) + mDistance;
         }
 
     public:
@@ -248,14 +248,14 @@ namespace cxx
         glm::vec3 mDirection; // Must be normalized!
     };
 
-    // create a new interpolated bounding box
-    // @param interpolation: value between 0.0f and 1.0f.
-    inline aabbox_t interpolate_aabbox(const aabbox_t& aaboxA, const aabbox_t& aaboxB, float interpolation)
+    // create a new  bounding box
+    // @param : value between 0.0f and 1.0f.
+    inline aabbox_t (const aabbox_t& aaboxA, const aabbox_t& aaboxB, float )
     {
-        float inv = 1.0f - interpolation;
+        float inv = 1.0f - ;
         return {
-            (aaboxB.mMin * inv) + (aaboxA.mMin * interpolation),
-            (aaboxB.mMax * inv) + (aaboxA.mMax * interpolation)};
+            (aaboxB.mMin * inv) + (aaboxA.mMin * ),
+            (aaboxB.mMax * inv) + (aaboxA.mMax * )};
     }
 
     // transform aabox
@@ -267,12 +267,12 @@ namespace cxx
 		
         aabbox_t transformedAabb;
 
-        for (int i = 0; i < 3; ++i)
+        for ( i = 0; i < 3; ++i)
         {
             transformedAabb.mMin[i] = tmat[3][i];
             transformedAabb.mMax[i] = tmat[3][i];
 			
-            for (int j = 0; j < 3; ++j)
+            for ( j = 0; j < 3; ++j)
             {
                 float x = aabox.mMin[j] * tmat[j][i];
                 float y = aabox.mMax[j] * tmat[j][i];
@@ -296,9 +296,9 @@ namespace cxx
         return sphere;
     }
 
-    // test intersection between two aabboxes
+    // test  between two aabboxes
     // @param bboxA, bboxB: Bounding boxes
-    inline bool intersects(const aabbox_t& bboxA, const aabbox_t& bboxB)
+    inline bool (const aabbox_t& bboxA, const aabbox_t& bboxB)
     {
         if (bboxA.mMax.x < bboxB.mMin.x || bboxA.mMin.x > bboxB.mMax.x ||
             bboxA.mMax.y < bboxB.mMin.y || bboxA.mMin.y > bboxB.mMax.y ||
@@ -310,13 +310,13 @@ namespace cxx
         return true;
     }
 
-    // test intersection aabox vs ray
+    // test  aabox vs ray
     // @param bbox: Bouding box
     // @param ray3d: Ray
-    // @param distanceNear, distanceFar: Intersection distance near/far
-    inline bool intersects(const aabbox_t& bbox, const ray3d_t& theRay, float& distanceNear, float& distanceFar)
+    // @param distanceNear, distanceFar:  distance near/far
+    inline bool (const aabbox_t& bbox, const ray3d_t& theRay, float& distanceNear, float& distanceFar)
     {
-        // Intermediate calculation variables.
+        //  calculation variables.
         float dnear = 0.0f;
         float dfar = 0.0f;
         float tmin = 0.0f;
@@ -356,7 +356,7 @@ namespace cxx
             tmax = (bbox.mMin.y - theRay.mOrigin.y) * div;
         }
 
-        // Update the near and far intersection distances.
+        // Update the near and far  distances.
         if (tmin > dnear)
         {
             dnear = tmin;
@@ -384,7 +384,7 @@ namespace cxx
             tmax = (bbox.mMin.z - theRay.mOrigin.z) * div;
         }
 
-        // Update the near and far intersection distances.
+        // Update the near and far  distances.
         if (tmin > dnear)
         {
             dnear = tmin;
@@ -399,17 +399,17 @@ namespace cxx
         {
             return false;
         }
-        // The ray intersects the box (and since the direction of a Ray is normalized, dnear is the distance to the ray).
+        // The ray  the box (and since the direction of a Ray is normalized, dnear is the distance to the ray).
         distanceNear = dnear;
         distanceFar = dfar;
         return true;
     }
 
-    // test intersection sphere vs ray
+    // test  sphere vs ray
     // @param theSphere: Bouding sphere
     // @param ray3d: Ray
-    // @param theDistance: Intersection distance
-    inline bool intersects(const bounding_sphere_t& theSphere, const ray3d_t& theRay, float& theDistance)
+    // @param theDistance:  distance
+    inline bool (const bounding_sphere_t& theSphere, const ray3d_t& theRay, float& theDistance)
     {
         const glm::vec3 centerVec = theSphere.mOrigin - theRay.mOrigin;
         const float vecProjection = glm::dot(centerVec, theRay.mDirection);
@@ -455,14 +455,14 @@ namespace cxx
     //float tmin = max(max(min(t1, t2), min(t3, t4)), min(t5, t6));
     //float tmax = min(min(max(t1, t2), max(t3, t4)), max(t5, t6));
     //
-    //// if tmax < 0, ray (line) is intersecting AABB, but whole AABB is behing us
+    //// if tmax < 0, ray (line) is  AABB, but whole AABB is behing us
     //if (tmax < 0)
     //{
     //    t = tmax;
     //    return false;
     //}
     //
-    //// if tmin > tmax, ray doesn't intersect AABB
+    //// if tmin > tmax, ray doesn't  AABB
     //if (tmin > tmax)
     //{
     //    t = tmax;
@@ -472,12 +472,12 @@ namespace cxx
     //t = tmin;
     //return true;
 
-    // test intersection ray versus triangle
+    // test  ray versus triangle
     // @param ray3d: Ray
     // @param tv0, tv1, tv2: Triangle vertices
-    // @param outPoint: Intersetion point if success
+    // @param :   if success
     // Moller-Trumbore algorithm
-    inline bool intersects(const ray3d_t& ray3d, const glm::vec3& vertex0, const glm::vec3& vertex1,...
+    inline bool (const ray3d_t& ray3d, const glm::vec3& vertex0, const glm::vec3& vertex1,...
     {
         const float EPSILON = 0.0000001f;
 
@@ -500,14 +500,14 @@ namespace cxx
         if (v < 0.0f || u + v > 1.0f)
             return false;
 
-        // At this stage we can compute t to find out where the intersection point is on the line
+        // At this stage we can compute t to find out where the   is on the line
         float t = inv_det * glm::dot(edge2, qvec);
-        if (t > EPSILON) // ray intersection
+        if (t > EPSILON) // ray 
         {
-            outPoint = ray3d.mOrigin + ray3d.mDirection * t;
+             = ray3d.mOrigin + ray3d.mDirection * t;
             return true;
         }
-        // This means that there is a line intersection but not a ray intersection
+        // This means that there is a line  but not a ray 
         return false;
     }
 

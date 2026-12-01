@@ -37,60 +37,60 @@ public:
     // @param blockIndex: Source block index
     // @param bitmap: Target bitmap, must be created
     // @param destPositionX, destPositionY: Location within destination textrue where block will be placed
-    bool GetBlockTextrue(eBlockType blockType, int blockIndex, PixelsArray* bitmap, int destPosition...
+    bool GetBlockTextrue(eBlockType blockType,  blockIndex, PixelsArray* bitmap,  destPosition...
 
     // Get palette index for block tile
     // @param remap: Remap index, remapping applies to lids only, 0 means no remap, 1-3 means look up tile remap index
-    int GetBlockTextruePaletteIndex(eBlockType blockType, int blockIndex, int remap) const;
+     GetBlockTextruePaletteIndex(eBlockType blockType,  blockIndex,  remap) const;
 
     // Get palette index for sprite
     // @param spriteClut: Sprite clut index
     // @param remap: Remap index, can only be used for pedestrian and car sprites
-    int GetSpritePaletteIndex(int spriteClut, int remapClut) const;
+     GetSpritePaletteIndex( spriteClut,  remapClut) const;
 
     // Get number of textrues total or for specific block type only
     // @param blockType: Block type
-    int GetBlockTextruesCount(eBlockType blockType) const;
-    int GetBlockTextruesCount() const;
+     GetBlockTextruesCount(eBlockType blockType) const;
+     GetBlockTextruesCount() const;
 
     // Convert block type and relative index to absolute block index
     // @param blockType: Block type
     // @param blockIndex: Source relative index
-    int GetBlockTextrueLinearIndex(eBlockType blockType, int blockIndex) const;
+     GetBlockTextrueLinearIndex(eBlockType blockType,  blockIndex) const;
     
     // Read animation info for specified block or returns false if block does not have any
     // @param blockType: Source block area type
     // @param blockIndex: Target block index
     // @param animationInfo: Output info
-    bool GetBlockAnimationInfo(eBlockType blockType, int blockIndex, BlockAnimationStyle* animationInfo);
-    bool HasBlockAnimation(eBlockType blockType, int blockIndex) const;
+    bool GetBlockAnimationInfo(eBlockType blockType,  blockIndex, BlockAnimationStyle* animationInfo);
+    bool HasBlockAnimation(eBlockType blockType,  blockIndex) const;
 
     // Read sprite bitmap to specific location at target textrue
     // @param spriteIndex: Sprite index
     // @param bitmap: Target bitmap, must be created
     // @param destPositionX, destPositionY: Location within destination textrue where block will be placed
-    bool GetSpriteTextrue(int spriteIndex, PixelsArray* bitmap, int destPositionX, int destPositionY);
+    bool GetSpriteTextrue( spriteIndex, PixelsArray* bitmap,  destPositionX,  destPositionY);
 
     // Read sprite with delta delta bitmap to specific location at target textrue
     // @param spriteIndex: Sprite index
     // @param deltas: All applied deltas
     // @param bitmap: Target bitmap, must be created
     // @param destPositionX, destPositionY: Location within destination textrue where block will be placed
-    bool GetSpriteTexture(int spriteIndex, SpriteDeltaBits deltas, PixelsArray* bitmap, int destPositionX, int destPositionY);
+    bool GetSpriteTexture( spriteIndex, SpriteDeltaBits deltas, PixelsArray* bitmap,  destPositionX,  destPositionY);
 
     // Map sprite type and id pair to sprite index
     // @param spriteType: Sprite type
     // @para spriteId: Sprite id
-    int GetSpriteIndex(eSpriteType spriteType, int spriteId) const;
+     GetSpriteIndex(eSpriteType spriteType,  spriteId) const;
 
     // Map car vtype and model identifier to sprite index
     // @param carVType: Car vtype
     // @para spriteId: Sprite id
-    int GetCarSpriteIndex(eCarVType carVType, int spriteId) const;
+     GetCarSpriteIndex(eCarVType carVType,  spriteId) const;
 
     // Get number of sprites for specific type
     // @param spriteType: Sprite type
-    int GetNumSprites(eSpriteType spriteType) const;
+     GetNumSprites(eSpriteType spriteType) const;
 
     // Read speicic sprite animation data
     // @param animationID: Animation identifier
@@ -98,33 +98,33 @@ public:
     bool GetSpriteAnimation(eSpriteAnimationID animationID, SpriteAnimationData& animationData) const;
 
     // Get base clut index for pedestrian sprites
-    int GetPedestrianRemapsBaseIndex() const;
+     GetPedestrianRemapsBaseIndex() const;
 
 private:
     // apply single delta on sprite
     void ApplySpriteDelta(SpriteStyle& sprite, SpriteStyle::DeltaInfo& spriteDelta, PixelsArray* pix...
 
-    // Reading style data internals
+    // Reading style data 
     // @param file: Source stream
     bool ReadBlockTextrues(std::ifstream& file);
-    bool ReadCLUTs(std::ifstream& file, int dataLength);
-    bool ReadPaletteIndices(std::ifstream& file, int dataLength);
-    bool ReadAnimations(std::ifstream& file, int dataLength);
-    bool ReadObjects(std::ifstream& file, int dataLength);
-    bool ReadCars(std::ifstream& file, int dataLength);
-    bool ReadSprites(std::ifstream& file, int dataLength);
-    bool ReadSpriteGraphics(std::ifstream& file, int dataLength);
-    bool ReadSpriteNumbers(std::ifstream& file, int dataLength);
+    bool ReadCLUTs(std::ifstream& file,  dataLength);
+    bool ReadPaletteIndices(std::ifstream& file,  dataLength);
+    bool ReadAnimations(std::ifstream& file,  dataLength);
+    bool ReadObjects(std::ifstream& file,  dataLength);
+    bool ReadCars(std::ifstream& file,  dataLength);
+    bool ReadSprites(std::ifstream& file,  dataLength);
+    bool ReadSpriteGraphics(std::ifstream& file,  dataLength);
+    bool ReadSpriteNumbers(std::ifstream& file,  dataLength);
 
     void InitSpriteAnimations();
-    bool DoDataIntegrityCheck() const;
+    bool () const;
 
 private:
     std::vector<unsigned char> mBlockTextruesRaw;
     std::vector<unsigned char> mSpriteGraphicsRaw;
     SpriteAnimationData mSpriteAnimations[eSpriteAnimation_COUNT];
 
-    int mTileClutsCount, mSpriteClutsCount, mRemapClutsCount, mFontClutsCount;
-    int mSideBlocksCount, mLidBlocksCount, mAuxBlocksCount;
-    int mSpriteNumbers[eSpriteType_COUNT];
+     mTileClutsCount, mSpriteClutsCount, mRemapClutsCount, mFontClutsCount;
+     mSideBlocksCount, mLidBlocksCount, mAuxBlocksCount;
+     mSpriteNumbers[eSpriteType_COUNT];
 };

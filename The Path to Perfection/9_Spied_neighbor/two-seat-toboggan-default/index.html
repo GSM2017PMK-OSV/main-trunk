@@ -43,7 +43,7 @@ const params = {
   colorway: {
     type: 'choice', default: 'classic-red', label: 'Colorway',
     options: ['classic-red', 'fir-green', 'natural-oak', 'midnight-blue'],
-    describe: 'Curated paint + tartan sets. classic-red: red lacquer, deep red/green tartan, gold lines. ' +
+    describe: 'Curated  + tartan sets. classic-red: red lacquer, deep red/green tartan, gold lines. ' +
       'fir-green: deep fir lacquer with bright red tartan. natural-oak: honey wood lacquer with dark ' +
       'brown pinstripe. midnight-blue: slate blue lacquer with the classic tartan',
   },
@@ -56,7 +56,7 @@ const params = {
   },
   curl: {
     type: 'range', default: 0.75, min: 0, max: 1, step: 0.05, label: 'Prow curl', affects: 'geometry',
-    describe: 'How far the floor board rolls up into the prow scroll. 0 is a plain J-hook turned up ' +
+    describe: 'How far the floor board rolls up  the prow scroll. 0 is a plain J-hook turned up ' +
       'and just over the top; 0.75 is the classic scroll with an inner turn; 1 is a big, fat ' +
       'double scroll that spirals nearly two full turns',
   },
@@ -68,7 +68,7 @@ const params = {
   },
   ropes: {
     type: 'toggle', default: true, label: 'Ropes', affects: 'geometry',
-    describe: 'Rope hand rails along both side tops plus the pull rope dropping off the prow into ' +
+    describe: 'Rope hand rails along both side tops plus the pull rope dropping off the prow  ' +
       'a coil on the ground. Off leaves the bare toboggan with only the gold rail posts',
   },
   body: { type: 'color', default: '#c2362f', label: 'Lacquer', describe: 'Lacquered body: side walls...
@@ -91,11 +91,11 @@ const rig = {};
 const detach = [];
 const night = {};
 const materials = {
-  body: { kind: 'paint', finish: 'gloss' },
+  body: { kind: '', finish: 'gloss' },
   runner: { kind: 'wood', finish: 'oiled' },
   cushion: { kind: 'fabric', finish: 'wool' },
   tartan: { kind: 'fabric', finish: 'wool' },
-  stripe: { kind: 'paint', finish: 'gloss' },
+  stripe: { kind: '', finish: 'gloss' },
   rope: { kind: 'fabric', finish: 'linen' },
   snowColor: { kind: 'snow', finish: 'powder' },
 };

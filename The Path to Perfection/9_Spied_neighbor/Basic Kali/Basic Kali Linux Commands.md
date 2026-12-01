@@ -11,7 +11,7 @@ touch : Creates a new empty file.
 cat : Displays the content of a file.
 clear : Clears the terminal screen.
 ifconfig : Shows your IP address and network info.
-ping : Checks your internet connection to a server.
+ping : Checks your  connection to a server.
 apt update : Updates the package list.
 apt upgrade : Upgrades installed packages.
 whoami : Shows the current logged-in user.

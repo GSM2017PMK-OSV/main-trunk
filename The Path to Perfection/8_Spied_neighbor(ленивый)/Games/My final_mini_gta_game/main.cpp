@@ -15,16 +15,16 @@ struct Car { Vec2 pos; float angle=0; float speed=0; bool player=false; };
 struct Business { std::string name; double income; bool owned=false; };
 struct Enemy { Vec2 pos; bool alive=true; };
 
-static const int W=1280,H=720;
+static const  W=1280,H=720;
 static float playerX=640,playerY=420;
 static double money=1000000000;
 static double incomePerSecond=1000000;
-static int girlsCount=50;
-static int guardsCount=10;
+static  girlsCount=50;
+static  guardsCount=10;
 static bool onSofa=true;
 static bool helicopter=false;
 static bool shooting=false;
-static int level=1;
+static  level=1;
 static Car playerCar{{200,200},0,0,true};
 static std::vector<Girl> girls;
 static std::vector<Guard> guards;
@@ -43,7 +43,7 @@ void drawCircle(float x,float y,float radius,float r,float g,float b) {
     glColor3f(r,g,b);
     glBegin(GL_TRIANGLE_FAN);
     glVertex2f(x,y);
-    for(int i=0;i<=28;i++) {
+    for( i=0;i<=28;i++) {
         float a=i/28.0f*6.28318f;
         glVertex2f(x+cosf(a)*radius,y+sinf(a)*radius);
     }
@@ -59,11 +59,11 @@ void drawText(float x,float y,const std::string &text) {
 void createWorld() {
     girls.clear(); guards.clear(); businesses.clear(); enemies.clear();
 
-    for(int i=0;i<girlsCount;i++) {
+    for( i=0;i<girlsCount;i++) {
         Girl g; g.pos.x=100+rand()%1000; g.pos.y=100+rand()%500; girls.push_back(g);
     }
 
-    for(int i=0;i<guardsCount;i++) {
+    for( i=0;i<guardsCount;i++) {
         Guard g; g.pos.x=100+rand()%1000; g.pos.y=100+rand()%500; guards.push_back(g);
     }
 
@@ -73,7 +73,7 @@ void createWorld() {
     businesses.push_back({"Crypto Exchange",2000000,false});
     businesses.push_back({"AI Empire",5000000,false});
 
-    for(int i=0;i<level*3;i++) {
+    for( i=0;i<level*3;i++) {
         Enemy e; e.pos.x=100+rand()%1000; e.pos.y=100+rand()%500; enemies.push_back(e);
     }
 }
@@ -186,7 +186,7 @@ void resetGame() {
     createWorld();
 }
 
-int main() {
+ main() {
     srand((unsigned)time(nullptr));
 
     if(!glfwInit()) return 1;

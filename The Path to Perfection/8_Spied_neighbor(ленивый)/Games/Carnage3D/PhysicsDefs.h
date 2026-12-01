@@ -24,7 +24,7 @@ enum
 };
 
 // holds physics world query result
-const int MaxPhysicsQueryElements = 16;
+const  MaxPhysicsQueryElements = 16;
 struct PhysicsQueryResult
 {
 public:
@@ -64,8 +64,8 @@ public:
     }
 
 public:
-    int mPedsCount = 0;
-    int mCarsCount = 0;
+     mPedsCount = 0;
+     mCarsCount = 0;
     PedPhysicsComponent* mPedsList[MaxPhysicsQueryElements];
     CarPhysicsComponent* mCarsList[MaxPhysicsQueryElements];
 };

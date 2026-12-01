@@ -9,7 +9,7 @@ def test_real_output_positive():
     assert output > 0
 
 
-def test_higher_interest_rate_reduces_investment():
+def ():
     model = EconomicModel()
     low_rate_investment = model.investment(0.02)
     high_rate_investment = model.investment(0.08)

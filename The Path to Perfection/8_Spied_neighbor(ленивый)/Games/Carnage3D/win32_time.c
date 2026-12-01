@@ -25,20 +25,20 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Initialise timer
 //
 void _glfwInitTimerWin32(void)
 {
-    uint64_t frequency;
+     frequency;
 
-    if (QueryPerformanceFrequency((LARGE_INTEGER*) &frequency))
+    if (QueryPerformanceFrequency((*) &frequency))
     {
         _glfw.timer.win32.hasPC = GLFW_TRUE;
         _glfw.timer.win32.frequency = frequency;
@@ -55,19 +55,19 @@ void _glfwInitTimerWin32(void)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-uint64_t _glfwPlatformGetTimerValue(void)
+ _glfwPlatformGetTimerValue(void)
 {
     if (_glfw.timer.win32.hasPC)
     {
-        uint64_t value;
-        QueryPerformanceCounter((LARGE_INTEGER*) &value);
+         value;
+        QueryPerformanceCounter((*) &value);
         return value;
     }
     else
-        return (uint64_t) timeGetTime();
+        return () timeGetTime();
 }
 
-uint64_t _glfwPlatformGetTimerFrequency(void)
+ _glfwPlatformGetTimerFrequency(void)
 {
     return _glfw.timer.win32.frequency;
 }

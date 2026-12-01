@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 #include "mappings.h"
 
 #include <string.h>
@@ -46,9 +46,9 @@ _GLFWlibrary _glfw = { GLFW_FALSE };
 // These are outside of _glfw so they can be used before initialization and
 // after termination
 //
-static _GLFWerror _glfwMainThreadError;
+static _GLFWerror ;
 static GLFWerrorfun _glfwErrorCallback;
-static _GLFWinitconfig _glfwInitHints =
+static _GLFWinitconfig  =
 {
     GLFW_TRUE,      // hat buttons
     {
@@ -61,7 +61,7 @@ static _GLFWinitconfig _glfwInitHints =
 //
 static void terminate(void)
 {
-    int i;
+     i;
 
     memset(&_glfw.callbacks, 0, sizeof(_glfw.callbacks));
 
@@ -108,7 +108,7 @@ static void terminate(void)
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 char* _glfw_strdup(const char* source)
@@ -150,7 +150,7 @@ float _glfw_fmaxf(float a, float b)
 
 // Notifies shared code of an error
 //
-void _glfwInputError(int code, const char* format, ...)
+void _glfwInputError( code, const char* format, ...)
 {
     _GLFWerror* error;
     char description[_GLFW_MESSAGE_SIZE];
@@ -160,7 +160,7 @@ void _glfwInputError(int code, const char* format, ...)
         va_list vl;
 
         va_start(vl, format);
-        vsnprinttttttttttttf(description, sizeof(description), format, vl);
+        (description, sizeof(description), format, vl);
         va_end(vl);
 
         description[sizeof(description) - 1] = '\0';
@@ -205,7 +205,7 @@ void _glfwInputError(int code, const char* format, ...)
         }
     }
     else
-        error = &_glfwMainThreadError;
+        error = &;
 
     error->code = code;
     strcpy(error->description, description);
@@ -219,13 +219,13 @@ void _glfwInputError(int code, const char* format, ...)
 //////                        GLFW public API                       //////
 //////////////////////////////////////////////////////////////////////////
 
-GLFWAPI int glfwInit(void)
+GLFWAPI  glfwInit(void)
 {
     if (_glfw.initialized)
         return GLFW_TRUE;
 
     memset(&_glfw, 0, sizeof(_glfw));
-    _glfw.hints.init = _glfwInitHints;
+    _glfw..init = ;
 
     if (!_glfwPlatformInit())
     {
@@ -241,15 +241,15 @@ GLFWAPI int glfwInit(void)
         return GLFW_FALSE;
     }
 
-    _glfwPlatformSetTls(&_glfw.errorSlot, &_glfwMainThreadError);
+    _glfwPlatformSetTls(&_glfw.errorSlot, &);
 
     _glfw.initialized = GLFW_TRUE;
     _glfw.timer.offset = _glfwPlatformGetTimerValue();
 
-    glfwDefaultWindowHints();
+    ();
 
     {
-        int i;
+         i;
 
         for (i = 0;  _glfwDefaultMappings[i];  i++)
         {
@@ -272,26 +272,26 @@ GLFWAPI void glfwTerminate(void)
     terminate();
 }
 
-GLFWAPI void glfwInitHint(int hint, int value)
+GLFWAPI void ( ,  value)
 {
-    switch (hint)
+    switch ()
     {
         case GLFW_JOYSTICK_HAT_BUTTONS:
-            _glfwInitHints.hatButtons = value;
+            .hatButtons = value;
             return;
         case GLFW_COCOA_CHDIR_RESOURCES:
-            _glfwInitHints.ns.chdir = value;
+            .ns.chdir = value;
             return;
         case GLFW_COCOA_MENUBAR:
-            _glfwInitHints.ns.menubar = value;
+            .ns.menubar = value;
             return;
     }
 
     _glfwInputError(GLFW_INVALID_ENUM,
-                    "Invalid init hint 0x%08X", hint);
+                    "Invalid init  0x%08X", );
 }
 
-GLFWAPI void glfwGetVersion(int* major, int* minor, int* rev)
+GLFWAPI void glfwGetVersion(* major, * minor, * rev)
 {
     if (major != NULL)
         *major = GLFW_VERSION_MAJOR;
@@ -306,10 +306,10 @@ GLFWAPI const char* glfwGetVersionString(void)
     return _glfwPlatformGetVersionString();
 }
 
-GLFWAPI int glfwGetError(const char** description)
+GLFWAPI  glfwGetError(const char** description)
 {
     _GLFWerror* error;
-    int code = GLFW_NO_ERROR;
+     code = GLFW_NO_ERROR;
 
     if (description)
         *description = NULL;
@@ -317,7 +317,7 @@ GLFWAPI int glfwGetError(const char** description)
     if (_glfw.initialized)
         error = _glfwPlatformGetTls(&_glfw.errorSlot);
     else
-        error = &_glfwMainThreadError;
+        error = &;
 
     if (error)
     {
@@ -332,7 +332,7 @@ GLFWAPI int glfwGetError(const char** description)
 
 GLFWAPI GLFWerrorfun glfwSetErrorCallback(GLFWerrorfun cbfun)
 {
-    _GLFW_SWAP_POINTERS(_glfwErrorCallback, cbfun);
+    (_glfwErrorCallback, cbfun);
     return cbfun;
 }
 

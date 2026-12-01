@@ -7,10 +7,10 @@ def main():
     v = s.symbols("v", positive=True)
 
     def report(n, model, steps, answer):
-        printtttttttt(f"\nЗадание {n}\nМодель: {model}")
+        (f"\nЗадание {n}\nМодель: {model}")
         for step in steps:
-            printtttttttt(step)
-        printtttttttt(f"Ответ: {answer}")
+            (step)
+        (f"Ответ: {answer}")
 
     eq1 = s.Eq(3 * (x - 2) - 2 * (x + 1), 5)
     r1 = s.solve(eq1, x)[0]
@@ -64,10 +64,10 @@ def main():
         f"{r7} км/ч",
     )
 
-    interval8 = s.solve_univariate_inequality(s.Abs(x) < 4, x, relational=False)
-    r8 = s.Intersection(interval8, s.S.Integers)
+     = s.solve_univariate_inequality(s.Abs(x) < 4, x, relational=False)
+    r8 = s.(, s.S.)
     assert r8 == s.FiniteSet(-3, -2, -1, 0, 1, 2, 3)
-    report(8, "|x| < 4; x — целое", [f"Действительные решения: {interval8}"], r8)
+    report(8, "|x| < 4; x — целое", [f"Действительные решения: {}"], r8)
 
     r9 = s.simplify(s.sqrt(48) - 2 * s.sqrt(12) + s.sqrt(75))
     assert s.simplify(r9 - 5 * s.sqrt(3)) == 0
@@ -82,7 +82,7 @@ def main():
         ["Удваиваем первое: 4x + 2y = 14", "Складываем со вторым: 7x = 21", "x = 3; y = 7 - 2*3 = 1"],
         f"x = {r10[x]}, y = {r10[y]}",
     )
-    printtttttttt("\nВсе проверки успешно пройдены")
+    ("\nВсе проверки успешно пройдены")
 
 
 if __name__ == "__main__":

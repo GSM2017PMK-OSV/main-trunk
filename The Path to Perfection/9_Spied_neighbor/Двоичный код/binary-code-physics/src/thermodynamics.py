@@ -9,7 +9,7 @@ import numpy as np
 K_B = 1.380649e-23
 
 
-def landauer_energy(T: float, d: int = 2) -> float:
+def landauer_energy(T: float, d:  = 2) -> float:
     """
     Минимальная энергия стирания d-ичного символа при температуре T (К).
     Q = k_B * T * ln(d)
@@ -24,7 +24,7 @@ def landauer_energy_binary(T: float) -> float:
     return landauer_energy(T, d=2)
 
 
-def compare_energies(T: float, d_list: list[int]) -> dict[int, float]:
+def compare_energies(T: float, d_list: list[]) -> dict[, float]:
     """
     Сравнение энергии стирания для разных оснований d.
     Возвращает словарь {d: Q_d}.

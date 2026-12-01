@@ -8,7 +8,7 @@ A process is represented by a state vector:
 \mathbf{q}=(\mathbf{x},\mathbf{z},\mathbf{i})
 \]
 
-where \(\mathbf{x}\) is observable state, \(\mathbf{z}\) contains internal variables, and \(\mathbf{i}\) contains information.
+where \(\mathbf{x}\) is observable state, \(\mathbf{z}\) contains  variables, and \(\mathbf{i}\) contains information.
 
 The discrete-time evolution is:
 
@@ -118,7 +118,7 @@ G\ge G_c\Rightarrow\dot A_c>0
 \dot d>0
 \]
 
-## Universal interpretation
+## Universal 
 
 Any process is:
 

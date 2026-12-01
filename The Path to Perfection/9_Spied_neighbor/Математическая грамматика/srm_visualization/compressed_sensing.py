@@ -31,8 +31,8 @@ def compressive_recovery(true_signal, m, noise=0.0, seed=0):
     return {
         "measurements": m,
         "dimension": n,
-        "true_sparsity": int(np.count_nonzero(x)),
-        "recovered_sparsity": int(np.count_nonzero(np.abs(xhat) > 1e-6)),
+        "true_sparsity": (np.count_nonzero(x)),
+        "recovered_sparsity": (np.count_nonzero(np.abs(xhat) > 1e-6)),
         "relative_error": float(np.linalg.norm(x - xhat) / max(np.linalg.norm(x), 1e-12)),
         "recovered_signal": xhat,
     }

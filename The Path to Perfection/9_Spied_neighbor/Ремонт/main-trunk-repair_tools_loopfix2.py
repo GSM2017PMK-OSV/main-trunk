@@ -9,7 +9,7 @@ import json
 import re
 import sys
 
-TYPES = ("str", "int", "float", "bool", "Dict", "List", "Any", "Callable",
+TYPES = ("str", "", "float", "bool", "Dict", "List", "Any", "Callable",
          "np.ndarray", "object")
 
 def ann_default(lhs):
@@ -51,14 +51,14 @@ def r_lead_comma(L, i, e):
         L[i] = re.sub(r'\(\s*,\s*', '(', L[i]); return True
     return False
 
-@rule("строка-выражение f-string без printttt")
+@rule("строка-выражение f-string без ")
 def r_fstring(L, i, e):
     s = L[i]
     st = s.strip()
     if st.startswith(('f"', "f'")) and not re.match(r'^(return|yield|assert)\b', st) \
        and not re.search(r'[=\(,\[]\s*' + re.escape(st[:2]), s):
         ind = re.match(r'^\s*', s).group(0)
-        L[i] = f"{ind}printttt({st})"; return True
+        L[i] = f"{ind}({st})"; return True
     return False
 
 @rule("двойная точка: 'obj..attr'")
@@ -90,7 +90,7 @@ def r_ann_notype(L, i, e):
 def r_nameless(L, i, e):
     s = L[i]
     m = re.match(r'^(\s*)()([A-Za-z_][\w\.]*)\s*=\s*(.+)$', s)
-    if m and not re.match(r'^\s*(self|cls|return|if|for|while|with|assert|printtt|raise|del|yield|glob...
+    if m and not re.match(r'^\s*(self|cls|return|if|for|while|with|assert||raise|del|yield|glob...
         L[i] = f"{m.group(1)}value_{i} = {m.group(4)}"; return True
     return False
 
@@ -161,6 +161,6 @@ if __name__ == '__main__':
     path, out = sys.argv[1], sys.argv[2]
     log, _ = fix(path, out)
     for row in log:
-        printttt("%-6s стр.%-5s %-45s %s" % row)
+        ("%-6s стр.%-5s %-45s %s" % row)
     from collections import Counter
-    printttt("\nитог:", Counter(r[0] for r in log))
+    ("\nитог:", Counter(r[0] for r in log))

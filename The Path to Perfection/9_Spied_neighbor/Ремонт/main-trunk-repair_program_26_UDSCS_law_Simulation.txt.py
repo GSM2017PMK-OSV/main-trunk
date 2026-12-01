@@ -107,11 +107,11 @@ class QuantumStabilityConfig:
 
         # База данных и логирование
         self.db_name = "quantum_stability_db.sqlite"
-        self.log_interval = 10  # Интервал логирования (шагов)
+        self. = 10  # Интервал логирования (шагов)
 
         # Параметры оптимизации
         self.optimization_method = "hybrid"  # 'ml', 'physics', 'hybrid'
-        self.max_points_to_optimize = 5  # Макс. количество точек для оптимизации
+        self. = 5  # Макс. количество точек для оптимизации
 
 
 # ===================== КВАНТОВО-МЕХАНИЧЕСКАЯ МОДЕЛЬ =====================
@@ -143,7 +143,7 @@ class QuantumStabilityModel:
         cursor.execute("""CREATE TABLE IF NOT EXISTS quantum_ml_data
                           quantum_phase REAL,
                           predicted_stability REAL,
-                          uncertainty REAL)""")
+                           REAL)""")
         # Таблица истории оптимизации
         cursor.execute("""CREATE TABLE IF NOT EXISTS optimization_history
                           method TEXT,
@@ -158,7 +158,7 @@ class QuantumStabilityModel:
 
         # Таблица параметров системы с квантовыми характеристиками
         cursor.execute("""CREATE TABLE IF NOT EXISTS quantum_system_params
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           timestamp DATETIME,
                           alpha REAL, beta REAL, gamma REAL,
                           temperatrue REAL, base_stability REAL,
@@ -169,16 +169,16 @@ class QuantumStabilityModel:
 
         # Таблица данных ML с квантовыми метриками
         cursor.execute("""CREATE TABLE IF NOT EXISTS quantum_ml_data
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           x1 REAL, y1 REAL, z1 REAL,
                           distance REAL, energy REAL,
                           quantum_phase REAL,
                           predicted_stability REAL,
-                          uncertainty REAL)""")
+                           REAL)""")
 
         # Таблица истории оптимизации
         cursor.execute("""CREATE TABLE IF NOT EXISTS optimization_history
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                         (id  PRIMARY KEY AUTOINCREMENT,
                           timestamp DATETIME,
                           method TEXT,
                           before_stability REAL,
@@ -191,7 +191,7 @@ class QuantumStabilityModel:
         """Сохраняет квантовое состояние системы"""
         cursor = self.conn.cursor()
         cursor.execute(
-            """INSERT INTO quantum_system_params
+            """INSERT  quantum_system_params
                          (timestamp, alpha, beta, gamma, temperatrue,
                           base_stability, quantum_fluct, entropy,
                           topological_stability, quantum_stability,
@@ -213,24 +213,24 @@ class QuantumStabilityModel:
         )
         self.conn.commit()
 
-    def save_ml_data(self, X, y, predictions, uncertainties=None):
+    def save_ml_data(self, X, y, predictions, =None):
         """Сохраняет данные для ML с квантовыми характеристиками"""
-        if uncertainties is None:
-            uncertainties = np.zeros(len(X))
+        if  is None:
+             = np.zeros(len(X))
 
         cursor = self.conn.cursor()
         for i in range(len(X)):
             x1, y1, z1, distance, phase = X[i]
             energy = y[i]
             pred_stab = predictions[i]
-            uncertainty = uncertainties[i]
+             = [i]
 
             cursor.execute(
-                """INSERT INTO quantum_ml_data
+                """INSERT  quantum_ml_data
                              (x1, y1, z1, distance, energy,
-                              quantum_phase, predicted_stability, uncertainty)
+                              quantum_phase, predicted_stability, )
                              VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                (x1, y1, z1, distance, energy, phase, pred_stab, uncertainty),
+                (x1, y1, z1, distance, energy, phase, pred_stab, ),
             )
         self.conn.commit()
 
@@ -239,7 +239,7 @@ class QuantumStabilityModel:
         improvement = (after - before) / before * 100
         cursor = self.conn.cursor()
         cursor.execute(
-            """INSERT INTO optimization_history
+            """INSERT  optimization_history
                          (timestamp, method, before_stability,
                           after_stability, improvement)
                          VALUES (?, ?, ?, ?, ?)""",
@@ -268,20 +268,20 @@ class QuantumStabilityModel:
             return base_energy * (1 + quantum_correction)
         return base_energy
 
-    def calculate_entropy_term(self, n_points):
+    def calculate_entropy_term(self, ):
         """Расчет энтропийного члена с поправками"""
         if self.config.use_entropy_correction:
             # Учет квантовой энтропии (упрощенная модель)
-            S_classical = self.kB * self.config.T * np.log(n_points + 1)
+            S_classical = self.kB * self.config.T * np.log( + 1)
             S_quantum = -self.kB * np.sum(
                 [p * np.log(p) for p in [0.5 + 0.5 * self.config.quantum_fluct, 0.5 - 0.5 * self.config.quantum_fluct]]
             )
             return S_classical + S_quantum
-        return self.kB * self.config.T * np.log(n_points + 1)
+        return self.kB * self.config.T * np.log( + 1)
 
-    def calculate_integral_stability(self, *args, **kwargs):
+    def (self, *args, **kwargs):
         raise NotImplementedError(
-            "QuantumStabilityModel.calculate_integral_stability: тело утрачено, нужно восстановление"
+            "QuantumStabilityModel.: тело утрачено, нужно восстановление"
         )
 
     def generate_quantum_training_data(self, n_samples=20000):
@@ -297,8 +297,8 @@ class QuantumStabilityModel:
         polaris_pos = np.array([0, 0, 10])  # Положение звезды
 
         for i in tqdm(range(n_samples), desc="Generating quantum training data"):
-            point = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
-            distance = np.linalg.norm(point - polaris_pos)
+             = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
+            distance = np.linalg.norm( - polaris_pos)
             energy = self.calculate_quantum_energy(distance)
 
             # Особенности для точек близких к критическим значениям
@@ -338,9 +338,9 @@ class QuantumStabilityModel:
         outputs = Dense(1)(merged)
 
         # Модель с неопределенностью (два выхода)
-        uncertainty = Dense(1, activation="sigmoid")(merged)
+         = Dense(1, activation="sigmoid")(merged)
 
-        full_model = Model(inputs=inputs, outputs=[outputs, uncertainty])
+        full_model = Model(inputs=inputs, outputs=[outputs, ])
 
         # Компиляция с пользовательской функцией потерь
 
@@ -378,7 +378,7 @@ class QuantumStabilityModel:
             y_pred, _ = model.predict(X_test_pca)
             mse = mean_squared_error(y_test, y_pred)
             r2 = r2_score(y_test, y_pred)
-            printttt(f"Quantum ANN MSE: {mse:.4f}, R2: {r2:.4f}")
+            (f"Quantum ANN MSE: {mse:.4f}, R2: {r2:.4f}")
 
         elif self.config.ml_model_type == "rf":
             # Random Forest с оптимизацией гиперпараметров
@@ -397,7 +397,7 @@ class QuantumStabilityModel:
             y_pred = model.predict(X_test)
             mse = mean_squared_error(y_test, y_pred)
             r2 = r2_score(y_test, y_pred)
-            printttt(f"Optimized Random Forest MSE: {mse:.4f}, R2: {r2:.4f}")
+            (f"Optimized Random Forest MSE: {mse:.4f}, R2: {r2:.4f}")
 
         elif self.config.ml_model_type == "svm":
             # SVM с ядром
@@ -408,7 +408,7 @@ class QuantumStabilityModel:
             y_pred = model.predict(X_test_scaled)
             mse = mean_squared_error(y_test, y_pred)
             r2 = r2_score(y_test, y_pred)
-            printttt(f"SVM MSE: {mse:.4f}, R2: {r2:.4f}")
+            (f"SVM MSE: {mse:.4f}, R2: {r2:.4f}")
 
         return model
 
@@ -427,10 +427,10 @@ class QuantumStabilityModel:
                     self.ml_model = pickle.load(f)
                 with open(f"{self.config.ml_model_type}_scaler.pkl", "rb") as f:
                     self.scaler = pickle.load(f)
-            printttt("ML модель успешно загружена")
+            ("ML модель успешно загружена")
         except:
             # Если модель не найдена, обучаем новую
-            printttt("Обучение новой ML модели")
+            ("Обучение новой ML модели")
             X, y = self.generate_quantum_training_data()
 
             if self.config.ml_model_type == "quantum_ann":
@@ -447,13 +447,13 @@ class QuantumStabilityModel:
                 with open(f"{self.config.ml_model_type}_scaler.pkl", "wb") as f:
                     pickle.dump(self.scaler, f)
 
-    def predict_with_uncertainty(self, X):
+    def (self, X):
         """Прогнозирование с оценкой неопределенности"""
         if self.config.ml_model_type == "quantum_ann":
             X_scaled = self.scaler.transform(X)
             X_pca = self.pca.transform(X_scaled)
-            pred, uncertainty = self.ml_model.predict(X_pca)
-            return pred.flatten(), uncertainty.flatten()
+            pred,  = self.ml_model.predict(X_pca)
+            return pred.flatten(), .flatten()
         else:
             pred = self.ml_model.predict(X)
             return pred, np.zeros(len(pred))
@@ -463,22 +463,22 @@ class QuantumStabilityModel:
             "QuantumStabilityModel.physics_based_optimization: тело утрачено, нужно восстановление"
         )
 
-    def hybrid_optimization(self, points, polaris_pos):
+    def hybrid_optimization(self, , polaris_pos):
         """Гибридная оптимизация (физика + ML)"""
         # 1. Физическая предоптимизация
-        physics_optimized = self.physics_based_optimization(points, polaris_pos)
+        physics_optimized = self.physics_based_optimization(, polaris_pos)
 
         # 2. ML-уточнение
         X_ml = []
-        for point in physics_optimized:
-            distance = np.linalg.norm(point - polaris_pos)
-            X_ml.append([point[0], point[1], point[2], distance, 0])  # Фаза=0
+        for  in physics_optimized:
+            distance = np.linalg.norm( - polaris_pos)
+            X_ml.append([[0], [1], [2], distance, 0])  # Фаза=0
 
         X_ml = np.array(X_ml)
-        energies, _ = self.predict_with_uncertainty(X_ml)
+        energies, _ = self.(X_ml)
 
         # Выбираем лучшие точки
-        best_indices = np.argsort(-energies)[: self.config.max_points_to_optimize]
+        best_indices = np.argsort(-energies)[: self.config.]
         return physics_optimized[best_indices]
 
 
@@ -525,14 +525,14 @@ class QuantumStabilityVisualizer:
 
         # ===================== КРИТИЧЕСКИЕ ТОЧКИ =====================
         self.critical_indices = [2, 5, 9]  # Начальные критические точки
-        self.critical_points = []
+        self. = []
         self.connections = []
         self.energy_labels = []
 
         # Создаем критические точки
         for idx in self.critical_indices:
             i = min(idx * self.config.DNA_RESOLUTION // 2, len(self.x1) - 1)
-            (point,) = self.ax.plot(
+            (,) = self.ax.plot(
                 [self.x1[i]],
                 [self.y1[i]],
                 [self.z[i]],
@@ -542,7 +542,7 @@ class QuantumStabilityVisualizer:
                 markeredgewidth=1.5,
                 markeredgecolor="black",
             )
-            self.critical_points.append((point, i))
+            self..append((, i))
 
             # Добавляем метку энергии
             label = self.ax.text(self.x1[i], self.y1[i], self.z[i] + 0.3, f"E: {0:.2f}", color="red", fontsize=8)
@@ -560,7 +560,7 @@ class QuantumStabilityVisualizer:
         )
 
         # Линии связи ДНК-Звезда с градиентом цвета
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             (line,) = self.ax.plot(
                 [self.x1[i], self.polaris_pos[0]],
@@ -703,12 +703,12 @@ class QuantumStabilityVisualizer:
         """Полное обновление системы с расчетом стабильности"""
         # Получаем координаты критических точек
         critical_coords = []
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             critical_coords.append(np.array([self.x1[i], self.y1[i], self.z[i]]))
 
         # Рассчитываем интегральную стабильность с квантовыми поправками
-        stability_metrics = self.model.calculate_integral_stability(critical_coords, self.polaris_pos)
+        stability_metrics = self.model.(critical_coords, self.polaris_pos)
 
         self.current_stability = stability_metrics["total"]
 
@@ -722,7 +722,7 @@ class QuantumStabilityVisualizer:
         self.stability_text.set_text(stability_text)
 
         # Обновляем метки энергии для критических точек
-        for i, (point, idx) in enumerate(self.critical_points):
+        for i, (, idx) in enumerate(self.):
             distance = np.linalg.norm(np.array([self.x1[idx], self.y1[idx], self.z[idx]]) - self.polaris_pos)
             energy = self.model.calculate_quantum_energy(distance)
             self.energy_labels[i].set_text(f"E: {energy:.2f}")
@@ -748,48 +748,48 @@ class QuantumStabilityVisualizer:
         if method is None:
             method = ["ml", "physics", "hybrid"][self.method_radio.value_selected]
 
-        printttt(f"Начало оптимизации методом: {method}")
+        (f"Начало оптимизации методом: {method}")
 
         # Получаем текущие координаты критических точек
-        current_points = []
+         = []
         current_indices = []
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
-            current_points.append(np.array([self.x1[i], self.y1[i], self.z[i]]))
+            .append(np.array([self.x1[i], self.y1[i], self.z[i]]))
             current_indices.append(i)
 
-        current_points = np.array(current_points)
+         = np.array()
 
         # Сохраняем стабильность до оптимизации
-        before_metrics = self.model.calculate_integral_stability(current_points, self.polaris_pos)
+        before_metrics = self.model.(, self.polaris_pos)
         before_stability = before_metrics["total"]
 
         # Выполняем оптимизацию выбранным методом
         if method == "ml":
             optimized_indices = self.ml_optimization(current_indices)
         elif method == "physics":
-            optimized_points = self.model.physics_based_optimization(current_points, self.polaris_pos)
+             = self.model.physics_based_optimization(, self.polaris_pos)
             # Находим ближайшие точки на ДНК к оптимизированным координатам
-            optimized_indices = self.find_nearest_dna_points(optimized_points)
+            optimized_indices = self.()
         else:  # hybrid
-            optimized_points = self.model.hybrid_optimization(current_points, self.polaris_pos)
-            optimized_indices = self.find_nearest_dna_points(optimized_points)
+             = self.model.hybrid_optimization(, self.polaris_pos)
+            optimized_indices = self.()
 
         # Удаляем старые критические точки и соединения
-        for point, _ in self.critical_points:
-            point.remove()
+        for , _ in self.:
+            .remove()
         for line in self.connections:
             line.remove()
         for label in self.energy_labels:
             label.remove()
 
-        self.critical_points = []
+        self. = []
         self.connections = []
         self.energy_labels = []
 
         # Создаем новые оптимизированные точки
         for idx in optimized_indices:
-            (new_point,) = self.ax.plot(
+            (,) = self.ax.plot(
                 [self.x1[idx]],
                 [self.y1[idx]],
                 [self.z[idx]],
@@ -799,7 +799,7 @@ class QuantumStabilityVisualizer:
                 markeredgewidth=1.5,
                 markeredgecolor="black",
             )
-            self.critical_points.append((new_point, idx))
+            self..append((, idx))
 
             # Добавляем метку энергии
             label = self.ax.text(
@@ -823,24 +823,24 @@ class QuantumStabilityVisualizer:
 
         # Получаем стабильность после оптимизации
         optimized_coords = []
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             optimized_coords.append(np.array([self.x1[i], self.y1[i], self.z[i]]))
 
-        after_metrics = self.model.calculate_integral_stability(optimized_coords, self.polaris_pos)
+        after_metrics = self.model.(optimized_coords, self.polaris_pos)
         after_stability = after_metrics["total"]
 
         # Сохраняем результат оптимизации
         self.model.save_optimization_result(method, before_stability, after_stability)
 
-        printttt(
+        (
             f"Оптимизация завершена. Улучшение стабильности: "
             f"{(after_stability - before_stability)/before_stability*100:.2f}%"
         )
 
     def ml_optimization(self, current_indices):
         """Оптимизация с использованием ML модели"""
-        printttt("Выполнение ML оптимизации")
+        ("Выполнение ML оптимизации")
 
         # Подготовка данных для прогнозирования
         X_predict = []
@@ -851,46 +851,46 @@ class QuantumStabilityVisualizer:
         X_predict = np.array(X_predict)
 
         # Прогнозирование энергии для всех точек
-        energies, uncertainties = self.model.predict_with_uncertainty(X_predict)
+        energies,  = self.model.(X_predict)
 
         # Исключаем текущие критические точки
         mask = np.ones(len(energies), dtype=bool)
         mask[current_indices] = False
 
         # Выбираем точки с максимальной энергией и низкой неопределенностью
-        score = energies - 2 * uncertainties  # Штраф за высокую неопределенность
-        top_indices = np.argpartition(-score[mask], self.config.max_points_to_optimize)[
-            : self.config.max_points_to_optimize
+        score = energies - 2 *   # Штраф за высокую неопределенность
+        top_indices = np.argpartition(-score[mask], self.config.)[
+            : self.config.
         ]
         valid_indices = np.arange(len(energies))[mask][top_indices]
 
         return valid_indices
 
-    def find_nearest_dna_points(self, points):
+    def (self, ):
         """Находит ближайшие точки на ДНК к заданным координатам"""
-        dna_points = np.column_stack((self.x1, self.y1, self.z))
-        distances = cdist(points, dna_points)
+         = np.column_stack((self.x1, self.y1, self.z))
+        distances = cdist(, )
         nearest_indices = np.argmin(distances, axis=1)
         return nearest_indices
 
     def reset_system(self, event):
         """Сброс системы к начальному состоянию"""
         # Удаляем старые критические точки и соединения
-        for point, _ in self.critical_points:
-            point.remove()
+        for , _ in self.:
+            .remove()
         for line in self.connections:
             line.remove()
         for label in self.energy_labels:
             label.remove()
 
-        self.critical_points = []
+        self. = []
         self.connections = []
         self.energy_labels = []
 
         # Создаем начальные критические точки
         for idx in self.critical_indices:
             i = min(idx * self.config.DNA_RESOLUTION // 2, len(self.x1) - 1)
-            (point,) = self.ax.plot(
+            (,) = self.ax.plot(
                 [self.x1[i]],
                 [self.y1[i]],
                 [self.z[i]],
@@ -900,14 +900,14 @@ class QuantumStabilityVisualizer:
                 markeredgewidth=1.5,
                 markeredgecolor="black",
             )
-            self.critical_points.append((point, i))
+            self..append((, i))
 
             # Добавляем метку энергии
             label = self.ax.text(self.x1[i], self.y1[i], self.z[i] + 0.3, f"E: {0:.2f}", color="red", fontsize=8)
             self.energy_labels.append(label)
 
         # Создаем соединения
-        for point, idx in self.critical_points:
+        for , idx in self.:
             i = idx
             (line,) = self.ax.plot(
                 [self.x1[i], self.polaris_pos[0]],
@@ -929,7 +929,7 @@ class QuantumStabilityVisualizer:
         # Обновляем систему
         self.update_system()
 
-        printttt("Система сброшена к начальному состоянию")
+        ("Система сброшена к начальному состоянию")
 
 
 # ===================== ОСНОВНАЯ ПРОГРАММА =====================

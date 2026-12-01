@@ -83,9 +83,9 @@ void GameCamera::SetIdentity()
     mViewMatrixDirty = true;
 }
 
-void GameCamera::FocusAt(const glm::vec3& point, const glm::vec3& upward)
+void GameCamera::FocusAt(const glm::vec3& , const glm::vec3& upward)
 {
-    mFrontDirection = glm::normalize(point - mPosition);
+    mFrontDirection = glm::normalize( - mPosition);
     mRightDirection = glm::normalize(glm::cross(upward, mFrontDirection));
     mUpDirection = glm::normalize(glm::cross(mFrontDirection, mRightDirection));
     mViewMatrixDirty = true;
@@ -117,10 +117,10 @@ void GameCamera::Translate(const glm::vec3& direction)
     mViewMatrixDirty = true;
 }
 
-bool GameCamera::CastRayFromScreenPoint(const glm::ivec2& screenCoordinate, cxx::ray3d_t& resultRay)
+bool GameCamera::(const glm::ivec2& screenCoordinate, cxx::ray3d_t& resultRay)
 {
     // wrap y
-    const int32_t mouseY = mViewportRect.h - screenCoordinate.y;
+    const  mouseY = mViewportRect.h - screenCoordinate.y;
     const glm::ivec4 viewport {
         mViewportRect.x,
         mViewportRect.y,

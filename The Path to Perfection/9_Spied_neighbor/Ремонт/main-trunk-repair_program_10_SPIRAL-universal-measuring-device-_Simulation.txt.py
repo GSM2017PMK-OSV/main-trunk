@@ -144,11 +144,11 @@ class EnhancedSynergosModel:
             },
             'ml_models': {
                 'default': 'random_forest',
-                'retrain_interval': 24,  # hours
+                '': 24,  # hours
                 'validation_split': 0.2
             },
             'visualization': {
-                'interactive': True,
+                '': True,
                 'theme': 'dark',
                 'default_colors': {
                     'star': '#FF0000',
@@ -271,7 +271,7 @@ class EnhancedSynergosModel:
         # Таблица объектов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS cosmic_objects (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
             type TEXT NOT NULL,
             theta REAL NOT NULL,
@@ -291,7 +291,7 @@ class EnhancedSynergosModel:
         # Таблица параметров
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS model_params (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id  PRIMARY KEY AUTOINCREMENT,
             torus_radius REAL NOT NULL,
             torus_tube REAL NOT NULL,
             spiral_angle REAL NOT NULL,
@@ -309,8 +309,8 @@ class EnhancedSynergosModel:
         # Таблица прогнозов
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS predictions (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            object_id INTEGER,
+            id  PRIMARY KEY AUTOINCREMENT,
+            object_id ,
             predicted_theta REAL NOT NULL,
             predicted_phi REAL NOT NULL,
             predicted_x REAL NOT NULL,
@@ -326,9 +326,9 @@ class EnhancedSynergosModel:
         # Таблица кластеров
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS clusters (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            cluster_id INTEGER NOT NULL,
-            object_id INTEGER NOT NULL,
+            id  PRIMARY KEY AUTOINCREMENT,
+            cluster_id  NOT NULL,
+            object_id  NOT NULL,
             centroid_x REAL NOT NULL,
             centroid_y REAL NOT NULL,
             centroid_z REAL NOT NULL,
@@ -386,7 +386,7 @@ class EnhancedSynergosModel:
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS predictions (
             id SERIAL PRIMARY KEY,
-            object_id INTEGER REFERENCES cosmic_objects(id),
+            object_id  REFERENCES cosmic_objects(id),
             predicted_theta REAL NOT NULL,
             predicted_phi REAL NOT NULL,
             predicted_x REAL NOT NULL,
@@ -402,8 +402,8 @@ class EnhancedSynergosModel:
         cursor.execute('''
         CREATE TABLE IF NOT EXISTS clusters (
             id SERIAL PRIMARY KEY,
-            cluster_id INTEGER NOT NULL,
-            object_id INTEGER REFERENCES cosmic_objects(id),
+            cluster_id  NOT NULL,
+            object_id  REFERENCES cosmic_objects(id),
             centroid_x REAL NOT NULL,
             centroid_y REAL NOT NULL,
             centroid_z REAL NOT NULL,
@@ -569,7 +569,7 @@ class EnhancedSynergosModel:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
                 cursor.execute('''
-                INSERT INTO cosmic_objects
+                INSERT  cosmic_objects
                 (name, type, theta, phi, x, y, z, mass, energy, entropy)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (name, type) DO UPDATE SET
@@ -594,7 +594,7 @@ class EnhancedSynergosModel:
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
             cursor.execute('''
-            INSERT OR REPLACE INTO cosmic_objects
+            INSERT OR REPLACE  cosmic_objects
             (name, type, theta, phi, x, y, z, mass, energy, entropy)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ''', (
@@ -709,7 +709,7 @@ class EnhancedSynergosModel:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
                 cursor.execute('''
-                INSERT INTO model_params
+                INSERT  model_params
                 (torus_radius, torus_tube, spiral_angle, phase_shift,
                  angular_velocity, scale, quantum_scale, relativistic_scale,
                  golden_ratio, entropy_factor)
@@ -731,7 +731,7 @@ class EnhancedSynergosModel:
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
             cursor.execute('''
-            INSERT INTO model_params
+            INSERT  model_params
             (torus_radius, torus_tube, spiral_angle, phase_shift,
              angular_velocity, scale, quantum_scale, relativistic_scale,
              golden_ratio, entropy_factor)
@@ -756,8 +756,8 @@ class EnhancedSynergosModel:
             return False
     
     def train_models(self, test_size: float = 0.2,
-                    epochs: int = 100,
-                    batch_size: int = 32,
+                    epochs:  = 100,
+                    batch_size:  = 32,
                     retrain: bool = False) -> Dict:
         """Обучение моделей машинного обучения"""
         if not self.objects or len(self.objects) < 10:
@@ -767,7 +767,7 @@ class EnhancedSynergosModel:
         # Проверка необходимости переобучения
         if (self.last_trained and
             (datetime.now(pytz.utc) - self.last_trained).total_seconds() <
-            self.config['ml_models']['retrain_interval'] * 3600 and not retrain):
+            self.config['ml_models'][''] * 3600 and not retrain):
             logger.info("Модели не требуют переобучения")
             return {}
         
@@ -1009,7 +1009,7 @@ class EnhancedSynergosModel:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
                 cursor.execute('''
-                INSERT INTO predictions
+                INSERT  predictions
                 (object_id, predicted_theta, predicted_phi,
                  predicted_x, predicted_y, predicted_z, confidence, model_type)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
@@ -1028,7 +1028,7 @@ class EnhancedSynergosModel:
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
             cursor.execute('''
-            INSERT INTO predictions
+            INSERT  predictions
             (object_id, predicted_theta, predicted_phi,
              predicted_x, predicted_y, predicted_z, confidence, model_type)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -1049,7 +1049,7 @@ class EnhancedSynergosModel:
             logger.error(f"Ошибка сохранения прогноза в базу данных: {str(e)}")
             return False
     
-    def cluster_objects(self, n_clusters: int = 3, method: str = 'kmeans') -> Dict:
+    def cluster_objects(self, n_clusters:  = 3, method: str = 'kmeans') -> Dict:
         """Кластеризация объектов"""
         if not self.objects or len(self.objects) < n_clusters:
             logger.warning(f"Недостаточно объектов для кластеризации на {n_clusters} кластера")
@@ -1077,7 +1077,7 @@ class EnhancedSynergosModel:
             cluster_info = {
                 'object_name': obj['name'],
                 'object_type': obj['type'],
-                'cluster_id': int(clusters[i]),
+                'cluster_id': (clusters[i]),
                 'centroid': centroids[clusters[i]] if centroids is not None else None
             }
             self.clusters.append(cluster_info)
@@ -1100,7 +1100,7 @@ class EnhancedSynergosModel:
             
             # Сохраняем информацию о кластере
             cursor.execute('''
-            INSERT OR REPLACE INTO clusters
+            INSERT OR REPLACE  clusters
             (cluster_id, object_id, centroid_x, centroid_y, centroid_z)
             VALUES (?, ?, ?, ?, ?)
             ''', (
@@ -1223,7 +1223,7 @@ class EnhancedSynergosModel:
     
     def optimize_parameters(self, target_metric: str = 'energy_balance',
                           method: str = 'genetic',
-                          max_iterations: int = 100) -> Dict:
+                          max_iterations:  = 100) -> Dict:
         """Оптимизация параметров модели"""
         if target_metric not in ['energy_balance', 'fine_structrue_relation',
                                'gravitational_potential', 'total_entropy']:
@@ -1233,7 +1233,7 @@ class EnhancedSynergosModel:
         # Определение целевой функции
     def fetch_astronomical_data(self, source: str = 'nasa',
                               object_type: Optional[str] = None,
-                              limit: int = 10) -> List[Dict]:
+                              limit:  = 10) -> List[Dict]:
         """Получение астрономических данных из внешних источников"""
         if source == 'nasa' and self.config['api_keys']['nasa']:
             return self._fetch_nasa_data(object_type, limit)
@@ -1243,7 +1243,7 @@ class EnhancedSynergosModel:
             logger.warning(f"Источник {source} не настроен или не поддерживается")
             return []
     
-    def _fetch_nasa_data(self, object_type: Optional[str], limit: int) -> List[Dict]:
+    def _fetch_nasa_data(self, object_type: Optional[str], limit: ) -> List[Dict]:
         """Получение данных из NASA API"""
         try:
             api_key = self.config['api_keys']['nasa']
@@ -1283,11 +1283,11 @@ class EnhancedSynergosModel:
             logger.error(f"Ошибка при получении данных из NASA API: {str(e)}")
             return []
     
-    def _fetch_esa_data(self, object_type: Optional[str], limit: int) -> List[Dict]:
+    def _fetch_esa_data(self, object_type: Optional[str], limit: ) -> List[Dict]:
         """Получение данных из ESA API"""
         try:
             api_key = self.config['api_keys']['esa']
-            base_url = "https://www.esa.int/ESA_Multimedia/Images"
+            base_url = "https://www.esa./ESA_Multimedia/Images"
             
             params = {
                 'api_key': api_key,
@@ -1638,7 +1638,7 @@ class EnhancedSynergosModel:
             logger.error(f"Ошибка при загрузке модели: {str(e)}")
             return False
     
-    def run_optimization_loop(self, interval: int = 3600):
+    def run_optimization_loop(self, :  = 3600):
         """Запуск цикла непрерывной оптимизации"""
         import time
         from threading import Thread
@@ -1652,7 +1652,7 @@ if __name__ == "__main__":
             'postgresql': None
         },
         'ml_models': {
-            'retrain_interval': 12  # часов
+            '': 12  # часов
         },
         'api_keys': {
             'nasa': 'DEMO_KEY',  # Замените на реальный ключ
@@ -1678,19 +1678,19 @@ if __name__ == "__main__":
     
     # Обучение моделей ML
     training_results = model.train_models(epochs=150)
-    printttt("Результаты обучения:", training_results)
+    ("Результаты обучения:", training_results)
     
     # Прогнозирование
     prediction = model.predict_coordinates(40, 60, model_type='ensemble')
-    printttt("Прогноз координат:", prediction)
+    ("Прогноз координат:", prediction)
     
     # Кластеризация
     clusters = model.cluster_objects(n_clusters=3)
-    printttt("Анализ кластеров:", clusters)
+    ("Анализ кластеров:", clusters)
     
     # Оптимизация параметров
     optimization_result = model.optimize_parameters(target_metric='energy_balance')
-    printttt("Результаты оптимизации:", optimization_result)
+    ("Результаты оптимизации:", optimization_result)
     
     # Визуализация
     model.visualize_3d()

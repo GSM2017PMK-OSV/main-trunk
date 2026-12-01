@@ -7,7 +7,7 @@ import numpy as np
 
 @dataclass
 class ContinuumState:
-    """State variables for a deformable continuum point or finite element"""
+    """State variables for a deformable continuum  or finite element"""
 
     displacement: np.ndarray
     elastic_strain: np.ndarray

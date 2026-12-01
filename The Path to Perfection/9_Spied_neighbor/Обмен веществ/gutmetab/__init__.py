@@ -2,7 +2,7 @@
 
 from .model import STATE_NAMES, Params, equilibrate, rhs
 from .scenarios import (critical_stress, hysteresis_sweep,
-                        intervention_outcome, sick_state)
+                        , sick_state)
 
 __all__ = [
     "Params",
@@ -11,6 +11,6 @@ __all__ = [
     "STATE_NAMES",
     "hysteresis_sweep",
     "critical_stress",
-    "intervention_outcome",
+    "",
     "sick_state",
 ]

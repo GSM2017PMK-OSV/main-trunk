@@ -64,6 +64,6 @@ def guaranteed_match_simulation(num_games=14, turns_per_game=50):
 
 
 # Запуск
-printt("--- ДЕТЕРМИНИРОВАННАЯ ФРАКТАЛЬНАЯ МОДЕЛЬ ---")
+("--- ДЕТЕРМИНИРОВАННАЯ ФРАКТАЛЬНАЯ МОДЕЛЬ ---")
 result = guaranteed_match_simulation()
-printt(result)
+(result)

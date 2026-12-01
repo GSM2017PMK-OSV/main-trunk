@@ -79,14 +79,14 @@ def color_score(
     raise ValueError("goal должен быть hide или contrast")
 
 
-def floss_score(strands: int, target_line: float) -> float:
+def floss_score(strands: , target_line: float) -> float:
     """Условная линейная шкала толщины для одного вида шестипрядного мулине"""
-    if isinstance(strands, bool) or not isinstance(strands, int) or not 1 <= strands <= 6:
+    if isinstance(strands, bool) or not isinstance(strands, ) or not 1 <= strands <= 6:
         raise ValueError("Число прядей должно быть целым от 1 до 6")
     return match_target((strands - 1) / 5, target_line)
 
 
-def choose_floss_strands(target_line: float) -> int:
+def choose_floss_strands(target_line: float) -> :
     return max(range(1, 7), key=lambda k: floss_score(k, target_line))
 
 

@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 #include <limits.h>
 #include <stdlib.h>
@@ -76,15 +76,15 @@ static DWORD getWindowExStyle(const _GLFWwindow* window)
 
 // Returns the image whose area most closely matches the desired one
 //
-static const GLFWimage* chooseImage(int count, const GLFWimage* images,
-                                    int width, int height)
+static const GLFWimage* chooseImage( count, const GLFWimage* images,
+                                     width,  height)
 {
-    int i, leastDiff = INT_MAX;
+     i, leastDiff = ;
     const GLFWimage* closest = NULL;
 
     for (i = 0;  i < count;  i++)
     {
-        const int currDiff = abs(images[i].width * images[i].height -
+        const  currDiff = abs(images[i].width * images[i].height -
                                  width * height);
         if (currDiff < leastDiff)
         {
@@ -99,9 +99,9 @@ static const GLFWimage* chooseImage(int count, const GLFWimage* images,
 // Creates an RGBA icon or cursor
 //
 static HICON createIcon(const GLFWimage* image,
-                        int xhot, int yhot, GLFWbool icon)
+                         xhot,  yhot, GLFWbool icon)
 {
-    int i;
+     i;
     HDC dc;
     HICON handle;
     HBITMAP color, mask;
@@ -189,9 +189,9 @@ static HICON createIcon(const GLFWimage* image,
 // Translate content area size to full window size according to styles and DPI
 //
 static void getFullWindowSize(DWORD style, DWORD exStyle,
-                              int contentWidth, int contentHeight,
-                              int* fullWidth, int* fullHeight,
-                              UINT dpi)
+                               contentWidth,  contentHeight,
+                              * fullWidth, * fullHeight,
+                               dpi)
 {
     RECT rect = { 0, 0, contentWidth, contentHeight };
 
@@ -206,10 +206,10 @@ static void getFullWindowSize(DWORD style, DWORD exStyle,
 
 // Enforce the content area aspect ratio based on which edge is being dragged
 //
-static void applyAspectRatio(_GLFWwindow* window, int edge, RECT* area)
+static void applyAspectRatio(_GLFWwindow* window,  edge, RECT* area)
 {
-    int xoff, yoff;
-    UINT dpi = USER_DEFAULT_SCREEN_DPI;
+     xoff, yoff;
+     dpi = USER_DEFAULT_SCREEN_DPI;
     const float ratio = (float) window->numer / (float) window->denom;
 
     if (_glfwIsWindows10AnniversaryUpdateOrGreaterWin32())
@@ -222,17 +222,17 @@ static void applyAspectRatio(_GLFWwindow* window, int edge, RECT* area)
         edge == WMSZ_RIGHT || edge == WMSZ_BOTTOMRIGHT)
     {
         area->bottom = area->top + yoff +
-            (int) ((area->right - area->left - xoff) / ratio);
+            () ((area->right - area->left - xoff) / ratio);
     }
     else if (edge == WMSZ_TOPLEFT || edge == WMSZ_TOPRIGHT)
     {
         area->top = area->bottom - yoff -
-            (int) ((area->right - area->left - xoff) / ratio);
+            () ((area->right - area->left - xoff) / ratio);
     }
     else if (edge == WMSZ_TOP || edge == WMSZ_BOTTOM)
     {
         area->right = area->left + xoff +
-            (int) ((area->bottom - area->top - yoff) * ratio);
+            () ((area->bottom - area->top - yoff) * ratio);
     }
 }
 
@@ -259,8 +259,8 @@ static void updateClipRect(_GLFWwindow* window)
     {
         RECT clipRect;
         GetClientRect(window->win32.handle, &clipRect);
-        ClientToScreen(window->win32.handle, (POINT*) &clipRect.left);
-        ClientToScreen(window->win32.handle, (POINT*) &clipRect.right);
+        ClientToScreen(window->win32.handle, (*) &clipRect.left);
+        ClientToScreen(window->win32.handle, (*) &clipRect.right);
         ClipCursor(&clipRect);
     }
     else
@@ -329,17 +329,17 @@ static void enableCursor(_GLFWwindow* window)
 static GLFWbool cursorInContentArea(_GLFWwindow* window)
 {
     RECT area;
-    POINT pos;
+     pos;
 
     if (!GetCursorPos(&pos))
         return GLFW_FALSE;
 
-    if (WindowFromPoint(pos) != window->win32.handle)
+    if ((pos) != window->win32.handle)
         return GLFW_FALSE;
 
     GetClientRect(window->win32.handle, &area);
-    ClientToScreen(window->win32.handle, (POINT*) &area.left);
-    ClientToScreen(window->win32.handle, (POINT*) &area.right);
+    ClientToScreen(window->win32.handle, (*) &area.left);
+    ClientToScreen(window->win32.handle, (*) &area.right);
 
     return PtInRect(&area, pos);
 }
@@ -364,8 +364,8 @@ static void updateWindowStyles(const _GLFWwindow* window)
     else
         AdjustWindowRectEx(&rect, style, FALSE, getWindowExStyle(window));
 
-    ClientToScreen(window->win32.handle, (POINT*) &rect.left);
-    ClientToScreen(window->win32.handle, (POINT*) &rect.right);
+    ClientToScreen(window->win32.handle, (*) &rect.left);
+    ClientToScreen(window->win32.handle, (*) &rect.right);
     SetWindowLongW(window->win32.handle, GWL_STYLE, style);
     SetWindowPos(window->win32.handle, HWND_TOP,
                  rect.left, rect.top,
@@ -392,12 +392,12 @@ static void updateFramebufferTransparency(const _GLFWwindow* window)
 
         if (SUCCEEDED(DwmEnableBlurBehindWindow(window->win32.handle, &bb)))
         {
-            // Decorated windows don't repaint the transparent background
+            // Decorated windows don't  the transparent background
             // leaving a trail behind animations
             // HACK: Making the window layered with a transparency color key
             //       seems to fix this.  Normally, when specifying
             //       a transparency color key to be used when composing the
-            //       layered window, all pixels painted by the window in this
+            //       layered window, all pixels  by the window in this
             //       color will be transparent.  That doesn't seem to be the
             //       case anymore, at least when used with blur behind window
             //       plus negative region.
@@ -426,9 +426,9 @@ static void updateFramebufferTransparency(const _GLFWwindow* window)
 
 // Retrieves and translates modifier keys
 //
-static int getKeyMods(void)
+static  getKeyMods(void)
 {
-    int mods = 0;
+     mods = 0;
 
     if (GetKeyState(VK_SHIFT) & 0x8000)
         mods |= GLFW_MOD_SHIFT;
@@ -448,9 +448,9 @@ static int getKeyMods(void)
 
 // Retrieves and translates modifier keys
 //
-static int getAsyncKeyMods(void)
+static  getAsyncKeyMods(void)
 {
-    int mods = 0;
+     mods = 0;
 
     if (GetAsyncKeyState(VK_SHIFT) & 0x8000)
         mods |= GLFW_MOD_SHIFT;
@@ -470,7 +470,7 @@ static int getAsyncKeyMods(void)
 
 // Translates a Windows key to the corresponding GLFW key
 //
-static int translateKey(WPARAM wParam, LPARAM lParam)
+static  translateKey(WPARAM wParam, LPARAM lParam)
 {
     // The Ctrl keys require special handling
     if (wParam == VK_CONTROL)
@@ -576,7 +576,7 @@ static void releaseMonitor(_GLFWwindow* window)
 
 // Window callback function (handles window messages)
 //
-static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
+static LRESULT CALLBACK windowProc(HWND hWnd,  uMsg,
                                    WPARAM wParam, LPARAM lParam)
 {
     _GLFWwindow* window = GetPropW(hWnd, L"GLFW");
@@ -604,13 +604,13 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
                 if (wParam == DBT_DEVICEARRIVAL)
                 {
                     DEV_BROADCAST_HDR* dbh = (DEV_BROADCAST_HDR*) lParam;
-                    if (dbh && dbh->dbch_devicetype == DBT_DEVTYP_DEVICEINTERFACE)
+                    if (dbh && dbh->dbch_devicetype == )
                         _glfwDetectJoystickConnectionWin32();
                 }
                 else if (wParam == DBT_DEVICEREMOVECOMPLETE)
                 {
                     DEV_BROADCAST_HDR* dbh = (DEV_BROADCAST_HDR*) lParam;
-                    if (dbh && dbh->dbch_devicetype == DBT_DEVTYP_DEVICEINTERFACE)
+                    if (dbh && dbh->dbch_devicetype == )
                         _glfwDetectJoystickDisconnectionWin32();
                 }
 
@@ -659,7 +659,7 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
         {
             _glfwInputWindowFocus(window, GLFW_TRUE);
 
-            // HACK: Do not disable cursor while the user is interacting with
+            // HACK: Do not disable cursor while the user is  with
             //       a caption button
             if (window->win32.frameAction)
                 break;
@@ -732,7 +732,7 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
                 return TRUE;
             }
 
-            _glfwInputChar(window, (unsigned int) wParam, getKeyMods(), plain);
+            _glfwInputChar(window, (unsigned ) wParam, getKeyMods(), plain);
             return 0;
         }
 
@@ -741,10 +741,10 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
         case WM_KEYUP:
         case WM_SYSKEYUP:
         {
-            const int key = translateKey(wParam, lParam);
-            const int scancode = (lParam >> 16) & 0x1ff;
-            const int action = ((lParam >> 31) & 1) ? GLFW_RELEASE : GLFW_PRESS;
-            const int mods = getKeyMods();
+            const  key = translateKey(wParam, lParam);
+            const  scancode = (lParam >> 16) & 0x1ff;
+            const  action = ((lParam >> 31) & 1) ? GLFW_RELEASE : GLFW_PRESS;
+            const  mods = getKeyMods();
 
             if (key == _GLFW_KEY_INVALID)
                 break;
@@ -759,7 +759,7 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
             }
             else if (wParam == VK_SNAPSHOT)
             {
-                // HACK: Key down is not reported for the Printttttttttttt Screen key
+                // HACK: Key down is not reported for the  Screen key
                 _glfwInputKey(window, key, scancode, GLFW_PRESS, mods);
                 _glfwInputKey(window, key, scancode, GLFW_RELEASE, mods);
             }
@@ -778,7 +778,7 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
         case WM_MBUTTONUP:
         case WM_XBUTTONUP:
         {
-            int i, button, action;
+             i, button, action;
 
             if (uMsg == WM_LBUTTONDOWN || uMsg == WM_LBUTTONUP)
                 button = GLFW_MOUSE_BUTTON_LEFT;
@@ -827,14 +827,14 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
 
         case WM_MOUSEMOVE:
         {
-            const int x = GET_X_LPARAM(lParam);
-            const int y = GET_Y_LPARAM(lParam);
+            const  x = GET_X_LPARAM(lParam);
+            const  y = GET_Y_LPARAM(lParam);
 
             // Disabled cursor motion input is provided by WM_INPUT
             if (window->cursorMode == GLFW_CURSOR_DISABLED)
             {
-                const int dx = x - window->win32.lastCursorPosX;
-                const int dy = y - window->win32.lastCursorPosY;
+                const  dx = x - window->win32.lastCursorPosX;
+                const  dy = y - window->win32.lastCursorPosY;
 
                 if (_glfw.win32.disabledCursorWindow != window)
                     break;
@@ -869,10 +869,10 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
 
         case WM_INPUT:
         {
-            UINT size = 0;
+             size = 0;
             HRAWINPUT ri = (HRAWINPUT) lParam;
             RAWINPUT* data = NULL;
-            int dx, dy;
+             dx, dy;
 
             if (_glfw.win32.disabledCursorWindow != window)
                 break;
@@ -880,7 +880,7 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
                 break;
 
             GetRawInputData(ri, RID_INPUT, NULL, &size, sizeof(RAWINPUTHEADER));
-            if (size > (UINT) _glfw.win32.rawInputSize)
+            if (size > () _glfw.win32.rawInputSize)
             {
                 free(_glfw.win32.rawInput);
                 _glfw.win32.rawInput = calloc(size, 1);
@@ -890,7 +890,7 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
             size = _glfw.win32.rawInputSize;
             if (GetRawInputData(ri, RID_INPUT,
                                 _glfw.win32.rawInput, &size,
-                                sizeof(RAWINPUTHEADER)) == (UINT) -1)
+                                sizeof(RAWINPUTHEADER)) == () -1)
             {
                 _glfwInputError(GLFW_PLATFORM_ERROR,
                                 "Win32: Failed to retrieve raw input data");
@@ -1017,14 +1017,14 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
                 break;
             }
 
-            applyAspectRatio(window, (int) wParam, (RECT*) lParam);
+            applyAspectRatio(window, () wParam, (RECT*) lParam);
             return TRUE;
         }
 
         case WM_GETMINMAXINFO:
         {
-            int xoff, yoff;
-            UINT dpi = USER_DEFAULT_SCREEN_DPI;
+             xoff, yoff;
+             dpi = USER_DEFAULT_SCREEN_DPI;
             MINMAXINFO* mmi = (MINMAXINFO*) lParam;
 
             if (window->monitor)
@@ -1039,8 +1039,8 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
             if (window->minwidth != GLFW_DONT_CARE &&
                 window->minheight != GLFW_DONT_CARE)
             {
-                mmi->ptMinTrackSize.x = window->minwidth + xoff;
-                mmi->ptMinTrackSize.y = window->minheight + yoff;
+                mmi->.x = window->minwidth + xoff;
+                mmi->.y = window->minheight + yoff;
             }
 
             if (window->maxwidth != GLFW_DONT_CARE &&
@@ -1069,7 +1069,7 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
             return 0;
         }
 
-        case WM_PAINT:
+        case :
         {
             _glfwInputWindowDamage(window);
             break;
@@ -1081,7 +1081,7 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
         }
 
         case WM_NCACTIVATE:
-        case WM_NCPAINT:
+        case :
         {
             // Prevent title bar from being drawn after restoring a minimized
             // undecorated window
@@ -1162,19 +1162,19 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
         case WM_DROPFILES:
         {
             HDROP drop = (HDROP) wParam;
-            POINT pt;
-            int i;
+             pt;
+             i;
 
-            const int count = DragQueryFileW(drop, 0xffffffff, NULL, 0);
+            const  count = DragQueryFileW(drop, 0xffffffff, NULL, 0);
             char** paths = calloc(count, sizeof(char*));
 
             // Move the mouse to the position of the drop
-            DragQueryPoint(drop, &pt);
+            (drop, &pt);
             _glfwInputCursorPos(window, pt.x, pt.y);
 
             for (i = 0;  i < count;  i++)
             {
-                const UINT length = DragQueryFileW(drop, i, NULL, 0);
+                const  length = DragQueryFileW(drop, i, NULL, 0);
                 WCHAR* buffer = calloc((size_t) length + 1, sizeof(WCHAR));
 
                 DragQueryFileW(drop, i, buffer, length + 1);
@@ -1199,11 +1199,11 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
 
 // Creates the GLFW window
 //
-static int createNativeWindow(_GLFWwindow* window,
+static  createNativeWindow(_GLFWwindow* window,
                               const _GLFWwndconfig* wndconfig,
                               const _GLFWfbconfig* fbconfig)
 {
-    int xpos, ypos, fullWidth, fullHeight;
+     xpos, ypos, fullWidth, fullHeight;
     WCHAR* wideTitle;
     DWORD style = getWindowStyle(window);
     DWORD exStyle = getWindowExStyle(window);
@@ -1283,12 +1283,12 @@ static int createNativeWindow(_GLFWwindow* window,
         {
             float xscale, yscale;
             _glfwPlatformGetWindowContentScale(window, &xscale, &yscale);
-            rect.right = (int) (rect.right * xscale);
-            rect.bottom = (int) (rect.bottom * yscale);
+            rect.right = () (rect.right * xscale);
+            rect.bottom = () (rect.bottom * yscale);
         }
 
-        ClientToScreen(window->win32.handle, (POINT*) &rect.left);
-        ClientToScreen(window->win32.handle, (POINT*) &rect.right);
+        ClientToScreen(window->win32.handle, (*) &rect.left);
+        ClientToScreen(window->win32.handle, (*) &rect.right);
 
         if (_glfwIsWindows10AnniversaryUpdateOrGreaterWin32())
         {
@@ -1317,7 +1317,7 @@ static int createNativeWindow(_GLFWwindow* window,
 
 
 //////////////////////////////////////////////////////////////////////////
-//////                       GLFW internal API                      //////
+//////                       GLFW  API                      //////
 //////////////////////////////////////////////////////////////////////////
 
 // Registers the GLFW window class
@@ -1368,7 +1368,7 @@ void _glfwUnregisterWindowClassWin32(void)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformCreateWindow(_GLFWwindow* window,
+ _glfwPlatformCreateWindow(_GLFWwindow* window,
                               const _GLFWwndconfig* wndconfig,
                               const _GLFWctxconfig* ctxconfig,
                               const _GLFWfbconfig* fbconfig)
@@ -1448,7 +1448,7 @@ void _glfwPlatformSetWindowTitle(_GLFWwindow* window, const char* title)
 }
 
 void _glfwPlatformSetWindowIcon(_GLFWwindow* window,
-                                int count, const GLFWimage* images)
+                                 count, const GLFWimage* images)
 {
     HICON bigIcon = NULL, smallIcon = NULL;
 
@@ -1486,9 +1486,9 @@ void _glfwPlatformSetWindowIcon(_GLFWwindow* window,
     }
 }
 
-void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos)
+void _glfwPlatformGetWindowPos(_GLFWwindow* window, * xpos, * ypos)
 {
-    POINT pos = { 0, 0 };
+     pos = { 0, 0 };
     ClientToScreen(window->win32.handle, &pos);
 
     if (xpos)
@@ -1497,7 +1497,7 @@ void _glfwPlatformGetWindowPos(_GLFWwindow* window, int* xpos, int* ypos)
         *ypos = pos.y;
 }
 
-void _glfwPlatformSetWindowPos(_GLFWwindow* window, int xpos, int ypos)
+void _glfwPlatformSetWindowPos(_GLFWwindow* window,  xpos,  ypos)
 {
     RECT rect = { xpos, ypos, xpos, ypos };
 
@@ -1517,7 +1517,7 @@ void _glfwPlatformSetWindowPos(_GLFWwindow* window, int xpos, int ypos)
                  SWP_NOACTIVATE | SWP_NOZORDER | SWP_NOSIZE);
 }
 
-void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
+void _glfwPlatformGetWindowSize(_GLFWwindow* window, * width, * height)
 {
     RECT area;
     GetClientRect(window->win32.handle, &area);
@@ -1528,7 +1528,7 @@ void _glfwPlatformGetWindowSize(_GLFWwindow* window, int* width, int* height)
         *height = area.bottom;
 }
 
-void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
+void _glfwPlatformSetWindowSize(_GLFWwindow* window,  width,  height)
 {
     if (window->monitor)
     {
@@ -1561,8 +1561,8 @@ void _glfwPlatformSetWindowSize(_GLFWwindow* window, int width, int height)
 }
 
 void _glfwPlatformSetWindowSizeLimits(_GLFWwindow* window,
-                                      int minwidth, int minheight,
-                                      int maxwidth, int maxheight)
+                                       minwidth,  minheight,
+                                       maxwidth,  maxheight)
 {
     RECT area;
 
@@ -1579,7 +1579,7 @@ void _glfwPlatformSetWindowSizeLimits(_GLFWwindow* window,
                area.bottom - area.top, TRUE);
 }
 
-void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window, int numer, int denom)
+void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window,  numer,  denom)
 {
     RECT area;
 
@@ -1594,17 +1594,17 @@ void _glfwPlatformSetWindowAspectRatio(_GLFWwindow* window, int numer, int denom
                area.bottom - area.top, TRUE);
 }
 
-void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, int* width, int* height)
+void _glfwPlatformGetFramebufferSize(_GLFWwindow* window, * width, * height)
 {
     _glfwPlatformGetWindowSize(window, width, height);
 }
 
 void _glfwPlatformGetWindowFrameSize(_GLFWwindow* window,
-                                     int* left, int* top,
-                                     int* right, int* bottom)
+                                     * left, * top,
+                                     * right, * bottom)
 {
     RECT rect;
-    int width, height;
+     width, height;
 
     _glfwPlatformGetWindowSize(window, &width, &height);
     SetRect(&rect, 0, 0, width, height);
@@ -1678,9 +1678,9 @@ void _glfwPlatformFocusWindow(_GLFWwindow* window)
 
 void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
                                    _GLFWmonitor* monitor,
-                                   int xpos, int ypos,
-                                   int width, int height,
-                                   int refreshRate)
+                                    xpos,  ypos,
+                                    width,  height,
+                                    refreshRate)
 {
     if (window->monitor == monitor)
     {
@@ -1725,7 +1725,7 @@ void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
     if (monitor)
     {
         MONITORINFO mi = { sizeof(mi) };
-        UINT flags = SWP_SHOWWINDOW | SWP_NOACTIVATE | SWP_NOCOPYBITS;
+         flags = SWP_SHOWWINDOW | SWP_NOACTIVATE | SWP_NOCOPYBITS;
 
         if (window->decorated)
         {
@@ -1751,7 +1751,7 @@ void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
         HWND after;
         RECT rect = { xpos, ypos, xpos + width, ypos + height };
         DWORD style = GetWindowLongW(window->win32.handle, GWL_STYLE);
-        UINT flags = SWP_NOACTIVATE | SWP_NOCOPYBITS;
+         flags = SWP_NOACTIVATE | SWP_NOCOPYBITS;
 
         if (window->decorated)
         {
@@ -1786,32 +1786,32 @@ void _glfwPlatformSetWindowMonitor(_GLFWwindow* window,
     }
 }
 
-int _glfwPlatformWindowFocused(_GLFWwindow* window)
+ _glfwPlatformWindowFocused(_GLFWwindow* window)
 {
     return window->win32.handle == GetActiveWindow();
 }
 
-int _glfwPlatformWindowIconified(_GLFWwindow* window)
+ _glfwPlatformWindowIconified(_GLFWwindow* window)
 {
     return IsIconic(window->win32.handle);
 }
 
-int _glfwPlatformWindowVisible(_GLFWwindow* window)
+ _glfwPlatformWindowVisible(_GLFWwindow* window)
 {
     return IsWindowVisible(window->win32.handle);
 }
 
-int _glfwPlatformWindowMaximized(_GLFWwindow* window)
+ _glfwPlatformWindowMaximized(_GLFWwindow* window)
 {
     return IsZoomed(window->win32.handle);
 }
 
-int _glfwPlatformWindowHovered(_GLFWwindow* window)
+ _glfwPlatformWindowHovered(_GLFWwindow* window)
 {
     return cursorInContentArea(window);
 }
 
-int _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
+ _glfwPlatformFramebufferTransparent(_GLFWwindow* window)
 {
     BOOL enabled;
 
@@ -1933,14 +1933,14 @@ void _glfwPlatformPollEvents(void)
 
             if (!lshift && window->keys[GLFW_KEY_LEFT_SHIFT] == GLFW_PRESS)
             {
-                const int mods = getAsyncKeyMods();
-                const int scancode = _glfw.win32.scancodes[GLFW_KEY_LEFT_SHIFT];
+                const  mods = getAsyncKeyMods();
+                const  scancode = _glfw.win32.scancodes[GLFW_KEY_LEFT_SHIFT];
                 _glfwInputKey(window, GLFW_KEY_LEFT_SHIFT, scancode, GLFW_RELEASE, mods);
             }
             else if (!rshift && window->keys[GLFW_KEY_RIGHT_SHIFT] == GLFW_PRESS)
             {
-                const int mods = getAsyncKeyMods();
-                const int scancode = _glfw.win32.scancodes[GLFW_KEY_RIGHT_SHIFT];
+                const  mods = getAsyncKeyMods();
+                const  scancode = _glfw.win32.scancodes[GLFW_KEY_RIGHT_SHIFT];
                 _glfwInputKey(window, GLFW_KEY_RIGHT_SHIFT, scancode, GLFW_RELEASE, mods);
             }
         }
@@ -1949,7 +1949,7 @@ void _glfwPlatformPollEvents(void)
     window = _glfw.win32.disabledCursorWindow;
     if (window)
     {
-        int width, height;
+         width, height;
         _glfwPlatformGetWindowSize(window, &width, &height);
 
         // NOTE: Re-center the cursor only if it has moved since the last call,
@@ -1983,7 +1983,7 @@ void _glfwPlatformPostEmptyEvent(void)
 
 void _glfwPlatformGetCursorPos(_GLFWwindow* window, double* xpos, double* ypos)
 {
-    POINT pos;
+     pos;
 
     if (GetCursorPos(&pos))
     {
@@ -1998,7 +1998,7 @@ void _glfwPlatformGetCursorPos(_GLFWwindow* window, double* xpos, double* ypos)
 
 void _glfwPlatformSetCursorPos(_GLFWwindow* window, double xpos, double ypos)
 {
-    POINT pos = { (int) xpos, (int) ypos };
+     pos = { () xpos, () ypos };
 
     // Store the new position so it can be recognized later
     window->win32.lastCursorPosX = pos.x;
@@ -2008,7 +2008,7 @@ void _glfwPlatformSetCursorPos(_GLFWwindow* window, double xpos, double ypos)
     SetCursorPos(pos.x, pos.y);
 }
 
-void _glfwPlatformSetCursorMode(_GLFWwindow* window, int mode)
+void _glfwPlatformSetCursorMode(_GLFWwindow* window,  mode)
 {
     if (mode == GLFW_CURSOR_DISABLED)
     {
@@ -2021,19 +2021,19 @@ void _glfwPlatformSetCursorMode(_GLFWwindow* window, int mode)
         updateCursorImage(window);
 }
 
-const char* _glfwPlatformGetScancodeName(int scancode)
+const char* _glfwPlatformGetScancodeName( scancode)
 {
     return _glfw.win32.keynames[_glfw.win32.keycodes[scancode]];
 }
 
-int _glfwPlatformGetKeyScancode(int key)
+ _glfwPlatformGetKeyScancode( key)
 {
     return _glfw.win32.scancodes[key];
 }
 
-int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
+ _glfwPlatformCreateCursor(_GLFWcursor* cursor,
                               const GLFWimage* image,
-                              int xhot, int yhot)
+                               xhot,  yhot)
 {
     cursor->win32.handle = (HCURSOR) createIcon(image, xhot, yhot, GLFW_FALSE);
     if (!cursor->win32.handle)
@@ -2042,9 +2042,9 @@ int _glfwPlatformCreateCursor(_GLFWcursor* cursor,
     return GLFW_TRUE;
 }
 
-int _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor, int shape)
+ _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor,  shape)
 {
-    int id = 0;
+     id = 0;
 
     if (shape == GLFW_ARROW_CURSOR)
         id = OCR_NORMAL;
@@ -2062,7 +2062,7 @@ int _glfwPlatformCreateStandardCursor(_GLFWcursor* cursor, int shape)
         return GLFW_FALSE;
 
     cursor->win32.handle = LoadImageW(NULL,
-                                      MAKEINTRESOURCEW(id), IMAGE_CURSOR, 0, 0,
+                                      (id), IMAGE_CURSOR, 0, 0,
                                       LR_DEFAULTSIZE | LR_SHARED);
     if (!cursor->win32.handle)
     {
@@ -2088,7 +2088,7 @@ void _glfwPlatformSetCursor(_GLFWwindow* window, _GLFWcursor* cursor)
 
 void _glfwPlatformSetClipboardString(const char* string)
 {
-    int characterCount;
+     characterCount;
     HANDLE object;
     WCHAR* buffer;
 
@@ -2177,9 +2177,9 @@ void _glfwPlatformGetRequiredInstanceExtensions(char** extensions)
     extensions[1] = "VK_KHR_win32_surface";
 }
 
-int _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
+ _glfwPlatformGetPhysicalDevicePresentationSupport(VkInstance instance,
                                                       VkPhysicalDevice device,
-                                                      uint32_t queuefamily)
+                                                       queuefamily)
 {
     PFN_vkGetPhysicalDeviceWin32PresentationSupportKHR
         vkGetPhysicalDeviceWin32PresentationSupportKHR =

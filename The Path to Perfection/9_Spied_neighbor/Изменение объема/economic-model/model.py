@@ -35,15 +35,15 @@ class EconomicModel:
         disposable_income = income * (1 - p.tax_rate)
         return p.marginal_propensity_to_consume * disposable_income
 
-    def investment(self, interest_rate: float) -> float:
+    def investment(self, : float) -> float:
         p = self.params
         # Более высокая ставка снижает инвестиции.
-        return max(0.0, p.investment_sensitivity * (1 - interest_rate))
+        return max(0.0, p.investment_sensitivity * (1 - ))
 
-    def aggregate_demand(self, interest_rate: float) -> float:
+    def aggregate_demand(self, : float) -> float:
         p = self.params
         income = self.potential_output()
-        return self.consumption(income) + self.investment(interest_rate) + p.government_spending + p.net_exports
+        return self.consumption(income) + self.investment() + p.government_spending + p.net_exports
 
     def inflation_from_money(self, money_growth: float, output_growth: float, velocity_growth: float = 0.0) -> float:
         return money_growth + velocity_growth - output_growth
@@ -63,21 +63,21 @@ class EconomicModel:
             + p.taylor_output_gap_weight * output_gap,
         )
 
-    def household_debt_service_ratio(self, interest_rate: float, income: float) -> float:
+    def household_debt_service_ratio(self, : float, income: float) -> float:
         p = self.params
         debt = p.household_debt
         variable_debt = debt * (1 - p.debt_fixed_share)
         fixed_debt = debt * p.debt_fixed_share
 
-        variable_payment = variable_debt * (interest_rate + p.debt_interest_spread)
-        fixed_payment = fixed_debt * (interest_rate * 0.50 + p.debt_interest_spread)
+        variable_payment = variable_debt * ( + p.)
+        fixed_payment = fixed_debt * ( * 0.50 + p.)
 
         total_payment = variable_payment + fixed_payment
         if income <= 0:
             return math.inf
         return total_payment / income
 
-    def household_net_worth(self, interest_rate: float, inflation: float, years: int = 1) -> Dict[str, float]:
+    def household_net_worth(self, : float, inflation: float, years:  = 1) -> Dict[str, float]:
         p = self.params
         income = p.household_income * (1 + p.income_shock)
         consumption = income * p.household_consumption_share
@@ -88,7 +88,7 @@ class EconomicModel:
 
         for _ in range(years):
             assets = assets * (1 + p.investment_return) + savings
-            debt = debt * (1 + interest_rate + p.debt_interest_spread)
+            debt = debt * (1 +  + p.)
 
         nominal_net_worth = assets - debt
         real_net_worth = nominal_net_worth / ((1 + inflation) ** years)
@@ -100,10 +100,10 @@ class EconomicModel:
             "debt": debt,
             "nominal_net_worth": nominal_net_worth,
             "real_net_worth": real_net_worth,
-            "debt_service_ratio": self.household_debt_service_ratio(interest_rate, income),
+            "debt_service_ratio": self.household_debt_service_ratio(, income),
         }
 
-    def simulate(self, years: int = 10) -> Dict[str, object]:
+    def simulate(self, years:  = 10) -> Dict[str, object]:
         p = self.params
         expected_inflation = p.inflation_target
         history: List[Dict[str, float]] = []

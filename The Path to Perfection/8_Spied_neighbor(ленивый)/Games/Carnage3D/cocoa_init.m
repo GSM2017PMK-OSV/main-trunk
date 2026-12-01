@@ -24,7 +24,7 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 #include <sys/param.h> // For MAXPATHLEN
 
 // Needed for _NSGetProgname
@@ -54,7 +54,7 @@ static void changeToResourcesDirectory(void)
 
     if (!CFURLGetFileSystemRepresentation(resourcesURL,
                                           true,
-                                          (UInt8*) resourcesPath,
+                                          (*) resourcesPath,
                                           MAXPATHLEN))
     {
         CFRelease(resourcesURL);
@@ -175,7 +175,7 @@ static void createMenuBar(void)
 //
 static void createKeyTables(void)
 {
-    int scancode;
+     scancode;
 
     memset(_glfw.ns.keycodes, -1, sizeof(_glfw.ns.keycodes));
     memset(_glfw.ns.scancodes, -1, sizeof(_glfw.ns.scancodes));
@@ -350,16 +350,16 @@ static GLFWbool initializeTIS(void)
     }
 
     CFStringRef* kPropertyUnicodeKeyLayoutData =
-        CFBundleGetDataPointerForName(_glfw.ns.tis.bundle,
+        (_glfw.ns.tis.bundle,
                                       CFSTR("kTISPropertyUnicodeKeyLayoutData"));
     _glfw.ns.tis.CopyCurrentKeyboardLayoutInputSource =
-        CFBundleGetFunctionPointerForName(_glfw.ns.tis.bundle,
+        (_glfw.ns.tis.bundle,
                                           CFSTR("TISCopyCurrentKeyboardLayoutInputSource"));
     _glfw.ns.tis.GetInputSourceProperty =
-        CFBundleGetFunctionPointerForName(_glfw.ns.tis.bundle,
+        (_glfw.ns.tis.bundle,
                                           CFSTR("TISGetInputSourceProperty"));
     _glfw.ns.tis.GetKbdType =
-        CFBundleGetFunctionPointerForName(_glfw.ns.tis.bundle,
+        (_glfw.ns.tis.bundle,
                                           CFSTR("LMGetKbdType"));
 
     if (!kPropertyUnicodeKeyLayoutData ||
@@ -378,7 +378,7 @@ static GLFWbool initializeTIS(void)
     return updateUnicodeDataNS();
 }
 
-@interface GLFWHelper : NSObject
+@ GLFWHelper : NSObject
 @end
 
 @implementation GLFWHelper
@@ -394,7 +394,7 @@ static GLFWbool initializeTIS(void)
 
 @end // GLFWHelper
 
-@interface GLFWApplicationDelegate : NSObject <NSApplicationDelegate>
+@ GLFWApplicationDelegate : NSObject <NSApplicationDelegate>
 @end
 
 @implementation GLFWApplicationDelegate
@@ -424,7 +424,7 @@ static GLFWbool initializeTIS(void)
 
 - (void)applicationWillFinishLaunching:(NSNotification *)notification
 {
-    if (_glfw.hints.init.ns.menubar)
+    if (_glfw..init.ns.menubar)
     {
         // In case we are unbundled, make us a proper UI application
         [NSApp setActivationPolicy:NSApplicationActivationPolicyRegular];
@@ -453,7 +453,7 @@ static GLFWbool initializeTIS(void)
 
 - (void)applicationDidHide:(NSNotification *)notification
 {
-    int i;
+     i;
 
     for (i = 0;  i < _glfw.monitorCount;  i++)
         _glfwRestoreVideoModeNS(_glfw.monitors[i]);
@@ -466,7 +466,7 @@ static GLFWbool initializeTIS(void)
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformInit(void)
+ _glfwPlatformInit(void)
 {
     @autoreleasepool {
 
@@ -503,7 +503,7 @@ int _glfwPlatformInit(void)
         [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskKeyUp
                                               handler:block];
 
-    if (_glfw.hints.init.ns.chdir)
+    if (_glfw..init.ns.chdir)
         changeToResourcesDirectory();
 
     // Press and Hold prevents some keys from emitting repeated characters
@@ -522,7 +522,7 @@ int _glfwPlatformInit(void)
     if (!_glfw.ns.eventSource)
         return GLFW_FALSE;
 
-    CGEventSourceSetLocalEventsSuppressionInterval(_glfw.ns.eventSource, 0.0);
+    (_glfw.ns.eventSource, 0.0);
 
     if (!initializeTIS())
         return GLFW_FALSE;

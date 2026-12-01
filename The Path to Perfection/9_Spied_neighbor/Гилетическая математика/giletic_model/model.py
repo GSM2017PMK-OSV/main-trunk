@@ -17,7 +17,7 @@ from typing import Iterable
 class Character:
     """Характер гилета: форма его пути"""
 
-    turns: int = 0
+    turns:  = 0
     energy: float = 0.0
     stability: float = 0.0
     rhythm: float = 0.0
@@ -38,13 +38,13 @@ class Gilet:
     """Гилетическое число: значение, история, связи и характер"""
 
     value: float
-    history: list[int] = field(default_factory=list)
+    history: list[] = field(default_factory=list)
     relations: dict[str, float] = field(default_factory=dict)
     character: Character = field(default_factory=Character)
     label: str = ""
 
     @classmethod
-    def from_path(cls, path: Iterable[int], label: str = "") -> "Gilet":
+    def from_path(cls, path: Iterable[], label: str = "") -> "Gilet":
         """Создаёт гилет из последовательности выборов +1 и -1"""
         path = list(path)
         if not path:
@@ -82,7 +82,7 @@ class Gilet:
             label=label or ""join("L" if x == -1 else "R" for x in path),
         )
 
-    def step(self, choice: int) -> "Gilet":
+    def step(self, choice: ) -> "Gilet":
         """Делает один шаг и возвращает нового потомка"""
         if choice not in (-1, 1):
             raise ValueError("Шаг должен быть +1 или -1")
@@ -121,8 +121,8 @@ class Gilet:
 class Continuum:
     """Континуум как дерево возможных путей"""
 
-    depth: int = 4
-    nodes: dict[tuple[int, ...], float] = field(default_factory=dict)
+    depth:  = 4
+    nodes: dict[tuple[, ...], float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if self.depth < 1:
@@ -133,7 +133,7 @@ class Continuum:
         for path in product((-1, 1), repeat=self.depth):
             self.nodes[path] = float(sum(path))
 
-    def paths(self) -> list[tuple[int, ...]]:
+    def paths(self) -> list[tuple[, ...]]:
         return list(self.nodes.keys())
 
     def values(self) -> list[float]:

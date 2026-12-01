@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-int main(int argc, char *argv[])
+ main( argc, char *argv[])
 {
 #if OS_NAME == OS_WINDOWS
     _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
@@ -8,7 +8,7 @@ int main(int argc, char *argv[])
 
     SysStartupParameters sysStartupParams;
 
-    for (int iarg = 1; iarg < argc; )
+    for ( iarg = 1; iarg < argc; )
     {
         if (cxx_stricmp(argv[iarg], "-mapname") == 0 && (argc > iarg + 1))
         {

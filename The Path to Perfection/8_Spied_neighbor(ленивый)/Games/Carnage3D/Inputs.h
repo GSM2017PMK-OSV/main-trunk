@@ -155,7 +155,7 @@ struct KeyInputEvent: public BaseInputEvent
 {
 public:
     KeyInputEvent() = default;
-    KeyInputEvent(eKeycode argKeycode, int argScancode, int argMods, bool argIsPressed)
+    KeyInputEvent(eKeycode argKeycode,  argScancode,  argMods, bool argIsPressed)
         : mKeycode(argKeycode)
         , mScancode(argScancode)
         , mMods(argMods)
@@ -163,14 +163,14 @@ public:
     {
     }
     // test whether modifier keys are pressed
-    bool HasMods(int bits) const
+    bool HasMods( bits) const
     {
         return (mMods & bits) == bits;
     }
 public:
     eKeycode mKeycode;
-    int mScancode;
-    int mMods;
+     mScancode;
+     mMods;
     bool mPressed;
 };
 
@@ -178,18 +178,18 @@ struct KeyCharEvent: public BaseInputEvent
 {
 public:
     KeyCharEvent() = default;
-    KeyCharEvent(unsigned int unicodeChar): mUnicodeChar(unicodeChar)
+    KeyCharEvent(unsigned  unicodeChar): mUnicodeChar(unicodeChar)
     {
     }
 public:
-    unsigned int mUnicodeChar;
+    unsigned  mUnicodeChar;
 };
 
 struct MouseButtonInputEvent: public BaseInputEvent
 {
 public:
     MouseButtonInputEvent() = default;
-    MouseButtonInputEvent(eMButton argButton, int argMods, bool argIsPressed)
+    MouseButtonInputEvent(eMButton argButton,  argMods, bool argIsPressed)
         : mButton(argButton)
         , mMods(argMods)
         , mPressed(argIsPressed)
@@ -197,7 +197,7 @@ public:
     }
 public:
     eMButton mButton;
-    int mMods;
+     mMods;
     bool mPressed;
 };
 
@@ -205,7 +205,7 @@ struct MouseMovedInputEvent: public BaseInputEvent
 {
 public:
     MouseMovedInputEvent() = default;
-    MouseMovedInputEvent(int argPositionX, int argPositionY)
+    MouseMovedInputEvent( argPositionX,  argPositionY)
         : mCursorPositionX(argPositionX)
         , mCursorPositionY(argPositionY)
         , mDeltaX()
@@ -213,38 +213,38 @@ public:
     {
     }
 public:
-    int mCursorPositionX;
-    int mCursorPositionY;
-    int mDeltaX;
-    int mDeltaY;
+     mCursorPositionX;
+     mCursorPositionY;
+     mDeltaX;
+     mDeltaY;
 };
 
 struct MouseScrollInputEvent: public BaseInputEvent
 {
 public:
     MouseScrollInputEvent() = default;
-    MouseScrollInputEvent(int argScrollX, int argScrollY)
+    MouseScrollInputEvent( argScrollX,  argScrollY)
         : mScrollX(argScrollX)
         , mScrollY(argScrollY)
     {
     }
 public:
-    int mScrollX;
-    int mScrollY;
+     mScrollX;
+     mScrollY;
 };
 
 struct GamepadInputEvent: public BaseInputEvent
 {
 public:
     GamepadInputEvent() = default;
-    GamepadInputEvent(int gamepad, eGamepadButton button, bool pressed)
+    GamepadInputEvent( gamepad, eGamepadButton button, bool pressed)
         : mButton(button)
         , mGamepad(gamepad)
         , mPressed(pressed)
     {
     }
 public:
-    int mGamepad;
+     mGamepad;
     eGamepadButton mButton;
     bool mPressed;
 };
@@ -259,8 +259,8 @@ public:
     bool mMouseButtons[eMButton_COUNT];
     bool mKeyboardKeys[eKeycode_COUNT];
 
-    int mCursorPositionX;
-    int mCursorPositionY;
+     mCursorPositionX;
+     mCursorPositionY;
 
     GamepadState mGamepadsState[MAX_GAMEPADS];
 
@@ -282,7 +282,7 @@ public:
     // Set current mouse position
     // @param positionx: position x
     // @param positiony: position y
-    void SetMousePosition(int positionx, int positiony)
+    void SetMousePosition( positionx,  positiony)
     {
         mCursorPositionX = positionx;
         mCursorPositionY = positiony;
@@ -321,7 +321,7 @@ public:
         return mMouseButtons[button];
     }
 
-    void SetGamepadPresent(int gamepad, bool isPresent);
+    void SetGamepadPresent( gamepad, bool isPresent);
 };
 
 extern Inputs gInputs;

@@ -24,14 +24,14 @@
 //
 //========================================================================
 
-#include "internal.h"
+#include ".h"
 
 
 //////////////////////////////////////////////////////////////////////////
 //////                       GLFW platform API                      //////
 //////////////////////////////////////////////////////////////////////////
 
-int _glfwPlatformPollJoystick(_GLFWjoystick* js, int mode)
+ _glfwPlatformPollJoystick(_GLFWjoystick* js,  mode)
 {
     return GLFW_FALSE;
 }

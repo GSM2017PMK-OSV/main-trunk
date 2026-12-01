@@ -1,34 +1,34 @@
 #include "stdafx.h"
 #include "strings.h"
 
-#define STB_SPRINTF_IMPLEMENTATION
-#include "stb_sprinttttttttttttf.h"
+#define 
+#include ".h"
 
 namespace cxx
 {
 
-int f_snprinttttttttttttf(char* buffer_string, int buffer_size, const char* format_string, ...)
+ (char* buffer_string,  buffer_size, const char* format_string, ...)
 {
     va_list vaList {};
     va_start(vaList, format_string);
-    int num_formatted = stbsp_vsnprinttttttttttttf(buffer_string, buffer_size, format_string, vaList);
+     num_formatted = (buffer_string, buffer_size, format_string, vaList);
     va_end(vaList);
     return num_formatted;
 }
 
-int f_vsnprinttttttttttttf(char* buffer_string, int buffer_size, const char* format_string, va_list args_list)
+ (char* buffer_string,  buffer_size, const char* format_string, va_list args_list)
 {
-    int num_formatted = stbsp_vsnprinttttttttttttf(buffer_string, buffer_size, format_string, args_list);
+     num_formatted = (buffer_string, buffer_size, format_string, args_list);
     return num_formatted;
 }
 
-int count_common_prefix_length(const char* string_a, const char* string_b)
+ count_common_prefix_length(const char* string_a, const char* string_b)
 {
     if (string_a == nullptr || string_b == nullptr)
         return 0;
 
-    int current_length = 0;
-    for (int icursor = 0;; ++icursor, ++current_length)
+     current_length = 0;
+    for ( icursor = 0;; ++icursor, ++current_length)
     {
         if (string_a[icursor] == 0 || string_b[icursor] == 0 ||
             string_a[icursor] != string_b[icursor])
@@ -191,12 +191,12 @@ static const char* eat_argument(const char* cursor, string_buffer& outputString)
     return cursor;
 }
 
-bool arguments_parser::parse_next(int& output)
+bool arguments_parser::parse_next(& output)
 {
     mArgsCursor = eat_argument(mArgsCursor, mContent);
     if (mArgsCursor)
     {
-        int numscan = std::sscanf(mContent.c_str(), "%d", &output);
+         numscan = std::sscanf(mContent.c_str(), "%d", &output);
         return numscan == 1;
     }
     return false;
@@ -207,7 +207,7 @@ bool arguments_parser::parse_next(float& output)
     mArgsCursor = eat_argument(mArgsCursor, mContent);
     if (mArgsCursor)
     {
-        int numscan = std::sscanf(mContent.c_str(), "%f", &output);
+         numscan = std::sscanf(mContent.c_str(), "%f", &output);
         return numscan == 1;
     }
     return false;
@@ -218,8 +218,8 @@ bool arguments_parser::parse_next(bool& output)
     mArgsCursor = eat_argument(mArgsCursor, mContent);
     if (mArgsCursor)
     {
-        int value = 0;
-        int numscan = std::sscanf(mContent.c_str(), "%d", &value);
+         value = 0;
+         numscan = std::sscanf(mContent.c_str(), "%d", &value);
         if (numscan == 1)
         {
             output = value != 0;
@@ -237,7 +237,7 @@ bool arguments_parser::parse_next_string()
 
 //////////////////////////////////////////////////////////////////////////
 
-string_buffer::string_buffer(char* buffer_begin, char* buffer_end, int buffer_capacity)
+string_buffer::string_buffer(char* buffer_begin, char* buffer_end,  buffer_capacity)
     : mBufferPtr(buffer_begin)
     , mBufferEnd(buffer_end)
     , mBufferCapacity(buffer_capacity)
@@ -258,7 +258,7 @@ void string_buffer::clear()
 
 void string_buffer::append_char(char c)
 {
-    int currLength = get_length();
+     currLength = get_length();
     if (currLength < mBufferCapacity)
     {
         mBufferEnd[0] = c;
@@ -285,7 +285,7 @@ void string_buffer::append_string(const char* sourceString)
 
     for (;sourceString && *sourceString; ++sourceString)
     {
-        int currLength = get_length();
+         currLength = get_length();
         if (currLength < mBufferCapacity)
         {
             mBufferEnd[0] = *sourceString;
@@ -297,7 +297,7 @@ void string_buffer::append_string(const char* sourceString)
     }
 }
 
-void string_buffer::set_content(const char* sourceString, int length)
+void string_buffer::set_content(const char* sourceString,  length)
 {
     if (mBufferPtr == sourceString)
         return;
@@ -310,9 +310,9 @@ void string_buffer::set_content(const char* sourceString, int length)
         return;
     }
 
-    for (int i = 0; i < length; ++i)
+    for ( i = 0; i < length; ++i)
     {
-        int currLength = get_length();
+         currLength = get_length();
         if (currLength < mBufferCapacity)
         {
             mBufferEnd[0] = sourceString[i];
@@ -324,16 +324,16 @@ void string_buffer::set_content(const char* sourceString, int length)
     }
 }
 
-int string_buffer::printtttttttttttf(const char* szFormatString, ...)
+ string_buffer::(const char* szFormatString, ...)
 {
     debug_assert(mBufferPtr);
 
     clear();
 
-    // formatted printttttttttttt routine
+    // formatted  routine
     va_list parguments;
     va_start(parguments, szFormatString);
-    int icounter = f_vsnprinttttttttttttf(mBufferPtr, mBufferCapacity + 1, szFormatString, parguments);
+     icounter = (mBufferPtr, mBufferCapacity + 1, szFormatString, parguments);
     if (icounter > 0)
     {
         mBufferEnd = mBufferPtr + (icounter > mBufferCapacity ? mBufferCapacity : icounter);
