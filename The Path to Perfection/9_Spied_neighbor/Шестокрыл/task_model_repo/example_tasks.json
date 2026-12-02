@@ -1,0 +1,76 @@
+{
+  "tasks": [
+    {
+      "task_id": "critical_incident",
+      "title": "Устранить критический сбой",
+      "deadline_days": 1,
+      "importance": 10,
+      "urgency": 10,
+      "value": 100,
+      "slices": [
+        {
+          "slice_id": "diagnose",
+          "weight": 0.4,
+          "hours": 4,
+          "deadline_days": 0.5,
+          "people": 2,
+          "risk": 0.9
+        },
+        {
+          "slice_id": "fix",
+          "weight": 0.4,
+          "hours": 6,
+          "deadline_days": 0.8,
+          "people": 2,
+          "risk": 0.8
+        },
+        {
+          "slice_id": "verify",
+          "weight": 0.2,
+          "hours": 2,
+          "deadline_days": 1.0,
+          "people": 1,
+          "risk": 0.5
+        }
+      ]
+    },
+    {
+      "task_id": "weekly_report",
+      "title": "Еженедельный отчёт",
+      "deadline_days": 5,
+      "importance": 3,
+      "urgency": 3,
+      "period_days": 7,
+      "slices": [
+        {
+          "slice_id": "collect",
+          "weight": 0.2,
+          "hours": 2,
+          "deadline_days": 2,
+          "people": 1
+        },
+        {
+          "slice_id": "analyze",
+          "weight": 0.3,
+          "hours": 3,
+          "deadline_days": 3,
+          "people": 1
+        },
+        {
+          "slice_id": "format",
+          "weight": 0.3,
+          "hours": 3,
+          "deadline_days": 4,
+          "people": 1
+        },
+        {
+          "slice_id": "send",
+          "weight": 0.2,
+          "hours": 1,
+          "deadline_days": 5,
+          "people": 1
+        }
+      ]
+    }
+  ]
+}
