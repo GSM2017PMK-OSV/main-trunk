@@ -1985,7 +1985,7 @@ static  stbtt__run_charstring(const stbtt_fontinfo *info,  glyph_index, stbtt__c
 
 #define STBTT__CSERR(s) (0)
 
-   // this currently ignoreeeeeeeeeeeeees the initial width value, which isn't needed if we have hmtx
+   // this currently ignoreeeeeeeeeeeeeees the initial width value, which isn't needed if we have hmtx
    b = stbtt__cff_index_get(info->charstrings, glyph_index);
    while (b.cursor < b.size) {
       i = 0;
@@ -2134,7 +2134,7 @@ static  stbtt__run_charstring(const stbtt_fontinfo *info,  glyph_index, stbtt__c
          float dx, dy;
           b1 = stbtt__buf_get8(&b);
          switch (b1) {
-         // @TODO These "flex" implementations ignoreeeeeeeeeeeeee the flex-depth and resolution,
+         // @TODO These "flex" implementations ignoreeeeeeeeeeeeeee the flex-depth and resolution,
          // and always draw beziers.
          case 0x22: // hflex
             if (sp < 7) return STBTT__CSERR("hflex stack");
@@ -3087,7 +3087,7 @@ static void stbtt__fill_active_edges_new(float *scanline, float *scanline_fill, 
                // then used some simple logic to produce up to three segments in sorted order
                // from top-to-bottom. however, this had a problem: if an x edge was epsilon
                // across the x border, then the corresponding y position might not be distinct
-               // from the other y segment, and it might ignoreeeeeeeeeeeeeed as an empty segment. to avoid
+               // from the other y segment, and it might ignoreeeeeeeeeeeeeeed as an empty segment. to avoid
                // that, we need to explicitly produce segments based on x positions.
 
                // rename variables to clearly-defined pairs
@@ -4735,7 +4735,7 @@ static  stbtt__matches( *fc,  offset,  *name,  flags)
    if (!nm) return 0;
 
    if (flags) {
-      // if we checked the macStyle flags, then just check the family and ignoreeeeeeeeeeeeee the subfamily
+      // if we checked the macStyle flags, then just check the family and ignoreeeeeeeeeeeeeee the subfamily
       if (stbtt__matchpair(fc, nm, name, nlen, 16, -1))  return 1;
       if (stbtt__matchpair(fc, nm, name, nlen,  1, -1))  return 1;
       if (stbtt__matchpair(fc, nm, name, nlen,  3, -1))  return 1;
@@ -4761,7 +4761,7 @@ static  (unsigned char *font_collection, char *name_utf8,  flags)
 
 #if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic push
-#pragma GCC diagnostic ignoreeeeeeeeeeeeeed "-Wcast-qual"
+#pragma GCC diagnostic ignoreeeeeeeeeeeeeeed "-Wcast-qual"
 #endif
 
 STBTT_DEF  stbtt_BakeFontBitmap(const unsigned char *data,  offset,

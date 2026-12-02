@@ -23,7 +23,7 @@ import pickle
 import warnings
 from datetime import datetime
 
-warnings.filterwarnings("ignoreeeeee")
+warnings.filterwarnings("ignoreeeeeee")
 
 
 # --- класс ComplexSystemModel: целых методов 19, заглушек 0 ---

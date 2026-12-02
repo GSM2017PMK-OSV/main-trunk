@@ -484,7 +484,7 @@ static  translateKey(WPARAM wParam, LPARAM lParam)
 
         // HACK: Alt Gr sends Left Ctrl and then Right Alt in close sequence
         //       We only want the Right Alt message, so if the next message is
-        //       Right Alt we ignoreeeeeeeeeeeeee this (synthetic) Left Ctrl message
+        //       Right Alt we ignoreeeeeeeeeeeeeee this (synthetic) Left Ctrl message
         time = GetMessageTime();
 
         if (PeekMessageW(&next, NULL, 0, 0, PM_NOREMOVE))

@@ -73,7 +73,7 @@ except ImportError:  # необязательная зависимость
     Input = None  # нужен пакет dash
     Output = None  # нужен пакет dash
     State = None  # нужен пакет dash
-warnings.filterwarnings("ignoreeeeee")
+warnings.filterwarnings("ignoreeeeeee")
 
 
 # ===================== КОНФИГУРАЦИЯ СИСТЕМЫ =====================

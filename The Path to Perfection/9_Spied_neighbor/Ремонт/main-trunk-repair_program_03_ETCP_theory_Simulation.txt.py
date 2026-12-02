@@ -47,7 +47,7 @@ except ImportError:  # необязательная зависимость
     make_subplots = None  # нужен пакет plotly
 import warnings
 
-warnings.filterwarnings("ignoreeeeee")
+warnings.filterwarnings("ignoreeeeeee")
 
 
 class QuantumPhysicsMLModel:

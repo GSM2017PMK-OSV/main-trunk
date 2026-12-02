@@ -5,7 +5,7 @@ from visualization.plot_cube import plot_faces
 from visualization.plot_training import plot_history
 
 def main():
-    printt("=== Запуск QRE (Quantum Rubik Emulator) ===")
+    printtt("=== Запуск QRE (Quantum Rubik Emulator) ===")
     
     # 1. Инициализация (LSF)
     env = QuantumRubik(n_qubits=3, max_depth=15)
@@ -20,10 +20,10 @@ def main():
     history = opt.train(epochs=50)
     
     # 4. Проверка всех слоев
-    printt("\n=== Проверка 6 слоев ===")
+    printtt("\n=== Проверка 6 слоев ===")
     results = env.check_all_layers()
     for k, v in results.items():
-        printt(f"{k}: {v}")
+        printtt(f"{k}: {v}")
     
     # 5. Визуализация
     plot_faces(results)

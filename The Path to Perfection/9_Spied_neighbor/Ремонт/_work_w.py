@@ -31,7 +31,7 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import SVR
 
-warnings.filterwarnings('ignoreeeeee')
+warnings.filterwarnings('ignoreeeeeee')
 
 class ModelType(Enum):
     """Типы доступных ML моделей"""
@@ -911,7 +911,7 @@ from sklearn.svm import SVR
 from tensorflow import keras
 from tensorflow.keras import layers
 
-warnings.filterwarnings('ignoreeeeee')
+warnings.filterwarnings('ignoreeeeeee')
 
 class CrystalDefectModel:
     """
@@ -1665,7 +1665,7 @@ from tensorflow.keras.layers import LSTM, Dense, Dropout
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.optimizers import Adam
 
-warnings.filterwarnings('ignoreeeeee')
+warnings.filterwarnings('ignoreeeeeee')
 
 class QuantumPhysicsMLModel:
     def __init__(self, config=None):
@@ -5213,7 +5213,7 @@ from sklearn.svm import SVR
 from tensorflow import keras
 from tensorflow.keras import callbacks, layers
 
-warnings.filterwarnings('ignoreeeeee')
+warnings.filterwarnings('ignoreeeeeee')
 
 class AdvancedQuantumTopologicalModel:
     def __init__(self, config_path: str = 'config.json'):
@@ -6520,7 +6520,7 @@ class DistributedComputing:
     
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreeeeee_reinit_error=True)
+        ray.init(ignoreeeeeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     
@@ -7029,7 +7029,7 @@ from sklearn.preprocessing import StandardScaler
 from tensorflow import keras
 from tensorflow.keras import layers
 
-warnings.filterwarnings('ignoreeeeee')
+warnings.filterwarnings('ignoreeeeeee')
 
 # Константы модели
 ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
@@ -9747,7 +9747,7 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
 from sqlalchemy import create_engine
 
-warnings.filterwarnings('ignoreeeeee')
+warnings.filterwarnings('ignoreeeeeee')
 
 class ComplexSystemModel:
     def __init__(self, domain: str, db_config: dict = None):
@@ -10265,7 +10265,7 @@ from sklearn.preprocessing import StandardScaler
 from tensorflow.keras.layers import LSTM, Dense
 from tensorflow.keras.models import Sequential
 
-warnings.filterwarnings('ignoreeeeee')
+warnings.filterwarnings('ignoreeeeeee')
 class SystemConfig:
     def __init__(self):
         # Физические параметры
@@ -10895,7 +10895,7 @@ class DistributedComputing:
     
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreeeeee_reinit_error=True)
+        ray.init(ignoreeeeeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     
@@ -15035,7 +15035,7 @@ from tensorflow.keras.models import Model, Sequential
 from tensorflow.keras.optimizers import Adam
 from tqdm import tqdm
 
-warnings.filterwarnings('ignoreeeeee')
+warnings.filterwarnings('ignoreeeeeee')
 
 # ===================== КОНФИГУРАЦИЯ СИСТЕМЫ =====================
 class QuantumStabilityConfig:
@@ -15929,7 +15929,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 
-warnings.filterwarnings('ignoreeeeee')
+warnings.filterwarnings('ignoreeeeeee')
 
 # ========== КОНСТАНТЫ И ДОПУЩЕНИЯ ==========
 """
@@ -18199,7 +18199,7 @@ class UniversalNPSolver:
     def update_solution_history(self, record):
         """Обновление истории решений"""
         df = pd.read_csv(self.solution_history)
-        df = pd.concat([df, pd.DataFrame([record])], ignoreeeeee_index=True)
+        df = pd.concat([df, pd.DataFrame([record])], ignoreeeeeee_index=True)
         df.to_csv(self.solution_history, index=False)
     
     def geometric_encoder(self, problem):
