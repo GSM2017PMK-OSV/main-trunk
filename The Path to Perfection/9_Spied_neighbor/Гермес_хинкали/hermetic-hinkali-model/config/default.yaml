@@ -1,0 +1,45 @@
+# Веса целевого функционала Q
+weights:
+  mentalism: 0.15
+  correspondence: 0.15
+  vibration: 0.15
+  polarity: 0.15
+  rhythm: 0.15
+  causality: 0.15
+  gender: 0.10
+
+# Параметры полярности
+polarity:
+  beta: 4.0
+  w0: 0.1
+
+# Параметры кармы
+karma:
+  eta: 0.01
+  gamma: 0.95
+  n_lives: 50
+
+# Параметры теста (из файла)
+dough:
+  flour_g: 500
+  water_ml: 250
+  salt_tsp: 1
+  oil_tbsp: 2
+
+# Параметры начинки (из файла)
+filling:
+  beef_g: 300
+  pork_g: 300
+  onion_g: 200
+  garlic_cloves: 2
+  water_ml: 100
+  cilantro_bunch: 1
+
+# Параметры изделия
+item:
+  dough_g: 40
+  filling_g: 40
+  radius_cm: 6.0
+  thickness_mm: 2.0
+  folds_max: 32
+  cook_min: [8, 10]
