@@ -1,0 +1,23 @@
+{
+  "time": {
+    "working_hours_per_day": 8.0,
+    "critical_time_threshold_days": 3.0
+  },
+  "priority": {
+    "gamma": 1.0
+  },
+  "risk": {
+    "critical_risk": 0.7
+  },
+  "resource": {
+    "default_availability": 1.0
+  },
+  "routine": {
+    "default_period_days": 7.0
+  },
+  "roles": {
+    "neural_network": "планирование, прогноз, приоритизация, рекомендации",
+    "ai_agent": "исполнение, контроль статуса, проверка ресурсов",
+    "infrastructure": "железо, ОС, сеть, доступность, резервное копирование"
+  }
+}

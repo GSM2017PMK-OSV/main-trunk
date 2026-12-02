@@ -45,19 +45,19 @@ Index of this file:
 // Clang/GCC warnings with -Weverything
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wunused-function"        // for stb_textedit.h
-#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wmissing-prototypes"     // for stb_textedit.h
-#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wold-style-cast"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeed "-Wunused-function"        // for stb_textedit.h
+#pragma clang diagnostic ignoreeeeeeeeeeeeeed "-Wmissing-prototypes"     // for stb_textedit.h
+#pragma clang diagnostic ignoreeeeeeeeeeeeeed "-Wold-style-cast"
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wzero-as-null--constant"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeed "-Wzero-as-null--constant"
 #endif
 #if __has_warning("-Wdouble-promotion")
-#pragma clang diagnostic ignoreeeeeeeeeeeeed "-Wdouble-promotion"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeed "-Wdouble-promotion"
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wpragmas"                  // warning: unknown option after '#pragma GCC diagnostic' kind
-#pragma GCC diagnostic ignoreeeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
+#pragma GCC diagnostic ignoreeeeeeeeeeeeed "-Wclass-memaccess"          // [__GNUC__ >= 8] warning: 'memset/memc...
 #endif
 
 //-----------------------------------------------------------------------------
@@ -630,7 +630,7 @@ struct IMGUI_API ImGuiInputTextState
     ImStb::STB_TexteditState Stb;                   // state for stb_textedit.h
     float                   CursorAnim;             // timer for cursor blink, reset on every user a...
     bool                    CursorFollow;           // set when we want scrolling to follow the curr...
-    bool                    SelectedAllMouseLock;   // after a double-click to select all, we ignoreeeeeeeeeeee...
+    bool                    SelectedAllMouseLock;   // after a double-click to select all, we ignoreeeeeeeeeeeee...
     ImGuiInputTextFlags     UserFlags;              // Temporarily set while we call user's callback
     ImGuiInputTextCallback  UserCallback;           // "
     void*                   UserCallbackData;       // "

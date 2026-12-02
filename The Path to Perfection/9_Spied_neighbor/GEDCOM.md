@@ -1,4 +1,4 @@
-SKILL.md                         main instructions (workflow, hard rules, language policy)
+SKILL.md                         main instructions (workflow, hard rules, langauge policy)
 references/
   source-strategy.md             source hierarchy, query patterns, catalogs, archive requests
   correspondence.md              recipients, mail integration, authorized sending and replies
@@ -18,7 +18,7 @@ references/
 
   bessarabia-moldova.md          Bessarabia, Moldova, MASSR and the Dniester borderland
   familysearch-indexes.md       targeted browser research, permitted local snapshots and coverage
-  familysearch-mcp.md           connected tools, structured reads, scoped writes and verification
+  familysearch-mcp.md           connected tools, structrued reads, scoped writes and verification
   ww1-search.md                 GWAR WWI person/locality search and source-image locators
   gedcom.md                     portable family-tree exports with sources and evidence notes
 assets/                          case intake, CSV registers, final report template,

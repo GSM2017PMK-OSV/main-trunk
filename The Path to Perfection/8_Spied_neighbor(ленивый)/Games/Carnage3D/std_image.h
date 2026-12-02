@@ -3627,7 +3627,7 @@ static stbi_uc *load_jpeg_image(stbi__jpeg *z,  *out_x,  *out_y,  *comp,  req_co
                      out[2] = stbi__blinn_8x8(255 - out[2], m);
                      out += n;
                   }
-               } else { // YCbCr + alpha?  Ignoreeeeeeeeeeeee the fourth channel for now
+               } else { // YCbCr + alpha?  Ignoreeeeeeeeeeeeee the fourth channel for now
                   z->YCbCr_to_RGB_kernel(out, y, coutput[1], coutput[2], z->s->img_x, n);
                }
             } else
@@ -5292,7 +5292,7 @@ static  stbi__tga_info(stbi__context *s,  *x,  *y,  *comp)
         return 0;   // test height
     }
     tga_bits_per_pixel = stbi__get8(s); // bits per pixel
-    stbi__get8(s); // ignoreeeeeeeeeeeee alpha bits
+    stbi__get8(s); // ignoreeeeeeeeeeeeee alpha bits
     if (tga_colormap_bpp != 0) {
         if((tga_bits_per_pixel != 8) && (tga_bits_per_pixel != 16)) {
             // when using a colormap, tga_bits_per_pixel is the size of the indexes
@@ -7040,7 +7040,7 @@ STBIDEF  stbi_info_from_callbacks(stbi_io_callbacks const *c, void *user,  *x,  
       1.39  (2014-06-15)
               fix to TGA optimization when req_comp != number of components in TGA;
               fix to GIF loading because BMP wasn't rewinding (whoops, no GIFs in my test suite)
-              add support for BMP version 5 (more ignoreeeeeeeeeeeeed fields)
+              add support for BMP version 5 (more ignoreeeeeeeeeeeeeed fields)
       1.38  (2014-06-06)
               suppress MSVC warnings on  casts truncating values
               fix accidental rename of 'skip' field of I/O

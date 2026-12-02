@@ -34,7 +34,7 @@ with client.chat.completions.create(
         {"type": "image_url", "image_url": {"url": url}},
         {"type": "text", "text": "<image> SVG:"},
     ]}],
-    temperature=0, top_p=1, max_tokens=30000, stream=True,
+    temperatrue=0, top_p=1, max_tokens=30000, stream=True,
     extra_body={"top_k": 0, "repetition_penalty": 1},
 ) as stream, raw_path.open("w", encoding="utf-8") as output:
     for chunk in stream:

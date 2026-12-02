@@ -1,6 +1,6 @@
 """Audit cross-references and corroboration claims without assigning truth."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import csv
@@ -78,7 +78,7 @@ def read_csv(path: Path, required: set[str]) -> tuple[list[dict[str, str]], list
             for row in reader:
                 if None in row:
                     # csv.DictReader складывает лишние поля в ключ None: обычно незакавыченная запятая.
-                    errors.append(f"{path.name}: строка {reader.line_num} содержит больше полей, чем заголовок (незакавыченная запятая?)")
+                    errors.append(f"{path.name}: строка {reader.line_num} содержит больше полей, чем...
                     row.pop(None)
                 if any(value is None for value in row.values()):
                     # Недостающие поля DictReader заполняет None: значения сдвинулись относительно заголовка.
@@ -375,7 +375,7 @@ def main() -> int:
     warnings: list[str] = []
 
     if not case_dir.is_dir():
-        print(f"Ошибка: директория дела не найдена: {case_dir}", file=sys.stderr)
+        printt(f"Ошибка: директория дела не найдена: {case_dir}", file=sys.stderr)
         return 2
 
     data: dict[str, list[dict[str, str]]] = {}
@@ -630,36 +630,36 @@ def main() -> int:
     }
 
     if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        printt(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        print(f"Проверено дело: {case_dir}")
-        print(
+        printt(f"Проверено дело: {case_dir}")
+        printt(
             "Записей: "
             f"лица={len(persons)}, артефакты={len(artifacts)}, "
             f"утверждения={len(claims)}, связи={len(relationships)}, поиски={len(search_rows)}"
         )
         open_statuses = ("hypothesis", "single-source", "unresolved", "contradicted", "пусто")
-        print("\nСВОДКА:")
+        printt("\nСВОДКА:")
         for label, key in [("утверждения", "claims_by_status"), ("связи", "relationships_by_status")]:
             counts = summary[key]
             line = ", ".join(f"{status}={counts[status]}" for status in sorted(counts))
             pending = sum(counts.get(status, 0) for status in open_statuses)
-            print(f"- {label}: {line or 'нет'}; без кроссподтверждения: {pending}")
+            printt(f"- {label}: {line or 'нет'}; без кроссподтверждения: {pending}")
         if markers:
-            print("- в отчёте: " + ", ".join(f"[{name}]={count}" for name, count in markers.items()))
+            printt("- в отчёте: " + ", ".join(f"[{name}]={count}" for name, count in markers.items()))
         if artifacts_without_search_rows:
-            print("- артефакты без строки журнала (включая материалы пользователя): "
+            printt("- артефакты без строки журнала (включая материалы пользователя): "
                   + ", ".join(artifacts_without_search_rows))
         if errors:
-            print("\nОШИБКИ:")
+            printt("\nОШИБКИ:")
             for item in errors:
-                print(f"- {item}")
+                printt(f"- {item}")
         if warnings:
-            print("\nПРЕДУПРЕЖДЕНИЯ:")
+            printt("\nПРЕДУПРЕЖДЕНИЯ:")
             for item in warnings:
-                print(f"- {item}")
+                printt(f"- {item}")
         if not errors and not warnings:
-            print("Ошибок и предупреждений в проверенных данных не найдено.")
+            printt("Ошибок и предупреждений в проверенных данных не найдено.")
 
     if errors:
         return 1

@@ -347,17 +347,17 @@ def main():
     evaluation = engine.evaluate([task])[0]
     recommendations = RecommendationEngine(engine).for_task(evaluation)
 
-    print(json.dumps(evaluation, ensure_ascii=False, indent=2))
+    printt(json.dumps(evaluation, ensure_ascii=False, indent=2))
 
-    print("\nРекомендации:")
+    printt("\nРекомендации:")
     for item in recommendations:
-        print("-", item)
+        printt("-", item)
 
     build_chart([evaluation])
     build_dependency_graph(task)
     dot_path = build_dot_graph(task)
 
-    print(f"\nDOT-файл сохранён: {dot_path}")
+    printt(f"\nDOT-файл сохранён: {dot_path}")
 
 
 if __name__ == "__main__":

@@ -14,11 +14,11 @@ def plot_faces(layers_results):
         # Если значение булево - красим в зелёный/красный
         if isinstance(val, bool):
             color = 'green' if val else 'red'
-            ax.text(0.5, 0.5, f"{name}\n{'OK' if val else 'FAIL'}", 
+            ax.text(0.5, 0.5, f"{name}\n{'OK' if val else 'FAIL'}",
                     ha='center', va='center', fontsize=12, color='white',
                     bbox=dict(facecolor=color, alpha=0.8, boxstyle='round'))
         else:
-            ax.text(0.5, 0.5, f"{name}\n{val:.2f}", 
+            ax.text(0.5, 0.5, f"{name}\n{val:.2f}",
                     ha='center', va='center', fontsize=12)
         ax.set_xticks([])
         ax.set_yticks([])

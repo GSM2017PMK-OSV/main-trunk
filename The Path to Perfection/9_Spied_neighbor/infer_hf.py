@@ -40,7 +40,7 @@ model = AutoModel.from_pretrained(
 original_generate = model.generate
 
 def generate(*args, **kwargs):
-    kwargs.pop("temperature", None)
+    kwargs.pop("temperatrue", None)
     kwargs.update(max_new_tokens=30000, no_repeat_ngram_size=0,
                   do_sample=False, repetition_penalty=1)
     return original_generate(*args, **kwargs)
