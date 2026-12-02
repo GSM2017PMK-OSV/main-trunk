@@ -1,0 +1,14 @@
+Блок,Источник,Формальная модель,Ограничение
+1. Ментализм,Гермес,\(Q_1=\langle\psi,\hat{Q}
+2. Соответствие,Гермес,\lambda_i(s\mathbf{x})=\lambda_i(\mathbf{x}),"\lambda_1=2,\lambda_2=3,\lambda_3=1"
+3. Вибрация,Гермес,\omega_{mn}=\frac{\alpha_{mn}}{r}\sqrt{\sigma/(\rho h)},"h\in[1.5,2.5]"
+4. Полярность,Гермес,p=\tanh(\beta(w-w_0)),"p\in[-1,1]"
+5. Ритм,Гермес,\ddot{x}+2\zeta\omega_0\dot{x}+\omega_0^2x=F(t),"T_{cook}\in[8,10]"
+6. Причина–следствие,Гермес,\mathbf{x}(t+\Delta t)=\Phi_{\Delta t}(\mathbf{x}(t)),Q_6=Q(\mathbf{x})
+7. Пол,Гермес,\|\mathbf{x}_t\|\approx\|\mathbf{x}_f\|,m_t\approx m_f
+Карма,Гермес,"S_{n+1}=T(S_n), \theta_{n+1}=\theta_n-\eta\nabla L",L\to L_{\min}
+Реинкарнация,Гермес,V(s)=\mathbb{E}[\sum\gamma^t r_t],"\gamma\in(0,1)"
+Хинкали: тесто,Волшебная еда,"\lambda_1=2, h=2 мм",r=6 см
+Хинкали: начинка,Волшебная еда,"\lambda_2=3, V_w=100 мл",m_f=40 г
+Хинкали: лепка,Волшебная еда,"n_s\le32, m_t=m_f",Q_7
+Хинкали: варка,Волшебная еда,"T_{cook}\in[8,10]",\theta\ge1
