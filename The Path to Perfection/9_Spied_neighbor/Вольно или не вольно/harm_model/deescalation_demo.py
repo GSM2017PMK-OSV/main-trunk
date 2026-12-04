@@ -1,9 +1,9 @@
+from harm_model. import handle_harm
 from harm_model.core import State
 from harm_model.database import KnowledgeBase
 from harm_model.deescalation import DeescalationConfig, DeescalationState
 from harm_model.no_double import HarmEvent
 from harm_model.retaliation import RetaliationConfig
-from harm_model. import handle_harm
 
 
 def main():

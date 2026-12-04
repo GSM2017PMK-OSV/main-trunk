@@ -1,7 +1,9 @@
 import numpy as np
 
+
 class Bogatyr:
     """Отделение богатырей (модуль защиты)"""
+
     def __init__(self, name, status="alive", strength=1.0):
         self.name = name
         self.status = status  # alive, dead, watching, wounded, reserve
@@ -21,8 +23,10 @@ class Bogatyr:
         # Здоровые
         return self.strength * 1.0
 
+
 class Chernomor:
     """Дядька Черномор — центральный командир обороны"""
+
     def __init__(self):
         # 7 отделений (33 богатыря)
         self.squads = [
@@ -43,7 +47,7 @@ class Chernomor:
             "Живых отделений": alive,
             "Общая сила обороны": total_strength,
             "Максимально возможная": 7.0,
-            "Процент": (total_strength / 7.0) * 100
+            "Процент": (total_strength / 7.0) * 100,
         }
 
     def command_defense(self, threat_level=1.0):
@@ -52,7 +56,7 @@ class Chernomor:
         Если сила падает ниже порога — поднимаем резерв (статус меняется).
         """
         current_strength = sum(s.defend() for s in self.squads)
-        
+
         # Если враг силён, а оборона слаба — будим резерв
         if current_strength < threat_level:
             printtt("[Черномор]: Враг силён! Поднимаем резерв!")
@@ -71,7 +75,7 @@ class Chernomor:
                     squad.status = "wounded"
                 if squad.status == "wounded":
                     squad.strength = 0.8  # Второе дыхание
-        
+
         return sum(s.defend() for s in self.squads)
 
     def protect_state(self, state, threat_level=1.0):
@@ -80,15 +84,15 @@ class Chernomor:
         Возвращает модифицированное состояние (с шумом, если оборона слаба).
         """
         defense_power = self.command_defense(threat_level)
-        
+
         # Если оборона слаба, добавляем шум (враг прорвался)
         if defense_power < threat_level:
-            noise = np.random.normal(0, 0.1 * (1 - defense_power/threat_level), len(state))
+            noise = np.random.normal(0, 0.1 * (1 - defense_power / threat_level), len(state))
             protected_state = state + noise
             # Перенормировка (LSF)
             protected_state /= np.linalg.norm(protected_state)
             printtt("[Черномор]: Оборона прорвана! Состояние искажено!")
             return protected_state
-        
+
         printtt("[Черномор]: Оборона устояла! Состояние в порядке.")
         return state

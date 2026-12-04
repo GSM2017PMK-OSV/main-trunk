@@ -2,7 +2,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from harm_model.core import Action, , State, forecast
+from harm_model.core import Action, State, forecast
 from harm_model.database import KnowledgeBase
 
 

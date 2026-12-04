@@ -1,6 +1,6 @@
 import numpy as np
-from harm_model.core import (Action, , Correct, Modify, State,
-                             choose_action, forecast)
+from harm_model.core import (Action, Correct, Modify, State, choose_action,
+                             forecast)
 from harm_model.database import KnowledgeBase
 
 

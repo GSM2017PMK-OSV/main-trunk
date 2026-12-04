@@ -7,7 +7,7 @@ from .glucose import PatientState, Therapy, glucose_metrics, meal_response
 
 
 def median_state(cohort, year=10):
-    i = (year * 52)
+    i = year * 52
     return PatientState(
         beta=float(np.median([c.B[i] for c in cohort])),
         alpha=float(np.median([c.alpha[i] for c in cohort])),

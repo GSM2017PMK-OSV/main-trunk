@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from mpl_toolkits.mplot3d import Axes3D
-from scipy. import , solve_ivp
+from scipy. import solve_ivp
 from scipy.optimize import minimize
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
@@ -1660,7 +1660,7 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import SVR
-from tensorflow.keras.callbacks import EarlyStopping,
+from tensorflow.keras.callbacks import EarlyStopping
 from tensorflow.keras.layers import LSTM, Dense, Dropout
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.optimizers import Adam
@@ -2799,8 +2799,6 @@ if __name__ == "__main__":
 import json
 import os
 import sqlite3
-import  as tk
-from  import ttk
 
 import joblib
 import matplotlib.pyplot as plt
@@ -3040,7 +3038,6 @@ from bayes_opt import BayesianOptimization
 from dash import Input, Output, State, dcc, html
 from flask import Flask, jsonify, request
 from mpl_toolkits.mplot3d import Axes3D
-from scipy. import
 from scipy.optimize import differential_evolution
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
@@ -3052,6 +3049,8 @@ from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import SVR
 from tensorflow import keras
 from tensorflow.keras import layers
+
+from scipy. import
 
 # Настройка логирования
 logging.basicConfig(level=logging.INFO)
@@ -3842,8 +3841,6 @@ if __name__ == "__main__":
     system.run_web_server()
 
 import time
-import  as tk
-from  import messagebox
 
 import matplotlib.pyplot as plt
 # Source: NCPD-Law-/Simulation.txt
@@ -5075,7 +5072,6 @@ class CADImporter:
 
 import argparse
 
-from  import CADExporter
 from experiment_manager import ExperimentManager
 from nichrome_model import NichromeSpiralModel
 
@@ -11751,8 +11747,6 @@ class CrystalDefectModel:
 
 import os
 import sys
-import  as tk
-from  import messagebox
 
 import matplotlib.pyplot as plt
 # Source: The-relationship-5/Simulation.txt
@@ -11892,8 +11886,6 @@ if __name__ == "__main__":
 
 import os
 import sys
-import  as tk
-from  import messagebox
 
 import matplotlib.pyplot as plt
 # Source: The-relationship-6/Simulation.txt
@@ -12019,9 +12011,6 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-import  as tk
-from  import messagebox
 
 import matplotlib.pyplot as plt
 # Source: The-relationship-7/Simulation.txt
@@ -15923,11 +15912,12 @@ import matplotlib.pyplot as plt
 # Source: Universal-Physical-Law/Simulation.txt
 import numpy as np
 import pandas as pd
-from scipy. import
 from scipy.optimize import curve_fit
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
+
+from scipy. import
 
 warnings.filterwarnings('ignoreeeeeee')
 

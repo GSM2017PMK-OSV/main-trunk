@@ -1,8 +1,9 @@
 import math
-from task_model.models import Task, TaskSlice
+
 from task_model.engine import TaskModelEngine
+from task_model.models import Task, TaskSlice
 from task_model.resources import resource_deficit
-from task_model.scheduling import sequential_finish_day, critical_path_finish_day
+from task_model.scheduling import critical_path_finish_day
 
 
 def make_task():

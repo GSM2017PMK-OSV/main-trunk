@@ -23,7 +23,9 @@ class Team:
 
     def choose_move(self, board, active=None):
         """active — выборочное число агентов роя (список индексов или  = первые N)"""
-        if isinstance(active, ):
+        if isinstance(
+            active,
+        ):
             pool = self.agents[: max(1, active)]
         elif active:
             pool = [self.agents[i] for i in active]

@@ -1,5 +1,7 @@
 import numpy as np
-from src.security import Chernomor, Bogatyr
+
+from src.security import Chernomor
+
 
 def test_chernomor_initial_assessment():
     cm = Chernomor()
@@ -7,6 +9,7 @@ def test_chernomor_initial_assessment():
     # 2 мертвы, 1 смотрит, 2 ранены, 2 в резерве = 5 не мертвы
     assert assessment["Живых отделений"] == 5
     assert assessment["Процент"] < 100.0  # Не все силы
+
 
 def test_reserve_activation():
     cm = Chernomor()
@@ -17,13 +20,14 @@ def test_reserve_activation():
     # Резерв поднялся, сила выросла
     assert new_defense > initial_defense
 
+
 def test_protection_when_weak():
     cm = Chernomor()
     # Искусственно делаем оборону слабой (все мертвы)
     for squad in cm.squads:
         squad.status = "dead"
         squad.strength = 0.0
-    
+
     state = np.array([1.0, 0.0])
     protected = cm.protect_state(state, threat_level=1.0)
     # Должен добавиться шум, значит состояние изменилось

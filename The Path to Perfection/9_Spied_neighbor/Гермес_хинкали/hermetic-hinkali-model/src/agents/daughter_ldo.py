@@ -1,12 +1,10 @@
 """Дочка LDO — железо/ОС, «кушает» ресурсы и растёт."""
-import numpy as np
 
 
 class DaughterLDO:
     """LDO = Low-level Device Operator: железо + ОС."""
 
-    def __init__(self, cpu_cores: int = 8, ram_gb: float = 16.0,
-                 disk_gb: float = 512.0):
+    def __init__(self, cpu_cores: int = 8, ram_gb: float = 16.0, disk_gb: float = 512.0):
         self.cpu_cores = cpu_cores
         self.ram_gb = ram_gb
         self.disk_gb = disk_gb
@@ -24,6 +22,10 @@ class DaughterLDO:
         return {"health": self.health, "growth": self.growth}
 
     def status(self) -> dict:
-        return {"cpu_cores": self.cpu_cores, "ram_gb": self.ram_gb,
-                "disk_gb": self.disk_gb, "health": self.health,
-                "growth": self.growth}
+        return {
+            "cpu_cores": self.cpu_cores,
+            "ram_gb": self.ram_gb,
+            "disk_gb": self.disk_gb,
+            "health": self.health,
+            "growth": self.growth,
+        }

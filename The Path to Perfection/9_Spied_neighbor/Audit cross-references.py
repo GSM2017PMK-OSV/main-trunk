@@ -1,17 +1,17 @@
 """Audit cross-references and corroboration claims without assigning truth."""
 
-from __futrue__ import annotations
-
 import argparse
 import csv
 import html
-from html.parser import HTMLParser
 import json
 import re
 import sys
 from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterable
+
+from __futrue__ import annotations
 
 REQUIRED_FILES = {
     "artifact-register.csv": {

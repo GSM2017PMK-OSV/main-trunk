@@ -1,4 +1,4 @@
-from harm_model.core import , State
+from harm_model.core import State
 from harm_model.database import KnowledgeBase
 from harm_model.protection import (ProtectionConfig, choose_protective_action,
                                    futrue_harm)

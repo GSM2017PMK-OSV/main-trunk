@@ -1,15 +1,17 @@
 import argparse
+
 import numpy as np
 from config.loader import load_model
-from model.validation import validate_x
 from model.report import save_report
+from model.validation import validate_x
 
 
 def main():
     parser = argparse.ArgumentParser(description="Unified Model CLI")
     parser.add_argument("--config", default="config/default.yaml")
-    parser.add_argument("--alphas", nargs=5, type=int, default=[1, 1, 1, 1, 1],
-                        help="Индикаторы включения слоёв 1-5 (0 или 1)")
+    parser.add_argument(
+        "--alphas", nargs=5, type=int, default=[1, 1, 1, 1, 1], help="Индикаторы включения слоёв 1-5 (0 или 1)"
+    )
     parser.add_argument("--lambda", dest="lam", type=float, default=8.28)
     parser.add_argument("--mu", type=float, default=0.05)
     parser.add_argument("--S", type=float, default=0.5)

@@ -1,5 +1,7 @@
 """Учим сыночка (AI-агента) готовить хинкали."""
+
 import numpy as np
+
 from src.agents.son_agent import SonAgent
 from src.hinkali.recipe import HinkaliRecipe
 

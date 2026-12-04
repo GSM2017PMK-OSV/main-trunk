@@ -1,8 +1,7 @@
 """[NEW] Tests. They check qualitative properties that the session's results rely on"""
 
 import numpy as np
-from gutmetab import (Params, critical_stress, equilibrate, hysteresis_sweep,
-                      )
+from gutmetab import Params, critical_stress, equilibrate, hysteresis_sweep
 from gutmetab.cusp import equilibria, is_bistable
 
 HEALTHY = [0.9, 0.05, 0.2, 0.5, 0.3]

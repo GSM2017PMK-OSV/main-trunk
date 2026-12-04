@@ -1,9 +1,8 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.patches import Rectangle
-
-from model.layers import Layer1
 from model.core import UnifiedModel
+from model.layers import Layer1
 
 
 def plot_sigma_disc():
@@ -30,12 +29,10 @@ def plot_bands_2d():
 
     l1 = model.thresholds.lambda_1_star
     e1 = model.widths.eps_1
-    ax.add_patch(Rectangle((l1 - e1, 0), 2 * e1, 10,
-                           alpha=0.3, color="blue", label="Слой 1 (молекула)"))
+    ax.add_patch(Rectangle((l1 - e1, 0), 2 * e1, 10, alpha=0.3, color="blue", label="Слой 1 (молекула)"))
 
     l4 = model.thresholds.lambda_4_star
-    ax.add_patch(Rectangle((0, 0), l4, 10,
-                           alpha=0.3, color="red", label="Слой 4 (Orch OR)"))
+    ax.add_patch(Rectangle((0, 0), l4, 10, alpha=0.3, color="red", label="Слой 4 (Orch OR)"))
 
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)

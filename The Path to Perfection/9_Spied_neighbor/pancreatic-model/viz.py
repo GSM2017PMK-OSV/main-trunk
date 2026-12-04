@@ -18,9 +18,7 @@ def plot_meal(results: dict, path: str):
         ax[0, 1].plot(r.t, r["I"], label=k)
         ax[1, 0].plot(r.t, r["L"], label=k)
         ax[1, 1].plot(r.t, r["F"], label=k)
-    for a, ttl in zip(
-        ax.flat, ["Глюкоза, мг/дл", "Инсулин, усл. ед", "Гликоген печени", "Жир в просвете (стеаторея)"]
-    ):
+    for a, ttl in zip(ax.flat, ["Глюкоза, мг/дл", "Инсулин, усл. ед", "Гликоген печени", "Жир в просвете (стеаторея)"]):
         a.set_title(ttl)
         a.set_xlabel("мин")
     ax[0, 0].axhline(70, ls=":", c="gray")

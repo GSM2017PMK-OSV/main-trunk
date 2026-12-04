@@ -1,5 +1,5 @@
 import yaml
-from model.core import UnifiedModel, Thresholds, Widths
+from model.core import Thresholds, UnifiedModel, Widths
 
 
 def load_model(path: str = "config/default.yaml") -> UnifiedModel:

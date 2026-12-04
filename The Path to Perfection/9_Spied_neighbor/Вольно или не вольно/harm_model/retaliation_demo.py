@@ -1,4 +1,4 @@
-from harm_model.core import , State, forecast
+from harm_model.core import State, forecast
 from harm_model.database import KnowledgeBase
 from harm_model.retaliation import (Harm, RetaliationConfig,
                                     is_retaliation_allowed,

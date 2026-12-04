@@ -1,5 +1,4 @@
-from harm_model.core import (Action, , Correct, State,
-                             choose_action, forecast)
+from harm_model.core import Action, Correct, State, choose_action, forecast
 from harm_model.database import KnowledgeBase
 from harm_model.ingest import load_auto
 from harm_model.trajectory import Trajectory

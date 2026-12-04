@@ -1,4 +1,5 @@
 """Полный рецепт хинкали из файла."""
+
 from dataclasses import dataclass
 
 

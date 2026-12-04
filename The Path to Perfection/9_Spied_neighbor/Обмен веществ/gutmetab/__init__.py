@@ -1,8 +1,7 @@
 """gutmetab: illustrative gut-metabolic loop model. [NEW]"""
 
 from .model import STATE_NAMES, Params, equilibrate, rhs
-from .scenarios import (critical_stress, hysteresis_sweep,
-                        , sick_state)
+from .scenarios import critical_stress, hysteresis_sweep, sick_state
 
 __all__ = [
     "Params",

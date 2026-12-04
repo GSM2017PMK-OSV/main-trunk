@@ -1,21 +1,24 @@
 """Пространство состояний системы (раздел 1 модели)."""
+
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict
+
 import numpy as np
 
 
 @dataclass
 class SystemState:
     """Полное состояние: (psi, x, lambda, omega, p, Phi, m)."""
+
     # Физические переменные хинкали
-    m_t: float = 40.0        # масса теста, г
-    m_f: float = 40.0        # масса начинки, г
-    m_o: float = 200.0       # масса лука, г
-    V_w: float = 100.0       # вода в начинке, мл
-    r: float = 6.0           # радиус, см
-    h: float = 2.0           # толщина, мм
-    n_s: int = 20            # число складок
-    T_cook: float = 9.0      # время варки, мин
+    m_t: float = 40.0  # масса теста, г
+    m_f: float = 40.0  # масса начинки, г
+    m_o: float = 200.0  # масса лука, г
+    V_w: float = 100.0  # вода в начинке, мл
+    r: float = 6.0  # радиус, см
+    h: float = 2.0  # толщина, мм
+    n_s: int = 20  # число складок
+    T_cook: float = 9.0  # время варки, мин
 
     # Информационное состояние
     psi: np.ndarray = field(default_factory=lambda: np.array([1.0, 0.0, 0.0, 0.0]))
@@ -26,8 +29,7 @@ class SystemState:
     p: float = 0.0
 
     def to_vector(self) -> np.ndarray:
-        return np.array([self.m_t, self.m_f, self.m_o, self.V_w,
-                         self.r, self.h, self.n_s, self.T_cook])
+        return np.array([self.m_t, self.m_f, self.m_o, self.V_w, self.r, self.h, self.n_s, self.T_cook])
 
     def lambda_invariants(self) -> Dict[str, float]:
         return {

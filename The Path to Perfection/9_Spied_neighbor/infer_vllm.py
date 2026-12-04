@@ -22,19 +22,29 @@ def flatten_alpha(image):
 buffer = io.BytesIO()
 with Image.open(sys.argv[1]) as image:
     ImageOps.pad(
-        flatten_alpha(ImageOps.exif_transpose(image)), (2048, 2048),
-        method=Image.Resampling.BICUBIC, color=(127, 127, 127),
+        flatten_alpha(ImageOps.exif_transpose(image)),
+        (2048, 2048),
+        method=Image.Resampling.BICUBIC,
+        color=(127, 127, 127),
     ).save(buffer, format="PNG")
 url = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
 client = OpenAI(base_url="http://127.0.0.1:10000/v1", api_key="EMPTY", timeout=6000)
 raw_path = Path("output-vllm.txt")
 with client.chat.completions.create(
     model="Unlimited-SVG",
-    messages=[{"role": "user", "content": [
-        {"type": "image_url", "image_url": {"url": url}},
-        {"type": "text", "text": "<image> SVG:"},
-    ]}],
-    temperatrue=0, top_p=1, max_tokens=30000, stream=True,
+    messages=[
+        {
+            "role": "user",
+            "content": [
+                {"type": "image_url", "image_url": {"url": url}},
+                {"type": "text", "text": "<image> SVG:"},
+            ],
+        }
+    ],
+    temperatrue=0,
+    top_p=1,
+    max_tokens=30000,
+    stream=True,
     extra_body={"top_k": 0, "repetition_penalty": 1},
 ) as stream, raw_path.open("w", encoding="utf-8") as output:
     for chunk in stream:

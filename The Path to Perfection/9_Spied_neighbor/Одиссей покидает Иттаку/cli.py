@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from transportation import TransportProblem, , solve
+from transportation import TransportProblem, solve
 
 
 def load_problem(path: str) -> TransportProblem:

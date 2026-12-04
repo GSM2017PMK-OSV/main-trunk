@@ -1,7 +1,9 @@
 """
 Сценарий: агент перебирает подмодели и находит совместные.
 """
+
 import itertools
+
 import numpy as np
 from model.core import UnifiedModel
 

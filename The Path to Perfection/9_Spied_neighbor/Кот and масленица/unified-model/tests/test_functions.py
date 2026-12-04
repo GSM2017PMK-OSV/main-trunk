@@ -1,7 +1,6 @@
 import numpy as np
-import pytest
-
-from model.functions import S_hypothesis, d2S_dlam2, detC_hypothesis, Cr_hypothesis
+from model.functions import (Cr_hypothesis, S_hypothesis, d2S_dlam2,
+                             detC_hypothesis)
 
 
 def test_S_hypothesis_monotonic():

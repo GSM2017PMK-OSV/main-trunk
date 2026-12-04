@@ -1,6 +1,5 @@
 import numpy as np
 import pytest
-
 from model.layers import Layer1, Layer2, Layer3, Layer4, Layer5
 
 

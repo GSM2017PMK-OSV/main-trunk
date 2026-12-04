@@ -1,16 +1,14 @@
 import json
 from pathlib import Path
 
-from .models import Task, TaskSlice
 from .engine import TaskModelEngine
+from .models import Task, TaskSlice
 from .recommendations import RecommendationEngine
 
 
-def build_chart(
-    evaluations: list[dict],
-    path: str = "output/task_progress.png"
-):
+def build_chart(evaluations: list[dict], path: str = "output/task_progress.png"):
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -40,7 +38,7 @@ def build_dot_graph(
     engine = TaskModelEngine()
     lines = [
         "digraph TaskDependencies {",
-        '  rankdir=LR;',
+        "  rankdir=LR;",
         '  graph [fontname="Helvetica", bgcolor="white"];',
         '  node [fontname="Helvetica", fontsize=10, style="filled", shape=box];',
         '  edge [fontname="Helvetica", fontsize=9, color="#1565C0"];',
@@ -71,15 +69,12 @@ def build_dot_graph(
         )
 
         lines.append(
-            f'  "{sl.slice_id}" [label="{label}", fillcolor="{color}", '
-            f'color="{border}", penwidth={penwidth}];'
+            f'  "{sl.slice_id}" [label="{label}", fillcolor="{color}", ' f'color="{border}", penwidth={penwidth}];'
         )
 
     for sl in task.slices:
         for dep in sl.dependencies:
-            lines.append(
-                f'  "{dep}" -> "{sl.slice_id}";'
-            )
+            lines.append(f'  "{dep}" -> "{sl.slice_id}";')
 
     lines.append("}")
 
@@ -94,9 +89,10 @@ def build_dependency_graph(
     show: bool = False,
 ):
     import matplotlib
+
     matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     import matplotlib.patches as mpatches
+    import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
     engine = TaskModelEngine()
@@ -109,17 +105,12 @@ def build_dependency_graph(
     levels = _calculate_levels(slices)
     max_level = max(levels.values())
 
-    fig, ax = plt.subplots(
-        figsize=(max(10, 2.2 * n), max(6, 2.2 * (max_level + 1)))
-    )
+    fig, ax = plt.subplots(figsize=(max(10, 2.2 * n), max(6, 2.2 * (max_level + 1))))
 
     ax.set_xlim(-0.5, max_level + 1.5)
     ax.set_ylim(-0.5, n + 0.5)
     ax.axis("off")
-    ax.set_title(
-        f"Граф зависимостей: {task.title}",
-        fontsize=13
-    )
+    ax.set_title(f"Граф зависимостей: {task.title}", fontsize=13)
 
     positions = {}
     level_counter = {}
@@ -140,11 +131,7 @@ def build_dependency_graph(
         else:
             facecolor = "#F44336"
 
-        critical = engine.is_slice_critical(
-            task,
-            sl,
-            current_day=0.0
-        )
+        critical = engine.is_slice_critical(task, sl, current_day=0.0)
 
         edgecolor = "#673AB7" if critical else "#333333"
         linewidth = 3 if critical else 1.2
@@ -156,7 +143,7 @@ def build_dependency_graph(
             boxstyle="round,pad=0.04",
             facecolor=facecolor,
             edgecolor=edgecolor,
-            linewidth=linewidth
+            linewidth=linewidth,
         )
         ax.add_patch(box)
 
@@ -168,16 +155,7 @@ def build_dependency_graph(
             f"время: {sl.duration_days:.2f} дн."
         )
 
-        ax.text(
-            x,
-            y,
-            label,
-            ha="center",
-            va="center",
-            fontsize=8,
-            color="white",
-            weight="bold"
-        )
+        ax.text(x, y, label, ha="center", va="center", fontsize=8, color="white", weight="bold")
 
     for sl in slices:
         for dep in sl.dependencies:
@@ -191,49 +169,18 @@ def build_dependency_graph(
                 "",
                 xy=(x2 - 0.38, y2),
                 xytext=(x1 + 0.38, y1),
-                arrowprops=dict(
-                    arrowstyle="->",
-                    color="#1565C0",
-                    linewidth=2,
-                    shrinkA=0,
-                    shrinkB=0
-                )
+                arrowprops=dict(arrowstyle="->", color="#1565C0", linewidth=2, shrinkA=0, shrinkB=0),
             )
 
     legend_items = [
-        mpatches.Patch(
-            facecolor="#4CAF50",
-            label="Завершено"
-        ),
-        mpatches.Patch(
-            facecolor="#FFC107",
-            label="В работе"
-        ),
-        mpatches.Patch(
-            facecolor="#F44336",
-            label="Не начато"
-        ),
-        Line2D(
-            [0],
-            [0],
-            color="#673AB7",
-            linewidth=3,
-            label="Критическая доля"
-        ),
-        Line2D(
-            [0],
-            [0],
-            color="#1565C0",
-            linewidth=2,
-            label="Зависимость"
-        )
+        mpatches.Patch(facecolor="#4CAF50", label="Завершено"),
+        mpatches.Patch(facecolor="#FFC107", label="В работе"),
+        mpatches.Patch(facecolor="#F44336", label="Не начато"),
+        Line2D([0], [0], color="#673AB7", linewidth=3, label="Критическая доля"),
+        Line2D([0], [0], color="#1565C0", linewidth=2, label="Зависимость"),
     ]
 
-    ax.legend(
-        handles=legend_items,
-        loc="upper right",
-        fontsize=8
-    )
+    ax.legend(handles=legend_items, loc="upper right", fontsize=8)
 
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     plt.tight_layout()
@@ -256,9 +203,7 @@ def _calculate_levels(slices: list[TaskSlice]) -> dict[str, int]:
             return levels[slice_id]
 
         if slice_id in visiting:
-            raise ValueError(
-                f"Circular dependency detected at slice: {slice_id}"
-            )
+            raise ValueError(f"Circular dependency detected at slice: {slice_id}")
 
         visiting.add(slice_id)
         sl = by_id[slice_id]
@@ -266,10 +211,7 @@ def _calculate_levels(slices: list[TaskSlice]) -> dict[str, int]:
         if not sl.dependencies:
             level = 0
         else:
-            level = max(
-                visit(dep)
-                for dep in sl.dependencies
-            ) + 1
+            level = max(visit(dep) for dep in sl.dependencies) + 1
 
         visiting.remove(slice_id)
         levels[slice_id] = level
@@ -289,57 +231,10 @@ def main():
         importance=9,
         urgency=7,
         slices=[
-            TaskSlice(
-                "analysis",
-                0.3,
-                12,
-                5,
-                1,
-                8,
-                1.0,
-                1000,
-                0.2,
-                1.0
-            ),
-            TaskSlice(
-                "development",
-                0.4,
-                64,
-                15,
-                2,
-                8,
-                1.0,
-                20000,
-                0.4,
-                0.5,
-                ["analysis"]
-            ),
-            TaskSlice(
-                "testing",
-                0.2,
-                16,
-                20,
-                1,
-                8,
-                1.0,
-                3000,
-                0.3,
-                0.0,
-                ["development"]
-            ),
-            TaskSlice(
-                "delivery",
-                0.1,
-                8,
-                22,
-                1,
-                8,
-                1.0,
-                500,
-                0.1,
-                0.0,
-                ["testing"]
-            ),
+            TaskSlice("analysis", 0.3, 12, 5, 1, 8, 1.0, 1000, 0.2, 1.0),
+            TaskSlice("development", 0.4, 64, 15, 2, 8, 1.0, 20000, 0.4, 0.5, ["analysis"]),
+            TaskSlice("testing", 0.2, 16, 20, 1, 8, 1.0, 3000, 0.3, 0.0, ["development"]),
+            TaskSlice("delivery", 0.1, 8, 22, 1, 8, 1.0, 500, 0.1, 0.0, ["testing"]),
         ],
     )
 

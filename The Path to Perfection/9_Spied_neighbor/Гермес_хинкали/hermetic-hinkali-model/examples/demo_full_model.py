@@ -1,9 +1,11 @@
 """Полная демонстрация: принципы + рецепт + оптимизация + карма."""
-import yaml
-from src.core.optimizer import Optimizer
-from src.core.karma import KarmaEngine
-from src.utils.viz import plot_quality, plot_karma
+
 import numpy as np
+import yaml
+
+from src.core.karma import KarmaEngine
+from src.core.optimizer import Optimizer
+from src.utils.viz import plot_karma, plot_quality
 
 
 def main():
@@ -15,9 +17,7 @@ def main():
     print("Оптимальные параметры:", res.x)
     print("Q* =", -res.fun)
 
-    karma = KarmaEngine(eta=cfg["karma"]["eta"],
-                        gamma=cfg["karma"]["gamma"],
-                        n_lives=cfg["karma"]["n_lives"])
+    karma = KarmaEngine(eta=cfg["karma"]["eta"], gamma=cfg["karma"]["gamma"], n_lives=cfg["karma"]["n_lives"])
     theta0 = np.array([1.0, 1.0, 1.0])
     target = np.array([0.0, 0.0, 0.0])
     theta, hist = karma.train(theta0, target)

@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from mpl_toolkits.mplot3d import Axes3D
-from scipy. import , solve_ivp
+from scipy. import solve_ivp
 from scipy.optimize import minimize
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
@@ -1767,7 +1767,7 @@ try:
 except ImportError:  # необязательная зависимость
     Adam = _MissingDependency('Adam', 'tensorflow')
 try:
-    from tensorflow.keras.callbacks import EarlyStopping,
+    from tensorflow.keras.callbacks import EarlyStopping
 except ImportError:  # необязательная зависимость
     EarlyStopping = _MissingDependency('EarlyStopping', 'tensorflow')
      = _MissingDependency('', 'tensorflow')
@@ -2932,11 +2932,9 @@ except ImportError:  # необязательная зависимость
     jsonify = _MissingDependency('jsonify', 'flask')
     request = _MissingDependency('request', 'flask')
 try:
-    import  as tk
 except ImportError:  # необязательная зависимость
     tk = _MissingDependency('tk', '')
 try:
-    from  import ttk
 except ImportError:  # необязательная зависимость
     ttk = _MissingDependency('ttk', '')
 import json
@@ -3161,7 +3159,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from mpl_toolkits.mplot3d import Axes3D
-from scipy. import
 from scipy.optimize import differential_evolution
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
@@ -3171,6 +3168,8 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import SVR
+
+from scipy. import
 
 try:
     from flask import Flask, jsonify, request
@@ -4024,11 +4023,9 @@ from matplotlib import cm
 from mpl_toolkits.mplot3d import Axes3D
 
 try:
-    import  as tk
 except ImportError:  # необязательная зависимость
     tk = _MissingDependency('tk', '')
 try:
-    from  import messagebox
 except ImportError:  # необязательная зависимость
     messagebox = _MissingDependency('messagebox', '')
 import time
@@ -5026,7 +5023,6 @@ try:
 except ImportError:  # необязательная зависимость
     ExperimentManager = _MissingDependency('ExperimentManager', 'experiment_manager')
 try:
-    from  import CADExporter
 except ImportError:  # необязательная зависимость
     CADExporter = _MissingDependency('CADExporter', '')
 
@@ -11216,11 +11212,9 @@ import numpy as np
 from mpl_toolkits.mplot3d import Axes3D
 
 try:
-    import  as tk
 except ImportError:  # необязательная зависимость
     tk = _MissingDependency('tk', '')
 try:
-    from  import messagebox
 except ImportError:  # необязательная зависимость
     messagebox = _MissingDependency('messagebox', '')
 import os
@@ -11345,11 +11339,9 @@ import numpy as np
 from mpl_toolkits.mplot3d import Axes3D
 
 try:
-    import  as tk
 except ImportError:  # необязательная зависимость
     tk = _MissingDependency('tk', '')
 try:
-    from  import messagebox
 except ImportError:  # необязательная зависимость
     messagebox = _MissingDependency('messagebox', '')
 import os
@@ -11487,11 +11479,9 @@ import numpy as np
 from mpl_toolkits.mplot3d import Axes3D
 
 try:
-    import  as tk
 except ImportError:  # необязательная зависимость
     tk = _MissingDependency('tk', '')
 try:
-    from  import messagebox
 except ImportError:  # необязательная зависимость
     messagebox = _MissingDependency('messagebox', '')
 

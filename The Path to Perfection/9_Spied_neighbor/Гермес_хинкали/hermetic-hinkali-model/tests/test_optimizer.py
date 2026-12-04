@@ -1,4 +1,3 @@
-import numpy as np
 from src.core.optimizer import Optimizer
 from src.core.state import SystemState
 
@@ -14,8 +13,9 @@ def test_optimizer_runs():
         "polarity": {"beta": 4.0, "w0": 0.1},
         "item": {"cook_min": [8, 10]},
     }
-    weights = {k: 1/7 for k in ["mentalism", "correspondence", "vibration",
-                                "polarity", "rhythm", "causality", "gender"]}
+    weights = {
+        k: 1 / 7 for k in ["mentalism", "correspondence", "vibration", "polarity", "rhythm", "causality", "gender"]
+    }
     opt = Optimizer(weights, cfg)
     res = opt.solve()
     assert res.success

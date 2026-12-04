@@ -1,6 +1,7 @@
 import numpy as np
-from src.agents.son_agent import SonAgent
+
 from src.agents.daughter_ldo import DaughterLDO
+from src.agents.son_agent import SonAgent
 
 
 def test_son_learns():

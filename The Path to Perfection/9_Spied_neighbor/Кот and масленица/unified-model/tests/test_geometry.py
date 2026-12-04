@@ -1,12 +1,7 @@
 import pytest
-
-from model.geometry import (
-    compute_intersection_volume,
-    compute_intersection_area,
-    compute_diagonal,
-    all_pairwise_areas,
-    all_triple_volumes,
-)
+from model.geometry import (all_pairwise_areas, all_triple_volumes,
+                            compute_diagonal, compute_intersection_area,
+                            compute_intersection_volume)
 
 
 def test_intersection_volume():

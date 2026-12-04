@@ -90,7 +90,7 @@ class URM:
     def best_action(self, belief: np.ndarray = None) -> Tuple[str, float]:
         b = self.belief if belief is None else belief
         risks = (self.task.loss * b).sum(axis=1)
-        i = (np.argmin(risks))
+        i = np.argmin(risks)
         return self.task.actions[i], float(risks[i])
 
     def full_cost(

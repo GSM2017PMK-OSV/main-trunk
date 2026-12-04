@@ -1,6 +1,6 @@
-from .recipe import HinkaliRecipe
+from .cooking import Cooking
 from .dough import Dough
 from .filling import Filling
-from .cooking import Cooking
+from .recipe import HinkaliRecipe
 
 __all__ = ["HinkaliRecipe", "Dough", "Filling", "Cooking"]

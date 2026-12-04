@@ -11,9 +11,7 @@ from geomdl import NURBS, fitting
 from github.actions import GitHubActionsHandler
 from hypercorn.asyncio import serve
 from hypercorn.config import Config
-from .chrono_bridge import ChronoBridge
 from miracle_generator import MiracleFactory, URTPMiracleGenerator
-from ml. import
 from model import DCPSModel
 from mpl_toolkits.mplot3d import Axes3D
 from openai import AsyncOpenAI
@@ -23,8 +21,8 @@ from pydantic import BaseModel, validator
 from refactor.auto_refactor import AdvancedAutoRefactor
 from requests.adapters import HTTPAdapter
 from scipy import optimize, signal, spatial, stats
-from scipy.cluster.hierarchy import fcluster, linkage
 from scipy. import solve_ivp
+from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.optimize import basinhopping, differential_evolution, minimize
 from scipy.sparse.csgraph import laplacian
 from scipy.spatial import distance, procrustes
@@ -34,6 +32,10 @@ from scipy.stats import norm
 from setuptools import find_packages, setup
 from sklearn.decomposition import PCA
 from sklearn.gaussian_process import GaussianProcessRegressor
+
+from .chrono_bridge import ChronoBridge
+
+from ml. import
 
 Model:
     """Типы доступных ML моделей"""

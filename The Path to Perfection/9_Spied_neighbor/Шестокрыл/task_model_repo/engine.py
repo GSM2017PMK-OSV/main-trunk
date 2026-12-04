@@ -1,4 +1,5 @@
 import math
+
 from .models import Task, TaskSlice
 
 
@@ -12,7 +13,7 @@ class TaskModelEngine:
 
     def task_priority(self, task: Task, current_day: float = 0.0) -> float:
         time_left = max(1.0, task.deadline_days - current_day)
-        return task.importance * task.urgency * (task.remaining ** self.gamma) / time_left
+        return task.importance * task.urgency * (task.remaining**self.gamma) / time_left
 
     def slice_priority(self, task: Task, sl: TaskSlice, current_day: float = 0.0) -> float:
         time_left = max(1.0, sl.deadline_days - current_day)
@@ -43,7 +44,9 @@ class TaskModelEngine:
             return math.inf
         return sl.duration_days - max(0.0, sl.deadline_days - current_day)
 
-    def resource_deficit(self, tasks: list[Task], available: dict[str, float], current_day: float = 0.0) -> dict[str, float]:
+    def resource_deficit(
+        self, tasks: list[Task], available: dict[str, float], current_day: float = 0.0
+    ) -> dict[str, float]:
         demand: dict[str, float] = {}
         for task in tasks:
             for sl in task.slices:
@@ -60,21 +63,23 @@ class TaskModelEngine:
         slices = []
         for sl in task.slices:
             slack = sl.deadline_days - (current_day + sl.duration_days)
-            slices.append({
-                "slice_id": sl.slice_id,
-                "weight": sl.weight,
-                "completed": sl.completed,
-                "remaining": sl.remaining,
-                "remaining_hours": sl.remaining_hours,
-                "duration_days": sl.duration_days,
-                "deadline_days": sl.deadline_days,
-                "slack_days": slack,
-                "priority": self.slice_priority(task, sl, current_day),
-                "critical": self.is_slice_critical(task, sl, current_day),
-                "required_people": self.required_people(task, sl, current_day),
-                "people_deficit": self.people_deficit(task, sl, current_day),
-                "deadline_extension_days": self.deadline_extension(task, sl, current_day),
-            })
+            slices.append(
+                {
+                    "slice_id": sl.slice_id,
+                    "weight": sl.weight,
+                    "completed": sl.completed,
+                    "remaining": sl.remaining,
+                    "remaining_hours": sl.remaining_hours,
+                    "duration_days": sl.duration_days,
+                    "deadline_days": sl.deadline_days,
+                    "slack_days": slack,
+                    "priority": self.slice_priority(task, sl, current_day),
+                    "critical": self.is_slice_critical(task, sl, current_day),
+                    "required_people": self.required_people(task, sl, current_day),
+                    "people_deficit": self.people_deficit(task, sl, current_day),
+                    "deadline_extension_days": self.deadline_extension(task, sl, current_day),
+                }
+            )
         return {
             "task_id": task.task_id,
             "title": task.title,

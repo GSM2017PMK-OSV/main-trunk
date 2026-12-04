@@ -20,7 +20,7 @@ def simulate(theta, F0, F1, A, I0, t_switch=10.0, T=20.0, dt=0.05, n_obs=11):
     a, b, g, k = theta
     F0, F1, A, I = map(np.asarray, (F0, F1, A, I0))
     I = I.astype(float).copy()
-    steps = (T / dt)
+    steps = T / dt
     idx = np.round(np.linspace(0, T, n_obs) / dt).astype()
     traj = np.empty((steps + 1, I.size))
     traj[0] = I

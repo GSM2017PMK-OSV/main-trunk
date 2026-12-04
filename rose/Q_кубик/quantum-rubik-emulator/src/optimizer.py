@@ -1,5 +1,7 @@
 import numpy as np
+
 from src.emulator import QuantumRubik
+
 
 class QuantumOptimizer:
     def __init__(self, emulator: QuantumRubik, target_state):
@@ -19,21 +21,21 @@ class QuantumOptimizer:
         self.env.state = np.zeros(self.env.dim)
         self.env.state[0] = 1.0
         self.env.circuit = []
-        
+
         for _ in range(steps):
             U = self.random_unitary(self.env.dim)
             self.env.apply_gate(U)
-            
+
             # Вычисляем ошибку
-            fidelity = np.abs(np.dot(self.target.conj(), self.env.state))**2
+            fidelity = np.abs(np.dot(self.target.conj(), self.env.state)) ** 2
             error = 1.0 - fidelity
-            
+
             self.history.append(error)
-            
+
             # Если ошибка мала - выходим
             if error < 1e-4:
                 break
-                
+
         return error
 
     def train(self, epochs=100):

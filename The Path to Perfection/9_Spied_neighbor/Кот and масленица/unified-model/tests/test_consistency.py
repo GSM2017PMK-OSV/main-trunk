@@ -1,6 +1,4 @@
 import numpy as np
-import pytest
-
 from model.core import UnifiedModel
 
 

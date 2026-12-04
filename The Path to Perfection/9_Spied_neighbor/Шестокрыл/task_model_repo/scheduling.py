@@ -1,4 +1,4 @@
-from .models import Task, TaskSlice
+from .models import Task
 
 
 def sequential_finish_day(task: Task, current_day: float = 0.0) -> float:

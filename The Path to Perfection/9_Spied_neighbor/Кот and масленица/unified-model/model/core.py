@@ -1,10 +1,11 @@
 from dataclasses import dataclass, field
 from typing import Dict
+
 import numpy as np
 
 from .layers import Layer1, Layer2, Layer3, Layer4, Layer5
-from .validation import validate_x
 from .logger import logger
+from .validation import validate_x
 
 
 @dataclass

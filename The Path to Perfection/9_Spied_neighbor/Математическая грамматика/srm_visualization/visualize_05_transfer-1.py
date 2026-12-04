@@ -24,7 +24,7 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 
 def main() -> None:
-    """Illustrate the Green-Tao-style transfer """
+    """Illustrate the Green-Tao-style transfer"""
     n = 256
     model = SRMModel(seed=13)
     result = model.transfer_test(n=n, progression_length=3)

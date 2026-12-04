@@ -1,6 +1,5 @@
 import json
 import os
-import numpy as np
 
 
 def save_report(model, x, path="reports/report.json"):

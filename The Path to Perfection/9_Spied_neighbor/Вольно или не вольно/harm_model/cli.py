@@ -2,8 +2,8 @@ import argparse
 import os
 
 from harm_model import config as cfgmod
-from harm_model.core import (Action, , Correct, Modify, State,
-                             choose_action, forecast, value_of_information)
+from harm_model.core import (Action, Correct, Modify, State, choose_action,
+                             forecast, value_of_information)
 from harm_model.database import KnowledgeBase
 from harm_model.ingest import load_auto
 from harm_model.portable import export_model
