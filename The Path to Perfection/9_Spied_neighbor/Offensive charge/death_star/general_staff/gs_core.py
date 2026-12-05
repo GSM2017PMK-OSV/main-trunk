@@ -12,6 +12,7 @@ from ..config import ModelConfig, DEFAULT_CONFIG
 from ..core.game import GameModel
 from ..selflearn.loop import SelfLearnLoop
 from ..selflearn.evolve import Evolver
+from ..security.security_loop import SecurityLoop
 
 @dataclass
 class GSState:
@@ -38,6 +39,7 @@ class GeneralStaff:
         self.state = GSState(cfg=cfg)
         self.game = GameModel(cfg)
         self.planner = PlanningCell(cfg)
+        self.security = SecurityLoop(cfg)
 
     def assess(self, context: dict | None = None) -> dict:
         """Оценка обстановки (G2: разведка + анализ)."""
