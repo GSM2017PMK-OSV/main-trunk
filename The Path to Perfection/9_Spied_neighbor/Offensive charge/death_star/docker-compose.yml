@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  death-star:
+    build: .
+    image: death-star:latest
+    env_file:
+      - .env
+    volumes:
+      - ./output:/app/output
+    command: ["python", "-m", "death_star.cli", "optimize", "--n", "8", "--q", "0.001"]
+
+  death-star-test:
+    build: .
+    image: death-star:latest
+    command: ["pytest", "-v"]
+    profiles: ["test"]
+
+  death-star-shell:
+    build: .
+    image: death-star:latest
+    entrypoint: ["/bin/bash"]
+    stdin_open: true
+    tty: true
+    profiles: ["shell"]
