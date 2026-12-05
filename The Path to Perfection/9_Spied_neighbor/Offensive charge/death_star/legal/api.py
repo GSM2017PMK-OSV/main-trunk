@@ -16,7 +16,33 @@ from .schemas import (
     VerifyIn, VerifyOut, ConsentIn, ConsentOut, ApproveIn,
     PaymentIn, PaymentOut, AuditIn, AuditOut,
 )
+from .notary import Notary
+from .tz import TimeStamper
+from .templates import generate_all
 
+_notary = Notary(chain_path="legal_chain.jsonl")
+_ts = TimeStamper(crypto=_crypto)
+
+@app.post("/notary/notarize")
+def notarize(work_id: str, data_b64: str, title: str = ""):
+    import base64
+    rec = _notary.notarize(work_id, base64.b64decode(data_b64), title)
+    return {"record": rec.__dict__,
+            "proof": _notary.proof_of_existence(rec)}
+
+@app.get("/notary/chain/verify")
+def chain_verify():
+    return {"chain_ok": _notary.chain.verify(),
+            "blocks": len(_notary.chain.blocks)}
+
+@app.post("/timestamp/stamp")
+def timestamp(data_b64: str):
+    import base64
+    return _ts.stamp(base64.b64decode(data_b64))
+
+@app.post("/templates/generate")
+def templates_generate():
+    return generate_all()
 app = FastAPI(title="Death Star Legal API", version="1.0.0")
 
 # синглтоны
