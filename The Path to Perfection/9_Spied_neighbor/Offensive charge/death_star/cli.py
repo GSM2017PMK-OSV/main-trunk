@@ -25,6 +25,24 @@ def optimize(n: int = 8, q: float = 1e-3):
     print(rec)
 
 @app.command()
+def selflearn(epochs: int = 30):
+    """Постоянное самообучение без новых данных."""
+    from .selflearn.loop import SelfLearnLoop
+    from .config import ModelConfig
+    loop = SelfLearnLoop(ModelConfig(), epochs=epochs)
+    loop.run()
+    print(loop.summary())
+
+@app.command()
+def evolve(n: int = 8, q: float = 1e-3):
+    """Эволюция конфигурации."""
+    from .selflearn.evolve import Evolver
+    e = Evolver(ModelConfig(n=n, q=q))
+    for _ in range(10):
+        e.step()
+    print("best:", e.best.__dict__, "score:", e.best_score)
+
+@app.command()
 def agents():
     """Запуск агентов."""
     ctx = {"n": 8, "q": 1e-3, "strong": True, "g": 10}
