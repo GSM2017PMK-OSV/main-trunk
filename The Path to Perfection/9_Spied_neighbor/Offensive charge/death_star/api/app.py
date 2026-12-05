@@ -15,6 +15,31 @@ from .schemas import (
 from .deps import make_cfg, get_llm
 from .schemas import SelfLearnIn, SelfLearnOut
 from ..legal.api import app as legal_app
+from .privilege import SelfIncriminationGuard
+from .rights import RightsRegistry
+
+_rights = RightsRegistry()
+_guard_nemo = SelfIncriminationGuard(rights=_rights)
+
+@app.get("/rights")
+def list_rights():
+    return _rights.list_rights()
+
+@app.post("/privilege/invoke")
+def privilege_invoke(holder: str, context: str, reason: str = "nemo tenetur"):
+    try:
+        inv = _guard_nemo.invoke(holder, context, reason)
+        return inv.__dict__
+    except PermissionError as e:
+        raise HTTPException(403, str(e))
+
+@app.post("/privilege/refuse")
+def privilege_refuse(holder: str, context: str):
+    return _guard_nemo.refuse(holder, context)
+
+@app.get("/privilege/can_compel")
+def privilege_can_compel(requester: str, target: str):
+    return {"can_compel": _guard_nemo.can_compel(requester, target)}
 
 app = FastAPI(
     title="Death Star API",
