@@ -1,0 +1,13 @@
+Мои данные:
+Полное имя: Овчинников Сергей Викторович
+Должность: профессор кафедры
+Адрес: г. Санкт-Петербург, Россия
+Дата рождения: 31.05.1975
+Страна: Российская Федерация
+
+My details:
+Full name: Ovchinnikov Sergey Viktorovich
+Position: professor at the department
+Address: Saint Petersburg, Russia
+Date of birth: 31.05.1975
+Country: Russian Federation
