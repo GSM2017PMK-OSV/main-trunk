@@ -24,6 +24,11 @@ def test_agents_offline():
     body = r.json()
     assert "scout" in body and "commander" in body
 
+def test_selflearn_api():
+    r = client.post("/selflearn", json={"epochs": 2, "batch": 4})
+    assert r.status_code == 200
+    assert "final_acc" in r.json()
+    
 def test_decide():
     r = client.post("/decide", json={"n": 8, "p_theta": 0.99})
     assert r.status_code == 200
