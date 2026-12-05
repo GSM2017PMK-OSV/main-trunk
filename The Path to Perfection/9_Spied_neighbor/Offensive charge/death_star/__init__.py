@@ -5,11 +5,14 @@ from .core.game import GameModel
 from .ml.recommender import Recommender
 from .ml.neural import StrategyNet
 from .ml.agents import CommanderAgent, ScoutAgent, SniperAgent
+from .selflearn import SelfLearnLoop, ExperienceMemory
 
 __all__ = [
     "ModelConfig", "DEFAULT_CONFIG",
     "BlitzkriegModel", "GameModel",
     "Recommender", "StrategyNet",
     "CommanderAgent", "ScoutAgent", "SniperAgent",
+    "SelfLearnLoop", "Experience Memory"
 ]
+
 __version__ = "0.1.0"
