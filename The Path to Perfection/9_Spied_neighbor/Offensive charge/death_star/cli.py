@@ -43,6 +43,24 @@ def evolve(n: int = 8, q: float = 1e-3):
     print("best:", e.best.__dict__, "score:", e.best_score)
 
 @app.command()
+def gs(epochs: int = 3):
+    """Генеральный штаб: цикл стратегического планирования."""
+    from .general_staff.gs_loop import GSloop
+    from .config import ModelConfig
+    loop = GSloop(ModelConfig(n=8))
+    hist = loop.run(steps=epochs)
+    for h in hist:
+        print(h["decision"])
+
+@app.command()
+def metastrategy(threat: str = "war"):
+    """Выбор доктрины."""
+    from .general_staff.metastrategy import Metastrategy
+    from .config import ModelConfig
+    m = Metastrategy(ModelConfig())
+    print(m.select_doctrine(threat, {"budget": 1e6}))
+
+@app.command()
 def agents():
     """Запуск агентов."""
     ctx = {"n": 8, "q": 1e-3, "strong": True, "g": 10}
