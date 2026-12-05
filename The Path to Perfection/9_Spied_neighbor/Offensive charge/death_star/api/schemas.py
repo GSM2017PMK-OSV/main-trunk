@@ -49,6 +49,7 @@ class AgentIn(BaseModel):
 
 class AgentOut(BaseModel):
     scout: str
+    
     sniper: str
     commander: str
 
@@ -56,3 +57,16 @@ class HealthOut(BaseModel):
     status: str
     version: str
     llm_online: bool
+
+ class SelfLearnIn(BaseModel):
+    cfg: ConfigIn = ConfigIn()
+    epochs: int = Field(10, ge=1, le=1000)
+    batch: int = Field(8, ge=1, le=256)
+
+ class SelfLearnOut(BaseModel):
+    epochs: int
+    final_acc: float
+    max_acc: float
+    final_loss: float
+    memory: dict
+    best_cfg: dict
