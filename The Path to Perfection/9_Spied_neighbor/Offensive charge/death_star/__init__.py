@@ -8,6 +8,9 @@ from .ml.agents import CommanderAgent, ScoutAgent, SniperAgent
 from .selflearn import SelfLearnLoop, ExperienceMemory
 from .general_staff import GeneralStaff, Metastrategy, GSloop
 from .security import SecurityLoop, SecurityCore
+from .crypto import CryptoLayer, SignedLicense
+from .defcon import DefconManager, DEFCON
+from .reverse import ReverseProtection
 
 __all__ = [
     "ModelConfig", "DEFAULT_CONFIG",
@@ -16,7 +19,10 @@ __all__ = [
     "CommanderAgent", "ScoutAgent", "SniperAgent",
     "SelfLearnLoop", "Experience Memory", 
     "GeneralStaff", "Metastrategy", 
-    "GSloop", "SecurityLoop", "SecurityCore"
+    "GSloop", "SecurityLoop",
+    "SecurityCore", "CryptoLayer", 
+    "SignedLicense", "DefconManager",
+    "DEFCON", "ReverseProtection"
 ]
 
 __version__ = "0.1.0"
