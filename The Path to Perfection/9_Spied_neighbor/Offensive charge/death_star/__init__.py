@@ -11,6 +11,13 @@ from .security import SecurityLoop, SecurityCore
 from .crypto import CryptoLayer, SignedLicense
 from .defcon import DefconManager, DEFCON
 from .reverse import ReverseProtection
+from .chain import LocalChain, Block
+from .notary import Notary, NotaryRecord
+from .tz import TimeStamper
+from .templates import (
+    generate_license_agreement, generate_nda,
+    generate_payment_split, generate_consent_form, generate_all,
+)
 
 __all__ = [
     "ModelConfig", "DEFAULT_CONFIG",
@@ -22,7 +29,10 @@ __all__ = [
     "GSloop", "SecurityLoop",
     "SecurityCore", "CryptoLayer", 
     "SignedLicense", "DefconManager",
-    "DEFCON", "ReverseProtection"
+    "DEFCON", "ReverseProtection", 
+    "LocalChain", "Block", "Notary", "NotaryRecord", "TimeStamper",
+    "generate_license_agreement", "generate_nda",
+    "generate_payment_split", "generate_consent_form", "generate_all",
 ]
 
 __version__ = "0.1.0"
