@@ -14,7 +14,7 @@ from .schemas import (
 )
 from .deps import make_cfg, get_llm
 from .schemas import SelfLearnIn, SelfLearnOut
-
+from ..legal.api import app as legal_app
 
 app = FastAPI(
     title="Death Star API",
