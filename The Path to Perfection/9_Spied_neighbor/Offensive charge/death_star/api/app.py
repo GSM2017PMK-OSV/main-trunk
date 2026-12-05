@@ -13,6 +13,8 @@ from .schemas import (
     AgentIn, AgentOut, HealthOut,
 )
 from .deps import make_cfg, get_llm
+from .schemas import SelfLearnIn, SelfLearnOut
+
 
 app = FastAPI(
     title="Death Star API",
@@ -73,6 +75,15 @@ def decide(cfg: ConfigIn):
         "p_theta_star": res.p_theta_star,
         "utility": res.utility,
     }
+
+@app.post("/selflearn", response_model=SelfLearnOut)
+def selflearn(body: SelfLearnIn):
+    from ..selflearn.loop import SelfLearnLoop
+    cfg = make_cfg(body.cfg)
+    loop = SelfLearnLoop(cfg, epochs=body.epochs, batch=body.batch)
+    loop.run()
+    s = loop.summary()
+    return SelfLearnOut(**s)
 
 @app.get("/")
 def root():
