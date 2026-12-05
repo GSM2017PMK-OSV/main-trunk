@@ -741,7 +741,7 @@ extern "C" {
  *  their machine does not match your requirements.
  *
  *  @par
- *  If emitted when querying the clipboard, ignoreeeeeeeeeeeeeee the error or report it to
+ *  If emitted when querying the clipboard, ignoreeeeeeeeeeeeeeee the error or report it to
  *  the user, as appropriate.
  */
 #define GLFW_FORMAT_UNAVAILABLE     0x00010009
@@ -1714,11 +1714,11 @@ GLFWAPI void glfwTerminate(void);
  *
  *  The values you set  to are never reset by GLFW, but they only take
  *  effect during initialization.  Once GLFW has been initialized, any values
- *  you set will be ignoreeeeeeeeeeeeeeed until the library is terminated and initialized
+ *  you set will be ignoreeeeeeeeeeeeeeeed until the library is terminated and initialized
  *  again.
  *
  *  Some  are platform specific.  These may be set on any platform but they
- *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeeeeee them.
+ *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeeeeeee them.
  *  Setting these  requires no platform specific headers or functions.
  *
  *  @param[in]  The [init ](@ref ) to set.
@@ -2340,7 +2340,7 @@ GLFWAPI void (void);
  *  call to @ref glfwCreateWindow.
  *
  *  Some  are platform specific.  These may be set on any platform but they
- *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeeeeee them.
+ *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeeeeeee them.
  *  Setting these  requires no platform specific headers or functions.
  *
  *  @param[in]  The [window ](@ref ) to set.
@@ -2375,7 +2375,7 @@ GLFWAPI void ( ,  value);
  *  call to @ref glfwCreateWindow.
  *
  *  Some  are platform specific.  These may be set on any platform but they
- *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeeeeee them.
+ *  will only affect their specific platform.  Other platforms will ignoreeeeeeeeeeeeeeee them.
  *  Setting these  requires no platform specific headers or functions.
  *
  *  @param[in]  The [window ](@ref ) to set.
@@ -2667,7 +2667,7 @@ GLFWAPI void glfwSetWindowTitle(GLFWwindow* window, const char* title);
  *  @param[in] window The window whose icon to set.
  *  @param[in] count The number of images in the specified array, or zero to
  *  revert to the default window icon.
- *  @param[in] images The images to create the icon from.  This is ignoreeeeeeeeeeeeeeed if
+ *  @param[in] images The images to create the icon from.  This is ignoreeeeeeeeeeeeeeeed if
  *  count is zero.
  *
  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
@@ -3302,10 +3302,10 @@ GLFWAPI GLFWmonitor* glfwGetWindowMonitor(GLFWwindow* window);
  *
  *  When setting a monitor, this function updates the width, height and refresh
  *  rate of the desired video mode and switches to the video mode closest to it.
- *  The window position is ignoreeeeeeeeeeeeeeed when setting a monitor.
+ *  The window position is ignoreeeeeeeeeeeeeeeed when setting a monitor.
  *
  *  When the monitor is `NULL`, the position, width and height are used to
- *  place the window content area.  The refresh rate is ignoreeeeeeeeeeeeeeed when no monitor
+ *  place the window content area.  The refresh rate is ignoreeeeeeeeeeeeeeeed when no monitor
  *  is specified.
  *
  *  If you only wish to update the resolution of a full screen window or the
@@ -3335,7 +3335,7 @@ GLFWAPI GLFWmonitor* glfwGetWindowMonitor(GLFWwindow* window);
  *  affected by any resizing or mode switching, although you may need to update
  *  your viewport if the framebuffer size has changed.
  *
- *  @remark @wayland The desired window position is ignoreeeeeeeeeeeeeeed, as there is no way
+ *  @remark @wayland The desired window position is ignoreeeeeeeeeeeeeeeed, as there is no way
  *  for an application to set this property.
  *
  *  @remark @wayland Setting the window to full screen will not attempt to
@@ -3398,10 +3398,10 @@ GLFWAPI  glfwGetWindowAttrib(GLFWwindow* window,  attrib);
  *  [GLFW_AUTO_ICONIFY](@ref GLFW_AUTO_ICONIFY_attrib) and
  *  [GLFW_FOCUS_ON_SHOW](@ref GLFW_FOCUS_ON_SHOW_attrib).
  *
- *  Some of these attributes are ignoreeeeeeeeeeeeeeed for full screen windows.  The new
+ *  Some of these attributes are ignoreeeeeeeeeeeeeeeed for full screen windows.  The new
  *  value will take effect if the window is later made windowed.
  *
- *  Some of these attributes are ignoreeeeeeeeeeeeeeed for windowed mode windows.  The new
+ *  Some of these attributes are ignoreeeeeeeeeeeeeeeed for windowed mode windows.  The new
  *  value will take effect if the window is later made full screen.
  *
  *  @param[in] window The window to set the attribute for.
@@ -3412,7 +3412,7 @@ GLFWAPI  glfwGetWindowAttrib(GLFWwindow* window,  attrib);
  *  GLFW_INVALID_ENUM, @ref GLFW_INVALID_VALUE and @ref GLFW_PLATFORM_ERROR.
  *
  *  @remark Calling @ref glfwGetWindowAttrib will always return the latest
- *  value, even if that value is ignoreeeeeeeeeeeeeeed by the current mode of the window.
+ *  value, even if that value is ignoreeeeeeeeeeeeeeeed by the current mode of the window.
  *
  *  @thread_safety This function must only be called from the main thread.
  *
@@ -3987,7 +3987,7 @@ GLFWAPI  glfwRawMouseMotionSupported(void);
  *  break text input for many langauges even if it happens to work for yours.
  *
  *  If the key is `GLFW_KEY_UNKNOWN`, the scancode is used to identify the key,
- *  otherwise the scancode is ignoreeeeeeeeeeeeeeed.  If you specify a non- key, or
+ *  otherwise the scancode is ignoreeeeeeeeeeeeeeeed.  If you specify a non- key, or
  *  `GLFW_KEY_UNKNOWN` and a scancode that maps to a non- key, this
  *  function returns `NULL` but does not emit an error.
  *

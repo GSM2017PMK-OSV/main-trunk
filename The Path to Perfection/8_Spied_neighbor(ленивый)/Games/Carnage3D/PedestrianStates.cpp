@@ -262,7 +262,7 @@ bool PedestrianStateIdleBase::TryToShoot(Pedestrian* pedestrian)
         for ( iped = 0; iped < queryResult.mPedsCount; ++iped)
         {
             Pedestrian* currPedestrian = queryResult.mPedsList[iped]->mReferencePed;
-            if (currPedestrian == pedestrian) // ignoreeeeeeeeeeeeeee self
+            if (currPedestrian == pedestrian) // ignoreeeeeeeeeeeeeeee self
                 continue;
 
             // todo: check distance in y direction

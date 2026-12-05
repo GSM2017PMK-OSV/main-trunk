@@ -4,7 +4,7 @@
 Исправление: P_attack ≤ 1e-9 требует f ≥ Np + 6√(Np(1-p)),
 а не f = 33 при N = 100, p = 0.4.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import math
 from typing import Iterable

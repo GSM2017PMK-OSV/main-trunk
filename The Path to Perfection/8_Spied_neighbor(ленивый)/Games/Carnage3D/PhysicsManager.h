@@ -33,7 +33,7 @@ public:
     void DestroyPhysicsComponent(CarPhysicsComponent* object);
 
     // query all physics objects that  with line
-    // note that depth is ignoreeeeeeeeeeeeeeed so  and  has only 2 components
+    // note that depth is ignoreeeeeeeeeeeeeeeed so  and  has only 2 components
     // @param , : Line of
     // @param aaboxCenter, aabboxExtents: AABBox area of
     // @param outputResult: Output objects

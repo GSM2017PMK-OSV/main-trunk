@@ -3,7 +3,7 @@
 
 Инструмент = (Вход) → (Мостик) → (Выход) → (Проверка) → (Решение).
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 from dataclasses import dataclass
 from typing import Any, Callable, Dict

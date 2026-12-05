@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Explorer API",
-    "description": "Blockchain data for Bitcoin, Bitcoin Cash, Ethereum and Solana: addresses, transactions, blocks and network charts.",
+    "description": "Blockchain data for Bitcoin, Bitcoin Cash, Ethereum and Solana: addresses, trans...
     "version": "1.0.0"
   },
   "servers": [
@@ -1546,7 +1546,7 @@
                   "name": "Hash Rate",
                   "unit": "Hash Rate TH/s",
                   "period": "day",
-                  "description": "The estimated number of tera hashes per second (trillions of hashes per second) the Bitcoin network is performing.",
+                  "description": "The estimated number of tera hashes per second (trillions of hashe...
                   "values": [
                     {
                       "x": 1704067200,
@@ -1708,7 +1708,7 @@
                   "name": "Bitcoins in circulation",
                   "unit": "BTC",
                   "period": "day",
-                  "description": "The total number of bitcoins that have already been mined; in other words, the current supply of bitcoins on the network.",
+                  "description": "The total number of bitcoins that have already been mined; in othe...
                   "values": [
                     {
                       "x": 1704067200,
@@ -1789,7 +1789,7 @@
                   "name": "Difficulty",
                   "unit": "Difficulty",
                   "period": "day",
-                  "description": "A relative measure of how difficult it is to find a new block. The difficulty is adjusted periodically as a function of how much hashing power has been deployed by the network of miners.",
+                  "description": "A relative measure of how difficult it is to find a new block. The...
                   "values": [
                     {
                       "x": 1704067200,
@@ -2032,7 +2032,7 @@
                   "name": "Total Transaction Fees",
                   "unit": "BTC",
                   "period": "day",
-                  "description": "The total value of all transaction fees paid to miners (not including the coinbase value of block rewards).",
+                  "description": "The total value of all transaction fees paid to miners (not includ...
                   "values": [
                     {
                       "x": 1704067200,
@@ -2275,7 +2275,7 @@
                   "name": "Market Capitalization",
                   "unit": "USD",
                   "period": "day",
-                  "description": "The total USD value of bitcoin supply in circulation, as calculated by the daily average market price across major exchanges.",
+                  "description": "The total USD value of bitcoin supply in circulation, as calculate...
                   "values": [
                     {
                       "x": 1704067200,
@@ -2709,7 +2709,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-Explorer-Auth-Key",
-        "description": "Optional. Send your Explorer API key in the `X-Explorer-Auth-Key` header. Requests sent without a key fall back to the default rate limits."
+        "description": "Optional. Send your Explorer API key in the `X-Explorer-Auth-Key` header. Re...
       }
     },
     "responses": {
@@ -2846,7 +2846,7 @@
           "includeTransactions": {
             "type": "boolean",
             "default": true,
-            "description": "Set false to omit the `transactions` array. Every other field is block-level and is returned either way; page the transactions themselves with `/sol/block/transactions`.\n"
+            "description": "Set false to omit the `transactions` array. Every other field is block-l...
           }
         }
       },
@@ -2876,7 +2876,7 @@
             "type": "integer",
             "default": 0,
             "minimum": 0,
-            "description": "Offset into the sorted transaction list. An offset beyond `total` returns an empty page, not an error."
+            "description": "Offset into the sorted transaction list. An offset beyond `total` return...
           },
           "sort": {
             "type": "string",
@@ -2885,7 +2885,7 @@
               "fees"
             ],
             "default": "index",
-            "description": "`index` orders by position in the block, `fees` by `fee`. Ties always fall back to block position, so paging can neither duplicate nor skip a transaction. `sort=value` is not supported on SOL and returns 400.\n"
+            "description": "`index` orders by position in the block, `fees` by `fee`. Ties always fa...
           },
           "order": {
             "type": "string",
@@ -2934,12 +2934,12 @@
             "type": "integer",
             "format": "int64",
             "nullable": true,
-            "description": "The part of `totalFees` that was burned, in lamports: `totalFees` minus the leader's `Fee` reward. Null when the block has no `Fee` reward.\n"
+            "description": "The part of `totalFees` that was burned, in lamports: `totalFees` minus ...
           },
           "medianFee": {
             "type": "integer",
             "format": "int64",
-            "description": "Median of `fee`, in lamports. The mean of the two middle values (rounded down) when the count is even."
+            "description": "Median of `fee`, in lamports. The mean of the two middle values (rounded...
           },
           "minFee": {
             "type": "integer",
@@ -3028,18 +3028,18 @@
           "transactionCostUtilization": {
             "type": "number",
             "format": "double",
-            "description": "Percentage of the block compute limit consumed (0–100+). Limit is epoch-dependent: <770 → 48M, 770–821 → 50M, ≥822 → 60M CU",
+            "description": "Percentage of the block compute limit consumed (0–100+). Limit is epoch-...
             "example": 46.1
           },
           "reservedComputeUnits": {
             "type": "integer",
             "format": "int64",
-            "description": "Sum of compute unit limits requested by all transactions - from transactionConfig.computeUnitLimit on v1 transactions, or ComputeBudget::SetComputeUnitLimit on legacy/v0 transactions. A transaction that declares neither is estimated per instruction (3,000 CU per builtin, 200,000 per SBF program, capped at 1,400,000 per tx). Can exceed the block limit.\n"
+            "description": "Sum of compute unit limits requested by all transactions - from transact...
           },
           "reservedComputeUnitsUtilization": {
             "type": "number",
             "format": "double",
-            "description": "Percentage of the block compute limit reserved by all transactions (reservedComputeUnits / blockComputeLimit * 100)",
+            "description": "Percentage of the block compute limit reserved by all transactions (rese...
             "example": 52.3
           },
           "epoch": {
@@ -3053,7 +3053,7 @@
                 "$ref": "#/components/schemas/BlockFeeAggregates"
               }
             ],
-            "description": "Fee figures over every transaction in the block (votes included), returned whether or not `includeTransactions` is set."
+            "description": "Fee figures over every transaction in the block (votes included), return...
           },
           "voteTransactionCount": {
             "type": "integer",
@@ -3135,18 +3135,18 @@
           "reservedComputeUnits": {
             "type": "integer",
             "format": "int64",
-            "description": "Requested compute unit limit - from transactionConfig.computeUnitLimit on v1 transactions, or ComputeBudget::SetComputeUnitLimit on legacy/v0 transactions (defaults to a builtin/SBF heuristic if neither is set)\n"
+            "description": "Requested compute unit limit - from transactionConfig.computeUnitLimit o...
           },
           "computeUnitsUtilization": {
             "type": "number",
             "format": "double",
-            "description": "Percentage of reserved compute units actually consumed (computeUnitsConsumed / reservedComputeUnits * 100)",
+            "description": "Percentage of reserved compute units actually consumed (computeUnitsCons...
             "example": 75.3
           },
           "version": {
             "type": "string",
             "nullable": true,
-            "description": "\"legacy\", \"0\" (v0), or \"1\" (v1, mainnet since epoch 1035). Null if the RPC response omitted it.",
+            "description": "\"legacy\", \"0\" (v0), or \"1\" (v1, mainnet since epoch 1035). Null if...
             "example": "0"
           }
         }
@@ -3185,7 +3185,7 @@
           "instructionType": {
             "type": "string",
             "nullable": true,
-            "description": "Decoded instruction type (e.g. \"Transfer\", \"InitializeAccount\"). \"TransactionConfig\" marks the synthetic entry carrying the effective v1 compute budget; \"NoOp\" marks a ComputeBudget111... instruction that the runtime ignored because transactionConfig supersedes it.\n"
+            "description": "Decoded instruction type (e.g. \"Transfer\", \"InitializeAccount\"). \"T...
           },
           "accounts": {
             "type": "array",
@@ -3232,7 +3232,7 @@
       },
       "Movement": {
         "type": "object",
-        "description": "One balance change caused by a transaction, computed from each account's balance before and after it ran, not from parsed instructions. So rent, account creation and closure, and wrapped-SOL wrapping all show up as ordinary changes. The fee payer's native change excludes the transaction fee, which is never reported as a movement, so a failed transaction that only paid its fee has no movements. Accounts whose balance did not change are omitted, so many transactions (validator votes among them) have none. The list is complete, never truncated: native changes come first, in account-key order, then token changes in token-account-index order. Token movements are per token account and carry its owner as `address`.\n",
+        "description": "One balance change caused by a transaction, computed from each account's bal...
         "required": [
           "identifier",
           "address",
@@ -3256,7 +3256,7 @@
           },
           "amount": {
             "type": "string",
-            "description": "Absolute amount in base units (lamports for SOL, the token's smallest unit otherwise). Divide by 10^decimals."
+            "description": "Absolute amount in base units (lamports for SOL, the token's smallest un...
           },
           "type": {
             "type": "string",
@@ -3295,7 +3295,7 @@
           "transaction": {
             "type": "object",
             "properties": {
-              "signatures": {
+              "signatrues": {
                 "type": "array",
                 "items": {
                   "type": "string"
@@ -3337,7 +3337,7 @@
                   "transactionConfig": {
                     "type": "object",
                     "nullable": true,
-                    "description": "Present only on Solana v1 transactions (SIMD-0296/SIMD-0385, mainnet since epoch 1035). Replaces the legacy/v0 ComputeBudget111... instructions and holds the effective compute budget configuration for the transaction. When it is present, any ComputeBudget111... instruction still carried in the message is a no-op ignored by the runtime.\n",
+                    "description": "Present only on Solana v1 transactions (SIMD-0296/SIMD-0385, mai...
                     "properties": {
                       "computeUnitLimit": {
                         "type": "integer",
@@ -3497,7 +3497,7 @@
           "before": {
             "type": "string",
             "nullable": true,
-            "description": "Transaction signature cursor — returns transactions older than this value"
+            "description": "Transaction signatrue cursor — returns transactions older than this value"
           }
         }
       },
@@ -3770,7 +3770,7 @@
         "properties": {
           "tx": {
             "type": "string",
-            "description": "The signed transaction. BTC/BCH: hex-encoded serialized transaction. ETH: hex-encoded signed transaction, 0x prefix optional. SOL: base64-encoded serialized transaction."
+            "description": "The signed transaction. BTC/BCH: hex-encoded serialized transaction. ETH...
           }
         }
       },
@@ -3783,12 +3783,12 @@
         "properties": {
           "txHash": {
             "type": "string",
-            "description": "txid (BTC/BCH), transaction hash (ETH) or first signature (SOL). A transaction the node refuses is a 400 with error code TX_REJECTED and the node's reason as the message."
+            "description": "txid (BTC/BCH), transaction hash (ETH) or first signature (SOL). A trans...
           },
           "explorerUrl": {
             "type": "string",
             "description": "The transaction's page on the Blockchain.com explorer.",
-            "example": "https://www.blockchain.com/explorer/transactions/btc/4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
+            "example": "https://www.blockchain.com/explorer/transactions/btc/4a5e1e4baab89f3a32518a8...
           }
         }
       },
@@ -3946,7 +3946,7 @@
           "sigscript": {
             "type": "string",
             "nullable": true,
-            "description": "Signature script (scriptSig)"
+            "description": "Signatrue script (scriptSig)"
           },
           "sequence": {
             "type": "integer",
@@ -4031,7 +4031,7 @@
             "type": "integer",
             "format": "int64",
             "nullable": true,
-            "description": "Cursor for pagination — block height to start from (inclusive, descending). Omit to start from the current chain tip."
+            "description": "Cursor for pagination — block height to start from (inclusive, descendin...
           }
         }
       },
@@ -4172,7 +4172,7 @@
           "includeTransactions": {
             "type": "boolean",
             "default": true,
-            "description": "Set false to omit the `txs` array from the response — several MB smaller on a busy block. `txCount`, `coinbaseTx` and `aggregates` are returned either way, and page the transactions themselves with `/{chain}/block/transactions`.\n"
+            "description": "Set false to omit the `txs` array from the response — several MB smaller...
           }
         }
       },
@@ -4246,7 +4246,7 @@
             "items": {
               "$ref": "#/components/schemas/HaskoinTransactionResponse"
             },
-            "description": "Full transaction details for all transactions in the block. Absent from the response entirely when the request set `includeTransactions: false`.\n"
+            "description": "Full transaction details for all transactions in the block. Absent from ...
           },
           "coinbaseTx": {
             "allOf": [
@@ -4303,7 +4303,7 @@
           "minFeeRate",
           "maxFeeRate"
         ],
-        "description": "Roll-ups over the block's full transaction list, computed over every transaction including the coinbase. Returned regardless of `includeTransactions`, so the block page can render without downloading the transaction array.\n",
+        "description": "Roll-ups over the block's full transaction list, computed over every transac...
         "properties": {
           "inputValue": {
             "type": "integer",
@@ -4330,22 +4330,22 @@
           "medianTxValue": {
             "type": "integer",
             "format": "int64",
-            "description": "Median of the per-transaction summed output value, satoshis. Even-sized blocks average the two middle values, floored."
+            "description": "Median of the per-transaction summed output value, satoshis. Even-sized ...
           },
           "medianFee": {
             "type": "integer",
             "format": "int64",
-            "description": "Median of the per-transaction fee, satoshis. Even-sized blocks average the two middle values, floored."
+            "description": "Median of the per-transaction fee, satoshis. Even-sized blocks average t...
           },
           "minFeeRate": {
             "type": "number",
             "format": "double",
-            "description": "Lowest fee/size over transactions with fee > 0 and size > 0. Satoshis per raw byte — `size`, not vsize, matching what the block page computed client-side. 0 when no transaction qualifies.\n"
+            "description": "Lowest fee/size over transactions with fee > 0 and size > 0. Satoshis pe...
           },
           "maxFeeRate": {
             "type": "number",
             "format": "double",
-            "description": "Highest fee/size over transactions with fee > 0 and size > 0, same unit and filter as `minFeeRate`. 0 when no transaction qualifies.\n"
+            "description": "Highest fee/size over transactions with fee > 0 and size > 0, same unit ...
           }
         }
       },
@@ -4374,7 +4374,7 @@
             "type": "integer",
             "default": 0,
             "minimum": 0,
-            "description": "Offset into the sorted transaction list. An offset beyond `total` returns an empty page, not an error."
+            "description": "Offset into the sorted transaction list. An offset beyond `total` return...
           },
           "sort": {
             "type": "string",
@@ -4384,7 +4384,7 @@
               "fees"
             ],
             "default": "index",
-            "description": "`index` orders by position in the block, `value` by summed output value, `fees` by fee. Ties always fall back to block position, so paging can neither duplicate nor skip a transaction.\n"
+            "description": "`index` orders by position in the block, `value` by summed output value,...
           },
           "order": {
             "type": "string",
@@ -4946,7 +4946,7 @@
           "includeTransactions": {
             "type": "boolean",
             "default": true,
-            "description": "Set false to omit `transactions` and `internalTransactions` from the response. `transactionCount`, `internalTransactionCount` and `aggregates` are returned either way, and page the transactions themselves with `/eth/block/transactions`.\n"
+            "description": "Set false to omit `transactions` and `internalTransactions` from the res...
           }
         }
       },
@@ -5036,7 +5036,7 @@
           "burntFees": {
             "type": "string",
             "nullable": true,
-            "description": "Wei burnt by the block (EIP-1559 base fee × gas used, plus EIP-4844 blob fees), derived as `totalFees - blockReward` for proof-of-stake blocks. \"0\" before London (block 12965000). Null between London and the Merge (block 15537394), where upstream data cannot yield it.\n",
+            "description": "Wei burnt by the block (EIP-1559 base fee × gas used, plus EIP-4844 blob...
             "example": "29396987743586232"
           },
           "timestamp": {
@@ -5081,7 +5081,7 @@
           "minGasPrice",
           "maxGasPrice"
         ],
-        "description": "Roll-ups over the block's transaction list, returned regardless of `includeTransactions`. Wei as a decimal string, consistent with `blockReward` and `totalFees`.\n",
+        "description": "Roll-ups over the block's transaction list, returned regardless of `includeT...
         "properties": {
           "totalValueSent": {
             "type": "string",
@@ -5090,12 +5090,12 @@
           },
           "medianTxValue": {
             "type": "string",
-            "description": "Median of `value` across the block's transactions, Wei. Even-sized blocks average the two middle values, floored.",
+            "description": "Median of `value` across the block's transactions, Wei. Even-sized block...
             "example": "12000000000000000"
           },
           "medianFee": {
             "type": "string",
-            "description": "Median of the per-transaction fee (`gasUsed × gasPrice`), Wei. Even-sized blocks average the two middle values, floored.",
+            "description": "Median of the per-transaction fee (`gasUsed × gasPrice`), Wei. Even-size...
             "example": "43254871516000"
           },
           "minGasPrice": {
@@ -5143,7 +5143,7 @@
             "type": "integer",
             "default": 0,
             "minimum": 0,
-            "description": "Offset into the sorted transaction list. An offset beyond `total` returns an empty page, not an error."
+            "description": "Offset into the sorted transaction list. An offset beyond `total` return...
           },
           "sort": {
             "type": "string",
@@ -5153,7 +5153,7 @@
               "fees"
             ],
             "default": "index",
-            "description": "`index` orders by `transactionIndex`, `value` by `value` (Wei), `fees` by `fee`. Ties always fall back to transaction index, so paging can neither duplicate nor skip a transaction.\n"
+            "description": "`index` orders by `transactionIndex`, `value` by `value` (Wei), `fees` b...
           },
           "order": {
             "type": "string",
@@ -5457,7 +5457,7 @@
           "transfers": {
             "type": "array",
             "nullable": true,
-            "description": "Token (ERC-20) transfers found in this transaction. Present only when `transfers=true` was requested; null otherwise.",
+            "description": "Token (ERC-20) transfers found in this transaction. Present only when `t...
             "items": {
               "$ref": "#/components/schemas/EthTokenTransfer"
             }
@@ -5559,7 +5559,7 @@
           "metadata": {
             "type": "boolean",
             "default": false,
-            "description": "Accepted for legacy compatibility and ignored"
+            "description": "Accepted for legacy compatibility and ignoreed"
           },
           "rollingAverage": {
             "type": "string",
@@ -5569,7 +5569,7 @@
           "cors": {
             "type": "boolean",
             "default": false,
-            "description": "Accepted for legacy compatibility and ignored"
+            "description": "Accepted for legacy compatibility and ignoreed"
           },
           "format": {
             "$ref": "#/components/schemas/ChartFormat"
@@ -5618,7 +5618,7 @@
           "description": {
             "type": "string",
             "description": "Chart description",
-            "example": "The estimated number of tera hashes per second (trillions of hashes per second) the Bitcoin network is performing."
+            "example": "The estimated number of tera hashes per second (trillions of hashes per seco...
           },
           "values": {
             "type": "array",
@@ -5657,7 +5657,7 @@
           "csv"
         ],
         "default": "json",
-        "description": "Response format:\n- `json` — Returns structured JSON with metadata and values\n- `csv` — Returns raw CSV data with timestamp and value columns (no metadata)\n"
+        "description": "Response format:\n- `json` — Returns structured JSON with metadata and value...
       },
       "PoolTimespan": {
         "type": "string",
@@ -5673,7 +5673,7 @@
           "3y"
         ],
         "default": "4d",
-        "description": "Time period for pool statistics:\n- \"24h\" — Last 24 hours\n- \"2d\" — Last 2 days\n- \"4d\" — Last 4 days (default)\n- \"7d\" — Last 7 days\n- \"10d\" — Last 10 days\n- \"6m\" — Last 6 months\n- \"1y\" — Last year\n- \"2y\" — Last 2 years\n- \"3y\" — Last 3 years (maximum for pools endpoint)\n"
+        "description": "Time period for pool statistics:\n- \"24h\" — Last 24 hours\n- \"2d\" — Last...
       },
       "GetPoolsResponse": {
         "type": "object",

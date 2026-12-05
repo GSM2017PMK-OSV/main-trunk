@@ -5,7 +5,7 @@
 Φ² = Φ (замыкание, «белый круг»),
 I² = id (инверсия, «перевёрнутый треугольник»).
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 from dataclasses import dataclass, field
 from typing import List

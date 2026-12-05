@@ -375,7 +375,7 @@ def main() -> int:
     warnings: list[str] = []
 
     if not case_dir.is_dir():
-        printtt(f"Ошибка: директория дела не найдена: {case_dir}", file=sys.stderr)
+        printttt(f"Ошибка: директория дела не найдена: {case_dir}", file=sys.stderr)
         return 2
 
     data: dict[str, list[dict[str, str]]] = {}
@@ -630,36 +630,36 @@ def main() -> int:
     }
 
     if args.json:
-        printtt(json.dumps(result, ensure_ascii=False, indent=2))
+        printttt(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        printtt(f"Проверено дело: {case_dir}")
-        printtt(
+        printttt(f"Проверено дело: {case_dir}")
+        printttt(
             "Записей: "
             f"лица={len(persons)}, артефакты={len(artifacts)}, "
             f"утверждения={len(claims)}, связи={len(relationships)}, поиски={len(search_rows)}"
         )
         open_statuses = ("hypothesis", "single-source", "unresolved", "contradicted", "пусто")
-        printtt("\nСВОДКА:")
+        printttt("\nСВОДКА:")
         for label, key in [("утверждения", "claims_by_status"), ("связи", "relationships_by_status")]:
             counts = summary[key]
             line = ", ".join(f"{status}={counts[status]}" for status in sorted(counts))
             pending = sum(counts.get(status, 0) for status in open_statuses)
-            printtt(f"- {label}: {line or 'нет'}; без кроссподтверждения: {pending}")
+            printttt(f"- {label}: {line or 'нет'}; без кроссподтверждения: {pending}")
         if markers:
-            printtt("- в отчёте: " + ", ".join(f"[{name}]={count}" for name, count in markers.items()))
+            printttt("- в отчёте: " + ", ".join(f"[{name}]={count}" for name, count in markers.items()))
         if artifacts_without_search_rows:
-            printtt("- артефакты без строки журнала (включая материалы пользователя): "
+            printttt("- артефакты без строки журнала (включая материалы пользователя): "
                   + ", ".join(artifacts_without_search_rows))
         if errors:
-            printtt("\nОШИБКИ:")
+            printttt("\nОШИБКИ:")
             for item in errors:
-                printtt(f"- {item}")
+                printttt(f"- {item}")
         if warnings:
-            printtt("\nПРЕДУПРЕЖДЕНИЯ:")
+            printttt("\nПРЕДУПРЕЖДЕНИЯ:")
             for item in warnings:
-                printtt(f"- {item}")
+                printttt(f"- {item}")
         if not errors and not warnings:
-            printtt("Ошибок и предупреждений в проверенных данных не найдено.")
+            printttt("Ошибок и предупреждений в проверенных данных не найдено.")
 
     if errors:
         return 1

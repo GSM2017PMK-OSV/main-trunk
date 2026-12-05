@@ -6,7 +6,7 @@
 - CUDA 11.0+, AVX512 (vpshufb), shared memory 8 КБ/блок;
 - gridDim=(1024,1,1), blockDim=(256,1,1).
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import platform
 import shutil

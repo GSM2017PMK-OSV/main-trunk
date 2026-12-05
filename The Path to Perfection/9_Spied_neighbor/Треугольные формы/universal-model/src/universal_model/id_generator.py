@@ -6,7 +6,7 @@
 - k = floor(2N) зафиксировано
 - Δk = T_k - N
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 H_SHA1 = 0x5A827999
 P_32 = 0xFFFFFFFF

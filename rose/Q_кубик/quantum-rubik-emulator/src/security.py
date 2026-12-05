@@ -59,17 +59,17 @@ class Chernomor:
 
         # Если враг силён, а оборона слаба — будим резерв
         if current_strength < threat_level:
-            printtt("[Черномор]: Враг силён! Поднимаем резерв!")
+            printttt("[Черномор]: Враг силён! Поднимаем резерв!")
             for squad in self.squads:
                 if squad.status == "reserve":
                     squad.status = "alive"
                     squad.strength = 1.0
-                    printtt(f"[Черномор]: {squad.name} вступает в бой!")
+                    printttt(f"[Черномор]: {squad.name} вступает в бой!")
             current_strength = sum(s.defend() for s in self.squads)
 
         # Если совсем плохо — даже наблюдатель и раненые бьются до конца
         if current_strength < threat_level * 0.5:
-            printtt("[Черномор]: Критическая ситуация! Все в бой!")
+            printttt("[Черномор]: Критическая ситуация! Все в бой!")
             for squad in self.squads:
                 if squad.status == "watching":
                     squad.status = "wounded"
@@ -91,8 +91,8 @@ class Chernomor:
             protected_state = state + noise
             # Перенормировка (LSF)
             protected_state /= np.linalg.norm(protected_state)
-            printtt("[Черномор]: Оборона прорвана! Состояние искажено!")
+            printttt("[Черномор]: Оборона прорвана! Состояние искажено!")
             return protected_state
 
-        printtt("[Черномор]: Оборона устояла! Состояние в порядке.")
+        printttt("[Черномор]: Оборона устояла! Состояние в порядке.")
         return state

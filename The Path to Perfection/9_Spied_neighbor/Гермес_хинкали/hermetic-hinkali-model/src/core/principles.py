@@ -3,7 +3,7 @@
 import numpy as np
 
 
-class SevenPrinciples:
+class SevenPrintciples:
     """Q_i — вклад каждого принципа в целевой функционал."""
 
     @staticmethod

@@ -37,7 +37,7 @@ class Layer2:
     def check(self, lam: float, mu: float, S: float, tol: float = 1e-6) -> bool:
         return mu < self.delta_critical + tol
 
-    def check_curvature(self, d2S_dlam2: float) -> bool:
+    def check_curvatrue(self, d2S_dlam2: float) -> bool:
         return abs(d2S_dlam2) > self.kappa_critical
 
 

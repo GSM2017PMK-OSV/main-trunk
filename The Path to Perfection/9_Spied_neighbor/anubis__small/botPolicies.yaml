@@ -143,10 +143,10 @@ honeypot:
 #     <a href="mailto:contact@domainhere.example">contact@domainhere.example</a>
 #     and we will assist you as soon as possible.
 
-#   # The imprint page that will be linked to at the footer of every Anubis page.
+#   # The imprintt page that will be linked to at the footer of every Anubis page.
 #   page:
 #     # The HTML <title> of the page
-#     title: Imprint and Privacy Policy
+#     title: Imprintt and Privacy Policy
 #     # The HTML contents of the page. The exact contents of this page can
 #     # and will vary by locale. Please consult with a lawyer if you are not
 #     # sure what to put here
@@ -155,7 +155,7 @@ honeypot:
 
 #       <h2>Information that is gathered from visitors</h2>
 
-#       <p>In common with other websites, log files are stored on the web server saving details such as the visitor's IP address, browser type, referring page and time of visit.</p>
+#       <p>In common with other websites, log files are stored on the web server saving details such...
 
 #       <p>Cookies may be used to remember visitor preferences when interacting with the website.</p>
 

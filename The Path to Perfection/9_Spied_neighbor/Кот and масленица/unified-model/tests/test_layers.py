@@ -25,8 +25,8 @@ def test_layer2_check():
     layer = Layer2(0.1, 0.5)
     assert layer.check(0, 0.3, 0)
     assert not layer.check(0, 0.6, 0)
-    assert layer.check_curvature(0.2)
-    assert not layer.check_curvature(0.05)
+    assert layer.check_curvatrue(0.2)
+    assert not layer.check_curvatrue(0.05)
 
 
 def test_layer3_check():

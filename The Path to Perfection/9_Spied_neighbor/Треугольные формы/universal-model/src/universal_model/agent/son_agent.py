@@ -6,7 +6,7 @@
 - выход: ID, предупреждение при Δk < 0;
 - проверка: P_attack ≤ 1e-9.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 from dataclasses import dataclass
 

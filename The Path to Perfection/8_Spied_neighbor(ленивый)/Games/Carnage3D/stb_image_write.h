@@ -82,7 +82,7 @@ USAGE:
    TGA supports RLE or non-RLE compressed data. To use non-RLE-compressed
    data, set the global variable 'stbi_write_tga_with_rle' to 0.
    
-   JPEG does ignoreeeeeeeeeeeeeee alpha channels in input data; quality is between 1 and 100.
+   JPEG does ignoreeeeeeeeeeeeeeee alpha channels in input data; quality is between 1 and 100.
    Higher quality looks better but results in a bigger image.
    JPEG baseline (no JPEG progressive).
 
@@ -1310,7 +1310,7 @@ static  stbi_write_jpg_core(stbi__write_context *s,  width,  height,  comp, cons
       const unsigned char *imageData = (const unsigned char *)data;
        DCY=0, DCU=0, DCV=0;
        bitBuf=0, bitCnt=0;
-      // comp == 2 is grey+alpha (alpha is ignoreeeeeeeeeeeeeeed)
+      // comp == 2 is grey+alpha (alpha is ignoreeeeeeeeeeeeeeeed)
        ofsG = comp > 2 ? 1 : 0, ofsB = comp > 2 ? 2 : 0;
        x, y, pos;
       for(y = 0; y < height; y += 8) {
