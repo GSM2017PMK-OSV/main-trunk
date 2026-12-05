@@ -18,6 +18,8 @@ from .templates import (
     generate_license_agreement, generate_nda,
     generate_payment_split, generate_consent_form, generate_all,
 )
+from .rights import RightsRegistry, Right
+from .privilege import SelfIncriminationGuard, PrivilegeInvocation
 
 __all__ = [
     "ModelConfig", "DEFAULT_CONFIG",
@@ -32,7 +34,11 @@ __all__ = [
     "DEFCON", "ReverseProtection", 
     "LocalChain", "Block", "Notary", "NotaryRecord", "TimeStamper",
     "generate_license_agreement", "generate_nda",
-    "generate_payment_split", "generate_consent_form", "generate_all",
+    "generate_payment_split", 
+    "generate_consent_form", 
+    "generate_all",
+    "RightsRegistry", "Right", "SelfIncriminationGuard",
+            "PrivilegeInvocation"
 ]
 
 __version__ = "0.1.0"
