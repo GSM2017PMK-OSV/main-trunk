@@ -61,6 +61,21 @@ def metastrategy(threat: str = "war"):
     print(m.select_doctrine(threat, {"budget": 1e6}))
 
 @app.command()
+def security():
+    """Контур защиты ГШ: тестовый сценарий."""
+    from .security.security_loop import SecurityLoop
+    from .security.core import ThreatType
+    loop = SecurityLoop()
+    hist = loop.run([
+        [ThreatType.DRONE],
+        [ThreatType.SABOTEUR, ThreatType.SNIPER],
+        [ThreatType.MISSILE, ThreatType.INSIDER],
+    ])
+    for h in hist:
+        print(h)
+    print(loop.summary())
+
+@app.command()
 def agents():
     """Запуск агентов."""
     ctx = {"n": 8, "q": 1e-3, "strong": True, "g": 10}
