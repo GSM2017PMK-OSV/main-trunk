@@ -1,0 +1,736 @@
+/* Дополнение к общему слою @iskra/apps: только то, чего в нём нет.
+   Палитра берётся из тех же токенов, поэтому тёмная тема работает сама. */
+
+.note {
+  border-left: 3px solid var(--accent);
+  background: var(--surface-sunken);
+}
+
+.note p {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+}
+
+.note p:first-child {
+  margin-top: 0;
+}
+
+.note__title {
+  font-weight: 600;
+  color: var(--text) !important;
+}
+
+.spark {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: 96px;
+  margin: 4px 0 12px;
+  overflow: visible;
+}
+
+.spark__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  /* preserveAspectRatio="none" растягивает кадр по ширине карточки;
+     без этого линия утолщалась бы вместе с ним. */
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.spark__area {
+  fill: var(--accent-soft);
+  stroke: none;
+}
+
+/* Пять полей калькулятора на телефоне: две колонки, на узком экране — одна.
+   Ширину задаёт сетка, поэтому ограничение общего слоя снимаем. */
+#trade-form .fields-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+#trade-form .field input {
+  max-width: none;
+  font-size: 16px; /* iOS и Samsung не зумируют поле с 16 px */
+}
+
+/* Таблицы на телефоне прокручиваются горизонтально внутри карточки,
+   а не растягивают страницу: карточка и обёртка получают min-width: 0,
+   иначе флекс-элемент не даёт содержимому сжаться и страница шире экрана. */
+.card,
+.table-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page {
+  min-width: 0;
+}
+
+.table-wrap table {
+  min-width: 0;
+}
+
+#log .table-wrap table {
+  min-width: 0;
+}
+
+#log td form {
+  margin: 0;
+}
+
+#log td button {
+  padding: 4px 8px;
+  font-size: 12.5px;
+}
+
+.kpi__value .badge {
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 16px 12px;
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Значение KPI в полторы строки: режим рынка — фраза, а не число. */
+.kpi__value--small {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* В широкой таблице первая колонка остаётся на месте при прокрутке:
+   иначе на телефоне видно числа без подписи уровня. */
+.table-wrap--sticky th:first-child,
+.table-wrap--sticky td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.table-wrap--sticky thead th:first-child {
+  background: var(--surface-sunken);
+}
+
+/* Телефон: таблицы результата и журнала становятся карточками «подпись —
+   значение». Горизонтальная прокрутка на узком экране прячет как раз то,
+   ради чего таблица нужна, — перевес и ожидание. */
+@media (max-width: 640px) {
+  .table-wrap--cards {
+    overflow: visible;
+  }
+
+  .table-wrap--cards table,
+  .table-wrap--cards thead,
+  .table-wrap--cards tbody,
+  .table-wrap--cards tr,
+  .table-wrap--cards td {
+    display: block;
+    width: 100%;
+  }
+
+  .table-wrap--cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table-wrap--cards tr {
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .table-wrap--cards tr:first-child {
+    border-top: 0;
+  }
+
+  .table-wrap--cards td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+    text-align: right;
+  }
+
+  .table-wrap--cards td::before {
+    content: attr(data-label);
+    flex: 0 1 auto;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--text-soft);
+    text-align: left;
+  }
+
+  .table-wrap--cards td[data-label="Сторона"] {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .table-wrap--cards td[data-label="Сторона"]::before {
+    display: none;
+  }
+
+  .table-wrap--cards td[data-label=""] {
+    justify-content: flex-end;
+    padding-top: 6px;
+  }
+
+  .table-wrap--cards td[data-label=""]::before {
+    display: none;
+  }
+}
+
+/* Второстепенные колонки широких таблиц: на телефоне их место занимает
+   главное — удаление уровня и перевес хвоста. Полные данные остаются в DOM
+   и видны на широком экране. */
+@media (max-width: 640px) {
+  .col-optional {
+    display: none;
+  }
+
+  .table-wrap table {
+    min-width: 0;
+  }
+}
+
+/* Подписи колонок: полная на широком экране, короткая на телефоне. */
+.label-short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .label-full {
+    display: none;
+  }
+
+  .label-short {
+    display: inline;
+  }
+
+  /* Плотнее ячейки: иначе четыре колонки не помещаются в 366 px. */
+  .table-wrap th,
+  .table-wrap td {
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: 13px;
+  }
+}
+
+/* Карточка источника: пары «подпись — значение» без таблицы.
+   На телефоне это две колонки, на широком — три. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 18px;
+  margin: 12px 0;
+}
+
+.facts > div {
+  min-width: 0;
+}
+
+.facts dt {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+#data-form input[type="file"] {
+  max-width: none;
+  padding: 9px 10px;
+  background: var(--surface-sunken);
+}
+
+#data-form .actions {
+  margin-top: 2px;
+}
+
+#data .status {
+  margin: 4px 0 12px;
+}
+
+/* Бейдж режима внутри KPI: общий слой запрещает перенос, и на узкой
+   карточке «Средняя волатильность» вылезает за правый край. */
+.kpi__value .badge {
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.kpi {
+  overflow: hidden;
+}
+
+/* Кнопка обновления и подпись рядом: кнопка не должна занимать всю строку
+   на широком экране, а на телефоне подпись уходит под неё. */
+#refresh-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 4px 0 14px;
+}
+
+#refresh-form button {
+  flex: 0 0 auto;
+}
+
+.hint--inline {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* ---------- Свечной график ---------- */
+
+.chart {
+  position: relative;
+  margin: 6px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+  /* Ширина ограничена, чтобы пропорции 2:1 совпадали с viewBox: иначе
+     на широком экране подписи осей растягивались бы вместе с рисунком. */
+  max-width: 640px;
+}
+
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+}
+
+.chart__grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.75;
+}
+
+.chart__axis {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__axis--x {
+  font-size: 10.5px;
+}
+
+.chart__wick {
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart__body {
+  fill: currentColor;
+  stroke: none;
+}
+
+.chart__candle--up {
+  color: #12855f;
+}
+
+.chart__candle--down {
+  color: #c0392b;
+}
+
+.chart__level {
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart__level--spot {
+  stroke: var(--accent);
+}
+
+.chart__level--strike {
+  stroke: var(--text-muted);
+}
+
+/* Подложка подписи уровня: свечи под линией иначе просвечивают через буквы. */
+.chart__level-chip-bg {
+  fill: #ffffff;
+  fill-opacity: 0.86;
+}
+
+.chart__level-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--accent);
+}
+
+.chart__level--strike-label {
+  fill: var(--text-muted);
+}
+
+.chart__hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.chart__hit:hover,
+.chart__hit:focus {
+  fill: var(--accent);
+  fill-opacity: 0.08;
+}
+
+.chart__tip {
+  position: absolute;
+  z-index: 3;
+  max-width: 240px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(20, 32, 47, 0.94);
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.35;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(15, 28, 47, 0.24);
+}
+
+.chart__tip b {
+  font-weight: 600;
+}
+
+.chart__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 10px 0 4px;
+}
+
+.chart__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 13px;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chip--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.chip--active:hover {
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .chart__svg {
+    aspect-ratio: 640 / 360;
+  }
+
+  .chip {
+    padding: 6px 12px;
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- Рекомендация ---------- */
+
+/* Длинное значение «+24,4 п.п.» в узкой колонке KPI: цифры того же кегля, но
+   без переноса по пробелу, иначе единица уезжает на вторую строку. */
+.kpi__value--plain {
+  white-space: nowrap;
+  font-size: 16px;
+}
+
+.advice__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 2px 0 8px;
+}
+
+.advice__confidence {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.advice__title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.advice__reason {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.advice__trigger {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.advice__subtitle {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--text-soft);
+  text-transform: uppercase;
+}
+
+/* Шкала порогов: зоны роста и падения, полоса ожидания и метка цены. */
+
+.gauge {
+  margin: 10px 0 6px;
+}
+
+.gauge__track {
+  position: relative;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  overflow: visible;
+}
+
+.gauge__zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 6px;
+}
+
+.gauge__zone--up {
+  background: rgba(18, 133, 95, 0.22);
+}
+
+.gauge__zone--wait {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(120, 136, 156, 0.16),
+    rgba(120, 136, 156, 0.16) 4px,
+    rgba(120, 136, 156, 0.06) 4px,
+    rgba(120, 136, 156, 0.06) 8px
+  );
+}
+
+.gauge__zone--down {
+  background: rgba(192, 57, 43, 0.2);
+}
+
+.gauge__mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 2px;
+  transform: translateX(-1px);
+}
+
+.gauge__mark--fair {
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.gauge__mark--price {
+  background: var(--text);
+  z-index: 2;
+}
+
+.gauge__bubble {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--text);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gauge__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 9px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.gauge__band-label {
+  text-align: center;
+  flex: 1 1 auto;
+}
+
+/* Правила выхода: нумерованный список, где номер — порядок применения. */
+
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+
+.rule {
+  position: relative;
+  padding: 9px 0 9px 32px;
+  border-top: 1px solid var(--border);
+  counter-increment: rule;
+}
+
+.rule:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.rule::before {
+  content: counter(rule);
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 21px;
+  text-align: center;
+}
+
+.rule:first-child::before {
+  top: 4px;
+}
+
+.rule__title {
+  margin: 0 0 2px;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.rule__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.cautions {
+  margin: 10px 0 0;
+  padding: 9px 11px 9px 26px;
+  border-radius: 9px;
+  background: var(--surface-sunken);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.cautions li + li {
+  margin-top: 4px;
+}
+
+@media (max-width: 560px) {
+  .gauge__labels {
+    font-size: 10.5px;
+  }
+
+  .gauge__band-label {
+    display: none;
+  }
+}
+
+/* ---------- Диагностика источника ---------- */
+
+/* Блок свёрнут: в обычной работе он не нужен, при сбое раскрывается и отвечает
+   на вопрос «тот ли адрес и пускает ли контур». */
+.diag {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.diag > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  list-style: none;
+}
+
+.diag > summary::-webkit-details-marker {
+  display: none;
+}
+
+.diag > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 14px;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+
+.diag[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.diag .facts {
+  margin-top: 8px;
+}
+
+.diag code {
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
