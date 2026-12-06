@@ -1,0 +1,10 @@
+{
+  "name": "analiz-ekstremalnykh-dvizhenij-btc",
+  "version": "1.3.0",
+  "entry": "server.js",
+  "health": true,
+  "access": "private",
+  "storage": {
+    "kind": "sqlite"
+  }
+}
