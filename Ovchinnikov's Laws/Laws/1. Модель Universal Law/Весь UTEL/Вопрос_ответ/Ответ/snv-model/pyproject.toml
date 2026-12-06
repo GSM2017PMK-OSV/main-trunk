@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snv-model"
+version = "0.1.0"
+description = "Модель «Сложно, но возможно»: сложность иероглифа, забывание, расписание повторов, обучение по данным"
+requires-python = ">=3.9"
+dependencies = ["numpy", "pandas", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+system = ["psutil"]
+
+[tool.setuptools]
+packages = ["snv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
