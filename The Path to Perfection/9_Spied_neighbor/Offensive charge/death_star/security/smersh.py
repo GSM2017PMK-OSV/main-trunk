@@ -6,8 +6,9 @@
 - фильтрация внутренних угроз
 - «смерш» = смерть шпионам
 """
+
 from dataclasses import dataclass, field
-import hashlib
+
 
 @dataclass
 class Agent:
@@ -16,6 +17,7 @@ class Agent:
     trust: float = 1.0
     flagged: bool = False
     history: list = field(default_factory=list)
+
 
 class Smersh:
     """Военная контрразведка: проверка агентов и внутренних процессов."""
@@ -47,8 +49,7 @@ class Smersh:
         if a.trust < self.threshold:
             a.flagged = True
             self.blacklist.add(agent_id)
-        self.audit_log.append({"agent": agent_id, "trust": a.trust,
-                                "flagged": a.flagged})
+        self.audit_log.append({"agent": agent_id, "trust": a.trust, "flagged": a.flagged})
         return {"agent": agent_id, "trust": a.trust, "flagged": a.flagged}
 
     def detect(self, threat) -> dict:

@@ -1,10 +1,12 @@
 """CLI: демонстрация трансформации."""
 
 from __future__ import annotations
-from mashka import CivilAgent, AbsurdAction, CivilContext, HorizontalRequest
-from .ontology import ArmyAgent, ArmyContext
-from .bridge import route, Environment
+
+from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
+
+from .bridge import Environment, route
 from .culture import Culture, vertical_form
+from .ontology import ArmyAgent, ArmyContext
 
 
 def main() -> None:

@@ -1,8 +1,8 @@
 """Демо: два репозитория работают вместе."""
 
-from mashka import CivilAgent, AbsurdAction, CivilContext, HorizontalRequest
 from army import ArmyAgent, ArmyContext, cycle
-from army.bridge import route, Environment
+from army.bridge import Environment, route
+from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 
 
 def main():

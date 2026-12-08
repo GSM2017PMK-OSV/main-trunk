@@ -1,4 +1,6 @@
 """Учебный план: от простого к сложному, авто-регуляция сложности."""
+
+
 class Curriculum:
     def __init__(self, start: int = 2, max_n: int = 12, patience: int = 3):
         self.n = start

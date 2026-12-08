@@ -1,8 +1,10 @@
 from snv import system
 
+
 def test_detect():
     r = system.detect()
     assert r.cpu_count >= 1
+
 
 def test_config_limits():
     low = system.Resources("Linux", 2, 1.0, "3.11")

@@ -8,8 +8,10 @@
 5. Целостность модели — отравление данных, backdoor, adversarial
 6. Криптозащита — каналы связи, API
 """
+
 from dataclasses import dataclass, field
 from enum import Enum
+
 
 class ThreatType(str, Enum):
     MISSILE = "высокоточный удар"
@@ -22,20 +24,23 @@ class ThreatType(str, Enum):
     API_ATTACK = "атака на API"
     EXFILTRATION = "утечка"
 
+
 class ThreatLevel(str, Enum):
     LOW = "низкий"
     MEDIUM = "средний"
     HIGH = "высокий"
     CRITICAL = "критический"
 
+
 @dataclass
 class SecurityState:
     level: ThreatLevel = ThreatLevel.LOW
-    shields: float = 1.0          # 0..1 (целостность контура)
+    shields: float = 1.0  # 0..1 (целостность контура)
     alerts: list = field(default_factory=list)
     blocked: int = 0
     detected: int = 0
     neutralized: int = 0
+
 
 class SecurityCore:
     """Командный центр безопасности ГШ."""
@@ -54,10 +59,8 @@ class SecurityCore:
         self.layers[name] = layer
 
     def threat_level(self, threats: list[ThreatType]) -> ThreatLevel:
-        critical = {ThreatType.MISSILE, ThreatType.INSIDER,
-                    ThreatType.POISONING, ThreatType.EXFILTRATION}
-        high = {ThreatType.SABOTEUR, ThreatType.SNIPER,
-                ThreatType.ADVERSARIAL, ThreatType.API_ATTACK}
+        critical = {ThreatType.MISSILE, ThreatType.INSIDER, ThreatType.POISONING, ThreatType.EXFILTRATION}
+        high = {ThreatType.SABOTEUR, ThreatType.SNIPER, ThreatType.ADVERSARIAL, ThreatType.API_ATTACK}
         if any(t in critical for t in threats):
             return ThreatLevel.CRITICAL
         if any(t in high for t in threats):
@@ -93,5 +96,4 @@ class SecurityCore:
         self.state.blocked += blocked
         self.state.detected += len(results)
         self.state.shields = max(0.0, 1.0 - 0.1 * (len(threats) - blocked))
-        return {"level": level.value, "results": results,
-                "shields": self.state.shields}
+        return {"level": level.value, "results": results, "shields": self.state.shields}

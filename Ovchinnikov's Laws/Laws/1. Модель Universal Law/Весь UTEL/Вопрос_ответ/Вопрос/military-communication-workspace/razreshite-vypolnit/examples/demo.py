@@ -1,9 +1,9 @@
 """Демонстрация трансформации: mashka → army."""
 
-from mashka import CivilAgent, AbsurdAction, CivilContext, HorizontalRequest
 from army import ArmyAgent, ArmyContext, cycle
-from army.bridge import route, Environment
+from army.bridge import Environment, route
 from army.culture import Culture, vertical_form
+from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 
 
 def main():

@@ -1,12 +1,14 @@
 """Главный цикл безопасности: постоянный мониторинг и ответ."""
-from ..config import ModelConfig, DEFAULT_CONFIG
+
+from ..config import DEFAULT_CONFIG, ModelConfig
 from .core import SecurityCore, ThreatType
-from .smersh import Smersh
 from .counterintel import CounterIntel
+from .integrity import ModelIntegrity
 from .perimeter import PerimeterDefense
 from .qrf import QuickReactionForce
+from .smersh import Smersh
 from .sniper_def import SniperDefense
-from .integrity import ModelIntegrity
+
 
 class SecurityLoop:
     """Контур защиты ГШ: постоянно включён."""

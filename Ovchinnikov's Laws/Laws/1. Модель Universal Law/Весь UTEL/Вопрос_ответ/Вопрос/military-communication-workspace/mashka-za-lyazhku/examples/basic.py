@@ -1,4 +1,4 @@
-from mashka import CivilAgent, AbsurdAction, CivilContext, HorizontalRequest
+from mashka import CivilAgent, CivilContext, HorizontalRequest
 from mashka.absurd import abduce
 
 

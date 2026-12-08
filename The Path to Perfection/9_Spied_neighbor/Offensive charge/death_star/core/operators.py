@@ -1,5 +1,7 @@
 """Квантовые операторы: H, QFT, U_f, измерение."""
+
 import numpy as np
+
 
 def hadamard(n: int) -> np.ndarray:
     """H^⊗n для n кубитов."""
@@ -8,6 +10,7 @@ def hadamard(n: int) -> np.ndarray:
     for _ in range(n):
         H = np.kron(H, H1)
     return H
+
 
 def qft(n: int) -> np.ndarray:
     """QFT на 2^n измерениях."""
@@ -19,6 +22,7 @@ def qft(n: int) -> np.ndarray:
             Q[x, y] = omega ** (x * y)
     return Q / np.sqrt(N)
 
+
 def oracle(f, n: int, m: int = 1) -> np.ndarray:
     """U_f: |x>|b> -> |x>|b xor f(x)>."""
     N = 2**n
@@ -28,6 +32,7 @@ def oracle(f, n: int, m: int = 1) -> np.ndarray:
         for b in range(M):
             U[(x, b ^ f(x)), (x, b)] = 1.0
     return U
+
 
 def measure(state: np.ndarray, shots: int = 1) -> list[int]:
     """Измерение с вероятностями |amp|^2."""

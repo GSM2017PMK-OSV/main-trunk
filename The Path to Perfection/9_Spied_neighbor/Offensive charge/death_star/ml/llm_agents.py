@@ -1,27 +1,30 @@
 """LLM-агенты с fallback на rule-based."""
-from ..config import ModelConfig, DEFAULT_CONFIG
-from ..ml.recommender import Recommender
+
+from ..config import DEFAULT_CONFIG, ModelConfig
+from ..ml.agents import CommanderAgent, ScoutAgent, SniperAgent
 from ..ml.llm_client import LLMClient
-from ..ml.prompts import (
-    SCOUT_SYSTEM, SNIPER_SYSTEM, COMMANDER_SYSTEM, RECOMMENDER_SYSTEM,
-)
-from ..ml.agents import ScoutAgent, SniperAgent, CommanderAgent
+from ..ml.prompts import (COMMANDER_SYSTEM, RECOMMENDER_SYSTEM, SCOUT_SYSTEM,
+                          SNIPER_SYSTEM)
+from ..ml.recommender import Recommender
+
 
 class LLMScout:
     name = "Скорцени (LLM-разведка)"
+
     def __init__(self, client: LLMClient | None = None):
         self.client = client or LLMClient()
         self.fallback = ScoutAgent()
 
     def act(self, context: dict) -> str:
         prompt = (
-            f"n={context.get('n')}, q={context.get('q')}, "
-            f"strong_hint={context.get('strong')}, g={context.get('g')}"
+            f"n={context.get('n')}, q={context.get('q')}, " f"strong_hint={context.get('strong')}, g={context.get('g')}"
         )
         return self.client.chat(SCOUT_SYSTEM, prompt)
 
+
 class LLMSniper:
     name = "Снайпер (LLM-прицел)"
+
     def __init__(self, client: LLMClient | None = None):
         self.client = client or LLMClient()
         self.fallback = SniperAgent()
@@ -34,10 +37,11 @@ class LLMSniper:
         )
         return self.client.chat(SNIPER_SYSTEM, prompt)
 
+
 class LLMCommander:
     name = "Командир (LLM-кулак)"
-    def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG,
-                 client: LLMClient | None = None):
+
+    def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG, client: LLMClient | None = None):
         self.cfg = cfg
         self.client = client or LLMClient()
         self.rec = Recommender(cfg)
@@ -56,12 +60,14 @@ class LLMCommander:
         out = self.client.json_chat(COMMANDER_SYSTEM, payload)
         if "strategy" not in out:
             return self.fallback.act(context)
-        return (f"[{self.name}] strategy={out.get('strategy')}, "
-                f"eps={out.get('eps')}, T={out.get('T')}, "
-                f"reason={out.get('reason','—')}")
+        return (
+            f"[{self.name}] strategy={out.get('strategy')}, "
+            f"eps={out.get('eps')}, T={out.get('T')}, "
+            f"reason={out.get('reason','—')}"
+        )
 
-def llm_recommend(cfg: ModelConfig = DEFAULT_CONFIG,
-                  client: LLMClient | None = None) -> str:
+
+def llm_recommend(cfg: ModelConfig = DEFAULT_CONFIG, client: LLMClient | None = None) -> str:
     client = client or LLMClient()
     r = Recommender(cfg).recommend()
     return client.chat(RECOMMENDER_SYSTEM, f"Данные: {r}")

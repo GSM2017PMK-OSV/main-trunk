@@ -1,7 +1,10 @@
 """Целостность модели: отравление данных, backdoor, adversarial."""
-from dataclasses import dataclass, field
+
 import hashlib
+from dataclasses import dataclass, field
+
 import numpy as np
+
 
 @dataclass
 class ModelIntegrity:

@@ -10,19 +10,23 @@
 """
 
 from __future__ import annotations
+
 from dataclasses import dataclass
+
 import numpy as np
+
 from .aether_ontology import Aether, AetherState
 
 
 @dataclass
 class AetherParams:
     """Параметры динамики эфира."""
-    arousal_rate: float = 1.5       # скорость возбуждения при переходе
-    decay_rate: float = 0.3         # затухание после пика
-    craving_gain: float = 0.7       # прирост желания после акта
-    craving_decay: float = 0.1      # затухание желания
-    peak_threshold: float = 0.8     # порог пикового состояния
+
+    arousal_rate: float = 1.5  # скорость возбуждения при переходе
+    decay_rate: float = 0.3  # затухание после пика
+    craving_gain: float = 0.7  # прирост желания после акта
+    craving_decay: float = 0.1  # затухание желания
+    peak_threshold: float = 0.8  # порог пикового состояния
     satiation_threshold: float = 0.3
 
 
@@ -30,10 +34,12 @@ def arouse(aether: Aether, p: AetherParams, dt: float = 0.1) -> Aether:
     """Возбуждение эфира при начале перехода."""
     excitation = min(1.0, aether.excitation + p.arousal_rate * dt)
     state = AetherState.PEAK if excitation >= p.peak_threshold else AetherState.AROUSED
-    return aether.model_copy(update={
-        "excitation": excitation,
-        "state": state,
-    })
+    return aether.model_copy(
+        update={
+            "excitation": excitation,
+            "state": state,
+        }
+    )
 
 
 def complete_cycle(aether: Aether, p: AetherParams) -> Aether:
@@ -52,12 +58,14 @@ def complete_cycle(aether: Aether, p: AetherParams) -> Aether:
     else:
         state = AetherState.AROUSED
 
-    return aether.model_copy(update={
-        "excitation": excitation,
-        "cycles_completed": cycles,
-        "craving": craving,
-        "state": state,
-    })
+    return aether.model_copy(
+        update={
+            "excitation": excitation,
+            "cycles_completed": cycles,
+            "craving": craving,
+            "state": state,
+        }
+    )
 
 
 def decay(aether: Aether, p: AetherParams, dt: float = 0.1) -> Aether:

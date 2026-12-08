@@ -1,7 +1,9 @@
 """Сертификат полиномиальности: чем и как доказано."""
-from dataclasses import dataclass, field
-from enum import Enum
+
 import math
+from dataclasses import dataclass
+from enum import Enum
+
 
 class ComplexityClass(str, Enum):
     P = "P"
@@ -9,9 +11,11 @@ class ComplexityClass(str, Enum):
     EXP = "EXP"
     UNKNOWN = "UNKNOWN"
 
+
 @dataclass
 class PolyCertificate:
     """Сертификат: класс, степень, доказательство, допущение."""
+
     claimed_class: ComplexityClass
     degree: int
     is_proven: bool
@@ -28,6 +32,7 @@ class PolyCertificate:
         if self.depends_on_conjecture and not self.is_proven:
             errs.append("допущение без доказательства")
         return errs
+
 
 @dataclass
 class ComplexityEstimate:

@@ -1,19 +1,23 @@
 """DEFCON: уровни правовой защиты (1–5)."""
-from enum import IntEnum
+
 from dataclasses import dataclass, field
+from enum import IntEnum
+
 
 class DEFCON(IntEnum):
-    FIVE = 5   # мирное время: только аудит
-    FOUR = 4   # повышенная: водяные знаки + проверка лицензий
+    FIVE = 5  # мирное время: только аудит
+    FOUR = 4  # повышенная: водяные знаки + проверка лицензий
     THREE = 3  # кризис: обоюдное согласие обязательно
-    TWO = 2    # конфликт: блокировка без подписи Ed25519
-    ONE = 1    # война: полная блокировка + крипто-аудит
+    TWO = 2  # конфликт: блокировка без подписи Ed25519
+    ONE = 1  # война: полная блокировка + крипто-аудит
+
 
 @dataclass
 class DefconState:
     level: DEFCON = DEFCON.FIVE
     triggers: list = field(default_factory=list)
     actions: list = field(default_factory=list)
+
 
 class DefconManager:
     """Управление уровнем правовой защиты."""
@@ -47,8 +51,7 @@ class DefconManager:
         }
         return actions[self.state.level]
 
-    def require(self, has_license: bool, has_consent: bool,
-                has_signature: bool) -> bool:
+    def require(self, has_license: bool, has_consent: bool, has_signature: bool) -> bool:
         lvl = self.state.level
         if lvl == DEFCON.FIVE:
             return True

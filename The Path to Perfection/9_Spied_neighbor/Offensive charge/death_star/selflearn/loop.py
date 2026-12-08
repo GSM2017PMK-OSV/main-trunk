@@ -1,19 +1,19 @@
 """Главный цикл самообучения: работает без новых данных."""
+
 import torch
-from ..config import ModelConfig, DEFAULT_CONFIG
-from ..core.game import GameModel
+
+from ..config import DEFAULT_CONFIG, ModelConfig
 from ..ml.neural import StrategyNet
-from ..ml.recommender import Recommender
-from .memory import ExperienceMemory, Experience
-from .selfplay import SelfPlay
+from .curriculum import Curriculum
 from .distill import Distiller
 from .evolve import Evolver
-from .curriculum import Curriculum
 from .guard import ForgetGuard
+from .memory import Experience, ExperienceMemory
+from .selfplay import SelfPlay
+
 
 class SelfLearnLoop:
-    def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG,
-                 epochs: int = 50, batch: int = 16):
+    def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG, epochs: int = 50, batch: int = 16):
         self.cfg = cfg
         self.epochs = epochs
         self.batch = batch
@@ -45,18 +45,23 @@ class SelfLearnLoop:
         for cfg in cfgs:
             a, u = self.selfplay.label(cfg)
             x = [cfg.n, cfg.q, 10, cfg.p_theta, cfg.V, cfg.L]
-            xs.append(x); ys.append(a); rs.append(u)
+            xs.append(x)
+            ys.append(a)
+            rs.append(u)
             # модель предсказывает — записываем ошибку
             xt = torch.tensor([x], dtype=torch.float32)
             pred = self.distiller.predict(xt)
-            self.memory.add(Experience(
-                features=x, action=a, reward=u,
-                predicted=pred, correct=a,
-                error=float(pred != a),
-            ))
-        return (torch.tensor(xs, dtype=torch.float32),
-                torch.tensor(ys, dtype=torch.long),
-                rs)
+            self.memory.add(
+                Experience(
+                    features=x,
+                    action=a,
+                    reward=u,
+                    predicted=pred,
+                    correct=a,
+                    error=float(pred != a),
+                )
+            )
+        return (torch.tensor(xs, dtype=torch.float32), torch.tensor(ys, dtype=torch.long), rs)
 
     def step(self) -> dict:
         # 1. самогенерация (даже без внешних данных)
@@ -72,9 +77,13 @@ class SelfLearnLoop:
         self.curriculum.update(acc)
         # 5. эволюция конфигурации
         evo = self.evolver.step()
-        rec = {"loss": loss, "anchor_acc": acc,
-               "curriculum_n": self.curriculum.n,
-               "evo": evo, "memory": self.memory.stats()}
+        rec = {
+            "loss": loss,
+            "anchor_acc": acc,
+            "curriculum_n": self.curriculum.n,
+            "evo": evo,
+            "memory": self.memory.stats(),
+        }
         self.history.append(rec)
         return rec
 

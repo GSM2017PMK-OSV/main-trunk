@@ -1,9 +1,9 @@
 """Демонстрация элемента «Эфир»: переход как наслаждение."""
 
-from mashka import CivilAgent, AbsurdAction, CivilContext, HorizontalRequest
 from army import ArmyAgent, ArmyContext
 from army.aether import AetherEngine, simulate_nymphomania
 from army.aether_bridge import pleasure_loop
+from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 
 
 def main():
@@ -25,9 +25,11 @@ def main():
 
     for i, u in enumerate(utterances, 1):
         print(f"║  Цикл {i}: «{u[:45]:45s}…» ║")
-        print(f"║     excitation={engine.excitation:.2f}  "
-              f"craving={engine.craving:.2f}  "
-              f"state={engine.state.value:12s} ║")
+        print(
+            f"║     excitation={engine.excitation:.2f}  "
+            f"craving={engine.craving:.2f}  "
+            f"state={engine.state.value:12s} ║"
+        )
 
     print("╠" + "═" * 62 + "╣")
     print(f"║  Эфир хочет ещё: {engine.wants_more()}" + " " * 40 + "║")
@@ -36,8 +38,7 @@ def main():
     print("\nТраектория нимфомании:")
     traj = simulate_nymphomania(n_cycles=8)
     for i, a in enumerate(traj):
-        print(f"  {i:2d}: state={a.state.value:12s} "
-              f"exc={a.excitation:.2f} craving={a.craving:.2f}")
+        print(f"  {i:2d}: state={a.state.value:12s} " f"exc={a.excitation:.2f} craving={a.craving:.2f}")
 
 
 if __name__ == "__main__":

@@ -5,10 +5,12 @@
 """
 
 from __future__ import annotations
+
 from mashka import HorizontalRequest
-from .ontology import ArmyAgent, ArmyContext
+
 from .aether import AetherEngine
 from .bridge import Environment
+from .ontology import ArmyAgent, ArmyContext
 
 
 def route_with_aether(

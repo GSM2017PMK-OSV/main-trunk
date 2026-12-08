@@ -1,10 +1,6 @@
 import pytest
-
-from universal_model.attack_probability import (
-    attack_probability,
-    required_f,
-    required_f_gaussian,
-)
+from universal_model.attack_probability import (attack_probability, required_f,
+                                                required_f_gaussian)
 
 
 def test_probability_bounds():

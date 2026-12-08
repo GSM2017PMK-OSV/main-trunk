@@ -1,7 +1,9 @@
 """Легитимность: источник права на «разрешите»."""
 
 from __future__ import annotations
+
 from dataclasses import dataclass
+
 from .ontology import ArmyAgent
 
 

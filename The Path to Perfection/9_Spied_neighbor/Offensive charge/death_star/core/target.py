@@ -1,6 +1,7 @@
 """Болевая точка и функция поражения."""
-import numpy as np
+
 from math import gcd
+
 
 def phi(r: int, a: int, N: int, peak_prob: float) -> float:
     """Φ(r) = Pr[пик] * 1[gcd(a^{r/2}±1,N) ∈ {p,q}]."""
@@ -10,6 +11,7 @@ def phi(r: int, a: int, N: int, peak_prob: float) -> float:
     g2 = gcd(a ** (r // 2) + 1, N)
     hit = int(1 < g1 < N or 1 < g2 < N)
     return peak_prob * hit
+
 
 def find_target(a: int, N: int, r_max: int, peak_prob_fn) -> tuple[int, float]:
     """r̂ = argmax Φ(r)."""

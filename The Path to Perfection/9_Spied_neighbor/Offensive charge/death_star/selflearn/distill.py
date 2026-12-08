@@ -1,14 +1,17 @@
 """Дистилляция: модель учится у самой себя + EMA-стабилизация."""
+
 import copy
+
 import torch
 import torch.nn as nn
+
 from ..ml.neural import StrategyNet
+
 
 class Distiller:
     """Обучение на опыте с EMA-учителем (self-distillation)."""
 
-    def __init__(self, net: StrategyNet | None = None, lr: float = 1e-3,
-                 ema: float = 0.99):
+    def __init__(self, net: StrategyNet | None = None, lr: float = 1e-3, ema: float = 0.99):
         self.student = net or StrategyNet()
         self.teacher = copy.deepcopy(self.student)
         for p in self.teacher.parameters():

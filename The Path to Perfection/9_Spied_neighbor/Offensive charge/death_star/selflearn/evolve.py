@@ -1,8 +1,11 @@
 """Эволюция конфигурации: мутация гиперпараметров без новых данных."""
-import random
+
 import copy
+import random
+
 from ..config import ModelConfig
 from ..ml.recommender import Recommender
+
 
 class Evolver:
     """(1+λ)-эволюция: мутируем конфиг, оставляем лучший по полезности."""
@@ -32,5 +35,4 @@ class Evolver:
             if s > self.best_score:
                 self.best, self.best_score = cand, s
                 improved = True
-        return {"improved": improved, "score": self.best_score,
-                "cfg": self.best.__dict__}
+        return {"improved": improved, "score": self.best_score, "cfg": self.best.__dict__}

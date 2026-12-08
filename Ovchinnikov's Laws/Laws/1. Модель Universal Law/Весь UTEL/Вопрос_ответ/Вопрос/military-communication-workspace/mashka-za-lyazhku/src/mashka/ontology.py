@@ -1,7 +1,9 @@
 """Онтология штатского мира: без иерархии, без устава."""
 
 from __future__ import annotations
+
 from enum import Enum
+
 from pydantic import BaseModel, Field
 
 
@@ -14,11 +16,13 @@ class CivilContextKind(str, Enum):
 
 class CivilAgent(BaseModel):
     """Штатский агент: только имя, никакого ранга."""
+
     name: str
 
 
 class AbsurdAction(BaseModel):
     """Абсурдное действие — единица штатской коммуникации."""
+
     name: str
     origin: str = Field(default="абсурд", description="Источник абсурда")
 

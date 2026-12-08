@@ -1,7 +1,10 @@
 """Дашборд: все графики вместе."""
+
 import matplotlib.pyplot as plt
-from ..config import ModelConfig, DEFAULT_CONFIG
-from .plots import plot_p_vs_T, plot_cost_vs_T, plot_strategy_map
+
+from ..config import DEFAULT_CONFIG, ModelConfig
+from .plots import plot_cost_vs_T, plot_p_vs_T, plot_strategy_map
+
 
 def dashboard(cfg: ModelConfig = DEFAULT_CONFIG):
     figs = [plot_p_vs_T(cfg), plot_cost_vs_T(cfg), plot_strategy_map(cfg)]

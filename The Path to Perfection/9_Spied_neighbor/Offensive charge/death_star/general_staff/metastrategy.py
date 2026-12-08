@@ -4,9 +4,11 @@
 или «план планов», который выбирает между конкурирующими подстратегиями
 и задаёт концептуальные рамки до начала детального планирования [citation:1][citation:9].
 """
+
 from dataclasses import dataclass
+
 from ..config import ModelConfig
-from ..core.game import GameModel
+
 
 @dataclass
 class Metastrategy:
@@ -19,14 +21,14 @@ class Metastrategy:
     """
 
     cfg: ModelConfig
-    doctrine: str = "adaptive"   # adaptive / blitz / siege
+    doctrine: str = "adaptive"  # adaptive / blitz / siege
 
     def select_doctrine(self, threat_level: str, resources: dict) -> str:
         """Выбор доктрины по уровню угрозы и ресурсам."""
         if threat_level == "war" and resources.get("budget", 1e6) > 1e5:
-            self.doctrine = "siege"     # осада (Шор + QFT)
+            self.doctrine = "siege"  # осада (Шор + QFT)
         elif threat_level in ("calm", "tense"):
-            self.doctrine = "blitz"     # блицкриг (DJ)
+            self.doctrine = "blitz"  # блицкриг (DJ)
         else:
             self.doctrine = "adaptive"  # смешанная
         return self.doctrine

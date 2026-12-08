@@ -1,9 +1,10 @@
 """Главный цикл ГШ: оценка → метастратегия → координация → приказ."""
-from ..config import ModelConfig, DEFAULT_CONFIG
-from .gs_core import GeneralStaff
-from .metastrategy import Metastrategy
-from .coordination import Coordinator
+
+from ..config import DEFAULT_CONFIG, ModelConfig
 from .assessment import ThreatAssessment
+from .coordination import Coordinator
+from .gs_core import GeneralStaff
+
 
 class GSloop:
     """Цикл стратегического планирования (аналог OODA + метастратегия)."""

@@ -1,5 +1,7 @@
 """Защита от снайперов: контрснайперская борьба."""
-from dataclasses import dataclass, field
+
+from dataclasses import dataclass
+
 
 @dataclass
 class SniperDefense:
@@ -11,5 +13,4 @@ class SniperDefense:
         """Обнаружение и подавление снайпера."""
         detected = self.camouflage < 0.9
         neutralized = detected and self.counter_snipers > 0
-        return {"blocked": neutralized, "detected": detected,
-                "range_m": self.detection_range_m}
+        return {"blocked": neutralized, "detected": detected, "range_m": self.detection_range_m}

@@ -1,16 +1,19 @@
 """Опыт: replay buffer для обучения на своих ошибках."""
+
 import random
-from dataclasses import dataclass, field
 from collections import deque
+from dataclasses import dataclass, field
+
 
 @dataclass
 class Experience:
-    features: list[float]     # [n, q, g, p_theta, V, L]
-    action: int               # 0=DJ, 1=Shor, 2=смешанная
-    reward: float             # полезность
-    predicted: int            # что модель предсказала
-    correct: int              # что было оптимально
-    error: float              # |reward_pred - reward_true|
+    features: list[float]  # [n, q, g, p_theta, V, L]
+    action: int  # 0=DJ, 1=Shor, 2=смешанная
+    reward: float  # полезность
+    predicted: int  # что модель предсказала
+    correct: int  # что было оптимально
+    error: float  # |reward_pred - reward_true|
+
 
 @dataclass
 class ExperienceMemory:

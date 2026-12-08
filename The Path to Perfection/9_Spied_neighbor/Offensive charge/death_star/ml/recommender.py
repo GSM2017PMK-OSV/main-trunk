@@ -1,7 +1,9 @@
 """Рекомендатель оптимальной стратегии."""
-from ..config import ModelConfig, DEFAULT_CONFIG
+
+from ..config import DEFAULT_CONFIG, ModelConfig
 from ..core.game import GameModel
-from ..core.noise import p_success, p_total, t_required, g_max
+from ..core.noise import g_max, p_success, t_required
+
 
 class Recommender:
     def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG):
@@ -23,7 +25,9 @@ class Recommender:
             "strategy": res.strategy,
             "sigma": res.sigma_star,
             "p_theta_star": res.p_theta_star,
-            "p": p, "T": T, "g_max": gm,
+            "p": p,
+            "T": T,
+            "g_max": gm,
             "utility": res.utility,
             "warnings": warnings,
         }

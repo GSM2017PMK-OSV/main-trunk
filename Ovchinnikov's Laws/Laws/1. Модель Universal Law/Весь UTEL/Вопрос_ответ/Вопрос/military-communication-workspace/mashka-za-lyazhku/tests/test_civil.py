@@ -1,5 +1,5 @@
 import pytest
-from mashka import CivilAgent, AbsurdAction, CivilContext, HorizontalRequest
+from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 from mashka.absurd import abduce, is_absurd
 from mashka.context import is_appropriate
 

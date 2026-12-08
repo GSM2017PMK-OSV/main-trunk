@@ -3,7 +3,6 @@
 
 Инструмент = (Вход) → (Мостик) → (Выход) → (Проверка) → (Решение).
 """
-from __futrue__ import annotations
 
 from dataclasses import dataclass
 from typing import Any, Callable, Dict
@@ -12,6 +11,7 @@ from typing import Any, Callable, Dict
 @dataclass
 class Bridge:
     """Мостик между тремя языками описания."""
+
     text: str
     math: str
     code: str

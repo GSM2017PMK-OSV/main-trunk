@@ -1,10 +1,12 @@
 """Блокчейн-нотаризация: фиксация хешей авторства."""
+
 import hashlib
 import json
 import time
-from dataclasses import dataclass, asdict
-from pathlib import Path
+from dataclasses import dataclass
+
 from .chain import LocalChain
+
 
 @dataclass
 class NotaryRecord:
@@ -13,32 +15,32 @@ class NotaryRecord:
     timestamp: float
     chain_index: int
     chain_hash: str
-    chain: str          # "local" | "public"
-    tx_ref: str = ""    # ссылка на публичную транзакцию (если есть)
+    chain: str  # "local" | "public"
+    tx_ref: str = ""  # ссылка на публичную транзакцию (если есть)
+
 
 class Notary:
     """Нотаризация: локальная цепочка + опционально публичная."""
 
-    def __init__(self, chain_path: str = "legal_chain.jsonl",
-                 public_notary=None):
+    def __init__(self, chain_path: str = "legal_chain.jsonl", public_notary=None):
         self.chain = LocalChain(path=chain_path)
         self.public = public_notary  # объект с методом anchor(hash)->tx_ref
 
-    def notarize(self, work_id: str, data: bytes,
-                 title: str = "") -> NotaryRecord:
+    def notarize(self, work_id: str, data: bytes, title: str = "") -> NotaryRecord:
         h = hashlib.sha256(data).hexdigest()
-        payload = {"work_id": work_id, "sha256": h,
-                   "title": title, "ts": time.time()}
+        payload = {"work_id": work_id, "sha256": h, "title": title, "ts": time.time()}
         block = self.chain.add(payload)
         tx_ref = ""
         if self.public is not None:
             tx_ref = self.public.anchor(h)
         return NotaryRecord(
-            record_id=hashlib.sha256(json.dumps(payload, sort_keys=True).encode())
-            .hexdigest()[:16],
-            sha256=h, timestamp=payload["ts"],
-            chain_index=block.index, chain_hash=block.hash,
-            chain="public" if tx_ref else "local", tx_ref=tx_ref,
+            record_id=hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16],
+            sha256=h,
+            timestamp=payload["ts"],
+            chain_index=block.index,
+            chain_hash=block.hash,
+            chain="public" if tx_ref else "local",
+            tx_ref=tx_ref,
         )
 
     def verify(self, record: NotaryRecord, data: bytes) -> bool:

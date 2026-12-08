@@ -1,7 +1,8 @@
 from death_star.config import ModelConfig
-from death_star.core.model import BlitzkriegModel
 from death_star.core.game import GameModel
+from death_star.core.model import BlitzkriegModel
 from death_star.ml.recommender import Recommender
+
 
 def test_full_pipeline():
     cfg = ModelConfig(n=6, q=1e-4, p_theta=0.8)

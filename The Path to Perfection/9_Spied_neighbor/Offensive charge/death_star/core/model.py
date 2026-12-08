@@ -1,15 +1,17 @@
 """Ядро: оператор блицкрига B = M ∘ Q^ε ∘ U_f ∘ H^⊗n."""
+
 import numpy as np
-from ..config import ModelConfig, DEFAULT_CONFIG
-from .operators import hadamard, qft, oracle, measure
+
+from ..config import DEFAULT_CONFIG, ModelConfig
 from .noise import p_success, p_total, t_required
+from .operators import hadamard, measure, qft
+
 
 class BlitzkriegModel:
     def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG):
         self.cfg = cfg
 
-    def run(self, f, n: int | None = None, eps: int = 0,
-            shots: int = 1, seed: int | None = None) -> dict:
+    def run(self, f, n: int | None = None, eps: int = 0, shots: int = 1, seed: int | None = None) -> dict:
         """Полный проход B."""
         cfg = self.cfg
         n = n or cfg.n
@@ -17,7 +19,8 @@ class BlitzkriegModel:
             np.random.seed(seed)
 
         # 1. разведка
-        psi = np.zeros(2**n, dtype=complex); psi[0] = 1.0
+        psi = np.zeros(2**n, dtype=complex)
+        psi[0] = 1.0
         psi = hadamard(n) @ psi
         # 2. удар (оракул на доп. регистре — упрощённо фаза)
         phases = np.array([(-1) ** f(x) for x in range(2**n)])

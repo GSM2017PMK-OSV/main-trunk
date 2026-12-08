@@ -1,24 +1,25 @@
 """Криптография: Ed25519 подписи, шифрование лицензий."""
-import hashlib
-import json
-import os
+
 import base64
-from dataclasses import dataclass, asdict
+import json
+from dataclasses import dataclass
 
 try:
-    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
-        Ed25519PrivateKey, Ed25519PublicKey,
-    )
     from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+        Ed25519PrivateKey, Ed25519PublicKey)
+
     _HAS_CRYPTO = True
 except ImportError:
     _HAS_CRYPTO = False
+
 
 @dataclass
 class SignedLicense:
     payload: dict
     signature: str
     public_key: str
+
 
 class CryptoLayer:
     """Ed25519: подпись лицензий и согласий (неотрицаемая)."""
@@ -53,10 +54,8 @@ class CryptoLayer:
         if not _HAS_CRYPTO:
             return False
         try:
-            pub = Ed25519PublicKey.from_public_bytes(
-                bytes.fromhex(signed.public_key))
-            data = json.dumps(signed.payload, sort_keys=True,
-                              ensure_ascii=False).encode()
+            pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(signed.public_key))
+            data = json.dumps(signed.payload, sort_keys=True, ensure_ascii=False).encode()
             sig = base64.b64decode(signed.signature)
             pub.verify(sig, data)
             return True

@@ -1,9 +1,11 @@
 """Локальная блокчейн-цепочка: Merkle-дерево + PoW."""
+
 import hashlib
 import json
 import time
-from dataclasses import dataclass, asdict, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
+
 
 @dataclass
 class Block:
@@ -15,9 +17,11 @@ class Block:
     merkle_root: str = ""
     hash: str = ""
 
+
 @dataclass
 class LocalChain:
     """Локальная цепочка (для неотрицаемости внутри организации)."""
+
     difficulty: int = 3
     path: str = "legal_chain.jsonl"
     blocks: list = field(default_factory=list)
@@ -26,11 +30,18 @@ class LocalChain:
         self._load()
 
     def _hash_block(self, b: Block) -> str:
-        payload = json.dumps({
-            "index": b.index, "timestamp": b.timestamp,
-            "data": b.data, "prev_hash": b.prev_hash,
-            "nonce": b.nonce, "merkle_root": b.merkle_root,
-        }, sort_keys=True, ensure_ascii=False).encode()
+        payload = json.dumps(
+            {
+                "index": b.index,
+                "timestamp": b.timestamp,
+                "data": b.data,
+                "prev_hash": b.prev_hash,
+                "nonce": b.nonce,
+                "merkle_root": b.merkle_root,
+            },
+            sort_keys=True,
+            ensure_ascii=False,
+        ).encode()
         return hashlib.sha256(payload).hexdigest()
 
     def _merkle(self, items: list[str]) -> str:
@@ -40,8 +51,7 @@ class LocalChain:
         while len(layer) > 1:
             if len(layer) % 2:
                 layer.append(layer[-1])
-            layer = [hashlib.sha256((layer[i] + layer[i+1]).encode()).hexdigest()
-                     for i in range(0, len(layer), 2)]
+            layer = [hashlib.sha256((layer[i] + layer[i + 1]).encode()).hexdigest() for i in range(0, len(layer), 2)]
         return layer[0]
 
     def _pow(self, b: Block) -> Block:
@@ -88,5 +98,4 @@ class LocalChain:
         p = Path(self.path)
         if not p.exists():
             return
-        self.blocks = [Block(**json.loads(line))
-                       for line in p.read_text().strip().splitlines() if line]
+        self.blocks = [Block(**json.loads(line)) for line in p.read_text().strip().splitlines() if line]

@@ -1,6 +1,9 @@
 """Игровой слой: выбор стратегии."""
+
 from dataclasses import dataclass
-from ..config import ModelConfig, DEFAULT_CONFIG
+
+from ..config import DEFAULT_CONFIG, ModelConfig
+
 
 @dataclass
 class GameResult:
@@ -8,6 +11,7 @@ class GameResult:
     sigma_star: float
     strategy: str
     utility: float
+
 
 class GameModel:
     def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG):

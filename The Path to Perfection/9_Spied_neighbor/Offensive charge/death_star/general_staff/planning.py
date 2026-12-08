@@ -1,6 +1,9 @@
 """Планирование: G-структура (G1–G9) по образцу генштабов [citation:3]."""
-from dataclasses import dataclass, field
+
+from dataclasses import dataclass
+
 from ..config import ModelConfig
+
 
 @dataclass
 class PlanningCell:

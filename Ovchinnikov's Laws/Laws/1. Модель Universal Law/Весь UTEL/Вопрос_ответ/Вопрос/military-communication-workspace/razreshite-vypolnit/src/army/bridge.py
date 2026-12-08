@@ -4,11 +4,13 @@
 """
 
 from __future__ import annotations
+
 from enum import Enum
-from mashka import HorizontalRequest, CivilContext
+
+from mashka import HorizontalRequest
+
 from .ontology import ArmyAgent, ArmyContext
-from .transformation import transform, VerticalRequest
-from .communication import cycle, CycleResult
+from .transformation import VerticalRequest, transform
 
 
 class Environment(str, Enum):

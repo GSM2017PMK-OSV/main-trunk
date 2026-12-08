@@ -1,9 +1,11 @@
 """Горизонтальный запрос — симметричная коммуникация."""
 
 from __future__ import annotations
+
 from pydantic import BaseModel
-from .ontology import CivilAgent, AbsurdAction, CivilContext
+
 from .context import is_appropriate
+from .ontology import AbsurdAction, CivilAgent, CivilContext
 
 
 class HorizontalRequest(BaseModel):

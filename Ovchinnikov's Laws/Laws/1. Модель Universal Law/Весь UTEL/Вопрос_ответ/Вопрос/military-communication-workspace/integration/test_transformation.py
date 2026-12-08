@@ -1,9 +1,8 @@
 """Совместные тесты: проверяют контракт между репозиториями."""
 
-import pytest
-from mashka import CivilAgent, AbsurdAction, CivilContext, HorizontalRequest
 from army import ArmyAgent, ArmyContext, transform
-from army.bridge import route, Environment
+from army.bridge import Environment, route
+from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 
 
 def _civil():

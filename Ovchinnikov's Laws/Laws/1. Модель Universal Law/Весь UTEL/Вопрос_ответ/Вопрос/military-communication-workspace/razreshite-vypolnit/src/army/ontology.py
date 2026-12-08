@@ -1,6 +1,7 @@
 """Армейская онтология: агент с рангом, уставной контекст."""
 
 from __future__ import annotations
+
 from pydantic import BaseModel, Field
 
 
@@ -20,6 +21,7 @@ class ArmyAgent(BaseModel):
 
 class ArmyContext(BaseModel):
     """Уставной контекст — всегда вертикальный."""
+
     ustav_active: bool = True
 
     @property

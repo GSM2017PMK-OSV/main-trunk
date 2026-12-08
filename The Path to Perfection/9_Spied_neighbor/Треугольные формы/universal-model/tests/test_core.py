@@ -1,13 +1,7 @@
 import numpy as np
 import pytest
-
-from universal_model.core import (
-    HilbertSpace,
-    InversionOperator,
-    Omega,
-    RealityOperator,
-    SefirotStratification,
-)
+from universal_model.core import (HilbertSpace, InversionOperator, Omega,
+                                  RealityOperator, SefirotStratification)
 
 
 def test_phi_idempotent():

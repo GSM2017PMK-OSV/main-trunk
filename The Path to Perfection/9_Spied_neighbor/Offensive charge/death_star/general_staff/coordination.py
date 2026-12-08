@@ -3,9 +3,11 @@
 По метастратегии: согласование действий на всех уровнях,
 преодоление противоречий между стейкхолдерами [citation:1].
 """
+
 from ..config import ModelConfig
 from .metastrategy import Metastrategy
 from .planning import PlanningCell
+
 
 class Coordinator:
     """Связующее звено между метастратегией, стратегией и тактикой."""
@@ -24,9 +26,7 @@ class Coordinator:
 
         # проверка согласованности
         consistent = (
-            (doctrine == "blitz" and eps == 0) or
-            (doctrine == "siege" and eps == 1) or
-            (doctrine == "adaptive")
+            (doctrine == "blitz" and eps == 0) or (doctrine == "siege" and eps == 1) or (doctrine == "adaptive")
         )
 
         return {

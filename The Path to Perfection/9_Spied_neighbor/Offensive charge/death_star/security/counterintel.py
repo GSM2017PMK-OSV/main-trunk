@@ -3,8 +3,11 @@
 - внешняя: шпионаж, диверсанты, атаки на API
 - внутренняя: утечки, предательство, отравление данных
 """
+
 from dataclasses import dataclass, field
+
 from .smersh import Smersh
+
 
 @dataclass
 class CounterIntel:
@@ -20,8 +23,7 @@ class CounterIntel:
         sig = getattr(threat, "value", str(threat))
         known = sig in self.signatures
         inner = self.smersh.detect(threat)
-        return {"blocked": known or inner["blocked"],
-                "signature": known, "inner": inner}
+        return {"blocked": known or inner["blocked"], "signature": known, "inner": inner}
 
     def scan_api(self, payload: str) -> dict:
         """Сканирование API-запроса на атаку."""

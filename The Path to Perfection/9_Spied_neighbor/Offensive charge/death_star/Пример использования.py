@@ -1,8 +1,8 @@
-from death_star.legal import (
-    CopyrightRegistry, LicenseManager, MutualConsent,
-    PaymentSplitter, AuditLog, Watermarker, LicenseGuardian,
-)
 from decimal import Decimal
+
+from death_star.legal import (AuditLog, CopyrightRegistry, LicenseGuardian,
+                              LicenseManager, MutualConsent, PaymentSplitter,
+                              Watermarker)
 
 # 1. регистрация прав
 reg = CopyrightRegistry()

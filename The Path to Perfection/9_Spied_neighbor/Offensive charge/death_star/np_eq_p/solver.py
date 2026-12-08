@@ -1,9 +1,10 @@
 """Решатель: результат засчитывается только при P-сертификате."""
-from dataclasses import dataclass, field
-from .gate import StrictnessGate, StrictnessConfig, GateResult
-from .certificate import (
-    PolyCertificate, ComplexityEstimate, ComplexityClass,
-)
+
+from dataclasses import dataclass
+
+from .certificate import ComplexityEstimate, PolyCertificate
+from .gate import GateResult, StrictnessConfig, StrictnessGate
+
 
 @dataclass
 class SolveResult:
@@ -12,6 +13,7 @@ class SolveResult:
     gate: GateResult
     certificate: PolyCertificate
     operations: int
+
 
 class PolySolver:
     """Обёртка над любым решателем с P-строгостью."""
@@ -23,11 +25,9 @@ class PolySolver:
     def solve(self, algorithm, n: int, *args, **kwargs) -> SolveResult:
         """algorithm(n, *args) -> (answer, valid, cert)"""
         answer, valid, cert = algorithm(n, *args, **kwargs)
-        est = ComplexityEstimate(
-            n=n, operations=cert.degree ** max(1, n), certificate=cert)
+        est = ComplexityEstimate(n=n, operations=cert.degree ** max(1, n), certificate=cert)
         g = self.gate.evaluate(valid, est)
-        return SolveResult(answer=answer, valid=valid, gate=g,
-                           certificate=cert, operations=est.operations)
+        return SolveResult(answer=answer, valid=valid, gate=g, certificate=cert, operations=est.operations)
 
     def require(self, algorithm, n: int, *args, **kwargs) -> SolveResult:
         r = self.solve(algorithm, n, *args, **kwargs)

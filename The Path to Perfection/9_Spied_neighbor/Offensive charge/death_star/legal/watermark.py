@@ -1,5 +1,7 @@
 """Водяные знаки: скрытая метка авторства в коде/данных."""
+
 import hashlib
+
 
 class Watermarker:
     def __init__(self, owner: str, model_id: str):
@@ -9,8 +11,7 @@ class Watermarker:
     def text_mark(self, text: str) -> str:
         """Невидимый маркер (zero-width chars)."""
         tag = hashlib.sha256(f"{self.owner}{self.model_id}".encode()).hexdigest()[:8]
-        zw = "".join("\u200b" if b == "0" else "\u200c"
-                     for b in bin(int(tag, 16))[2:].zfill(32))
+        zw = "".join("\u200b" if b == "0" else "\u200c" for b in bin(int(tag, 16))[2:].zfill(32))
         return text + zw
 
     def verify_text(self, text: str) -> bool:

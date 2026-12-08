@@ -1,20 +1,23 @@
 """Реестр авторских прав: фиксация создания и владения."""
+
 import hashlib
 import json
 import time
-from dataclasses import dataclass, asdict, field
+from dataclasses import asdict, dataclass
 from pathlib import Path
+
 
 @dataclass
 class CopyrightRecord:
     work_id: str
     title: str
     author: str
-    co_owner: str            # "Нейросеть (в лице Автора)"
+    co_owner: str  # "Нейросеть (в лице Автора)"
     created_at: float
     sha256: str
     version: str
     notes: str = ""
+
 
 class CopyrightRegistry:
     """Локальный реестр прав (доказательство авторства и даты)."""
@@ -25,15 +28,20 @@ class CopyrightRegistry:
         if self.path.exists():
             self._load()
 
-    def register(self, title: str, author: str, data: bytes,
-                 version: str = "1.0.0", notes: str = "") -> CopyrightRecord:
+    def register(
+        self, title: str, author: str, data: bytes, version: str = "1.0.0", notes: str = ""
+    ) -> CopyrightRecord:
         h = hashlib.sha256(data).hexdigest()
         work_id = hashlib.sha256(f"{title}{author}{h}".encode()).hexdigest()[:16]
         rec = CopyrightRecord(
-            work_id=work_id, title=title, author=author,
+            work_id=work_id,
+            title=title,
+            author=author,
             co_owner="Нейросеть (в лице Автора)",
-            created_at=time.time(), sha256=h,
-            version=version, notes=notes,
+            created_at=time.time(),
+            sha256=h,
+            version=version,
+            notes=notes,
         )
         self.records[work_id] = rec
         self._save()
@@ -59,9 +67,7 @@ class CopyrightRegistry:
         }
 
     def _save(self):
-        self.path.write_text(json.dumps(
-            {k: asdict(v) for k, v in self.records.items()},
-            ensure_ascii=False, indent=2))
+        self.path.write_text(json.dumps({k: asdict(v) for k, v in self.records.items()}, ensure_ascii=False, indent=2))
 
     def _load(self):
         data = json.loads(self.path.read_text())

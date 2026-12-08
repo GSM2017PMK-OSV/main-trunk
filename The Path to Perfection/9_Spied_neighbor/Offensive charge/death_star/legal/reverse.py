@@ -1,6 +1,8 @@
 """Защита от реверс-инжиниринга."""
+
 import hashlib
 import os
+
 
 class ReverseProtection:
     """Обфускация, контроль целостности, анти-отладка."""
@@ -19,8 +21,8 @@ class ReverseProtection:
     def anti_debug(self) -> bool:
         """Проверка на отладчик (эвристика)."""
         import sys
-        return not any("pydevd" in m or "debugpy" in m
-                       for m in sys.modules)
+
+        return not any("pydevd" in m or "debugpy" in m for m in sys.modules)
 
     def obfuscate_string(self, s: str, key: int = 42) -> str:
         """Простая обфускация строк."""

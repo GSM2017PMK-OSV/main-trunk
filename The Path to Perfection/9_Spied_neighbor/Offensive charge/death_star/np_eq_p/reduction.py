@@ -1,6 +1,7 @@
 """Сведение NP → P: регистрация сводимостей под допущением P=NP."""
+
 from dataclasses import dataclass, field
-from .certificate import ComplexityClass
+
 
 @dataclass
 class Reduction:
@@ -9,6 +10,7 @@ class Reduction:
     poly_time: bool
     depends_on: str | None = None
     notes: str = ""
+
 
 @dataclass
 class ReductionRegistry:
@@ -31,8 +33,7 @@ class ReductionRegistry:
                 stack.append((r.target, path + [r]))
         return None
 
-    def is_poly_chain(self, src: str, dst: str,
-                      assume_p_eq_np: bool = False) -> bool:
+    def is_poly_chain(self, src: str, dst: str, assume_p_eq_np: bool = False) -> bool:
         path = self.chain(src, dst)
         if not path:
             return False

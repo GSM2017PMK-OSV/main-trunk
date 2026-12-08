@@ -1,6 +1,7 @@
 """Pydantic-схемы API."""
 from pydantic import BaseModel, Field
 
+
 class ConfigIn(BaseModel):
     n: int = Field(8, ge=1, le=30)
     q: float = Field(1e-3, gt=0, le=1)

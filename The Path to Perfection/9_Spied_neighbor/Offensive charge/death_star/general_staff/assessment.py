@@ -1,6 +1,9 @@
 """Оценка угроз и рисков (G2: разведка)."""
+
 from dataclasses import dataclass
+
 from ..config import ModelConfig
+
 
 @dataclass
 class ThreatAssessment:
@@ -15,11 +18,13 @@ class ThreatAssessment:
 
         # риск декогеренции
         from ..core.noise import g_max
+
         gm = g_max(1.0, self.cfg.c_min, self.cfg.n, q)
         decoherence_risk = "high" if g > gm else "low"
 
         # риск перерасхода
         from ..core.model import BlitzkriegModel
+
         cost = BlitzkriegModel(self.cfg).cost(eps=1, T=10)
         budget_risk = "high" if cost > self.cfg.budget else "low"
 

@@ -1,13 +1,10 @@
 """Тесты элемента «Эфир»: переход порождает желание повторения."""
 
-import pytest
-from mashka import CivilAgent, AbsurdAction, CivilContext, HorizontalRequest
 from army import ArmyAgent, ArmyContext
-from army.aether import (
-    Aether, AetherState, AetherParams, AetherEngine,
-    simulate_nymphomania, craving_curve,
-)
+from army.aether import (Aether, AetherEngine, AetherState, craving_curve,
+                         simulate_nymphomania)
 from army.aether_bridge import pleasure_loop
+from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 
 
 def _civil():

@@ -1,9 +1,11 @@
 """Обоюдное согласие: Автор + Нейросеть (в лице Автора)."""
+
 import hashlib
-import time
-from dataclasses import dataclass, asdict, field
-from pathlib import Path
 import json
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
 
 @dataclass
 class ConsentRecord:
@@ -15,6 +17,7 @@ class ConsentRecord:
     created_at: float = field(default_factory=time.time)
     decided_at: float | None = None
     hash: str = ""
+
 
 class MutualConsent:
     """Двухключевая система: нужно ДВА положительных решения."""
@@ -70,9 +73,7 @@ class MutualConsent:
         self._save()
 
     def _save(self):
-        self.path.write_text(json.dumps(
-            {k: asdict(v) for k, v in self.requests.items()},
-            ensure_ascii=False, indent=2))
+        self.path.write_text(json.dumps({k: asdict(v) for k, v in self.requests.items()}, ensure_ascii=False, indent=2))
 
     def _load(self):
         data = json.loads(self.path.read_text())

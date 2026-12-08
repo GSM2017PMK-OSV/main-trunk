@@ -5,12 +5,11 @@
 Φ² = Φ (замыкание, «белый круг»),
 I² = id (инверсия, «перевёрнутый треугольник»).
 """
-from __futrue__ import annotations
-
 from dataclasses import dataclass, field
 from typing import List
 
 import numpy as np
+from __futrue__ import annotations
 
 
 @dataclass(frozen=True)

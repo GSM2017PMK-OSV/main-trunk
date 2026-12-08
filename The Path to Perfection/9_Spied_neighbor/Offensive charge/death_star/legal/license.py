@@ -1,13 +1,15 @@
 """Лицензионные ключи: кто, что, сколько и до каких пор может использовать."""
-import hmac
+
 import hashlib
+import hmac
 import json
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Literal
 
 Scope = Literal["personal", "research", "commercial"]
+
 
 @dataclass
 class License:
@@ -19,6 +21,7 @@ class License:
     work_id: str
     terms_hash: str
     signature: str
+
 
 class LicenseManager:
     """Выдача и проверка лицензий (HMAC-подпись)."""
@@ -33,15 +36,18 @@ class LicenseManager:
     def _sign(self, payload: str) -> str:
         return hmac.new(self.secret, payload.encode(), hashlib.sha256).hexdigest()
 
-    def issue(self, licensee: str, work_id: str, scope: Scope,
-              days: int = 365) -> License:
+    def issue(self, licensee: str, work_id: str, scope: Scope, days: int = 365) -> License:
         now = time.time()
         lid = hashlib.sha256(f"{licensee}{work_id}{now}".encode()).hexdigest()[:16]
         payload = f"{lid}|{licensee}|{work_id}|{scope}|{now}|{now+days*86400}"
         lic = License(
-            license_id=lid, licensee=licensee, scope=scope,
-            issued_at=now, expires_at=now + days * 86400,
-            work_id=work_id, terms_hash=hashlib.sha256(payload.encode()).hexdigest(),
+            license_id=lid,
+            licensee=licensee,
+            scope=scope,
+            issued_at=now,
+            expires_at=now + days * 86400,
+            work_id=work_id,
+            terms_hash=hashlib.sha256(payload.encode()).hexdigest(),
             signature=self._sign(payload),
         )
         self.licenses[lid] = lic
@@ -59,9 +65,7 @@ class LicenseManager:
         return {"valid": ok, "reason": "ok" if ok else "bad signature", "scope": lic.scope}
 
     def _save(self):
-        self.path.write_text(json.dumps(
-            {k: asdict(v) for k, v in self.licenses.items()},
-            ensure_ascii=False, indent=2))
+        self.path.write_text(json.dumps({k: asdict(v) for k, v in self.licenses.items()}, ensure_ascii=False, indent=2))
 
     def _load(self):
         data = json.loads(self.path.read_text())

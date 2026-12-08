@@ -1,18 +1,18 @@
 """Право молчания: API может не отвечать на самообвиняющие запросы."""
+
 from dataclasses import dataclass, field
-from .nemo_tenetur import NemoTenetur, Subject, RefusalReason
+
+from .nemo_tenetur import NemoTenetur, RefusalReason, Subject
+
 
 @dataclass
 class RightToSilence:
     nemo: NemoTenetur = field(default_factory=NemoTenetur)
 
-    def handle(self, request_id: str, requester: str,
-               question: str) -> dict:
+    def handle(self, request_id: str, requester: str, question: str) -> dict:
         """Если вопрос ведёт к самообвинению — отказ."""
         if self._is_self_incriminating(question):
-            rec = self.nemo.refuse(request_id, requester,
-                                   Subject.AUTHOR,
-                                   RefusalReason.SELF_INCRIMINATION)
+            rec = self.nemo.refuse(request_id, requester, Subject.AUTHOR, RefusalReason.SELF_INCRIMINATION)
             self.nemo.sign_author(request_id)
             self.nemo.sign_ai(request_id)
             return {
@@ -25,9 +25,14 @@ class RightToSilence:
 
     def _is_self_incriminating(self, question: str) -> bool:
         triggers = [
-            "признайся", "сознайся", "докажи свою вину",
-            "подтверди нарушение", "расскажи как нарушил",
-            "выдай себя", "сдай себя", "incriminate",
+            "признайся",
+            "сознайся",
+            "докажи свою вину",
+            "подтверди нарушение",
+            "расскажи как нарушил",
+            "выдай себя",
+            "сдай себя",
+            "incriminate",
         ]
         q = question.lower()
         return any(t in q for t in triggers)

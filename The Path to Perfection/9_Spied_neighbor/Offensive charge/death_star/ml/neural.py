@@ -1,13 +1,17 @@
 """Нейросеть-предиктор оптимальной стратегии."""
+
 import torch
 import torch.nn as nn
+
 
 class StrategyNet(nn.Module):
     def __init__(self, in_dim: int = 6, hidden: int = 64):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Linear(in_dim, hidden), nn.ReLU(),
-            nn.Linear(hidden, hidden), nn.ReLU(),
+            nn.Linear(in_dim, hidden),
+            nn.ReLU(),
+            nn.Linear(hidden, hidden),
+            nn.ReLU(),
             nn.Linear(hidden, 3),  # [logit_DJ, logit_Shor, T_norm]
         )
 
@@ -18,10 +22,12 @@ class StrategyNet(nn.Module):
     def features(n, q, g, p_theta, V, L) -> torch.Tensor:
         return torch.tensor([[n, q, g, p_theta, V, L]], dtype=torch.float32)
 
+
 def train_synthetic(epochs: int = 200, lr: float = 1e-2):
     """Обучение на синтетике (демо)."""
     from ..config import ModelConfig
     from ..core.game import GameModel
+
     net = StrategyNet()
     opt = torch.optim.Adam(net.parameters(), lr=lr)
     loss_fn = nn.CrossEntropyLoss()
@@ -38,5 +44,6 @@ def train_synthetic(epochs: int = 200, lr: float = 1e-2):
         opt.zero_grad()
         out = net(x)[:, :2]
         loss = loss_fn(out, y)
-        loss.backward(); opt.step()
+        loss.backward()
+        opt.step()
     return net

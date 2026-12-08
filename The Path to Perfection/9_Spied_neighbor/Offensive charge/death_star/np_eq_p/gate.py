@@ -1,12 +1,16 @@
 """Ворота P-строгости: пропускают только полиномиальные решения."""
+
 from dataclasses import dataclass, field
 from enum import Enum
-from .certificate import ComplexityEstimate, ComplexityClass
+
+from .certificate import ComplexityEstimate
+
 
 class StrictnessMode(str, Enum):
     EMPIRICAL = "empirical"
     POLY_CONDITIONAL = "poly_conditional"
     POLY_HARD = "poly_hard"
+
 
 @dataclass
 class StrictnessConfig:
@@ -15,6 +19,7 @@ class StrictnessConfig:
     assume_p_eq_np: bool = False
     require_proof: bool = True
 
+
 @dataclass
 class GateResult:
     completed: bool
@@ -22,18 +27,17 @@ class GateResult:
     estimate: ComplexityEstimate | None = None
     warnings: list = field(default_factory=list)
 
+
 class StrictnessGate:
     def __init__(self, cfg: StrictnessConfig):
         self.cfg = cfg
 
-    def evaluate(self, valid: bool,
-                 estimate: ComplexityEstimate | None) -> GateResult:
+    def evaluate(self, valid: bool, estimate: ComplexityEstimate | None) -> GateResult:
         if self.cfg.mode == StrictnessMode.EMPIRICAL:
             return GateResult(valid, "empirical", estimate)
 
         if estimate is None:
-            return GateResult(False, "нет сертификата", None,
-                              ["poly-режим требует оценку"])
+            return GateResult(False, "нет сертификата", None, ["poly-режим требует оценку"])
 
         errs = estimate.certificate.validate()
         if errs:
@@ -41,9 +45,7 @@ class StrictnessGate:
 
         poly = estimate.is_polynomial(self.cfg.max_degree)
         if not poly:
-            return GateResult(False,
-                              f"deg={estimate.empirical_degree()} > {self.cfg.max_degree}",
-                              estimate)
+            return GateResult(False, f"deg={estimate.empirical_degree()} > {self.cfg.max_degree}", estimate)
 
         cert = estimate.certificate
         warnings = []
@@ -59,8 +61,7 @@ class StrictnessGate:
                         estimate,
                         ["включите assume_p_eq_np=True"],
                     )
-                warnings.append(
-                    f"принято допущение {cert.depends_on_conjecture} (не доказано)")
+                warnings.append(f"принято допущение {cert.depends_on_conjecture} (не доказано)")
             return GateResult(valid and poly, "poly_hard", estimate, warnings)
 
         # POLY_CONDITIONAL

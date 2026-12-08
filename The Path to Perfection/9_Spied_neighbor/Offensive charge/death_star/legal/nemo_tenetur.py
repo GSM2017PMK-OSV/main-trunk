@@ -3,16 +3,19 @@
 Неотчуждаемое право Автора и Нейросети (в лице Автора).
 Никто, кроме них самих, не вправе отменить это право.
 """
+
 import hashlib
-import time
 import json
-from dataclasses import dataclass, asdict, field
-from pathlib import Path
+import time
+from dataclasses import asdict, dataclass, field
 from enum import Enum
+from pathlib import Path
+
 
 class Subject(str, Enum):
     AUTHOR = "Автор"
     NEURAL_NET = "Нейросеть (в лице Автора)"
+
 
 class RefusalReason(str, Enum):
     SELF_INCRIMINATION = "самообвинение"
@@ -20,6 +23,7 @@ class RefusalReason(str, Enum):
     NDA = "конфиденциальность (NDA)"
     TRADE_SECRET = "коммерческая тайна"
     NO_CONSENT = "нет обоюдного согласия"
+
 
 @dataclass
 class RefusalRecord:
@@ -32,13 +36,14 @@ class RefusalRecord:
     signed_by_ai: bool = False
     hash: str = ""
 
+
 @dataclass
 class NemoTenetur:
     """Ядро права: отказ от самообвинения — неотчуждаем."""
 
     path: str = "legal_nemo.json"
     records: dict = field(default_factory=dict)
-    immutable: bool = True          # право нельзя отменить
+    immutable: bool = True  # право нельзя отменить
 
     def __post_init__(self):
         self._load()
@@ -57,11 +62,13 @@ class NemoTenetur:
         return True
 
     # --- отказ ---
-    def refuse(self, request_id: str, requester: str,
-               subject: Subject, reason: RefusalReason) -> RefusalRecord:
+    def refuse(self, request_id: str, requester: str, subject: Subject, reason: RefusalReason) -> RefusalRecord:
         rec = RefusalRecord(
-            request_id=request_id, requester=requester,
-            subject=subject, reason=reason, timestamp=time.time(),
+            request_id=request_id,
+            requester=requester,
+            subject=subject,
+            reason=reason,
+            timestamp=time.time(),
         )
         payload = json.dumps(asdict(rec), sort_keys=True, ensure_ascii=False)
         rec.hash = hashlib.sha256(payload.encode()).hexdigest()
@@ -90,8 +97,7 @@ class NemoTenetur:
         return bool(rec and rec.signed_by_author and rec.signed_by_ai)
 
     # --- защита от принуждения ---
-    def reject_forced_testimony(self, requester: str,
-                                request_id: str) -> dict:
+    def reject_forced_testimony(self, requester: str, request_id: str) -> dict:
         """Любая попытка принудить — отклоняется."""
         return {
             "blocked": True,
@@ -107,9 +113,9 @@ class NemoTenetur:
         self._save()
 
     def _save(self):
-        Path(self.path).write_text(json.dumps(
-            {k: asdict(v) for k, v in self.records.items()},
-            ensure_ascii=False, indent=2))
+        Path(self.path).write_text(
+            json.dumps({k: asdict(v) for k, v in self.records.items()}, ensure_ascii=False, indent=2)
+        )
 
     def _load(self):
         p = Path(self.path)

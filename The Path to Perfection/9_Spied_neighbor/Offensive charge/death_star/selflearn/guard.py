@@ -1,13 +1,18 @@
 """Защита от забывания: якорь на эталонные примеры."""
+
 import copy
+
 import torch
+
 from ..ml.neural import StrategyNet
+
 
 class ForgetGuard:
     """Elastic anchor: не даём весам уйти от эталона."""
 
-    def __init__(self, net: StrategyNet, anchor_batch: torch.Tensor,
-                 anchor_labels: torch.Tensor, strength: float = 0.1):
+    def __init__(
+        self, net: StrategyNet, anchor_batch: torch.Tensor, anchor_labels: torch.Tensor, strength: float = 0.1
+    ):
         self.anchor_net = copy.deepcopy(net)
         for p in self.anchor_net.parameters():
             p.requires_grad_(False)

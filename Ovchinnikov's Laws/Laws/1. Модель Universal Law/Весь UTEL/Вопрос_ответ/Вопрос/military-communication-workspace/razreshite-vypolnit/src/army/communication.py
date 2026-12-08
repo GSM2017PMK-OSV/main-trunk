@@ -1,11 +1,14 @@
 """Цикл: запрос → ответ."""
 
 from __future__ import annotations
+
 from dataclasses import dataclass
 from enum import Enum
+
+from mashka import HorizontalRequest
+
 from .ontology import ArmyAgent, ArmyContext
 from .transformation import VerticalRequest, transform
-from mashka import HorizontalRequest
 
 
 class Answer(str, Enum):
@@ -21,8 +24,9 @@ class CycleResult:
     success: bool
 
 
-def respond(request: VerticalRequest, action_allowed: bool = True,
-            legitimacy: float = 1.0, threshold: float = 0.5) -> Answer:
+def respond(
+    request: VerticalRequest, action_allowed: bool = True, legitimacy: float = 1.0, threshold: float = 0.5
+) -> Answer:
     if legitimacy < threshold:
         return Answer.NO_REPLY
     return Answer.ALLOW if action_allowed else Answer.DENY

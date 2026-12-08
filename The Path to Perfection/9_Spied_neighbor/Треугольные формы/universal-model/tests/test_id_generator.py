@@ -1,11 +1,6 @@
 import pytest
-
-from universal_model.id_generator import (
-    M,
-    delta_k,
-    generate_id,
-    triangular_number,
-)
+from universal_model.id_generator import (M, delta_k, generate_id,
+                                          triangular_number)
 
 
 def test_triangular_numbers():

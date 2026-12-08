@@ -1,6 +1,6 @@
 """График треугольных чисел T_k."""
-import matplotlib.pyplot as plt
 
+import matplotlib.pyplot as plt
 from universal_model.id_generator import triangular_number
 
 ks = list(range(0, 30))

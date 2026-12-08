@@ -7,22 +7,27 @@
 - оценка угроз и рисков
 - управление мобилизацией (self-learn как "мобилизация модели")
 """
+
 from dataclasses import dataclass, field
-from ..config import ModelConfig, DEFAULT_CONFIG
+
+from ..config import DEFAULT_CONFIG, ModelConfig
 from ..core.game import GameModel
-from ..selflearn.loop import SelfLearnLoop
-from ..selflearn.evolve import Evolver
 from ..security.security_loop import SecurityLoop
+from ..selflearn.evolve import Evolver
+from ..selflearn.loop import SelfLearnLoop
+
 
 @dataclass
 class GSState:
     """Текущее состояние ГШ."""
+
     cfg: ModelConfig
-    strategy: str = "DJ"          # выбранная стратегия
-    sigma: float = 0.0            # смешанная стратегия
-    threat_level: str = "calm"    # calm/tense/crisis/conflict/war
+    strategy: str = "DJ"  # выбранная стратегия
+    sigma: float = 0.0  # смешанная стратегия
+    threat_level: str = "calm"  # calm/tense/crisis/conflict/war
     resources: dict = field(default_factory=dict)
     orders: list = field(default_factory=list)
+
 
 class GeneralStaff:
     """Высший планирующий орган модели.

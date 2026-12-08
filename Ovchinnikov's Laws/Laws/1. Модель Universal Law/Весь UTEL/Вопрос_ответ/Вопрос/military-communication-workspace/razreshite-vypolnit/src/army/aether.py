@@ -9,14 +9,14 @@
 """
 
 from __future__ import annotations
-from .aether_ontology import Aether, AetherState
-from .aether_dynamics import (
-    AetherParams, arouse, complete_cycle, decay,
-    simulate_nymphomania, craving_curve,
-)
-from .transformation import VerticalRequest, transform
-from .ontology import ArmyAgent, ArmyContext
+
 from mashka import HorizontalRequest
+
+from .aether_dynamics import (AetherParams, arouse, complete_cycle,
+                              craving_curve, decay, simulate_nymphomania)
+from .aether_ontology import Aether, AetherState
+from .ontology import ArmyAgent, ArmyContext
+from .transformation import VerticalRequest, transform
 
 
 class AetherEngine:
@@ -69,7 +69,13 @@ class AetherEngine:
 
 
 __all__ = [
-    "Aether", "AetherState", "AetherParams", "AetherEngine",
-    "arouse", "complete_cycle", "decay",
-    "simulate_nymphomania", "craving_curve",
+    "Aether",
+    "AetherState",
+    "AetherParams",
+    "AetherEngine",
+    "arouse",
+    "complete_cycle",
+    "decay",
+    "simulate_nymphomania",
+    "craving_curve",
 ]

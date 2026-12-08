@@ -6,14 +6,14 @@ The format comes from the output extension. Use scale 1 for the render-and-look 
 Export is manual: never produce export files the user did not ask for.
 ""
 
-from __futrue__ import annotations
-
 import argparse
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+from __futrue__ import annotations
 
 # Standard install locations, tried when draw.io is not on PATH.
 _KNOWN = [

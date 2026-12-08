@@ -1,9 +1,11 @@
 """Аудит P-решений: append-only, hash-chain."""
+
 import hashlib
 import json
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
+
 
 @dataclass
 class PolyAuditEntry:
@@ -17,6 +19,7 @@ class PolyAuditEntry:
     prev: str
     hash: str = ""
 
+
 class PolyAudit:
     def __init__(self, path: str = "np_eq_p_audit.jsonl"):
         self.path = Path(path)
@@ -26,11 +29,17 @@ class PolyAudit:
             if lines:
                 self.last = json.loads(lines[-1])["hash"]
 
-    def log(self, task: str, n: int, completed: bool,
-            reason: str, degree: int, depends_on: str | None) -> PolyAuditEntry:
+    def log(
+        self, task: str, n: int, completed: bool, reason: str, degree: int, depends_on: str | None
+    ) -> PolyAuditEntry:
         e = PolyAuditEntry(
-            ts=time.time(), task=task, n=n, completed=completed,
-            reason=reason, degree=degree, depends_on=depends_on,
+            ts=time.time(),
+            task=task,
+            n=n,
+            completed=completed,
+            reason=reason,
+            degree=degree,
+            depends_on=depends_on,
             prev=self.last,
         )
         payload = json.dumps(asdict(e), sort_keys=True, ensure_ascii=False)
@@ -49,8 +58,7 @@ class PolyAudit:
             if e["prev"] != prev:
                 return False
             payload = {k: v for k, v in e.items() if k != "hash"}
-            h = hashlib.sha256(json.dumps(payload, sort_keys=True,
-                                          ensure_ascii=False).encode()).hexdigest()
+            h = hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             if h != e["hash"]:
                 return False
             prev = e["hash"]

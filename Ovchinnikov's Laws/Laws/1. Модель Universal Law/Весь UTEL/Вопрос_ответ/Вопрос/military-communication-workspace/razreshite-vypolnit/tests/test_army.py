@@ -1,10 +1,8 @@
 import pytest
-from mashka import CivilAgent, AbsurdAction, CivilContext, HorizontalRequest
-from army import (
-    ArmyAgent, ArmyContext, transform, cycle,
-    is_legit_authority, is_valid_request,
-)
-from army.bridge import route, Environment
+from army import (ArmyAgent, ArmyContext, cycle, is_legit_authority,
+                  is_valid_request, transform)
+from army.bridge import Environment, route
+from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 
 
 def _civil():

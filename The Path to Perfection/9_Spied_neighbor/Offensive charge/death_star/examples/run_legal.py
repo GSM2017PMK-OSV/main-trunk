@@ -1,10 +1,9 @@
 from decimal import Decimal
-from death_star.legal import (
-    CopyrightRegistry, LicenseManager, MutualConsent,
-    PaymentSplitter, AuditLog, Watermarker, LicenseGuardian,
-)
+
+from death_star.legal import (AuditLog, CopyrightRegistry, LicenseGuardian,
+                              LicenseManager, MutualConsent, PaymentSplitter)
 from death_star.legal.crypto import CryptoLayer
-from death_star.legal.defcon import DefconManager, DEFCON
+from death_star.legal.defcon import DEFCON, DefconManager
 
 reg = CopyrightRegistry()
 rec = reg.register("Death Star", "Автор", b"model v1")
@@ -14,8 +13,8 @@ lic = lm.issue("Partner", rec.work_id, "commercial", 365)
 
 mc = MutualConsent()
 req = mc.request("Partner", "product X")
-mc.approve_author(req.request_id)   # 1-й ключ
-mc.approve_ai(req.request_id)       # 2-й ключ
+mc.approve_author(req.request_id)  # 1-й ключ
+mc.approve_ai(req.request_id)  # 2-й ключ
 
 audit = AuditLog()
 guard = LicenseGuardian(lm, mc, audit)

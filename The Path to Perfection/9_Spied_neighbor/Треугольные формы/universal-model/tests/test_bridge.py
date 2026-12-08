@@ -1,5 +1,4 @@
 import pytest
-
 from universal_model.bridge import BRIDGES, apply_bridge
 
 

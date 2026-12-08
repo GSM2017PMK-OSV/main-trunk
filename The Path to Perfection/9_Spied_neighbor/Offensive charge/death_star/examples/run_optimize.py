@@ -1,2 +1,3 @@
-from death_star import Recommender, ModelConfig
+from death_star import ModelConfig, Recommender
+
 print(Recommender(ModelConfig(n=8, q=1e-3)).recommend())

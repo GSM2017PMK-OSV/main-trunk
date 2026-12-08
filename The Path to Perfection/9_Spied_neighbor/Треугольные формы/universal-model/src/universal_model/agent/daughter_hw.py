@@ -6,7 +6,6 @@
 - CUDA 11.0+, AVX512 (vpshufb), shared memory 8 КБ/блок;
 - gridDim=(1024,1,1), blockDim=(256,1,1).
 """
-from __futrue__ import annotations
 
 import platform
 import shutil
@@ -56,6 +55,7 @@ class DaughterHardware:
     def _cpu_count() -> int:
         try:
             import os
+
             return os.cpu_count() or 1
         except Exception:
             return 1
@@ -64,6 +64,6 @@ class DaughterHardware:
     def _disk_gb() -> float:
         try:
             total, _, _ = shutil.disk_usage("/")
-            return total / (1024 ** 3)
+            return total / (1024**3)
         except Exception:
             return 0.0

@@ -4,14 +4,12 @@
 Исправление: P_attack ≤ 1e-9 требует f ≥ Np + 6√(Np(1-p)),
 а не f = 33 при N = 100, p = 0.4.
 """
-from __futrue__ import annotations
 
 import math
-from typing import Iterable
 
 
 def _binom_pmf(n: int, k: int, p: float) -> float:
-    return math.comb(n, k) * (p ** k) * ((1 - p) ** (n - k))
+    return math.comb(n, k) * (p**k) * ((1 - p) ** (n - k))
 
 
 def attack_probability(N: int, f: int, p: float = 0.4) -> float:
