@@ -192,7 +192,7 @@ export function parseDataset(
         close: closeValue,
       });
     } else {
-      candles.push({ openTime: Number.isFinite(timeValue) ? timeValue : null, open: Number.NaN, high: Number.NaN, low: Number.NaN, close: closeValue });
+      candles.push({ openTime: Number.isFinite(timeValue) ? timeValue : null, open: Number.NaN, high...
     }
   }
 

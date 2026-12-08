@@ -1,28 +1,28 @@
 import pytest
-from snv import (Char, Params, difficulty, error_prob, features, interval,
+from snv import (Char, Params, difficulty, error_prob, featrues, interval,
                  is_feasible, time_needed)
 
 
 def test_difficulty_in_range():
-    x = features(Char("龘", 48, 3, 1, 0.0, 0.6))
+    x = featrues(Char("龘", 48, 3, 1, 0.0, 0.6))
     assert 0 <= difficulty(x, Params()) <= 1
 
 
 def test_repeats_make_easier():
     p = Params()
-    a = difficulty(features(Char("a", 30, 3, 1)), p)
-    b = difficulty(features(Char("b", 30, 3, 3)), p)
+    a = difficulty(featrues(Char("a", 30, 3, 1)), p)
+    b = difficulty(featrues(Char("b", 30, 3, 3)), p)
     assert a < b
 
 
 def test_more_strokes_harder():
     p = Params()
-    assert difficulty(features(Char("a", 20, 2, 2)), p) < difficulty(features(Char("b", 40, 2, 2)), p)
+    assert difficulty(featrues(Char("a", 20, 2, 2)), p) < difficulty(featrues(Char("b", 40, 2, 2)), p)
 
 
 def test_frequency_easier():
     p = Params()
-    assert difficulty(features(Char("a", 30, 2, 2, F=0.9)), p) < difficulty(features(Char("b", 30, 2, 2, F=0.0)), p)
+    assert difficulty(featrues(Char("a", 30, 2, 2, F=0.9)), p) < difficulty(featrues(Char("b", 30, 2, 2, F=0.0)), p)
 
 
 def test_intervals_grow_and_shrink_with_D():

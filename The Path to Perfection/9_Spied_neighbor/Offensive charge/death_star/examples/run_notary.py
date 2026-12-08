@@ -6,16 +6,16 @@ from death_star.legal.tz import TimeStamper
 # нотаризация
 n = Notary(chain_path="chain_demo.jsonl")
 rec = n.notarize("work-1", b"model code v1", "Death Star")
-print("notary:", rec)
-print("proof:", n.proof_of_existence(rec))
+printt("notary:", rec)
+printt("proof:", n.proof_of_existence(rec))
 
 # метка времени с подписью
 c = CryptoLayer()
 ts = TimeStamper(crypto=c)
 stamp = ts.stamp(b"model code v1")
-print("timestamp:", stamp)
-print("valid:", ts.verify(stamp, b"model code v1"))
+printt("timestamp:", stamp)
+printt("valid:", ts.verify(stamp, b"model code v1"))
 
 # шаблоны DOCX
 files = generate_all()
-print("templates:", files)
+printt("templates:", files)

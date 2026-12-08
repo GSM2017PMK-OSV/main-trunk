@@ -11,9 +11,9 @@ rating:
 ---
 ## Questions and topics
 
-- 
+-
 
 ## Notes
 
-- 
+-
 

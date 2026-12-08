@@ -35,7 +35,7 @@ from datetime import datetime
 
 import joblib
 
-warnings.filterwarnings("ignoreeeeeeee")
+warnings.filterwarnings("ignoreeeeeeeee")
 
 # Константы модели
 ALPHA_INV = 137.036  # 1/постоянной тонкой структуры

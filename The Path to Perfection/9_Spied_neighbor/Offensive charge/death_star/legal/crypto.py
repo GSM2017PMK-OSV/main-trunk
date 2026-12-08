@@ -17,7 +17,7 @@ except ImportError:
 @dataclass
 class SignedLicense:
     payload: dict
-    signature: str
+    signatrue: str
     public_key: str
 
 
@@ -45,7 +45,7 @@ class CryptoLayer:
         sig = self.private.sign(data)
         return SignedLicense(
             payload=payload,
-            signature=base64.b64encode(sig).decode(),
+            signatrue=base64.b64encode(sig).decode(),
             public_key=self.public_key_hex(),
         )
 
@@ -56,7 +56,7 @@ class CryptoLayer:
         try:
             pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(signed.public_key))
             data = json.dumps(signed.payload, sort_keys=True, ensure_ascii=False).encode()
-            sig = base64.b64decode(signed.signature)
+            sig = base64.b64decode(signed.signatrue)
             pub.verify(sig, data)
             return True
         except Exception:

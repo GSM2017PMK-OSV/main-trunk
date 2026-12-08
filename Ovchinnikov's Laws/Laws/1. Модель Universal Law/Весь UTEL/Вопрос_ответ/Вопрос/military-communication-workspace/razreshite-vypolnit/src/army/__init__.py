@@ -7,7 +7,7 @@ from .aether_bridge import pleasure_loop, route_with_aether
 from .axioms import is_legit_authority, is_partial_order, is_valid_request
 from .bridge import Environment, from_civil, route
 from .communication import Answer, cycle, respond
-from .culture import Culture, vertical_form
+from .cultrue import Cultrue, vertical_form
 from .legitimacy import Legitimacy
 from .metrics import success
 from .ontology import ArmyAgent, ArmyContext
@@ -31,7 +31,7 @@ __all__ = [
     "respond",
     "cycle",
     "success",
-    "Culture",
+    "Cultrue",
     "vertical_form",
     "from_civil",
     "route",

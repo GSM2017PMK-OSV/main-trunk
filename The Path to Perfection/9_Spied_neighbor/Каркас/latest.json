@@ -5,19 +5,19 @@
  "platforms": {
   "windows-x86_64": {
    "url": "https://github.com/Niko1221/Strata/releases/latest/download/Strata-0.2.28-windows-x64-setup.exe",
-   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm13dHZWVGZjL0dnTUhSM0loZlZTS29jbWlhSWloV2JjTUcyR1FnZ21iUGtucktIVzRPK3ZNSjBBMHFVWWFoOENYNTB2YVQ5U29oWWlDa1VubTNuVkRPSEEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDU5Njg1CWZpbGU6U3RyYXRhLTAuMi4yOC13aW5kb3dzLXg2NC1zZXR1cC5leGUKaE9QU2o5WlprdkZoQ01oUWRmWW5uaFdBc0ZUV1ZwdjlxOUtHMUl0cVhxSEFTeHZqSkpWbHR4QmRqTUtEazc3eGsvK3U0RDFBaXkxSFdxVFlBYnFWQmc9PQo=",
+   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm1...
    "sha256": "826fa7ee7ecf63f3fcde7a8555f033670ab85bc429a9f28d20b2f3e6e6ccf4b1",
    "size": 104259262
   },
   "darwin-aarch64": {
    "url": "https://github.com/Niko1221/Strata/releases/latest/download/Strata.app.tar.gz",
-   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm13dHZuK2ZZZXVkY2FnaGVXRGVuSG5EUXRIQTJlZkJXNmFiWjE4ZGM3dC83VWtHNHByaUVzNEhuclppaHhnVnA3MHU3djBFcHc1MXNLZWlUSUZ5NWxqL1FVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDU5Njg4CWZpbGU6U3RyYXRhLmFwcC50YXIuZ3oKNGNiVlNTamdXUU9vSG5WTVVHQTdHUHVKanBPRzBCY1JGU21tSEVUTytDTHFVTmFrdlBzMGxhck1kdXVRL2dSaDlKMDBQMTEwUUJwemJ6MDNlVUhRQnc9PQo=",
+   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm1...
    "sha256": "d586b5fdb621c69ca5dd828bb899c4b1f77fc427e0274d8a345478e67cb6044b",
    "size": 153632470
   },
   "linux-x86_64": {
    "url": "https://github.com/Niko1221/Strata/releases/latest/download/Strata-0.2.28-linux-x86_64.AppImage",
-   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm13dGdoL09nUEVXOW5FVW96c0V5OFRTTlpZZFNvc0dWZTAxV0RmUG1yU0NQWmwrWEEwUnJOaEtZTzFzMUE3OXZjSHRqQnBkWFJYMVlXejhWUWltc0xYaXdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDU5Njg2CWZpbGU6U3RyYXRhLTAuMi4yOC1saW51eC14ODZfNjQuQXBwSW1hZ2UKcVZjQTFzVytRbDJPVXRUUS8vTGZGZFhoclI2cTNuTWtZSitjL1hmU0wxaWJBT1BFczk3cXNKbFB3bUpQSFNvSUVtTTVBbTFia2dYVFRENWREaGovQ3c9PQo=",
+   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm1...
    "sha256": "b8146e9d3360b0e9776709d7649f4294efa2d55fd313eddf2ccfd5b5cd09e8b7",
    "size": 295553528
   }

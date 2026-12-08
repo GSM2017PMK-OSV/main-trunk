@@ -26,7 +26,7 @@ class LicenseIn(BaseModel):
 
 class LicenseOut(BaseModel):
     license_id: str
-    signature: str
+    signatrue: str
     expires_at: float
 
 

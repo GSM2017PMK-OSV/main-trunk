@@ -39,5 +39,5 @@ def test_timestamp_signed():
     c = CryptoLayer()
     ts = TimeStamper(crypto=c)
     p = ts.stamp(b"data")
-    assert "signature" in p
+    assert "signatrue" in p
     assert ts.verify(p, b"data")

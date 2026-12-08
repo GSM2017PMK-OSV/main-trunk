@@ -1,6 +1,6 @@
 """T = M ∘ K ∘ L ∘ Φ ∘ Δ⁻¹ — трансформация гражданского в армейское."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from mashka import AbsurdAction, HorizontalRequest
 

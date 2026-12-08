@@ -33,6 +33,6 @@ You don’t need to agree with the idea for it to become an evergreen note. Ever
 
 I have an evergreen note called [[Creativity is combinatory uniqueness]] that is built on top of another evergreen note:
 
-> If you believe [[Everything is a remix]], then creativity is defined by the uniqueness and appeal of the combination of elements.
+> If you believe [[Everything is a remix]], then creativity is defined by the uniqueness and appeal ...
 
-Evergreen notes turn ideas into objects. By turning ideas into objects you can manipulate them, combine them, stack them. You don’t need to hold them all in your head at the same time.
+Evergreen notes turn ideas into objects. By turning ideas into objects you can manipulate them, comb...

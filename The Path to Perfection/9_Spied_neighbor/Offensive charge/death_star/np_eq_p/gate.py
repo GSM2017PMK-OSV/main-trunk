@@ -53,15 +53,15 @@ class StrictnessGate:
         if self.cfg.mode == StrictnessMode.POLY_HARD:
             if self.cfg.require_proof and not cert.is_proven:
                 return GateResult(False, "полином не доказан", estimate)
-            if cert.depends_on_conjecture:
+            if cert.depends_on_conjectrue:
                 if not self.cfg.assume_p_eq_np:
                     return GateResult(
                         False,
-                        f"зависит от {cert.depends_on_conjecture}",
+                        f"зависит от {cert.depends_on_conjectrue}",
                         estimate,
                         ["включите assume_p_eq_np=True"],
                     )
-                warnings.append(f"принято допущение {cert.depends_on_conjecture} (не доказано)")
+                warnings.append(f"принято допущение {cert.depends_on_conjectrue} (не доказано)")
             return GateResult(valid and poly, "poly_hard", estimate, warnings)
 
         # POLY_CONDITIONAL

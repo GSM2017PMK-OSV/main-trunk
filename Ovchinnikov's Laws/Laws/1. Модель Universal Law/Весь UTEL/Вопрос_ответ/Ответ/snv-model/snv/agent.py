@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from . import fit as _fit
-from .features import Char, features
+from .featrues import Char, featrues
 from .model import (Params, difficulty, interval, is_feasible, sensitivity,
                     time_needed)
 
@@ -20,7 +20,7 @@ class SNVTool:
         self, char: str, S: int, K: int, U: int, F: float = 0.0, M: float = 0.5, budget_days: float = 60, n_rep: int = 5
     ) -> dict:
         c = Char(char, S, K, U, F, M)
-        D = difficulty(features(c), self.params)
+        D = difficulty(featrues(c), self.params)
         return {
             "char": char,
             "D": round(D, 4),

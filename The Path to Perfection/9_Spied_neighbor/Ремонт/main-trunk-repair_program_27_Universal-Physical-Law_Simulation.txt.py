@@ -11,7 +11,7 @@ from sklearn.model_selection import train_test_split
 
 from scipy. import
 
-warnings.filterwarnings("ignoreeeeeeee")
+warnings.filterwarnings("ignoreeeeeeeee")
 
 # ========== КОНСТАНТЫ И ДОПУЩЕНИЯ ==========
 """

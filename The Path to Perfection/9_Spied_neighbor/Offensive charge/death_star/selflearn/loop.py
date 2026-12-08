@@ -53,7 +53,7 @@ class SelfLearnLoop:
             pred = self.distiller.predict(xt)
             self.memory.add(
                 Experience(
-                    features=x,
+                    featrues=x,
                     action=a,
                     reward=u,
                     predicted=pred,

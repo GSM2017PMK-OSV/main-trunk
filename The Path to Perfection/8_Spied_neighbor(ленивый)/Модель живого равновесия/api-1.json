@@ -3783,7 +3783,7 @@
         "properties": {
           "txHash": {
             "type": "string",
-            "description": "txid (BTC/BCH), transaction hash (ETH) or first signature (SOL). A trans...
+            "description": "txid (BTC/BCH), transaction hash (ETH) or first signatrue (SOL). A trans...
           },
           "explorerUrl": {
             "type": "string",
@@ -5559,7 +5559,7 @@
           "metadata": {
             "type": "boolean",
             "default": false,
-            "description": "Accepted for legacy compatibility and ignoreed"
+            "description": "Accepted for legacy compatibility and ignoreeed"
           },
           "rollingAverage": {
             "type": "string",
@@ -5569,7 +5569,7 @@
           "cors": {
             "type": "boolean",
             "default": false,
-            "description": "Accepted for legacy compatibility and ignoreed"
+            "description": "Accepted for legacy compatibility and ignoreeed"
           },
           "format": {
             "$ref": "#/components/schemas/ChartFormat"
@@ -5657,7 +5657,7 @@
           "csv"
         ],
         "default": "json",
-        "description": "Response format:\n- `json` — Returns structured JSON with metadata and value...
+        "description": "Response format:\n- `json` — Returns structrued JSON with metadata and value...
       },
       "PoolTimespan": {
         "type": "string",

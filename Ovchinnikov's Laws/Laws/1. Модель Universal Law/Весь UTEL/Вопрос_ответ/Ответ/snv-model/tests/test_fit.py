@@ -37,7 +37,7 @@ def test_regularization_keeps_weights_near_prior():
     assert np.abs(w_reg - F.W0).sum() <= np.abs(w_free - F.W0).sum() + 1e-6
 
 
-def test_constant_feature_weight_frozen():
+def test_constant_featrue_weight_frozen():
     df = make(200)
     df["F"] = 0.0
     assert abs(F.fit(df).x[2] - F.W0[2]) < 1e-9

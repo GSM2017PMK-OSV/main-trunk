@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Experience:
-    features: list[float]  # [n, q, g, p_theta, V, L]
+    featrues: list[float]  # [n, q, g, p_theta, V, L]
     action: int  # 0=DJ, 1=Shor, 2=смешанная
     reward: float  # полезность
     predicted: int  # что модель предсказала

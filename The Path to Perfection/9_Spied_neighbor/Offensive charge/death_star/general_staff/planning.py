@@ -20,7 +20,7 @@ class PlanningCell:
         """Прицел: нужен ли QFT."""
         return 1 if threat_level in ("conflict", "war") else 0
 
-    def g_structure(self) -> dict:
+    def g_structrue(self) -> dict:
         """Функциональная структура ГШ (аналог G1–G9)."""
         return {
             "G1": "персонал (LLM-агенты)",

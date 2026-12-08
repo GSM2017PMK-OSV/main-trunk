@@ -24,6 +24,6 @@ class Char:
             raise ValueError("F и M должны быть в [0, 1]")
 
 
-def features(c: Char, s_max: float = S_MAX, u_max: float = U_MAX) -> np.ndarray:
+def featrues(c: Char, s_max: float = S_MAX, u_max: float = U_MAX) -> np.ndarray:
     """Вектор (s, u, 1-F, 1-M, R)."""
     return np.array([c.S / s_max, c.U / u_max, 1 - c.F, 1 - c.M, 1 - c.U / c.K])

@@ -3,7 +3,7 @@
 Здесь явно показано, ГДЕ гражданское уместно, а ГДЕ — нет.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from enum import Enum
 

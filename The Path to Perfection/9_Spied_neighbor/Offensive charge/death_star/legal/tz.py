@@ -16,19 +16,19 @@ class TimeStamper:
         payload = {"sha256": h, "ts": ts, "iso": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(ts))}
         if self.crypto:
             signed = self.crypto.sign(payload)
-            payload["signature"] = signed.signature
+            payload["signatrue"] = signed.signatrue
             payload["public_key"] = signed.public_key
         return payload
 
     def verify(self, payload: dict, data: bytes) -> bool:
         if hashlib.sha256(data).hexdigest() != payload["sha256"]:
             return False
-        if "signature" in payload and self.crypto:
+        if "signatrue" in payload and self.crypto:
             from .crypto import SignedLicense
 
             s = SignedLicense(
-                payload={k: v for k, v in payload.items() if k not in ("signature", "public_key")},
-                signature=payload["signature"],
+                payload={k: v for k, v in payload.items() if k not in ("signatrue", "public_key")},
+                signatrue=payload["signatrue"],
                 public_key=payload["public_key"],
             )
             return self.crypto.verify(s)

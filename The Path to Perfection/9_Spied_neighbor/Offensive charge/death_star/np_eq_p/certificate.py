@@ -20,7 +20,7 @@ class PolyCertificate:
     degree: int
     is_proven: bool
     proof_method: str
-    depends_on_conjecture: str | None = None
+    depends_on_conjectrue: str | None = None
     notes: str = ""
 
     def validate(self) -> list[str]:
@@ -29,7 +29,7 @@ class PolyCertificate:
             errs.append("degree < 0")
         if self.claimed_class == ComplexityClass.P and not self.is_proven:
             errs.append("P без доказательства")
-        if self.depends_on_conjecture and not self.is_proven:
+        if self.depends_on_conjectrue and not self.is_proven:
             errs.append("допущение без доказательства")
         return errs
 

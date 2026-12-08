@@ -17,7 +17,7 @@ class SelfPlay:
         # 1. трудные примеры из памяти
         if focus_hard and self.memory and len(self.memory):
             for e in self.memory.hard_examples(k // 2):
-                n, q, g, p_theta, V, L = e.features
+                n, q, g, p_theta, V, L = e.featrues
                 cfgs.append(ModelConfig(n=int(n), q=float(q), p_theta=float(p_theta), V=float(V), L=float(L)))
         # 2. случайные + пограничные p_theta (около порога)
         while len(cfgs) < k:

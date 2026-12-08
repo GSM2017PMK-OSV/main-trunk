@@ -51,7 +51,7 @@ class DefconManager:
         }
         return actions[self.state.level]
 
-    def require(self, has_license: bool, has_consent: bool, has_signature: bool) -> bool:
+    def require(self, has_license: bool, has_consent: bool, has_signatrue: bool) -> bool:
         lvl = self.state.level
         if lvl == DEFCON.FIVE:
             return True
@@ -60,5 +60,5 @@ class DefconManager:
         if lvl == DEFCON.THREE:
             return has_license and has_consent
         if lvl == DEFCON.TWO:
-            return has_license and has_consent and has_signature
+            return has_license and has_consent and has_signatrue
         return False  # DEFCON.ONE

@@ -334,13 +334,13 @@ export function clearSeries(): void {
 }
 
 /** Старый ряд 1.0.1: только закрытия, без времени и площадки. */
-export function loadLegacyCloses(): { label: string; filename: string | null; uploadedAt: string; intervalMinutes: number; closes: number[] } | null {
+export function loadLegacyCloses(): { label: string; filename: string | null; uploadedAt: string; in...
   const row = db
     .prepare(
       `SELECT label, filename, uploaded_at, interval_minutes, closes
          FROM dataset WHERE id = 1`,
     )
-    .get() as unknown as { label: string; filename: string | null; uploaded_at: string; interval_minutes: number; closes: string } | undefined;
+    .get() as unknown as { label: string; filename: string | null; uploaded_at: string; interval_min...
   if (!row) return null;
   const closes: number[] = [];
   for (const chunk of row.closes.split(",")) {

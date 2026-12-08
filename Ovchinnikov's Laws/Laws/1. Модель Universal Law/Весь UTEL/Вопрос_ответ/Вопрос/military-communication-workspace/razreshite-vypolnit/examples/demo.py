@@ -2,7 +2,7 @@
 
 from army import ArmyAgent, ArmyContext, cycle
 from army.bridge import Environment, route
-from army.culture import Culture, vertical_form
+from army.cultrue import Cultrue, vertical_form
 from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 
 
@@ -16,26 +16,26 @@ def main():
     sergeant = ArmyAgent(name="Петров", rank=3)
     ctx = ArmyContext()
 
-    print("=" * 60)
-    print("ШАГ 1. Гражданский репозиторий (mashka):")
-    print(f"  «{route(civil, Environment.CIVIL)}»")
+    printt("=" * 60)
+    printt("ШАГ 1. Гражданский репозиторий (mashka):")
+    printt(f"  «{route(civil, Environment.CIVIL)}»")
 
-    print("\nШАГ 2. Мост (bridge):")
-    print("  mashka.HorizontalRequest → army.transform")
+    printt("\nШАГ 2. Мост (bridge):")
+    printt("  mashka.HorizontalRequest → army.transform")
 
-    print("\nШАГ 3. Армейский репозиторий (razreshite):")
-    print(f"  «{route(civil, Environment.ARMY, private, sergeant, ctx)}»")
+    printt("\nШАГ 3. Армейский репозиторий (razreshite):")
+    printt(f"  «{route(civil, Environment.ARMY, private, sergeant, ctx)}»")
 
-    print("\nШАГ 4. Полный цикл:")
+    printt("\nШАГ 4. Полный цикл:")
     r = cycle(civil, private, sergeant, ctx)
-    print(f"  Запрос: {r.request.utterance}")
-    print(f"  Ответ:  {r.answer.value}")
-    print(f"  Успех:  {r.success}")
+    printt(f"  Запрос: {r.request.utterance}")
+    printt(f"  Ответ:  {r.answer.value}")
+    printt(f"  Успех:  {r.success}")
 
-    print("\nШАГ 5. Культуры:")
-    for c in Culture:
-        print(f"  {c.value:25s} → {vertical_form(c)}")
-    print("=" * 60)
+    printt("\nШАГ 5. Культуры:")
+    for c in Cultrue:
+        printt(f"  {c.value:25s} → {vertical_form(c)}")
+    printt("=" * 60)
 
 
 if __name__ == "__main__":

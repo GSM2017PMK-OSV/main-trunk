@@ -185,7 +185,7 @@ test("устаревший встроенный ряд: рекомендация
   data.invalidate();
   const response = await get("/api/advice?refresh=0&spot=43000&strike=43000&price=0.05&costs=0.5");
   assert.equal(response.status, 200);
-  const body = (await response.json()) as { ok: boolean; advice: { verdict: string; waitKind: string | null; side: string | null } };
+  const body = (await response.json()) as { ok: boolean; advice: { verdict: string; waitKind: string...
   assert.equal(body.ok, true);
   assert.equal(body.advice.verdict, "wait");
   assert.equal(body.advice.waitKind, "stale");

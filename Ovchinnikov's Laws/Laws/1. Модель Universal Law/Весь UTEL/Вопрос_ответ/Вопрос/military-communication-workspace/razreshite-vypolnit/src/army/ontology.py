@@ -1,6 +1,6 @@
 """Армейская онтология: агент с рангом, уставной контекст."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from pydantic import BaseModel, Field
 

@@ -1,10 +1,10 @@
 ---
-categories: 
+categories:
   - "[[Conference sessions]]"
-conference: 
-speaker: 
+conference:
+speaker:
 topics: []
-rating: 
+rating:
 last: {{date}}
 tags:
   - conferences

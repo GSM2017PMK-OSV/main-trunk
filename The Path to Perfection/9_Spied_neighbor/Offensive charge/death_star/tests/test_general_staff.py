@@ -29,7 +29,7 @@ def test_metastrategy():
 def test_planning():
     p = PlanningCell(ModelConfig())
     assert p.suggest_T("war") > p.suggest_T("calm")
-    assert len(p.g_structure()) == 9
+    assert len(p.g_structrue()) == 9
 
 
 def test_coordinator():

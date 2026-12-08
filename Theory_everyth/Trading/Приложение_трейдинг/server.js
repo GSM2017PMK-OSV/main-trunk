@@ -33,7 +33,7 @@ var require_code = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/code.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.regexpCode = exports.getEsmExportName = exports.getProperty = exports.safeStringify = exports.stringify = exports.strConcat = exports.addCodeArg = exports.str = exports._ = exports.nil = exports._Code = exports.Name = exports.IDENTIFIER = exports._CodeOrName = void 0;
+    exports.regexpCode = exports.getEsmExportName = exports.getProperty = exports.safeStringify = ex...
     var _CodeOrName = class {
     };
     exports._CodeOrName = _CodeOrName;
@@ -223,7 +223,7 @@ var require_scope = __commonJS({
       }
       _nameGroup(prefix) {
         var _a, _b;
-        if (((_b = (_a = this._parent) === null || _a === void 0 ? void 0 : _a._prefixes) === null || _b === void 0 ? void 0 : _b.has(prefix)) || this._prefixes && !this._prefixes.has(prefix)) {
+        if (((_b = (_a = this._parent) === null || _a === void 0 ? void 0 : _a._prefixes) === null |...
           throw new Error(`CodeGen: prefix "${prefix}" is not allowed in this scope`);
         }
         return this._names[prefix] = { prefix, index: 0 };
@@ -332,7 +332,7 @@ var require_codegen = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.or = exports.and = exports.not = exports.CodeGen = exports.operators = exports.varKinds = exports.ValueScopeName = exports.ValueScope = exports.Scope = exports.Name = exports.regexpCode = exports.stringify = exports.getProperty = exports.nil = exports.strConcat = exports.str = exports._ = void 0;
+    exports.or = exports.and = exports.not = exports.CodeGen = exports.operators = exports.varKinds ...
     var code_1 = require_code();
     var scope_1 = require_scope();
     var code_2 = require_code();
@@ -1017,7 +1017,7 @@ var require_codegen = __commonJS({
         return c;
       }
       function canOptimize(e) {
-        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants3[c.str] !== void 0);
+        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c...
       }
     }
     function subtractNames(names, from) {
@@ -1052,7 +1052,7 @@ var require_util = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/util.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.checkStrictMode = exports.getErrorPath = exports.Type = exports.useFunc = exports.setEvaluated = exports.evaluatedPropsToName = exports.mergeEvaluated = exports.eachItem = exports.unescapeJsonPointer = exports.escapeJsonPointer = exports.escapeFragment = exports.unescapeFragment = exports.schemaRefOrVal = exports.schemaHasRulesButRef = exports.schemaHasRules = exports.checkUnknownRules = exports.alwaysValidSchema = exports.toHash = void 0;
+    exports.checkStrictMode = exports.getErrorPath = exports.Type = exports.useFunc = exports.setEva...
     var codegen_1 = require_codegen();
     var code_1 = require_code();
     function toHash(arr) {
@@ -1141,14 +1141,14 @@ var require_util = __commonJS({
     exports.eachItem = eachItem;
     function makeMergeEvaluated({ mergeNames, mergeToName, mergeValues, resultToName }) {
       return (gen, from, to, toName) => {
-        const res = to === void 0 ? from : to instanceof codegen_1.Name ? (from instanceof codegen_1.Name ? mergeNames(gen, from, to) : mergeToName(gen, from, to), to) : from instanceof codegen_1.Name ? (mergeToName(gen, to, from), from) : mergeValues(from, to);
+        const res = to === void 0 ? from : to instanceof codegen_1.Name ? (from instanceof codegen_1...
         return toName === codegen_1.Name && !(res instanceof codegen_1.Name) ? resultToName(gen, res) : res;
       };
     }
     exports.mergeEvaluated = {
       props: makeMergeEvaluated({
         mergeNames: (gen, from, to) => gen.if((0, codegen_1._)`${to} !== true && ${from} !== undefined`, () => {
-          gen.if((0, codegen_1._)`${from} === true`, () => gen.assign(to, true), () => gen.assign(to, (0, codegen_1._)`${to} || {}`).code((0, codegen_1._)`Object.assign(${to}, ${from})`));
+          gen.if((0, codegen_1._)`${from} === true`, () => gen.assign(to, true), () => gen.assign(to...
         }),
         mergeToName: (gen, from, to) => gen.if((0, codegen_1._)`${to} !== true`, () => {
           if (from === true) {
@@ -1162,8 +1162,8 @@ var require_util = __commonJS({
         resultToName: evaluatedPropsToName
       }),
       items: makeMergeEvaluated({
-        mergeNames: (gen, from, to) => gen.if((0, codegen_1._)`${to} !== true && ${from} !== undefined`, () => gen.assign(to, (0, codegen_1._)`${from} === true ? true : ${to} > ${from} ? ${to} : ${from}`)),
-        mergeToName: (gen, from, to) => gen.if((0, codegen_1._)`${to} !== true`, () => gen.assign(to, from === true ? true : (0, codegen_1._)`${to} > ${from} ? ${to} : ${from}`)),
+        mergeNames: (gen, from, to) => gen.if((0, codegen_1._)`${to} !== true && ${from} !== undefin...
+        mergeToName: (gen, from, to) => gen.if((0, codegen_1._)`${to} !== true`, () => gen.assign(to...
         mergeValues: (from, to) => from === true ? true : Math.max(from, to),
         resultToName: (gen, items) => gen.var("items", items)
       })
@@ -1197,7 +1197,7 @@ var require_util = __commonJS({
     function getErrorPath(dataProp, dataPropType, jsPropertySyntax) {
       if (dataProp instanceof codegen_1.Name) {
         const isNumber = dataPropType === Type.Num;
-        return jsPropertySyntax ? isNumber ? (0, codegen_1._)`"[" + ${dataProp} + "]"` : (0, codegen_1._)`"['" + ${dataProp} + "']"` : isNumber ? (0, codegen_1._)`"/" + ${dataProp}` : (0, codegen_1._)`"/" + ${dataProp}.replace(/~/g, "~0").replace(/\\//g, "~1")`;
+        return jsPropertySyntax ? isNumber ? (0, codegen_1._)`"[" + ${dataProp} + "]"` : (0, codegen...
       }
       return jsPropertySyntax ? (0, codegen_1.getProperty)(dataProp).toString() : "/" + escapeJsonPointer(dataProp);
     }
@@ -1226,7 +1226,7 @@ var require_names = __commonJS({
       // data passed to validation function
       // args passed from referencing schema
       valCxt: new codegen_1.Name("valCxt"),
-      // validation/data context - should not be used directly, it is destructured to the names below
+      // validation/data context - should not be used directly, it is destructrued to the names below
       instancePath: new codegen_1.Name("instancePath"),
       parentData: new codegen_1.Name("parentData"),
       parentDataProperty: new codegen_1.Name("parentDataProperty"),
@@ -1258,7 +1258,7 @@ var require_errors = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/errors.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.extendErrors = exports.resetErrorsCount = exports.reportExtraError = exports.reportError = exports.keyword$DataError = exports.keywordError = void 0;
+    exports.extendErrors = exports.resetErrorsCount = exports.reportExtraError = exports.reportError...
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var names_1 = require_names();
@@ -1266,7 +1266,7 @@ var require_errors = __commonJS({
       message: ({ keyword }) => (0, codegen_1.str)`must pass "${keyword}" keyword validation`
     };
     exports.keyword$DataError = {
-      message: ({ keyword, schemaType }) => schemaType ? (0, codegen_1.str)`"${keyword}" keyword must be ${schemaType} ($data)` : (0, codegen_1.str)`"${keyword}" keyword is invalid ($data)`
+      message: ({ keyword, schemaType }) => schemaType ? (0, codegen_1.str)`"${keyword}" keyword mus...
     };
     function reportError(cxt, error = exports.keywordError, errorPaths, overrideAllErrors) {
       const { it } = cxt;
@@ -1291,7 +1291,7 @@ var require_errors = __commonJS({
     exports.reportExtraError = reportExtraError;
     function resetErrorsCount(gen, errsCount) {
       gen.assign(names_1.default.errors, errsCount);
-      gen.if((0, codegen_1._)`${names_1.default.vErrors} !== null`, () => gen.if(errsCount, () => gen.assign((0, codegen_1._)`${names_1.default.vErrors}.length`, errsCount), () => gen.assign(names_1.default.vErrors, null)));
+      gen.if((0, codegen_1._)`${names_1.default.vErrors} !== null`, () => gen.if(errsCount, () => ge...
     }
     exports.resetErrorsCount = resetErrorsCount;
     function extendErrors({ gen, keyword, schemaValue, data, errsCount, it }) {
@@ -1300,7 +1300,7 @@ var require_errors = __commonJS({
       const err = gen.name("err");
       gen.forRange("i", errsCount, names_1.default.errors, (i) => {
         gen.const(err, (0, codegen_1._)`${names_1.default.vErrors}[${i}]`);
-        gen.if((0, codegen_1._)`${err}.instancePath === undefined`, () => gen.assign((0, codegen_1._)`${err}.instancePath`, (0, codegen_1.strConcat)(names_1.default.instancePath, it.errorPath)));
+        gen.if((0, codegen_1._)`${err}.instancePath === undefined`, () => gen.assign((0, codegen_1._...
         gen.assign((0, codegen_1._)`${err}.schemaPath`, (0, codegen_1.str)`${it.errSchemaPath}/${keyword}`);
         if (it.opts.verbose) {
           gen.assign((0, codegen_1._)`${err}.schema`, schemaValue);
@@ -1311,7 +1311,7 @@ var require_errors = __commonJS({
     exports.extendErrors = extendErrors;
     function addError(gen, errObj) {
       const err = gen.const("err", errObj);
-      gen.if((0, codegen_1._)`${names_1.default.vErrors} === null`, () => gen.assign(names_1.default.vErrors, (0, codegen_1._)`[${err}]`), (0, codegen_1._)`${names_1.default.vErrors}.push(${err})`);
+      gen.if((0, codegen_1._)`${names_1.default.vErrors} === null`, () => gen.assign(names_1.default...
       gen.code((0, codegen_1._)`${names_1.default.errors}++`);
     }
     function returnErrors(it, errs) {
@@ -1349,7 +1349,7 @@ var require_errors = __commonJS({
       return gen.object(...keyValues);
     }
     function errorInstancePath({ errorPath }, { instancePath }) {
-      const instPath = instancePath ? (0, codegen_1.str)`${errorPath}${(0, util_1.getErrorPath)(instancePath, util_1.Type.Str)}` : errorPath;
+      const instPath = instancePath ? (0, codegen_1.str)`${errorPath}${(0, util_1.getErrorPath)(inst...
       return [names_1.default.instancePath, (0, codegen_1.strConcat)(names_1.default.instancePath, instPath)];
     }
     function errorSchemaPath({ keyword, it: { errSchemaPath } }, { schemaPath, parentSchema }) {
@@ -1362,12 +1362,12 @@ var require_errors = __commonJS({
     function extraErrorProps(cxt, { params, message }, keyValues) {
       const { keyword, data, schemaValue, it } = cxt;
       const { opts, propertyName, topSchemaRef, schemaPath } = it;
-      keyValues.push([E.keyword, keyword], [E.params, typeof params == "function" ? params(cxt) : params || (0, codegen_1._)`{}`]);
+      keyValues.push([E.keyword, keyword], [E.params, typeof params == "function" ? params(cxt) : pa...
       if (opts.messages) {
         keyValues.push([E.message, typeof message == "function" ? message(cxt) : message]);
       }
       if (opts.verbose) {
-        keyValues.push([E.schema, schemaValue], [E.parentSchema, (0, codegen_1._)`${topSchemaRef}${schemaPath}`], [names_1.default.data, data]);
+        keyValues.push([E.schema, schemaValue], [E.parentSchema, (0, codegen_1._)`${topSchemaRef}${s...
       }
       if (propertyName)
         keyValues.push([E.propertyName, propertyName]);
@@ -1474,7 +1474,7 @@ var require_applicability = __commonJS({
     exports.shouldUseGroup = shouldUseGroup;
     function shouldUseRule(schema, rule) {
       var _a;
-      return schema[rule.keyword] !== void 0 || ((_a = rule.definition.implements) === null || _a === void 0 ? void 0 : _a.some((kwd) => schema[kwd] !== void 0));
+      return schema[rule.keyword] !== void 0 || ((_a = rule.definition.implements) === null || _a ==...
     }
     exports.shouldUseRule = shouldUseRule;
   }
@@ -1485,7 +1485,7 @@ var require_dataType = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/dataType.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.reportTypeError = exports.checkDataTypes = exports.checkDataType = exports.coerceAndCheckDataType = exports.getJSONTypes = exports.getSchemaTypes = exports.DataType = void 0;
+    exports.reportTypeError = exports.checkDataTypes = exports.checkDataType = exports.coerceAndChec...
     var rules_1 = require_rules();
     var applicability_1 = require_applicability();
     var errors_1 = require_errors();
@@ -1522,7 +1522,7 @@ var require_dataType = __commonJS({
     function coerceAndCheckDataType(it, types) {
       const { gen, data, opts } = it;
       const coerceTo = coerceToTypes(types, opts.coerceTypes);
-      const checkTypes = types.length > 0 && !(coerceTo.length === 0 && types.length === 1 && (0, applicability_1.schemaHasRulesForType)(it, types[0]));
+      const checkTypes = types.length > 0 && !(coerceTo.length === 0 && types.length === 1 && (0, ap...
       if (checkTypes) {
         const wrongType = checkDataTypes(types, data, opts.strictNumbers, DataType.Wrong);
         gen.if(wrongType, () => {
@@ -1544,7 +1544,7 @@ var require_dataType = __commonJS({
       const dataType = gen.let("dataType", (0, codegen_1._)`typeof ${data}`);
       const coerced = gen.let("coerced", (0, codegen_1._)`undefined`);
       if (opts.coerceTypes === "array") {
-        gen.if((0, codegen_1._)`${dataType} == 'object' && Array.isArray(${data}) && ${data}.length == 1`, () => gen.assign(data, (0, codegen_1._)`${data}[0]`).assign(dataType, (0, codegen_1._)`typeof ${data}`).if(checkDataTypes(types, data, opts.strictNumbers), () => gen.assign(coerced, data)));
+        gen.if((0, codegen_1._)`${dataType} == 'object' && Array.isArray(${data}) && ${data}.length ...
       }
       gen.if((0, codegen_1._)`${coerced} !== undefined`);
       for (const t of coerceTo) {
@@ -1562,7 +1562,7 @@ var require_dataType = __commonJS({
       function coerceSpecificType(t) {
         switch (t) {
           case "string":
-            gen.elseIf((0, codegen_1._)`${dataType} == "number" || ${dataType} == "boolean"`).assign(coerced, (0, codegen_1._)`"" + ${data}`).elseIf((0, codegen_1._)`${data} === null`).assign(coerced, (0, codegen_1._)`""`);
+            gen.elseIf((0, codegen_1._)`${dataType} == "number" || ${dataType} == "boolean"`).assign...
             return;
           case "number":
             gen.elseIf((0, codegen_1._)`${dataType} == "boolean" || ${data} === null
@@ -1570,10 +1570,10 @@ var require_dataType = __commonJS({
             return;
           case "integer":
             gen.elseIf((0, codegen_1._)`${dataType} === "boolean" || ${data} === null
-              || (${dataType} === "string" && ${data} && ${data} == +${data} && !(${data} % 1))`).assign(coerced, (0, codegen_1._)`+${data}`);
+              || (${dataType} === "string" && ${data} && ${data} == +${data} && !(${data} % 1))`).as...
             return;
           case "boolean":
-            gen.elseIf((0, codegen_1._)`${data} === "false" || ${data} === 0 || ${data} === null`).assign(coerced, false).elseIf((0, codegen_1._)`${data} === "true" || ${data} === 1`).assign(coerced, true);
+            gen.elseIf((0, codegen_1._)`${data} === "false" || ${data} === 0 || ${data} === null`).a...
             return;
           case "null":
             gen.elseIf((0, codegen_1._)`${data} === "" || ${data} === 0 || ${data} === false`);
@@ -1586,7 +1586,7 @@ var require_dataType = __commonJS({
       }
     }
     function assignParentData({ gen, parentData, parentDataProperty }, expr) {
-      gen.if((0, codegen_1._)`${parentData} !== undefined`, () => gen.assign((0, codegen_1._)`${parentData}[${parentDataProperty}]`, expr));
+      gen.if((0, codegen_1._)`${parentData} !== undefined`, () => gen.assign((0, codegen_1._)`${pare...
     }
     function checkDataType(dataType, data, strictNums, correct = DataType.Correct) {
       const EQ = correct === DataType.Correct ? codegen_1.operators.EQ : codegen_1.operators.NEQ;
@@ -1611,7 +1611,7 @@ var require_dataType = __commonJS({
       }
       return correct === DataType.Correct ? cond : (0, codegen_1.not)(cond);
       function numCond(_cond = codegen_1.nil) {
-        return (0, codegen_1.and)((0, codegen_1._)`typeof ${data} == "number"`, _cond, strictNums ? (0, codegen_1._)`isFinite(${data})` : codegen_1.nil);
+        return (0, codegen_1.and)((0, codegen_1._)`typeof ${data} == "number"`, _cond, strictNums ? ...
       }
     }
     exports.checkDataType = checkDataType;
@@ -1639,7 +1639,7 @@ var require_dataType = __commonJS({
     exports.checkDataTypes = checkDataTypes;
     var typeError = {
       message: ({ schema }) => `must be ${schema}`,
-      params: ({ schema, schemaValue }) => typeof schema == "string" ? (0, codegen_1._)`{type: ${schema}}` : (0, codegen_1._)`{type: ${schemaValue}}`
+      params: ({ schema, schemaValue }) => typeof schema == "string" ? (0, codegen_1._)`{type: ${sch...
     };
     function reportTypeError(it) {
       const cxt = getTypeErrorContext(it);
@@ -1689,7 +1689,7 @@ var require_defaults = __commonJS({
         return;
       const childData = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(prop)}`;
       if (compositeRule) {
-        (0, util_1.checkStrictMode)(it, `default is ignored for: ${childData}`);
+        (0, util_1.checkStrictMode)(it, `default is ignoreed for: ${childData}`);
         return;
       }
       let condition = (0, codegen_1._)`${childData} === undefined`;
@@ -1706,7 +1706,7 @@ var require_code2 = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/code.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.validateUnion = exports.validateArray = exports.usePattern = exports.callValidateCode = exports.schemaProperties = exports.allSchemaProperties = exports.noPropertyInData = exports.propertyInData = exports.isOwnProperty = exports.hasPropFunc = exports.reportMissingProp = exports.checkMissingProp = exports.checkReportMissingProp = void 0;
+    exports.validateUnion = exports.validateArray = exports.usePattern = exports.callValidateCode = ...
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var names_1 = require_names();
@@ -1720,7 +1720,7 @@ var require_code2 = __commonJS({
     }
     exports.checkReportMissingProp = checkReportMissingProp;
     function checkMissingProp({ gen, data, it: { opts } }, properties, missing) {
-      return (0, codegen_1.or)(...properties.map((prop) => (0, codegen_1.and)(noPropertyInData(gen, data, prop, opts.ownProperties), (0, codegen_1._)`${missing} = ${prop}`)));
+      return (0, codegen_1.or)(...properties.map((prop) => (0, codegen_1.and)(noPropertyInData(gen, ...
     }
     exports.checkMissingProp = checkMissingProp;
     function reportMissingProp(cxt, missing) {
@@ -1758,7 +1758,7 @@ var require_code2 = __commonJS({
       return allSchemaProperties(schemaMap).filter((p) => !(0, util_1.alwaysValidSchema)(it, schemaMap[p]));
     }
     exports.schemaProperties = schemaProperties;
-    function callValidateCode({ schemaCode, data, it: { gen, topSchemaRef, schemaPath, errorPath }, it }, func, context, passSchema) {
+    function callValidateCode({ schemaCode, data, it: { gen, topSchemaRef, schemaPath, errorPath }, ...
       const dataAndSchema = passSchema ? (0, codegen_1._)`${schemaCode}, ${data}, ${topSchemaRef}${schemaPath}` : data;
       const valCxt = [
         [names_1.default.instancePath, (0, codegen_1.strConcat)(names_1.default.instancePath, errorPath)],
@@ -1885,7 +1885,7 @@ var require_keyword = __commonJS({
       }
       function validateAsync() {
         const ruleErrs = gen.let("ruleErrs", null);
-        gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid, false).if((0, codegen_1._)`${e} instanceof ${it.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
+        gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid, false).if((0, ...
         return ruleErrs;
       }
       function validateSync() {
@@ -1897,7 +1897,7 @@ var require_keyword = __commonJS({
       function assignValid(_await = def.async ? (0, codegen_1._)`await ` : codegen_1.nil) {
         const passCxt = it.opts.passContext ? names_1.default.this : names_1.default.self;
         const passSchema = !("compile" in def && !$data || def.schema === false);
-        gen.assign(valid, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef, passCxt, passSchema)}`, def.modifying);
+        gen.assign(valid, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef,...
       }
       function reportErrs(errors) {
         var _a2;
@@ -1912,7 +1912,7 @@ var require_keyword = __commonJS({
     function addErrs(cxt, errs) {
       const { gen } = cxt;
       gen.if((0, codegen_1._)`Array.isArray(${errs})`, () => {
-        gen.assign(names_1.default.vErrors, (0, codegen_1._)`${names_1.default.vErrors} === null ? ${errs} : ${names_1.default.vErrors}.concat(${errs})`).assign(names_1.default.errors, (0, codegen_1._)`${names_1.default.vErrors}.length`);
+        gen.assign(names_1.default.vErrors, (0, codegen_1._)`${names_1.default.vErrors} === null ? $...
         (0, errors_1.extendErrors)(cxt);
       }, () => cxt.error());
     }
@@ -1923,10 +1923,10 @@ var require_keyword = __commonJS({
     function useKeyword(gen, keyword, result) {
       if (result === void 0)
         throw new Error(`keyword "${keyword}" failed to compile`);
-      return gen.scopeValue("keyword", typeof result == "function" ? { ref: result } : { ref: result, code: (0, codegen_1.stringify)(result) });
+      return gen.scopeValue("keyword", typeof result == "function" ? { ref: result } : { ref: result...
     }
     function validSchemaType(schema, schemaType, allowUndefined = false) {
-      return !schemaType.length || schemaType.some((st) => st === "array" ? Array.isArray(schema) : st === "object" ? schema && typeof schema == "object" && !Array.isArray(schema) : typeof schema == st || allowUndefined && typeof schema == "undefined");
+      return !schemaType.length || schemaType.some((st) => st === "array" ? Array.isArray(schema) : ...
     }
     exports.validSchemaType = validSchemaType;
     function validateKeywordUsage({ schema, opts, self, errSchemaPath }, def, keyword) {
@@ -1940,7 +1940,7 @@ var require_keyword = __commonJS({
       if (def.validateSchema) {
         const valid = def.validateSchema(schema[keyword]);
         if (!valid) {
-          const msg = `keyword "${keyword}" value is invalid at path "${errSchemaPath}": ` + self.errorsText(def.validateSchema.errors);
+          const msg = `keyword "${keyword}" value is invalid at path "${errSchemaPath}": ` + self.er...
           if (opts.validateSchema === "log")
             self.logger.error(msg);
           else
@@ -1972,7 +1972,7 @@ var require_subschema = __commonJS({
           errSchemaPath: `${it.errSchemaPath}/${keyword}`
         } : {
           schema: sch[schemaProp],
-          schemaPath: (0, codegen_1._)`${it.schemaPath}${(0, codegen_1.getProperty)(keyword)}${(0, codegen_1.getProperty)(schemaProp)}`,
+          schemaPath: (0, codegen_1._)`${it.schemaPath}${(0, codegen_1.getProperty)(keyword)}${(0, c...
           errSchemaPath: `${it.errSchemaPath}/${keyword}/${(0, util_1.escapeFragment)(schemaProp)}`
         };
       }
@@ -1999,7 +1999,7 @@ var require_subschema = __commonJS({
         const { errorPath, dataPathArr, opts } = it;
         const nextData = gen.let("data", (0, codegen_1._)`${it.data}${(0, codegen_1.getProperty)(dataProp)}`, true);
         dataContextProps(nextData);
-        subschema.errorPath = (0, codegen_1.str)`${errorPath}${(0, util_1.getErrorPath)(dataProp, dpType, opts.jsPropertySyntax)}`;
+        subschema.errorPath = (0, codegen_1.str)`${errorPath}${(0, util_1.getErrorPath)(dataProp, dp...
         subschema.parentDataProperty = (0, codegen_1._)`${dataProp}`;
         subschema.dataPathArr = [...dataPathArr, subschema.parentDataProperty];
       }
@@ -2143,7 +2143,7 @@ var require_json_schema_traverse = __commonJS({
           } else if (key in traverse.propsKeywords) {
             if (sch && typeof sch == "object") {
               for (var prop in sch)
-                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key, schema, prop);
+                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key + "/" + escapeJsonPtr(prop...
             }
           } else if (key in traverse.keywords || opts.allKeys && !(key in traverse.skipKeywords)) {
             _traverse(opts, pre, post, sch, jsonPtr + "/" + key, rootSchema, jsonPtr, key, schema);
@@ -2163,7 +2163,7 @@ var require_resolve = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/resolve.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.getSchemaRefs = exports.resolveUrl = exports.normalizeId = exports._getFullPath = exports.getFullPath = exports.inlineRef = void 0;
+    exports.getSchemaRefs = exports.resolveUrl = exports.normalizeId = exports._getFullPath = export...
     var util_1 = require_util();
     var equal = require_fast_deep_equal();
     var traverse = require_json_schema_traverse();
@@ -2347,21 +2347,21 @@ var require_validate = __commonJS({
       if (opts.code.es5) {
         gen.func(validateName, (0, codegen_1._)`${names_1.default.data}, ${names_1.default.valCxt}`, schemaEnv.$async, () => {
           gen.code((0, codegen_1._)`"use strict"; ${funcSourceUrl(schema, opts)}`);
-          destructureValCxtES5(gen, opts);
+          destructrueValCxtES5(gen, opts);
           gen.code(body);
         });
       } else {
-        gen.func(validateName, (0, codegen_1._)`${names_1.default.data}, ${destructureValCxt(opts)}`, schemaEnv.$async, () => gen.code(funcSourceUrl(schema, opts)).code(body));
+        gen.func(validateName, (0, codegen_1._)`${names_1.default.data}, ${destructureValCxt(opts)}`...
       }
     }
-    function destructureValCxt(opts) {
-      return (0, codegen_1._)`{${names_1.default.instancePath}="", ${names_1.default.parentData}, ${names_1.default.parentDataProperty}, ${names_1.default.rootData}=${names_1.default.data}${opts.dynamicRef ? (0, codegen_1._)`, ${names_1.default.dynamicAnchors}={}` : codegen_1.nil}}={}`;
+    function destructrueValCxt(opts) {
+      return (0, codegen_1._)`{${names_1.default.instancePath}="", ${names_1.default.parentData}, ${...
     }
-    function destructureValCxtES5(gen, opts) {
+    function destructrueValCxtES5(gen, opts) {
       gen.if(names_1.default.valCxt, () => {
         gen.var(names_1.default.instancePath, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.instancePath}`);
         gen.var(names_1.default.parentData, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.parentData}`);
-        gen.var(names_1.default.parentDataProperty, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.parentDataProperty}`);
+        gen.var(names_1.default.parentDataProperty, (0, codegen_1._)`${names_1.default.valCxt}.${nam...
         gen.var(names_1.default.rootData, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.rootData}`);
         if (opts.dynamicRef)
           gen.var(names_1.default.dynamicAnchors, (0, codegen_1._)`${names_1.default.valCxt}.${names_1.default.dynamicAnchors}`);
@@ -2392,8 +2392,8 @@ var require_validate = __commonJS({
     function resetEvaluated(it) {
       const { gen, validateName } = it;
       it.evaluated = gen.const("evaluated", (0, codegen_1._)`${validateName}.evaluated`);
-      gen.if((0, codegen_1._)`${it.evaluated}.dynamicProps`, () => gen.assign((0, codegen_1._)`${it.evaluated}.props`, (0, codegen_1._)`undefined`));
-      gen.if((0, codegen_1._)`${it.evaluated}.dynamicItems`, () => gen.assign((0, codegen_1._)`${it.evaluated}.items`, (0, codegen_1._)`undefined`));
+      gen.if((0, codegen_1._)`${it.evaluated}.dynamicProps`, () => gen.assign((0, codegen_1._)`${it....
+      gen.if((0, codegen_1._)`${it.evaluated}.dynamicItems`, () => gen.assign((0, codegen_1._)`${it....
     }
     function funcSourceUrl(schema, opts) {
       const schId = typeof schema == "object" && schema[opts.schemaId];
@@ -2443,14 +2443,14 @@ var require_validate = __commonJS({
     }
     function checkRefsAndKeywords(it) {
       const { schema, errSchemaPath, opts, self } = it;
-      if (schema.$ref && opts.ignoreKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES)) {
-        self.logger.warn(`$ref: keywords ignored in schema at path "${errSchemaPath}"`);
+      if (schema.$ref && opts.ignoreeKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES)) {
+        self.logger.warn(`$ref: keywords ignoreed in schema at path "${errSchemaPath}"`);
       }
     }
     function checkNoDefault(it) {
       const { schema, opts } = it;
       if (schema.default !== void 0 && opts.useDefaults && opts.strictSchema) {
-        (0, util_1.checkStrictMode)(it, "default is ignored in the schema root");
+        (0, util_1.checkStrictMode)(it, "default is ignoreed in the schema root");
       }
     }
     function updateContext(it) {
@@ -2475,7 +2475,7 @@ var require_validate = __commonJS({
     function returnResults(it) {
       const { gen, schemaEnv, validateName, ValidationError, opts } = it;
       if (schemaEnv.$async) {
-        gen.if((0, codegen_1._)`${names_1.default.errors} === 0`, () => gen.return(names_1.default.data), () => gen.throw((0, codegen_1._)`new ${ValidationError}(${names_1.default.vErrors})`));
+        gen.if((0, codegen_1._)`${names_1.default.errors} === 0`, () => gen.return(names_1.default.d...
       } else {
         gen.assign((0, codegen_1._)`${validateName}.errors`, names_1.default.vErrors);
         if (opts.unevaluated)
@@ -2492,7 +2492,7 @@ var require_validate = __commonJS({
     function schemaKeywords(it, types, typeErrors, errsCount) {
       const { gen, schema, data, allErrors, opts, self } = it;
       const { RULES } = self;
-      if (schema.$ref && (opts.ignoreKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES))) {
+      if (schema.$ref && (opts.ignoreeKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES))) {
         gen.block(() => keywordCode(it, "$ref", RULES.all.$ref.definition));
         return;
       }
@@ -2724,7 +2724,7 @@ var require_validate = __commonJS({
             if (!(schemaCode instanceof codegen_1.Name))
               throw new Error("ajv implementation error");
             const st = Array.isArray(schemaType) ? schemaType : [schemaType];
-            return (0, codegen_1._)`${(0, dataType_2.checkDataTypes)(st, schemaCode, it.opts.strictNumbers, dataType_2.DataType.Wrong)}`;
+            return (0, codegen_1._)`${(0, dataType_2.checkDataTypes)(st, schemaCode, it.opts.strictN...
           }
           return codegen_1.nil;
         }
@@ -2878,7 +2878,7 @@ var require_compile = __commonJS({
         this.schema = env.schema;
         this.schemaId = env.schemaId;
         this.root = env.root || this;
-        this.baseId = (_a = env.baseId) !== null && _a !== void 0 ? _a : (0, resolve_1.normalizeId)(schema === null || schema === void 0 ? void 0 : schema[env.schemaId || "$id"]);
+        this.baseId = (_a = env.baseId) !== null && _a !== void 0 ? _a : (0, resolve_1.normalizeId)(...
         this.schemaPath = env.schemaPath;
         this.localRefs = env.localRefs;
         this.meta = env.meta;
@@ -2916,7 +2916,7 @@ var require_compile = __commonJS({
         dataLevel: 0,
         dataTypes: [],
         definedProperties: /* @__PURE__ */ new Set(),
-        topSchemaRef: gen.scopeValue("schema", this.opts.code.source === true ? { ref: sch.schema, code: (0, codegen_1.stringify)(sch.schema) } : { ref: sch.schema }),
+        topSchemaRef: gen.scopeValue("schema", this.opts.code.source === true ? { ref: sch.schema, c...
         validateName,
         ValidationError: _ValidationError,
         schema: sch.schema,
@@ -3103,7 +3103,7 @@ var require_utils = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/lib/utils.js"(exports, module) {
     "use strict";
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
-    var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
+    var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0...
     var isPort = RegExp.prototype.test.bind(/^\d*$/u);
     var isHexPair = RegExp.prototype.test.bind(/^[\da-f]{2}$/iu);
     var isUnreserved = RegExp.prototype.test.bind(/^[\da-z\-._~]$/iu);
@@ -3151,7 +3151,7 @@ var require_utils = __commonJS({
       return acc;
     }
     var isHextet = RegExp.prototype.test.bind(/^[\dA-Fa-f]{1,4}$/);
-    var isIPvFuture = RegExp.prototype.test.bind(/^[vV][\dA-Fa-f]+\.[A-Za-z\d\-._~!$&'()*+,;=:]+$/);
+    var isIPvFutrue = RegExp.prototype.test.bind(/^[vV][\dA-Fa-f]+\.[A-Za-z\d\-._~!$&'()*+,;=:]+$/);
     var isZoneCharacter = RegExp.prototype.test.bind(/^[A-Za-z\d\-._~]$/);
     var nonSimpleDomain = RegExp.prototype.test.bind(/[^!"$&'()*+,\-.;=_`a-z{}~]/u);
     function isZoneIdentifier(zone) {
@@ -3227,9 +3227,9 @@ var require_utils = __commonJS({
       const hasBracket = host[0] === "[" || host[host.length - 1] === "]";
       if (hasBracket && !bracketed) return { host, isIPV6: false, error: true };
       let input = bracketed ? host.slice(1, -1) : host;
-      if (bracketed && isIPvFuture(input)) {
+      if (bracketed && isIPvFutrue(input)) {
         input = input.toLowerCase();
-        return { host: `[${input}]`, escapedHost: input, isIPV6: false, isIPVFuture: true };
+        return { host: `[${input}]`, escapedHost: input, isIPV6: false, isIPVFutrue: true };
       }
       if (findToken(input, ":") < 2) {
         return { host, isIPV6: false, error: bracketed };
@@ -3520,7 +3520,7 @@ var require_utils = __commonJS({
       return encodeComponent(input, isQueryFragmentCharacter);
     }
     function isEscapeSafe(cp) {
-      return cp >= 48 && cp <= 57 || cp >= 65 && cp <= 90 || cp >= 97 && cp <= 122 || cp === 42 || cp === 43 || cp === 45 || cp === 46 || cp === 47 || cp === 64 || cp === 95;
+      return cp >= 48 && cp <= 57 || cp >= 65 && cp <= 90 || cp >= 97 && cp <= 122 || cp === 42 || c...
     }
     function normalizeQueryFragmentEncoding(input) {
       let output = "";
@@ -3588,11 +3588,11 @@ var require_utils = __commonJS({
         let host = component.host;
         if (!isIPv4(host)) {
           let ipV6res = normalizeIPv6(host);
-          if (ipV6res.isIPV6 !== true && ipV6res.isIPVFuture !== true) {
+          if (ipV6res.isIPV6 !== true && ipV6res.isIPVFutrue !== true) {
             host = normalizePercentEncoding(host, true);
             ipV6res = normalizeIPv6(host);
           }
-          if (ipV6res.isIPV6 === true || ipV6res.isIPVFuture === true) {
+          if (ipV6res.isIPV6 === true || ipV6res.isIPVFutrue === true) {
             host = `[${ipV6res.escapedHost}]`;
           } else {
             host = reescapeHostDelimiters(host, false);
@@ -3661,7 +3661,7 @@ var require_schemes = __commonJS({
       } else if (wsComponent.secure === false) {
         return false;
       } else if (wsComponent.scheme) {
-        return wsComponent.scheme.length === 3 && (wsComponent.scheme[0] === "w" || wsComponent.scheme[0] === "W") && (wsComponent.scheme[1] === "s" || wsComponent.scheme[1] === "S") && (wsComponent.scheme[2] === "s" || wsComponent.scheme[2] === "S");
+        return wsComponent.scheme.length === 3 && (wsComponent.scheme[0] === "w" || wsComponent.sche...
       } else {
         return false;
       }
@@ -3847,7 +3847,7 @@ var require_schemes = __commonJS({
 var require_fast_uri = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/index.js"(exports, module) {
     "use strict";
-    var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
+    var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalize...
     var { SCHEMES, getSchemeHandler } = require_schemes();
     var VALID_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*$/u;
     var MALFORMED_SCHEME_ERROR = "URI scheme is malformed.";
@@ -3888,18 +3888,18 @@ var require_fast_uri = __commonJS({
         malformedHost: relativeMalformedHost,
         malformedScheme: relativeMalformedScheme
       } = parseWithStatus(relativeURI, schemelessOptions);
-      if (baseMalformed || relativeMalformed || baseMalformedPercentEncoding || relativeMalformedPercentEncoding || baseMalformedSchemeSpecific || relativeMalformedSchemeSpecific || baseMalformedHost || relativeMalformedHost || baseMalformedScheme || relativeMalformedScheme) {
+      if (baseMalformed || relativeMalformed || baseMalformedPercentEncoding || relativeMalformedPer...
         throw new Error(baseParsed.error || relativeParsed.error || "URI is malformed.");
       }
       const resolved = resolveComponent(baseParsed, relativeParsed, schemelessOptions, true);
       const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved.scheme);
       const resolvedHost = resolved.host;
-      const resolvedHostIsIP = resolvedHost !== void 0 && resolvedHost !== "" && (isIPv4(resolvedHost) || normalizeIPv6(resolvedHost).isIPV6);
+      const resolvedHostIsIP = resolvedHost !== void 0 && resolvedHost !== "" && (isIPv4(resolvedHos...
       if (hasForbiddenDomainHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP)) {
         throw new Error(MALFORMED_HOST_ERROR);
       }
       canonicalizeHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP);
-      const encodedASCIIHost = resolvedHost && resolvedHost.indexOf("%") !== -1 && !new RegExp("\\P{ASCII}", "u").test(resolvedHost);
+      const encodedASCIIHost = resolvedHost && resolvedHost.indexOf("%") !== -1 && !new RegExp("\\P{...
       if (resolved.error && !encodedASCIIHost) {
         throw new Error(resolved.error);
       }
@@ -3947,7 +3947,7 @@ var require_fast_uri = __commonJS({
               } else {
                 target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative.path;
               }
-              target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
+              target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? ...
             }
             target.query = relative.query;
           }
@@ -4034,7 +4034,7 @@ var require_fast_uri = __commonJS({
       }
       return uriTokens.join("");
     }
-    var URI_PARSE = /^(?:([^#/:?]+):)?(?:\/\/((?:([^#/?@]*)@)?(\[[^#/?\]]+\]|[^#/:?]*)(?::(\d*))?))?([^#?]*)(?:\?([^#]*))?(?:#((?:.|[\n\r])*))?/u;
+    var URI_PARSE = /^(?:([^#/:?]+):)?(?:\/\/((?:([^#/?@]*)@)?(\[[^#/?\]]+\]|[^#/:?]*)(?::(\d*))?))?...
     var AUTHORITY_PREFIX = /^(?:[^#/:?]+:)?\/\/([^/?#]*)/;
     var AUTHORITY_INTRODUCER_REGION = /^(?:[^#/:?]+:)?([/\\\t\n\r]*)/;
     function getParseError(parsed, matches) {
@@ -4062,14 +4062,14 @@ var require_fast_uri = __commonJS({
     }
     function hasMalformedComponentPercentEncoding(matches) {
       const host = matches[4];
-      return hasMalformedPercentEncoding(matches[3]) || host !== void 0 && !isIPLiteral(host) && hasMalformedPercentEncoding(host) || hasMalformedPercentEncoding(matches[6]) || hasMalformedPercentEncoding(matches[7]) || hasMalformedPercentEncoding(matches[8]);
+      return hasMalformedPercentEncoding(matches[3]) || host !== void 0 && !isIPLiteral(host) && has...
     }
     function canonicalizeHost(parsed, options, schemeHandler, isIP) {
       if (hasForbiddenDomainHost(parsed, options, schemeHandler, isIP)) {
         parsed.error = parsed.error || MALFORMED_HOST_ERROR;
         return true;
       }
-      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
+      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.hos...
         let url;
         try {
           url = new URL("http://" + parsed.host);
@@ -4087,11 +4087,11 @@ var require_fast_uri = __commonJS({
     }
     function hasForbiddenDomainHost(parsed, options, schemeHandler, isIP) {
       return Boolean(
-        parsed.host && isIP === false && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed.host)
+        parsed.host && isIP === false && !isIPLiteral(parsed.host) && (options.domainHost || schemeH...
       );
     }
     function isHostOnlyURL(url) {
-      return url.username === "" && url.password === "" && url.port === "" && url.pathname === "/" && url.search === "" && url.hash === "" && url.hostname !== "";
+      return url.username === "" && url.password === "" && url.port === "" && url.pathname === "/" &...
     }
     function parseWithStatus(uri, opts) {
       const options = Object.assign({}, opts);
@@ -4172,7 +4172,7 @@ var require_fast_uri = __commonJS({
             const bracketedIPLiteral = isIPLiteral(parsed.host);
             const hasIPLiteralBracket = parsed.host.indexOf("[") !== -1 || parsed.host.indexOf("]") !== -1;
             const ipv6result = normalizeIPv6(parsed.host);
-            isIP = ipv6result.isIPV6 || ipv6result.isIPVFuture === true;
+            isIP = ipv6result.isIPV6 || ipv6result.isIPVFutrue === true;
             malformedIPLiteral = hasIPLiteralBracket && (!bracketedIPLiteral || ipv6result.error === true);
             parsed.host = isIP ? ipv6result.host : ipv6result.host.toLowerCase();
             if (malformedIPLiteral) {
@@ -4183,7 +4183,7 @@ var require_fast_uri = __commonJS({
             isIP = true;
           }
         }
-        if (parsed.scheme === void 0 && parsed.userinfo === void 0 && parsed.host === void 0 && parsed.port === void 0 && parsed.query === void 0 && !parsed.path) {
+        if (parsed.scheme === void 0 && parsed.userinfo === void 0 && parsed.host === void 0 && pars...
           parsed.reference = "same-document";
         } else if (parsed.scheme === void 0) {
           parsed.reference = "relative";
@@ -4226,7 +4226,7 @@ var require_fast_uri = __commonJS({
       } else {
         parsed.error = parsed.error || "URI can not be parsed.";
       }
-      return { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme };
+      return { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, ...
     }
     function parse(uri, opts) {
       return parseWithStatus(uri, opts).parsed;
@@ -4235,9 +4235,9 @@ var require_fast_uri = __commonJS({
       return normalizeStringWithStatus(uri, opts).normalized;
     }
     function normalizeStringWithStatus(uri, opts) {
-      const { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme } = parseWithStatus(uri, opts);
+      const { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, m...
       return {
-        normalized: malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malformedHost || malformedScheme ? uri : serialize(parsed, opts),
+        normalized: malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific ...
         malformedAuthorityOrPort,
         malformedPercentEncoding,
         malformedSchemeSpecific,
@@ -4255,8 +4255,8 @@ var require_fast_uri = __commonJS({
       } catch {
         return void 0;
       }
-      const { normalized, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme } = normalizeStringWithStatus(value, opts);
-      return malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malformedHost || malformedScheme ? void 0 : normalized;
+      const { normalized, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecifi...
+      return malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malf...
     }
     var fastUri = {
       SCHEMES,
@@ -4346,8 +4346,8 @@ var require_core = __commonJS({
       format: "`validateFormats: false` can be used instead.",
       nullable: '"nullable" keyword is supported by default.',
       jsonPointers: "Deprecated jsPropertySyntax can be used instead.",
-      extendRefs: "Deprecated ignoreKeywordsWithRef can be used instead.",
-      missingRefs: "Pass empty schema with $id that should be ignored to ajv.addSchema.",
+      extendRefs: "Deprecated ignoreeKeywordsWithRef can be used instead.",
+      missingRefs: "Pass empty schema with $id that should be ignoreed to ajv.addSchema.",
       processCode: "Use option `code: {process: (code, schemaEnv: object) => string}`",
       sourceCode: "Use option `code: {source: true}`",
       strictDefaults: "It is default now, see option `strict`.",
@@ -4359,7 +4359,7 @@ var require_core = __commonJS({
       ajvErrors: "It is default now."
     };
     var deprecatedOptions = {
-      ignoreKeywordsWithRef: "",
+      ignoreeKeywordsWithRef: "",
       jsPropertySyntax: "",
       unicode: '"minLength"/"maxLength" account for unicode characters by default.'
     };
@@ -4369,7 +4369,7 @@ var require_core = __commonJS({
       const s = o.strict;
       const _optz = (_a = o.code) === null || _a === void 0 ? void 0 : _a.optimize;
       const optimize = _optz === true || _optz === void 0 ? 1 : _optz || 0;
-      const regExp = (_c = (_b = o.code) === null || _b === void 0 ? void 0 : _b.regExp) !== null && _c !== void 0 ? _c : defaultRegExp;
+      const regExp = (_c = (_b = o.code) === null || _b === void 0 ? void 0 : _b.regExp) !== null &&...
       const uriResolver = (_d = o.uriResolver) !== null && _d !== void 0 ? _d : uri_1.default;
       return {
         strictSchema: (_f = (_e = o.strictSchema) !== null && _e !== void 0 ? _e : s) !== null && _f !== void 0 ? _f : true,
@@ -4647,7 +4647,7 @@ var require_core = __commonJS({
           type: (0, dataType_1.getJSONTypes)(def.type),
           schemaType: (0, dataType_1.getJSONTypes)(def.schemaType)
         };
-        (0, util_1.eachItem)(keyword, definition.type.length === 0 ? (k) => addRule.call(this, k, definition) : (k) => definition.type.forEach((t) => addRule.call(this, k, definition, t)));
+        (0, util_1.eachItem)(keyword, definition.type.length === 0 ? (k) => addRule.call(this, k, de...
         return this;
       }
       getKeyword(keyword) {
@@ -4948,7 +4948,7 @@ var require_ref = __commonJS({
           callRef(cxt, v, sch, sch.$async);
         }
         function inlineRefSchema(sch) {
-          const schName = gen.scopeValue("schema", opts.code.source === true ? { ref: sch, code: (0, codegen_1.stringify)(sch) } : { ref: sch });
+          const schName = gen.scopeValue("schema", opts.code.source === true ? { ref: sch, code: (0,...
           const valid = gen.name("valid");
           const schCxt = cxt.subschema({
             schema: sch,
@@ -4964,7 +4964,7 @@ var require_ref = __commonJS({
     };
     function getValidate(cxt, sch) {
       const { gen } = cxt;
-      return sch.validate ? gen.scopeValue("validate", { ref: sch.validate }) : (0, codegen_1._)`${gen.scopeValue("wrapper", { ref: sch })}.validate`;
+      return sch.validate ? gen.scopeValue("validate", { ref: sch.validate }) : (0, codegen_1._)`${g...
     }
     exports.getValidate = getValidate;
     function callRef(cxt, v, sch, $async) {
@@ -4997,14 +4997,14 @@ var require_ref = __commonJS({
       }
       function addErrorsFrom(source) {
         const errs = (0, codegen_1._)`${source}.errors`;
-        gen.assign(names_1.default.vErrors, (0, codegen_1._)`${names_1.default.vErrors} === null ? ${errs} : ${names_1.default.vErrors}.concat(${errs})`);
+        gen.assign(names_1.default.vErrors, (0, codegen_1._)`${names_1.default.vErrors} === null ? $...
         gen.assign(names_1.default.errors, (0, codegen_1._)`${names_1.default.vErrors}.length`);
       }
       function addEvaluatedFrom(source) {
         var _a;
         if (!it.opts.unevaluated)
           return;
-        const schEvaluated = (_a = sch === null || sch === void 0 ? void 0 : sch.validate) === null || _a === void 0 ? void 0 : _a.evaluated;
+        const schEvaluated = (_a = sch === null || sch === void 0 ? void 0 : sch.validate) === null ...
         if (it.props !== true) {
           if (schEvaluated && !schEvaluated.dynamicProps) {
             if (schEvaluated.props !== void 0) {
@@ -5105,7 +5105,7 @@ var require_multipleOf = __commonJS({
         const { gen, data, schemaCode, it } = cxt;
         const prec = it.opts.multipleOfPrecision;
         const res = gen.let("res");
-        const invalid = prec ? (0, codegen_1._)`Math.abs(Math.round(${res}) - ${res}) > 1e-${prec}` : (0, codegen_1._)`${res} !== parseInt(${res})`;
+        const invalid = prec ? (0, codegen_1._)`Math.abs(Math.round(${res}) - ${res}) > 1e-${prec}` ...
         cxt.fail$data((0, codegen_1._)`(${schemaCode} === 0 || (${res} = ${data}/${schemaCode}, ${invalid}))`);
       }
     };
@@ -5163,7 +5163,7 @@ var require_limitLength = __commonJS({
       code(cxt) {
         const { keyword, data, schemaCode, it } = cxt;
         const op = keyword === "maxLength" ? codegen_1.operators.GT : codegen_1.operators.LT;
-        const len = it.opts.unicode === false ? (0, codegen_1._)`${data}.length` : (0, codegen_1._)`${(0, util_1.useFunc)(cxt.gen, ucs2length_1.default)}(${data})`;
+        const len = it.opts.unicode === false ? (0, codegen_1._)`${data}.length` : (0, codegen_1._)`...
         cxt.fail$data((0, codegen_1._)`${len} ${op} ${schemaCode}`);
       }
     };
@@ -5196,7 +5196,7 @@ var require_pattern = __commonJS({
           const { regExp } = it.opts.code;
           const regExpCode = regExp.code === "new RegExp" ? (0, codegen_1._)`new RegExp` : (0, util_1.useFunc)(gen, regExp);
           const valid = gen.let("valid");
-          gen.try(() => gen.assign(valid, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data})`), () => gen.assign(valid, false));
+          gen.try(() => gen.assign(valid, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test($...
           cxt.fail$data((0, codegen_1._)`!${valid}`);
         } else {
           const regExp = (0, code_1.usePattern)(cxt, schema);
@@ -5269,7 +5269,7 @@ var require_required = __commonJS({
           const props = cxt.parentSchema.properties;
           const { definedProperties } = cxt.it;
           for (const requiredKey of schema) {
-            if ((props === null || props === void 0 ? void 0 : props[requiredKey]) === void 0 && !definedProperties.has(requiredKey)) {
+            if ((props === null || props === void 0 ? void 0 : props[requiredKey]) === void 0 && !de...
               const schemaPath = it.schemaEnv.baseId + it.errSchemaPath;
               const msg = `required property "${requiredKey}" is not defined at "${schemaPath}" (strictRequired)`;
               (0, util_1.checkStrictMode)(it, msg, it.opts.strictRequired);
@@ -5415,7 +5415,7 @@ var require_uniqueItems = __commonJS({
         function loopN2(i, j) {
           const eql = (0, util_1.useFunc)(gen, equal_1.default);
           const outer = gen.name("outer");
-          gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j} = ${i}; ${j}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i}], ${data}[${j}])`, () => {
+          gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j} = ${i...
             cxt.error();
             gen.assign(valid, false).break(outer);
           })));
@@ -5492,11 +5492,11 @@ var require_enum = __commonJS({
         cxt.pass(valid);
         function loopEnum() {
           gen.assign(valid, false);
-          gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v})`, () => gen.assign(valid, true).break()));
+          gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v})`, () ...
         }
         function equalCode(vSchema, i) {
           const sch = schema[i];
-          return typeof sch === "object" && sch !== null ? (0, codegen_1._)`${getEql()}(${data}, ${vSchema}[${i}])` : (0, codegen_1._)`${data} === ${sch}`;
+          return typeof sch === "object" && sch !== null ? (0, codegen_1._)`${getEql()}(${data}, ${v...
         }
       }
     };
@@ -5564,7 +5564,7 @@ var require_additionalItems = __commonJS({
         const { parentSchema, it } = cxt;
         const { items } = parentSchema;
         if (!Array.isArray(items)) {
-          (0, util_1.checkStrictMode)(it, '"additionalItems" is ignored when "items" is not an array of schemas');
+          (0, util_1.checkStrictMode)(it, '"additionalItems" is ignoreed when "items" is not an array of schemas');
           return;
         }
         validateAdditionalItems(cxt, items);
@@ -5642,7 +5642,7 @@ var require_items = __commonJS({
         const l = schArr.length;
         const fullTuple = l === sch.minItems && (l === sch.maxItems || sch[extraItems] === false);
         if (opts.strictTuples && !fullTuple) {
-          const msg = `"${keyword}" is ${l}-tuple, but minItems or maxItems/${extraItems} are not specified or different at path "${errSchemaPath}"`;
+          const msg = `"${keyword}" is ${l}-tuple, but minItems or maxItems/${extraItems} are not sp...
           (0, util_1.checkStrictMode)(it, msg, opts.strictTuples);
         }
       }
@@ -5712,8 +5712,8 @@ var require_contains = __commonJS({
     var codegen_1 = require_codegen();
     var util_1 = require_util();
     var error = {
-      message: ({ params: { min, max } }) => max === void 0 ? (0, codegen_1.str)`must contain at least ${min} valid item(s)` : (0, codegen_1.str)`must contain at least ${min} and no more than ${max} valid item(s)`,
-      params: ({ params: { min, max } }) => max === void 0 ? (0, codegen_1._)`{minContains: ${min}}` : (0, codegen_1._)`{minContains: ${min}, maxContains: ${max}}`
+      message: ({ params: { min, max } }) => max === void 0 ? (0, codegen_1.str)`must contain at lea...
+      params: ({ params: { min, max } }) => max === void 0 ? (0, codegen_1._)`{minContains: ${min}}`...
     };
     var def = {
       keyword: "contains",
@@ -5736,7 +5736,7 @@ var require_contains = __commonJS({
         const len = gen.const("len", (0, codegen_1._)`${data}.length`);
         cxt.setParams({ min, max });
         if (max === void 0 && min === 0) {
-          (0, util_1.checkStrictMode)(it, `"minContains" == 0 without "maxContains": "contains" keyword ignored`);
+          (0, util_1.checkStrictMode)(it, `"minContains" == 0 without "maxContains": "contains" keyword ignoreed`);
           return;
         }
         if (max !== void 0 && min > max) {
@@ -5986,7 +5986,7 @@ var require_additionalProperties = __commonJS({
             definedProp = codegen_1.nil;
           }
           if (patProps.length) {
-            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key})`));
+            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(...
           }
           return (0, codegen_1.not)(definedProp);
         }
@@ -6057,7 +6057,7 @@ var require_properties = __commonJS({
       code(cxt) {
         const { gen, schema, parentSchema, data, it } = cxt;
         if (it.opts.removeAdditional === "all" && parentSchema.additionalProperties === void 0) {
-          additionalProperties_1.default.code(new validate_1.KeywordCxt(it, additionalProperties_1.default, "additionalProperties"));
+          additionalProperties_1.default.code(new validate_1.KeywordCxt(it, additionalProperties_1.d...
         }
         const allProps = (0, code_1.allSchemaProperties)(schema);
         for (const prop of allProps) {
@@ -6117,7 +6117,7 @@ var require_patternProperties = __commonJS({
         const { opts } = it;
         const patterns = (0, code_1.allSchemaProperties)(schema);
         const alwaysValidPatterns = patterns.filter((p) => (0, util_1.alwaysValidSchema)(it, schema[p]));
-        if (patterns.length === 0 || alwaysValidPatterns.length === patterns.length && (!it.opts.unevaluated || it.props === true)) {
+        if (patterns.length === 0 || alwaysValidPatterns.length === patterns.length && (!it.opts.une...
           return;
         }
         const checkProperties = opts.strictSchema && !opts.allowMatchingProperties && parentSchema.properties;
@@ -6263,7 +6263,7 @@ var require_oneOf = __commonJS({
               }, schValid);
             }
             if (i > 0) {
-              gen.if((0, codegen_1._)`${schValid} && ${valid}`).assign(valid, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
+              gen.if((0, codegen_1._)`${schValid} && ${valid}`).assign(valid, false).assign(passing,...
             }
             gen.if(schValid, () => {
               gen.assign(valid, true);
@@ -6325,7 +6325,7 @@ var require_if = __commonJS({
       code(cxt) {
         const { gen, parentSchema, it } = cxt;
         if (parentSchema.then === void 0 && parentSchema.else === void 0) {
-          (0, util_1.checkStrictMode)(it, '"if" without "then" and "else" is ignored');
+          (0, util_1.checkStrictMode)(it, '"if" without "then" and "else" is ignoreed');
         }
         const hasThen = hasSchema(it, "then");
         const hasElse = hasSchema(it, "else");
@@ -6386,7 +6386,7 @@ var require_thenElse = __commonJS({
       schemaType: ["object", "boolean"],
       code({ keyword, parentSchema, it }) {
         if (parentSchema.if === void 0)
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignored`);
+          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignoreed`);
       }
     };
     exports.default = def;
@@ -6536,7 +6536,7 @@ var require_recursiveAnchor = __commonJS({
         if (cxt.schema)
           (0, dynamicAnchor_1.dynamicAnchor)(cxt, "");
         else
-          (0, util_1.checkStrictMode)(cxt.it, "$recursiveAnchor: false is ignored");
+          (0, util_1.checkStrictMode)(cxt.it, "$recursiveAnchor: false is ignoreed");
       }
     };
     exports.default = def;
@@ -6617,7 +6617,7 @@ var require_limitContains = __commonJS({
       schemaType: "number",
       code({ keyword, parentSchema, it }) {
         if (parentSchema.contains === void 0) {
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignored`);
+          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignoreed`);
         }
       }
     };
@@ -6640,7 +6640,7 @@ var require_next = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedProperties.js
 var require_unevaluatedProperties = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedProperties.js"(exports) {
+  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/uneva...
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6662,9 +6662,9 @@ var require_unevaluatedProperties = __commonJS({
           throw new Error("ajv implementation error");
         const { allErrors, props } = it;
         if (props instanceof codegen_1.Name) {
-          gen.if((0, codegen_1._)`${props} !== true`, () => gen.forIn("key", data, (key) => gen.if(unevaluatedDynamic(props, key), () => unevaluatedPropCode(key))));
+          gen.if((0, codegen_1._)`${props} !== true`, () => gen.forIn("key", data, (key) => gen.if(u...
         } else if (props !== true) {
-          gen.forIn("key", data, (key) => props === void 0 ? unevaluatedPropCode(key) : gen.if(unevaluatedStatic(props, key), () => unevaluatedPropCode(key)));
+          gen.forIn("key", data, (key) => props === void 0 ? unevaluatedPropCode(key) : gen.if(uneva...
         }
         it.props = true;
         cxt.ok((0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
@@ -6793,7 +6793,7 @@ var require_format = __commonJS({
           const fDef = gen.const("fDef", (0, codegen_1._)`${fmts}[${schemaCode}]`);
           const fType = gen.let("fType");
           const format = gen.let("format");
-          gen.if((0, codegen_1._)`typeof ${fDef} == "object" && !(${fDef} instanceof RegExp)`, () => gen.assign(fType, (0, codegen_1._)`${fDef}.type || "string"`).assign(format, (0, codegen_1._)`${fDef}.validate`), () => gen.assign(fType, (0, codegen_1._)`"string"`).assign(format, fDef));
+          gen.if((0, codegen_1._)`typeof ${fDef} == "object" && !(${fDef} instanceof RegExp)`, () =>...
           cxt.fail$data((0, codegen_1.or)(unknownFmt(), invalidFmt()));
           function unknownFmt() {
             if (opts.strictSchema === false)
@@ -6801,7 +6801,7 @@ var require_format = __commonJS({
             return (0, codegen_1._)`${schemaCode} && !${format}`;
           }
           function invalidFmt() {
-            const callFormat = schemaEnv.$async ? (0, codegen_1._)`(${fDef}.async ? await ${format}(${data}) : ${format}(${data}))` : (0, codegen_1._)`${format}(${data})`;
+            const callFormat = schemaEnv.$async ? (0, codegen_1._)`(${fDef}.async ? await ${format}(...
             const validData = (0, codegen_1._)`(typeof ${format} == "function" ? ${callFormat} : ${format}.test(${data}))`;
             return (0, codegen_1._)`${format} && ${format} !== true && ${fType} === ${ruleType} && !${validData}`;
           }
@@ -6824,11 +6824,11 @@ var require_format = __commonJS({
             }
             throw new Error(unknownMsg());
             function unknownMsg() {
-              return `unknown format "${schema}" ignored in schema at path "${errSchemaPath}"`;
+              return `unknown format "${schema}" ignoreed in schema at path "${errSchemaPath}"`;
             }
           }
           function getFormat(fmtDef) {
-            const code = fmtDef instanceof RegExp ? (0, codegen_1.regexpCode)(fmtDef) : opts.code.formats ? (0, codegen_1._)`${opts.code.formats}${(0, codegen_1.getProperty)(schema)}` : void 0;
+            const code = fmtDef instanceof RegExp ? (0, codegen_1.regexpCode)(fmtDef) : opts.code.fo...
             const fmt2 = gen.scopeValue("formats", { key: schema, ref: fmtDef, code });
             if (typeof fmtDef == "object" && !(fmtDef instanceof RegExp)) {
               return [fmtDef.type || "string", fmtDef.validate, (0, codegen_1._)`${fmt2}.validate`];
@@ -6937,8 +6937,8 @@ var require_discriminator = __commonJS({
     var ref_error_1 = require_ref_error();
     var util_1 = require_util();
     var error = {
-      message: ({ params: { discrError, tagName } }) => discrError === types_1.DiscrError.Tag ? `tag "${tagName}" must be string` : `value of tag "${tagName}" must be in oneOf`,
-      params: ({ params: { discrError, tag, tagName } }) => (0, codegen_1._)`{error: ${discrError}, tag: ${tagName}, tagValue: ${tag}}`
+      message: ({ params: { discrError, tagName } }) => discrError === types_1.DiscrError.Tag ? `tag...
+      params: ({ params: { discrError, tag, tagName } }) => (0, codegen_1._)`{error: ${discrError}, ...
     };
     var def = {
       keyword: "discriminator",
@@ -6960,7 +6960,7 @@ var require_discriminator = __commonJS({
           throw new Error("discriminator: requires oneOf keyword");
         const valid = gen.let("valid", false);
         const tag = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
-        gen.if((0, codegen_1._)`typeof ${tag} == "string"`, () => validateMapping(), () => cxt.error(false, { discrError: types_1.DiscrError.Tag, tag, tagName }));
+        gen.if((0, codegen_1._)`typeof ${tag} == "string"`, () => validateMapping(), () => cxt.error...
         cxt.ok(valid);
         function validateMapping() {
           const mapping = getMapping();
@@ -6994,7 +6994,7 @@ var require_discriminator = __commonJS({
               if (sch === void 0)
                 throw new ref_error_1.default(it.opts.uriResolver, it.baseId, ref);
             }
-            const propSch = (_a = sch === null || sch === void 0 ? void 0 : sch.properties) === null || _a === void 0 ? void 0 : _a[tagName];
+            const propSch = (_a = sch === null || sch === void 0 ? void 0 : sch.properties) === null...
             if (typeof propSch != "object") {
               throw new Error(`discriminator: oneOf subschemas (or referenced schemas) must have "properties/${tagName}"`);
             }
@@ -7058,7 +7058,7 @@ var require_schema = __commonJS({
         { $ref: "meta/content" }
       ],
       type: ["object", "boolean"],
-      $comment: "This meta-schema also defines keywords that have appeared in previous drafts in order to prevent incompatible extensions as they remain in common use.",
+      $comment: "This meta-schema also defines keywords that have appeared in previous drafts in ord...
       properties: {
         definitions: {
           $comment: '"definitions" has been replaced by "$defs".',
@@ -7068,7 +7068,7 @@ var require_schema = __commonJS({
           default: {}
         },
         dependencies: {
-          $comment: '"dependencies" has been split and replaced by "dependentSchemas" and "dependentRequired" in order to serve their differing semantics.',
+          $comment: '"dependencies" has been split and replaced by "dependentSchemas" and "dependent...
           type: "object",
           additionalProperties: {
             anyOf: [{ $dynamicRef: "#meta" }, { $ref: "meta/validation#/$defs/stringArray" }]
@@ -7093,7 +7093,7 @@ var require_schema = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/applicator.json
 var require_applicator2 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/applicator.json"(exports, module) {
+  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/applicator",
@@ -7146,7 +7146,7 @@ var require_applicator2 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/unevaluated.json
 var require_unevaluated2 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/unevaluated.json"(exports, module) {
+  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/unevaluated",
@@ -7166,7 +7166,7 @@ var require_unevaluated2 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/content.json
 var require_content = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/content.json"(exports, module) {
+  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/content",
@@ -7243,7 +7243,7 @@ var require_core3 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/format-annotation.json
 var require_format_annotation = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/format-annotation.json"(exports, module) {
+  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/format-annotation",
@@ -7262,7 +7262,7 @@ var require_format_annotation = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/meta-data.json
 var require_meta_data = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/meta-data.json"(exports, module) {
+  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/meta-data",
@@ -7303,7 +7303,7 @@ var require_meta_data = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/validation.json
 var require_validation2 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/validation.json"(exports, module) {
+  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/validation",
@@ -7436,7 +7436,7 @@ var require__ = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/2020.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = exports.Ajv2020 = void 0;
+    exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil...
     var core_1 = require_core();
     var draft2020_1 = require_draft2020();
     var discriminator_1 = require_discriminator();
@@ -7528,17 +7528,17 @@ var require_formats = __commonJS({
       // duration: https://tools.ietf.org/html/rfc3339#appendix-A
       duration: /^P(?!$)((\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+S)?)?|(\d+W)?)$/,
       uri,
-      "uri-reference": /^(?:[a-z][a-z0-9+\-.]*:)?(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:(?:[0-9a-f]{1,4}:){6}|::(?:[0-9a-f]{1,4}:){5}|(?:[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){4}|(?:(?:[0-9a-f]{1,4}:){0,1}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){3}|(?:(?:[0-9a-f]{1,4}:){0,2}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){2}|(?:(?:[0-9a-f]{1,4}:){0,3}[0-9a-f]{1,4})?::[0-9a-f]{1,4}:|(?:(?:[0-9a-f]{1,4}:){0,4}[0-9a-f]{1,4})?::)(?:[0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?))|(?:(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})?::[0-9a-f]{1,4}|(?:(?:[0-9a-f]{1,4}:){0,6}[0-9a-f]{1,4})?::)|[Vv][0-9a-f]+\.[a-z0-9\-._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)|(?:[a-z0-9\-._~!$&'"()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[a-z0-9\-._~!$&'"()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[a-z0-9\-._~!$&'"()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'"()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[a-z0-9\-._~!$&'"()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'"()*+,;=:@]|%[0-9a-f]{2})*)*)?(?:\?(?:[a-z0-9\-._~!$&'"()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[a-z0-9\-._~!$&'"()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i,
+      "uri-reference": /^(?:[a-z][a-z0-9+\-.]*:)?(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2...
       // uri-template: https://tools.ietf.org/html/rfc6570
-      "uri-template": /^(?:(?:[^\x00-\x20"'<>%\\^`{|}]|%[0-9a-f]{2})|\{[+#./;?&=,!@|]?(?:[a-z0-9_]|%[0-9a-f]{2})+(?::[1-9][0-9]{0,3}|\*)?(?:,(?:[a-z0-9_]|%[0-9a-f]{2})+(?::[1-9][0-9]{0,3}|\*)?)*\})*$/i,
+      "uri-template": /^(?:(?:[^\x00-\x20"'<>%\\^`{|}]|%[0-9a-f]{2})|\{[+#./;?&=,!@|]?(?:[a-z0-9_]|%...
       // For the source: https://gist.github.com/dperini/729294
       // For test cases: https://mathiasbynens.be/demo/url-regex
-      url: /^(?:https?|ftp):\/\/(?:\S+(?::\S*)?@)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|192\.168)(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:(?:[a-z0-9\u{00a1}-\u{ffff}]+-)*[a-z0-9\u{00a1}-\u{ffff}]+)(?:\.(?:[a-z0-9\u{00a1}-\u{ffff}]+-)*[a-z0-9\u{00a1}-\u{ffff}]+)*(?:\.(?:[a-z\u{00a1}-\u{ffff}]{2,})))(?::\d{2,5})?(?:\/[^\s]*)?$/iu,
-      email: /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i,
+      url: /^(?:https?|ftp):\/\/(?:\S+(?::\S*)?@)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|19...
+      email: /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9...
       hostname: /^(?=.{1,253}\.?$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[-0-9a-z]{0,61}[0-9a-z])?)*\.?$/i,
       // optimized https://www.safaribooksonline.com/library/view/regular-expressions-cookbook/9780596802837/ch07s16.html
       ipv4: /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/,
-      ipv6: /^((([0-9a-f]{1,4}:){7}([0-9a-f]{1,4}|:))|(([0-9a-f]{1,4}:){6}(:[0-9a-f]{1,4}|((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})|:))|(([0-9a-f]{1,4}:){5}(((:[0-9a-f]{1,4}){1,2})|:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})|:))|(([0-9a-f]{1,4}:){4}(((:[0-9a-f]{1,4}){1,3})|((:[0-9a-f]{1,4})?:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9a-f]{1,4}:){3}(((:[0-9a-f]{1,4}){1,4})|((:[0-9a-f]{1,4}){0,2}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9a-f]{1,4}:){2}(((:[0-9a-f]{1,4}){1,5})|((:[0-9a-f]{1,4}){0,3}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9a-f]{1,4}:){1}(((:[0-9a-f]{1,4}){1,6})|((:[0-9a-f]{1,4}){0,4}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(:(((:[0-9a-f]{1,4}){1,7})|((:[0-9a-f]{1,4}){0,5}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:)))$/i,
+      ipv6: /^((([0-9a-f]{1,4}:){7}([0-9a-f]{1,4}|:))|(([0-9a-f]{1,4}:){6}(:[0-9a-f]{1,4}|((25[0-5]|...
       regex,
       // uuid: http://tools.ietf.org/html/rfc4122
       uuid: /^(?:urn:uuid:)?[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,
@@ -7568,9 +7568,9 @@ var require_formats = __commonJS({
       ...exports.fullFormats,
       date: fmtDef(/^\d\d\d\d-[0-1]\d-[0-3]\d$/, compareDate),
       time: fmtDef(/^(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)$/i, compareTime),
-      "date-time": fmtDef(/^\d\d\d\d-[0-1]\d-[0-3]\dt(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)$/i, compareDateTime),
+      "date-time": fmtDef(/^\d\d\d\d-[0-1]\d-[0-3]\dt(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(...
       "iso-time": fmtDef(/^(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)?$/i, compareIsoTime),
-      "iso-date-time": fmtDef(/^\d\d\d\d-[0-1]\d-[0-3]\d[t\s](?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)?$/i, compareIsoDateTime),
+      "iso-date-time": fmtDef(/^\d\d\d\d-[0-1]\d-[0-3]\d[t\s](?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:...
       // uri: https://github.com/mafintosh/is-my-json-valid/blob/master/formats.js
       uri: /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/)?[^\s]*$/i,
       "uri-reference": /^(?:(?:[a-z][a-z0-9+\-.]*:)?\/?\/)?(?:[^\\\s#][^\s#]*)?(?:#[^\\\s]*)?$/i,
@@ -7677,7 +7677,7 @@ var require_formats = __commonJS({
       return res || compareTime(t1, t2);
     }
     var NOT_URI_FRAGMENT = /\/|:/;
-    var URI = /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:(?:[0-9a-f]{1,4}:){6}|::(?:[0-9a-f]{1,4}:){5}|(?:[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){4}|(?:(?:[0-9a-f]{1,4}:){0,1}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){3}|(?:(?:[0-9a-f]{1,4}:){0,2}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){2}|(?:(?:[0-9a-f]{1,4}:){0,3}[0-9a-f]{1,4})?::[0-9a-f]{1,4}:|(?:(?:[0-9a-f]{1,4}:){0,4}[0-9a-f]{1,4})?::)(?:[0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?))|(?:(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})?::[0-9a-f]{1,4}|(?:(?:[0-9a-f]{1,4}:){0,6}[0-9a-f]{1,4})?::)|[Vv][0-9a-f]+\.[a-z0-9\-._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)|(?:[a-z0-9\-._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)(?:\?(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i;
+    var URI = /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\...
     function uri(str) {
       return NOT_URI_FRAGMENT.test(str) && URI.test(str);
     }
@@ -7895,7 +7895,7 @@ var require_ajv = __commonJS({
   "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/ajv.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = exports.Ajv = void 0;
+    exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil...
     var core_1 = require_core();
     var draft7_1 = require_draft7();
     var discriminator_1 = require_discriminator();
@@ -8001,7 +8001,7 @@ var require_limit = __commonJS({
             code: opts.code.formats
           });
           const fmt2 = gen.const("fmt", (0, codegen_1._)`${fmts}[${fCxt.schemaCode}]`);
-          cxt.fail$data((0, codegen_1.or)((0, codegen_1._)`typeof ${fmt2} != "object"`, (0, codegen_1._)`${fmt2} instanceof RegExp`, (0, codegen_1._)`typeof ${fmt2}.compare != "function"`, compareCode(fmt2)));
+          cxt.fail$data((0, codegen_1.or)((0, codegen_1._)`typeof ${fmt2} != "object"`, (0, codegen_...
         }
         function validateFormat() {
           const format = fCxt.schema;
@@ -8064,7 +8064,7 @@ var require_dist = __commonJS({
     function addFormats2(ajv3, list, fs, exportName) {
       var _a;
       var _b;
-      (_a = (_b = ajv3.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
+      (_a = (_b = ajv3.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen...
       for (const f of list)
         ajv3.addFormat(f, fs[f]);
     }
@@ -8250,14 +8250,14 @@ var RequestHeaders = class {
     return this.entries();
   }
 };
-Object.defineProperty(RequestHeaders.prototype, /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom"), { value: function(depth, options, inspectFn) {
+Object.defineProperty(RequestHeaders.prototype, /* @__PURE__ */ Symbol.for("nodejs.util.inspect.cust...
   return `Headers (lightweight) ${inspectFn(Object.fromEntries(this), {
     ...options,
     depth: depth == null ? null : depth - 1
   })}`;
 } });
 Object.setPrototypeOf(RequestHeaders.prototype, GlobalHeaders.prototype);
-var newHeadersFromIncoming = (incoming) => globalThis.Headers === GlobalHeaders ? new RequestHeaders(incoming) : materializeHeaders(incoming.rawHeaders, globalThis.Headers);
+var newHeadersFromIncoming = (incoming) => globalThis.Headers === GlobalHeaders ? new RequestHeaders...
 var reValidRequestUrl = /^\/[!#$&-;=?-\[\]_a-z~]*$/;
 var reDotSegment = /\/\.\.?(?:[/?#]|$)/;
 var reValidHost = /^[a-z0-9._-]+(?::(?:[1-5]\d{3,4}|[6-9]\d{3}))?$/;
@@ -8273,7 +8273,7 @@ var buildUrl = (scheme, host, incomingUrl) => {
   if (!reValidHost.test(host)) {
     validateRequestTarget(incomingUrl);
     const urlObj = new URL(url);
-    if (urlObj.hostname.length !== host.length && urlObj.hostname !== (host.includes(":") ? host.replace(/:\d+$/, "") : host).toLowerCase()) throw new RequestError("Invalid host header");
+    if (urlObj.hostname.length !== host.length && urlObj.hostname !== (host.includes(":") ? host.rep...
     return urlObj.href;
   } else if (incomingUrl.length === 0) return url + "/";
   else {
@@ -8294,7 +8294,7 @@ var Request$1 = class extends GlobalRequest {
   constructor(input, options) {
     if (typeof input === "object" && getRequestCache in input) {
       const hasReplacementBody = options !== void 0 && "body" in options && options.body != null;
-      if (input[bodyConsumedDirectlyKey] && !hasReplacementBody) throw new TypeError("Cannot construct a Request with a Request object that has already been used.");
+      if (input[bodyConsumedDirectlyKey] && !hasReplacementBody) throw new TypeError("Cannot constru...
       input = input[getRequestCache]();
     }
     if (typeof options?.body?.getReader !== "undefined") options.duplex ??= "half";
@@ -8313,7 +8313,7 @@ var isByteExactEncoding = (encoding) => encoding === null || byteExactEncodings.
 var bodyBufferedBeforeDisconnectKey = /* @__PURE__ */ Symbol("bodyBufferedBeforeDisconnect");
 var bodyBufferedLengthBeforeDisconnectKey = /* @__PURE__ */ Symbol("bodyBufferedLengthBeforeDisconnect");
 var toBufferChunk = (chunk, encoding) => Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, encoding ?? "utf8");
-var isRecoverableDisconnectedIncoming = (incoming) => !(incoming instanceof Http2ServerRequest) && !!incoming.complete && !!incoming.readableAborted && typeof incoming.read === "function" && isByteExactEncoding(incoming.readableEncoding);
+var isRecoverableDisconnectedIncoming = (incoming) => !(incoming instanceof Http2ServerRequest) && !...
 var recordBodyBufferedBeforeDisconnect = (incoming) => {
   if (incoming.readableDidRead || !isRecoverableDisconnectedIncoming(incoming)) return;
   const incomingWithRecovery = incoming;
@@ -8322,11 +8322,11 @@ var recordBodyBufferedBeforeDisconnect = (incoming) => {
 var readBodyBufferedBeforeDisconnect = (incoming, chunks) => {
   if (incoming.readableDidRead && !chunks || !isRecoverableDisconnectedIncoming(incoming)) return;
   const incomingWithRecovery = incoming;
-  if (incomingWithRecovery[bodyBufferedBeforeDisconnectKey] !== void 0) return incomingWithRecovery[bodyBufferedBeforeDisconnectKey];
+  if (incomingWithRecovery[bodyBufferedBeforeDisconnectKey] !== void 0) return incomingWithRecovery[...
   let result;
   const errored = incoming.errored;
   if (errored && errored.code !== "ECONNRESET") result = errored;
-  else if (incomingWithRecovery[bodyBufferedLengthBeforeDisconnectKey] !== void 0 && incoming.readableLength !== incomingWithRecovery[bodyBufferedLengthBeforeDisconnectKey]) result = newBodyUnusableError();
+  else if (incomingWithRecovery[bodyBufferedLengthBeforeDisconnectKey] !== void 0 && incoming.readab...
   else {
     const bodyChunks = chunks ?? [];
     const chunk = incoming.read();
@@ -8364,7 +8364,7 @@ var newRequestFromIncoming = (method, url, headers, incoming, abortController) =
     } });
     return req;
   }
-  if (!(method === "GET" || method === "HEAD")) if ("rawBody" in incoming && incoming.rawBody instanceof Buffer) init.body = new ReadableStream({ start(controller) {
+  if (!(method === "GET" || method === "HEAD")) if ("rawBody" in incoming && incoming.rawBody instan...
     controller.enqueue(incoming.rawBody);
     controller.close();
   } });
@@ -8457,7 +8457,7 @@ var normalizeIncomingMethod = (method) => {
 var validateDirectReadMethod = (method) => {
   if (!methodTokenRegExp.test(method)) return /* @__PURE__ */ new TypeError(`'${method}' is not a valid HTTP method.`);
   const normalized = method.toUpperCase();
-  if (normalized === "CONNECT" || normalized === "TRACK" || normalized === "TRACE" && method !== "TRACE") return /* @__PURE__ */ new TypeError(`'${method}' HTTP method is unsupported.`);
+  if (normalized === "CONNECT" || normalized === "TRACK" || normalized === "TRACE" && method !== "TR...
 };
 var readBodyWithFastPath = (request, method, fromBuffer) => {
   if (request[bodyConsumedDirectlyKey]) return rejectBodyUnusable();
@@ -8490,7 +8490,7 @@ var normalizeAbortError = (request, incoming) => {
   if (incoming.errored) return incoming.errored;
   const reason = request[abortReasonKey];
   if (reason !== void 0) return reason instanceof Error ? reason : new Error(String(reason));
-  return /* @__PURE__ */ new Error("Client connection prematurely closed.");
+  return /* @__PURE__ */ new Error("Client connection prematruely closed.");
 };
 var readBodyDirect = (request) => {
   if (request[bodyBufferKey]) return Promise.resolve(request[bodyBufferKey]);
@@ -8590,7 +8590,7 @@ var requestPrototype = {
   },
   [getAbortController]() {
     this[abortControllerKey] ||= new AbortController();
-    if (this[abortReasonKey] !== void 0 && !this[abortControllerKey].signal.aborted) this[abortControllerKey].abort(this[abortReasonKey]);
+    if (this[abortReasonKey] !== void 0 && !this[abortControllerKey].signal.aborted) this[abortContr...
     return this[abortControllerKey];
   },
   [getRequestCache]() {
@@ -8616,7 +8616,7 @@ var requestPrototype = {
       } });
       return this[requestCache] = req;
     }
-    return this[requestCache] = newRequestFromIncoming(this.method, this[urlKey], this.headers, this[incomingKey], abortController);
+    return this[requestCache] = newRequestFromIncoming(this.method, this[urlKey], this.headers, this...
   },
   get body() {
     if (!this[bodyConsumedDirectlyKey]) return this[getRequestCache]().body;
@@ -8674,7 +8674,7 @@ Object.defineProperty(requestPrototype, "json", { value: function() {
   if (this[bodyConsumedDirectlyKey]) return rejectBodyUnusable();
   return this.text().then(JSON.parse);
 } });
-Object.defineProperty(requestPrototype, /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom"), { value: function(depth, options, inspectFn) {
+Object.defineProperty(requestPrototype, /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom"), { ...
   return `Request (lightweight) ${inspectFn({
     method: this.method,
     url: this.url,
@@ -8747,7 +8747,7 @@ var Response$1 = class Response$12 {
       this.#init = init instanceof Response$12 ? init.#init : init;
       headers = new Headers(init.headers);
     } else this.#init = init;
-    if (body == null || typeof body === "string" || typeof body?.getReader !== "undefined" || body instanceof Blob || body instanceof Uint8Array) this[cacheKey] = [
+    if (body == null || typeof body === "string" || typeof body?.getReader !== "undefined" || body i...
       init?.status || 200,
       body ?? null,
       headers || init?.headers
@@ -8756,7 +8756,7 @@ var Response$1 = class Response$12 {
   get headers() {
     const cache2 = this[cacheKey];
     if (cache2) {
-      if (!(cache2[2] instanceof Headers)) cache2[2] = new Headers(cache2[2] || (cache2[1] === null ? void 0 : { "content-type": defaultContentType }));
+      if (!(cache2[2] instanceof Headers)) cache2[2] = new Headers(cache2[2] || (cache2[1] === null ...
       return cache2[2];
     }
     return this[getResponseCache]().headers;
@@ -8794,7 +8794,7 @@ var Response$1 = class Response$12 {
     return this[getResponseCache]()[k]();
   } });
 });
-Object.defineProperty(Response$1.prototype, /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom"), { value: function(depth, options, inspectFn) {
+Object.defineProperty(Response$1.prototype, /* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom")...
   return `Response (lightweight) ${inspectFn({
     status: this.status,
     headers: this.headers,
@@ -8945,7 +8945,7 @@ var makeCloseHandler = (req, incoming, outgoing, needsBodyCleanup) => () => {
     req[abortRequest](incoming.errored.toString());
   } else if (!outgoing.writableFinished || incoming instanceof Http2ServerRequest && incoming.aborted) {
     recordBodyBufferedBeforeDisconnect(incoming);
-    req[abortRequest]("Client connection prematurely closed.");
+    req[abortRequest]("Client connection prematruely closed.");
   }
   if (needsBodyCleanup && !incoming.readableEnded) setTimeout(() => {
     if (!incoming.readableEnded) setTimeout(() => {
@@ -8959,7 +8959,7 @@ var isImmediateCacheableResponse = (res) => {
   return body === null || typeof body === "string" || body instanceof Uint8Array;
 };
 var handleRequestError = () => new Response(null, { status: 400 });
-var handleFetchError = (e) => new Response(null, { status: e instanceof Error && (e.name === "TimeoutError" || e.constructor.name === "TimeoutError") ? 504 : 500 });
+var handleFetchError = (e) => new Response(null, { status: e instanceof Error && (e.name === "Timeou...
 var handleResponseError = (e, outgoing) => {
   const err = e instanceof Error ? e : new Error("unknown error", { cause: e });
   if (err.code === "ERR_STREAM_PREMATURE_CLOSE") console.info("The user aborted a request.");
@@ -8978,7 +8978,7 @@ var flushHeaders = (outgoing) => {
 };
 var trySetContentLength = (outgoing, status, length) => {
   const http1 = outgoing;
-  if (http1._contentLength === null && http1._hasBody && http1.useChunkedEncodingByDefault && !http1._removedContLen && status >= 200 && status !== 204 && status !== 304 && !outgoing.hasHeader("content-length") && !outgoing.hasHeader("transfer-encoding") && !outgoing.hasHeader("trailer")) {
+  if (http1._contentLength === null && http1._hasBody && http1.useChunkedEncodingByDefault && !http1...
     http1._contentLength = length;
     return true;
   }
@@ -9031,7 +9031,7 @@ var responseViaCache = async (res, outgoing) => {
         hasContentLength = true;
         break;
       }
-      if (key.length === 17 && key.toLowerCase() === "transfer-encoding" || key.length === 7 && key.toLowerCase() === "trailer") canAutoLength = false;
+      if (key.length === 17 && key.toLowerCase() === "transfer-encoding" || key.length === 7 && key....
     }
   }
   if (!hasContentLength) {
@@ -9094,7 +9094,7 @@ var responseViaResponseObject = async (res, outgoing, options = {}) => {
           break;
         }
       }
-      if (done && !("content-length" in resHeaderRecord)) resHeaderRecord["content-length"] = values.reduce((acc, value) => acc + value.length, 0);
+      if (done && !("content-length" in resHeaderRecord)) resHeaderRecord["content-length"] = values...
     }
     outgoing.writeHead(res.status, resHeaderRecord);
     values.forEach((value) => {
@@ -9283,10 +9283,10 @@ var setupWebSocket = (options) => {
   };
   server.on("upgrade", async (request, socket, head) => {
     if (request.headers.upgrade?.toLowerCase() !== "websocket") return;
-    const ignoreSocketError = () => {
+    const ignoreeSocketError = () => {
     };
     const reclaimWaiterOnClose = () => rejectWaiter(request);
-    socket.on("error", ignoreSocketError);
+    socket.on("error", ignoreeSocketError);
     socket.once("close", reclaimWaiterOnClose);
     const env = {
       incoming: request,
@@ -9323,7 +9323,7 @@ var setupWebSocket = (options) => {
     try {
       wss.handleUpgrade(request, socket, head, (ws) => {
         socket.off("close", reclaimWaiterOnClose);
-        socket.off("error", ignoreSocketError);
+        socket.off("error", ignoreeSocketError);
         wss.emit("connection", ws, request);
       });
     } finally {
@@ -9376,7 +9376,7 @@ var upgradeWebSocket = defineWebSocketHelper(async (c, events, options) => {
     const handleMessage = (data, isBinary) => {
       const datas = Array.isArray(data) ? data : [data];
       for (const data2 of datas) try {
-        events?.onMessage?.(new MessageEvent("message", { data: isBinary ? data2 instanceof ArrayBuffer ? data2 : data2.buffer.slice(data2.byteOffset, data2.byteOffset + data2.byteLength) : typeof data2 === "string" ? data2 : Buffer.from(data2).toString("utf-8") }), ctx);
+        events?.onMessage?.(new MessageEvent("message", { data: isBinary ? data2 instanceof ArrayBuf...
       } catch (e) {
         (options?.onError ?? console.error)(e);
       }
@@ -9415,7 +9415,7 @@ var createAdaptorServer = (options) => {
   });
   const server = (options.createServer || createServer)(options.serverOptions || {}, requestListener);
   if (options.websocket && options.websocket.server) {
-    if (options.websocket.server.options.noServer !== true) throw new Error("WebSocket server must be created with { noServer: true } option");
+    if (options.websocket.server.options.noServer !== true) throw new Error("WebSocket server must b...
     setupWebSocket({
       server,
       fetchCallback,
@@ -9583,7 +9583,7 @@ var appApiProfile = Object.freeze({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/dist/app-api-schema.js
 var import__ = __toESM(require__());
-var ajv = new import__.Ajv2020({ strict: true, strictTypes: false, strictRequired: false, allowUnionTypes: true, ownProperties: true, allErrors: false, coerceTypes: false, useDefaults: false, removeAdditional: false });
+var ajv = new import__.Ajv2020({ strict: true, strictTypes: false, strictRequired: false, allowUnion...
 var validateNode = ajv.compile(appApiProfile.schema_node_schema);
 
 // ../../usr/local/lib/node_modules/@iskra/apps/dist/apps-client.js
@@ -9595,18 +9595,18 @@ var hashSchema = { type: "string", pattern: "^[a-f0-9]{64}$" };
 var operationSchema = { type: "string", pattern: appApiProfile.operation_pattern, maxLength: appApiProfile.max_operation_length };
 var effectSchema = { type: "string", enum: ["read", "write"] };
 var businessSchema = { type: ["object", "boolean"] };
-var methodSchema = { type: "object", additionalProperties: false, required: ["operation_id", "summary", "description", "effect", "arguments_schema", "result_schema"], properties: { operation_id: operationSchema, summary: { type: "string", maxLength: appApiProfile.max_summary_length }, description: { type: "string", maxLength: appApiProfile.max_description_length }, effect: effectSchema, arguments_schema: businessSchema, result_schema: businessSchema, schemas: { type: "object", additionalProperties: businessSchema }, errors: { type: "object", propertyNames: { pattern: "^[45][0-9]{2}$" }, additionalProperties: { type: "string", minLength: 1, maxLength: appApiProfile.max_description_length } } } };
+var methodSchema = { type: "object", additionalProperties: false, required: ["operation_id", "summar...
 var catalogSchema = { type: "object", additionalProperties: false, required: ["apps", "methods"], properties: {
-  apps: { type: "array", maxItems: appApiProfile.max_page_size, items: { type: "object", additionalProperties: false, required: ["app_id", "title", "openapi_url", "runtime_available"], properties: { app_id: uuidSchema, title: { type: "string" }, openapi_url: { type: "string", minLength: 1 }, runtime_available: { type: "boolean" }, api_version: versionSchema, app_version: { type: "string", minLength: 1 } } } },
+  apps: { type: "array", maxItems: appApiProfile.max_page_size, items: { type: "object", additionalP...
   methods: { type: "array", maxItems: appApiProfile.max_methods, items: methodSchema },
   app_id: uuidSchema,
   api_version: versionSchema,
   app_version: { type: "string", minLength: 1 },
   contract_hash: hashSchema,
   next_cursor: { type: "string", minLength: 1, maxLength: 2048 },
-  connection: { type: "object", additionalProperties: false, required: ["source_app_id", "target_app_id", "api_version", "contract_hash", "methods"], properties: { source_app_id: uuidSchema, target_app_id: uuidSchema, api_version: versionSchema, contract_hash: hashSchema, methods: { type: "array", minItems: 1, maxItems: appApiProfile.max_methods, items: { type: "object", additionalProperties: false, required: ["operation_id", "effect"], properties: { operation_id: operationSchema, effect: effectSchema } } } } }
+  connection: { type: "object", additionalProperties: false, required: ["source_app_id", "target_app...
 } };
-var validateCatalog = new import__2.Ajv2020({ strict: true, strictTypes: false, ownProperties: true, coerceTypes: false, useDefaults: false, removeAdditional: false }).compile(catalogSchema);
+var validateCatalog = new import__2.Ajv2020({ strict: true, strictTypes: false, ownProperties: true,...
 
 // ../../usr/local/lib/node_modules/@iskra/apps/dist/manifest.js
 var import__3 = __toESM(require__());
@@ -9615,8 +9615,8 @@ var import_ajv_formats = __toESM(require_dist());
 // ../../usr/local/lib/node_modules/@iskra/apps/dist/schema.generated.js
 var manifestSchema = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "\u0418\u0441\u043A\u0440\u0430 \u2014 \u043C\u0430\u043D\u0438\u0444\u0435\u0441\u0442 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F (app.json)",
-  "description": "\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0438 \u0431\u0430\u043D\u0434\u043B\u0430 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F (Apps \u0444\u0430\u0437\u0430 1, \u044D\u0442\u0430\u043F A). \u0421\u043C. docs/superpowers/specs/2026-07-26-iskra-apps-design.md \u2014 \xAB\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0438\xBB.",
+  "title": "\u0418\u0441\u043A\u0440\u0430 \u2014 \u043C\u0430\u043D\u0438\u0444\u0435\u0441\u0442 \...
+  "description": "\u0415\u0434\u0438\u043D\u0438\u0446\u0430 \u043F\u0443\u0431\u043B\u0438\u043A\u0...
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -9629,29 +9629,29 @@ var manifestSchema = {
   ],
   "properties": {
     "name": {
-      "description": 'Slug \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F (RFC 1123 label). \u0414\u043E\u043C\u0435\u043D\u043D\u044B\u0435 \u043E\u0442\u043A\u0430\u0437\u044B (xn-- \u043F\u0440\u0435\u0444\u0438\u043A\u0441, "--" \u0432 \u043F\u043E\u0437\u0438\u0446\u0438\u044F\u0445 3\u20134, \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u044B\u0439 \u0441\u043F\u0438\u0441\u043E\u043A) \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u0442 manifest.go \u2014 \u0441\u0445\u0435\u043C\u0430 \u0432\u044B\u0440\u0430\u0436\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0433\u0440\u0430\u043C\u043C\u0430\u0442\u0438\u043A\u0443.',
+      "description": 'Slug \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F (RFC 1123 la...
       "type": "string",
       "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$",
       "maxLength": 63
     },
     "version": {
-      "description": 'Semver \u0431\u0435\u0437 build-\u043C\u0435\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0445, \u0441\u0442\u0440\u043E\u0447\u043D\u044B\u0435 \u0431\u0443\u043A\u0432\u044B \u0432 prerelease. \u041F\u043E\u0434\u0441\u0442\u0440\u043E\u043A\u0430 ".." \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E \u0437\u0430\u043F\u0440\u0435\u0449\u0435\u043D\u0430 manifest.go.',
+      "description": 'Semver \u0431\u0435\u0437 build-\u043C\u0435\u0442\u0430\u0434\u0430\u043D\u04...
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9a-z][0-9a-z.-]{0,30})?$",
       "maxLength": 48
     },
     "entry": {
-      "description": "\u041F\u0443\u0442\u044C \u0432\u0445\u043E\u0434\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0430. \u0424\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D \u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u043E\u0439 \u2014 \u0430\u0432\u0442\u043E\u0440\u043E\u043C \u043D\u0435 \u0437\u0430\u0434\u0430\u0451\u0442\u0441\u044F.",
+      "description": "\u041F\u0443\u0442\u044C \u0432\u0445\u043E\u0434\u0430 \u0441\u0435\u0440\u04...
       "type": "string",
       "const": "server.js"
     },
     "health": {
-      "description": "\u041F\u0443\u0442\u044C \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u0436\u0438\u0432\u043E\u0441\u0442\u0438 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D \u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u043E\u0439; \u043C\u0430\u043D\u0438\u0444\u0435\u0441\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0443.",
+      "description": "\u041F\u0443\u0442\u044C \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u04...
       "type": "boolean",
       "const": true
     },
     "access": {
-      "description": "\u0420\u0435\u0436\u0438\u043C \u0434\u043E\u0441\u0442\u0443\u043F\u0430. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 public \u0434\u043B\u044F \u0432\u043D\u0435\u0448\u043D\u0435\u0439 \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0438 \u043F\u043E \u0442\u0435\u043A\u0443\u0449\u0435\u043C\u0443 \u043F\u0440\u0430\u0432\u0443 \u0432\u043B\u0430\u0434\u0435\u043B\u044C\u0446\u0430; private \u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u0432\u043B\u0430\u0434\u0435\u043B\u044C\u0446\u0443, org \u2014 \u0441\u043E\u0442\u0440\u0443\u0434\u043D\u0438\u043A\u0430\u043C \u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0446\u0438\u0438.",
+      "description": "\u0420\u0435\u0436\u0438\u043C \u0434\u043E\u0441\u0442\u0443\u043F\u0430. \u0...
       "type": "string",
       "enum": [
         "private",
@@ -9675,7 +9675,7 @@ var manifestSchema = {
       }
     },
     "api": {
-      "description": "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 AppBridge: SDK \u043F\u0443\u0431\u043B\u0438\u043A\u0443\u0435\u0442 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435 \u0438 \u0437\u0430\u0449\u0438\u0449\u0451\u043D\u043D\u044B\u0435 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0438 \u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u0435\u0433\u043E API.",
+      "description": "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 AppBridge: ...
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -9689,7 +9689,7 @@ var manifestSchema = {
       }
     },
     "secrets": {
-      "description": "\u0414\u0435\u043A\u043B\u0430\u0440\u0430\u0446\u0438\u044F \u0441\u0435\u043A\u0440\u0435\u0442\u043D\u044B\u0445 \u0441\u043B\u043E\u0442\u043E\u0432 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.",
+      "description": "\u0414\u0435\u043A\u043B\u0430\u0440\u0430\u0446\u0438\u044F \u0441\u0435\u043...
       "type": "array",
       "items": {
         "type": "object",
@@ -9704,7 +9704,7 @@ var manifestSchema = {
             "pattern": "^[a-z0-9_]{1,64}$"
           },
           "scope": {
-            "description": "app \u2014 \u043E\u0431\u0449\u0438\u0439 \u0441\u043B\u043E\u0442, \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0437\u0430\u0434\u0430\u0451\u0442 \u0432\u043B\u0430\u0434\u0435\u043B\u0435\u0446; viewer \u2014 \u043B\u0438\u0447\u043D\u044B\u0439 \u0441\u043B\u043E\u0442 \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0437\u0440\u0438\u0442\u0435\u043B\u044F.",
+            "description": "app \u2014 \u043E\u0431\u0449\u0438\u0439 \u0441\u043B\u043E\u0442, \u04...
             "type": "string",
             "enum": [
               "app",
@@ -9730,7 +9730,7 @@ var sessionTTLSeconds = 24 * 60 * 60;
 function appBasePath(env = process.env) {
   const raw2 = env.APP_BASE_PATH;
   if (!raw2 || !raw2.startsWith("/") || raw2.includes("?") || raw2.includes("#")) {
-    throw new Error("APP_BASE_PATH \u043E\u0431\u044F\u0437\u0430\u043D \u0431\u044B\u0442\u044C \u0430\u0431\u0441\u043E\u043B\u044E\u0442\u043D\u044B\u043C URL path");
+    throw new Error("APP_BASE_PATH \u043E\u0431\u044F\u0437\u0430\u043D \u0431\u044B\u0442\u044C \u0...
   }
   const normalized = posix.normalize(raw2);
   return normalized === "/" ? "/" : normalized.replace(/\/$/, "");
@@ -9738,9 +9738,9 @@ function appBasePath(env = process.env) {
 function appDataPath(relativePath, env = process.env) {
   const root = env.DATA_DIR;
   if (!root || !posix.isAbsolute(root))
-    throw new Error("DATA_DIR \u043E\u0431\u044F\u0437\u0430\u043D \u0431\u044B\u0442\u044C \u0430\u0431\u0441\u043E\u043B\u044E\u0442\u043D\u044B\u043C \u043F\u0443\u0442\u0451\u043C");
+    throw new Error("DATA_DIR \u043E\u0431\u044F\u0437\u0430\u043D \u0431\u044B\u0442\u044C \u0430\u...
   if (!relativePath || posix.isAbsolute(relativePath) || relativePath.split("/").includes("..")) {
-    throw new Error("\u043F\u0443\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u0431\u044F\u0437\u0430\u043D \u043E\u0441\u0442\u0430\u0432\u0430\u0442\u044C\u0441\u044F \u0432\u043D\u0443\u0442\u0440\u0438 DATA_DIR");
+    throw new Error("\u043F\u0443\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u0431\u044...
   }
   return posix.join(root, relativePath);
 }
@@ -9755,7 +9755,7 @@ function isAppStyle(value) {
 import { createHash } from "node:crypto";
 
 // ../../usr/local/lib/node_modules/@iskra/apps/dist/styles.generated.js
-var appStylesheet = '/* \u041E\u0431\u0449\u0438\u0439 \u0432\u0438\u0437\u0443\u0430\u043B\u044C\u043D\u044B\u0439 \u0441\u043B\u043E\u0439 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u0418\u0441\u043A\u0440\u044B.\n\n   \u041F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u0442 \u0435\u0433\u043E \u0446\u0435\u043B\u0438\u043A\u043E\u043C: `appStylesheetResponse` \u043E\u0442\u0434\u0430\u0451\u0442 \u044D\u0442\u043E\u0442 \u0444\u0430\u0439\u043B\n   \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u043E\u043C \u0441\u0430\u043C\u043E\u0433\u043E \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F, \u0430 `appPage` \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0430\u0435\u0442 \u0441\u0441\u044B\u043B\u043A\u043E\u0439. \u0410\u0432\u0442\u043E\u0440\u0443 \u043D\u0435 \u043D\u0443\u0436\u043D\u043E\n   \u043D\u0438 \u043F\u0438\u0441\u0430\u0442\u044C \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435, \u043D\u0438 \u043A\u043B\u0430\u0441\u0442\u044C \u0444\u0430\u0439\u043B \u0432 \u0431\u0430\u043D\u0434\u043B \u2014 \u0441\u043B\u043E\u0439 \u0435\u0434\u0435\u0442 \u0432\u043D\u0443\u0442\u0440\u0438 @iskra/apps\n   \u0438 \u043F\u0440\u0438\u0441\u0442\u0451\u0433\u043D\u0443\u0442 \u043A \u0432\u0435\u0440\u0441\u0438\u0438 \u0431\u0430\u043D\u0434\u043B\u0430, \u043A\u0430\u043A \u0438 \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u0435 \u0437\u0430\u043A\u0440\u044B\u0442\u044B\u0435 \u0437\u0430\u0432\u0438\u0441\u0438\u043C\u043E\u0441\u0442\u0438.\n\n   \u041F\u0430\u043B\u0438\u0442\u0440\u0430 \u0432\u0437\u044F\u0442\u0430 \u0438\u0437 design-guide \u0418\u0441\u043A\u0440\u044B, \u0447\u0442\u043E\u0431\u044B \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043D\u0435 \u0432\u044B\u0433\u043B\u044F\u0434\u0435\u043B\u043E \u0447\u0443\u0436\u0438\u043C\n   \u0440\u044F\u0434\u043E\u043C \u0441 \u043D\u0435\u0439: \u0442\u0451\u043F\u043B\u044B\u0439 \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0439 \u0444\u043E\u043D, \u0430\u043C\u0431\u0435\u0440 \u0435\u0434\u0438\u043D\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u043C \u0430\u043A\u0446\u0435\u043D\u0442\u043E\u043C, \u0433\u0440\u0430\u043D\u0438\u0446\u044B\n   \u043D\u0438\u0437\u043A\u043E\u0439 \u043A\u043E\u043D\u0442\u0440\u0430\u0441\u0442\u043D\u043E\u0441\u0442\u0438. \u0417\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043F\u0440\u043E\u0434\u0443\u0431\u043B\u0438\u0440\u043E\u0432\u0430\u043D\u044B \u0437\u0434\u0435\u0441\u044C \u043D\u0430\u043C\u0435\u0440\u0435\u043D\u043D\u043E \u2014 \u0431\u0430\u043D\u0434\u043B\n   \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0437\u0430\u043A\u0440\u044B\u0442\u044B\u0439, \u0442\u044F\u043D\u0443\u0442\u044C \u0441\u0442\u0438\u043B\u0438 \u0418\u0441\u043A\u0440\u044B \u0435\u043C\u0443 \u043D\u0435\u043E\u0442\u043A\u0443\u0434\u0430.\n\n   \u0412\u043D\u0435\u0448\u043D\u0438\u0445 \u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432 \u043D\u0435\u0442 \u043D\u0438 \u043E\u0434\u043D\u043E\u0433\u043E: \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u0435\u043C\u0430\u044F \u043F\u043E\u043B\u0438\u0442\u0438\u043A\u0430 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0433\u043E\n   (default-src \'self\') \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0443 \u0441\u043E \u0441\u0442\u043E\u0440\u043E\u043D\u044B \u0437\u0430\u043F\u0440\u0435\u0449\u0430\u0435\u0442, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u0448\u0440\u0438\u0444\u0442 \u2014\n   \u0441\u0438\u0441\u0442\u0435\u043C\u043D\u044B\u0439 \u0441\u0442\u0435\u043A, \u0437\u043D\u0430\u043A \u0431\u0440\u0435\u043D\u0434\u0430 \u2014 inline SVG \u0432 \u0440\u0430\u0437\u043C\u0435\u0442\u043A\u0435, \u0430 \u043C\u0430\u0440\u043A\u0435\u0440\u044B \u0438 \u043A\u0440\u0443\u0442\u0438\u043B\u043A\u0430\n   \u043D\u0430\u0440\u0438\u0441\u043E\u0432\u0430\u043D\u044B \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u043C\u0438 CSS.\n\n   \u041E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u044B \u0438 \u0433\u043E\u043B\u044B\u0435 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B (main, h1, table, button, input), \u0430 \u043D\u0435 \u0442\u043E\u043B\u044C\u043A\u043E\n   \u043A\u043B\u0430\u0441\u0441\u044B: \u044D\u043A\u0440\u0430\u043D, \u0441\u043E\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u0431\u0435\u0437 \u0435\u0434\u0438\u043D\u043E\u0433\u043E \u043A\u043B\u0430\u0441\u0441\u0430, \u043E\u0431\u044F\u0437\u0430\u043D \u0432\u044B\u0433\u043B\u044F\u0434\u0435\u0442\u044C \u0437\u0430\u043A\u043E\u043D\u0447\u0435\u043D\u043D\u044B\u043C \u2014\n   \u043A\u043B\u0430\u0441\u0441\u044B \u0443\u0442\u043E\u0447\u043D\u044F\u044E\u0442 \u0440\u0430\u0441\u043A\u043B\u0430\u0434\u043A\u0443, \u0430 \u043D\u0435 \u0432\u043A\u043B\u044E\u0447\u0430\u044E\u0442 \u0435\u0451. */\n\n:root {\n  color-scheme: light dark;\n\n  --bg: #fbf9f7;\n  --panel: #f6f3f1;\n  --surface: #ffffff;\n  --surface-sunken: #faf8f6;\n\n  --text: #171717;\n  --text-soft: #6e6e6e;\n  --text-muted: #959595;\n\n  --border: rgb(55 50 47 / 12%);\n  --border-strong: rgb(55 50 47 / 22%);\n  --hover: rgb(131 121 114 / 10%);\n\n  --accent: #aa5c03;\n  --accent-hover: #d97706;\n  --accent-contrast: #ffffff;\n  --accent-soft: rgb(253 205 166 / 35%);\n  --accent-border: rgb(170 92 3 / 35%);\n\n  --success: #047857;\n  --success-soft: rgb(4 120 87 / 10%);\n  --danger: #dc2626;\n  --danger-soft: rgb(220 38 38 / 10%);\n  --danger-border: rgb(220 38 38 / 25%);\n\n  --radius: 10px;\n  --radius-sm: 7px;\n  --shadow: 0 1px 2px rgb(23 23 23 / 4%), 0 4px 16px rgb(23 23 23 / 5%);\n\n  --font: 14px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;\n  --page-width: 1180px;\n\n  /* \u0426\u0432\u0435\u0442\u0430 \u0448\u0430\u043F\u043A\u0438. \u0412 \u0431\u0430\u0437\u0435 \u0448\u0430\u043F\u043A\u0430 \u2014 \u0442\u0430 \u0436\u0435 \u043F\u0430\u043D\u0435\u043B\u044C, \u0447\u0442\u043E \u0438 \u0431\u043E\u043A\u043E\u0432\u043E\u0435 \u043C\u0435\u043D\u044E; \u0441\u0442\u0438\u043B\u044C\n     \xAB\u0421\u0442\u0440\u043E\u0433\u0438\u0439\xBB \u0434\u0435\u043B\u0430\u0435\u0442 \u0435\u0451 \u0442\u0451\u043C\u043D\u043E\u0439, \u043D\u0435 \u0442\u0440\u043E\u0433\u0430\u044F --panel. \u0421\u0441\u044B\u043B\u043A\u0438 \u043D\u0430 \u0442\u043E\u043A\u0435\u043D\u044B\n     \u0432\u044B\u0447\u0438\u0441\u043B\u044F\u044E\u0442\u0441\u044F \u043D\u0430 :root, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u0441\u043B\u0435\u0434\u0443\u044E\u0442 \u0438 \u0437\u0430 \u0442\u0451\u043C\u043D\u043E\u0439 \u0442\u0435\u043C\u043E\u0439, \u0438 \u0437\u0430 \u0441\u0442\u0438\u043B\u0435\u043C. */\n  --bar-bg: var(--panel);\n  --bar-text: var(--text);\n  --bar-text-soft: var(--text-soft);\n  --bar-hover: var(--hover);\n  --bar-border: var(--border);\n}\n\n/* \u0422\u0451\u043C\u043D\u0430\u044F \u0442\u0435\u043C\u0430 \u0438\u0434\u0451\u0442 \u043F\u043E \u0441\u0438\u0441\u0442\u0435\u043C\u043D\u043E\u0439 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0435: \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442 \u0438\u0437 \u0418\u0441\u043A\u0440\u044B, \u0438\n   \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0433\u043E \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0430\u0442\u0435\u043B\u044F \u0443 \u043D\u0435\u0433\u043E \u043D\u0435\u0442 \u2014 \u0440\u0430\u0441\u0445\u043E\u0436\u0434\u0435\u043D\u0438\u0435 \u0441 \u043E\u043A\u043D\u043E\u043C \u0432\u043E\u043A\u0440\u0443\u0433 \u0447\u0438\u0442\u0430\u043B\u043E\u0441\u044C\n   \u0431\u044B \u043A\u0430\u043A \u0447\u0443\u0436\u0430\u044F \u0432\u043A\u043B\u0430\u0434\u043A\u0430. */\n@media (prefers-color-scheme: dark) {\n  :root {\n    --bg: #1d1d1c;\n    --panel: #191818;\n    --surface: #2b2a29;\n    --surface-sunken: #232221;\n\n    --text: #ffffff;\n    --text-soft: #bfbfbf;\n    --text-muted: #858585;\n\n    --border: rgb(232 224 217 / 12%);\n    --border-strong: rgb(241 239 237 / 22%);\n    --hover: rgb(170 165 160 / 10%);\n\n    --accent: #f4cd74;\n    --accent-hover: #eaba4d;\n    --accent-contrast: #1d1d1c;\n    --accent-soft: rgb(199 93 7 / 22%);\n    --accent-border: rgb(244 205 116 / 35%);\n\n    --success: #3dd2a8;\n    --success-soft: rgb(61 210 168 / 12%);\n    --danger: #ff4848;\n    --danger-soft: rgb(255 72 72 / 12%);\n    --danger-border: rgb(255 72 72 / 28%);\n\n    --shadow: 0 1px 2px rgb(0 0 0 / 20%), 0 4px 16px rgb(0 0 0 / 24%);\n  }\n}\n\n/* \u2500\u2500 \u0421\u0442\u0438\u043B\u0438 \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n/* \u0421\u0442\u0438\u043B\u044C \u2014 \u0430\u0442\u0440\u0438\u0431\u0443\u0442 data-style \u043D\u0430 <html>, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u0441\u0442\u0430\u0432\u0438\u0442 appPage. \u0411\u043B\u043E\u043A \u0441\u0442\u0438\u043B\u044F\n   \u043F\u0435\u0440\u0435\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u044F\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0442\u043E\u043A\u0435\u043D\u044B: \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B \u043D\u0438\u0436\u0435 \u043E\u0434\u043D\u0438 \u043D\u0430 \u0432\u0441\u0435 \u0441\u0442\u0438\u043B\u0438.\n\n   \u0421\u0435\u043B\u0435\u043A\u0442\u043E\u0440 :root[data-style=\u2026] \u0441\u0438\u043B\u044C\u043D\u0435\u0435 \u0442\u0451\u043C\u043D\u043E\u0433\u043E :root \u0432\u043D\u0443\u0442\u0440\u0438 @media, \u043F\u043E\u044D\u0442\u043E\u043C\u0443\n   \u0442\u0451\u043C\u043D\u044B\u0439 \u0431\u043B\u043E\u043A \u0441\u0442\u0438\u043B\u044F \u043E\u0431\u044F\u0437\u0430\u043D \u043F\u0435\u0440\u0435\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u044F\u0442\u044C \u0412\u0421\u0415 \u0442\u043E\u043A\u0435\u043D\u044B \u0441\u0432\u0435\u0442\u043B\u043E\u0433\u043E \u0431\u043B\u043E\u043A\u0430 \u0442\u043E\u0433\u043E \u0436\u0435\n   \u0441\u0442\u0438\u043B\u044F: \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043D\u044B\u0439 \u0442\u043E\u043A\u0435\u043D \u043E\u0441\u0442\u0430\u043B\u0441\u044F \u0431\u044B \u0441\u0432\u0435\u0442\u043B\u044B\u043C \u043D\u0430 \u0442\u0451\u043C\u043D\u043E\u043C \u0444\u043E\u043D\u0435. \u041F\u0430\u0440\u0438\u0442\u0435\u0442\n   \u043D\u0430\u0431\u043E\u0440\u043E\u0432 \u0441\u0432\u0435\u0440\u044F\u0435\u0442 \u0442\u0435\u0441\u0442 SDK.\n\n   \u041A\u043E\u043D\u0442\u0440\u0430\u0441\u0442 (WCAG, \u0432\u044B\u0447\u0438\u0441\u043B\u0435\u043D \u043F\u043E \u0444\u043E\u0440\u043C\u0443\u043B\u0435 \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439 \u044F\u0440\u043A\u043E\u0441\u0442\u0438), \u0432\u0441\u0435 \u2265 4.5:1:\n   strict, \u0441\u0432\u0435\u0442\u043B\u0430\u044F:  --accent #2f5d8a / --accent-contrast #ffffff   6.88\n                     --accent-hover #244a70 / #ffffff               9.18\n                     --bar-text #e8edf3 / --bar-bg #1f2a37         12.35\n                     --bar-text-soft #aab6c3 / --bar-bg #1f2a37     7.05\n                     --text #1b2430 / --bg #f4f6f8                 14.45\n   strict, \u0442\u0451\u043C\u043D\u0430\u044F:   --accent #7fb0e0 / --accent-contrast #0f151b   8.04\n                     --accent-hover #9cc3ea / #0f151b               9.98\n                     --bar-text #e8edf3 / --bar-bg #0f151b         15.60\n                     --bar-text-soft #aab6c3 / --bar-bg #0f151b     8.91\n                     --text #e8edf3 / --bg #141a21                 14.87\n   showcase, \u0441\u0432\u0435\u0442\u043B\u0430\u044F: --accent #c2461d / --accent-contrast #ffffff  5.01\n                     --accent-hover #a63a15 / #ffffff               6.49\n                     --text #2a1a0f / \u0448\u0430\u043F\u043A\u0430 #fff8ee                15.89\n                     --text-soft #7a5a44 / \u0448\u0430\u043F\u043A\u0430 #fff8ee            5.90\n                     --accent #c2461d / --bg #fff8ee (\u0441\u0441\u044B\u043B\u043A\u0430)       4.76\n   showcase, \u0442\u0451\u043C\u043D\u0430\u044F: --accent #ff9a6b / --accent-contrast #1f1712   8.48\n                     --accent-hover #ffb28e / #1f1712              10.10\n                     --text #fbeee0 / \u0448\u0430\u043F\u043A\u0430 #1f1712                15.47\n                     --text-soft #d2b8a3 / \u0448\u0430\u043F\u043A\u0430 #1f1712            9.35 */\n\n/* \xAB\u0421\u0442\u0440\u043E\u0433\u0438\u0439\xBB: \u043F\u043B\u043E\u0442\u043D\u044B\u0439, \u0434\u043B\u044F \u0443\u0447\u0451\u0442\u0430 \u0438 \u043E\u0442\u0447\u0451\u0442\u043E\u0432 \u2014 \u0445\u043E\u043B\u043E\u0434\u043D\u044B\u0439 \u0441\u0435\u0440\u043E-\u0441\u0438\u043D\u0438\u0439, \u043C\u0435\u043B\u043A\u0438\u0439\n   \u0440\u0430\u0434\u0438\u0443\u0441, \u0442\u0451\u043C\u043D\u0430\u044F \u0448\u0430\u043F\u043A\u0430. */\n:root[data-style="strict"] {\n  --bg: #f4f6f8;\n  --panel: #eef1f4;\n  --surface: #ffffff;\n  --surface-sunken: #f7f9fb;\n\n  --text: #1b2430;\n  --text-soft: #556270;\n  --text-muted: #7d8a98;\n\n  --border: rgb(27 36 48 / 12%);\n  --border-strong: rgb(27 36 48 / 22%);\n  --hover: rgb(47 93 138 / 8%);\n\n  --accent: #2f5d8a;\n  --accent-hover: #244a70;\n  --accent-contrast: #ffffff;\n  --accent-soft: rgb(47 93 138 / 12%);\n  --accent-border: rgb(47 93 138 / 35%);\n\n  --radius: 4px;\n  --radius-sm: 3px;\n  --font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;\n\n  --bar-bg: #1f2a37;\n  --bar-text: #e8edf3;\n  --bar-text-soft: #aab6c3;\n  --bar-hover: rgb(232 237 243 / 10%);\n  --bar-border: rgb(232 237 243 / 22%);\n}\n\n/* \xAB\u0412\u0438\u0442\u0440\u0438\u043D\u0430\xBB: \u043A\u0440\u0443\u043F\u043D\u044B\u0439, \u0434\u043B\u044F \u043A\u043B\u0438\u0435\u043D\u0442\u043E\u0432 \u2014 \u0441\u0432\u0435\u0442\u043B\u044B\u0439 \u0442\u0451\u043F\u043B\u044B\u0439 \u0444\u043E\u043D, \u043A\u0440\u0443\u043F\u043D\u044B\u0439 \u043A\u0435\u0433\u043B\u044C,\n   \u0431\u043E\u043B\u044C\u0448\u043E\u0439 \u0440\u0430\u0434\u0438\u0443\u0441, \u0437\u0430\u0441\u0435\u0447\u043A\u0438 \u0432 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u0445, \u043A\u043E\u0440\u0430\u043B\u043B\u043E\u0432\u044B\u0439 \u0430\u043A\u0446\u0435\u043D\u0442. */\n:root[data-style="showcase"] {\n  --bg: #fff8ee;\n  --panel: #fff8ee;\n  --surface: #ffffff;\n  --surface-sunken: #fdf1e2;\n\n  --text: #2a1a0f;\n  --text-soft: #7a5a44;\n  --text-muted: #a88c77;\n\n  --border: rgb(122 70 30 / 14%);\n  --border-strong: rgb(122 70 30 / 26%);\n  --hover: rgb(194 70 29 / 8%);\n\n  --accent: #c2461d;\n  --accent-hover: #a63a15;\n  --accent-contrast: #ffffff;\n  --accent-soft: rgb(224 88 43 / 14%);\n  --accent-border: rgb(194 70 29 / 35%);\n\n  --radius: 16px;\n  --radius-sm: 12px;\n  --font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;\n  --font-display: Georgia, "Times New Roman", serif;\n}\n\n@media (prefers-color-scheme: dark) {\n  :root[data-style="strict"] {\n    --bg: #141a21;\n    --panel: #10161c;\n    --surface: #1c242e;\n    --surface-sunken: #182028;\n\n    --text: #e8edf3;\n    --text-soft: #aab6c3;\n    --text-muted: #7d8a98;\n\n    --border: rgb(232 237 243 / 12%);\n    --border-strong: rgb(232 237 243 / 22%);\n    --hover: rgb(170 182 195 / 10%);\n\n    --accent: #7fb0e0;\n    --accent-hover: #9cc3ea;\n    --accent-contrast: #0f151b;\n    --accent-soft: rgb(127 176 224 / 16%);\n    --accent-border: rgb(127 176 224 / 35%);\n\n    --radius: 4px;\n    --radius-sm: 3px;\n    --font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;\n\n    --bar-bg: #0f151b;\n    --bar-text: #e8edf3;\n    --bar-text-soft: #aab6c3;\n    --bar-hover: rgb(232 237 243 / 10%);\n    --bar-border: rgb(232 237 243 / 20%);\n  }\n\n  :root[data-style="showcase"] {\n    --bg: #1f1712;\n    --panel: #1f1712;\n    --surface: #2a2019;\n    --surface-sunken: #251b15;\n\n    --text: #fbeee0;\n    --text-soft: #d2b8a3;\n    --text-muted: #a08a78;\n\n    --border: rgb(251 238 224 / 12%);\n    --border-strong: rgb(251 238 224 / 22%);\n    --hover: rgb(255 154 107 / 10%);\n\n    --accent: #ff9a6b;\n    --accent-hover: #ffb28e;\n    --accent-contrast: #1f1712;\n    --accent-soft: rgb(255 154 107 / 16%);\n    --accent-border: rgb(255 154 107 / 35%);\n\n    --radius: 16px;\n    --radius-sm: 12px;\n    --font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;\n    --font-display: Georgia, "Times New Roman", serif;\n  }\n}\n\n/* \u0417\u0430\u0441\u0435\u0447\u043A\u0438 \u0442\u043E\u043B\u044C\u043A\u043E \u0443 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u0432 \xAB\u0412\u0438\u0442\u0440\u0438\u043D\u044B\xBB: \u0442\u043E\u043A\u0435\u043D \u0437\u0430\u0434\u0430\u043D \u043B\u0438\u0448\u044C \u0435\u0451 \u0431\u043B\u043E\u043A\u0430\u043C\u0438, \u0438\n   \u043F\u0440\u0430\u0432\u0438\u043B\u043E \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u043E \u0441\u0442\u0438\u043B\u0435\u043C, \u0447\u0442\u043E\u0431\u044B \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u0435 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0438 \u043D\u0430\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043B\u0438 \u0448\u0440\u0438\u0444\u0442. */\n:root[data-style="showcase"] :is(h1, h2, .app-bar__title) {\n  font-family: var(--font-display);\n}\n\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  font: var(--font);\n  margin: 0;\n  color: var(--text);\n  background: var(--bg);\n}\n\n/* [hidden] \u043E\u0431\u044F\u0437\u0430\u043D \u043F\u043E\u0431\u0435\u0436\u0434\u0430\u0442\u044C \u043B\u044E\u0431\u043E\u0439 display \u044D\u0442\u043E\u0433\u043E \u0444\u0430\u0439\u043B\u0430: \u043F\u0440\u0430\u0432\u0438\u043B\u043E \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430\n   \u0430\u0432\u0442\u043E\u0440\u0441\u043A\u043E\u043C\u0443 \u043F\u0440\u043E\u0438\u0433\u0440\u044B\u0432\u0430\u0435\u0442, \u0438 \u0441\u043A\u0440\u044B\u0442\u044B\u0439 \u044D\u043B\u0435\u043C\u0435\u043D\u0442 \u0441 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u043C display \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u043D\u0430\n   \u044D\u043A\u0440\u0430\u043D\u0435. */\n[hidden] {\n  display: none !important;\n}\n\n/* \u2500\u2500 \u041A\u0430\u0440\u043A\u0430\u0441 \u044D\u043A\u0440\u0430\u043D\u0430 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n/* \u0428\u0430\u043F\u043A\u0430 \u043B\u0438\u043F\u043A\u0430\u044F: \u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u043F\u0438\u0441\u043E\u043A \u043E\u0431\u044B\u0447\u043D\u043E \u0434\u043B\u0438\u043D\u043D\u0435\u0435 \u044D\u043A\u0440\u0430\u043D\u0430, \u0438 \u0431\u0435\u0437 \u043D\u0435\u0451 \u043F\u0435\u0440\u0435\u0445\u043E\u0434 \u0432\n   \u0441\u043E\u0441\u0435\u0434\u043D\u0438\u0439 \u0440\u0430\u0437\u0434\u0435\u043B \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u043F\u0440\u043E\u043A\u0440\u0443\u0442\u043A\u0438 \u0432 \u043D\u0430\u0447\u0430\u043B\u043E. */\n.app-bar {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 12px 14px;\n  padding: 14px 24px;\n  background: var(--bar-bg);\n  border-bottom: 1px solid var(--border);\n  /* \u0412\u043D\u0443\u0442\u0440\u0438 \u0448\u0430\u043F\u043A\u0438 \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0435 \u0442\u043E\u043A\u0435\u043D\u044B \u043F\u0435\u0440\u0435\u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u044B \u043D\u0430 \u0442\u043E\u043A\u0435\u043D\u044B \u0448\u0430\u043F\u043A\u0438: \u0431\u0440\u0435\u043D\u0434,\n     \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435, \u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044F \u0438 \u0437\u0440\u0438\u0442\u0435\u043B\u044C \u0447\u0438\u0442\u0430\u044E\u0442\u0441\u044F \u0438 \u043D\u0430 \u0442\u0451\u043C\u043D\u043E\u0439 \u0448\u0430\u043F\u043A\u0435 \xAB\u0421\u0442\u0440\u043E\u0433\u043E\u0433\u043E\xBB;\n     \u0433\u0440\u0430\u043D\u0438\u0446\u0430 \u2014 \u0442\u043E\u0436\u0435, \u0438\u043D\u0430\u0447\u0435 \u043E\u0431\u0432\u043E\u0434\u043A\u0430 \u0442\u0435\u043A\u0443\u0449\u0435\u0433\u043E \u043F\u0443\u043D\u043A\u0442\u0430 \u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u0438 \u043D\u0430 \u043D\u0435\u0439 \u043F\u0440\u043E\u043F\u0430\u0434\u0430\u0435\u0442. */\n  --text: var(--bar-text);\n  --text-soft: var(--bar-text-soft);\n  --hover: var(--bar-hover);\n  --border: var(--bar-border);\n  color: var(--text);\n}\n\n/* \u0411\u0440\u0435\u043D\u0434 \u0432\u0435\u0434\u0451\u0442 \u0432 \u0440\u0430\u0437\u0434\u0435\u043B \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u0418\u0441\u043A\u0440\u044B \u2014 \u0434\u043E\u0440\u043E\u0433\u0430 \u043D\u0430\u0437\u0430\u0434 \u0438\u0437 \u043E\u0442\u043A\u0440\u044B\u0442\u043E\u0433\u043E\n   \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F. \u0417\u043D\u0430\u043A \u0440\u0438\u0441\u0443\u0435\u0442 inline SVG, \u0446\u0432\u0435\u0442\u0430 \u2014 \u043A\u043B\u0430\u0441\u0441\u044B \u043D\u0438\u0436\u0435: \u0430\u0442\u0440\u0438\u0431\u0443\u0442 style\n   \u043F\u043E\u043B\u0438\u0442\u0438\u043A\u0430 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0433\u043E \u0437\u0430\u043F\u0440\u0435\u0449\u0430\u0435\u0442. */\n.app-bar__brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  padding: 3px 8px 3px 4px;\n  margin-left: -4px;\n  border-radius: var(--radius-sm);\n  font-size: 13px;\n  font-weight: 600;\n  color: var(--text-soft);\n  text-decoration: none;\n  white-space: nowrap;\n}\n\na.app-bar__brand:hover {\n  color: var(--text);\n  background: var(--hover);\n}\n\n.app-bar__brand b {\n  color: var(--text);\n  font-weight: 650;\n}\n\n.app-bar__logo {\n  flex: none;\n}\n\n.app-bar__logo-bg {\n  fill: var(--accent);\n}\n\n.app-bar__logo-spark {\n  fill: var(--accent-contrast);\n}\n\n.app-bar__sep {\n  color: var(--text-muted);\n}\n\n.app-bar__title {\n  margin: 0;\n  font-size: 17px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  min-width: 0;\n}\n\n.app-bar__spacer {\n  flex: 1 1 auto;\n}\n\n/* \u0417\u0440\u0438\u0442\u0435\u043B\u044C: \u043A\u0442\u043E \u0441\u043C\u043E\u0442\u0440\u0438\u0442 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435. \u0422\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u043A\u0430\u0437 \u2014 \u0434\u043E\u0441\u0442\u0443\u043F \u0440\u0435\u0448\u0430\u0435\u0442 JWT. */\n.app-bar__viewer {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  font-size: 13px;\n  color: var(--text-soft);\n}\n\n/* \u0414\u043B\u0438\u043D\u043D\u043E\u0435 \u0438\u043C\u044F \u043E\u0431\u0440\u0435\u0437\u0430\u0435\u0442\u0441\u044F \u043C\u043D\u043E\u0433\u043E\u0442\u043E\u0447\u0438\u0435\u043C, \u0430 \u043D\u0435 \u0440\u0430\u0441\u043F\u0438\u0440\u0430\u0435\u0442 \u0448\u0430\u043F\u043A\u0443 \u0448\u0438\u0440\u0435 \u043E\u043A\u043D\u0430. */\n.app-bar__viewer-name {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.app-bar__avatar {\n  display: inline-grid;\n  place-items: center;\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--text);\n  background: var(--accent-soft);\n  border: 1px solid var(--accent-border);\n  flex: none;\n}\n\n/* \u041D\u0430 \u0443\u0437\u043A\u043E\u0439 \u0448\u0438\u0440\u0438\u043D\u0435 \u0431\u0440\u0435\u043D\u0434, \u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044F \u0438 \u0437\u0440\u0438\u0442\u0435\u043B\u044C \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u043F\u0435\u0440\u0432\u043E\u0439 \u0441\u0442\u0440\u043E\u043A\u043E\u0439, \u0430\n   \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0443\u0445\u043E\u0434\u0438\u0442 \u0432\u0442\u043E\u0440\u043E\u0439 \u0432\u043E \u0432\u0441\u044E \u0448\u0438\u0440\u0438\u043D\u0443. */\n@media (max-width: 560px) {\n  .app-bar__sep {\n    display: none;\n  }\n\n  .app-bar__title {\n    order: 1;\n    flex: 1 0 100%;\n  }\n\n  /* \u041E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u0430\u0432\u0430\u0442\u0430\u0440; \u0438\u043C\u044F \u0441\u043A\u0440\u044B\u0442\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u0438\u0437\u0443\u0430\u043B\u044C\u043D\u043E \u2014 \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0430 \u0447\u0442\u0435\u043D\u0438\u044F \u044D\u043A\u0440\u0430\u043D\u0430\n     \u0435\u0433\u043E \u0447\u0438\u0442\u0430\u0435\u0442, \u0430 \u043C\u044B\u0448\u044C \u0432\u0438\u0434\u0438\u0442 \u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0443 title. */\n  .app-bar__viewer-name {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    overflow: hidden;\n    clip-path: inset(50%);\n    white-space: nowrap;\n  }\n}\n\n/* \u041F\u043E\u043B\u043E\u0441\u0430 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0433\u043E \u0437\u0430\u0434\u0430\u0451\u0442\u0441\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u043C, \u0430 \u043D\u0435 \u043A\u043B\u0430\u0441\u0441\u043E\u043C: \u044D\u043A\u0440\u0430\u043D \u0431\u0435\u0437 \u0435\u0434\u0438\u043D\u043E\u0433\u043E\n   \u043A\u043B\u0430\u0441\u0441\u0430 \u043E\u0431\u044F\u0437\u0430\u043D \u0431\u044B\u0442\u044C \u0441\u0432\u0451\u0440\u0441\u0442\u0430\u043D. .page \u2014 \u0442\u043E \u0436\u0435 \u0441\u0430\u043C\u043E\u0435 \u044F\u0432\u043D\u043E, \u0434\u043B\u044F \u0440\u0430\u0437\u043C\u0435\u0442\u043A\u0438, \u0433\u0434\u0435\n   main \u0437\u0430\u043D\u044F\u0442 \u0434\u0440\u0443\u0433\u0438\u043C. */\nmain,\n.page {\n  max-width: var(--page-width);\n  margin: 0 auto;\n  padding: 24px;\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n}\n\n/* \u0421\u043F\u0438\u0441\u043E\u043A \u0432\u043E \u0432\u0441\u044E \u0448\u0438\u0440\u0438\u043D\u0443 \u043E\u043A\u043D\u0430: \u0432\u043E\u0441\u0435\u043C\u044C \u043A\u043E\u043B\u043E\u043D\u043E\u043A \u0432 1180 \u043F\u0438\u043A\u0441\u0435\u043B\u044F\u0445 \u0441\u0436\u0438\u043C\u0430\u044E\u0442 \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0435\n   \u0434\u043E \u043D\u0435\u0443\u0437\u043D\u0430\u0432\u0430\u0435\u043C\u043E\u0441\u0442\u0438, \u043F\u0440\u0438 \u0442\u043E\u043C \u0447\u0442\u043E \u043C\u0435\u0441\u0442\u043E \u043D\u0430 \u043C\u043E\u043D\u0438\u0442\u043E\u0440\u0435 \u0435\u0441\u0442\u044C. */\n.page--wide {\n  max-width: none;\n}\n\nmain > h1,\n.page > h1 {\n  margin: 0;\n  font-size: 21px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\nmain > h2,\n.page > h2 {\n  margin: 8px 0 0;\n  font-size: 15px;\n  font-weight: 600;\n}\n\n/* \u041C\u0435\u0440\u0430 \u0441\u0442\u0440\u043E\u043A\u0438: \u043D\u0430 \u0448\u0438\u0440\u043E\u043A\u043E\u043C \u043C\u043E\u043D\u0438\u0442\u043E\u0440\u0435 \u0441\u0442\u0440\u043E\u043A\u0430 \u0432 200 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432 \u0442\u0435\u0440\u044F\u0435\u0442\u0441\u044F \u043F\u0440\u0438 \u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0435\n   \u043A \u043D\u0430\u0447\u0430\u043B\u0443. \u041E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0435 \u0431\u0435\u0440\u0443\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0430\u0431\u0437\u0430\u0446\u044B \u0431\u0435\u0437 \u043A\u043B\u0430\u0441\u0441\u0430 \u2014 \u043A\u043B\u0430\u0441\u0441\u043E\u043C \u0440\u0430\u0437\u043C\u0435\u0447\u0430\u044E\u0442 \u0438\n   \u0441\u0442\u0440\u043E\u043A\u0443 \u043A\u043D\u043E\u043F\u043E\u043A, \u0438 \u0441\u0442\u0440\u043E\u043A\u0443 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F, \u0430 \u0438\u043C \u0448\u0438\u0440\u0438\u043D\u0430 \u043D\u0443\u0436\u043D\u0430 \u0441\u0432\u043E\u044F. */\nmain > p:not([class]),\n.page > p:not([class]),\n.hint {\n  max-width: 70ch;\n}\n\n/* \u041F\u043E\u044F\u0441\u043D\u0435\u043D\u0438\u0435 \u043A \u044D\u043A\u0440\u0430\u043D\u0443: \u0442\u043E\u043D \u043D\u0438\u0436\u0435 \u0434\u0430\u043D\u043D\u044B\u0445, \u0438\u043D\u0430\u0447\u0435 \u0441\u043F\u043E\u0440\u0438\u0442 \u0441 \u043D\u0438\u043C\u0438 \u0437\u0430 \u0432\u043D\u0438\u043C\u0430\u043D\u0438\u0435. */\n.hint {\n  color: var(--text-soft);\n  margin: 0;\n}\n\n/* \u2500\u2500 \u0421\u0441\u044B\u043B\u043A\u0438 \u0438 \u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044F \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\na {\n  color: var(--accent);\n  text-decoration-color: var(--accent-border);\n  text-underline-offset: 3px;\n}\n\na:hover {\n  color: var(--accent-hover);\n}\n\n.nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin: 0;\n}\n\n.nav a {\n  padding: 5px 11px;\n  border-radius: 999px;\n  color: var(--text-soft);\n  text-decoration: none;\n  border: 1px solid transparent;\n}\n\n.nav a:hover,\n.nav a[aria-current="page"] {\n  color: var(--text);\n  background: var(--hover);\n  border-color: var(--border);\n}\n\n.nav a[aria-current="page"] {\n  font-weight: 600;\n}\n\n/* \u2500\u2500 \u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n.card {\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n  box-shadow: var(--shadow);\n}\n\n.card--pad {\n  padding: 16px;\n}\n\n/* \u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u043F\u043E\u0434 \u0442\u0430\u0431\u043B\u0438\u0446\u0443 \xAB\u043F\u043E\u0434\u043F\u0438\u0441\u044C \u2014 \u0447\u0438\u0441\u043B\u043E\xBB: \u0432\u043E \u0432\u0441\u044E \u0448\u0438\u0440\u0438\u043D\u0443 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u043E\u043D\u0430 \u0432\u044B\u0433\u043B\u044F\u0434\u0438\u0442\n   \u043F\u0443\u0441\u0442\u043E\u0439, \u043F\u043E\u0442\u043E\u043C\u0443 \u0447\u0442\u043E \u0434\u0430\u043D\u043D\u044B\u0445 \u0432 \u043D\u0435\u0439 \u0434\u0432\u0430 \u0441\u0442\u043E\u043B\u0431\u0446\u0430. */\n.card--narrow {\n  max-width: 560px;\n}\n\n/* \u2500\u2500 \u041A\u043D\u043E\u043F\u043A\u0438 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n/* \u0422\u0440\u0438 \u0440\u043E\u043B\u0438: \u043E\u0431\u044B\u0447\u043D\u043E\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 (\u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E), \u0433\u043B\u0430\u0432\u043D\u043E\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u044D\u043A\u0440\u0430\u043D\u0430\n   (.btn-primary) \u0438 \u0440\u0430\u0437\u0440\u0443\u0448\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0435 (.btn-danger). \u0427\u0435\u0442\u0432\u0451\u0440\u0442\u043E\u0439 \u0440\u043E\u043B\u0438 \u043D\u0435\u0442 \u043D\u0430\u043C\u0435\u0440\u0435\u043D\u043D\u043E \u2014\n   \u044D\u043A\u0440\u0430\u043D, \u0433\u0434\u0435 \u0432\u044B\u0434\u0435\u043B\u0435\u043D\u044B \u0432\u0441\u0435 \u043A\u043D\u043E\u043F\u043A\u0438, \u043D\u0435 \u0432\u044B\u0434\u0435\u043B\u044F\u0435\u0442 \u043D\u0438 \u043E\u0434\u043D\u043E\u0439. */\nbutton {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font: inherit;\n  font-weight: 500;\n  padding: 8px 16px;\n  border-radius: var(--radius-sm);\n  border: 1px solid var(--border-strong);\n  background: var(--surface);\n  color: var(--text);\n  cursor: pointer;\n  transition: background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;\n}\n\nbutton:hover:not(:disabled) {\n  background: var(--hover);\n}\n\n/* \u0424\u043E\u043A\u0443\u0441 \u0432\u0438\u0434\u0435\u043D \u0442\u043E\u043B\u044C\u043A\u043E \u0441 \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u044B: \u043A\u043E\u043B\u044C\u0446\u043E \u043F\u043E\u0441\u043B\u0435 \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u043A\u043B\u0438\u043A\u0430 \u043C\u044B\u0448\u044C\u044E \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F\n   \u043A\u0430\u043A \xAB\u044D\u043B\u0435\u043C\u0435\u043D\u0442 \u043E\u0441\u0442\u0430\u043B\u0441\u044F \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u043C\xBB \u0438 \u0441\u0431\u0438\u0432\u0430\u0435\u0442 \u043F\u0440\u0438 \u0431\u044B\u0441\u0442\u0440\u043E\u0439 \u0440\u0430\u0431\u043E\u0442\u0435. */\nbutton:focus-visible,\na:focus-visible,\ninput:focus-visible,\nselect:focus-visible,\ntextarea:focus-visible,\n[tabindex]:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 2px;\n}\n\nbutton:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n\n.btn-primary {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: var(--accent-contrast);\n}\n\n.btn-primary:hover:not(:disabled) {\n  background: var(--accent-hover);\n  border-color: var(--accent-hover);\n}\n\n.btn-danger {\n  color: var(--danger);\n  border-color: var(--danger-border);\n  background: transparent;\n}\n\n.btn-danger:hover:not(:disabled) {\n  background: var(--danger-soft);\n}\n\n/* \u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0432\u043D\u0443\u0442\u0440\u0438 \u0441\u0442\u0440\u043E\u043A\u0438 \u0442\u0430\u0431\u043B\u0438\u0446\u044B: \u043C\u0435\u043D\u044C\u0448\u0435 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0439 \u043A\u043D\u043E\u043F\u043A\u0438, \u0447\u0442\u043E\u0431\u044B \u043D\u0435 \u0441\u043F\u043E\u0440\u0438\u0442\u044C \u0441\n   \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043C \u0432\u0441\u0435\u0433\u043E \u044D\u043A\u0440\u0430\u043D\u0430. */\n.btn-row {\n  margin-left: 10px;\n  padding: 3px 10px;\n  font-size: 12.5px;\n  border-radius: 999px;\n}\n\n.actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  margin: 0;\n}\n\n/* \u0412\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u0430\u044F \u0441\u0442\u043E\u043F\u043A\u0430 \u0441 \u043E\u0434\u0438\u043D\u0430\u043A\u043E\u0432\u044B\u043C \u043F\u0440\u043E\u0441\u0432\u0435\u0442\u043E\u043C: \u0431\u0435\u0437 \u043D\u0435\u0451 \u0441\u043E\u0441\u0435\u0434\u043D\u0438\u0435 \u0431\u043B\u043E\u043A\u0438 \u0432\u043D\u0443\u0442\u0440\u0438\n   \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0441\u043B\u0438\u043F\u0430\u044E\u0442\u0441\u044F, \u0430 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0435 margin \u0443 \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0438\u0437 \u043D\u0438\u0445 \u0440\u0430\u0437\u044A\u0435\u0437\u0436\u0430\u044E\u0442\u0441\u044F \u043F\u043E\n   \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043C. */\n.stack {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n/* \u041F\u0430\u043D\u0435\u043B\u044C \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439: \u043A\u043D\u043E\u043F\u043A\u0438 \u0438 \u0441\u0442\u0440\u043E\u043A\u0430 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F \u043E\u0434\u043D\u043E\u0439 \u0441\u0442\u0440\u043E\u043A\u043E\u0439. \u0421\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u0441\u0442\u043E\u0438\u0442\n   \u0441\u043F\u0440\u0430\u0432\u0430 \u043E\u0442 \u043A\u043D\u043E\u043F\u043E\u043A, \u0430 \u043D\u0435 \u043F\u043E\u0434 \u043D\u0438\u043C\u0438: \u043F\u043E\u0434 \u043A\u043D\u043E\u043F\u043A\u043E\u0439 \u043E\u043D\u043E \u043E\u0442\u043E\u0434\u0432\u0438\u0433\u0430\u0435\u0442 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435 \u0432\u043D\u0438\u0437\n   \u0440\u043E\u0432\u043D\u043E \u0432 \u0442\u043E\u0442 \u043C\u043E\u043C\u0435\u043D\u0442, \u043A\u043E\u0433\u0434\u0430 \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0446\u0435\u043B\u0438\u0442\u0441\u044F \u0432 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0443\u044E \u0441\u0442\u0440\u043E\u043A\u0443 \u0441\u043F\u0438\u0441\u043A\u0430. \u041D\u0430\n   \u0443\u0437\u043A\u043E\u043C \u044D\u043A\u0440\u0430\u043D\u0435 \u0441\u0442\u0440\u043E\u043A\u0430 \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442\u0441\u044F, \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u0443\u0445\u043E\u0434\u0438\u0442 \u043F\u043E\u0434 \u043A\u043D\u043E\u043F\u043A\u0438. */\n.toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 10px 14px;\n}\n\n.toolbar .actions {\n  flex: 0 0 auto;\n}\n\n/* \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0448\u0438\u0440\u0438\u043D\u044B \u043E\u0442\u0434\u0430\u0451\u0442\u0441\u044F \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044E; 320px \u2014 \u043F\u043E\u0440\u043E\u0433, \u043D\u0438\u0436\u0435 \u043A\u043E\u0442\u043E\u0440\u043E\u0433\u043E \u043E\u043D\u043E \u0443\u0436\u0435 \u043D\u0435\n   \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u0432 \u0441\u0442\u0440\u043E\u043A\u0443 \u0438 \u0443\u0435\u0437\u0436\u0430\u0435\u0442 \u043D\u0430 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0443\u044E. */\n.toolbar .status {\n  flex: 1 1 320px;\n  min-width: 0;\n}\n\n/* \u2500\u2500 \u0421\u0442\u0440\u043E\u043A\u0430 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n/* \u0412\u044B\u0441\u043E\u0442\u0430 \u0434\u0435\u0440\u0436\u0438\u0442\u0441\u044F \u0432\u0441\u0435\u0433\u0434\u0430: \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u0435 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0434\u0451\u0440\u0433\u0430\u043B\u043E \u0431\u044B \u043A\u043D\u043E\u043F\u043A\u0438 \u0438 \u0442\u0430\u0431\u043B\u0438\u0446\u0443 \u0432\u043D\u0438\u0437\n   \u0440\u043E\u0432\u043D\u043E \u0432 \u0442\u043E\u0442 \u043C\u043E\u043C\u0435\u043D\u0442, \u043A\u043E\u0433\u0434\u0430 \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0446\u0435\u043B\u0438\u0442\u0441\u044F \u0432 \u043A\u043D\u043E\u043F\u043A\u0443. */\n.status {\n  min-height: 34px;\n  margin: 0;\n  display: flex;\n  align-items: center;\n  color: var(--text-soft);\n}\n\n.status--ok,\n.status--warn,\n.status--error {\n  padding: 6px 12px;\n  border-radius: var(--radius-sm);\n  border-left: 3px solid transparent;\n}\n\n/* \u0418\u0442\u043E\u0433 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u0438 \u043E\u0442\u043A\u0430\u0437 \u0440\u0430\u0437\u043B\u0438\u0447\u0430\u044E\u0442\u0441\u044F \u0446\u0432\u0435\u0442\u043E\u043C: \xAB\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432: 12\xBB \u0442\u0435\u043C \u0436\u0435\n   \u043A\u0440\u0430\u0441\u043D\u044B\u043C, \u0447\u0442\u043E \u0438 \xAB\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D\xBB, \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u043A\u0430\u043A \u043E\u0448\u0438\u0431\u043A\u0430. */\n.status--ok {\n  color: var(--success);\n  background: var(--success-soft);\n  border-left-color: var(--success);\n}\n\n/* \u0427\u0430\u0441\u0442\u0438\u0447\u043D\u044B\u0439 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u2014 \u043D\u0435 \u043E\u0442\u043A\u0430\u0437 \u0438 \u043D\u0435 \u0443\u0441\u043F\u0435\u0445. */\n.status--warn {\n  color: var(--accent);\n  background: var(--accent-soft);\n  border-left-color: var(--accent);\n}\n\n.status--error {\n  color: var(--danger);\n  background: var(--danger-soft);\n  border-left-color: var(--danger);\n}\n\n/* \u2500\u2500 \u0422\u0430\u0431\u043B\u0438\u0446\u044B \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n.table-wrap {\n  overflow: auto;\n  border-radius: var(--radius);\n}\n\ntable {\n  border-collapse: separate;\n  border-spacing: 0;\n  width: 100%;\n  /* \u0421\u0443\u043C\u043C\u044B \u0438 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u0430 \u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u043F\u043E \u0440\u0430\u0437\u0440\u044F\u0434\u0443: \u043F\u0440\u043E\u043F\u043E\u0440\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0435 \u0446\u0438\u0444\u0440\u044B \u0432\n     \u0441\u0442\u043E\u043B\u0431\u0446\u0435 \u0447\u0438\u0441\u0435\u043B \u0447\u0438\u0442\u0430\u044E\u0442\u0441\u044F \u043A\u0430\u043A \u0447\u0438\u0441\u043B\u0430 \u0440\u0430\u0437\u043D\u043E\u0439 \u0434\u043B\u0438\u043D\u044B. */\n  font-variant-numeric: tabular-nums;\n}\n\nth {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n  text-align: left;\n  font-size: 12px;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n  text-transform: uppercase;\n  color: var(--text-muted);\n  background: var(--surface-sunken);\n  padding: 10px 14px;\n  border-bottom: 1px solid var(--border);\n  white-space: nowrap;\n}\n\ntd {\n  padding: 11px 14px;\n  border-bottom: 1px solid var(--border);\n  vertical-align: top;\n}\n\ntbody tr:last-child td {\n  border-bottom: 0;\n}\n\ntbody tr:hover td {\n  background: var(--hover);\n}\n\n/* \u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u043A\u043E\u043B\u043E\u043D\u043A\u0430: \u043F\u0440\u0430\u0432\u043E\u0435 \u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u0435 \u0438 \u0437\u0430\u043F\u0440\u0435\u0442 \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0430. \xAB49656.24\xBB,\n   \u0440\u0430\u0437\u043E\u0440\u0432\u0430\u043D\u043D\u043E\u0435 \u043D\u0430 \u0434\u0432\u0435 \u0441\u0442\u0440\u043E\u043A\u0438, \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u043A\u0430\u043A \u0434\u0432\u0430 \u0440\u0430\u0437\u043D\u044B\u0445 \u0447\u0438\u0441\u043B\u0430. */\ntd.num,\nth.num {\n  text-align: right;\n}\n\ntd.num {\n  white-space: nowrap;\n}\n\n/* \u0422\u0430\u0431\u043B\u0438\u0446\u0430 \xAB\u043F\u043E\u0434\u043F\u0438\u0441\u044C \u2014 \u0447\u0438\u0441\u043B\u043E\xBB: \u0432\u043E \u0432\u0441\u044E \u0448\u0438\u0440\u0438\u043D\u0443 \u044D\u043A\u0440\u0430\u043D\u0430 \u0447\u0438\u0441\u043B\u043E \u0443\u0435\u0437\u0436\u0430\u0435\u0442 \u043E\u0442 \u0441\u0432\u043E\u0435\u0439\n   \u043F\u043E\u0434\u043F\u0438\u0441\u0438 \u043D\u0430 \u043F\u043E\u043B\u043C\u0435\u0442\u0440\u0430 \u043C\u043E\u043D\u0438\u0442\u043E\u0440\u0430, \u0438 \u0441\u0442\u0440\u043E\u043A\u0443 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u0441\u044F \u0447\u0438\u0442\u0430\u0442\u044C \u043B\u0438\u043D\u0435\u0439\u043A\u043E\u0439. */\n.pairs {\n  max-width: 520px;\n}\n\n.pairs td:last-child,\n.pairs th:last-child {\n  text-align: right;\n}\n\n/* \u041F\u0443\u0441\u0442\u043E\u0439 \u0441\u043F\u0438\u0441\u043E\u043A \u2014 \u044D\u0442\u043E \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435, \u0430 \u043D\u0435 \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0438\u0435 \u043E\u0442\u0432\u0435\u0442\u0430: \u0442\u0430\u0431\u043B\u0438\u0446\u0430 \u0441 \u043E\u0434\u043D\u0438\u043C\u0438\n   \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u043C\u0438 \u0432\u044B\u0433\u043B\u044F\u0434\u0438\u0442 \u043A\u0430\u043A \u043D\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0432\u0448\u0438\u0439\u0441\u044F \u044D\u043A\u0440\u0430\u043D. */\n.empty {\n  color: var(--text-muted);\n  text-align: center;\n  padding: 28px 14px;\n}\n\n/* \u2500\u2500 \u0411\u0435\u0439\u0434\u0436\u0438 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n/* \u0421\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043F\u0438\u043B\u044E\u043B\u0435\u0439: \u0432 \u043A\u043E\u043B\u043E\u043D\u043A\u0435 \u0438\u0437 \u043E\u0434\u0438\u043D\u0430\u043A\u043E\u0432\u044B\u0445 \u0441\u043B\u043E\u0432 \u0433\u043B\u0430\u0437 \u0438\u0449\u0435\u0442 \u043D\u0443\u0436\u043D\u0443\u044E \u0441\u0442\u0440\u043E\u043A\u0443\n   \u0434\u043E\u043B\u044C\u0448\u0435, \u0447\u0435\u043C \u043F\u043E \u0446\u0432\u0435\u0442\u043E\u0432\u043E\u043C\u0443 \u043F\u044F\u0442\u043D\u0443. \u0412\u0430\u0440\u0438\u0430\u043D\u0442\u044B \u043D\u0430\u0437\u0432\u0430\u043D\u044B \u043F\u043E \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044E, \u0430 \u043D\u0435 \u043F\u043E\n   \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044E \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u043E\u0439 \u043E\u0431\u043B\u0430\u0441\u0442\u0438: \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0441\u043E\u043F\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0441\u0432\u043E\u0438 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F\n   \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043C, \u0438 \u043F\u0430\u043B\u0438\u0442\u0440\u0430 \u043D\u0435 \u0440\u0430\u0441\u0442\u0451\u0442 \u0432\u043C\u0435\u0441\u0442\u0435 \u0441 \u0438\u0445 \u0447\u0438\u0441\u043B\u043E\u043C. */\n.badge {\n  display: inline-block;\n  padding: 3px 10px;\n  border-radius: 999px;\n  font-size: 12.5px;\n  font-weight: 500;\n  white-space: nowrap;\n  color: var(--text-soft);\n  background: var(--hover);\n  border: 1px solid var(--border);\n}\n\n.badge--accent {\n  color: var(--accent);\n  background: var(--accent-soft);\n  border-color: var(--accent-border);\n}\n\n.badge--success {\n  color: var(--success);\n  background: var(--success-soft);\n  border-color: transparent;\n}\n\n.badge--danger {\n  color: var(--danger);\n  background: var(--danger-soft);\n  border-color: var(--danger-border);\n}\n\n/* \u041F\u043E\u043C\u0435\u0442\u043A\u0430 \u0440\u044F\u0434\u043E\u043C \u0441 \u0431\u0435\u0439\u0434\u0436\u0435\u043C \u2014 \u043D\u0435 \u0447\u0430\u0441\u0442\u044C \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F: \u0441\u0432\u043E\u0438\u043C \u0446\u0432\u0435\u0442\u043E\u043C \u043E\u043D\u0430 \u0441\u043F\u043E\u0440\u0438\u043B\u0430 \u0431\u044B \u0441\n   \u043F\u0438\u043B\u044E\u043B\u0435\u0439, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u0438\u0434\u0451\u0442 \u0442\u043E\u043D\u043E\u043C \u043D\u0438\u0436\u0435 \u0438 \u0440\u044F\u0434\u043E\u043C. */\n.badge-note {\n  margin-left: 6px;\n  color: var(--text-muted);\n  font-size: 12.5px;\n}\n\n/* \u2500\u2500 \u041F\u043E\u043B\u044F \u0444\u043E\u0440\u043C\u044B \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n/* \u0420\u0430\u0437\u0434\u0435\u043B \u0433\u0440\u0443\u043F\u043F\u0438\u0440\u0443\u0435\u0442 \u043F\u043E\u043B\u044F \u043F\u043E \u0441\u043C\u044B\u0441\u043B\u0443: \u043F\u044F\u0442\u043D\u0430\u0434\u0446\u0430\u0442\u044C \u043F\u043E\u043B\u0435\u0439 \u043F\u043E\u0434\u0440\u044F\u0434 \u0431\u0435\u0437 \u0434\u0435\u043B\u0435\u043D\u0438\u044F\n   \u0447\u0438\u0442\u0430\u044E\u0442\u0441\u044F \u043A\u0430\u043A \u0430\u043D\u043A\u0435\u0442\u0430, \u0432 \u043A\u043E\u0442\u043E\u0440\u043E\u0439 \u043A\u0430\u0436\u0434\u044B\u0439 \u0440\u0430\u0437 \u0438\u0449\u0435\u0448\u044C \u043D\u0443\u0436\u043D\u0443\u044E \u0441\u0442\u0440\u043E\u043A\u0443 \u0437\u0430\u043D\u043E\u0432\u043E. */\n.section__title {\n  margin: 0 0 8px;\n  font-size: 12px;\n  font-weight: 600;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  color: var(--text-muted);\n}\n\n.fields-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 10px 12px;\n}\n\n.field {\n  display: block;\n  margin: 0;\n  min-width: 0;\n}\n\n/* \u041F\u043E\u043B\u0435 \u0432\u043E \u0432\u0441\u044E \u0448\u0438\u0440\u0438\u043D\u0443 \u0441\u0435\u0442\u043A\u0438: \u0430\u0434\u0440\u0435\u0441 \u0438\u043B\u0438 \u043D\u0430\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u043D\u0438\u0435 \u0432 \u0434\u0432\u0435 \u043A\u043E\u043B\u043E\u043D\u043A\u0438 \u043D\u0435 \u043F\u043E\u043C\u0435\u0449\u0430\u0435\u0442\u0441\u044F\n   \u0438 \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442\u0441\u044F \u0442\u0430\u043C, \u0433\u0434\u0435 \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442\u044C \u043D\u0435\u0447\u0435\u0433\u043E. */\n.field--wide {\n  grid-column: 1 / -1;\n}\n\n.field__label {\n  display: block;\n  margin-bottom: 4px;\n  font-size: 12.5px;\n  color: var(--text-soft);\n}\n\ninput,\nselect,\ntextarea {\n  display: block;\n  width: 100%;\n  padding: 8px 10px;\n  font: inherit;\n  color: var(--text);\n  background: var(--surface);\n  border: 1px solid var(--border-strong);\n  border-radius: var(--radius-sm);\n  font-variant-numeric: tabular-nums;\n}\n\ninput:focus,\nselect:focus,\ntextarea:focus {\n  border-color: var(--accent);\n}\n\n/* \u041E\u0434\u0438\u043D\u043E\u0447\u043D\u043E\u0435 \u043F\u043E\u043B\u0435 \u043D\u0435 \u0440\u0430\u0441\u0442\u044F\u0433\u0438\u0432\u0430\u0435\u0442\u0441\u044F \u0432\u043E \u0432\u0441\u044E \u0448\u0438\u0440\u0438\u043D\u0443 \u044D\u043A\u0440\u0430\u043D\u0430: \u0441\u0442\u0440\u043E\u043A\u0430 \u0432\u0432\u043E\u0434\u0430 \u0432 \u0442\u044B\u0441\u044F\u0447\u0443\n   \u043F\u0438\u043A\u0441\u0435\u043B\u0435\u0439 \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u043A\u0430\u043A \u043F\u0440\u043E\u043C\u0430\u0445 \u0440\u0430\u0441\u043A\u043B\u0430\u0434\u043A\u0438, \u0430 \u043D\u0435 \u043A\u0430\u043A \u043F\u0440\u0438\u0433\u043B\u0430\u0448\u0435\u043D\u0438\u0435 \u043F\u0438\u0441\u0430\u0442\u044C \u0434\u043B\u0438\u043D\u043D\u043E.\n   \u0412 \u0441\u0435\u0442\u043A\u0435 \u0448\u0438\u0440\u0438\u043D\u0443 \u0437\u0430\u0434\u0430\u0451\u0442 \u043A\u043E\u043B\u043E\u043D\u043A\u0430, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u0442\u0430\u043C \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0435 \u0441\u043D\u0438\u043C\u0430\u0435\u0442\u0441\u044F. */\ninput,\nselect,\ntextarea {\n  max-width: 32rem;\n}\n\n.field input,\n.field select,\n.field textarea {\n  max-width: none;\n}\n\nfieldset {\n  border: 0;\n  padding: 0;\n  margin: 0;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n\n/* \u041D\u0435\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u043D\u043E\u0435 \u043F\u043E\u043B\u0435 \u0432\u0438\u0434\u043D\u043E \u0434\u043E \u0432\u0441\u044F\u043A\u043E\u0439 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438: \u0438\u0441\u043A\u0430\u0442\u044C \u0435\u0433\u043E \u043F\u0435\u0440\u0435\u0447\u0438\u0442\u044B\u0432\u0430\u043D\u0438\u0435\u043C \u0444\u043E\u0440\u043C\u044B\n   \u2014 \u0441\u0430\u043C\u0430\u044F \u0434\u043E\u043B\u0433\u0430\u044F \u0447\u0430\u0441\u0442\u044C \u0440\u0430\u0431\u043E\u0442\u044B. \u041F\u043E\u0434\u0441\u0432\u0435\u0442\u043A\u0430 \u0441\u043D\u0438\u043C\u0430\u0435\u0442\u0441\u044F \u0441\u0430\u043C\u0430, \u043A\u0430\u043A \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u043F\u043E\u043B\u0435\n   \u043F\u043E\u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435. */\n.is-empty {\n  background: var(--accent-soft);\n  border-color: var(--accent-border);\n}\n\n/* \u041E\u0442\u043A\u0430\u0437 \u043F\u0440\u0438\u0451\u043C\u043D\u0438\u043A\u0430 \u043F\u043E\u0432\u0435\u0440\u0445 \u043F\u043E\u0434\u0441\u0432\u0435\u0442\u043A\u0438: \u043A\u0440\u0430\u0441\u043D\u044B\u0439 \u0433\u043E\u0432\u043E\u0440\u0438\u0442 \xAB\u044D\u0442\u043E \u0443\u0436\u0435 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u043B\u0438 \u0438 \u043D\u0435\n   \u043F\u0440\u0438\u043D\u044F\u043B\u0438\xBB, \u0440\u044B\u0436\u0438\u0439 \u2014 \xAB\u0437\u0434\u0435\u0441\u044C \u043F\u0443\u0441\u0442\u043E\xBB. */\n.invalid {\n  border-color: var(--danger);\n  background: var(--danger-soft);\n}\n\n/* \u2500\u2500 \u041A\u0440\u0443\u0442\u0438\u043B\u043A\u0430 \u0434\u043B\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0433\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n/* \u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u043A\u043B\u0430\u0441\u0441\u043E\u043C is-busy \u043D\u0430 \u0441\u0430\u043C\u043E\u043C \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0438: \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u0430\u044F \u0441\u0442\u0440\u043E\u043A\u0430 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F\n   \u0443\u0432\u043E\u0434\u0438\u0442 \u0432\u0437\u0433\u043B\u044F\u0434 \u0441 \u0442\u043E\u0433\u043E \u043C\u0435\u0441\u0442\u0430, \u043A\u0443\u0434\u0430 \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0442\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u043E \u043D\u0430\u0436\u0430\u043B. \u041A\u043D\u043E\u043F\u043A\u0430 \u043D\u0430 \u044D\u0442\u043E\n   \u0432\u0440\u0435\u043C\u044F \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u0430, \u043D\u043E \u043F\u0440\u0438\u0433\u043B\u0443\u0448\u0435\u043D\u0430 \u043C\u0435\u043D\u044C\u0448\u0435 \u043E\u0431\u044B\u0447\u043D\u043E\u0433\u043E disabled \u2014 \u0438\u043D\u0430\u0447\u0435 \u0430\u043D\u0438\u043C\u0430\u0446\u0438\u044F\n   \u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044F \u043A\u0430\u043A \u043F\u043E\u0434\u0432\u0438\u0441\u0448\u0430\u044F. */\n.spinner {\n  display: none;\n  width: 14px;\n  height: 14px;\n  border: 2px solid currentColor;\n  border-right-color: transparent;\n  border-radius: 50%;\n  opacity: 0.75;\n  animation: spin 0.7s linear infinite;\n}\n\n.is-busy .spinner {\n  display: inline-block;\n}\n\nbutton.is-busy:disabled {\n  opacity: 0.8;\n  cursor: progress;\n}\n\n@keyframes spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n/* \u0423\u0432\u0430\u0436\u0435\u043D\u0438\u0435 \u043A \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0435 \xAB\u043C\u0435\u043D\u044C\u0448\u0435 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F\xBB: \u0432\u0440\u0430\u0449\u0435\u043D\u0438\u0435 \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u043F\u0440\u0438\u0437\u043D\u0430\u043A\u043E\u043C \u0440\u0430\u0431\u043E\u0442\u044B,\n   \u043D\u043E \u043F\u0435\u0440\u0435\u0441\u0442\u0430\u0451\u0442 \u043C\u0435\u043B\u044C\u0442\u0435\u0448\u0438\u0442\u044C. */\n@media (prefers-reduced-motion: reduce) {\n  .spinner {\n    animation-duration: 2.4s;\n  }\n}\n\n/* \u2500\u2500 \u0420\u0430\u0441\u043A\u043B\u0430\u0434\u043A\u0438 \u043C\u0430\u043A\u0435\u0442\u043E\u0432 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n/* \u041C\u0435\u043D\u044E \u0441\u043B\u0435\u0432\u0430 (navPosition: "side"): \u0448\u0430\u043F\u043A\u0430 \u0432\u043E \u0432\u0441\u044E \u0448\u0438\u0440\u0438\u043D\u0443, \u043F\u043E\u0434 \u043D\u0435\u0439 \u043C\u0435\u043D\u044E \u0438\n   \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0435. \u0420\u0430\u0437\u0434\u0435\u043B\u043E\u0432 \u0431\u043E\u043B\u044C\u0448\u0435, \u0447\u0435\u043C \u043F\u043E\u043C\u0435\u0449\u0430\u0435\u0442\u0441\u044F \u0432 \u0441\u0442\u0440\u043E\u043A\u0443 \u0448\u0430\u043F\u043A\u0438. */\n.app-shell--side {\n  display: grid;\n  grid-template-columns: 220px minmax(0, 1fr);\n  grid-template-rows: auto 1fr;\n  min-height: 100vh;\n}\n\n.app-shell--side > .app-bar {\n  grid-column: 1 / -1;\n}\n\n.app-shell--side > main {\n  width: 100%;\n}\n\n.side-nav {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  padding: 16px 10px;\n  background: var(--panel);\n  border-right: 1px solid var(--border);\n}\n\n.side-nav a {\n  display: block;\n  padding: 7px 12px;\n  border-radius: var(--radius-sm);\n  color: var(--text-soft);\n  text-decoration: none;\n}\n\n.side-nav a:hover {\n  color: var(--text);\n  background: var(--hover);\n}\n\n.side-nav a[aria-current="page"] {\n  color: var(--text);\n  background: var(--hover);\n  font-weight: 600;\n}\n\n/* \u041F\u043B\u0438\u0442\u043A\u0438 \u0446\u0438\u0444\u0440 \u0434\u0430\u0448\u0431\u043E\u0440\u0434\u0430: \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0432\u043B\u0435\u0437\u0435\u0442 \u0432 \u0441\u0442\u0440\u043E\u043A\u0443, \u043D\u0435 \u0443\u0436\u0435 160px. */\n.kpis {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));\n  gap: 12px;\n}\n\n.kpi {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 14px 16px;\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n}\n\n.kpi__label {\n  font-size: 12.5px;\n  color: var(--text-soft);\n}\n\n.kpi__value {\n  font-size: 22px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: -0.01em;\n}\n\n/* \xAB\u0421\u043F\u0438\u0441\u043E\u043A + \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\xBB: \u0441\u043F\u0438\u0441\u043E\u043A \u0443\u0436\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438, \u043D\u0430 \u0443\u0437\u043A\u043E\u043C \u2014 \u043E\u0434\u043D\u0430 \u043A\u043E\u043B\u043E\u043D\u043A\u0430. */\n.split {\n  display: grid;\n  grid-template-columns: minmax(220px, 1fr) 2fr;\n  gap: 16px;\n  align-items: start;\n}\n\n/* \u0412\u044B\u0431\u0438\u0440\u0430\u0435\u043C\u044B\u0439 \u0441\u043F\u0438\u0441\u043E\u043A: \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u0430\u044F \u0441\u0442\u0440\u043E\u043A\u0430 \u043F\u043E\u043C\u0435\u0447\u0430\u0435\u0442\u0441\u044F aria-current="true". */\n.list-select {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  margin: 0;\n  padding: 6px;\n  list-style: none;\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n}\n\n.list-select__item {\n  display: block;\n  padding: 8px 10px;\n  border-radius: var(--radius-sm);\n  color: var(--text);\n  text-decoration: none;\n}\n\n.list-select__item:hover {\n  background: var(--hover);\n}\n\n.list-select__item[aria-current="true"] {\n  background: var(--accent-soft);\n  box-shadow: inset 3px 0 0 var(--accent);\n  font-weight: 600;\n}\n\n/* \u0428\u0430\u0433\u0438 \u043C\u0430\u0441\u0442\u0435\u0440\u0430: \u043F\u0440\u043E\u0439\u0434\u0435\u043D\u043D\u044B\u0435, \u0442\u0435\u043A\u0443\u0449\u0438\u0439 \u0438 \u043E\u0441\u0442\u0430\u0432\u0448\u0438\u0435\u0441\u044F \u0440\u0430\u0437\u043B\u0438\u0447\u0430\u044E\u0442\u0441\u044F \u043A\u0440\u0443\u0436\u043A\u043E\u043C. */\n.steps {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px 20px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n  counter-reset: step;\n}\n\n.step {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--text-muted);\n  counter-increment: step;\n}\n\n.step::before {\n  content: counter(step);\n  display: inline-grid;\n  place-items: center;\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  font-size: 12px;\n  font-weight: 600;\n  border: 1px solid var(--border-strong);\n  background: var(--surface);\n}\n\n.step--done {\n  color: var(--text-soft);\n}\n\n.step--done::before {\n  content: "\u2713";\n  color: var(--accent);\n  border-color: var(--accent-border);\n  background: var(--accent-soft);\n}\n\n.step--current {\n  color: var(--text);\n  font-weight: 600;\n}\n\n.step--current::before {\n  color: var(--accent-contrast);\n  background: var(--accent);\n  border-color: var(--accent);\n}\n\n@media (max-width: 720px) {\n  .app-shell--side {\n    grid-template-columns: minmax(0, 1fr);\n    grid-template-rows: auto auto 1fr;\n  }\n\n  /* \u041C\u0435\u043D\u044E \u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u044C\u043D\u043E\u0439 \u043F\u043E\u043B\u043E\u0441\u043E\u0439 \u043F\u043E\u0434 \u0448\u0430\u043F\u043A\u043E\u0439. */\n  .side-nav {\n    flex-direction: row;\n    overflow-x: auto;\n    padding: 8px 16px;\n    border-right: 0;\n    border-bottom: 1px solid var(--border);\n  }\n\n  .side-nav a {\n    white-space: nowrap;\n  }\n\n  .split {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n\n/* \u2500\u2500 \u0423\u0437\u043A\u043E\u0435 \u043E\u043A\u043D\u043E \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n\n@media (max-width: 700px) {\n  main,\n  .page {\n    padding: 16px;\n  }\n\n  .app-bar {\n    padding: 12px 16px;\n  }\n\n  .fields-grid {\n    grid-template-columns: 1fr;\n  }\n}\n';
+var appStylesheet = '/* \u041E\u0431\u0449\u0438\u0439 \u0432\u0438\u0437\u0443\u0430\u043B\u044C\u0...
 
 // ../../usr/local/lib/node_modules/@iskra/apps/dist/ui.js
 var APP_STYLESHEET_PATH = "iskra.css";
@@ -9813,10 +9813,10 @@ function appViewerName(request) {
 function initials(name) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => [...word][0].toUpperCase()).join("");
 }
-var BRAND_LOGO = '<svg class="app-bar__logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect class="app-bar__logo-bg" width="24" height="24" rx="6"/><path class="app-bar__logo-spark" d="M12 5l1.7 4.9 4.9 1.7-4.9 1.7L12 18.2l-1.7-4.9-4.9-1.7 4.9-1.7z"/></svg>';
+var BRAND_LOGO = '<svg class="app-bar__logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden=...
 var BRAND_TEXT = `${BRAND_LOGO}<b>Iskra</b> Apps`;
 var PAGE_STRINGS = {
-  ru: { home: "\u0412\u0441\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0432 \u0418\u0441\u043A\u0440\u0435", sections: "\u0420\u0430\u0437\u0434\u0435\u043B\u044B" },
+  ru: { home: "\u0412\u0441\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043...
   en: { home: "All apps in Iskra", sections: "Sections" }
 };
 function pageStrings(lang) {
@@ -9825,18 +9825,18 @@ function pageStrings(lang) {
 function appPage(options) {
   const style = options.style ?? "iskra";
   if (!isAppStyle(style)) {
-    throw new Error(`\u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043D\u044B\u0439 \u0441\u0442\u0438\u043B\u044C \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F ${JSON.stringify(style)}; \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B: ${APP_STYLES.join(", ")}`);
+    throw new Error(`\u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043D\u044B\u0439 \u0441\u0442...
   }
   const styleAttr = style === "iskra" ? "" : ` data-style="${style}"`;
   const lang = options.lang ?? "ru";
   const strings = pageStrings(lang);
-  const links = (options.nav ?? []).map((link) => `<a href="${escapeHTML(link.href)}"${link.current ? ' aria-current="page"' : ""}>${escapeHTML(link.label)}</a>`).join("");
+  const links = (options.nav ?? []).map((link) => `<a href="${escapeHTML(link.href)}"${link.current ...
   const side = options.navPosition === "side" && links !== "";
   const title = escapeHTML(options.title);
   const homeURL = options.request ? appHomeURL(options.request) : null;
   const viewer = options.request ? appViewerName(options.request) : null;
-  const brand = homeURL ? `<a class="app-bar__brand" href="${escapeHTML(homeURL)}" title="${escapeHTML(strings.home)}">${BRAND_TEXT}</a>` : `<span class="app-bar__brand">${BRAND_TEXT}</span>`;
-  const viewerBlock = viewer ? `<span class="app-bar__viewer" title="${escapeHTML(viewer)}"><span class="app-bar__avatar" aria-hidden="true">${escapeHTML(initials(viewer))}</span><span class="app-bar__viewer-name">${escapeHTML(viewer)}</span></span>` : "";
+  const brand = homeURL ? `<a class="app-bar__brand" href="${escapeHTML(homeURL)}" title="${escapeHT...
+  const viewerBlock = viewer ? `<span class="app-bar__viewer" title="${escapeHTML(viewer)}"><span cl...
   const topNav = links && !side ? `<nav class="nav">${links}</nav>` : "";
   const sideNav = side ? `<nav class="side-nav" aria-label="${escapeHTML(strings.sections)}">${links}</nav>
 ` : "";
@@ -9906,7 +9906,7 @@ var GET_MATCH_RESULT = /* @__PURE__ */ Symbol();
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/hono/dist/utils/buffer.js
 var bufferToFormData = (arrayBuffer, contentType2) => {
-  return new Response(arrayBuffer, { headers: { "Content-Type": contentType2.replace(/^[^;]+/, (mediaType) => mediaType.toLowerCase()) } }).formData();
+  return new Response(arrayBuffer, { headers: { "Content-Type": contentType2.replace(/^[^;]+/, (medi...
 };
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/hono/dist/utils/body.js
@@ -9914,7 +9914,7 @@ var MAX_NESTED_OBJECTS = 1e4;
 var isRawRequest = (request) => "headers" in request;
 var parseBody = async (request, options = /* @__PURE__ */ Object.create(null)) => {
   const { all = false, dot = false } = options;
-  const mediaType = (isRawRequest(request) ? request.headers : request.raw.headers).get("Content-Type")?.split(";")[0].trim().toLowerCase();
+  const mediaType = (isRawRequest(request) ? request.headers : request.raw.headers).get("Content-Typ...
   if (mediaType === "multipart/form-data" || mediaType === "application/x-www-form-urlencoded") return parseFormData(request, {
     all,
     dot
@@ -9922,7 +9922,7 @@ var parseBody = async (request, options = /* @__PURE__ */ Object.create(null)) =
   return {};
 };
 async function parseFormData(request, options) {
-  if (!isRawRequest(request) && request.bodyCache.formData) return convertFormDataToBodyData(await request.bodyCache.formData, options);
+  if (!isRawRequest(request) && request.bodyCache.formData) return convertFormDataToBodyData(await r...
   const headers = isRawRequest(request) ? request.headers : request.raw.headers;
   const arrayBuffer = await request.arrayBuffer();
   const formDataPromise = bufferToFormData(arrayBuffer, headers.get("Content-Type") || "");
@@ -9961,7 +9961,7 @@ var handleParsingNestedValues = (form, key, value, state2) => {
   keys.forEach((key2, index) => {
     if (index === keys.length - 1) nestedForm[key2] = value;
     else {
-      if (!nestedForm[key2] || typeof nestedForm[key2] !== "object" || Array.isArray(nestedForm[key2]) || nestedForm[key2] instanceof File) {
+      if (!nestedForm[key2] || typeof nestedForm[key2] !== "object" || Array.isArray(nestedForm[key2...
         if (state2.count++ >= MAX_NESTED_OBJECTS) throwNestingLimitExceeded();
         nestedForm[key2] = /* @__PURE__ */ Object.create(null);
       }
@@ -10055,13 +10055,13 @@ var getPath = (request) => {
     if (charCode === 37) {
       const queryIndex = url.indexOf("?", i);
       const hashIndex = url.indexOf("#", i);
-      const end = queryIndex === -1 ? hashIndex === -1 ? void 0 : hashIndex : hashIndex === -1 ? queryIndex : Math.min(queryIndex, hashIndex);
+      const end = queryIndex === -1 ? hashIndex === -1 ? void 0 : hashIndex : hashIndex === -1 ? que...
       const path = url.slice(start, end);
       const decoded = tryDecode(path, decodeURIWithPreservedPercent);
       if (/%(?![0-9A-Fa-f]{2})/.test(path)) {
         const rewritten = new URL("http://localhost");
         rewritten.pathname = decoded.replace(/[\\\t\n\r]/g, encodeURIComponent);
-        if (tryDecode(rewritten.pathname, decodeURIWithPreservedPercent) !== decoded) return tryDecode(path.replace(/%(?![0-9A-Fa-f]{2})/g, "%25"), decodeURIWithPreservedPercent);
+        if (tryDecode(rewritten.pathname, decodeURIWithPreservedPercent) !== decoded) return tryDeco...
       }
       return decoded;
     } else if (charCode === 63 || charCode === 35) break;
@@ -10074,7 +10074,7 @@ var getPathNoStrict = (request) => {
 };
 var mergePath = (base, sub, ...rest) => {
   if (rest.length) sub = mergePath(sub, ...rest);
-  return `${base?.[0] === "/" ? "" : "/"}${base}${sub === "/" ? "" : `${base?.at(-1) === "/" ? "" : "/"}${sub?.[0] === "/" ? sub.slice(1) : sub}`}`;
+  return `${base?.[0] === "/" ? "" : "/"}${base}${sub === "/" ? "" : `${base?.at(-1) === "/" ? "" : ...
 };
 var checkOptionalParameter = (path) => {
   if (path.charCodeAt(path.length - 1) !== 63 || !path.includes(":")) return null;
@@ -10450,7 +10450,7 @@ var resolveCallback = async (str, phase, preserveCallbacks, context, buffer) => 
     phase,
     buffer,
     context
-  }))).then((res) => Promise.all(res.filter(Boolean).map((str2) => resolveCallback(str2, phase, false, context, buffer))).then(() => buffer[0]));
+  }))).then((res) => Promise.all(res.filter(Boolean).map((str2) => resolveCallback(str2, phase, fals...
   if (preserveCallbacks) return raw(await resStr, callbacks);
   else return resStr;
 };
@@ -10774,7 +10774,7 @@ var Context = class {
   * ```
   */
   text = (text, arg, headers) => {
-    return !this.#preparedHeaders && !this.#status && !arg && !headers && !this.finalized ? new Response(text) : this.#newResponse(text, arg, setDefaultContentType(TEXT_PLAIN, headers));
+    return !this.#preparedHeaders && !this.#status && !arg && !headers && !this.finalized ? new Resp...
   };
   /**
   * `.json()` can render JSON as `Content-Type:application/json`.
@@ -10898,7 +10898,7 @@ var getPathPrefixLength = (c, pathPrefix, routePath2) => {
   const paramNames = /* @__PURE__ */ new Set();
   let length = 0;
   for (const part of splitRoutingPath(pathPrefix)) {
-    if (part[0] === ":" && part.endsWith("}?")) throw new Error(`mount(): Optional regular expression parameters are not supported in "${routePath2}".`);
+    if (part[0] === ":" && part.endsWith("}?")) throw new Error(`mount(): Optional regular expressio...
     const pattern = getPattern(part);
     if (pattern && pattern !== "*") {
       const name = pattern[1];
@@ -10906,7 +10906,7 @@ var getPathPrefixLength = (c, pathPrefix, routePath2) => {
       paramNames.add(name);
     }
     if (pattern && pattern !== "*" && pattern[2] !== true) {
-      const value = matchResult.length === 2 ? matchResult[1][matchResult[0][c.req.routeIndex][1][pattern[1]]] : matchResult[0][c.req.routeIndex][1][pattern[1]];
+      const value = matchResult.length === 2 ? matchResult[1][matchResult[0][c.req.routeIndex][1][pa...
       length += value.length + 1;
     } else if (pattern || part.endsWith("*")) {
       const end = path.indexOf("/", length + 1);
@@ -10919,12 +10919,12 @@ var createMountedRequest = (c, pathPrefix, routePath2) => {
   if (/[^/]\*$/.test(routePath2)) throw new Error(`mount(): Wildcard must follow "/" in "${routePath2}".`);
   const prefixLength = getPathPrefixLength(c, pathPrefix, routePath2);
   const path = c.req.path.slice(prefixLength) || "/";
-  if (prefixLength > c.req.path.length || path[0] !== "/" || /\/(?:\.|%2e){1,2}(?:\/|$)/i.test(path)) throw new HTTPException(400, { message: "Invalid mounted path" });
+  if (prefixLength > c.req.path.length || path[0] !== "/" || /\/(?:\.|%2e){1,2}(?:\/|$)/i.test(path)...
   const rawUrl = c.req.raw.url;
   if (/^[^/?#]*\/\/[^/?#\\]*[?#\\]/.test(rawUrl)) throw new HTTPException(400, { message: "Invalid mounted path" });
   const rawPathEnd = rawUrl.search(/[?#]/);
   const rawTrailingSlashes = countTrailingSlashes(rawPathEnd === -1 ? rawUrl : rawUrl.slice(0, rawPathEnd));
-  if (rawTrailingSlashes > 1 && countTrailingSlashes(c.req.path) === rawTrailingSlashes - 1) throw new HTTPException(400, { message: "Invalid mounted path" });
+  if (rawTrailingSlashes > 1 && countTrailingSlashes(c.req.path) === rawTrailingSlashes - 1) throw n...
   const url = new URL(rawUrl);
   url.pathname = path.replace(/[\\\t\n\r]/g, encodeURIComponent);
   if (path.includes("%")) {
@@ -11108,7 +11108,7 @@ var Hono = class Hono2 {
   * @param {Function} applicationHandler - other Request Handler
   * @param {MountOptions} [options] - options of `.mount()`
   * @returns {Hono} mounted Hono instance
-  * @throws {Error} If automatic request rewriting encounters duplicate path parameter names or an optional regular expression parameter.
+  * @throws {Error} If automatic request rewriting encounters duplicate path parameter names or an o...
   * @throws {HTTPException} With status 400 if automatic request rewriting cannot safely preserve the routed path.
   *
   * @example
@@ -11160,7 +11160,7 @@ var Hono = class Hono2 {
       return createMountedRequest(c, mountedRoutePath.replace(/\/?\*$/, ""), mountedRoutePath);
     };
     const handler = async (c, next) => {
-      const res = await applicationHandler(replaceRequest ? replaceRequest(c.req.raw) : defaultReplaceRequest(c), ...getOptions(c));
+      const res = await applicationHandler(replaceRequest ? replaceRequest(c.req.raw) : defaultRepla...
       if (res) return res;
       await next();
     };
@@ -11202,13 +11202,13 @@ var Hono = class Hono2 {
       } catch (err) {
         return this.#handleError(err, c);
       }
-      return res instanceof Promise ? res.then((resolved) => resolved || (c.finalized ? c.res : this.#notFoundHandler(c))).catch((err) => this.#handleError(err, c)) : res ?? this.#notFoundHandler(c);
+      return res instanceof Promise ? res.then((resolved) => resolved || (c.finalized ? c.res : this...
     }
     const composed = compose(matchResult[0], this.errorHandler, this.#notFoundHandler);
     return (async () => {
       try {
         const context = await composed(c);
-        if (!context.finalized) throw new Error("Context is not finalized. Did you forget to return a Response object or `await next()`?");
+        if (!context.finalized) throw new Error("Context is not finalized. Did you forget to return ...
         return context.res;
       } catch (err) {
         return this.#handleError(err, c);
@@ -11244,7 +11244,7 @@ var Hono = class Hono2 {
   request = (input, requestInit, Env, executionCtx) => {
     if (input instanceof Request) return this.fetch(requestInit ? new Request(input, requestInit) : input, Env, executionCtx);
     input = input.toString();
-    return this.fetch(new Request(/^https?:\/\//.test(input) ? input : `http://localhost${mergePath("/", input)}`, requestInit), Env, executionCtx);
+    return this.fetch(new Request(/^https?:\/\//.test(input) ? input : `http://localhost${mergePath(...
   };
   /**
   * `.fire()` automatically adds a global fetch event listener.
@@ -11340,7 +11340,7 @@ var Node = class Node2 {
         nextNode = node.#children[regexpStr];
         if (!nextNode) {
           if (regexpStr !== "[^]*" && regexpStr !== "(?:|/[^]*)") {
-            for (const k in node.#children) if ((regexpStr.length > 1 || k.length > 1) && k !== "[^]*" && k !== "(?:|/[^]*)") throw PATH_ERROR;
+            for (const k in node.#children) if ((regexpStr.length > 1 || k.length > 1) && k !== "[^]...
           }
           nextNode = node.#children[regexpStr] = new Node2();
         }
@@ -11365,7 +11365,7 @@ var Node = class Node2 {
     const strList = Object.keys(this.#children).sort(compareKey).map((k) => {
       const c = this.#children[k];
       const childStr = c.buildRegExpStr();
-      return childStr === "" ? "" : (typeof c.#varIndex === "number" ? `(${k})@${c.#varIndex}` : regExpMetaChars.has(k) ? `\\${k}` : k) + childStr;
+      return childStr === "" ? "" : (typeof c.#varIndex === "number" ? `(${k})@${c.#varIndex}` : reg...
     }).filter(Boolean);
     if (typeof this.#index === "number" && this.#index !== -1) strList.unshift(`#${this.#index}`);
     if (strList.length === 0) return "";
@@ -11427,16 +11427,16 @@ var Trie = class {
       [],
       []
     ];
-    let captureIndex = 0;
+    let captrueIndex = 0;
     const indexReplacementMap = [];
     const paramReplacementMap = [];
     regexp = regexp.replace(/#(\d+)|@(\d+)|\.\*\$/g, (_, handlerIndex, paramIndex) => {
       if (handlerIndex !== void 0) {
-        indexReplacementMap[++captureIndex] = Number(handlerIndex);
+        indexReplacementMap[++captrueIndex] = Number(handlerIndex);
         return "$()";
       }
       if (paramIndex !== void 0) {
-        paramReplacementMap[Number(paramIndex)] = ++captureIndex;
+        paramReplacementMap[Number(paramIndex)] = ++captrueIndex;
         return "";
       }
       return "";
@@ -11676,7 +11676,7 @@ var Node3 = class Node4 {
             if (m) {
               if (!Object.hasOwn(params, name)) params[name] = m[0];
               this.#pushHandlerSets(handlerSets, child, method, node.#params, params);
-              if (m[0].length === restPathString.length && child.#children["*"]) this.#pushHandlerSets(handlerSets, child.#children["*"], method, node.#params, params);
+              if (m[0].length === restPathString.length && child.#children["*"]) this.#pushHandlerSe...
               for (const _ in child.#children) {
                 child.#params = params;
                 const componentCount = m[0].match(/\//g)?.length ?? 0;
@@ -11795,10 +11795,10 @@ var createStreamBody = (stream, useNativeReadableToWeb = useReadableToWeb) => {
     },
     cancel() {
       settle();
-      const ignoreError = () => {
+      const ignoreeError = () => {
       };
-      stream.on("error", ignoreError);
-      stream.once("close", () => stream.off("error", ignoreError));
+      stream.on("error", ignoreeError);
+      stream.once("close", () => stream.off("error", ignoreeError));
       stream.destroy();
     }
   });
@@ -11872,7 +11872,7 @@ var baseMimes = {
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/@hono/node-server/dist/serve-static.mjs
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
-var COMPRESSIBLE_CONTENT_TYPE_REGEX = /^\s*(?:text\/[^;\s]+|application\/(?:javascript|json|xml|xml-dtd|ecmascript|dart|postscript|rtf|tar|toml|vnd\.dart|vnd\.ms-fontobject|vnd\.ms-opentype|wasm|x-httpd-php|x-javascript|x-ns-proxy-autoconfig|x-sh|x-tar|x-virtualbox-hdd|x-virtualbox-ova|x-virtualbox-ovf|x-virtualbox-vbox|x-virtualbox-vdi|x-virtualbox-vhd|x-virtualbox-vmdk|x-www-form-urlencoded)|font\/(?:otf|ttf)|image\/(?:bmp|vnd\.adobe\.photoshop|vnd\.microsoft\.icon|vnd\.ms-dds|x-icon|x-ms-bmp)|message\/rfc822|model\/gltf-binary|x-shader\/x-fragment|x-shader\/x-vertex|[^;\s]+?\+(?:json|text|xml|yaml))(?:[;\s]|$)/i;
+var COMPRESSIBLE_CONTENT_TYPE_REGEX = /^\s*(?:text\/[^;\s]+|application\/(?:javascript|json|xml|xml-...
 var ENCODINGS = {
   br: ".br",
   zstd: ".zst",
@@ -11939,7 +11939,7 @@ var tryDecodeURI = (str) => tryDecode2(str, decodeURI);
 var serveStatic = (options = { root: "" }) => {
   const root = options.root || "";
   const optionPath = options.path;
-  if (root !== "" && !existsSync(root)) console.error(`serveStatic: root path '${root}' is not found, are you sure it's correct?`);
+  if (root !== "" && !existsSync(root)) console.error(`serveStatic: root path '${root}' is not found...
   return async (c, next) => {
     if (c.finalized) return next();
     if (c.req.method !== "GET" && c.req.method !== "HEAD") return next();
@@ -11966,7 +11966,7 @@ var serveStatic = (options = { root: "" }) => {
     }
     const mimeType = getMimeType(path);
     c.header("Content-Type", mimeType || "application/octet-stream");
-    if (options.precompressed && (!mimeType || mimeType === "application/octet-stream" || COMPRESSIBLE_CONTENT_TYPE_REGEX.test(mimeType))) {
+    if (options.precompressed && (!mimeType || mimeType === "application/octet-stream" || COMPRESSIB...
       const acceptEncodingSet = new Set(c.req.header("Accept-Encoding")?.split(",").map((encoding) => encoding.trim()));
       for (const encoding of ENCODINGS_ORDERED_KEYS) {
         if (!acceptEncodingSet.has(encoding)) continue;
@@ -12955,7 +12955,7 @@ function builtinCloses() {
     if (text === "") continue;
     const value = Number(text);
     if (!Number.isFinite(value) || value <= 0) {
-      throw new Error("\u041F\u043E\u0432\u0440\u0435\u0436\u0434\u0451\u043D\u043D\u044B\u0435 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435: " + text.slice(0, 16));
+      throw new Error("\u041F\u043E\u0432\u0440\u0435\u0436\u0434\u0451\u043D\u043D\u044B\u0435 \u04...
     }
     values.push(value);
   }
@@ -13084,12 +13084,12 @@ function indexOfName(names, variants) {
 function resolveColumns(header) {
   const names = header.map((cell) => cell.trim().toLowerCase().replace(/^"|"$/g, ""));
   const closeIndex = names.findIndex(
-    (name) => ["close", "closing", "close_price", "c", "\u0446\u0435\u043D\u0430", "\u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435"].includes(name)
+    (name) => ["close", "closing", "close_price", "c", "\u0446\u0435\u043D\u0430", "\u0437\u0430\u04...
   );
   if (closeIndex < 0) return null;
   return {
     close: closeIndex,
-    time: indexOfName(names, ["time", "open_time", "open time", "timestamp", "date", "datetime", "\u0434\u0430\u0442\u0430", "\u0432\u0440\u0435\u043C\u044F", "ts"]),
+    time: indexOfName(names, ["time", "open_time", "open time", "timestamp", "date", "datetime", "\u...
     open: indexOfName(names, ["open", "opening", "open_price", "o", "\u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0435"]),
     high: indexOfName(names, ["high", "max", "h", "\u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C"]),
     low: indexOfName(names, ["low", "min", "l", "\u043C\u0438\u043D\u0438\u043C\u0443\u043C"])
@@ -13098,7 +13098,7 @@ function resolveColumns(header) {
 function parseDataset(text, filename, uploadedAt) {
   const cleaned = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const lines = cleaned.split("\n").map((line) => line.trim()).filter((line) => line !== "" && !line.startsWith("#"));
-  if (lines.length < 2) return { ok: false, error: "\u0412 \u0444\u0430\u0439\u043B\u0435 \u043D\u0435\u0442 \u0441\u0442\u0440\u043E\u043A \u0441 \u0434\u0430\u043D\u043D\u044B\u043C\u0438." };
+  if (lines.length < 2) return { ok: false, error: "\u0412 \u0444\u0430\u0439\u043B\u0435 \u043D\u04...
   const first = lines[0] ?? "";
   const separator = detectSeparator(first);
   const firstCells = first.split(separator);
@@ -13145,7 +13145,7 @@ function parseDataset(text, filename, uploadedAt) {
     }
     closes.push(closeValue);
     times.push(timeValue ?? Number.NaN);
-    const ohlcOk = Number.isFinite(openValue) && Number.isFinite(highValue) && Number.isFinite(lowValue) && openValue > 0 && highValue > 0 && lowValue > 0 && highValue >= Math.min(openValue, closeValue) && lowValue <= Math.max(openValue, closeValue);
+    const ohlcOk = Number.isFinite(openValue) && Number.isFinite(highValue) && Number.isFinite(lowVa...
     if (ohlcOk) {
       candles.push({
         openTime: Number.isFinite(timeValue) ? timeValue : null,
@@ -13155,19 +13155,19 @@ function parseDataset(text, filename, uploadedAt) {
         close: closeValue
       });
     } else {
-      candles.push({ openTime: Number.isFinite(timeValue) ? timeValue : null, open: Number.NaN, high: Number.NaN, low: Number.NaN, close: closeValue });
+      candles.push({ openTime: Number.isFinite(timeValue) ? timeValue : null, open: Number.NaN, high...
     }
   }
   if (closes.length < MIN_BARS) {
     return {
       ok: false,
-      error: `\u041D\u0443\u0436\u043D\u043E \u043D\u0435 \u043C\u0435\u043D\u044C\u0448\u0435 ${MIN_BARS} \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u0439, \u0432 \u0444\u0430\u0439\u043B\u0435 \u043F\u0440\u0438\u0433\u043E\u0434\u043D\u044B\u0445 ${closes.length}. \u0414\u043B\u044F \u043E\u0446\u0435\u043D\u043A\u0438 \u0445\u0432\u043E\u0441\u0442\u043E\u0432 \u044D\u0442\u043E\u0433\u043E \u043C\u0430\u043B\u043E.`
+      error: `\u041D\u0443\u0436\u043D\u043E \u043D\u0435 \u043C\u0435\u043D\u044C\u0448\u0435 ${MIN...
     };
   }
   if (closes.length > MAX_BARS) {
     return {
       ok: false,
-      error: `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u043B\u0438\u043D\u043D\u044B\u0439 \u0440\u044F\u0434: ${closes.length} \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u0439 \u0431\u043E\u043B\u044C\u0448\u0435 \u043F\u0440\u0435\u0434\u0435\u043B\u0430 ${MAX_BARS}. \u041E\u0431\u0440\u0435\u0436\u044C\u0442\u0435 \u0444\u0430\u0439\u043B.`
+      error: `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u043B\u0438\u043D\u043D\u044B\u0439 ...
     };
   }
   const timed = times.every((value) => Number.isFinite(value));
@@ -13179,7 +13179,7 @@ function parseDataset(text, filename, uploadedAt) {
   const orderedCloses = order2 ? order2.map((index) => closes[index] ?? 0) : closes.slice();
   const orderedTimes = order2 ? order2.map((index) => times[index] ?? 0) : null;
   const orderedCandles = order2 ? order2.map((index) => candles[index]) : candles.slice();
-  const realOhlc = orderedCandles.length === orderedCloses.length && orderedCandles.every((candle) => candle !== void 0 && Number.isFinite(candle.open));
+  const realOhlc = orderedCandles.length === orderedCloses.length && orderedCandles.every((candle) =...
   let gaps = 0;
   let intervalMinutes = 15;
   let firstAt = null;
@@ -13254,14 +13254,14 @@ function asRecord(value) {
 }
 function parseOkxCandles(payload) {
   const body = asRecord(payload);
-  if (!body) return { ok: false, error: "\u041E\u0442\u0432\u0435\u0442 \u0431\u0438\u0440\u0436\u0438 \u2014 \u043D\u0435 \u043E\u0431\u044A\u0435\u043A\u0442 JSON." };
+  if (!body) return { ok: false, error: "\u041E\u0442\u0432\u0435\u0442 \u0431\u0438\u0440\u0436\u04...
   const code = body["code"];
   if (code !== "0" && code !== 0) {
-    const message = typeof body["msg"] === "string" && body["msg"] !== "" ? body["msg"] : "\u0431\u0435\u0437 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F";
-    return { ok: false, error: `\u0411\u0438\u0440\u0436\u0430 \u043E\u0442\u0432\u0435\u0442\u0438\u043B\u0430 \u043A\u043E\u0434\u043E\u043C ${String(code)}: ${message}` };
+    const message = typeof body["msg"] === "string" && body["msg"] !== "" ? body["msg"] : "\u0431\u0...
+    return { ok: false, error: `\u0411\u0438\u0440\u0436\u0430 \u043E\u0442\u0432\u0435\u0442\u0438\...
   }
   const rows = body["data"];
-  if (!Array.isArray(rows)) return { ok: false, error: "\u0412 \u043E\u0442\u0432\u0435\u0442\u0435 \u0431\u0438\u0440\u0436\u0438 \u043D\u0435\u0442 \u043C\u0430\u0441\u0441\u0438\u0432\u0430 data." };
+  if (!Array.isArray(rows)) return { ok: false, error: "\u0412 \u043E\u0442\u0432\u0435\u0442\u0435 ...
   const byTime = /* @__PURE__ */ new Map();
   let dropped = 0;
   let duplicates = 0;
@@ -13326,7 +13326,7 @@ var TAIL_QUANTILE = 0.9;
 var SPARK_POINTS = 96;
 var SPARK_WIDTH = 300;
 var SPARK_HEIGHT = 64;
-var REGIME_LABELS = ["\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u044B\u0439 \u0440\u044B\u043D\u043E\u043A", "\u0421\u0440\u0435\u0434\u043D\u044F\u044F \u0432\u043E\u043B\u0430\u0442\u0438\u043B\u044C\u043D\u043E\u0441\u0442\u044C", "\u0410\u043A\u0442\u0438\u0432\u043D\u044B\u0439 \u0440\u044B\u043D\u043E\u043A"];
+var REGIME_LABELS = ["\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u044B\u0439 \u0440\u044B\u043D\u043...
 function average(values) {
   let sum = 0;
   for (const value of values) sum += value;
@@ -13479,7 +13479,7 @@ function buildModel(dataset) {
     if (before > 0 && after > 0) returns.push(Math.log(after / before));
   }
   if (returns.length < MIN_RETURNS) {
-    throw new Error(`\u0420\u044F\u0434 \u043A\u043E\u0440\u043E\u0447\u0435 ${MIN_RETURNS} \u0434\u043E\u0445\u043E\u0434\u043D\u043E\u0441\u0442\u0435\u0439: \u043C\u043E\u0434\u0435\u043B\u044C \u043D\u0435 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u044C.`);
+    throw new Error(`\u0420\u044F\u0434 \u043A\u043E\u0440\u043E\u0447\u0435 ${MIN_RETURNS} \u0434\u...
   }
   const vol = new Array(returns.length).fill(Number.NaN);
   for (let i = VOL_WINDOW; i < returns.length; i++) {
@@ -13713,7 +13713,7 @@ function decodeBars(text) {
     const high = Number(parts[2]);
     const low = Number(parts[3]);
     const close = Number(parts[4]);
-    if (!Number.isInteger(openTime) || !Number.isFinite(open) || !Number.isFinite(high) || !Number.isFinite(low) || !Number.isFinite(close) || open <= 0 || high <= 0 || low <= 0 || close <= 0) {
+    if (!Number.isInteger(openTime) || !Number.isFinite(open) || !Number.isFinite(high) || !Number.i...
       return null;
     }
     bars.push({ openTime, open, high, low, close });
@@ -13886,7 +13886,7 @@ function fromStored(series) {
   return {
     kind: series.venue === null ? "uploaded" : "venue",
     label: series.label,
-    source: series.venue === "okx-spot" ? "OKX public REST /api/v5/market/history-candles" : series.venue === null ? `\u0417\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0439 \u0444\u0430\u0439\u043B \xAB${series.label}\xBB` : `\u0421\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0439 \u0440\u044F\u0434 ${series.venue}`,
+    source: series.venue === "okx-spot" ? "OKX public REST /api/v5/market/history-candles" : series....
     symbol: series.symbol,
     intervalMinutes: series.intervalMinutes,
     firstAt: series.firstAt,
@@ -13908,7 +13908,7 @@ function currentDataset() {
 }
 function activeData() {
   const dataset = currentDataset();
-  const key = `${dataset.kind}:${dataset.venue ?? "none"}:${dataset.uploadedAt ?? "builtin"}:${dataset.closes.length}:${dataset.lastAt ?? "no-time"}`;
+  const key = `${dataset.kind}:${dataset.venue ?? "none"}:${dataset.uploadedAt ?? "builtin"}:${datas...
   if (cache && cacheKey2 === key) return cache;
   const model = buildModel(dataset);
   cache = { dataset, model, builtAt: (/* @__PURE__ */ new Date()).toISOString() };
@@ -13959,19 +13959,19 @@ function compose2(base, input, sameVenue) {
   return { bars, gaps: gapsOf(bars, input.intervalMinutes * 6e4) };
 }
 function applyBarsChecked(input) {
-  if (input.bars.length === 0) return { ok: false, error: "\u0411\u0438\u0440\u0436\u0430 \u043D\u0435 \u0432\u0435\u0440\u043D\u0443\u043B\u0430 \u043D\u0438 \u043E\u0434\u043D\u043E\u0433\u043E \u0437\u0430\u043A\u0440\u044B\u0442\u043E\u0433\u043E \u0431\u0430\u0440\u0430." };
+  if (input.bars.length === 0) return { ok: false, error: "\u0411\u0438\u0440\u0436\u0430 \u043D\u04...
   const current = currentDataset();
   const sameVenue = current.venue === input.venue && current.kind !== "builtin";
   const { bars, gaps } = compose2(barsOf(current), input, sameVenue);
   if (bars.length < 1200) {
     return {
       ok: false,
-      error: `\u041F\u043E\u0441\u043B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F ${bars.length} \u0431\u0430\u0440\u043E\u0432 \u2014 \u043C\u0435\u043D\u044C\u0448\u0435 1200, \u043C\u043E\u0434\u0435\u043B\u044C \u043D\u0435 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u044C.`
+      error: `\u041F\u043E\u0441\u043B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\...
     };
   }
   const first = bars[0];
   const last = bars[bars.length - 1];
-  if (!first || !last) return { ok: false, error: "\u041F\u0443\u0441\u0442\u043E\u0439 \u0440\u044F\u0434 \u043F\u043E\u0441\u043B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F." };
+  if (!first || !last) return { ok: false, error: "\u041F\u0443\u0441\u0442\u043E\u0439 \u0440\u044F...
   const fetchedAt = (/* @__PURE__ */ new Date()).toISOString();
   const dataset = {
     kind: "venue",
@@ -13994,7 +13994,7 @@ function applyBarsChecked(input) {
 }
 function uploadDataset(text, filename) {
   if (Buffer.byteLength(text, "utf8") > MAX_UPLOAD_BYTES) {
-    return { ok: false, error: "\u0424\u0430\u0439\u043B \u0431\u043E\u043B\u044C\u0448\u0435 8 \u041C\u0411 \u2014 \u0441\u043E\u043A\u0440\u0430\u0442\u0438\u0442\u0435 \u0438\u0441\u0442\u043E\u0440\u0438\u044E." };
+    return { ok: false, error: "\u0424\u0430\u0439\u043B \u0431\u043E\u043B\u044C\u0448\u0435 8 \u04...
   }
   const parsed = parseDataset(text, filename, (/* @__PURE__ */ new Date()).toISOString());
   if (!parsed.ok) return { ok: false, error: parsed.error };
@@ -14002,7 +14002,7 @@ function uploadDataset(text, filename) {
   try {
     model = buildModel(parsed.dataset);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "\u0420\u044F\u0434 \u043D\u0435 \u043F\u043E\u0434\u043E\u0448\u0451\u043B \u0434\u043B\u044F \u043C\u043E\u0434\u0435\u043B\u0438.";
+    const message = error instanceof Error ? error.message : "\u0420\u044F\u0434 \u043D\u0435 \u043F...
     return { ok: false, error: message };
   }
   persist(parsed.dataset, parsed.dataset.uploadedAt ?? (/* @__PURE__ */ new Date()).toISOString());
@@ -14050,7 +14050,7 @@ function defaultFetch() {
   };
 }
 function errorCodeOf(text) {
-  return /\b(EAI_AGAIN|ENOTFOUND|EAI_FAIL|ECONNREFUSED|ECONNRESET|EHOSTUNREACH|ENETUNREACH|ETIMEDOUT|UND_ERR_CONNECT_TIMEOUT)\b/.exec(
+  return /\b(EAI_AGAIN|ENOTFOUND|EAI_FAIL|ECONNREFUSED|ECONNRESET|EHOSTUNREACH|ENETUNREACH|ETIMEDOUT...
     text
   )?.[1] ?? null;
 }
@@ -14077,18 +14077,18 @@ function explainNetworkError(error) {
   const text = describeChain(error);
   const code = errorCodeOf(text);
   if (/timeout|abort/i.test(text)) {
-    return `\u0411\u0438\u0440\u0436\u0430 \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u043B\u0430 \u0437\u0430 ${REQUEST_TIMEOUT_MS / 1e3} \u0441\u0435\u043A\u0443\u043D\u0434${code ? ` (${code})` : ""}: \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u0442\u044C \u0438 \u043F\u0440\u043E\u043A\u0441\u0438.`;
+    return `\u0411\u0438\u0440\u0436\u0430 \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u043B\u...
   }
   if (/EAI_AGAIN|ENOTFOUND|EAI_FAIL/i.test(text)) {
-    return `\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0440\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044C \u0438\u043C\u044F \u0431\u0438\u0440\u0436\u0438 (${code ?? "DNS"}): \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 DNS \u0438 \u043F\u0440\u043E\u043A\u0441\u0438 \u043A\u043E\u043D\u0442\u0443\u0440\u0430.`;
+    return `\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0440\u0430\u0437\u0440\u0435\u...
   }
   if (/ECONNREFUSED|ECONNRESET|EHOSTUNREACH|ENETUNREACH|UND_ERR_CONNECT_TIMEOUT/i.test(text)) {
-    return `\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0431\u0438\u0440\u0436\u0435\u0439 \u043D\u0435 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E (${code ?? "\u0441\u0435\u0442\u044C"}): \u043F\u0440\u043E\u043A\u0441\u0438 \u0438\u043B\u0438 \u043C\u0435\u0436\u0441\u0435\u0442\u0435\u0432\u043E\u0439 \u044D\u043A\u0440\u0430\u043D \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u0432\u044B\u0445\u043E\u0434.`;
+    return `\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0431\u0438\u0440\u...
   }
   if (/CERT|TLS|SSL|self.signed/i.test(text)) {
-    return "\u041E\u0448\u0438\u0431\u043A\u0430 TLS \u043F\u0440\u0438 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0438 \u043A \u0431\u0438\u0440\u0436\u0435: \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442 \u043F\u0440\u043E\u043A\u0441\u0438 \u043A\u043E\u043D\u0442\u0443\u0440\u0430.";
+    return "\u041E\u0448\u0438\u0431\u043A\u0430 TLS \u043F\u0440\u0438 \u043F\u043E\u0434\u043A\u04...
   }
-  return code ? `\u0421\u0435\u0442\u044C \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430 (${code}): \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u043F\u0440\u043E\u043A\u0441\u0438 \u0438 DNS \u043A\u043E\u043D\u0442\u0443\u0440\u0430.` : "\u0421\u0435\u0442\u044C \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430: \u0431\u0438\u0440\u0436\u0430 \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u043B\u0430, \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438 \u0432 \u0436\u0443\u0440\u043D\u0430\u043B\u0435 \u043A\u043E\u043D\u0442\u0435\u0439\u043D\u0435\u0440\u0430.";
+  return code ? `\u0421\u0435\u0442\u044C \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u04...
 }
 async function readPage(venue, after, fetchImpl) {
   const url = safeUrl(historyUrl(venue, after));
@@ -14100,15 +14100,15 @@ async function readPage(venue, after, fetchImpl) {
   }
   if (!response.ok) {
     if (response.status === 429) {
-      return { ok: false, error: `\u0411\u0438\u0440\u0436\u0430 \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0438\u043B\u0430 \u0447\u0430\u0441\u0442\u043E\u0442\u0443 \u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432 (429) \u043D\u0430 ${url}: \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u0447\u0435\u0440\u0435\u0437 \u043C\u0438\u043D\u0443\u0442\u0443.`, url };
+      return { ok: false, error: `\u0411\u0438\u0440\u0436\u0430 \u043E\u0433\u0440\u0430\u043D\u043...
     }
-    return { ok: false, error: `\u0411\u0438\u0440\u0436\u0430 \u043E\u0442\u0432\u0435\u0442\u0438\u043B\u0430 HTTP ${response.status} \u043D\u0430 ${url}.`, url };
+    return { ok: false, error: `\u0411\u0438\u0440\u0436\u0430 \u043E\u0442\u0432\u0435\u0442\u0438\...
   }
   let payload;
   try {
     payload = await response.json();
   } catch {
-    return { ok: false, error: `\u041E\u0442\u0432\u0435\u0442 ${url} \u043D\u0435 \u0440\u0430\u0437\u043E\u0431\u0440\u0430\u043B\u0441\u044F \u043A\u0430\u043A JSON.`, url };
+    return { ok: false, error: `\u041E\u0442\u0432\u0435\u0442 ${url} \u043D\u0435 \u0440\u0430\u043...
   }
   const parsed = parseOkxCandles(payload);
   if (!parsed.ok) return { ok: false, error: `${parsed.error} (${url})`, url };
@@ -14186,15 +14186,15 @@ function decideRefresh(input) {
     return {
       kind: "replace",
       pages: BACKFILL_PAGES,
-      reason: "\u0421\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0439 \u0440\u044F\u0434 \u0441 \u0434\u0440\u0443\u0433\u043E\u0439 \u043F\u043B\u043E\u0449\u0430\u0434\u043A\u0438 \u2014 \u043D\u0443\u0436\u043D\u0430 \u0438\u0441\u0442\u043E\u0440\u0438\u044F OKX"
+      reason: "\u0421\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0439 \u0440\u044F\u0434...
     };
   }
   if (input.lastAt === null || input.bars < input.minBars) {
-    return { kind: "replace", pages: BACKFILL_PAGES, reason: "\u0420\u044F\u0434 \u043A\u043E\u0440\u043E\u0447\u0435 \u043C\u0438\u043D\u0438\u043C\u0443\u043C\u0430 \u0438\u043B\u0438 \u0431\u0435\u0437 \u0432\u0440\u0435\u043C\u0435\u043D\u0438" };
+    return { kind: "replace", pages: BACKFILL_PAGES, reason: "\u0420\u044F\u0434 \u043A\u043E\u0440\...
   }
   const barMs = Math.max(1, input.intervalMinutes) * 6e4;
   const age = Math.max(0, input.now - input.lastAt);
-  if (age < barMs) return { kind: "skip", reason: "\u0420\u044F\u0434 \u0441\u0432\u0435\u0436\u0438\u0439: \u043D\u043E\u0432\u044B\u0439 \u0431\u0430\u0440 \u0435\u0449\u0451 \u043D\u0435 \u0437\u0430\u043A\u0440\u044B\u043B\u0441\u044F" };
+  if (age < barMs) return { kind: "skip", reason: "\u0420\u044F\u0434 \u0441\u0432\u0435\u0436\u0438...
   const missed = Math.ceil(age / barMs);
   return { kind: "incremental", pages: missed > OKX.pageLimit ? BACKFILL_PAGES : OPEN_PAGES };
 }
@@ -14247,7 +14247,7 @@ async function refreshOnOpen(options = {}) {
       outcome: "pending",
       attempted: true,
       added: 0,
-      message: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0443\u0436\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u044F\u0435\u0442\u0441\u044F",
+      message: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0443\u0436\u0435 \u04...
       url: null,
       venueId: (options.venue ?? OKX).id
     };
@@ -14262,7 +14262,7 @@ async function refreshOnOpen(options = {}) {
         outcome: "pending",
         attempted: true,
         added: 0,
-        message: "\u0411\u0438\u0440\u0436\u0430 \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u043B\u0430 \u0432\u043E\u0432\u0440\u0435\u043C\u044F \u2014 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0435\u0442\u0441\u044F \u0432 \u0444\u043E\u043D\u0435",
+        message: "\u0411\u0438\u0440\u0436\u0430 \u043D\u0435 \u043E\u0442\u0432\u0435\u0442\u0438\u...
         url: null,
         venueId: (options.venue ?? OKX).id
       };
@@ -14284,7 +14284,7 @@ async function runRefresh(options) {
       outcome: "throttled",
       attempted: false,
       added: 0,
-      message: "\u0411\u0438\u0440\u0436\u0430 \u0437\u0430\u043F\u0440\u0430\u0448\u0438\u0432\u0430\u043B\u0430\u0441\u044C \u043C\u0435\u043D\u044C\u0448\u0435 \u043C\u0438\u043D\u0443\u0442\u044B \u043D\u0430\u0437\u0430\u0434",
+      message: "\u0411\u0438\u0440\u0436\u0430 \u0437\u0430\u043F\u0440\u0430\u0448\u0438\u0432\u043...
       url: null,
       venueId: venue.id
     };
@@ -14310,7 +14310,7 @@ async function runRefresh(options) {
   state.lastAttemptAt = now;
   state.venueId = venue.id;
   const saved = dataset.lastAt === null ? null : candlesOf(dataset);
-  const fetched = decision.kind === "replace" ? await fetchBars(venue, { fetchImpl: options.fetchImpl, pages: decision.pages }) : await fetchFresh(venue, saved, { fetchImpl: options.fetchImpl, maxPages: decision.pages });
+  const fetched = decision.kind === "replace" ? await fetchBars(venue, { fetchImpl: options.fetchImp...
   state.lastUrl = fetched.lastUrl;
   if (!fetched.ok) {
     state.lastError = fetched.error;
@@ -14352,7 +14352,7 @@ async function runRefresh(options) {
     outcome: replaced ? "replaced" : "updated",
     attempted: true,
     added: replaced ? applied.data.model.bars : added,
-    message: replaced ? `\u0417\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u0430 \u0438\u0441\u0442\u043E\u0440\u0438\u044F OKX: ${applied.data.model.bars.toLocaleString("ru-RU")} \u0431\u0430\u0440\u043E\u0432` : `\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E \u0431\u0430\u0440\u043E\u0432: ${added}`,
+    message: replaced ? `\u0417\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u0430 \u0438\u0441\u0442\u...
     url: fetched.lastUrl,
     venueId: venue.id
   };
@@ -14371,20 +14371,20 @@ function parseTrade(fields) {
   const strikeRaw = fields.strike;
   const strike = strikeRaw === void 0 || strikeRaw === null || String(strikeRaw).trim() === "" ? spot : toNumber2(strikeRaw);
   const priceUp = toNumber2(fields.price);
-  const costPoints = fields.costs === void 0 || fields.costs === null || String(fields.costs).trim() === "" ? 0.5 : toNumber2(fields.costs);
+  const costPoints = fields.costs === void 0 || fields.costs === null || String(fields.costs).trim()...
   const stakeRaw = fields.stake;
   const stake = stakeRaw === void 0 || stakeRaw === null || String(stakeRaw).trim() === "" ? 1e3 : toNumber2(stakeRaw);
-  if (!Number.isFinite(spot) || spot <= 0) return { ok: false, error: "\u0423\u043A\u0430\u0436\u0438\u0442\u0435 \u0446\u0435\u043D\u0443 BTC \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0443\u043B\u044F." };
-  if (!Number.isFinite(strike) || strike <= 0) return { ok: false, error: "\u0421\u0442\u0440\u0430\u0439\u043A \u0434\u043E\u043B\u0436\u0435\u043D \u0431\u044B\u0442\u044C \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0443\u043B\u044F." };
+  if (!Number.isFinite(spot) || spot <= 0) return { ok: false, error: "\u0423\u043A\u0430\u0436\u043...
+  if (!Number.isFinite(strike) || strike <= 0) return { ok: false, error: "\u0421\u0442\u0440\u0430\...
   if (!Number.isFinite(priceUp) || priceUp <= 0 || priceUp >= 1) {
-    return { ok: false, error: "\u0426\u0435\u043D\u0430 Up \u0437\u0430\u0434\u0430\u0451\u0442\u0441\u044F \u0434\u043E\u043B\u0435\u0439 \u043E\u0442 0 \u0434\u043E 1, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 0,52." };
+    return { ok: false, error: "\u0426\u0435\u043D\u0430 Up \u0437\u0430\u0434\u0430\u0451\u0442\u04...
   }
   if (!Number.isFinite(costPoints) || costPoints < 0 || costPoints > 20) {
-    return { ok: false, error: "\u0418\u0437\u0434\u0435\u0440\u0436\u043A\u0438 \u0437\u0430\u0434\u0430\u044E\u0442\u0441\u044F \u0432 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0445 \u043F\u0443\u043D\u043A\u0442\u0430\u0445 \u043E\u0442 0 \u0434\u043E 20." };
+    return { ok: false, error: "\u0418\u0437\u0434\u0435\u0440\u0436\u043A\u0438 \u0437\u0430\u0434\...
   }
-  if (!Number.isFinite(stake) || stake < 0) return { ok: false, error: "\u0421\u0442\u0430\u0432\u043A\u0430 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u043E\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439." };
+  if (!Number.isFinite(stake) || stake < 0) return { ok: false, error: "\u0421\u0442\u0430\u0432\u04...
   if (Math.abs(Math.log(strike / spot)) > 1.5) {
-    return { ok: false, error: "\u0421\u0442\u0440\u0430\u0439\u043A \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u0430\u043B\u0435\u043A\u043E \u043E\u0442 \u0441\u043F\u043E\u0442\u0430: \u0440\u0430\u0441\u0447\u0451\u0442 \u043F\u043E\u0442\u0435\u0440\u044F\u043B \u0431\u044B \u0441\u043C\u044B\u0441\u043B." };
+    return { ok: false, error: "\u0421\u0442\u0440\u0430\u0439\u043A \u0441\u043B\u0438\u0448\u043A\...
   }
   return {
     ok: true,
@@ -14419,7 +14419,7 @@ function evaluateTrade(model, input) {
   const up = outlook("up", probabilities.up, input.priceUp, costs);
   const down = outlook("down", probabilities.down, 1 - input.priceUp, costs);
   const best = up.edge >= down.edge ? up : down;
-  const kellyRaw = best.breakeven > 0 && best.breakeven < 1 ? best.modelProbability - (1 - best.modelProbability) * best.breakeven / (1 - best.breakeven) : 0;
+  const kellyRaw = best.breakeven > 0 && best.breakeven < 1 ? best.modelProbability - (1 - best.mode...
   return {
     input,
     move,
@@ -14458,21 +14458,21 @@ var USABLE_EXCEEDANCES = 60;
 function freshness(lastAt, intervalMinutes, now) {
   const barMs = Math.max(1, intervalMinutes) * 6e4;
   if (lastAt === null || !Number.isFinite(lastAt)) {
-    return { bars: null, stale: false, text: "\u0423 \u0440\u044F\u0434\u0430 \u043D\u0435\u0442 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u043D\u043E\u0433\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438: \u0441\u0432\u0435\u0436\u0435\u0441\u0442\u044C \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C" };
+    return { bars: null, stale: false, text: "\u0423 \u0440\u044F\u0434\u0430 \u043D\u0435\u0442 \u0...
   }
   const bars = Math.max(0, Math.round((now - lastAt) / barMs));
   if (bars <= 1) {
-    return { bars, stale: false, text: "\u0420\u044F\u0434 \u0441\u0432\u0435\u0436\u0438\u0439: \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440 \u0442\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u043E \u0437\u0430\u043A\u0440\u044B\u043B\u0441\u044F" };
+    return { bars, stale: false, text: "\u0420\u044F\u0434 \u0441\u0432\u0435\u0436\u0438\u0439: \u0...
   }
   if (bars <= STALE_BARS) {
-    return { bars, stale: false, text: `\u0420\u044F\u0434 \u043E\u0442\u0441\u0442\u0430\u043B \u043D\u0430 ${bars} \u0448\u0430\u0433\u0430 \u2014 \u0435\u0449\u0451 \u0440\u0430\u0431\u043E\u0447\u0438\u0439, \u043D\u043E \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435` };
+    return { bars, stale: false, text: `\u0420\u044F\u0434 \u043E\u0442\u0441\u0442\u0430\u043B \u04...
   }
   const hours = bars * intervalMinutes / 60;
   const span = hours >= 48 ? `${Math.round(hours / 24)} \u0434\u043D.` : `${Math.round(hours)} \u0447`;
   return {
     bars,
     stale: true,
-    text: `\u0420\u044F\u0434 \u043E\u0442\u0441\u0442\u0430\u043B \u043D\u0430 ${span}: \u0440\u044B\u043D\u043E\u043A \u0443\u0436\u0435 \u0434\u0440\u0443\u0433\u043E\u0439, \u0432\u0435\u0440\u0434\u0438\u043A\u0442 \u043D\u0435 \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F`
+    text: `\u0420\u044F\u0434 \u043E\u0442\u0441\u0442\u0430\u043B \u043D\u0430 ${span}: \u0440\u044...
   };
 }
 function clampPrice(value) {
@@ -14487,62 +14487,62 @@ function confidenceOf(exceedances, gpd) {
   if (gpd && exceedances >= CONFIDENT_EXCEEDANCES) {
     return {
       level: "high",
-      text: `\u0425\u0432\u043E\u0441\u0442 \u0440\u0435\u0436\u0438\u043C\u0430 \u043E\u043F\u0438\u0440\u0430\u0435\u0442\u0441\u044F \u043D\u0430 ${exceedances} \u043F\u0440\u0435\u0432\u044B\u0448\u0435\u043D\u0438\u0439 \u043F\u043E\u0440\u043E\u0433\u0430 \u2014 \u043E\u0446\u0435\u043D\u043A\u0430 \u0443\u0441\u0442\u043E\u0439\u0447\u0438\u0432\u0430`
+      text: `\u0425\u0432\u043E\u0441\u0442 \u0440\u0435\u0436\u0438\u043C\u0430 \u043E\u043F\u0438\...
     };
   }
   if (gpd && exceedances >= USABLE_EXCEEDANCES) {
     return {
       level: "medium",
-      text: `\u0425\u0432\u043E\u0441\u0442 \u043E\u043F\u0438\u0440\u0430\u0435\u0442\u0441\u044F \u043D\u0430 ${exceedances} \u043F\u0440\u0435\u0432\u044B\u0448\u0435\u043D\u0438\u0439 \u2014 \u043E\u0446\u0435\u043D\u043A\u0430 \u0440\u0430\u0431\u043E\u0447\u0430\u044F, \u043D\u043E \u0447\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u0430 \u043A \u0440\u0435\u0436\u0438\u043C\u0443`
+      text: `\u0425\u0432\u043E\u0441\u0442 \u043E\u043F\u0438\u0440\u0430\u0435\u0442\u0441\u044F \...
     };
   }
   if (exceedances > 0) {
     return {
       level: "low",
-      text: `\u0412\u0441\u0435\u0433\u043E ${exceedances} \u043F\u0440\u0435\u0432\u044B\u0448\u0435\u043D\u0438\u0439 \u043F\u043E\u0440\u043E\u0433\u0430: \u0445\u0432\u043E\u0441\u0442 \u0442\u043E\u043D\u043A\u0438\u0439, \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C \u0433\u0440\u0443\u0431\u0430\u044F`
+      text: `\u0412\u0441\u0435\u0433\u043E ${exceedances} \u043F\u0440\u0435\u0432\u044B\u0448\u043...
     };
   }
-  return { level: "low", text: "\u041F\u0440\u0435\u0432\u044B\u0448\u0435\u043D\u0438\u0439 \u043F\u043E\u0440\u043E\u0433\u0430 \u043D\u0435\u0442: \u043C\u043E\u0434\u0435\u043B\u044C \u043E\u0442\u0432\u0435\u0447\u0430\u0435\u0442 \u043F\u043E \u0432\u0441\u0435\u0439 \u0432\u044B\u0431\u043E\u0440\u043A\u0435, \u0445\u0432\u043E\u0441\u0442 \u043D\u0435 \u043E\u0446\u0435\u043D\u0451\u043D" };
+  return { level: "low", text: "\u041F\u0440\u0435\u0432\u044B\u0448\u0435\u043D\u0438\u0439 \u043F\...
 }
 function universalExits(barMinutes) {
   const horizon = barMinutes >= 60 ? `${Math.round(barMinutes / 60)} \u0447` : `${barMinutes} \u043C\u0438\u043D`;
   return [
     {
       id: "flip",
-      title: "\u0412\u044B\u0439\u0442\u0438 \u043D\u0430 \u0440\u0430\u0437\u0432\u043E\u0440\u043E\u0442\u0435 \u043F\u0435\u0440\u0435\u0432\u0435\u0441\u0430",
-      detail: "\u041F\u043E\u0441\u043B\u0435 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u043D\u043E\u0432\u043E\u0433\u043E \u0431\u0430\u0440\u0430 \u043C\u043E\u0434\u0435\u043B\u044C \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0435\u0442\u0441\u044F. \u0415\u0441\u043B\u0438 \u043F\u0435\u0440\u0435\u0432\u0435\u0441 \u043D\u0430 \u0441\u0442\u043E\u0440\u043E\u043D\u0435 \u0432\u0430\u0448\u0435\u0439 \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \u043F\u043E \u0446\u0435\u043D\u0435 \u0432\u0445\u043E\u0434\u0430 \u0441\u0442\u0430\u043B \u043D\u0443\u043B\u0435\u0432\u044B\u043C \u0438\u043B\u0438 \u043E\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u043C, \u043F\u0440\u0435\u0438\u043C\u0443\u0449\u0435\u0441\u0442\u0432\u043E \u0438\u0441\u0447\u0435\u0437\u043B\u043E \u2014 \u0432\u044B\u0445\u043E\u0434\u0438\u0442\u044C, \u0434\u0430\u0436\u0435 \u0435\u0441\u043B\u0438 \u0446\u0435\u043B\u044C \u043D\u0435 \u0434\u043E\u0441\u0442\u0438\u0433\u043D\u0443\u0442\u0430."
+      title: "\u0412\u044B\u0439\u0442\u0438 \u043D\u0430 \u0440\u0430\u0437\u0432\u043E\u0440\u043E...
+      detail: "\u041F\u043E\u0441\u043B\u0435 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u043...
     },
     {
       id: "time",
-      title: "\u041D\u0435 \u0442\u044F\u043D\u0443\u0442\u044C \u0434\u043E \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0439 \u043C\u0438\u043D\u0443\u0442\u044B",
-      detail: `\u041A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u043D\u0430 ${horizon} \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u043F\u043E \u0446\u0435\u043D\u0435 BTC \u043F\u0440\u043E\u0442\u0438\u0432 \u0441\u0442\u0440\u0430\u0439\u043A\u0430 \u0432 \u043C\u043E\u043C\u0435\u043D\u0442 \u044D\u043A\u0441\u043F\u0438\u0440\u0430\u0446\u0438\u0438, \u0438 \u0434\u0435\u0440\u0436\u0430\u0442\u044C \u0435\u0433\u043E \u0434\u043E \u043A\u043E\u043D\u0446\u0430 \u043D\u0435 \u0437\u0430\u043F\u0440\u0435\u0449\u0435\u043D\u043E. \u041D\u043E \u0437\u0430 \u043F\u0430\u0440\u0443 \u043C\u0438\u043D\u0443\u0442 \u0434\u043E \u0440\u0430\u0441\u0447\u0451\u0442\u0430 \u0446\u0435\u043D\u0430 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430 \u043F\u043E\u0447\u0442\u0438 \u043D\u0435 \u0434\u0432\u0438\u0433\u0430\u0435\u0442\u0441\u044F: \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u0442\u044C, \u0435\u0441\u043B\u0438 \u0441\u043C\u044B\u0441\u043B\u0430 \u0434\u0435\u0440\u0436\u0430\u0442\u044C \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0435\u0442, \u0438 \u0432\u0445\u043E\u0434\u0438\u0442\u044C \u0437\u0430\u043D\u043E\u0432\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E \u0441\u0432\u0435\u0436\u0435\u043C\u0443 \u0441\u0438\u0433\u043D\u0430\u043B\u0443.`
+      title: "\u041D\u0435 \u0442\u044F\u043D\u0443\u0442\u044C \u0434\u043E \u043F\u043E\u0441\u043...
+      detail: `\u041A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u043D\u0430 ${horizon} \u0440\u0430...
     }
   ];
 }
 function exitRules(side, fairPrice, barMinutes, kellyShare) {
   const name = side === "up" ? "Up" : "Down";
   const horizon = barMinutes >= 60 ? `${Math.round(barMinutes / 60)} \u0447` : `${barMinutes} \u043C\u0438\u043D`;
-  const target = side === "up" ? `\u0426\u0435\u043D\u0430 Up \u0434\u043E\u0439\u0434\u0451\u0442 \u0434\u043E ${ru(fairPrice, 3)}` : `\u0426\u0435\u043D\u0430 Down \u0434\u043E\u0439\u0434\u0451\u0442 \u0434\u043E ${ru(fairPrice, 3)}`;
+  const target = side === "up" ? `\u0426\u0435\u043D\u0430 Up \u0434\u043E\u0439\u0434\u0451\u0442 \...
   return [
     {
       id: "target",
-      title: "\u0417\u0430\u0431\u0440\u0430\u0442\u044C \u043F\u0435\u0440\u0435\u0432\u0435\u0441 \u043D\u0430 \u0446\u0435\u043B\u0438",
-      detail: `${target} \u2014 \u044D\u0442\u043E \u0441\u043F\u0440\u0430\u0432\u0435\u0434\u043B\u0438\u0432\u0430\u044F \u0446\u0435\u043D\u0430 \u043F\u043E \u043C\u043E\u0434\u0435\u043B\u0438. \u0414\u0430\u043B\u044C\u0448\u0435 \u0440\u044B\u043D\u043E\u043A \u043F\u043B\u0430\u0442\u0438\u0442 \u0431\u043E\u043B\u044C\u0448\u0435, \u0447\u0435\u043C \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u0441\u0442\u043E\u0438\u0442: \u043F\u0435\u0440\u0435\u0432\u0435\u0441 \u0432\u044B\u0431\u0440\u0430\u043D \u0434\u043E \u043A\u043E\u043D\u0446\u0430. \u0415\u0441\u043B\u0438 \u043F\u043B\u043E\u0449\u0430\u0434\u043A\u0430 \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u043F\u043E\u0437\u0438\u0446\u0438\u044E \u0434\u043E \u044D\u043A\u0441\u043F\u0438\u0440\u0430\u0446\u0438\u0438, \u044D\u0442\u043E \u043B\u0443\u0447\u0448\u0430\u044F \u0442\u043E\u0447\u043A\u0430 \u0432\u044B\u0445\u043E\u0434\u0430.`
+      title: "\u0417\u0430\u0431\u0440\u0430\u0442\u044C \u043F\u0435\u0440\u0435\u0432\u0435\u0441 ...
+      detail: `${target} \u2014 \u044D\u0442\u043E \u0441\u043F\u0440\u0430\u0432\u0435\u0434\u043B\...
     },
     {
       id: "flip",
       title: "\u0412\u044B\u0439\u0442\u0438 \u043D\u0430 \u0440\u0430\u0437\u0432\u043E\u0440\u043E\u0442\u0435",
-      detail: `\u041F\u043E\u0441\u043B\u0435 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u043D\u043E\u0432\u043E\u0433\u043E \u0431\u0430\u0440\u0430 \u043C\u043E\u0434\u0435\u043B\u044C \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0435\u0442\u0441\u044F. \u0415\u0441\u043B\u0438 \u043F\u0435\u0440\u0435\u0432\u0435\u0441 \u043D\u0430 \u0441\u0442\u043E\u0440\u043E\u043D\u0435 ${name} \u043F\u043E \u0432\u0430\u0448\u0435\u0439 \u0446\u0435\u043D\u0435 \u0432\u0445\u043E\u0434\u0430 \u0441\u0442\u0430\u043B \u043D\u0443\u043B\u0435\u0432\u044B\u043C \u0438\u043B\u0438 \u043E\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u043C, \u043F\u0440\u0435\u0438\u043C\u0443\u0449\u0435\u0441\u0442\u0432\u043E \u0438\u0441\u0447\u0435\u0437\u043B\u043E \u2014 \u0432\u044B\u0445\u043E\u0434\u0438\u0442\u044C, \u0434\u0430\u0436\u0435 \u0435\u0441\u043B\u0438 \u0446\u0435\u043B\u044C \u043D\u0435 \u0434\u043E\u0441\u0442\u0438\u0433\u043D\u0443\u0442\u0430.`
+      detail: `\u041F\u043E\u0441\u043B\u0435 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u043...
     },
     {
       id: "time",
-      title: "\u041D\u0435 \u0442\u044F\u043D\u0443\u0442\u044C \u0434\u043E \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0439 \u043C\u0438\u043D\u0443\u0442\u044B",
-      detail: `\u041A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u043D\u0430 ${horizon} \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u043F\u043E \u0446\u0435\u043D\u0435 BTC \u043F\u0440\u043E\u0442\u0438\u0432 \u0441\u0442\u0440\u0430\u0439\u043A\u0430 \u0432 \u043C\u043E\u043C\u0435\u043D\u0442 \u044D\u043A\u0441\u043F\u0438\u0440\u0430\u0446\u0438\u0438, \u0438 \u0434\u0435\u0440\u0436\u0430\u0442\u044C \u0435\u0433\u043E \u0434\u043E \u043A\u043E\u043D\u0446\u0430 \u043D\u0435 \u0437\u0430\u043F\u0440\u0435\u0449\u0435\u043D\u043E. \u041D\u043E \u0437\u0430 \u043F\u0430\u0440\u0443 \u043C\u0438\u043D\u0443\u0442 \u0434\u043E \u0440\u0430\u0441\u0447\u0451\u0442\u0430 \u0446\u0435\u043D\u0430 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430 \u043F\u043E\u0447\u0442\u0438 \u043D\u0435 \u0434\u0432\u0438\u0433\u0430\u0435\u0442\u0441\u044F: \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u0442\u044C, \u0435\u0441\u043B\u0438 \u0441\u043C\u044B\u0441\u043B\u0430 \u0434\u0435\u0440\u0436\u0430\u0442\u044C \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0435\u0442, \u0438 \u0432\u0445\u043E\u0434\u0438\u0442\u044C \u0437\u0430\u043D\u043E\u0432\u043E \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E \u0441\u0432\u0435\u0436\u0435\u043C\u0443 \u0441\u0438\u0433\u043D\u0430\u043B\u0443.`
+      title: "\u041D\u0435 \u0442\u044F\u043D\u0443\u0442\u044C \u0434\u043E \u043F\u043E\u0441\u043...
+      detail: `\u041A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u043D\u0430 ${horizon} \u0440\u0430...
     },
     {
       id: "size",
       title: "\u041E\u0433\u0440\u0430\u043D\u0438\u0447\u0438\u0442\u044C \u0441\u0442\u0430\u0432\u043A\u0443",
-      detail: kellyShare >= MAX_STAKE_SHARE ? `\u0421\u0442\u0430\u0432\u043A\u0430 \u043D\u0435 \u0431\u043E\u043B\u044C\u0448\u0435 ${ru(MAX_STAKE_SHARE * 100)}% \u043E\u0442 \u0431\u0430\u043D\u043A\u0430: \u044D\u0442\u043E \u043F\u043E\u0442\u043E\u043B\u043E\u043A \u043F\u0440\u0430\u0432\u0438\u043B\u0430, \u0430 \u0440\u0430\u0441\u0447\u0451\u0442 \u041A\u0435\u043B\u043B\u0438 \u0434\u0430\u043B \u0431\u044B \u0431\u043E\u043B\u044C\u0448\u0435 \u2014 \u0442\u0430\u043A\u043E\u0439 \u043F\u0435\u0440\u0435\u0432\u0435\u0441 \u0447\u0430\u0449\u0435 \u043E\u0437\u043D\u0430\u0447\u0430\u0435\u0442 \u043E\u0448\u0438\u0431\u043A\u0443 \u043E\u0446\u0435\u043D\u043A\u0438, \u0447\u0435\u043C \u043D\u0430\u0445\u043E\u0434\u043A\u0443. \u041F\u0440\u0438 \u043F\u0440\u043E\u0438\u0433\u0440\u044B\u0448\u0435 \u0442\u0435\u0440\u044F\u0435\u0442\u0441\u044F \u0432\u0441\u044F \u0441\u0442\u0430\u0432\u043A\u0430, \u0430 \u043D\u0435 \u0435\u0451 \u0447\u0430\u0441\u0442\u044C.` : `\u0421\u0442\u0430\u0432\u043A\u0430 \u043D\u0435 \u0431\u043E\u043B\u044C\u0448\u0435 ${ru(kellyShare * 100)}% \u043E\u0442 \u0431\u0430\u043D\u043A\u0430: \u0440\u0430\u0441\u0447\u0451\u0442 \u041A\u0435\u043B\u043B\u0438, \u0443\u043C\u0435\u043D\u044C\u0448\u0435\u043D\u043D\u044B\u0439 \u0432\u0447\u0435\u0442\u0432\u0435\u0440\u043E. \u041F\u0440\u0438 \u043F\u0440\u043E\u0438\u0433\u0440\u044B\u0448\u0435 \u0442\u0435\u0440\u044F\u0435\u0442\u0441\u044F \u0432\u0441\u044F \u0441\u0442\u0430\u0432\u043A\u0430, \u0430 \u043D\u0435 \u0435\u0451 \u0447\u0430\u0441\u0442\u044C: \u043F\u0440\u0438 \u0441\u0435\u0440\u0438\u0438 \u043D\u0435\u0443\u0434\u0430\u0447 \u0440\u0430\u0437\u043C\u0435\u0440 \u0440\u0430\u0441\u0442\u0451\u0442 \u0431\u044B\u0441\u0442\u0440\u0435\u0435, \u0447\u0435\u043C \u043A\u0430\u0436\u0435\u0442\u0441\u044F.`
+      detail: kellyShare >= MAX_STAKE_SHARE ? `\u0421\u0442\u0430\u0432\u043A\u0430 \u043D\u0435 \u0...
     }
   ];
 }
@@ -14550,7 +14550,7 @@ function advise(model, input, context) {
   const move = Math.log(input.strike / input.spot);
   const probabilities = probabilitiesFor(model, move);
   const costs = input.costPoints / 100;
-  const barMinutes = context.intervalMinutes && context.intervalMinutes > 0 ? context.intervalMinutes : model.intervalMinutes > 0 ? model.intervalMinutes : 15;
+  const barMinutes = context.intervalMinutes && context.intervalMinutes > 0 ? context.intervalMinute...
   const regime = model.regimes[probabilities.regimeIndex] ?? model.regimes[1];
   const pUp = probabilities.up;
   const pDown = probabilities.down;
@@ -14578,7 +14578,7 @@ function advise(model, input, context) {
       distanceTo = "down";
     }
   }
-  const edge = inUpZone ? pUp - (input.priceUp + costs) : inDownZone ? pDown - (1 - input.priceUp + costs) : Math.max(pUp - (input.priceUp + costs), pDown - (1 - input.priceUp + costs));
+  const edge = inUpZone ? pUp - (input.priceUp + costs) : inDownZone ? pDown - (1 - input.priceUp + ...
   const side = inUpZone ? "up" : inDownZone ? "down" : null;
   const fairPrice = side === "down" ? pDown : pUp;
   const marketPrice = side === "down" ? clampPrice(1 - input.priceUp) : input.priceUp;
@@ -14588,24 +14588,24 @@ function advise(model, input, context) {
   const fresh = freshness(context.lastAt, barMinutes, context.now);
   const cautions = [];
   if (fresh.bars === null) {
-    cautions.push("\u0423 \u0440\u044F\u0434\u0430 \u043D\u0435\u0442 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u043D\u043E\u0433\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438: \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C, \u0447\u0442\u043E \u043C\u043E\u0434\u0435\u043B\u044C \u043F\u043E\u0441\u0442\u0440\u043E\u0435\u043D\u0430 \u043F\u043E \u0441\u0432\u0435\u0436\u0435\u043C\u0443 \u0440\u044B\u043D\u043A\u0443.");
+    cautions.push("\u0423 \u0440\u044F\u0434\u0430 \u043D\u0435\u0442 \u043A\u0430\u043B\u0435\u043D...
   }
   if (confidence.level === "low") cautions.push(confidence.text);
   if (regime && regime.bars < 400) {
-    cautions.push(`\u0412 \u0440\u0435\u0436\u0438\u043C\u0435 \xAB${regime.label}\xBB \u0432\u0441\u0435\u0433\u043E ${regime.bars} \u0431\u0430\u0440\u043E\u0432: \u0440\u0435\u0434\u043A\u0438\u0435 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F \u0442\u0430\u043C \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u044B \u0441\u043B\u0430\u0431\u043E.`);
+    cautions.push(`\u0412 \u0440\u0435\u0436\u0438\u043C\u0435 \xAB${regime.label}\xBB \u0432\u0441\...
   }
   if (input.costPoints >= 3) {
-    cautions.push(`\u0418\u0437\u0434\u0435\u0440\u0436\u043A\u0438 ${ru(input.costPoints)} \u043F.\u043F. \u2014 \u044D\u0442\u043E \u0448\u0438\u0440\u043E\u043A\u0430\u044F \u043F\u043E\u043B\u043E\u0441\u0430 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F: \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0435 \u0441\u0438\u0433\u043D\u0430\u043B\u044B \u043D\u0435 \u043E\u0442\u043E\u0431\u044C\u044E\u0442 \u0432\u0445\u043E\u0434.`);
+    cautions.push(`\u0418\u0437\u0434\u0435\u0440\u0436\u043A\u0438 ${ru(input.costPoints)} \u043F.\...
   }
-  const zoneText = thresholds.upEntry === null && thresholds.downEntry === null ? "\u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0437\u043E\u043D \u043D\u0430 \u044D\u0442\u043E\u0439 \u043E\u0441\u0438 \u043D\u0435\u0442" : `\u0440\u043E\u0441\u0442 \u0432\u044B\u0433\u043E\u0434\u0435\u043D \u043D\u0435 \u0434\u043E\u0440\u043E\u0436\u0435 ${thresholds.upEntry === null ? "\u2014" : ru(thresholds.upEntry, 3)}, \u043F\u0430\u0434\u0435\u043D\u0438\u0435 \u2014 \u043D\u0435 \u0434\u0435\u0448\u0435\u0432\u043B\u0435 ${thresholds.downEntry === null ? "\u2014" : ru(thresholds.downEntry, 3)}`;
+  const zoneText = thresholds.upEntry === null && thresholds.downEntry === null ? "\u0442\u043E\u044...
   if (fresh.stale) {
     return {
       verdict: "wait",
       waitKind: "stale",
       side: null,
       headline: "\u0416\u0434\u0430\u0442\u044C",
-      reason: `${fresh.text}. \u041C\u043E\u0434\u0435\u043B\u044C \u043F\u043E\u0441\u0442\u0440\u043E\u0435\u043D\u0430 \u043F\u043E \u043F\u0440\u043E\u0448\u043B\u043E\u043C\u0443 \u0440\u044B\u043D\u043A\u0443, \u0438 \u043B\u044E\u0431\u043E\u0439 \u0432\u0445\u043E\u0434 \u043F\u043E \u043D\u0435\u0439 \u0431\u044B\u043B \u0431\u044B \u0441\u0442\u0430\u0432\u043A\u043E\u0439 \u043D\u0430 \u0438\u0441\u0442\u043E\u0440\u0438\u044E, \u0430 \u043D\u0435 \u043D\u0430 \u0442\u0435\u043A\u0443\u0449\u0438\u0435 \u0446\u0435\u043D\u044B.`,
-      trigger: "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0440\u044F\u0434 \u0441 \u0431\u0438\u0440\u0436\u0438 \u2014 \u0442\u043E\u0433\u0434\u0430 \u043F\u043E\u0440\u043E\u0433\u0438 \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u0430\u044E\u0442\u0441\u044F \u043F\u043E \u0441\u0432\u0435\u0436\u0438\u043C \u0431\u0430\u0440\u0430\u043C.",
+      reason: `${fresh.text}. \u041C\u043E\u0434\u0435\u043B\u044C \u043F\u043E\u0441\u0442\u0440\u0...
+      trigger: "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0440\u044F\u0434 \u0441 \u0431\u0...
       modelProbability: pUp,
       marketPrice: input.priceUp,
       fairPrice: pUp,
@@ -14629,8 +14629,8 @@ function advise(model, input, context) {
       verdict: isUp ? "up" : "down",
       waitKind: null,
       side,
-      headline: isUp ? "\u041F\u043E\u043A\u0443\u043F\u0430\u0442\u044C Up" : "\u041F\u043E\u043A\u0443\u043F\u0430\u0442\u044C Down",
-      reason: `\u0426\u0435\u043D\u0430 ${label} ${ru(marketPrice, 3)} \u043F\u0440\u043E\u0442\u0438\u0432 \u0441\u043F\u0440\u0430\u0432\u0435\u0434\u043B\u0438\u0432\u043E\u0439 ${ru(fairPrice, 3)}: \u0440\u044B\u043D\u043E\u043A \u043E\u0446\u0435\u043D\u0438\u0432\u0430\u0435\u0442 ${direction} \u0434\u0435\u0448\u0435\u0432\u043B\u0435 \u043C\u043E\u0434\u0435\u043B\u0438 \u043D\u0430 ${ru(Math.abs(edge) * 100)} \u043F.\u043F. \u043F\u043E\u0441\u043B\u0435 \u0438\u0437\u0434\u0435\u0440\u0436\u0435\u043A.`,
+      headline: isUp ? "\u041F\u043E\u043A\u0443\u043F\u0430\u0442\u044C Up" : "\u041F\u043E\u043A\u...
+      reason: `\u0426\u0435\u043D\u0430 ${label} ${ru(marketPrice, 3)} \u043F\u0440\u043E\u0442\u043...
       trigger: null,
       modelProbability: isUp ? pUp : pDown,
       marketPrice,
@@ -14649,8 +14649,8 @@ function advise(model, input, context) {
   }
   const inBand = input.priceUp > upEntryRaw && input.priceUp < downEntryRaw;
   const waitKind = inBand ? "band" : "thin";
-  const reason = inBand ? `\u0426\u0435\u043D\u0430 Up ${ru(input.priceUp, 3)} \u043B\u0435\u0436\u0438\u0442 \u0432 \u043F\u043E\u043B\u043E\u0441\u0435 \u0438\u0437\u0434\u0435\u0440\u0436\u0435\u043A ${ru(upEntryRaw * 100)}\u2013${ru(downEntryRaw * 100)} \u043A\u043E\u043F\u0435\u0435\u043A \u043D\u0430 \u0434\u043E\u043B\u043B\u0430\u0440: \u043D\u0430 \u043E\u0431\u0435\u0438\u0445 \u0441\u0442\u043E\u0440\u043E\u043D\u0430\u0445 \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u044F \u0438 \u0441\u043F\u0440\u0435\u0434 \u0441\u044A\u0435\u0434\u0430\u044E\u0442 \u043F\u0435\u0440\u0435\u0432\u0435\u0441 \u043C\u043E\u0434\u0435\u043B\u0438.` : `\u0424\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u0435\u0440\u0435\u0432\u0435\u0441 \u0435\u0441\u0442\u044C, \u043D\u043E \u043E\u043D \u043C\u0435\u043D\u044C\u0448\u0435 ${ru(MIN_EDGE * 100)} \u043F.\u043F. \u2014 \u044D\u0442\u043E \u0441\u043E\u043F\u043E\u0441\u0442\u0430\u0432\u0438\u043C\u043E \u0441 \u043F\u043E\u0433\u0440\u0435\u0448\u043D\u043E\u0441\u0442\u044C\u044E \u043E\u0446\u0435\u043D\u043A\u0438 \u0445\u0432\u043E\u0441\u0442\u0430, \u0430 \u043D\u0435 \u0441 \u043F\u0440\u0435\u0438\u043C\u0443\u0449\u0435\u0441\u0442\u0432\u043E\u043C.`;
-  const trigger = distanceTo === "up" && thresholds.upEntry !== null ? `\u041F\u043E\u043A\u0443\u043F\u0430\u0442\u044C Up \u0441\u0442\u0430\u043D\u0435\u0442 \u043E\u0441\u043C\u044B\u0441\u043B\u0435\u043D\u043D\u043E, \u043A\u043E\u0433\u0434\u0430 \u0446\u0435\u043D\u0430 Up \u043E\u043F\u0443\u0441\u0442\u0438\u0442\u0441\u044F \u0434\u043E ${ru(upZone * 100)} \u043A\u043E\u043F\u0435\u0439\u043A\u0438 \u0438\u043B\u0438 \u043D\u0438\u0436\u0435 (\u0441\u0435\u0439\u0447\u0430\u0441 ${ru(input.priceUp * 100)}).` : distanceTo === "down" && thresholds.downEntry !== null ? `\u041F\u043E\u043A\u0443\u043F\u0430\u0442\u044C Down \u0441\u0442\u0430\u043D\u0435\u0442 \u043E\u0441\u043C\u044B\u0441\u043B\u0435\u043D\u043D\u043E, \u043A\u043E\u0433\u0434\u0430 \u0446\u0435\u043D\u0430 Up \u043F\u043E\u0434\u043D\u0438\u043C\u0435\u0442\u0441\u044F \u0434\u043E ${ru(downZone * 100)} \u043A\u043E\u043F\u0435\u0439\u043A\u0438 \u0438\u043B\u0438 \u0432\u044B\u0448\u0435 (\u0441\u0435\u0439\u0447\u0430\u0441 ${ru(input.priceUp * 100)}).` : `\u0422\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0437\u043E\u043D \u043D\u0435\u0442: ${zoneText}.`;
+  const reason = inBand ? `\u0426\u0435\u043D\u0430 Up ${ru(input.priceUp, 3)} \u043B\u0435\u0436\u0...
+  const trigger = distanceTo === "up" && thresholds.upEntry !== null ? `\u041F\u043E\u043A\u0443\u04...
   return {
     verdict: "wait",
     waitKind,
@@ -14713,17 +14713,17 @@ function diagnoseSource(env = process.env) {
   const proxy = network.httpsProxy ?? network.httpProxy;
   if (proxy === null) {
     warnings.push(
-      "\u0412 \u043E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u0438 \u043D\u0435 \u0437\u0430\u0434\u0430\u043D HTTPS_PROXY: \u0435\u0441\u043B\u0438 \u043A\u043E\u043D\u0442\u0443\u0440 \u0432\u044B\u043F\u0443\u0441\u043A\u0430\u0435\u0442 \u043D\u0430\u0440\u0443\u0436\u0443 \u0442\u043E\u043B\u044C\u043A\u043E \u0447\u0435\u0440\u0435\u0437 \u043F\u0440\u043E\u043A\u0441\u0438, \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u043D\u0435 \u043F\u0440\u043E\u0439\u0434\u0451\u0442."
+      "\u0412 \u043E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u0438 \u043D\u0435 \u0437\u0430\u0434...
     );
   } else if (!network.envProxyFlag) {
     warnings.push(
-      `\u041F\u0440\u043E\u043A\u0441\u0438 ${proxy} \u0437\u0430\u0434\u0430\u043D, \u043D\u043E NODE_USE_ENV_PROXY \u043D\u0435 \u0432\u043A\u043B\u044E\u0447\u0451\u043D: \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u044B\u0439 fetch \u0432 Node 24 \u0442\u0430\u043A\u043E\u0439 \u043F\u0440\u043E\u043A\u0441\u0438 \u0438\u0433\u043D\u043E\u0440\u0438\u0440\u0443\u0435\u0442.`
+      `\u041F\u0440\u043E\u043A\u0441\u0438 ${proxy} \u0437\u0430\u0434\u0430\u043D, \u043D\u043E NO...
     );
   }
   if (source === "env") {
-    warnings.push(`\u0410\u0434\u0440\u0435\u0441 OKX \u043F\u043E\u0434\u043C\u0435\u043D\u0451\u043D \u043F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0439 APP_OKX_BASE \u043D\u0430 ${base}: \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435, \u0447\u0442\u043E \u044D\u0442\u043E \u0442\u043E\u0442 \u0436\u0435 \u043A\u043E\u043D\u0442\u0443\u0440.`);
+    warnings.push(`\u0410\u0434\u0440\u0435\u0441 OKX \u043F\u043E\u0434\u043C\u0435\u043D\u0451\u04...
   }
-  const proxyText = proxy === null ? "\u041F\u0440\u043E\u043A\u0441\u0438 \u043D\u0435 \u0437\u0430\u0434\u0430\u043D \u2014 \u0437\u0430\u043F\u0440\u043E\u0441 \u043F\u043E\u0439\u0434\u0451\u0442 \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E" : network.envProxyFlag ? `\u041F\u0440\u043E\u043A\u0441\u0438 ${proxy}, \u0444\u043B\u0430\u0433 NODE_USE_ENV_PROXY \u0432\u043A\u043B\u044E\u0447\u0451\u043D` : `\u041F\u0440\u043E\u043A\u0441\u0438 ${proxy}, \u043D\u043E \u0444\u043B\u0430\u0433 NODE_USE_ENV_PROXY \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D \u2014 fetch \u0435\u0433\u043E \u043D\u0435 \u0443\u0432\u0438\u0434\u0438\u0442`;
+  const proxyText = proxy === null ? "\u041F\u0440\u043E\u043A\u0441\u0438 \u043D\u0435 \u0437\u0430...
   return {
     base,
     baseSource: source,
@@ -14735,7 +14735,7 @@ function diagnoseSource(env = process.env) {
 }
 
 // src/config.ts
-var APP_TITLE = "\u0410\u043D\u0430\u043B\u0438\u0437 \u044D\u043A\u0441\u0442\u0440\u0435\u043C\u0430\u043B\u044C\u043D\u044B\u0445 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0439 BTC";
+var APP_TITLE = "\u0410\u043D\u0430\u043B\u0438\u0437 \u044D\u043A\u0441\u0442\u0440\u0435\u043C\u04...
 var APP_STYLE = "iskra";
 
 // src/chart.ts
@@ -14865,12 +14865,12 @@ function buildChart(input) {
     const wickBottom = geo.priceToY(candle.low);
     const tone = up ? "chart__candle--up" : "chart__candle--down";
     const when = timeKnown ? fullLabel(candle.openTime) : barLabel(index);
-    const tip = `${when} \xB7 O ${fmt(candle.open)} \xB7 H ${fmt(candle.high)} \xB7 L ${fmt(candle.low)} \xB7 C ${fmt(candle.close)}`;
+    const tip = `${when} \xB7 O ${fmt(candle.open)} \xB7 H ${fmt(candle.high)} \xB7 L ${fmt(candle.l...
     bodies.push(
-      `<g class="chart__candle ${tone}" data-i="${index}"><line x1="${center.toFixed(2)}" y1="${wickTop.toFixed(2)}" x2="${center.toFixed(2)}" y2="${wickBottom.toFixed(2)}" class="chart__wick" /><rect x="${(center - geo.bodyWidth / 2).toFixed(2)}" y="${bodyTop.toFixed(2)}" width="${geo.bodyWidth.toFixed(2)}" height="${bodyHeight.toFixed(2)}" class="chart__body" /></g>`
+      `<g class="chart__candle ${tone}" data-i="${index}"><line x1="${center.toFixed(2)}" y1="${wick...
     );
     hits.push(
-      `<rect x="${(geo.left + geo.slot * index).toFixed(2)}" y="${PAD_TOP}" width="${geo.slot.toFixed(2)}" height="${PLOT_HEIGHT}" class="chart__hit" data-i="${index}" data-tip="${tip}" />`
+      `<rect x="${(geo.left + geo.slot * index).toFixed(2)}" y="${PAD_TOP}" width="${geo.slot.toFixe...
     );
   }
   const levelLines = [];
@@ -14884,25 +14884,25 @@ function buildChart(input) {
     const anchor = side === "left" ? "start" : "end";
     const textX = side === "left" ? PAD_LEFT + 4 : PLOT_RIGHT - 4;
     const x = side === "left" ? PAD_LEFT + 1 : PLOT_RIGHT - 3 - width;
-    return `<g class="chart__level-chip"><rect x="${x.toFixed(2)}" y="${top.toFixed(2)}" width="${width}" height="12" rx="3" class="chart__level-chip-bg" /><text x="${textX.toFixed(2)}" y="${(y - 4.5).toFixed(2)}" text-anchor="${anchor}" class="chart__level-label ${tone}">${text}</text></g>`;
+    return `<g class="chart__level-chip"><rect x="${x.toFixed(2)}" y="${top.toFixed(2)}" width="${wi...
   };
   if (spotY !== null && input.spot !== null) {
     levelLines.push(
-      `<line x1="${PAD_LEFT}" y1="${spotY.toFixed(2)}" x2="${PLOT_RIGHT.toFixed(2)}" y2="${spotY.toFixed(2)}" class="chart__level chart__level--spot" />`
+      `<line x1="${PAD_LEFT}" y1="${spotY.toFixed(2)}" x2="${PLOT_RIGHT.toFixed(2)}" y2="${spotY.toF...
     );
     levelLabels.push(levelLabel(spotY, `\u0441\u043F\u043E\u0442 ${short(input.spot)}`, "chart__level-label--spot", "left"));
   }
   if (strikeY !== null && input.strike !== null) {
     levelLines.push(
-      `<line x1="${PAD_LEFT}" y1="${strikeY.toFixed(2)}" x2="${PLOT_RIGHT.toFixed(2)}" y2="${strikeY.toFixed(2)}" class="chart__level chart__level--strike" />`
+      `<line x1="${PAD_LEFT}" y1="${strikeY.toFixed(2)}" x2="${PLOT_RIGHT.toFixed(2)}" y2="${strikeY...
     );
     levelLabels.push(
-      levelLabel(strikeY, `\u0441\u0442\u0440\u0430\u0439\u043A ${short(input.strike)}`, "chart__level-label--strike", crowded ? "right" : "left")
+      levelLabel(strikeY, `\u0441\u0442\u0440\u0430\u0439\u043A ${short(input.strike)}`, "chart__lev...
     );
   }
   const timeParts = [];
   if (candles.length > 0) {
-    const positions = candles.length === 1 ? [0] : [0, Math.floor(candles.length / 3), Math.floor(2 * candles.length / 3), candles.length - 1];
+    const positions = candles.length === 1 ? [0] : [0, Math.floor(candles.length / 3), Math.floor(2 ...
     for (const position of positions) {
       const candle = candles[position];
       if (!candle) continue;
@@ -14910,11 +14910,11 @@ function buildChart(input) {
       const anchor = position === 0 ? "start" : position === candles.length - 1 ? "end" : "middle";
       const caption = timeKnown ? tickLabel(candle.openTime, input.intervalMinutes) : barLabel(position);
       timeParts.push(
-        `<text x="${center.toFixed(2)}" y="${CHART_HEIGHT - 6}" class="chart__axis chart__axis--x" text-anchor="${anchor}">${caption}</text>`
+        `<text x="${center.toFixed(2)}" y="${CHART_HEIGHT - 6}" class="chart__axis chart__axis--x" t...
       );
     }
   }
-  const svg = `<svg class="chart__svg" viewBox="0 0 ${CHART_WIDTH} ${CHART_HEIGHT}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="\u0421\u0432\u0435\u0447\u043D\u043E\u0439 \u0433\u0440\u0430\u0444\u0438\u043A BTC \u0437\u0430 ${candles.length} \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u043E\u0432"><g class="chart__grid-layer">${gridParts.join("")}</g><g class="chart__series">${bodies.join("")}</g><g class="chart__levels">${levelLines.join("")}</g><g class="chart__level-labels">${levelLabels.join("")}</g><g class="chart__x-axis">${timeParts.join("")}</g><g class="chart__hits">${hits.join("")}</g></svg>`;
+  const svg = `<svg class="chart__svg" viewBox="0 0 ${CHART_WIDTH} ${CHART_HEIGHT}" preserveAspectRa...
   let dataLow = Number.POSITIVE_INFINITY;
   let dataHigh = Number.NEGATIVE_INFINITY;
   for (const candle of candles) {
@@ -14956,9 +14956,9 @@ var signedPercent = (value, digits = 3) => {
     maximumFractionDigits: digits
   })}%`;
 };
-var money = (value, digits = 2) => value.toLocaleString("ru-RU", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-var price = (value, digits = 2) => value.toLocaleString("ru-RU", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-var REGIME_LABELS2 = ["\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u044B\u0439 \u0440\u044B\u043D\u043E\u043A", "\u0421\u0440\u0435\u0434\u043D\u044F\u044F \u0432\u043E\u043B\u0430\u0442\u0438\u043B\u044C\u043D\u043E\u0441\u0442\u044C", "\u0410\u043A\u0442\u0438\u0432\u043D\u044B\u0439 \u0440\u044B\u043D\u043E\u043A"];
+var money = (value, digits = 2) => value.toLocaleString("ru-RU", { minimumFractionDigits: digits, ma...
+var price = (value, digits = 2) => value.toLocaleString("ru-RU", { minimumFractionDigits: digits, ma...
+var REGIME_LABELS2 = ["\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u044B\u0439 \u0440\u044B\u043D\u04...
 var REGIME_TONES = ["badge--success", "badge--accent", "badge--danger"];
 function regimeBadge(index) {
   return `<span class="badge ${REGIME_TONES[index] ?? "badge--accent"}">${escapeHTML(
@@ -14988,24 +14988,24 @@ function moment(at) {
 }
 function sourceAge(lastAt, intervalMinutes) {
   if (lastAt === null) {
-    return { text: "\u0412 \u0444\u0430\u0439\u043B\u0435 \u043D\u0435\u0442 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u043D\u043E\u0433\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u2014 \u0441\u0432\u0435\u0436\u0435\u0441\u0442\u044C \u043D\u0435 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0438\u0442\u044C", tone: "status--warn" };
+    return { text: "\u0412 \u0444\u0430\u0439\u043B\u0435 \u043D\u0435\u0442 \u043A\u0430\u043B\u043...
   }
   const barMs = Math.max(1, intervalMinutes) * 6e4;
   const bars = Math.max(0, Math.round((Date.now() - lastAt) / barMs));
   if (bars <= 1) {
-    return { text: "\u0420\u044F\u0434 \u0441\u0432\u0435\u0436\u0438\u0439: \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440 \u0442\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u043E \u0437\u0430\u043A\u0440\u044B\u043B\u0441\u044F", tone: "status--ok" };
+    return { text: "\u0420\u044F\u0434 \u0441\u0432\u0435\u0436\u0438\u0439: \u043F\u043E\u0441\u043...
   }
   if (bars <= 4) {
-    return { text: `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440 ${bars} \u0448\u0430\u0433\u0430 \u043D\u0430\u0437\u0430\u0434 \u2014 \u0434\u0430\u043D\u043D\u044B\u0445 \u0434\u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E \u0434\u043B\u044F \u0440\u0430\u0441\u0447\u0451\u0442\u0430`, tone: "status--ok" };
+    return { text: `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440 ${bars...
   }
   if (bars <= 96) {
     return {
-      text: `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440 ${bars} \u0448\u0430\u0433\u043E\u0432 \u043D\u0430\u0437\u0430\u0434 (\u043E\u043A\u043E\u043B\u043E ${Math.round(bars / 4)} \u0447) \u2014 \u0440\u044F\u0434 \u0440\u0430\u0431\u043E\u0447\u0438\u0439, \u043D\u043E \u043D\u0435 \u0436\u0438\u0432\u043E\u0439`,
+      text: `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440 ${bars} \u044...
       tone: "status--warn"
     };
   }
   const days = Math.round(bars / 96);
-  return { text: `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440 ${days} \u0434\u043D. \u043D\u0430\u0437\u0430\u0434 \u2014 \u0440\u044B\u043D\u043E\u043A \u0443\u0436\u0435 \u0434\u0440\u0443\u0433\u043E\u0439, \u0440\u044F\u0434 \u0443\u0441\u0442\u0430\u0440\u0435\u043B`, tone: "status--error" };
+  return { text: `\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440 ${days} ...
 }
 function changePercent(model) {
   if (model.firstPrice <= 0) return 0;
@@ -15022,26 +15022,26 @@ function dataCard(data, refresh) {
   const age = sourceAge(dataset.lastAt, dataset.intervalMinutes);
   const change = changePercent(model);
   const uploaded = dataset.kind === "uploaded";
-  const interval = dataset.intervalMinutes >= 60 ? `${(dataset.intervalMinutes / 60).toFixed(dataset.intervalMinutes % 60 === 0 ? 0 : 1)} \u0447` : `${dataset.intervalMinutes} \u043C\u0438\u043D`;
-  const gapsNote = dataset.gaps > 0 ? `${dataset.gaps} \u0440\u0430\u0437\u0440\u044B\u0432(\u043E\u0432) \u043F\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438` : dataset.lastAt !== null ? "\u041F\u0440\u043E\u043F\u0443\u0441\u043A\u043E\u0432 \u043F\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u043D\u0435\u0442" : "\u041A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u043D\u044B\u0435 \u0440\u0430\u0437\u0440\u044B\u0432\u044B \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u043B\u0438\u0441\u044C";
+  const interval = dataset.intervalMinutes >= 60 ? `${(dataset.intervalMinutes / 60).toFixed(dataset...
+  const gapsNote = dataset.gaps > 0 ? `${dataset.gaps} \u0440\u0430\u0437\u0440\u044B\u0432(\u043E\u...
   const built = Number.isFinite(Date.parse(builtAt)) ? Date.parse(builtAt) : null;
   return `<section class="card card--pad" id="data">
     <p class="section__title">\u0414\u0430\u043D\u043D\u044B\u0435 \u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A</p>
     <div class="kpis">
-      <div class="kpi"><span class="kpi__label">\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A</span><span class="kpi__value kpi__value--small">${escapeHTML(
-    dataset.kind === "venue" ? `${venueName(dataset.venue)}, ${dataset.intervalMinutes} \u043C\u0438\u043D` : dataset.kind === "uploaded" ? "\u0412\u0430\u0448 \u0444\u0430\u0439\u043B" : "Binance BTCUSDT (\u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043E)"
+      <div class="kpi"><span class="kpi__label">\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A</sp...
+    dataset.kind === "venue" ? `${venueName(dataset.venue)}, ${dataset.intervalMinutes} \u043C\u0438...
   )}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0411\u0430\u0440\u043E\u0432</span><span class="kpi__value">${model.bars.toLocaleString("ru-RU")}</span></div>
+      <div class="kpi"><span class="kpi__label">\u0411\u0430\u0440\u043E\u0432</span><span class="kp...
       <div class="kpi"><span class="kpi__label">\u0428\u0430\u0433</span><span class="kpi__value">${interval}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u0437\u0430 \u043F\u0435\u0440\u0438\u043E\u0434</span><span class="kpi__value">${change > 0 ? "+" : "\u2212"}${Math.abs(change).toLocaleString("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span></div>
+      <div class="kpi"><span class="kpi__label">\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u04...
     </div>
     <dl class="facts">
       <div><dt>\u041F\u043B\u043E\u0449\u0430\u0434\u043A\u0430</dt><dd>${escapeHTML(venueName(dataset.venue))}</dd></div>
       <div><dt>\u0420\u044F\u0434</dt><dd>${escapeHTML(dataset.source)}</dd></div>
       <div><dt>\u041F\u0435\u0440\u0432\u044B\u0439 \u0431\u0430\u0440</dt><dd>${moment(dataset.firstAt)}</dd></div>
-      <div><dt>\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440</dt><dd>${moment(dataset.lastAt)}${dataset.lastAt === null ? "" : " (\u041C\u0421\u041A)"}</dd></div>
-      <div><dt>${dataset.kind === "venue" ? "\u041F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u044F" : "\u0424\u0430\u0439\u043B"}</dt><dd>${dataset.kind === "venue" ? "\u0431\u0438\u0440\u0436\u0430 \u043E\u0442\u0434\u0430\u0451\u0442 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u0432\u0435\u0447\u0438 \u0431\u0435\u0437 \u043A\u043B\u044E\u0447\u0430" : uploaded ? escapeHTML(dataset.label) : "\u2014 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u0430\u044F \u0438\u0441\u0442\u043E\u0440\u0438\u044F, \u0444\u0430\u0439\u043B \u043D\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u043B\u0441\u044F"}</dd></div>
-      <div><dt>${dataset.kind === "venue" ? "\u041F\u043E\u043B\u0443\u0447\u0435\u043D\u043E \u0441 \u0431\u0438\u0440\u0436\u0438" : "\u0417\u0430\u0433\u0440\u0443\u0436\u0435\u043D"}</dt><dd>${dataset.uploadedAt ? moment(Date.parse(dataset.uploadedAt)) : "\u2014"}</dd></div>
+      <div><dt>\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u0430\u0440</dt><dd>${m...
+      <div><dt>${dataset.kind === "venue" ? "\u041F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\...
+      <div><dt>${dataset.kind === "venue" ? "\u041F\u043E\u043B\u0443\u0447\u0435\u043D\u043E \u0441...
       <div><dt>\u041C\u043E\u0434\u0435\u043B\u044C \u0441\u043E\u0431\u0440\u0430\u043D\u0430</dt><dd>${moment(built)}</dd></div>
       <div><dt>\u0426\u0435\u043B\u043E\u0441\u0442\u043D\u043E\u0441\u0442\u044C</dt><dd>${gapsNote}</dd></div>
     </dl>
@@ -15049,40 +15049,40 @@ function dataCard(data, refresh) {
     ${refreshNote(refresh)}
     ${diagnosticsBlock(refresh)}
     <form method="post" action="refresh" class="actions" id="refresh-form">
-      <button class="btn-primary" type="submit">\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0441 OKX \u0441\u0435\u0439\u0447\u0430\u0441</button>
-      <span class="hint hint--inline">\u041F\u0440\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0438 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u0441\u0430\u043C\u043E</span>
+      <button class="btn-primary" type="submit">\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0...
+      <span class="hint hint--inline">\u041F\u0440\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\...
     </form>
     <form class="stack" method="post" action="data" enctype="multipart/form-data" id="data-form">
       <input type="hidden" name="action" value="upload" />
-      <label class="field"><span class="field__label">\u0421\u0432\u043E\u0439 \u0444\u0430\u0439\u043B: CSV \u0441 \u0446\u0435\u043D\u0430\u043C\u0438 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F</span><input type="file" name="file" accept=".csv,.txt,text/csv,text/plain" required /></label>
-      <p class="actions"><button class="btn-primary" type="submit">\u0417\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0438 \u043F\u0435\u0440\u0435\u0441\u043E\u0431\u0440\u0430\u0442\u044C</button></p>
+      <label class="field"><span class="field__label">\u0421\u0432\u043E\u0439 \u0444\u0430\u0439\u0...
+      <p class="actions"><button class="btn-primary" type="submit">\u0417\u0430\u0433\u0440\u0443\u0...
     </form>
-    ${uploaded ? `<form method="post" action="data"><input type="hidden" name="action" value="reset" /><button class="btn-danger" type="submit">\u0412\u0435\u0440\u043D\u0443\u0442\u044C \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u0443\u044E \u0438\u0441\u0442\u043E\u0440\u0438\u044E</button></form>` : ""}
-    <p class="hint">\u0424\u043E\u0440\u043C\u0430\u0442: \u043A\u043E\u043B\u043E\u043D\u043A\u0430 <code>close</code> \u0438\u043B\u0438 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u0430\u044F \u0441\u0432\u0435\u0447\u0430 open/high/low/close, \u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C \u2014 \u0437\u0430\u043F\u044F\u0442\u0430\u044F, \u0442\u043E\u0447\u043A\u0430 \u0441 \u0437\u0430\u043F\u044F\u0442\u043E\u0439 \u0438\u043B\u0438 \u0442\u0430\u0431\u0443\u043B\u044F\u0446\u0438\u044F. \u041D\u0435 \u043C\u0435\u043D\u044C\u0448\u0435 1200 \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u0439. \u0412\u0440\u0435\u043C\u044F \u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E: \u0431\u0435\u0437 \u043D\u0435\u0433\u043E \u043C\u043E\u0434\u0435\u043B\u044C \u0432\u0441\u0451 \u0440\u0430\u0432\u043D\u043E \u0441\u0442\u0440\u043E\u0438\u0442\u0441\u044F, \u043D\u043E \u0441\u0432\u0435\u0436\u0435\u0441\u0442\u044C \u0440\u044F\u0434\u0430 \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u0442\u0441\u044F. \u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0438\u0434\u0451\u0442 \u0441 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u044B\u0445 \u0441\u0432\u0435\u0447\u0435\u0439 OKX \u043F\u0440\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0438 \u044D\u043A\u0440\u0430\u043D\u0430; \u0441\u0432\u043E\u0439 \u0444\u0430\u0439\u043B \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u0437\u0430\u043F\u0430\u0441\u043D\u044B\u043C \u043F\u0443\u0442\u0451\u043C \u0438 \u0437\u0430\u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u044F\u0434 \u0434\u043E \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u0433\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F \u0441 \u0431\u0438\u0440\u0436\u0438.</p>
+    ${uploaded ? `<form method="post" action="data"><input type="hidden" name="action" value="reset"...
+    <p class="hint">\u0424\u043E\u0440\u043C\u0430\u0442: \u043A\u043E\u043B\u043E\u043D\u043A\u0430...
   </section>`;
 }
 function diagnosticsBlock(refresh) {
   const diag = diagnoseSource();
   const lastUrl = refresh?.url ?? refreshState().lastUrl;
-  const origin = diag.baseSource === "env" ? '<span class="badge badge--accent">\u0430\u0434\u0440\u0435\u0441 \u0437\u0430\u0434\u0430\u043D \u043E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u0435\u043C</span>' : '<span class="badge">\u0430\u0434\u0440\u0435\u0441 \u0438\u0437 \u0441\u0431\u043E\u0440\u043A\u0438</span>';
+  const origin = diag.baseSource === "env" ? '<span class="badge badge--accent">\u0430\u0434\u0440\u...
   const warnings = diag.warnings.map((text) => `<li>${escapeHTML(text)}</li>`).join("");
   return `<details class="diag">
-    <summary>\u0414\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u043A\u0430 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430</summary>
+    <summary>\u0414\u0438\u0430\u0433\u043D\u043E\u0441\u0442\u0438\u043A\u0430 \u0438\u0441\u0442\u...
     <dl class="facts">
-      <div><dt>\u0410\u0434\u0440\u0435\u0441 \u0437\u0430\u043F\u0440\u043E\u0441\u0430</dt><dd><code>${escapeHTML(diag.base)}</code> ${origin}</dd></div>
+      <div><dt>\u0410\u0434\u0440\u0435\u0441 \u0437\u0430\u043F\u0440\u043E\u0441\u0430</dt><dd><co...
       <div><dt>\u041F\u0443\u0442\u044C</dt><dd><code>/api/v5/market/history-candles</code>, limit ${OKX.pageLimit}</dd></div>
       <div><dt>\u0412\u044B\u0445\u043E\u0434 \u0432 \u0441\u0435\u0442\u044C</dt><dd>${escapeHTML(diag.networkText)}</dd></div>
-      <div><dt>\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0437\u0430\u043F\u0440\u043E\u0441</dt><dd>${lastUrl === null ? "\u0435\u0449\u0451 \u043D\u0435 \u0431\u044B\u043B\u043E" : `<code>${escapeHTML(lastUrl)}</code>`}</dd></div>
+      <div><dt>\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0437\u0430\u043F\u0440\u043E...
     </dl>
     ${warnings === "" ? "" : `<ul class="cautions">${warnings}</ul>`}
-    <p class="hint">\u041F\u043E\u043B\u0435 \u0434\u043E\u043C\u0435\u043D\u043E\u0432 \u0432 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u2014 \u044D\u0442\u043E \u0441\u043F\u0438\u0441\u043E\u043A \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043D\u043D\u044B\u0445 \u0430\u0434\u0440\u0435\u0441\u043E\u0432 (\xAB\u0412\u043D\u0435\u0448\u043D\u0438\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F\xBB), \u0430 \u043D\u0435 \u0430\u0434\u0440\u0435\u0441 \u0437\u0430\u043F\u0440\u043E\u0441\u0430. \u041F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0447\u0438\u0442\u0430\u0435\u0442 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u0432\u0435\u0447\u0438 OKX \u043F\u043E \u0430\u0434\u0440\u0435\u0441\u0443 \u0432\u044B\u0448\u0435; \u043F\u043E\u0434\u043C\u0435\u043D\u0438\u0442\u044C \u0435\u0433\u043E \u043C\u043E\u0436\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u0430\u044F \u043E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u044F APP_OKX_BASE.</p>
+    <p class="hint">\u041F\u043E\u043B\u0435 \u0434\u043E\u043C\u0435\u043D\u043E\u0432 \u0432 \u043...
   </details>`;
 }
 function refreshNote(refresh) {
   if (!refresh) return "";
   if (refresh.outcome === "failed") {
     const reason = refresh.message.replace(/[.\s]+$/, "");
-    return `<p class="status status--error">\u0411\u0438\u0440\u0436\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430: ${escapeHTML(reason)}. \u0420\u0430\u0441\u0447\u0451\u0442 \u0438\u0434\u0451\u0442 \u043F\u043E \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u043E\u043C\u0443 \u0440\u044F\u0434\u0443.</p>`;
+    return `<p class="status status--error">\u0411\u0438\u0440\u0436\u0430 \u043D\u0435\u0434\u043E\...
   }
   if (refresh.outcome === "pending") {
     return `<p class="status status--warn">${escapeHTML(refresh.message)}</p>`;
@@ -15094,8 +15094,8 @@ function refreshNote(refresh) {
 }
 function disclaimer() {
   return `<section class="card card--pad note">
-    <p class="note__title">\u0427\u0442\u043E \u0437\u0434\u0435\u0441\u044C \u043C\u043E\u0436\u043D\u043E \u0438 \u0447\u0435\u0433\u043E \u043D\u0435\u043B\u044C\u0437\u044F \u0436\u0434\u0430\u0442\u044C</p>
-    <p>\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u0438 \u0441\u0447\u0438\u0442\u0430\u044E\u0442\u0441\u044F \u043F\u043E \u0438\u0441\u0442\u043E\u0440\u0438\u0447\u0435\u0441\u043A\u0438\u043C \u0445\u0432\u043E\u0441\u0442\u0430\u043C BTC \u0438 \u0441\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u0441 \u0446\u0435\u043D\u043E\u0439 \u0432\u0445\u043E\u0434\u0430. \u042D\u0442\u043E \u043E\u0446\u0435\u043D\u043A\u0430 \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u0438, \u0430 \u043D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u0430\u043D\u0438\u0435: \u043C\u043E\u0434\u0435\u043B\u044C \u043D\u0435 \u0437\u043D\u0430\u0435\u0442 \u043D\u043E\u0432\u043E\u0441\u0442\u0435\u0439, \u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u0438 \u0438 \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u0439 \u043A\u043E\u043D\u043A\u0440\u0435\u0442\u043D\u043E\u0439 \u043F\u043B\u043E\u0449\u0430\u0434\u043A\u0438, \u0430 \u0440\u0435\u0434\u043A\u043E\u0435 \u0441\u043E\u0431\u044B\u0442\u0438\u0435 \u043D\u0430 \u043A\u043E\u0440\u043E\u0442\u043A\u043E\u043C \u043E\u0442\u0440\u0435\u0437\u043A\u0435 \u0438\u0441\u0442\u043E\u0440\u0438\u0438 \u043C\u043E\u0436\u0435\u0442 \u0432\u0441\u0442\u0440\u0435\u0442\u0438\u0442\u044C\u0441\u044F \u043E\u0434\u0438\u043D \u0440\u0430\u0437. \u0414\u043E\u0445\u043E\u0434\u043D\u043E\u0441\u0442\u044C \xAB$1 262 \u0432 \u0434\u0435\u043D\u044C\xBB \u0438\u0437 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u044F \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043D\u0435 \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442 \u0438 \u043D\u0435 \u043E\u0431\u0435\u0449\u0430\u0435\u0442.</p>
+    <p class="note__title">\u0427\u0442\u043E \u0437\u0434\u0435\u0441\u044C \u043C\u043E\u0436\u043...
+    <p>\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u0438 \u0441\u0447\u0438\u0442\u...
   </section>`;
 }
 function modelSummary(model) {
@@ -15109,66 +15109,66 @@ function modelSummary(model) {
       </tr>`
   ).join("");
   return `<section class="card card--pad" id="model">
-    <p class="section__title">\u041A\u0430\u043A \u043F\u043E\u0441\u0442\u0440\u043E\u0435\u043D\u0430 \u043C\u043E\u0434\u0435\u043B\u044C</p>
+    <p class="section__title">\u041A\u0430\u043A \u043F\u043E\u0441\u0442\u0440\u043E\u0435\u043D\u0...
     <div class="kpis">
-      <div class="kpi"><span class="kpi__label">\u0426\u0435\u043D\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0433\u043E \u0431\u0430\u0440\u0430</span><span class="kpi__value">$${price(model.lastPrice)}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0412\u043E\u043B\u0430\u0442\u0438\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u0434\u043D\u044F</span><span class="kpi__value">${pct(model.dailyVol, 2)}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0420\u0435\u0436\u0438\u043C \u0440\u044B\u043D\u043A\u0430</span><span class="kpi__value">${regimeBadge(model.currentRegime)}</span></div>
-      <div class="kpi"><span class="kpi__label">\u041A\u0443\u0440\u0442\u043E\u0437\u0438\u0441</span><span class="kpi__value">${model.kurtosis.toFixed(1)}</span></div>
+      <div class="kpi"><span class="kpi__label">\u0426\u0435\u043D\u0430 \u043F\u043E\u0441\u043B\u0...
+      <div class="kpi"><span class="kpi__label">\u0412\u043E\u043B\u0430\u0442\u0438\u043B\u044C\u04...
+      <div class="kpi"><span class="kpi__label">\u0420\u0435\u0436\u0438\u043C \u0440\u044B\u043D\u0...
+      <div class="kpi"><span class="kpi__label">\u041A\u0443\u0440\u0442\u043E\u0437\u0438\u0441</sp...
     </div>
-    <svg class="spark" viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 96 \u0431\u0430\u0440\u043E\u0432 \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0433\u043E \u0440\u044F\u0434\u0430 BTC">
+    <svg class="spark" viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="\u041F...
       <path d="${model.sparkArea}" class="spark__area"></path>
       <path d="${model.sparkline}" class="spark__line"></path>
     </svg>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>\u0420\u0435\u0436\u0438\u043C</th><th class="num col-optional">\u0411\u0430\u0440\u043E\u0432</th><th class="num">\u041F\u043E\u0440\u043E\u0433 u</th><th class="num"><span class="label-full">\u03BE \u0440\u043E\u0441\u0442\u0430</span><span class="label-short">\u03BE\u2191</span></th><th class="num"><span class="label-full">\u03BE \u043F\u0430\u0434\u0435\u043D\u0438\u044F</span><span class="label-short">\u03BE\u2193</span></th></tr></thead>
+        <thead><tr><th>\u0420\u0435\u0436\u0438\u043C</th><th class="num col-optional">\u0411\u0430\...
         <tbody>${regimes}</tbody>
       </table>
     </div>
-    <p class="hint">\u041F\u043E\u0440\u043E\u0433 u \u2014 90-\u0439 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u0438\u043B\u044C \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u043D\u044B\u0445 \u0434\u043E\u0445\u043E\u0434\u043D\u043E\u0441\u0442\u0435\u0439 \u0440\u0435\u0436\u0438\u043C\u0430. \u03BE \u0432\u044B\u0448\u0435 \u043D\u0443\u043B\u044F \u043E\u0437\u043D\u0430\u0447\u0430\u0435\u0442 \u0442\u044F\u0436\u0451\u043B\u044B\u0439 \u0445\u0432\u043E\u0441\u0442: \u0440\u0435\u0434\u043A\u0438\u0435 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F \u0441\u043B\u0443\u0447\u0430\u044E\u0442\u0441\u044F \u0447\u0430\u0449\u0435, \u0447\u0435\u043C \u0434\u0430\u0451\u0442 \u043D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u043E\u0435 \u0440\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435. \u0423 \u043D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E \u0440\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F \u043A\u0443\u0440\u0442\u043E\u0437\u0438\u0441 3, \u0443 BTC \u043E\u043D \u043D\u0430 \u043F\u043E\u0440\u044F\u0434\u043E\u043A \u0432\u044B\u0448\u0435.</p>
+    <p class="hint">\u041F\u043E\u0440\u043E\u0433 u \u2014 90-\u0439 \u043F\u0440\u043E\u0446\u0435...
   </section>`;
 }
 function resultCard(view) {
   if (view.error || !view.result) {
     return `<section class="card card--pad" id="result" aria-live="polite">
-      <p class="status status--error">${escapeHTML(view.error ?? "\u041D\u0435\u0442 \u0440\u0430\u0441\u0447\u0451\u0442\u0430")}</p>
+      <p class="status status--error">${escapeHTML(view.error ?? "\u041D\u0435\u0442 \u0440\u0430\u0...
     </section>`;
   }
   const result = view.result;
   const bestTone = result.hasEdge ? "status--ok" : "status--error";
-  const bestText = result.hasEdge ? `\u041F\u0435\u0440\u0435\u0432\u0435\u0441 \u043D\u0430 \u0441\u0442\u043E\u0440\u043E\u043D\u0435 ${result.best.label}: ${signedPct(result.best.edge)}` : "\u041F\u0435\u0440\u0435\u0432\u0435\u0441\u0430 \u043D\u0435\u0442: \u0446\u0435\u043D\u0430 \u0438 \u0438\u0437\u0434\u0435\u0440\u0436\u043A\u0438 \u0441\u044A\u0435\u0434\u0430\u044E\u0442 \u043F\u0440\u0435\u0438\u043C\u0443\u0449\u0435\u0441\u0442\u0432\u043E \u043C\u043E\u0434\u0435\u043B\u0438";
+  const bestText = result.hasEdge ? `\u041F\u0435\u0440\u0435\u0432\u0435\u0441 \u043D\u0430 \u0441\...
   const rows = [result.up, result.down].map(
     (side) => `<tr>
         <td data-label="\u0421\u0442\u043E\u0440\u043E\u043D\u0430"><strong>${side.label}</strong></td>
         <td class="num" data-label="\u0426\u0435\u043D\u0430">${price(side.price, 3)}</td>
-        <td class="num" data-label="\u0421 \u0438\u0437\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0438">${price(side.breakeven, 3)}</td>
-        <td class="num" data-label="\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C \u043C\u043E\u0434\u0435\u043B\u0438">${pct(side.modelProbability)}</td>
+        <td class="num" data-label="\u0421 \u0438\u0437\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0...
+        <td class="num" data-label="\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u04...
         <td class="num" data-label="\u041F\u0435\u0440\u0435\u0432\u0435\u0441">${signedPct(side.edge)}</td>
-        <td class="num" data-label="\u0412\u044B\u043F\u043B\u0430\u0442\u0430 \u043A \u0446\u0435\u043D\u0435">${side.payoutRatio.toFixed(2)}</td>
+        <td class="num" data-label="\u0412\u044B\u043F\u043B\u0430\u0442\u0430 \u043A \u0446\u0435\u...
       </tr>`
   ).join("");
   return `<section class="card card--pad" id="result" aria-live="polite">
     <p class="section__title">\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442</p>
     <div class="kpis">
-      <div class="kpi"><span class="kpi__label">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C Up (\u043C\u043E\u0434\u0435\u043B\u044C)</span><span class="kpi__value">${pct(result.up.modelProbability)}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C Down (\u043C\u043E\u0434\u0435\u043B\u044C)</span><span class="kpi__value">${pct(result.down.modelProbability)}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0420\u044B\u043D\u043E\u043A \u043F\u043B\u0430\u0442\u0438\u0442 \u0437\u0430 Up</span><span class="kpi__value">${price(result.input.priceUp, 3)}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0421\u0434\u0432\u0438\u0433 \u0441\u0442\u0440\u0430\u0439\u043A\u0430</span><span class="kpi__value">${signedPercent(result.movePercent)}</span></div>
+      <div class="kpi"><span class="kpi__label">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u04...
+      <div class="kpi"><span class="kpi__label">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u04...
+      <div class="kpi"><span class="kpi__label">\u0420\u044B\u043D\u043E\u043A \u043F\u043B\u0430\u0...
+      <div class="kpi"><span class="kpi__label">\u0421\u0434\u0432\u0438\u0433 \u0441\u0442\u0440\u0...
     </div>
     <div class="table-wrap table-wrap--cards">
       <table>
-        <thead><tr><th>\u0421\u0442\u043E\u0440\u043E\u043D\u0430</th><th class="num">\u0426\u0435\u043D\u0430</th><th class="num">\u0421 \u0438\u0437\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0438</th><th class="num">\u041C\u043E\u0434\u0435\u043B\u044C</th><th class="num">\u041F\u0435\u0440\u0435\u0432\u0435\u0441</th><th class="num">\u0412\u044B\u043F\u043B\u0430\u0442\u0430 \u043A \u0446\u0435\u043D\u0435</th></tr></thead>
+        <thead><tr><th>\u0421\u0442\u043E\u0440\u043E\u043D\u0430</th><th class="num">\u0426\u0435\u...
         <tbody>${rows}</tbody>
       </table>
     </div>
     <p class="status ${bestTone}">${bestText}</p>
     <div class="kpis">
-      <div class="kpi"><span class="kpi__label">\u041E\u0436\u0438\u0434\u0430\u043D\u0438\u0435 \u0441\u0434\u0435\u043B\u043A\u0438</span><span class="kpi__value">${result.expectedProfit >= 0 ? "+" : "\u2212"}$${money(Math.abs(result.expectedProfit))}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0414\u043E\u043B\u044F \u041A\u0435\u043B\u043B\u0438 (\xF74)</span><span class="kpi__value">${pct(result.kellyShare)}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0420\u0435\u0436\u0438\u043C</span><span class="kpi__value kpi__value--small">${escapeHTML(result.probabilities.regimeLabel)}</span></div>
+      <div class="kpi"><span class="kpi__label">\u041E\u0436\u0438\u0434\u0430\u043D\u0438\u0435 \u0...
+      <div class="kpi"><span class="kpi__label">\u0414\u043E\u043B\u044F \u041A\u0435\u043B\u043B\u0...
+      <div class="kpi"><span class="kpi__label">\u0420\u0435\u0436\u0438\u043C</span><span class="kp...
     </div>
-    <p class="hint">\u041E\u0436\u0438\u0434\u0430\u043D\u0438\u0435 \u2014 \u0434\u043E\u043B\u044F \u0441\u0442\u0430\u0432\u043A\u0438, \u0443\u043C\u043D\u043E\u0436\u0435\u043D\u043D\u0430\u044F \u043D\u0430 \u0440\u0430\u0437\u043D\u043E\u0441\u0442\u044C \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u0435\u0439; \u043E\u043D\u043E \u043D\u0435 \u043E\u0431\u0435\u0449\u0430\u0435\u0442 \u0438\u0441\u0445\u043E\u0434 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E\u0439 \u0441\u0434\u0435\u043B\u043A\u0438. \u0414\u043E\u043B\u044F \u041A\u0435\u043B\u043B\u0438 \u0443\u043C\u0435\u043D\u044C\u0448\u0435\u043D\u0430 \u0432\u0447\u0435\u0442\u0432\u0435\u0440\u043E: \u043C\u043E\u0434\u0435\u043B\u044C \u0437\u043D\u0430\u0435\u0442 \u043C\u0435\u043D\u044C\u0448\u0435, \u0447\u0435\u043C \u0440\u044B\u043D\u043E\u043A.</p>
+    <p class="hint">\u041E\u0436\u0438\u0434\u0430\u043D\u0438\u0435 \u2014 \u0434\u043E\u043B\u044F...
   </section>`;
 }
 function chartHref(view, timeframe, depth) {
@@ -15200,34 +15200,34 @@ function chartCard(view, chart) {
   const candles = chart.candles.length;
   const timeframeLinks = TIMEFRAMES.map((frame) => {
     const active = frame.id === chart.timeframe;
-    return `<a class="chip${active ? " chip--active" : ""}" href="${chartHref(view, frame.id, chart.depth)}"${active ? ' aria-current="true"' : ""}>${escapeHTML(frame.label)}</a>`;
+    return `<a class="chip${active ? " chip--active" : ""}" href="${chartHref(view, frame.id, chart....
   }).join("");
   const depthLinks = DEPTHS.map((depth) => {
     const active = depth === chart.depth;
-    return `<a class="chip${active ? " chip--active" : ""}" href="${chartHref(view, chart.timeframe, depth)}"${active ? ' aria-current="true"' : ""}>${depth}</a>`;
+    return `<a class="chip${active ? " chip--active" : ""}" href="${chartHref(view, chart.timeframe,...
   }).join("");
-  const sourceNote = chart.realOhlc ? `\u0421\u0432\u0435\u0447\u0438 \u0441 \u043F\u043B\u043E\u0449\u0430\u0434\u043A\u0438: open, high, low, close \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0431\u0430\u0440\u0430 \u2014 \u0442\u0435\u043D\u0438 \u043D\u0430\u0441\u0442\u043E\u044F\u0449\u0438\u0435.` : `\u0412 \u0440\u044F\u0434\u0443 \u0442\u043E\u043B\u044C\u043A\u043E \u0446\u0435\u043D\u044B \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F: \u0442\u0435\u043B\u043E \u0441\u0432\u0435\u0447\u0438 \u0438\u0434\u0451\u0442 \u043E\u0442 \u043F\u0440\u043E\u0448\u043B\u043E\u0433\u043E \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F \u043A \u0442\u0435\u043A\u0443\u0449\u0435\u043C\u0443, \u0442\u0435\u043D\u0438 \u0441\u043E\u0432\u043F\u0430\u0434\u0430\u044E\u0442 \u0441 \u043A\u0440\u0430\u044F\u043C\u0438 \u0442\u0435\u043B\u0430. \u0417\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u0435 CSV \u0441 \u043A\u043E\u043B\u043E\u043D\u043A\u0430\u043C\u0438 open/high/low/close, \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u043D\u0430\u0441\u0442\u043E\u044F\u0449\u0438\u0439 \u0440\u0430\u0437\u043C\u0430\u0445.`;
+  const sourceNote = chart.realOhlc ? `\u0421\u0432\u0435\u0447\u0438 \u0441 \u043F\u043B\u043E\u044...
   const visibleFrom = first ? chart.timeKnown ? fullLabel(first.openTime) : "\u0431\u0430\u0440 1" : "\u2014";
   const visibleTo = last ? chart.timeKnown ? fullLabel(last.openTime) : `\u0431\u0430\u0440 ${chart.candles.length}` : "\u2014";
-  const windowCaption = chart.timeKnown ? `\u041E\u043A\u043D\u043E: ${escapeHTML(visibleFrom)} \u2014 ${escapeHTML(visibleTo)}.` : `\u041E\u043A\u043D\u043E: \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 ${chart.candles.length} \u0431\u0430\u0440\u043E\u0432; \u0432 \u0444\u0430\u0439\u043B\u0435 \u043D\u0435\u0442 \u043A\u043E\u043B\u043E\u043D\u043A\u0438 \u0432\u0440\u0435\u043C\u0435\u043D\u0438.`;
+  const windowCaption = chart.timeKnown ? `\u041E\u043A\u043D\u043E: ${escapeHTML(visibleFrom)} \u20...
   return `<section class="card card--pad" id="chart">
     <p class="section__title">\u0413\u0440\u0430\u0444\u0438\u043A BTC</p>
     <div class="kpis">
-      <div class="kpi"><span class="kpi__label">\u0421\u0432\u0435\u0447\u0435\u0439 \u043D\u0430 \u044D\u043A\u0440\u0430\u043D\u0435</span><span class="kpi__value">${candles}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0414\u0438\u0430\u043F\u0430\u0437\u043E\u043D \u043E\u043A\u043D\u0430</span><span class="kpi__value kpi__value--small">$${price(low, 0)} \u2013 $${price(high, 0)}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u0437\u0430 \u043E\u043A\u043D\u043E</span><span class="kpi__value">${change > 0 ? "+" : change < 0 ? "\u2212" : ""}${Math.abs(change).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span></div>
-      <div class="kpi"><span class="kpi__label">\u0418\u043D\u0442\u0435\u0440\u0432\u0430\u043B</span><span class="kpi__value kpi__value--small">${escapeHTML(intervalLabel(timeframe ? timeframe.minutes : 15))}</span></div>
+      <div class="kpi"><span class="kpi__label">\u0421\u0432\u0435\u0447\u0435\u0439 \u043D\u0430 \u...
+      <div class="kpi"><span class="kpi__label">\u0414\u0438\u0430\u043F\u0430\u0437\u043E\u043D \u0...
+      <div class="kpi"><span class="kpi__label">\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u04...
+      <div class="kpi"><span class="kpi__label">\u0418\u043D\u0442\u0435\u0440\u0432\u0430\u043B</sp...
     </div>
     <div class="chart__controls">
-      <div class="chart__group" role="group" aria-label="\u0422\u0430\u0439\u043C\u0444\u0440\u0435\u0439\u043C">${timeframeLinks}</div>
-      <div class="chart__group" role="group" aria-label="\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u0441\u0432\u0435\u0447\u0435\u0439 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C">${depthLinks}</div>
+      <div class="chart__group" role="group" aria-label="\u0422\u0430\u0439\u043C\u0444\u0440\u0435\...
+      <div class="chart__group" role="group" aria-label="\u0421\u043A\u043E\u043B\u044C\u043A\u043E ...
     </div>
     <div class="chart" data-chart>
       ${built.svg}
       <div class="chart__tip" data-chart-tip hidden></div>
     </div>
-    <p class="hint hint--inline">${windowCaption} \u0412\u0441\u0435\u0433\u043E \u0432 \u0440\u044F\u0434\u0443 ${chart.totalBars.toLocaleString("ru-RU")} \u0431\u0430\u0440\u043E\u0432.</p>
-    <p class="hint">${escapeHTML(sourceNote)} \u041B\u0438\u043D\u0438\u044F \xAB\u0441\u043F\u043E\u0442\xBB \u2014 \u0446\u0435\u043D\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0433\u043E \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u044F, \u043B\u0438\u043D\u0438\u044F \xAB\u0441\u0442\u0440\u0430\u0439\u043A\xBB \u2014 \u043F\u043E\u0440\u043E\u0433 \u0438\u0437 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0430. \u041D\u0430\u0432\u0435\u0434\u0438\u0442\u0435 \u043A\u0443\u0440\u0441\u043E\u0440 \u0438\u043B\u0438 \u043A\u043E\u0441\u043D\u0438\u0442\u0435\u0441\u044C \u0441\u0432\u0435\u0447\u0438, \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C O/H/L/C.</p>
+    <p class="hint hint--inline">${windowCaption} \u0412\u0441\u0435\u0433\u043E \u0432 \u0440\u044F...
+    <p class="hint">${escapeHTML(sourceNote)} \u041B\u0438\u043D\u0438\u044F \xAB\u0441\u043F\u043E\...
   </section>`;
 }
 var fix = (value, digits) => value.toLocaleString("ru-RU", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -15243,11 +15243,11 @@ function adviceGauge(advice) {
   const bandRight = advice.thresholds.downEntry === null ? 1 : downEdge;
   const bandWidth = Math.max(0, bandRight - bandLeft);
   const downWidth = Math.max(0, 1 - bandRight);
-  return `<div class="gauge" role="img" aria-label="\u0428\u043A\u0430\u043B\u0430 \u0446\u0435\u043D\u044B Up: \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0437\u043E\u043D\u044B \u0438 \u043F\u043E\u043B\u043E\u0441\u0430 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F">
+  return `<div class="gauge" role="img" aria-label="\u0428\u043A\u0430\u043B\u0430 \u0446\u0435\u043...
     <div class="gauge__track">
       <span class="gauge__zone gauge__zone--up" style="left:0;width:${(upWidth * 100).toFixed(2)}%"></span>
-      <span class="gauge__zone gauge__zone--wait" style="left:${(bandLeft * 100).toFixed(2)}%;width:${(bandWidth * 100).toFixed(2)}%"></span>
-      <span class="gauge__zone gauge__zone--down" style="left:${(bandRight * 100).toFixed(2)}%;width:${(downWidth * 100).toFixed(2)}%"></span>
+      <span class="gauge__zone gauge__zone--wait" style="left:${(bandLeft * 100).toFixed(2)}%;width:...
+      <span class="gauge__zone gauge__zone--down" style="left:${(bandRight * 100).toFixed(2)}%;width...
       <span class="gauge__mark gauge__mark--fair" style="left:${percent(fair)}"></span>
       <span class="gauge__mark gauge__mark--price" style="left:${percent(price2)}">
         <span class="gauge__bubble">${fix(price2, 2)}</span>
@@ -15255,15 +15255,15 @@ function adviceGauge(advice) {
     </div>
     <div class="gauge__labels">
       <span>0 \u2014 Up \u0434\u0451\u0448\u0435\u0432\u043E</span>
-      <span class="gauge__band-label">\u043F\u043E\u043B\u043E\u0441\u0430 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F ${fix(advice.thresholds.band * 100, 1)} \u043F.\u043F.</span>
+      <span class="gauge__band-label">\u043F\u043E\u043B\u043E\u0441\u0430 \u043E\u0436\u0438\u0434\...
       <span>Up \u0434\u043E\u0440\u043E\u0433\u043E \u2014 1</span>
     </div>
   </div>`;
 }
 function verdictTone(advice) {
-  if (advice.verdict === "up") return { badge: "badge--success", title: "\u041F\u043E\u043A\u0443\u043F\u0430\u0442\u044C Up \u2014 \u0441\u0442\u0430\u0432\u043A\u0430 \u043D\u0430 \u0440\u043E\u0441\u0442 BTC" };
-  if (advice.verdict === "down") return { badge: "badge--danger", title: "\u041F\u043E\u043A\u0443\u043F\u0430\u0442\u044C Down \u2014 \u0441\u0442\u0430\u0432\u043A\u0430 \u043D\u0430 \u043F\u0430\u0434\u0435\u043D\u0438\u0435 BTC" };
-  return { badge: "", title: "\u0416\u0434\u0430\u0442\u044C \u2014 \u0432\u0445\u043E\u0434\u0438\u0442\u044C \u043D\u0435\u0432\u044B\u0433\u043E\u0434\u043D\u043E" };
+  if (advice.verdict === "up") return { badge: "badge--success", title: "\u041F\u043E\u043A\u0443\u0...
+  if (advice.verdict === "down") return { badge: "badge--danger", title: "\u041F\u043E\u043A\u0443\u...
+  return { badge: "", title: "\u0416\u0434\u0430\u0442\u044C \u2014 \u0432\u0445\u043E\u0434\u0438\u...
 }
 var CONFIDENCE_LABELS = {
   high: "\u043E\u0446\u0435\u043D\u043A\u0430 \u0443\u0441\u0442\u043E\u0439\u0447\u0438\u0432\u0430",
@@ -15275,20 +15275,20 @@ function adviceCard(advice) {
   const tone = verdictTone(advice);
   const sideLabel = advice.side === "up" ? "Up" : advice.side === "down" ? "Down" : null;
   const kpis = sideLabel ? `<div class="kpis">
-        <div class="kpi"><span class="kpi__label">\u0426\u0435\u043D\u0430 ${sideLabel} \u043D\u0430 \u0440\u044B\u043D\u043A\u0435</span><span class="kpi__value">${fix(advice.marketPrice, 3)}</span></div>
-        <div class="kpi"><span class="kpi__label">\u0421\u043F\u0440\u0430\u0432\u0435\u0434\u043B\u0438\u0432\u0430\u044F \u0446\u0435\u043D\u0430 \u043F\u043E \u043C\u043E\u0434\u0435\u043B\u0438</span><span class="kpi__value">${fix(advice.fairPrice, 3)}</span></div>
-        <div class="kpi"><span class="kpi__label">\u041F\u0435\u0440\u0435\u0432\u0435\u0441 \u043F\u043E\u0441\u043B\u0435 \u0438\u0437\u0434\u0435\u0440\u0436\u0435\u043A</span><span class="kpi__value kpi__value--plain">${signedPct(advice.edge)}</span></div>
-        <div class="kpi"><span class="kpi__label">\u0414\u043E\u0445\u043E\u0434 \u0434\u043E \u0446\u0435\u043B\u0438</span><span class="kpi__value">${advice.marketPrice > 0 ? `+${fix((advice.fairPrice / advice.marketPrice - 1) * 100, 1)}%` : "\u2014"}</span></div>
+        <div class="kpi"><span class="kpi__label">\u0426\u0435\u043D\u0430 ${sideLabel} \u043D\u0430...
+        <div class="kpi"><span class="kpi__label">\u0421\u043F\u0440\u0430\u0432\u0435\u0434\u043B\u...
+        <div class="kpi"><span class="kpi__label">\u041F\u0435\u0440\u0435\u0432\u0435\u0441 \u043F\...
+        <div class="kpi"><span class="kpi__label">\u0414\u043E\u0445\u043E\u0434 \u0434\u043E \u0446...
       </div>` : `<div class="kpis">
-        <div class="kpi"><span class="kpi__label">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C Up \u043F\u043E \u043C\u043E\u0434\u0435\u043B\u0438</span><span class="kpi__value">${pct(advice.modelProbability)}</span></div>
-        <div class="kpi"><span class="kpi__label">\u0426\u0435\u043D\u0430 Up \u0441\u0435\u0439\u0447\u0430\u0441</span><span class="kpi__value">${fix(advice.marketPrice, 3)}</span></div>
-        <div class="kpi"><span class="kpi__label">\u041F\u043E\u0440\u043E\u0433 \u0432\u0445\u043E\u0434\u0430 \u0432 Up</span><span class="kpi__value">${advice.thresholds.upEntry === null ? "\u2014" : fix(advice.thresholds.upEntry, 3)}</span></div>
-        <div class="kpi"><span class="kpi__label">\u041F\u043E\u0440\u043E\u0433 \u0432\u0445\u043E\u0434\u0430 \u0432 Down</span><span class="kpi__value">${advice.thresholds.downEntry === null ? "\u2014" : fix(advice.thresholds.downEntry, 3)}</span></div>
+        <div class="kpi"><span class="kpi__label">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u...
+        <div class="kpi"><span class="kpi__label">\u0426\u0435\u043D\u0430 Up \u0441\u0435\u0439\u04...
+        <div class="kpi"><span class="kpi__label">\u041F\u043E\u0440\u043E\u0433 \u0432\u0445\u043E\...
+        <div class="kpi"><span class="kpi__label">\u041F\u043E\u0440\u043E\u0433 \u0432\u0445\u043E\...
       </div>`;
   const exits = advice.exits.length > 0 ? `<ol class="rules">${advice.exits.map(
-    (rule) => `<li class="rule"><p class="rule__title">${escapeHTML(rule.title)}</p><p class="rule__text">${escapeHTML(rule.detail)}</p></li>`
+    (rule) => `<li class="rule"><p class="rule__title">${escapeHTML(rule.title)}</p><p class="rule__...
   ).join("")}</ol>` : "";
-  const cautions = advice.cautions.length > 0 ? `<ul class="cautions">${advice.cautions.map((text) => `<li>${escapeHTML(text)}</li>`).join("")}</ul>` : "";
+  const cautions = advice.cautions.length > 0 ? `<ul class="cautions">${advice.cautions.map((text) =...
   const trigger = advice.trigger ? `<p class="advice__trigger">${escapeHTML(advice.trigger)}</p>` : "";
   return `<section class="card card--pad" id="advice" aria-live="polite">
     <p class="section__title">\u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u044F</p>
@@ -15301,27 +15301,27 @@ function adviceCard(advice) {
     ${trigger}
     ${kpis}
     ${adviceGauge(advice)}
-    <p class="hint">\u0428\u043A\u0430\u043B\u0430 \u2014 \u0446\u0435\u043D\u0430 Up \u0432 \u0434\u043E\u043B\u044F\u0445 \u0432\u044B\u043F\u043B\u0430\u0442\u044B. \u0421\u043B\u0435\u0432\u0430 \u0437\u043E\u043D\u0430, \u0433\u0434\u0435 \u0440\u044B\u043D\u043E\u043A \u043E\u0446\u0435\u043D\u0438\u0432\u0430\u0435\u0442 \u0440\u043E\u0441\u0442 \u0434\u0435\u0448\u0435\u0432\u043B\u0435 \u043C\u043E\u0434\u0435\u043B\u0438; \u0441\u043F\u0440\u0430\u0432\u0430 \u2014 \u0433\u0434\u0435 \u0434\u0435\u0448\u0435\u0432\u043B\u0435 \u043E\u0446\u0435\u043D\u0435\u043D\u043E \u043F\u0430\u0434\u0435\u043D\u0438\u0435, \u0442\u043E \u0435\u0441\u0442\u044C \u0446\u0435\u043D\u0430 Up \u0437\u0430\u0432\u044B\u0448\u0435\u043D\u0430. \u041C\u0435\u0436\u0434\u0443 \u043D\u0438\u043C\u0438 \u0438\u0437\u0434\u0435\u0440\u0436\u043A\u0438 \u0441\u044A\u0435\u0434\u0430\u044E\u0442 \u043F\u0435\u0440\u0435\u0432\u0435\u0441 \u043D\u0430 \u043E\u0431\u0435\u0438\u0445 \u0441\u0442\u043E\u0440\u043E\u043D\u0430\u0445.</p>
-    ${exits ? `<p class="advice__subtitle">\u041A\u043E\u0433\u0434\u0430 \u0432\u044B\u0445\u043E\u0434\u0438\u0442\u044C</p>${exits}` : ""}
+    <p class="hint">\u0428\u043A\u0430\u043B\u0430 \u2014 \u0446\u0435\u043D\u0430 Up \u0432 \u0434\...
+    ${exits ? `<p class="advice__subtitle">\u041A\u043E\u0433\u0434\u0430 \u0432\u044B\u0445\u043E\u...
     ${cautions}
-    <p class="hint">\u0420\u0435\u0436\u0438\u043C \u0440\u0430\u0441\u0447\u0451\u0442\u0430: ${escapeHTML(advice.regimeLabel)}. \u0413\u043E\u0440\u0438\u0437\u043E\u043D\u0442 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0430 \u2014 ${advice.barMinutes} \u043C\u0438\u043D. \u042D\u0442\u043E \u043F\u0440\u0430\u0432\u0438\u043B\u043E \u0432\u0445\u043E\u0434\u0430 \u043F\u043E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044F\u043C \u0438 \u0446\u0435\u043D\u0435, \u0430 \u043D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u0430\u043D\u0438\u0435 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F BTC: \u043C\u043E\u0434\u0435\u043B\u044C \u043D\u0435 \u0437\u043D\u0430\u0435\u0442 \u043D\u043E\u0432\u043E\u0441\u0442\u0435\u0439 \u0438 \u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u0438 \u043F\u043B\u043E\u0449\u0430\u0434\u043A\u0438.</p>
+    <p class="hint">\u0420\u0435\u0436\u0438\u043C \u0440\u0430\u0441\u0447\u0451\u0442\u0430: ${esc...
   </section>`;
 }
 function calculator(view, demoPrice) {
   return `<section class="card card--pad" id="calc">
     <form class="stack" method="post" action="entries" id="trade-form">
-      <p class="section__title">\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u0441\u0434\u0435\u043B\u043A\u0438</p>
+      <p class="section__title">\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \...
       <div class="fields-grid">
-        <label class="field"><span class="field__label">\u0426\u0435\u043D\u0430 BTC, $</span><input name="spot" inputmode="decimal" value="${price(view.spot, 2)}" required /></label>
-        <label class="field"><span class="field__label">\u0421\u0442\u0440\u0430\u0439\u043A Up, $</span><input name="strike" inputmode="decimal" value="${price(view.strike, 2)}" /></label>
-        <label class="field"><span class="field__label">\u0426\u0435\u043D\u0430 Up, \u0434\u043E\u043B\u044F</span><input name="price" inputmode="decimal" value="${view.priceUp}" required /></label>
-        <label class="field"><span class="field__label">\u0418\u0437\u0434\u0435\u0440\u0436\u043A\u0438, \u043F.\u043F.</span><input name="costs" inputmode="decimal" value="${view.costPoints}" /></label>
-        <label class="field"><span class="field__label">\u0421\u0442\u0430\u0432\u043A\u0430, $</span><input name="stake" inputmode="decimal" value="${view.stake}" /></label>
+        <label class="field"><span class="field__label">\u0426\u0435\u043D\u0430 BTC, $</span><input...
+        <label class="field"><span class="field__label">\u0421\u0442\u0440\u0430\u0439\u043A Up, $</...
+        <label class="field"><span class="field__label">\u0426\u0435\u043D\u0430 Up, \u0434\u043E\u0...
+        <label class="field"><span class="field__label">\u0418\u0437\u0434\u0435\u0440\u0436\u043A\u...
+        <label class="field"><span class="field__label">\u0421\u0442\u0430\u0432\u043A\u0430, $</spa...
       </div>
       <p class="actions">
-        <button class="btn-primary" type="submit">\u0420\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C</button>
-        <button type="button" id="recalc">\u0422\u043E\u043B\u044C\u043A\u043E \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C</button>
-        <button type="button" id="reset" data-demo="${demoPrice.toFixed(2)}">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043A \u0446\u0435\u043D\u0435 \u0440\u044F\u0434\u0430</button>
+        <button class="btn-primary" type="submit">\u0420\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u...
+        <button type="button" id="recalc">\u0422\u043E\u043B\u044C\u043A\u043E \u0440\u0430\u0441\u0...
+        <button type="button" id="reset" data-demo="${demoPrice.toFixed(2)}">\u0421\u0431\u0440\u043...
       </p>
       <p class="status" id="status" role="status"></p>
     </form>
@@ -15340,10 +15340,10 @@ function scanner(rows, spot) {
   ).join("");
   return `<section class="card card--pad" id="scan">
     <p class="section__title">\u0421\u043A\u0430\u043D\u0435\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439</p>
-    <p class="hint">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C Up \u0434\u043B\u044F \u0441\u0442\u0440\u0430\u0439\u043A\u0430 \u043D\u0430 \u0437\u0430\u0434\u0430\u043D\u043D\u043E\u043C \u0443\u0434\u0430\u043B\u0435\u043D\u0438\u0438 \u043E\u0442 \u0441\u043F\u043E\u0442\u0430 $${price(spot)}. \xAB\u041D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u0430\u044F\xBB \u043C\u043E\u0434\u0435\u043B\u044C \u2014 \u0442\u0430 \u0436\u0435 \u0434\u043E\u0445\u043E\u0434\u043D\u043E\u0441\u0442\u044C \u0441 \u0433\u0430\u0443\u0441\u0441\u043E\u0432\u044B\u043C \u0445\u0432\u043E\u0441\u0442\u043E\u043C; \u0440\u0430\u0437\u043D\u0438\u0446\u0430 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442, \u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0440\u0435\u0434\u043A\u0438\u0445 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0439 \u043D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u043E\u0435 \u0440\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u0442\u0435\u0440\u044F\u0435\u0442.</p>
+    <p class="hint">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C Up \u0434\u04...
     <div class="table-wrap">
       <table>
-        <thead><tr><th>\u0423\u0434\u0430\u043B\u0435\u043D\u0438\u0435</th><th class="num col-optional">\u0421\u0442\u0440\u0430\u0439\u043A</th><th class="num">Up</th><th class="num">Down</th><th class="num col-optional">\u041D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u0430\u044F</th><th class="num"><span class="label-full">\u0425\u0432\u043E\u0441\u0442\u043E\u0432\u043E\u0439 \u043F\u0435\u0440\u0435\u0432\u0435\u0441</span><span class="label-short">\u0425\u0432\u043E\u0441\u0442</span></th></tr></thead>
+        <thead><tr><th>\u0423\u0434\u0430\u043B\u0435\u043D\u0438\u0435</th><th class="num col-optio...
         <tbody>${body}</tbody>
       </table>
     </div>
@@ -15352,26 +15352,26 @@ function scanner(rows, spot) {
 function ledgerCard(ledger, stats) {
   const rows = ledger.map(
     (entry) => `<tr>
-        <td data-label="\u041A\u043E\u0433\u0434\u0430">${new Date(entry.createdAt).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" })}</td>
+        <td data-label="\u041A\u043E\u0433\u0434\u0430">${new Date(entry.createdAt).toLocaleString("...
         <td class="num" data-label="\u0421\u043F\u043E\u0442">${price(entry.spot)}</td>
         <td class="num" data-label="\u0421\u0442\u0440\u0430\u0439\u043A">${price(entry.strike)}</td>
         <td data-label="\u0421\u0442\u043E\u0440\u043E\u043D\u0430">${escapeHTML(entry.side === "up" ? "Up" : "Down")}</td>
-        <td class="num" data-label="\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C \u043C\u043E\u0434\u0435\u043B\u0438">${pct(entry.modelProbability)}</td>
+        <td class="num" data-label="\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u04...
         <td class="num" data-label="\u041F\u0435\u0440\u0435\u0432\u0435\u0441">${signedPct(entry.edge)}</td>
-        <td class="num" data-label="\u041E\u0436\u0438\u0434\u0430\u043D\u0438\u0435">${entry.expectedProfit >= 0 ? "+" : "\u2212"}$${money(Math.abs(entry.expectedProfit))}</td>
-        <td class="num" data-label=""><form method="post" action="entries/${entry.id}/delete"><button class="btn-danger" type="submit">\u0423\u0434\u0430\u043B\u0438\u0442\u044C</button></form></td>
+        <td class="num" data-label="\u041E\u0436\u0438\u0434\u0430\u043D\u0438\u0435">${entry.expect...
+        <td class="num" data-label=""><form method="post" action="entries/${entry.id}/delete"><butto...
       </tr>`
   ).join("");
   const body = ledger.length ? `<div class="table-wrap table-wrap--cards"><table>
-        <thead><tr><th>\u041A\u043E\u0433\u0434\u0430</th><th class="num">\u0421\u043F\u043E\u0442</th><th class="num">\u0421\u0442\u0440\u0430\u0439\u043A</th><th>\u0421\u0442\u043E\u0440\u043E\u043D\u0430</th><th class="num">p \u043C\u043E\u0434\u0435\u043B\u0438</th><th class="num">\u041F\u0435\u0440\u0435\u0432\u0435\u0441</th><th class="num">\u041E\u0436\u0438\u0434\u0430\u043D\u0438\u0435</th><th></th></tr></thead>
+        <thead><tr><th>\u041A\u043E\u0433\u0434\u0430</th><th class="num">\u0421\u043F\u043E\u0442</...
         <tbody>${rows}</tbody>
-      </table></div>` : '<p class="empty">\u0416\u0443\u0440\u043D\u0430\u043B \u043F\u0443\u0441\u0442: \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0439\u0442\u0435 \u0441\u0434\u0435\u043B\u043A\u0443 \u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0435 \u0435\u0451.</p>';
+      </table></div>` : '<p class="empty">\u0416\u0443\u0440\u043D\u0430\u043B \u043F\u0443\u0441\u0...
   return `<section class="card card--pad" id="log">
     <p class="section__title">\u0416\u0443\u0440\u043D\u0430\u043B \u0440\u0430\u0441\u0447\u0451\u0442\u043E\u0432</p>
     <div class="kpis">
-      <div class="kpi"><span class="kpi__label">\u0412\u0441\u0435\u0433\u043E</span><span class="kpi__value">${stats.count}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0421 \u043F\u0435\u0440\u0435\u0432\u0435\u0441\u043E\u043C</span><span class="kpi__value">${stats.positive}</span></div>
-      <div class="kpi"><span class="kpi__label">\u0421\u0440\u0435\u0434\u043D\u0438\u0439 \u043F\u0435\u0440\u0435\u0432\u0435\u0441</span><span class="kpi__value">${signedPct(stats.averageEdge)}</span></div>
+      <div class="kpi"><span class="kpi__label">\u0412\u0441\u0435\u0433\u043E</span><span class="kp...
+      <div class="kpi"><span class="kpi__label">\u0421 \u043F\u0435\u0440\u0435\u0432\u0435\u0441\u0...
+      <div class="kpi"><span class="kpi__label">\u0421\u0440\u0435\u0434\u043D\u0438\u0439 \u043F\u0...
     </div>
     ${body}
   </section>`;
@@ -15461,10 +15461,10 @@ function noticeOf(query) {
 async function readUpload(body) {
   const file = body.file;
   if (!(file instanceof File)) {
-    return { ok: false, error: "\u041F\u0440\u0438\u043A\u0440\u0435\u043F\u0438\u0442\u0435 CSV-\u0444\u0430\u0439\u043B \u0441 \u0438\u0441\u0442\u043E\u0440\u0438\u0435\u0439 \u0446\u0435\u043D." };
+    return { ok: false, error: "\u041F\u0440\u0438\u043A\u0440\u0435\u043F\u0438\u0442\u0435 CSV-\u0...
   }
   if (file.size > MAX_UPLOAD_BYTES) {
-    return { ok: false, error: "\u0424\u0430\u0439\u043B \u0431\u043E\u043B\u044C\u0448\u0435 8 \u041C\u0411 \u2014 \u0441\u043E\u043A\u0440\u0430\u0442\u0438\u0442\u0435 \u0438\u0441\u0442\u043E\u0440\u0438\u044E." };
+    return { ok: false, error: "\u0424\u0430\u0439\u043B \u0431\u043E\u043B\u044C\u0448\u0435 8 \u04...
   }
   const text = await file.text();
   const name = (file.name || "history.csv").slice(0, 120);
@@ -15550,7 +15550,7 @@ function createRoutes() {
     const data = activeData();
     const view = viewFromQuery(query, data);
     if (!view.result) {
-      return context.json({ ok: false, error: view.error ?? "\u041D\u0435\u0442 \u0440\u0430\u0441\u0447\u0451\u0442\u0430" }, 422);
+      return context.json({ ok: false, error: view.error ?? "\u041D\u0435\u0442 \u0440\u0430\u0441\u...
     }
     const advice = adviceFor(data, view);
     return context.json({ ok: true, advice, source: { lastAt: data.dataset.lastAt, kind: data.dataset.kind } });
@@ -15560,7 +15560,7 @@ function createRoutes() {
     const data = activeData();
     const spot = raw2 ? Number(raw2.replace(",", ".")) : data.model.lastPrice;
     if (!Number.isFinite(spot) || spot <= 0) {
-      return context.json({ ok: false, error: "\u0426\u0435\u043D\u0430 BTC \u0434\u043E\u043B\u0436\u043D\u0430 \u0431\u044B\u0442\u044C \u0431\u043E\u043B\u044C\u0448\u0435 \u043D\u0443\u043B\u044F." }, 422);
+      return context.json({ ok: false, error: "\u0426\u0435\u043D\u0430 BTC \u0434\u043E\u043B\u0436...
     }
     return context.json({ ok: true, spot, rows: ladder(data.model, spot) });
   });
@@ -15597,13 +15597,13 @@ function createRoutes() {
   ui.post("/api/data", async (context) => {
     const contentType2 = context.req.header("content-type") ?? "";
     if (!contentType2.includes("multipart/form-data")) {
-      return context.json({ ok: false, error: "\u041E\u0436\u0438\u0434\u0430\u043B\u0430\u0441\u044C \u0444\u043E\u0440\u043C\u0430 \u0441 \u0444\u0430\u0439\u043B\u043E\u043C CSV." }, 415);
+      return context.json({ ok: false, error: "\u041E\u0436\u0438\u0434\u0430\u043B\u0430\u0441\u044...
     }
     let body;
     try {
       body = await context.req.parseBody();
     } catch {
-      return context.json({ ok: false, error: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0444\u043E\u0440\u043C\u0443." }, 400);
+      return context.json({ ok: false, error: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u04...
     }
     const upload = await readUpload(body);
     if (!upload.ok) return context.json({ ok: false, error: upload.error }, 422);
@@ -15623,12 +15623,12 @@ function createRoutes() {
     try {
       body = await context.req.parseBody();
     } catch {
-      return context.redirect(screenPath("notice=\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0444\u043E\u0440\u043C\u0443."), 303);
+      return context.redirect(screenPath("notice=\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u...
     }
     const action = typeof body.action === "string" ? body.action : "upload";
     if (action === "reset") {
       resetDataset();
-      return context.redirect(screenPath("notice=\u0412\u043E\u0437\u0432\u0440\u0430\u0449\u0435\u043D\u0430 \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u0430\u044F \u0438\u0441\u0442\u043E\u0440\u0438\u044F Binance."), 303);
+      return context.redirect(screenPath("notice=\u0412\u043E\u0437\u0432\u0440\u0430\u0449\u0435\u0...
     }
     const upload = await readUpload(body);
     if (!upload.ok) {
@@ -15638,7 +15638,7 @@ function createRoutes() {
     if (!result.ok) {
       return context.redirect(screenPath(`notice=${encodeURIComponent(result.error)}`), 303);
     }
-    const message = `\u0417\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u043E: ${result.data.model.bars} \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\u0439, \u0440\u044F\u0434 \u043F\u0435\u0440\u0435\u0441\u043E\u0431\u0440\u0430\u043D.`;
+    const message = `\u0417\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u043E: ${result.data.model.bar...
     return context.redirect(screenPath(`notice=${encodeURIComponent(message)}`), 303);
   });
   ui.post("/api/entries", async (context) => {
@@ -15670,9 +15670,9 @@ function createRoutes() {
   ui.post("/api/entries/:id/delete", (context) => {
     const id = Number(context.req.param("id"));
     if (!Number.isInteger(id) || id <= 0) {
-      return context.json({ ok: false, error: "\u041D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 \u043D\u043E\u043C\u0435\u0440 \u0437\u0430\u043F\u0438\u0441\u0438." }, 422);
+      return context.json({ ok: false, error: "\u041D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 \u04...
     }
-    if (!removeEntry(id)) return context.json({ ok: false, error: "\u0417\u0430\u043F\u0438\u0441\u044C \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430." }, 404);
+    if (!removeEntry(id)) return context.json({ ok: false, error: "\u0417\u0430\u043F\u0438\u0441\u0...
     return context.json({ ok: true });
   });
   ui.post("/entries", async (context) => {
@@ -15699,14 +15699,14 @@ function createRoutes() {
       price: String(parsed.input.priceUp),
       costs: String(parsed.input.costPoints),
       stake: String(parsed.input.stake),
-      notice: "\u0420\u0430\u0441\u0447\u0451\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D \u0432 \u0436\u0443\u0440\u043D\u0430\u043B."
+      notice: "\u0420\u0430\u0441\u0447\u0451\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D...
     });
     return context.redirect(screenPath(query.toString()), 303);
   });
   ui.post("/entries/:id/delete", (context) => {
     const id = Number(context.req.param("id"));
     if (Number.isInteger(id) && id > 0) removeEntry(id);
-    return context.redirect(screenPath("notice=\u0417\u0430\u043F\u0438\u0441\u044C \u0443\u0434\u0430\u043B\u0435\u043D\u0430."), 303);
+    return context.redirect(screenPath("notice=\u0417\u0430\u043F\u0438\u0441\u044C \u0443\u0434\u04...
   });
   return ui;
 }

@@ -1,6 +1,6 @@
 """Онтология штатского мира: без иерархии, без устава."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from enum import Enum
 

@@ -8,7 +8,7 @@
 Терминология намеренно метафорична и не является буквальной.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from enum import Enum
 

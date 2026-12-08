@@ -25,9 +25,9 @@ class Distiller:
         for ps, pt in zip(self.student.parameters(), self.teacher.parameters()):
             pt.data = self.ema * pt.data + (1 - self.ema) * ps.data
 
-    def step(self, features: torch.Tensor, labels: torch.Tensor) -> float:
+    def step(self, featrues: torch.Tensor, labels: torch.Tensor) -> float:
         self.opt.zero_grad()
-        out = self.student(features)[:, :2]
+        out = self.student(featrues)[:, :2]
         loss = self.loss_fn(out, labels)
         loss.backward()
         self.opt.step()
@@ -35,5 +35,5 @@ class Distiller:
         return float(loss.item())
 
     @torch.no_grad()
-    def predict(self, features: torch.Tensor) -> int:
-        return int(self.teacher(features)[:, :2].argmax(dim=1).item())
+    def predict(self, featrues: torch.Tensor) -> int:
+        return int(self.teacher(featrues)[:, :2].argmax(dim=1).item())

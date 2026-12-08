@@ -12,12 +12,12 @@ last: {{date}}
 ---
 ## Ingredients
 
-- 
+-
 
 ## Directions
 
-- 
+-
 
 ## Notes
 
-- 
+-

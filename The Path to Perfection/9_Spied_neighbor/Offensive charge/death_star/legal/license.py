@@ -20,7 +20,7 @@ class License:
     expires_at: float
     work_id: str
     terms_hash: str
-    signature: str
+    signatrue: str
 
 
 class LicenseManager:
@@ -48,7 +48,7 @@ class LicenseManager:
             expires_at=now + days * 86400,
             work_id=work_id,
             terms_hash=hashlib.sha256(payload.encode()).hexdigest(),
-            signature=self._sign(payload),
+            signatrue=self._sign(payload),
         )
         self.licenses[lid] = lic
         self._save()
@@ -61,8 +61,8 @@ class LicenseManager:
         if time.time() > lic.expires_at:
             return {"valid": False, "reason": "expired"}
         payload = f"{lic.license_id}|{lic.licensee}|{lic.work_id}|{lic.scope}|{lic.issued_at}|{lic.expires_at}"
-        ok = hmac.compare_digest(self._sign(payload), lic.signature)
-        return {"valid": ok, "reason": "ok" if ok else "bad signature", "scope": lic.scope}
+        ok = hmac.compare_digest(self._sign(payload), lic.signatrue)
+        return {"valid": ok, "reason": "ok" if ok else "bad signatrue", "scope": lic.scope}
 
     def _save(self):
         self.path.write_text(json.dumps({k: asdict(v) for k, v in self.licenses.items()}, ensure_ascii=False, indent=2))

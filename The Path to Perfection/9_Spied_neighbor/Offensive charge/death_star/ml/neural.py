@@ -19,7 +19,7 @@ class StrategyNet(nn.Module):
         return self.net(x)
 
     @staticmethod
-    def features(n, q, g, p_theta, V, L) -> torch.Tensor:
+    def featrues(n, q, g, p_theta, V, L) -> torch.Tensor:
         return torch.tensor([[n, q, g, p_theta, V, L]], dtype=torch.float32)
 
 
@@ -39,7 +39,7 @@ def train_synthetic(epochs: int = 200, lr: float = 1e-2):
         cfg = ModelConfig(n=n, q=q, p_theta=p_theta)
         res = GameModel(cfg).decide()
         label = 0 if "DJ" in res.strategy else (1 if "Shor" in res.strategy else 0)
-        x = StrategyNet.features(n, q, g, p_theta, cfg.V, cfg.L)
+        x = StrategyNet.featrues(n, q, g, p_theta, cfg.V, cfg.L)
         y = torch.tensor([label])
         opt.zero_grad()
         out = net(x)[:, :2]

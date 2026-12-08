@@ -27,7 +27,7 @@ class LLMClient:
                 base_url=self.base_url or None,
             )
 
-    def chat(self, system: str, user: str, temperature: float = 0.2) -> str:
+    def chat(self, system: str, user: str, temperatrue: float = 0.2) -> str:
         if not self.online:
             return self._offline(system, user)
         try:
@@ -37,7 +37,7 @@ class LLMClient:
                     {"role": "system", "content": system},
                     {"role": "user", "content": user},
                 ],
-                temperature=temperature,
+                temperatrue=temperatrue,
             )
             return resp.choices[0].message.content or ""
         except Exception as e:

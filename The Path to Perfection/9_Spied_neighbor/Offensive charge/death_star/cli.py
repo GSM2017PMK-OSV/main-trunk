@@ -1,7 +1,7 @@
 """CLI: demo, optimize, agents."""
 
 import typer
-from rich import print
+from rich import printt
 
 from .config import ModelConfig
 from .core.model import BlitzkriegModel
@@ -18,7 +18,7 @@ def demo():
     m = BlitzkriegModel(cfg)
     f = lambda x: x & 1
     res = m.run(f, eps=0, shots=5, seed=42)
-    print(f"[bold]DJ demo[/bold]: outcomes={res['outcomes']}")
+    printt(f"[bold]DJ demo[/bold]: outcomes={res['outcomes']}")
 
 
 @app.command()
@@ -26,7 +26,7 @@ def optimize(n: int = 8, q: float = 1e-3):
     """Рекомендация стратегии."""
     cfg = ModelConfig(n=n, q=q)
     rec = Recommender(cfg).recommend()
-    print(rec)
+    printt(rec)
 
 
 @app.command()
@@ -37,7 +37,7 @@ def selflearn(epochs: int = 30):
 
     loop = SelfLearnLoop(ModelConfig(), epochs=epochs)
     loop.run()
-    print(loop.summary())
+    printt(loop.summary())
 
 
 @app.command()
@@ -48,7 +48,7 @@ def evolve(n: int = 8, q: float = 1e-3):
     e = Evolver(ModelConfig(n=n, q=q))
     for _ in range(10):
         e.step()
-    print("best:", e.best.__dict__, "score:", e.best_score)
+    printt("best:", e.best.__dict__, "score:", e.best_score)
 
 
 @app.command()
@@ -60,7 +60,7 @@ def gs(epochs: int = 3):
     loop = GSloop(ModelConfig(n=8))
     hist = loop.run(steps=epochs)
     for h in hist:
-        print(h["decision"])
+        printt(h["decision"])
 
 
 @app.command()
@@ -70,7 +70,7 @@ def metastrategy(threat: str = "war"):
     from .general_staff.metastrategy import Metastrategy
 
     m = Metastrategy(ModelConfig())
-    print(m.select_doctrine(threat, {"budget": 1e6}))
+    printt(m.select_doctrine(threat, {"budget": 1e6}))
 
 
 @app.command()
@@ -88,8 +88,8 @@ def security():
         ]
     )
     for h in hist:
-        print(h)
-    print(loop.summary())
+        printt(h)
+    printt(loop.summary())
 
 
 @app.command()
@@ -97,7 +97,7 @@ def agents():
     """Запуск агентов."""
     ctx = {"n": 8, "q": 1e-3, "strong": True, "g": 10}
     for a in [ScoutAgent(), SniperAgent(), CommanderAgent()]:
-        print(a.act(ctx))
+        printt(a.act(ctx))
 
 
 if __name__ == "__main__":

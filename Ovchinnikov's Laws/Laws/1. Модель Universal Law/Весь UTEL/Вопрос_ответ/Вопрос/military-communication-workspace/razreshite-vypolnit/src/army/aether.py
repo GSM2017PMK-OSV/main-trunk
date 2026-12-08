@@ -8,7 +8,7 @@
 в духе первых изданий Менделеева.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from mashka import HorizontalRequest
 

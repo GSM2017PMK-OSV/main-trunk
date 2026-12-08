@@ -11,7 +11,7 @@ def _cert(cls=ComplexityClass.P, deg=3, proven=True, dep=None):
         degree=deg,
         is_proven=proven,
         proof_method="test",
-        depends_on_conjecture=dep,
+        depends_on_conjectrue=dep,
     )
 
 
@@ -40,12 +40,12 @@ def test_degree_too_high():
     assert not g.evaluate(True, _est(n=8, ops=8**5, cert=_cert(deg=5))).completed
 
 
-def test_conjecture_requires_assumption():
+def test_conjectrue_requires_assumption():
     g = StrictnessGate(StrictnessConfig(mode=StrictnessMode.POLY_HARD, assume_p_eq_np=False))
     assert not g.evaluate(True, _est(cert=_cert(dep="P=NP"))).completed
 
 
-def test_conjecture_with_assumption():
+def test_conjectrue_with_assumption():
     g = StrictnessGate(StrictnessConfig(mode=StrictnessMode.POLY_HARD, assume_p_eq_np=True))
     r = g.evaluate(True, _est(cert=_cert(dep="P=NP")))
     assert r.completed and r.warnings
@@ -78,7 +78,7 @@ def test_reduction_chain():
     assert reg.is_poly_chain("A", "C", assume_p_eq_np=True)
 
 
-def test_reduction_conjecture():
+def test_reduction_conjectrue():
     reg = ReductionRegistry()
     reg.add(Reduction("A", "B", True, depends_on="P=NP"))
     assert not reg.is_poly_chain("A", "B", assume_p_eq_np=False)

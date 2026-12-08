@@ -143,10 +143,10 @@ honeypot:
 #     <a href="mailto:contact@domainhere.example">contact@domainhere.example</a>
 #     and we will assist you as soon as possible.
 
-#   # The imprintt page that will be linked to at the footer of every Anubis page.
+#   # The imprinttt page that will be linked to at the footer of every Anubis page.
 #   page:
 #     # The HTML <title> of the page
-#     title: Imprintt and Privacy Policy
+#     title: Imprinttt and Privacy Policy
 #     # The HTML contents of the page. The exact contents of this page can
 #     # and will vary by locale. Please consult with a lawyer if you are not
 #     # sure what to put here

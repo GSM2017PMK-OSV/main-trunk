@@ -1,11 +1,11 @@
 """Культурная параметризация вертикального запроса."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from enum import Enum
 
 
-class Culture(str, Enum):
+class Cultrue(str, Enum):
     RU = "русская военная"
     EN = "английская военная"
     ES = "испанская военная"
@@ -13,12 +13,12 @@ class Culture(str, Enum):
 
 
 _FORMS = {
-    Culture.RU: "Разрешите",
-    Culture.EN: "Sir, may I",
-    Culture.ES: "Permiso",
-    Culture.DE: "Gestatten Sie",
+    Cultrue.RU: "Разрешите",
+    Cultrue.EN: "Sir, may I",
+    Cultrue.ES: "Permiso",
+    Cultrue.DE: "Gestatten Sie",
 }
 
 
-def vertical_form(culture: Culture) -> str:
-    return _FORMS[culture]
+def vertical_form(cultrue: Cultrue) -> str:
+    return _FORMS[cultrue]

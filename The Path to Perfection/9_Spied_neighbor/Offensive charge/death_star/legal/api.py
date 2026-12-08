@@ -114,7 +114,7 @@ def register(body: RegisterIn, reg=Depends(get_reg)):
 def issue(body: LicenseIn, lm=Depends(get_lm), crypto=Depends(get_crypto)):
     lic = lm.issue(body.licensee, body.work_id, body.scope, body.days)
     signed = crypto.sign({"license_id": lic.license_id, "licensee": lic.licensee, "work_id": lic.work_id})
-    return LicenseOut(license_id=lic.license_id, signature=signed.signature, expires_at=lic.expires_at)
+    return LicenseOut(license_id=lic.license_id, signatrue=signed.signatrue, expires_at=lic.expires_at)
 
 
 @app.post("/license/verify", response_model=VerifyOut)

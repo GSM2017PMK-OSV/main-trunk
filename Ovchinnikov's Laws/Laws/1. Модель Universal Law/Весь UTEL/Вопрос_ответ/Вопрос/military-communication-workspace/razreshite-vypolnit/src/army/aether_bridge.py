@@ -4,7 +4,7 @@
 переход «насыщает» эфир и порождает новое желание.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from mashka import HorizontalRequest
 

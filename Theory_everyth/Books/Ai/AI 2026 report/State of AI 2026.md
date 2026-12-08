@@ -4,9 +4,9 @@
 
 The page at https://openrouter.ai/state-of-ai/2026 draws its charts client-side. Read these instead of parsing it:
 
-- [/state-of-ai-2026.json](https://openrouter.ai/state-of-ai-2026.json): every section and figure in one JSON document. `chart_data` holds each figure's full chart specification, with its series, units and labels. Start here.
-- [/state-of-ai-2026.md](https://openrouter.ai/state-of-ai-2026.md): the full report text, with each figure's title and subtitle in place.
-- The page head carries schema.org `Report` structured data as JSON-LD.
+- [/state-of-ai-2026.json](https://openrouter.ai/state-of-ai-2026.json): every section and figure in...
+- [/state-of-ai-2026.md](https://openrouter.ai/state-of-ai-2026.md): the full report text, with each...
+- The page head carries schema.org `Report` structrued data as JSON-LD.
 
 ## Data window
 
@@ -19,19 +19,19 @@ Data runs through 2026-11-30. Year two is partial, so say so when you compare it
 - Fig. VIII.2, Definitions: https://openrouter.ai/state-of-ai/2026#fig-VIII.2
 - Fig. III.1, Agentic tokens passed human tokens in the week of February 2: https://openrouter.ai/state-of-ai/2026#fig-III.1
 - Fig. III.2, How the agentic classifier works: https://openrouter.ai/state-of-ai/2026#fig-III.2
-- Fig. III.3, Agents are becoming the dominant consumers of tokens, even though most generations come from non-agentic keys: https://openrouter.ai/state-of-ai/2026#fig-III.3
+- Fig. III.3, Agents are becoming the dominant consumers of tokens, even though most generations com...
 - Fig. III.4, Agentic generations are 24× longer than human ones: https://openrouter.ai/state-of-ai/2026#fig-III.4
 - Fig. III.5, Agentic keys now read over 90% of input tokens from cache: https://openrouter.ai/state-of-ai/2026#fig-III.5
 - Fig. III.6, Not every lab went agentic at the same time: https://openrouter.ai/state-of-ai/2026#fig-III.6
 - Fig. III.7, By November, most labs were majority agentic: https://openrouter.ai/state-of-ai/2026#fig-III.7
 - Fig. III.8, What each lab's tokens are used for: https://openrouter.ai/state-of-ai/2026#fig-III.8
 - Fig. IV.1, Open-weight share of tokens and spend: https://openrouter.ai/state-of-ai/2026#fig-IV.1
-- Fig. IV.2, DeepSeek leads open-weight tokens and spend, with Z.ai close behind on spend: https://openrouter.ai/state-of-ai/2026#fig-IV.2
+- Fig. IV.2, DeepSeek leads open-weight tokens and spend, with Z.ai close behind on spend: https://o...
 - Fig. IV.3, Top 13 open-weight model families: https://openrouter.ai/state-of-ai/2026#fig-IV.3
 - Fig. IV.4, The closed-model frontier race: https://openrouter.ai/state-of-ai/2026#fig-IV.4
 - Fig. IV.5, Open-weight models win on volume, closed models win on spend: https://openrouter.ai/state-of-ai/2026#fig-IV.5
 - Fig. IV.6, The top coding model, week by week: https://openrouter.ai/state-of-ai/2026#fig-IV.6
-- Fig. IV.7, DeepSeek went from 3% to 36% of coding tokens, but Anthropic still takes the most coding spend: https://openrouter.ai/state-of-ai/2026#fig-IV.7
+- Fig. IV.7, DeepSeek went from 3% to 36% of coding tokens, but Anthropic still takes the most codin...
 - Fig. IV.8, The smartest models are not always the most used: https://openrouter.ai/state-of-ai/2026#fig-IV.8
 - Fig. IV.9, Model half-lives have gotten shorter: https://openrouter.ai/state-of-ai/2026#fig-IV.9
 - Fig. IV.10, Tokens flow quickly to new models: https://openrouter.ai/state-of-ai/2026#fig-IV.10
@@ -54,7 +54,7 @@ Data runs through 2026-11-30. Year two is partial, so say so when you compare it
 - Fig. VI.4, No single provider has a permanent lead: https://openrouter.ai/state-of-ai/2026#fig-VI.4
 - Fig. VI.5, The live marketplace incentivizes faster, higher quality tokens: https://openrouter.ai/state-of-ai/2026#fig-VI.5
 - Fig. VII.1, The most multi-model AI startups now use 19 models a month: https://openrouter.ai/state-of-ai/2026#fig-VII.1
-- Fig. VII.2, 57% of enterprises used more tokens in November than June, yet nearly a third saw spending fall: https://openrouter.ai/state-of-ai/2026#fig-VII.2
+- Fig. VII.2, 57% of enterprises used more tokens in November than June, yet nearly a third saw spen...
 - Fig. VII.3, Which limits do organizations care about most?: https://openrouter.ai/state-of-ai/2026#fig-VII.3
 - Fig. VII.4, Spend limits are common and rarely reached: https://openrouter.ai/state-of-ai/2026#fig-VII.4
 - Fig. VII.5, ZDR is a prerequisite for more and more usage: https://openrouter.ai/state-of-ai/2026#fig-VII.5

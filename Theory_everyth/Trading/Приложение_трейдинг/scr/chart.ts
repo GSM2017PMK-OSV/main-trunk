@@ -211,14 +211,14 @@ export function buildChart(input: ChartInput): ChartResult {
     const tip = `${when} · O ${fmt(candle.open)} · H ${fmt(candle.high)} · L ${fmt(candle.low)} · C ${fmt(candle.close)}`;
     bodies.push(
       `<g class="chart__candle ${tone}" data-i="${index}">` +
-        `<line x1="${center.toFixed(2)}" y1="${wickTop.toFixed(2)}" x2="${center.toFixed(2)}" y2="${wickBottom.toFixed(2)}" class="chart__wick" />` +
-        `<rect x="${(center - geo.bodyWidth / 2).toFixed(2)}" y="${bodyTop.toFixed(2)}" width="${geo.bodyWidth.toFixed(2)}" height="${bodyHeight.toFixed(2)}" class="chart__body" />` +
+        `<line x1="${center.toFixed(2)}" y1="${wickTop.toFixed(2)}" x2="${center.toFixed(2)}" y2="${...
+        `<rect x="${(center - geo.bodyWidth / 2).toFixed(2)}" y="${bodyTop.toFixed(2)}" width="${geo...
         `</g>`,
     );
     // Полоса наведения — по всей высоте графика: на телефоне попасть в тело
     // свечи шириной 2 px пальцем невозможно.
     hits.push(
-      `<rect x="${(geo.left + geo.slot * index).toFixed(2)}" y="${PAD_TOP}" width="${geo.slot.toFixed(2)}" height="${PLOT_HEIGHT}" class="chart__hit" data-i="${index}" data-tip="${tip}" />`,
+      `<rect x="${(geo.left + geo.slot * index).toFixed(2)}" y="${PAD_TOP}" width="${geo.slot.toFixe...
     );
   }
 
@@ -253,20 +253,20 @@ export function buildChart(input: ChartInput): ChartResult {
     return (
       `<g class="chart__level-chip">` +
       `<rect x="${x.toFixed(2)}" y="${top.toFixed(2)}" width="${width}" height="12" rx="3" class="chart__level-chip-bg" />` +
-      `<text x="${textX.toFixed(2)}" y="${(y - 4.5).toFixed(2)}" text-anchor="${anchor}" class="chart__level-label ${tone}">${text}</text>` +
+      `<text x="${textX.toFixed(2)}" y="${(y - 4.5).toFixed(2)}" text-anchor="${anchor}" class="char...
       `</g>`
     );
   };
 
   if (spotY !== null && input.spot !== null) {
     levelLines.push(
-      `<line x1="${PAD_LEFT}" y1="${spotY.toFixed(2)}" x2="${PLOT_RIGHT.toFixed(2)}" y2="${spotY.toFixed(2)}" class="chart__level chart__level--spot" />`,
+      `<line x1="${PAD_LEFT}" y1="${spotY.toFixed(2)}" x2="${PLOT_RIGHT.toFixed(2)}" y2="${spotY.toF...
     );
     levelLabels.push(levelLabel(spotY, `спот ${short(input.spot)}`, "chart__level-label--spot", "left"));
   }
   if (strikeY !== null && input.strike !== null) {
     levelLines.push(
-      `<line x1="${PAD_LEFT}" y1="${strikeY.toFixed(2)}" x2="${PLOT_RIGHT.toFixed(2)}" y2="${strikeY.toFixed(2)}" class="chart__level chart__level--strike" />`,
+      `<line x1="${PAD_LEFT}" y1="${strikeY.toFixed(2)}" x2="${PLOT_RIGHT.toFixed(2)}" y2="${strikeY...
     );
     levelLabels.push(
       levelLabel(strikeY, `страйк ${short(input.strike)}`, "chart__level-label--strike", crowded ? "right" : "left"),
@@ -287,7 +287,7 @@ export function buildChart(input: ChartInput): ChartResult {
       const anchor = position === 0 ? "start" : position === candles.length - 1 ? "end" : "middle";
       const caption = timeKnown ? tickLabel(candle.openTime, input.intervalMinutes) : barLabel(position);
       timeParts.push(
-        `<text x="${center.toFixed(2)}" y="${CHART_HEIGHT - 6}" class="chart__axis chart__axis--x" text-anchor="${anchor}">${caption}</text>`,
+        `<text x="${center.toFixed(2)}" y="${CHART_HEIGHT - 6}" class="chart__axis chart__axis--x" t...
       );
     }
   }
@@ -295,7 +295,7 @@ export function buildChart(input: ChartInput): ChartResult {
   // preserveAspectRatio="xMidYMid meet": пропорции сохраняются, иначе на
   // широком экране подписи растягивались бы по горизонтали вместе с рисунком.
   const svg =
-    `<svg class="chart__svg" viewBox="0 0 ${CHART_WIDTH} ${CHART_HEIGHT}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Свечной график BTC за ${candles.length} интервалов">` +
+    `<svg class="chart__svg" viewBox="0 0 ${CHART_WIDTH} ${CHART_HEIGHT}" preserveAspectRatio="xMidY...
     `<g class="chart__grid-layer">${gridParts.join("")}</g>` +
     `<g class="chart__series">${bodies.join("")}</g>` +
     `<g class="chart__levels">${levelLines.join("")}</g>` +
