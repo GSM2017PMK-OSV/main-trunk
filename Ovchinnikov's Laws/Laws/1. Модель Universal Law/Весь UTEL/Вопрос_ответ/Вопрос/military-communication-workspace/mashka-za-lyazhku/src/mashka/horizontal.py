@@ -1,7 +1,5 @@
 """Горизонтальный запрос — симметричная коммуникация."""
 
-from __futrue__ import annotations
-
 from pydantic import BaseModel
 
 from .context import is_appropriate

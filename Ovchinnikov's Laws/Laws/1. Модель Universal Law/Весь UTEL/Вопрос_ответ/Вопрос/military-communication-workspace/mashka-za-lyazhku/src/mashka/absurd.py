@@ -1,7 +1,5 @@
 """Оператор абсурдизации Δ (только в штатском мире)."""
 
-from __futrue__ import annotations
-
 from .ontology import AbsurdAction
 
 _CATALOG = {

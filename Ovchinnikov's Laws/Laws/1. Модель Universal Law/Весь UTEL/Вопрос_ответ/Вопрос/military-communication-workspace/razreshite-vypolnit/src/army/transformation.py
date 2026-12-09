@@ -1,7 +1,5 @@
 """T = M ∘ K ∘ L ∘ Φ ∘ Δ⁻¹ — трансформация гражданского в армейское."""
 
-from __futrue__ import annotations
-
 from mashka import AbsurdAction, HorizontalRequest
 
 from .ontology import ArmyAgent, ArmyContext

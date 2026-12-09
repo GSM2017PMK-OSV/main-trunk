@@ -8,8 +8,6 @@
 Терминология намеренно метафорична и не является буквальной.
 """
 
-from __futrue__ import annotations
-
 from enum import Enum
 
 from pydantic import BaseModel, Field

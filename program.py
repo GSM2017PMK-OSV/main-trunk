@@ -3,32 +3,34 @@
 # Cloud Processed File
 
 
+import json
 # Source: ALCW-classical-physics-hypothesis/Simulation.txt
 # -*- coding: utf-8 -*-
 import os
-import sys
+import pickle
+import sqlite3
 import subprocess
+import sys
+import warnings
+from datetime import datetime
+from enum import Enum
+from typing import Dict, List, Optional, Tuple, Union
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.svm import SVR
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.gaussian_process import GaussianProcessRegressor
-from sklearn.gaussian_process.kernels import RBF, ConstantKernel, Matern
 from scipy.integrate import odeint, solve_ivp
 from scipy.optimize import minimize
-import sqlite3
-from datetime import datetime
-import json
-import pickle
-import warnings
-from typing import Dict, Tuple, Union, List, Optional
-from enum import Enum
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.gaussian_process import GaussianProcessRegressor
+from sklearn.gaussian_process.kernels import RBF, ConstantKernel, Matern
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.neural_network import MLPRegressor
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.svm import SVR
+
 warnings.filterwarnings('ignore')
 
 class ModelType(Enum):
@@ -631,26 +633,28 @@ openai
 langgraph
 IPython
 
+import os
+import pickle
+import sqlite3
+import warnings
+from datetime import datetime
+
+import matplotlib.pyplot as plt
 # Source: DFC_law/Simulation.txt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+import tensorflow as tf
 from matplotlib.animation import FuncAnimation
 from mpl_toolkits.mplot3d import Axes3D
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error
-from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPRegressor
+from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
-import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
-import sqlite3
-import pickle
-import os
-from datetime import datetime
-import warnings
+
 warnings.filterwarnings('ignore')
 
 class CrystalDefectModel:
@@ -1452,32 +1456,34 @@ autoconfig
 Oxlint
 Oxc
 
+import os
+import pickle
+import sqlite3
+import warnings
+from datetime import datetime
+
+import matplotlib.pyplot as plt
 # Source: ETCP_theory/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 import pandas as pd
-import sqlite3
-import pickle
-import os
-from datetime import datetime
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.svm import SVR
-from sklearn.neural_network import MLPRegressor
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, Dropout, LSTM
-from tensorflow.keras.optimizers import Adam
-from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
-from scipy.optimize import minimize
-from scipy.interpolate import griddata
 import plotly.graph_objects as go
+from mpl_toolkits.mplot3d import Axes3D
 from plotly.subplots import make_subplots
-import warnings
+from scipy.interpolate import griddata
+from scipy.optimize import minimize
+from sklearn.decomposition import PCA
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.neural_network import MLPRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.svm import SVR
+from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
+from tensorflow.keras.layers import LSTM, Dense, Dropout
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.optimizers import Adam
+
 warnings.filterwarnings('ignore')
 
 class QuantumPhysicsMLModel:
@@ -8537,6 +8543,7 @@ eco_model.add_new_relation('POLLUTION', '0.7*POLLUTION + 0.3*(100 - AIR_QUALITY)
 eco_model.add_new_relation('BIO_DIVERSITY', 'BIO_DIVERSITY + 0.1*WATER_PURITY - 0.05*POLLUTION')
 # Обучение ML модели на исторических данных
 from sklearn.ensemble import GradientBoostingRegressor
+
 ml_model = GradientBoostingRegressor()
 eco_model.train_ml_models(X_train, y_train, 'BIO_DIVERSITY')
 # Эволюция системы
@@ -8588,24 +8595,26 @@ openai
 langgraph
 IPython
 
-# Source: The-relationship-1/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.widgets import Slider, Button
-import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
-from sklearn.preprocessing import StandardScaler
-import tensorflow as tf
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, LSTM
 import pickle
 import sqlite3
-from datetime import datetime
 import warnings
+from datetime import datetime
+
+import matplotlib.pyplot as plt
+# Source: The-relationship-1/Simulation.txt
+import numpy as np
+import pandas as pd
+import tensorflow as tf
+from matplotlib.widgets import Button, Slider
+from mpl_toolkits.mplot3d import Axes3D
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPRegressor
+from sklearn.preprocessing import StandardScaler
+from tensorflow.keras.layers import LSTM, Dense
+from tensorflow.keras.models import Sequential
+
 warnings.filterwarnings('ignore')
 class SystemConfig:
     def __init__(self):
@@ -8959,56 +8968,57 @@ openai
 langgraph
 IPython
 
+import base64
+import logging
+import os
+import pickle
+import sqlite3
+import warnings
+import zlib
+from datetime import datetime
+from logging.handlers import RotatingFileHandler
+from typing import Any, Dict, List, Optional, Tuple, Union
+
+import dask.array as da
+import joblib
+import matplotlib.pyplot as plt
+import mlflow
+import mlflow.sklearn
 # Source: The-relationship-2/Simulation.txt
 import numpy as np
+import optuna
 import pandas as pd
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.preprocessing import StandardScaler, PolynomialFeatures
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-from sklearn.svm import SVR
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
+import prometheus_client
+import qiskit
+import ray
+import requests
 import tensorflow as tf
+from dask.distributed import Client, LocalCluster
+from flask import Flask, jsonify, request
+from hyperopt import STATUS_OK, Trials, fmin, hp, tpe
+from mpl_toolkits.mplot3d import Axes3D
+from optuna.samplers import TPESampler
+from plotly.subplots import make_subplots
+from prometheus_client import Gauge, Summary, start_http_server
+from qiskit import Aer, QuantumCircuit, execute
+from qiskit.algorithms.optimizers import COBYLA
+from qiskit.circuit.library import RealAmplitudes, ZZFeatureMap
+from qiskit.utils import QuantumInstance
+from qiskit_machine_learning.algorithms import VQC
+from qiskit_machine_learning.neural_networks import SamplerQNN
+from ray import tune
+from ray.tune.integration.keras import TuneReportCallback
+from sklearn.decomposition import PCA
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.svm import SVR
 from tensorflow import keras
 from tensorflow.keras import layers, optimizers
 from tensorflow.keras.callbacks import EarlyStopping
-import sqlite3
-from datetime import datetime
-import joblib
-import warnings
-import dask.array as da
-from dask.distributed import Client, LocalCluster
-import requests
-from flask import Flask, request, jsonify
-import qiskit
-from qiskit import QuantumCircuit, execute, Aer
-from qiskit.circuit.library import ZZFeatureMap, RealAmplitudes
-from qiskit_machine_learning.neural_networks import SamplerQNN
-from qiskit_machine_learning.algorithms import VQC
-from qiskit.algorithms.optimizers import COBYLA
-from qiskit.utils import QuantumInstance
-import ray
-from ray import tune
-from ray.tune.integration.keras import TuneReportCallback
-import mlflow
-import mlflow.sklearn
-from hyperopt import fmin, tpe, hp, STATUS_OK, Trials
-import optuna
-from optuna.samplers import TPESampler
-import prometheus_client
-from prometheus_client import start_http_server, Summary, Gauge
-import logging
-from logging.handlers import RotatingFileHandler
-import pickle
-import zlib
-import base64
-import os
-from typing import Dict, List, Tuple, Optional, Union, Any
 
 # Инициализация логгера
 logging.basicConfig(
@@ -9468,18 +9478,19 @@ openai
 langgraph
 IPython
 
+import matplotlib.animation as animation
+import matplotlib.pyplot as plt
 # Source: The-relationship-3/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.widgets import Slider, Button
-import matplotlib.animation as animation
-from mpl_toolkits.mplot3d import Axes3D
 from matplotlib import cm
+from matplotlib.widgets import Button, Slider
+from mpl_toolkits.mplot3d import Axes3D
+
 
 def check_libraries():
     try:
-        import numpy
         import matplotlib
+        import numpy
         print("Все необходимые библиотеки установлены.")
     except ImportError as e:
         print(f"Ошибка: {e}")
@@ -9680,11 +9691,13 @@ openai
 langgraph
 IPython
 
+import sqlite3
+
+import matplotlib.pyplot as plt
 # Source: The-relationship-4/Simulation.txt
 import numpy as np
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
-import sqlite3
+
 
 class CrystalDefectModel:
     def __init__(self):

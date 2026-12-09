@@ -1,7 +1,5 @@
 """CLI: демонстрация трансформации."""
 
-from __futrue__ import annotations
-
 from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 
 from .bridge import Environment, route

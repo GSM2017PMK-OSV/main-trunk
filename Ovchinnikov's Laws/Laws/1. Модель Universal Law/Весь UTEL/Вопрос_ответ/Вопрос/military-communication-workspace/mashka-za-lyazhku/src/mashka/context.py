@@ -1,7 +1,5 @@
 """Проверка уместности абсурда в штатском контексте."""
 
-from __futrue__ import annotations
-
 from .ontology import CivilContext
 
 

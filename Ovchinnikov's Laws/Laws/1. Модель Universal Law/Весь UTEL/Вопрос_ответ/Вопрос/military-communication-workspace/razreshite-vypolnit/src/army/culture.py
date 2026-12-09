@@ -1,7 +1,5 @@
 """Культурная параметризация вертикального запроса."""
 
-from __futrue__ import annotations
-
 from enum import Enum
 
 

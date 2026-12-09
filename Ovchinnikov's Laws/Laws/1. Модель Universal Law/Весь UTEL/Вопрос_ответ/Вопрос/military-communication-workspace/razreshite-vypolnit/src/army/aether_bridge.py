@@ -4,8 +4,6 @@
 переход «насыщает» эфир и порождает новое желание.
 """
 
-from __futrue__ import annotations
-
 from mashka import HorizontalRequest
 
 from .aether import AetherEngine

@@ -1,7 +1,5 @@
 """Метрика успеха армейской коммуникации."""
 
-from __futrue__ import annotations
-
 from .communication import Answer, CycleResult
 
 

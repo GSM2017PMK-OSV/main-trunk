@@ -1,7 +1,5 @@
 """Аксиомы A1–A10 для армейского мира."""
 
-from __futrue__ import annotations
-
 from .ontology import ArmyAgent
 
 

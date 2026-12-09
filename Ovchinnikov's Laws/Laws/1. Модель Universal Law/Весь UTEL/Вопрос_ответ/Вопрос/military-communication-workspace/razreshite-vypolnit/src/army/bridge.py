@@ -3,8 +3,6 @@
 Здесь явно показано, ГДЕ гражданское уместно, а ГДЕ — нет.
 """
 
-from __futrue__ import annotations
-
 from enum import Enum
 
 from mashka import HorizontalRequest

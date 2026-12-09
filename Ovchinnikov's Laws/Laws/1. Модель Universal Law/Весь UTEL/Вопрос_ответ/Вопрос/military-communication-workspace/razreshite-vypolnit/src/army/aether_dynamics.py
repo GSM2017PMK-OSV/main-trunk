@@ -9,8 +9,6 @@
   excitation ↑, cycles_completed ↑, craving ↑ (парадоксально!).
 """
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass
 
 import numpy as np

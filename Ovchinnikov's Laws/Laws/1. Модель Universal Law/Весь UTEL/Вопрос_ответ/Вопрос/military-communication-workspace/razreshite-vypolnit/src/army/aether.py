@@ -8,8 +8,6 @@
 в духе первых изданий Менделеева.
 """
 
-from __futrue__ import annotations
-
 from mashka import HorizontalRequest
 
 from .aether_dynamics import (AetherParams, arouse, complete_cycle,
