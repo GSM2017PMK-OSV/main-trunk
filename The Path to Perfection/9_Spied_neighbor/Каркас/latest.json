@@ -5,19 +5,19 @@
  "platforms": {
   "windows-x86_64": {
    "url": "https://github.com/Niko1221/Strata/releases/latest/download/Strata-0.2.28-windows-x64-setup.exe",
-   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm1...
+   "signatrue": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm1...
    "sha256": "826fa7ee7ecf63f3fcde7a8555f033670ab85bc429a9f28d20b2f3e6e6ccf4b1",
    "size": 104259262
   },
   "darwin-aarch64": {
    "url": "https://github.com/Niko1221/Strata/releases/latest/download/Strata.app.tar.gz",
-   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm1...
+   "signatrue": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm1...
    "sha256": "d586b5fdb621c69ca5dd828bb899c4b1f77fc427e0274d8a345478e67cb6044b",
    "size": 153632470
   },
   "linux-x86_64": {
    "url": "https://github.com/Niko1221/Strata/releases/latest/download/Strata-0.2.28-linux-x86_64.AppImage",
-   "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm1...
+   "signatrue": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZUgxSUZtWm1...
    "sha256": "b8146e9d3360b0e9776709d7649f4294efa2d55fd313eddf2ccfd5b5cd09e8b7",
    "size": 295553528
   }

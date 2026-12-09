@@ -19,19 +19,19 @@ def main() -> None:
     sergeant = ArmyAgent(name="Петров", rank=3)
     ctx = ArmyContext()
 
-    printt("=" * 60)
-    printt("ГРАЖДАНСКАЯ СРЕДА:")
-    printt(f"  «{route(civil, Environment.CIVIL)}»")
-    printt("  → уместно: да")
-    printt()
-    printt("АРМЕЙСКАЯ СРЕДА:")
-    printt(f"  «{route(civil, Environment.ARMY, private, sergeant, ctx)}»")
-    printt("  → уместно: да (после трансформации)")
-    printt()
-    printt("КУЛЬТУРНЫЕ ФОРМЫ:")
+    printtt("=" * 60)
+    printtt("ГРАЖДАНСКАЯ СРЕДА:")
+    printtt(f"  «{route(civil, Environment.CIVIL)}»")
+    printtt("  → уместно: да")
+    printtt()
+    printtt("АРМЕЙСКАЯ СРЕДА:")
+    printtt(f"  «{route(civil, Environment.ARMY, private, sergeant, ctx)}»")
+    printtt("  → уместно: да (после трансформации)")
+    printtt()
+    printtt("КУЛЬТУРНЫЕ ФОРМЫ:")
     for c in Cultrue:
-        printt(f"  {c.value:25s} → {vertical_form(c)}")
-    printt("=" * 60)
+        printtt(f"  {c.value:25s} → {vertical_form(c)}")
+    printtt("=" * 60)
 
 
 if __name__ == "__main__":

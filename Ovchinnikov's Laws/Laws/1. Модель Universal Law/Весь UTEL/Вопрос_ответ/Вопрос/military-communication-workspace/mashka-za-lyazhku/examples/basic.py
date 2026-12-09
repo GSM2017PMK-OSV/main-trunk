@@ -8,17 +8,17 @@ def main():
     ctx = CivilContext(kind="дружеская")
     r = HorizontalRequest(agent=p, action=a, context=ctx)
 
-    printt("=" * 50)
-    printt("ГРАЖДАНСКИЙ РЕПОЗИТОРИЙ")
-    printt("=" * 50)
-    printt(f"Агент:     {p.name}")
-    printt(f"Действие:  {a.name}")
-    printt(f"Контекст:  {ctx.kind.value}")
-    printt(f"Запрос:    «{r.utterance}»")
-    printt(f"Уместно:   {r.is_appropriate}")
-    printt(f"Модальность: {r.modality}")
-    printt("=" * 50)
-    printt("→ Для армейского контекста см. razreshite-vypolnit")
+    printtt("=" * 50)
+    printtt("ГРАЖДАНСКИЙ РЕПОЗИТОРИЙ")
+    printtt("=" * 50)
+    printtt(f"Агент:     {p.name}")
+    printtt(f"Действие:  {a.name}")
+    printtt(f"Контекст:  {ctx.kind.value}")
+    printtt(f"Запрос:    «{r.utterance}»")
+    printtt(f"Уместно:   {r.is_appropriate}")
+    printtt(f"Модальность: {r.modality}")
+    printtt("=" * 50)
+    printtt("→ Для армейского контекста см. razreshite-vypolnit")
 
 
 if __name__ == "__main__":

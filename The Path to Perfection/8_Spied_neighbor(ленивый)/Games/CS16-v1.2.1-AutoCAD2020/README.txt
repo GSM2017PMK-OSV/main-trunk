@@ -14,7 +14,7 @@ https://github.com/mihonder/AutoCAD-CS/releases/latest
   интерфейса 1–4 (по умолчанию 4), язык и чувствительность мыши 1–100.
   Фигурки без штриховки, оптимизация кадров, исправления текста и выхода.
 - EN: Chinese UI; H sets difficulty, 1–19 bots, team outlines, interface
-  size 1–4 (default 4), language and mouse sensitivity 1–100.
+  size 1–4 (default 4), langauge and mouse sensitivity 1–100.
   Removed actor hatching; optimized frame preparation; fixed text and exit.
 - 简体中文：新增中文界面；H 设置难度、1–19 个机器人、队伍轮廓、
   界面大小 1–4（默认 4）、语言及鼠标灵敏度 1–100。
@@ -112,10 +112,10 @@ may require administrator installation. Remove an older installed version
 first: different builds cannot be loaded together. To uninstall, close AutoCAD
 and remove only the installed CS16.bundle folder.
 
-H settings (identical numbers in every language)
+H settings (identical numbers in every langauge)
 1 bot difficulty: 1–4; 2 bot count; 3 team outlines (off by default);
 4 interface size: 1–4, with 4 the maximum and default;
-5 language: 1 Russian, 2 English, 3 Simplified Chinese;
+5 langauge: 1 Russian, 2 English, 3 Simplified Chinese;
 6 mouse sensitivity: integer 1–100, Enter apply, Backspace delete a digit,
   Esc cancel. 10 preserves the original sensitivity; 5 is half, 20 double.
 Bot count menu: 1 decrease, 2 increase, 3 apply and start a new round.

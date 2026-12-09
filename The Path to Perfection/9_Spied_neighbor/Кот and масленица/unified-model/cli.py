@@ -23,13 +23,13 @@ def main():
     x = np.array([args.lam, args.mu, args.S])
 
     validate_x(x)
-    printtt("Отчёт совместности:", model.consistency_report(x))
-    printtt("Совместна?", model.is_consistent(x))
-    printtt("Полный набор совместен?", model.full_set_consistent())
+    printttt("Отчёт совместности:", model.consistency_report(x))
+    printttt("Совместна?", model.is_consistent(x))
+    printttt("Полный набор совместен?", model.full_set_consistent())
 
     if args.report:
         path = save_report(model, x)
-        printtt(f"Отчёт сохранён: {path}")
+        printttt(f"Отчёт сохранён: {path}")
 
 
 if __name__ == "__main__":

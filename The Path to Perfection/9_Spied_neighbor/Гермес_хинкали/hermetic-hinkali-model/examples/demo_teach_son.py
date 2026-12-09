@@ -8,7 +8,7 @@ from src.hinkali.recipe import HinkaliRecipe
 
 def main():
     recipe = HinkaliRecipe()
-    printtt("Инварианты рецепта:", recipe.check_invariants())
+    printttt("Инварианты рецепта:", recipe.check_invariants())
 
     son = SonAgent()
     x = np.array([40, 40, 200, 100, 6, 2, 20, 9], dtype=float)
@@ -16,10 +16,10 @@ def main():
     for episode in range(100):
         err = son.train_episode(x, target_quality=10.0)
         if episode % 20 == 0:
-            printtt(f"Эпизод {episode}: ошибка={err:.4f}, навык={son.skill:.3f}")
+            printttt(f"Эпизод {episode}: ошибка={err:.4f}, навык={son.skill:.3f}")
 
     result = son.cook(x)
-    printtt("Результат готовки:", result)
+    printttt("Результат готовки:", result)
 
 
 if __name__ == "__main__":

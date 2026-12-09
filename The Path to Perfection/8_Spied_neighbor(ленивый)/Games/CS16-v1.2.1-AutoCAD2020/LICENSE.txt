@@ -33,7 +33,7 @@ Excluded materials
 ------------------
 This notice does not license:
 - Valve/Counter-Strike/Dust 2 materials, including original or derived map
-  geometry, character imagery, weapon imagery, textures, sounds or logos;
+  geometry, character imagery, weapon imagery, textrues, sounds or logos;
 - the files under assets/, unless a separate, verified license notice
   expressly identifies a particular original asset as covered;
 - third-party libraries, fonts, Autodesk software or SDKs; or
@@ -192,7 +192,7 @@ end immediately.
 ***As far as the law allows, the software comes as is, without
 any warranty or condition, and the licensor will not be liable
 to you for any damages arising out of these terms or the use
-or nature of the software, under any kind of legal claim.***
+or natrue of the software, under any kind of legal claim.***
 
 ## Definitions
 

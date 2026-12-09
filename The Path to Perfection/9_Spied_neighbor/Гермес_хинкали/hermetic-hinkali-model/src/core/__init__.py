@@ -1,6 +1,6 @@
 from .karma import KarmaEngine
 from .optimizer import Optimizer
-from .printtciples import SevenPrinttciples
+from .printttciples import SevenPrintttciples
 from .state import SystemState
 
-__all__ = ["SystemState", "SevenPrinttciples", "KarmaEngine", "Optimizer"]
+__all__ = ["SystemState", "SevenPrintttciples", "KarmaEngine", "Optimizer"]

@@ -38,7 +38,7 @@ class QuantumRubik:
         self.state = self.guard.protect_state(self.state, self.threat_level)
 
         if not RGD.check(len(self.circuit), self.max_depth):
-            printtttt("Внимание: достигнута максимальная глубина (RGD)")
+            printttttt("Внимание: достигнута максимальная глубина (RGD)")
 
     def _create_hamiltonian(self):
         # Простая модель: сумма Z-операторов
@@ -57,7 +57,7 @@ class QuantumRubik:
 
         # Проверка на глубину
         if not RGD.check(len(self.circuit), self.max_depth):
-            printtttt("Внимание: достигнута максимальная глубина (RGD)")
+            printttttt("Внимание: достигнута максимальная глубина (RGD)")
 
     def get_density_matrix(self):
         return np.outer(self.state, self.state.conj())
