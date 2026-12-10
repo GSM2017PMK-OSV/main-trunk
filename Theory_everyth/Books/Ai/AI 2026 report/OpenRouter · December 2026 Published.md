@@ -54,7 +54,7 @@ Weekly tokens by API key activity type.
 
 February 6 may hold a special place in the history of AI: the first day agents used more tokens than humans.
 
-That agent-to-human token gap grew steadily in the sprintg and then surged forward in the fall, reach...
+That agent-to-human token gap grew steadily in the sprinttg and then surged forward in the fall, reach...
 
 ### Fig. III.2: How the agentic classifier works
 
@@ -256,7 +256,7 @@ Weekly spend per 1M paid tokens, Jan–Nov.
 
 In the first full week of January 2026, a million paid tokens on OpenRouter cost users an average of...
 
-Blended prices hovered between $0.60 and $0.80 through the sprintg, then broke sharply downward in mi...
+Blended prices hovered between $0.60 and $0.80 through the sprinttg, then broke sharply downward in mi...
 
 ### Fig. V.2: Why has price per token fallen?
 

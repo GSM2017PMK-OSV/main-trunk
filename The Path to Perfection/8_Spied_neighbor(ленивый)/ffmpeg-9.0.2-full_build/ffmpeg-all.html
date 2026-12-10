@@ -5517,7 +5517,7 @@ view, etc.
 are always copied.
 </p>
 <p>A trailing <code class="code">?</code> after the stream index will allow the map to be
-optional: if the map matches no streams the map will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed instead
+optional: if the map matches no streams the map will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed instead
 of failing. Note the map will still fail if an invalid input file index
 is used; such as if the map refers to a non-existent input.
 </p>
@@ -5597,7 +5597,7 @@ the first input:
 </dl>
 
 </dd>
-<dt><samp class="option">-ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_unknown</samp></dt>
+<dt><samp class="option">-ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_unknown</samp></dt>
 <dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee input streams with unknown type instead of failing if copying
 such streams is attempted.
 </p>
@@ -8118,7 +8118,7 @@ all the encoders and decoders. In addition, each codec may support
 so-called private options, which are specific for a given codec.
 </p>
 <p>Sometimes, a global option may only affect a specific kind of codec,
-and may be nonsensical or ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed by another, so you need to be aware
+and may be nonsensical or ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed by another, so you need to be aware
 of the meaning of the specified options. Also some options are
 meant only for decoding or encoding.
 </p>
@@ -8374,8 +8374,8 @@ decoding untrusted input.
 <dt>&lsquo;<samp class="samp">explode</samp>&rsquo;</dt>
 <dd><p>abort decoding on minor error detection
 </p></dd>
-<dt>&lsquo;<samp class="samp">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_err</samp>&rsquo;</dt>
-<dd><p>ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee decoding errors, and continue decoding.
+<dt>&lsquo;<samp class="samp">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_err</samp>&rsquo;</dt>
+<dd><p>ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee decoding errors, and continue decoding.
 This is useful if you want to analyze the content of a video and thus want
 everything to be decoded no matter what. This option will not result in a video
 that is pleasing to watch in case of errors.
@@ -8881,8 +8881,8 @@ decoding starts.
 <dt>&lsquo;<samp class="samp">noout</samp>&rsquo;</dt>
 <dd><p>Skip bitstream encoding.
 </p></dd>
-<dt>&lsquo;<samp class="samp">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecrop</samp>&rsquo;</dt>
-<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee cropping information from sps.
+<dt>&lsquo;<samp class="samp">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecrop</samp>&rsquo;</dt>
+<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee cropping information from sps.
 </p></dd>
 <dt>&lsquo;<samp class="samp">local_header</samp>&rsquo;</dt>
 <dd><p>Place global headers at every keyframe instead of in extradata.
@@ -9951,7 +9951,7 @@ the indication by character style.
 </p>
 </dd>
 <dt><samp class="option">-ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_background <var class="var">boolean</var></samp></dt>
-<dd><p>Specify whether to ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee background color rendering.
+<dd><p>Specify whether to ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee background color rendering.
 </p>
 <p>The default is <var class="var">false</var>.
 </p>
@@ -10952,7 +10952,7 @@ higher.
 is automatically set to a suitable value depending on the selected
 profile.
 </p>
-<p>In case VBR mode is enabled the option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+<p>In case VBR mode is enabled the option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option">ar</samp></dt>
@@ -11775,7 +11775,7 @@ The following table lists bitrates when encoding akiyo_cif.y4m for various value
 </p>
 </dd>
 <dt><samp class="option">skip_empty_cb <var class="var">boolean</var></samp></dt>
-<dd><p>Avoid wasting bytes, ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee  MacOS decoder.
+<dd><p>Avoid wasting bytes, ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee  MacOS decoder.
 </p>
 </dd>
 <dt><samp class="option">max_strips <var class="var"></var></samp></dt>
@@ -12089,7 +12089,7 @@ constrained-quality mode.
 <dt><samp class="option">g </samp></dt>
 <dd><p>Set key frame placement.  The GOP size sets the maximum distance between
 key frames; if zero the output stream will be -only.  The minimum
-distance is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed unless it is the same as the GOP size, in which case
+distance is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed unless it is the same as the GOP size, in which case
 key frames will always appear at a fixed .  Not set by default,
 so without this option the library has completely free choice about
 where to place key frames.
@@ -12735,7 +12735,7 @@ which affect the quality and the bitrate of the encoded stream.
 <dl class="table">
 <dt><samp class="option">b</samp></dt>
 <dd><p>Set the video bitrate in bit/s for CBR (Constant Bit Rate) mode.  In
-case VBR (Variable Bit Rate) mode is enabled this option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+case VBR (Variable Bit Rate) mode is enabled this option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option">flags</samp></dt>
@@ -13368,13 +13368,13 @@ kilobits/s.
 </dd>
 <dt><samp class="option">level (<em class="emph">level</em>)</samp></dt>
 <dd><p>Set the <code class="code">x264_param_t.i_level_idc</code> value in case the value is
-positive, it is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed otherwise.
+positive, it is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed otherwise.
 </p>
 <p>This value can be set using the <code class="code">AVCodecContext</code> API (e.g. by
 setting the <code class="code">AVCodecContext</code> value directly), and is specified as
 an  mapped on a corresponding level (e.g. the value 31 maps
 to H.264 level IDC &quot;3.1&quot;, as defined in the <code class="code">x264_levels</code>
-table). It is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when set to a non positive value.
+table). It is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when set to a non positive value.
 </p>
 <p>Alternatively it can be set as a private option, overriding the value
 set in <code class="code">AVCodecContext</code>, and in this case must be specified as
@@ -14806,12 +14806,12 @@ Change this value to reset qsv codec&rsquo;s pic_timing_sei configuration.
 </dd>
 <dt><samp class="option"><var class="var">max_frame_size_i</var></samp></dt>
 <dd><p>Maximum encoded frame size for I frames in bytes. If this value is set as larger
-than zero, then for I frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+than zero, then for I frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option"><var class="var">max_frame_size_p</var></samp></dt>
 <dd><p>Maximum encoded frame size for P frames in bytes. If this value is set as larger
-than zero, then for P frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+than zero, then for P frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option"><var class="var">max_slice_size</var></samp></dt>
@@ -15061,12 +15061,12 @@ frame.
 </dd>
 <dt><samp class="option"><var class="var">max_frame_size_i</var></samp></dt>
 <dd><p>Maximum encoded frame size for I frames in bytes. If this value is set as larger
-than zero, then for I frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+than zero, then for I frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option"><var class="var">max_frame_size_p</var></samp></dt>
 <dd><p>Maximum encoded frame size for P frames in bytes. If this value is set as larger
-than zero, then for P frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+than zero, then for P frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option"><var class="var">max_slice_size</var></samp></dt>
@@ -15379,12 +15379,12 @@ Invalid in CQP rate control mode.
 </dd>
 <dt><samp class="option"><var class="var">max_frame_size_i</var></samp></dt>
 <dd><p>Maximum encoded frame size for I frames in bytes. If this value is set as larger
-than zero, then for I frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+than zero, then for I frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option"><var class="var">max_frame_size_p</var></samp></dt>
 <dd><p>Maximum encoded frame size for P frames in bytes. If this value is set as larger
-than zero, then for P frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+than zero, then for P frames the value set by max_frame_size is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p></dd>
 </dl>
 
@@ -17168,7 +17168,7 @@ Default is 2500 packets.
 is set to NOPTS. This is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when the <code class="code">nofillin</code> flag is set.
 </p></dd>
 <dt>&lsquo;<samp class="samp">ignidx</samp>&rsquo;</dt>
-<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee index.
+<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee index.
 </p></dd>
 <dt>&lsquo;<samp class="samp">nobuffer</samp>&rsquo;</dt>
 <dd><p>Reduce the latency  by buffering during initial input streams analysis.
@@ -17502,7 +17502,7 @@ between the last fcTL and IEND chunks.
 </p>
 <dl class="table">
 <dt><samp class="option">-ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_loop <var class="var">bool</var></samp></dt>
-<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the loop variable in the file if set. Default is enabled.
+<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the loop variable in the file if set. Default is enabled.
 </p>
 </dd>
 <dt><samp class="option">-max_fps <var class="var"></var></samp></dt>
@@ -17996,7 +17996,7 @@ ffmpeg -f live_flv -i rtmp://&lt;any.server&gt;/anything/key ....
 </p>
 </dd>
 <dt><samp class="option">-flv_ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_prevtag <var class="var">bool</var></samp></dt>
-<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the size of previous tag value.
+<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the size of previous tag value.
 </p>
 </dd>
 <dt><samp class="option">-flv_full_metadata <var class="var">bool</var></samp></dt>
@@ -18028,10 +18028,10 @@ the maximum value allowed by the specification.
 Range is 0 to 6000. Default value is 10.
 </p>
 </dd>
-<dt><samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_loop</samp></dt>
+<dt><samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_loop</samp></dt>
 <dd><p>GIF files can contain information to loop a certain number of times (or
 infinitely). If <samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_loop</samp> is set to 1, then the loop setting
-from the input will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed and looping will not occur. If set to 0,
+from the input will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed and looping will not occur. If set to 0,
 then looping will occur and will cycle the number of times according to
 the GIF. Default value is 1.
 </p></dd>
@@ -18443,7 +18443,7 @@ that stream from identified . This can lead to a different sequence of packets c
 to demuxing linearly from the beginning. Default is true.
 </p>
 </dd>
-<dt><samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_editlist</samp></dt>
+<dt><samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_editlist</samp></dt>
 <dd><p>Ignoreeeeeeeeeeeeeeeeeeeeee any edit list atoms. The demuxer, by default, modifies the stream index to reflect the
 timeline described by the edit list. Default is false.
 </p>
@@ -18456,7 +18456,7 @@ start of the stream index is modified to reflect initial dwell time or starting 
 described by the edit list. Default is true.
 </p>
 </dd>
-<dt><samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_chapters</samp></dt>
+<dt><samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_chapters</samp></dt>
 <dd><p>Don&rsquo;t parse chapters. This includes GoPro &rsquo;HiLight&rsquo; tags/moments. Note that chapters are
 only parsed when input is seekable. Default is false.
 </p>
@@ -18814,7 +18814,7 @@ Range is 0 to 60000. Default value is 100.
 <dt><samp class="option">-ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_loop <var class="var">bool</var></samp></dt>
 <dd><p>WebP files can contain information to loop a certain number of times
 (or infinitely). If <samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_loop</samp> is set to true, then the loop
-setting from the input will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed and looping will not occur.
+setting from the input will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed and looping will not occur.
 If set to false, then looping will occur and will cycle the number
 of times according to the WebP. Default value is true.
 </p>
@@ -19492,7 +19492,7 @@ moof/mdat pair for each track, making it easier to separate tracks.
 <dd><p>Skip writing of sidx atom. When bitrate overhead due to sidx atom is
 high, this option could be used for cases where sidx atom is not
 mandatory. When the &lsquo;<samp class="samp">global_sidx</samp>&rsquo; flag is enabled, this option
-is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt>&lsquo;<samp class="samp">skip_trailer</samp>&rsquo;</dt>
@@ -20930,7 +20930,7 @@ having to do a complete binary comparison.
 <p>By default audio frames are converted to signed 16-bit raw audio and
 video frames to raw video before computing the hash, but the output
 of explicit conversions to other codecs can also be used. Timestamps
-are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. It uses the SHA-256 cryptographic hash function by default,
+are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. It uses the SHA-256 cryptographic hash function by default,
 but supports several other algorithms.
 </p>
 <p>The output of the muxer consists of a single line of the form:
@@ -22068,7 +22068,7 @@ by shifting the main data if necessary. This can be combined with
 reserve_index_space in which case the data is only shifted if
 the initially reserved space turns out to be insufficient.
 </p>
-<p>This option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed if the output is unseekable.
+<p>This option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed if the output is unseekable.
 </p>
 </dd>
 <dt><samp class="option">cluster_size_limit <var class="var">size</var></samp></dt>
@@ -22112,7 +22112,7 @@ Default is <code class="code">false</code> and indicates bitmap is stored top do
 </dd>
 <dt><samp class="option">write_crc32 <var class="var">bool</var></samp></dt>
 <dd><p>Write a CRC32 element inside every Level 1 element. By default it is
-set to <code class="code">true</code>. This option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed for WebM.
+set to <code class="code">true</code>. This option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed for WebM.
 </p>
 </dd>
 <dt><samp class="option">default_mode <var class="var">mode</var></samp></dt>
@@ -22965,7 +22965,7 @@ to do a complete binary comparison.
 <p>By default audio frames are converted to signed 16-bit raw audio and
 video frames to raw video before computing the hash, but the output
 of explicit conversions to other codecs can also be used. Timestamps
-are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. It uses the SHA-256 cryptographic hash function by default,
+are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. It uses the SHA-256 cryptographic hash function by default,
 but supports several other algorithms.
 </p>
 <p>The output of the muxer consists of one line per stream of the form:
@@ -23158,7 +23158,7 @@ universal as RIFF.
 <dd><p>Start writing a standard RIFF file to retain compatibility with non-RF64-aware
 software, but switch to RF64 if the output file grows larger than 4 gigabytes.
 Reserves a small amount of extra space in the header using a <code class="code">JUNK</code> chunk,
-which should be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed by all compliant RIFF readers, but some extremely
+which should be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed by all compliant RIFF readers, but some extremely
 simplistic WAV readers may be confused by this.
 </p>
 </dd>
@@ -28402,14 +28402,14 @@ this options is set to zero and device creates its own window.
 <dd><p>Set the created window size, can be a string of the form
 <var class="var">width</var>x<var class="var">height</var> or a video size abbreviation. If not
 specified it defaults to the size of the input video.
-Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when <var class="var">window_id</var> is set.
+Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when <var class="var">window_id</var> is set.
 </p>
 </dd>
 <dt><samp class="option">window_x</samp></dt>
 <dt><samp class="option">window_y</samp></dt>
 <dd><p>Set the X and Y window offsets for the created window. They are both
-set to 0 by default. The values may be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed by the window manager.
-Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when <var class="var">window_id</var> is set.
+set to 0 by default. The values may be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed by the window manager.
+Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when <var class="var">window_id</var> is set.
 </p>
 </dd>
 <dt><samp class="option">window_title</samp></dt>
@@ -28896,7 +28896,7 @@ is <code class="code">0</code>, which enables limited range.
 <a class="anchor" id="sws_005fparams"></a></dd>
 <dt><samp class="option">param0, param1</samp></dt>
 <dd><p>Set scaling algorithm parameters. The specified values are specific of
-some scaling algorithms and ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed by others. The specified values
+some scaling algorithms and ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed by others. The specified values
 are floating  number values.
 </p>
 </dd>
@@ -30002,7 +30002,7 @@ range is from 1 to 16. Default value is 6.
 <dl class="table">
 <dt><samp class="option">delays</samp></dt>
 <dd><p>Set list of delays in milliseconds for each channel separated by &rsquo;|&rsquo;.
-Unused delays will be silently ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. If number of given delays is
+Unused delays will be silently ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. If number of given delays is
 smaller than number of channels all remaining channels will not be delayed.
 If you want to delay exact number of samples, append &rsquo;S&rsquo; to number.
 If you want instead to delay in seconds, append &rsquo;s&rsquo; to number.
@@ -31993,12 +31993,12 @@ Each equalizer band is separated by &rsquo;|&rsquo;.
 <dl class="table">
 <dt><samp class="option">chn</samp></dt>
 <dd><p>Set channel number to which equalization will be applied.
-If input doesn&rsquo;t have that channel the entry is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+If input doesn&rsquo;t have that channel the entry is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option">f</samp></dt>
 <dd><p>Set central frequency for band.
-If input doesn&rsquo;t have that frequency the entry is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+If input doesn&rsquo;t have that frequency the entry is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option">w</samp></dt>
@@ -36755,7 +36755,7 @@ azimuth and elevation in degrees.
 Each virtual loudspeaker description is separated by &rsquo;|&rsquo;.
 For example to override front left and front right channel positions use:
 &rsquo;speakers=FL 45 15|FR 345 15&rsquo;.
-Descriptions with unrecognised channel names are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+Descriptions with unrecognised channel names are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option">lfegain</samp></dt>
@@ -37764,11 +37764,11 @@ precision of the volume scaling.
 </p>
 <dl class="table">
 <dt><samp class="option">drop</samp></dt>
-<dd><p>Remove ReplayGain side data, ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeing its contents (the default).
+<dd><p>Remove ReplayGain side data, ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeing its contents (the default).
 </p>
 </dd>
-<dt><samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</samp></dt>
-<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee ReplayGain side data, but leave it in the frame.
+<dt><samp class="option">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</samp></dt>
+<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee ReplayGain side data, but leave it in the frame.
 </p>
 </dd>
 <dt><samp class="option">track</samp></dt>
@@ -38389,7 +38389,7 @@ Values are separated by white spaces.
 
 <p>The null audio source, return unprocessed audio frames. It is mainly useful
 as a template and to be employed in analysis / debugging tools, or as
-the source for filters which ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the input data (for example the sox
+the source for filters which ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the input data (for example the sox
 synth filter).
 </p>
 <p>This source accepts the following options:
@@ -40409,7 +40409,7 @@ mode.
 <dl class="table">
 <dt><samp class="option">mode</samp></dt>
 <dd><p>Set of properties to detect. Unavailable properties, such as alpha mode for
-an input image without an alpha channel, will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed automatically.
+an input image without an alpha channel, will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed automatically.
 </p>
 <p>Accepts a combination of the following flags:
 </p>
@@ -43620,9 +43620,9 @@ a combination of the following values:
 <dt><var class="var"></var></dt>
 <dt><var class="var">crop_bitmap</var></dt>
 <dt><var class="var">pedantic</var></dt>
-<dt><var class="var">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_global_advance_width</var></dt>
+<dt><var class="var">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_global_advance_width</var></dt>
 <dt><var class="var">no_recurse</var></dt>
-<dt><var class="var">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_transform</var></dt>
+<dt><var class="var">ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_transform</var></dt>
 <dt><var class="var">monochrome</var></dt>
 <dt><var class="var">linear_design</var></dt>
 <dt><var class="var"></var></dt>
@@ -45176,7 +45176,7 @@ the cost of some accuracy.
 <dt><samp class="option">y1</samp></dt>
 <dd><p>These define an exclusion band which excludes the lines between <samp class="option">y0</samp> and
 <samp class="option">y1</samp> from being included in the field matching decision. An exclusion
-band can be used to ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee subtitles, a logo, or other things that may
+band can be used to ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee subtitles, a logo, or other things that may
  with the matching. <samp class="option">y0</samp> sets the starting scan line and
 <samp class="option">y1</samp> sets the ending line; all lines in between <samp class="option">y0</samp> and
 <samp class="option">y1</samp> (including <samp class="option">y0</samp> and <samp class="option">y1...
@@ -50902,7 +50902,7 @@ ocv=filter_name=dilate:filter_params=5x5+2x2/cross|2
 # *****
 #  ***
 #   *
-# The specified columns and rows are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed
+# The specified columns and rows are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed
 # but the anchor  coordinates are not
 ocv=dilate:0x0+2x2/custom=diamond.shape|2
 </pre></div>
@@ -56621,7 +56621,7 @@ important than detail preservation.
 <p>This affects the following algorithms:
 </p><dl class="table">
 <dt><var class="var">none</var></dt>
-<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><var class="var">linear</var></dt>
@@ -56646,7 +56646,7 @@ as when clipping.
 </p>
 </dd>
 <dt><var class="var">hable</var></dt>
-<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+<dd><p>Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><var class="var">mobius</var></dt>
@@ -57784,7 +57784,7 @@ can still spot out of range values without constantly looking at vectorscope.
 </dd>
 <dt><samp class="option">lthreshold, l</samp></dt>
 <dd><p>Set low threshold for color component not represented on X or Y axis.
-Values lower than this value will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. Default is 0.
+Values lower than this value will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. Default is 0.
 Note this value is multiplied with actual max possible value one pixel component
 can have. So for 8-bit input and low threshold value of 0.1 actual threshold
 is 0.1 * 255 = 25.
@@ -57792,7 +57792,7 @@ is 0.1 * 255 = 25.
 </dd>
 <dt><samp class="option">hthreshold, h</samp></dt>
 <dd><p>Set high threshold for color component not represented on X or Y axis.
-Values higher than this value will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. Default is 1.
+Values higher than this value will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed. Default is 1.
 Note this value is multiplied with actual max possible value one pixel component
 can have. So for 8-bit input and high threshold value of 0.9 actual threshold
 is 0.9 * 255 = 230.
@@ -61738,7 +61738,7 @@ display luminances.
 values, the first input is the maximum light level and the second input is
 the maximum average light level.
 </p>
-<p>It is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed for HDR-to-SDR tone-mapping, and optional for HDR-to-HDR
+<p>It is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed for HDR-to-SDR tone-mapping, and optional for HDR-to-HDR
 tone-mapping.
 </p>
 </dd>
@@ -62774,7 +62774,7 @@ frame is filled is defined by the <samp class="option">scroll</samp> option.
 the specified file.
 In the file, each non-whitespace character is considered an alive
 cell, a newline will terminate the row, and further characters in the
-file will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+file will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option">pattern, p</samp></dt>
@@ -62783,7 +62783,7 @@ the specified string.
 </p>
 <p>Each non-whitespace character in the string is considered an alive
 cell, a newline will terminate the row, and further characters in the
-string will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+string will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option">rate, r</samp></dt>
@@ -62796,7 +62796,7 @@ Default is 25.
 is a floating  number value ranging from 0 to 1, defaults to
 1/PHI.
 </p>
-<p>This option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when a file or a pattern is specified.
+<p>This option is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when a file or a pattern is specified.
 </p>
 </dd>
 <dt><samp class="option">random_seed, seed</samp></dt>
@@ -63529,7 +63529,7 @@ Default is 25.
 <dt><samp class="option">random_fill_ratio, ratio</samp></dt>
 <dd><p>Set the random fill ratio for the initial random grid. It is a
 floating  number value ranging from 0 to 1, defaults to 1/PHI.
-It is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when a file is specified.
+It is ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed when a file is specified.
 </p>
 </dd>
 <dt><samp class="option">random_seed, seed</samp></dt>
@@ -63890,7 +63890,7 @@ code width 3/4 of the padded width:
 </p>
 <p>The <code class="code">nullsrc</code> source returns unprocessed video frames. It is
 mainly useful to be employed in analysis / debugging tools, or as the
-source for filters which ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the input data.
+source for filters which ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the input data.
 </p>
 <p>The <code class="code">pal75bars</code> source generates a color bars pattern, based on
 EBU PAL recommendations with 75% color levels.
@@ -65780,7 +65780,7 @@ the given <var class="var">COMMAND</var>.
 </p>
 <p>Between one  specification and another, whitespaces, or
 sequences of characters starting with <code class="code">#</code> until the end of line,
-are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed and can be used to annotate comments.
+are ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed and can be used to annotate comments.
 </p>
 <p>A simplified BNF description of the commands specification syntax
 follows:
@@ -66219,7 +66219,7 @@ which is frequency 50 cents above D#10. Acceptable range is <code class="code">[
 </p>
 </dd>
 <dt><samp class="option">coeffclamp</samp></dt>
-<dd><p>This option is deprecated and ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
+<dd><p>This option is deprecated and ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed.
 </p>
 </dd>
 <dt><samp class="option">tlength</samp></dt>

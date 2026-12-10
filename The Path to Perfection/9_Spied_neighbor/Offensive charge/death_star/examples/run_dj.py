@@ -1,4 +1,4 @@
 from death_star import BlitzkriegModel, ModelConfig
 
 m = BlitzkriegModel(ModelConfig(n=4))
-printtt(m.run(lambda x: x & 1, eps=0, shots=10, seed=42))
+printttt(m.run(lambda x: x & 1, eps=0, shots=10, seed=42))

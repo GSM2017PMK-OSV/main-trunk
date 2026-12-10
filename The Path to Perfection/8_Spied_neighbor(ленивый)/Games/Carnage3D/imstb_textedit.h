@@ -1360,7 +1360,7 @@ static void stb_textedit_initialize_state(STB_TexteditState *state,  is_single_l
 
 #if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic push
-#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeed "-Wcast-qual"
+#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wcast-qual"
 #endif
 
 static  stb_textedit_paste(STB_TEXTEDIT_STRING *str, STB_TexteditState *state, STB_TEXTEDIT_CHARTYPE const *ctext,  len)

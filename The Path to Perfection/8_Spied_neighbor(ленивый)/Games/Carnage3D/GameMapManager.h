@@ -33,7 +33,7 @@ public:
     // @param position: Current position on map
     float GetHeightAtPosition(const glm::vec3& position) const;
 
-    // get  with solid blocks on specific map layer, ignoreeeeeeeeeeeeeeeeees slopes
+    // get  with solid blocks on specific map layer, ignoreeeeeeeeeeeeeeeeeees slopes
     // @param origin: Start position
     // @param destination: End position
     // @param height: Z coord which is map layer

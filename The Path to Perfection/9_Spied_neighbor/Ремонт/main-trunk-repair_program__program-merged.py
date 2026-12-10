@@ -113,7 +113,7 @@ class _MissingDependency:
         return '<missing %s from %s>' % (self._name, self._pkg)
 
 
-warnings.filterwarnings('ignoreeeeeeeeee')
+warnings.filterwarnings('ignoreeeeeeeeeee')
 
 class ModelType(Enum):
     """Типы доступных ML моделей"""
@@ -1007,7 +1007,7 @@ import sqlite3
 import warnings
 from datetime import datetime
 
-warnings.filterwarnings('ignoreeeeeeeeee')
+warnings.filterwarnings('ignoreeeeeeeeeee')
 
 class CrystalDefectModel:
     """
@@ -1784,7 +1784,7 @@ except ImportError:  # необязательная зависимость
     make_subplots = _MissingDependency('make_subplots', 'plotly')
 import warnings
 
-warnings.filterwarnings('ignoreeeeeeeeee')
+warnings.filterwarnings('ignoreeeeeeeeeee')
 
 class QuantumPhysicsMLModel:
     def __init__(self, config=None):
@@ -5175,7 +5175,7 @@ from typing import Dict, List, Optional, Tuple, Union
 
 import joblib
 
-warnings.filterwarnings('ignoreeeeeeeeee')
+warnings.filterwarnings('ignoreeeeeeeeeee')
 
 # --- класс AdvancedQuantumTopologicalModel: целых методов 21, заглушек 4 ---
 class AdvancedQuantumTopologicalModel:
@@ -6172,7 +6172,7 @@ class DistributedComputing:
     
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreeeeeeeeee_reinit_error=True)
+        ray.init(ignoreeeeeeeeeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     
@@ -6697,7 +6697,7 @@ from datetime import datetime
 
 import joblib
 
-warnings.filterwarnings('ignoreeeeeeeeee')
+warnings.filterwarnings('ignoreeeeeeeeeee')
 
 # Константы модели
 ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
@@ -9211,7 +9211,7 @@ import pickle
 import warnings
 from datetime import datetime
 
-warnings.filterwarnings('ignoreeeeeeeeee')
+warnings.filterwarnings('ignoreeeeeeeeeee')
 
 # --- класс ComplexSystemModel: целых методов 19, заглушек 0 ---
 class ComplexSystemModel:
@@ -10353,7 +10353,7 @@ class DistributedComputing:
     
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreeeeeeeeee_reinit_error=True)
+        ray.init(ignoreeeeeeeeeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
     
@@ -14085,7 +14085,7 @@ except ImportError:  # необязательная зависимость
     Input = _MissingDependency('Input', 'dash')
     Output = _MissingDependency('Output', 'dash')
     State = _MissingDependency('State', 'dash')
-warnings.filterwarnings('ignoreeeeeeeeee')
+warnings.filterwarnings('ignoreeeeeeeeeee')
 
 # ===================== КОНФИГУРАЦИЯ СИСТЕМЫ =====================
 class QuantumStabilityConfig:
@@ -14921,7 +14921,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error
 import warnings
-warnings.filterwarnings('ignoreeeeeeeeee')
+warnings.filterwarnings('ignoreeeeeeeeeee')
 
 # ========== КОНСТАНТЫ И ДОПУЩЕНИЯ ==========
 """
@@ -17164,7 +17164,7 @@ class UniversalNPSolver:
     def update_solution_history(self, record):
         """Обновление истории решений"""
         df = pd.read_csv(self.solution_history)
-        df = pd.concat([df, pd.DataFrame([record])], ignoreeeeeeeeee_index=True)
+        df = pd.concat([df, pd.DataFrame([record])], ignoreeeeeeeeeee_index=True)
         df.to_csv(self.solution_history, index=False)
     
     def adapt_parameters(self, problem):

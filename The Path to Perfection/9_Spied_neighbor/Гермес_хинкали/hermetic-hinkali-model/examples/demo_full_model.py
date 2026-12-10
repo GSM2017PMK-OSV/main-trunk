@@ -14,19 +14,19 @@ def main():
 
     opt = Optimizer(cfg["weights"], cfg)
     res = opt.solve()
-    printttt("Оптимальные параметры:", res.x)
-    printttt("Q* =", -res.fun)
+    printtttt("Оптимальные параметры:", res.x)
+    printtttt("Q* =", -res.fun)
 
     karma = KarmaEngine(eta=cfg["karma"]["eta"], gamma=cfg["karma"]["gamma"], n_lives=cfg["karma"]["n_lives"])
     theta0 = np.array([1.0, 1.0, 1.0])
     target = np.array([0.0, 0.0, 0.0])
     theta, hist = karma.train(theta0, target)
-    printttt("Финальная карма:", theta)
-    printttt("Финальный loss:", hist[-1]["loss"])
+    printtttt("Финальная карма:", theta)
+    printtttt("Финальный loss:", hist[-1]["loss"])
 
     plot_quality(hist, "quality.png")
     plot_karma(hist, "karma.png")
-    printttt("Графики сохранены: quality.png, karma.png")
+    printtttt("Графики сохранены: quality.png, karma.png")
 
 
 if __name__ == "__main__":

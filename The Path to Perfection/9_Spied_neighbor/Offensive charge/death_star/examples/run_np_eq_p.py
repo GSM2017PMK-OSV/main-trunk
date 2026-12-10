@@ -13,12 +13,12 @@ est = ComplexityEstimate(n=8, operations=512, certificate=cert)
 
 # 1. poly_hard — доказанный полином
 g = StrictnessGate(StrictnessConfig(mode=StrictnessMode.POLY_HARD, require_proof=True))
-printtt("proven P:", g.evaluate(True, est).completed)
+printttt("proven P:", g.evaluate(True, est).completed)
 
 # 2. poly_hard — без доказательства
 cert_bad = PolyCertificate(claimed_class=ComplexityClass.P, degree=3, is_proven=False, proof_method="эвристика")
 est_bad = ComplexityEstimate(n=8, operations=512, certificate=cert_bad)
-printtt("no proof:", g.evaluate(True, est_bad).completed)
+printttt("no proof:", g.evaluate(True, est_bad).completed)
 
 # 3. NP-решение под допущением P=NP
 cert_np = PolyCertificate(
@@ -31,9 +31,9 @@ cert_np = PolyCertificate(
 est_np = ComplexityEstimate(n=8, operations=4096, certificate=cert_np)
 g2 = StrictnessGate(StrictnessConfig(mode=StrictnessMode.POLY_HARD, assume_p_eq_np=True))
 r = g2.evaluate(True, est_np)
-printtt("P=NP assumed:", r.completed, r.warnings)
+printttt("P=NP assumed:", r.completed, r.warnings)
 
 # аудит
 a = PolyAudit("np_eq_p_audit_demo.jsonl")
 a.log("factoring", 8, True, "poly_hard", 3, None)
-printtt("audit ok:", a.verify())
+printttt("audit ok:", a.verify())
