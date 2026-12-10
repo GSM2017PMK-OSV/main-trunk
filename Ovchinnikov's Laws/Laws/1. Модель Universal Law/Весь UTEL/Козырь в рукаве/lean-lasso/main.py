@@ -1,0 +1,44 @@
+"""Точка входа: запуск модели, тесты, графики, отчёт."""
+import os
+from model.simulation import Simulation
+from viz.plot_trajectory import plot_trajectory
+from viz.plot_spaghetti import plot_spaghetti
+from viz.plot_lean import plot_lean
+import config as cfg
+
+
+def main():
+    os.makedirs("output", exist_ok=True)
+
+    print("=" * 50)
+    print("LEAN LASSO — запуск модели")
+    print("=" * 50)
+
+    sim = Simulation(cfg, seed=cfg.SEED)
+    res = sim.run()
+    print(f"P_попадания = {res['P_hit']:.3f}")
+    print(f"P_сохранности = {res['P_safe']:.3f}")
+    print(f"P_итог = {res['P_total']:.3f}")
+
+    traj = plot_trajectory()
+    spag = plot_spaghetti()
+    lean = plot_lean()
+    print(f"Сохранено: {traj}, {spag}, {lean}")
+
+    with open("output/report.txt", "w", encoding="utf-8") as f:
+        f.write("LEAN LASSO — ОТЧЁТ\n")
+        f.write("=" * 30 + "\n")
+        f.write(f"P_попадания = {res['P_hit']:.3f}\n")
+        f.write(f"P_сохранности = {res['P_safe']:.3f}\n")
+        f.write(f"P_итог = {res['P_total']:.3f}\n\n")
+        f.write("Рекомендации:\n")
+        f.write("- Увеличить радиус петли до 0.30 м при P_поп < 0.5\n")
+        f.write("- Уменьшить скорость броска при P_сохр < 0.7\n")
+        f.write("- Ловить шар в 'тихие' фазы (|ω| < 0.2*max)\n")
+        f.write("- Оптимизировать маршрут по диаграмме спагетти\n")
+
+    print("Готово. Смотри output/")
+
+
+if __name__ == "__main__":
+    main()
