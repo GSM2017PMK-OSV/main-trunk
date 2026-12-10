@@ -1,0 +1,4 @@
+2026-12-10 19:05:39.405 [I/_EShareUpdate] onReceive, action = android.intent.action.BOOT_COMPLETED
+2026-12-10 19:05:39.417 [I/_EShareUpdate] getInstallPaths1, null
+2026-12-10 19:05:39.422 [I/_EShareUpdate] getInstallPaths2, null
+2026-12-10 19:05:39.431 [W/_EShareUpdate] bootCheck, installPathsNull
