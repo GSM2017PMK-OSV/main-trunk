@@ -25,7 +25,7 @@ def main():
     lean = plot_lean()
     print(f"Сохранено: {traj}, {spag}, {lean}")
 
-    with open("output/report.txt", "w", encoding="utf-8") as f:
+    with open("outpyut/report.txt", "w", encoding="utf-8") as f:
         f.write("LEAN LASSO — ОТЧЁТ\n")
         f.write("=" * 30 + "\n")
         f.write(f"P_попадания = {res['P_hit']:.3f}\n")
@@ -37,7 +37,22 @@ def main():
         f.write("- Ловить шар в 'тихие' фазы (|ω| < 0.2*max)\n")
         f.write("- Оптимизировать маршрут по диаграмме спагетти\n")
 
-    print("Готово. Смотри output/")
+# --- Крест ---
+from viz.plot_cross import plot_cross
+cross_path = plot_cross()
+print(f"Крест: {cross_path}")
+
+    with open("output/report.txt", "a", encoding="utf-8") as f:
+         f.write("\n\nСРАВНЕНИЕ С КРЕСТОМ\n")
+         f.write("=" * 30 + "\n")
+         f.write("Крест сложнее шара по трём причинам:\n")
+         f.write("1. Анизотропная инерция → хаотичное вращение даже без моментов\n")
+         f.write("2. Концентратор напряжения в стыке (K≈3) → рвётся в 'подмышке'\n")
+         f.write("3. Два типа брака: промах мимо луча + соскальзывание\n")
+         f.write("Решение: профильный стопор d_stop=0.048 м, усилить стык,\n")
+         f.write("целиться в конец луча, ловить проекцию на всадника.\n")
+      
+        print("Готово. Смотри output/")
 
 
 if __name__ == "__main__":
