@@ -1,0 +1,28 @@
+{
+  "station_name": "Synthetic demonstration station — NOT real observations",
+  "epoch": "2000-01-01T00:00:00Z",
+  "mean_level_m": 0.0,
+  "constituents": {
+    "M2": {
+      "amplitude_m": 0.85,
+      "phase_deg": 25.0
+    },
+    "S2": {
+      "amplitude_m": 0.3,
+      "phase_deg": 70.0
+    },
+    "K1": {
+      "amplitude_m": 0.12,
+      "phase_deg": 210.0
+    },
+    "O1": {
+      "amplitude_m": 0.1,
+      "phase_deg": 185.0
+    },
+    "N2": {
+      "amplitude_m": 0.16,
+      "phase_deg": 40.0
+    }
+  },
+  "note": "Illustrative constants only. Replace with harmonics estimated from local tide-gauge data."
+}
