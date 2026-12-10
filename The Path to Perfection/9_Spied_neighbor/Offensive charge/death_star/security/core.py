@@ -43,7 +43,7 @@ class SecurityState:
 
 
 class SecurityCore:
-    """Командный центр безопасности ГШ."""
+    """Командный центр безопасности ГШ"""
 
     def __init__(self):
         self.state = SecurityState()
@@ -70,7 +70,7 @@ class SecurityCore:
         return ThreatLevel.LOW
 
     def respond(self, threats: list[ThreatType]) -> dict:
-        """Эшелонированный ответ на угрозы."""
+        """Эшелонированный ответ на угрозы"""
         level = self.threat_level(threats)
         self.state.level = level
         results = {}

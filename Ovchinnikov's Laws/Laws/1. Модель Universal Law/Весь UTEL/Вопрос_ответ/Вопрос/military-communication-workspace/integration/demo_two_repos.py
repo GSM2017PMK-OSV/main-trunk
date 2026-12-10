@@ -1,4 +1,4 @@
-"""Демо: два репозитория работают вместе."""
+"""Демо: два репозитория работают вместе"""
 
 from army import ArmyAgent, ArmyContext, cycle
 from army.bridge import Environment, route

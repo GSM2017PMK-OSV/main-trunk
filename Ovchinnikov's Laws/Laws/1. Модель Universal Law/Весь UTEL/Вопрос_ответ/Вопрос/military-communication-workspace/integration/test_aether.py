@@ -1,4 +1,4 @@
-"""Тесты элемента «Эфир»: переход порождает желание повторения."""
+"""Тесты элемента «Эфир»: переход порождает желание повторения"""
 
 from army import ArmyAgent, ArmyContext
 from army.aether import (Aether, AetherEngine, AetherState, craving_curve,

@@ -20,7 +20,7 @@ def test_required_f_achieves_target():
 
 
 def test_original_claim_is_wrong():
-    """Исходное f=33 при N=100, p=0.4 НЕ даёт 1e-9."""
+    """Исходное f=33 при N=100, p=0.4 НЕ даёт 1e-9"""
     assert attack_probability(100, 33, 0.4) > 1e-9
 
 

@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 
 
 def flatten_alpha(image):
-    """Composite transparent pixels onto white so they do not turn black."""
+    """Composite transparent pixels onto white so they do not turn black"""
     if image.mode not in ("RGBA", "LA", "PA") and "transparency" not in image.info:
         return image.convert("RGB")
     rgba = image.convert("RGBA")
@@ -53,7 +53,7 @@ with client.chat.completions.create(
 
 match = re.search(r"<svg\b.*?</svg>", raw_path.read_text(encoding="utf-8"), re.DOTALL)
 if match is None:
-    raise RuntimeError("Incomplete SVG. See output-vllm.txt.")
+    raise RuntimeError("Incomplete SVG. See output-vllm.txt")
 svg = match.group()
 ElementTree.fromstring(svg)
 Path("output-vllm.svg").write_text(svg, encoding="utf-8")

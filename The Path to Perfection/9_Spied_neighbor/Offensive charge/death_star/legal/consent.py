@@ -1,4 +1,4 @@
-"""Обоюдное согласие: Автор + Нейросеть (в лице Автора)."""
+"""Обоюдное согласие: Автор + Нейросеть (в лице Автора)"""
 
 import hashlib
 import json
@@ -20,7 +20,7 @@ class ConsentRecord:
 
 
 class MutualConsent:
-    """Двухключевая система: нужно ДВА положительных решения."""
+    """Двухключевая система: нужно ДВА положительных решения"""
 
     def __init__(self, path: str = "legal_consent.json"):
         self.path = Path(path)
@@ -29,7 +29,7 @@ class MutualConsent:
             self._load()
 
     def request(self, requester: str, purpose: str) -> ConsentRecord:
-        rid = hashlib.sha256(f"{requester}{purpose}{time.time()}".encode()).hexdigest()[:16]
+        rid = hashlib.sha256(f"{requester}{purpose}{time.time()}"encode()).hexdigest()[:16]
         rec = ConsentRecord(request_id=rid, requester=requester, purpose=purpose)
         self.requests[rid] = rec
         self._save()

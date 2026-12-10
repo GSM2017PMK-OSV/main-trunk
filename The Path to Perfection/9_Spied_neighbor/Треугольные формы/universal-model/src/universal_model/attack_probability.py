@@ -13,7 +13,7 @@ def _binom_pmf(n: int, k: int, p: float) -> float:
 
 
 def attack_probability(N: int, f: int, p: float = 0.4) -> float:
-    """P_attack = Σ_{k=f+1}^{N} C(N,k) p^k (1-p)^{N-k}."""
+    """P_attack = Σ_{k=f+1}^{N} C(N,k) p^k (1-p)^{N-k}"""
     if not (0 <= f <= N):
         raise ValueError("Требуется 0 <= f <= N")
     if not (0.0 <= p <= 1.0):
@@ -22,7 +22,7 @@ def attack_probability(N: int, f: int, p: float = 0.4) -> float:
 
 
 def required_f(N: int, p: float = 0.4, target: float = 1e-9) -> int:
-    """Минимальное f, при котором P_attack ≤ target."""
+    """Минимальное f, при котором P_attack ≤ target"""
     for f in range(N + 1):
         if attack_probability(N, f, p) <= target:
             return f
@@ -30,5 +30,5 @@ def required_f(N: int, p: float = 0.4, target: float = 1e-9) -> int:
 
 
 def required_f_gaussian(N: int, p: float = 0.4, sigma: float = 6.0) -> int:
-    """Приближение: f ≥ Np + sigma·√(Np(1-p))."""
+    """Приближение: f ≥ Np + sigma·√(Np(1-p))"""
     return math.ceil(N * p + sigma * math.sqrt(N * p * (1 - p)))

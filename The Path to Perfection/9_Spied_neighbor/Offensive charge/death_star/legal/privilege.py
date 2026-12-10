@@ -1,4 +1,4 @@
-"""Привилегия: адвокатская тайна и защищённые коммуникации."""
+"""Привилегия: адвокатская тайна и защищённые коммуникации"""
 
 from dataclasses import dataclass, field
 from enum import Enum
@@ -15,7 +15,7 @@ class PrivilegeType(str, Enum):
 
 @dataclass
 class Privilege:
-    """Привилегированные коммуникации не подлежат раскрытию."""
+    """Привилегированные коммуникации не подлежат раскрытию"""
 
     types: list = field(default_factory=lambda: [PrivilegeType.ATTORNEY_CLIENT, PrivilegeType.SELF])
     protected: set = field(default_factory=set)

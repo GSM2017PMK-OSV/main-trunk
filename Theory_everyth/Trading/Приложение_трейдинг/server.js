@@ -30,7 +30,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/code.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/code.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.regexpCode = exports.getEsmExportName = exports.getProperty = exports.safeStringify = ex...
@@ -184,7 +184,7 @@ var require_code = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/scope.js
 var require_scope = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/scope.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/scope.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ValueScope = exports.ValueScopeName = exports.Scope = exports.varKinds = exports.UsedValueState = void 0;
@@ -329,7 +329,7 @@ var require_scope = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/index.js
 var require_codegen = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/codegen/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.or = exports.and = exports.not = exports.CodeGen = exports.operators = exports.varKinds ...
@@ -1049,7 +1049,7 @@ var require_codegen = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/util.js
 var require_util = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/util.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/util.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.checkStrictMode = exports.getErrorPath = exports.Type = exports.useFunc = exports.setEva...
@@ -1216,7 +1216,7 @@ var require_util = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/names.js
 var require_names = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/names.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/names.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -1255,7 +1255,7 @@ var require_names = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/errors.js
 var require_errors = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/errors.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/errors.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.extendErrors = exports.resetErrorsCount = exports.reportExtraError = exports.reportError...
@@ -1377,7 +1377,7 @@ var require_errors = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/boolSchema.js
 var require_boolSchema = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/boolSchema.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/boolSchema.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.boolOrEmptySchema = exports.topBoolOrEmptySchema = void 0;
@@ -1428,7 +1428,7 @@ var require_boolSchema = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/rules.js
 var require_rules = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/rules.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/rules.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRules = exports.isJSONType = void 0;
@@ -1459,7 +1459,7 @@ var require_rules = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/applicability.js
 var require_applicability = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/applicability.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/applicability.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.shouldUseRule = exports.shouldUseGroup = exports.schemaHasRulesForType = void 0;
@@ -1482,7 +1482,7 @@ var require_applicability = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/dataType.js
 var require_dataType = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/dataType.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/dataType.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.reportTypeError = exports.checkDataTypes = exports.checkDataType = exports.coerceAndChec...
@@ -1666,7 +1666,7 @@ var require_dataType = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/defaults.js
 var require_defaults = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/defaults.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/defaults.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.assignDefaults = void 0;
@@ -1703,7 +1703,7 @@ var require_defaults = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/code.js
 var require_code2 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/code.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/code.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateUnion = exports.validateArray = exports.usePattern = exports.callValidateCode = ...
@@ -1836,7 +1836,7 @@ var require_code2 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/keyword.js
 var require_keyword = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/keyword.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/keyword.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateKeywordUsage = exports.validSchemaType = exports.funcKeywordCode = exports.macroKeywordCode = void 0;
@@ -1954,7 +1954,7 @@ var require_keyword = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/subschema.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/subschema.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.extendSubschemaMode = exports.extendSubschemaData = exports.getSubschema = void 0;
@@ -2037,7 +2037,7 @@ var require_subschema = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-deep-equal/index.js
 var require_fast_deep_equal = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-deep-equal/index.js"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-deep-equal/index.js"(exports, module) {
     "use strict";
     module.exports = function equal(a, b) {
       if (a === b) return true;
@@ -2072,7 +2072,7 @@ var require_fast_deep_equal = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/json-schema-traverse/index.js
 var require_json_schema_traverse = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/json-schema-traverse/index.js"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/json-schema-traverse/index.js"(exports, module) {
     "use strict";
     var traverse = module.exports = function(schema, opts, cb) {
       if (typeof opts == "function") {
@@ -2160,7 +2160,7 @@ var require_json_schema_traverse = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/resolve.js
 var require_resolve = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/resolve.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/resolve.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getSchemaRefs = exports.resolveUrl = exports.normalizeId = exports._getFullPath = export...
@@ -2316,7 +2316,7 @@ var require_resolve = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/index.js
 var require_validate = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/validate/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getData = exports.KeywordCxt = exports.validateFunctionCode = void 0;
@@ -2824,7 +2824,7 @@ var require_validate = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/validation_error.js
 var require_validation_error = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/validation_error.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/validation_error.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var ValidationError = class extends Error {
@@ -2840,7 +2840,7 @@ var require_validation_error = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/ref_error.js
 var require_ref_error = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/ref_error.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/ref_error.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var resolve_1 = require_resolve();
@@ -2857,7 +2857,7 @@ var require_ref_error = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/index.js
 var require_compile = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/compile/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.resolveSchema = exports.getCompilingSchema = exports.resolveRef = exports.compileSchema = exports.SchemaEnv = void 0;
@@ -3081,7 +3081,7 @@ var require_compile = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/data.json
 var require_data = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/data.json"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/data.json"(exports, module) {
     module.exports = {
       $id: "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
       description: "Meta-schema for $data reference (JSON AnySchema extension proposal)",
@@ -3100,7 +3100,7 @@ var require_data = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/lib/utils.js
 var require_utils = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/lib/utils.js"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/lib/utils.js"(exports, module) {
     "use strict";
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0...
@@ -3203,7 +3203,7 @@ var require_utils = __commonJS({
       for (let i = 0; i < parts.length; i++) {
         const part = parts[i];
         if (part === "") return void 0;
-        if (part.indexOf(".") !== -1) {
+        if (part.indexOf("") !== -1) {
           if (i !== parts.length - 1 || compression !== -1 && right.length === 0 || !isIPv4(part)) return void 0;
           hextetCount += 2;
           continue;
@@ -3264,7 +3264,7 @@ var require_utils = __commonJS({
       let len = 0;
       while (len = input.length) {
         if (len === 1) {
-          if (input === ".") {
+          if (input === "") {
             break;
           } else if (input === "/") {
             output.push("/");
@@ -3274,21 +3274,21 @@ var require_utils = __commonJS({
             break;
           }
         } else if (len === 2) {
-          if (input[0] === ".") {
-            if (input[1] === ".") {
+          if (input[0] === "") {
+            if (input[1] === "") {
               break;
             } else if (input[1] === "/") {
               input = input.slice(2);
               continue;
             }
           } else if (input[0] === "/") {
-            if (input[1] === "." || input[1] === "/") {
+            if (input[1] === "" || input[1] === "/") {
               output.push("/");
               break;
             }
           }
         } else if (len === 3) {
-          if (input === "/..") {
+          if (input === "/") {
             if (output.length !== 0) {
               output.pop();
             }
@@ -3296,8 +3296,8 @@ var require_utils = __commonJS({
             break;
           }
         }
-        if (input[0] === ".") {
-          if (input[1] === ".") {
+        if (input[0] === "") {
+          if (input[1] === "") {
             if (input[2] === "/") {
               input = input.slice(3);
               continue;
@@ -3307,11 +3307,11 @@ var require_utils = __commonJS({
             continue;
           }
         } else if (input[0] === "/") {
-          if (input[1] === ".") {
+          if (input[1] === "") {
             if (input[2] === "/") {
               input = input.slice(2);
               continue;
-            } else if (input[2] === ".") {
+            } else if (input[2] === "") {
               if (input[3] === "/") {
                 input = input.slice(3);
                 if (output.length !== 0) {
@@ -3342,12 +3342,12 @@ var require_utils = __commonJS({
       let trailingDirectory = false;
       for (let i = 0; i <= last; i++) {
         const segment = segments[i];
-        if (segment === "." || segment === "..") {
-          if (segment === "..") {
-            if (output.length !== 0 && output[output.length - 1] !== "..") {
+        if (segment === "" || segment === "") {
+          if (segment === "") {
+            if (output.length !== 0 && output[output.length - 1] !== "") {
               output.pop();
             } else {
-              output.push("..");
+              output.push("");
             }
           }
           trailingDirectory = i === last;
@@ -3355,11 +3355,11 @@ var require_utils = __commonJS({
           output.push(segment);
         }
       }
-      if (trailingDirectory && output[output.length - 1] !== "..") {
+      if (trailingDirectory && output[output.length - 1] !== "") {
         output.push("");
       }
       if (output.length === 0 || output[0] === "" || output[0].includes(":")) {
-        output.unshift(".");
+        output.unshift("");
       }
       return output.join("/");
     }
@@ -3404,7 +3404,7 @@ var require_utils = __commonJS({
           if (isHexPair(hex)) {
             const normalizedHex = hex.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
-            if (decoded !== "." && isUnreserved(decoded)) {
+            if (decoded !== "" && isUnreserved(decoded)) {
               output += decoded;
             } else {
               output += "%" + normalizedHex;
@@ -3603,7 +3603,7 @@ var require_utils = __commonJS({
       if (typeof component.port === "number" || typeof component.port === "string") {
         const port = String(component.port);
         if (!isPort(port)) {
-          throw new TypeError("URI port is malformed.");
+          throw new TypeError("URI port is malformed");
         }
         uriTokens.push(":");
         uriTokens.push(port);
@@ -3634,7 +3634,7 @@ var require_utils = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/lib/schemes.js
 var require_schemes = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/lib/schemes.js"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/lib/schemes.js"(exports, module) {
     "use strict";
     var { isUUID } = require_utils();
     var URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
@@ -3668,7 +3668,7 @@ var require_schemes = __commonJS({
     }
     function httpParse(component) {
       if (!component.host) {
-        component.error = component.error || "HTTP URIs must have a host.";
+        component.error = component.error || "HTTP URIs must have a host";
       }
       return component;
     }
@@ -3724,7 +3724,7 @@ var require_schemes = __commonJS({
           urnComponent = schemeHandler.parse(urnComponent, options);
         }
       } else {
-        urnComponent.error = urnComponent.error || "URN can not be parsed.";
+        urnComponent.error = urnComponent.error || "URN can not be parsed";
       }
       return urnComponent;
     }
@@ -3750,7 +3750,7 @@ var require_schemes = __commonJS({
       uuidComponent.uuid = uuidComponent.nss;
       uuidComponent.nss = void 0;
       if (!options.tolerant && (!uuidComponent.uuid || !isUUID(uuidComponent.uuid))) {
-        uuidComponent.error = uuidComponent.error || "UUID is not valid.";
+        uuidComponent.error = uuidComponent.error || "UUID is not valid";
       }
       return uuidComponent;
     }
@@ -3845,13 +3845,13 @@ var require_schemes = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/index.js
 var require_fast_uri = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/index.js"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/fast-uri/index.js"(exports, module) {
     "use strict";
     var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalize...
     var { SCHEMES, getSchemeHandler } = require_schemes();
     var VALID_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*$/u;
-    var MALFORMED_SCHEME_ERROR = "URI scheme is malformed.";
-    var MALFORMED_HOST_ERROR = "URI host is malformed.";
+    var MALFORMED_SCHEME_ERROR = "URI scheme is malformed";
+    var MALFORMED_HOST_ERROR = "URI host is malformed";
     var FORBIDDEN_DOMAIN_HOST_CHARACTER = /[\0-\x20"#/:<>?@[\\\]^`{|}\x7F]/u;
     function validateScheme(scheme) {
       const stringScheme = String(scheme);
@@ -3889,7 +3889,7 @@ var require_fast_uri = __commonJS({
         malformedScheme: relativeMalformedScheme
       } = parseWithStatus(relativeURI, schemelessOptions);
       if (baseMalformed || relativeMalformed || baseMalformedPercentEncoding || relativeMalformedPer...
-        throw new Error(baseParsed.error || relativeParsed.error || "URI is malformed.");
+        throw new Error(baseParsed.error || relativeParsed.error || "URI is malformed");
       }
       const resolved = resolveComponent(baseParsed, relativeParsed, schemelessOptions, true);
       const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved.scheme);
@@ -4039,10 +4039,10 @@ var require_fast_uri = __commonJS({
     var AUTHORITY_INTRODUCER_REGION = /^(?:[^#/:?]+:)?([/\\\t\n\r]*)/;
     function getParseError(parsed, matches) {
       if (matches[2] !== void 0 && parsed.path && parsed.path[0] !== "/") {
-        return 'URI path must start with "/" when authority is present.';
+        return 'URI path must start with "/" when authority is present';
       }
       if (typeof parsed.port === "number" && (parsed.port < 0 || parsed.port > 65535)) {
-        return "URI port is malformed.";
+        return "URI port is malformed";
       }
       return void 0;
     }
@@ -4120,7 +4120,7 @@ var require_fast_uri = __commonJS({
       }
       const authorityMatch = uri.match(AUTHORITY_PREFIX);
       if (authorityMatch !== null && authorityMatch[1].indexOf("\\") !== -1) {
-        parsed.error = "URI authority must not contain a literal backslash.";
+        parsed.error = "URI authority must not contain a literal backslash";
         malformedAuthorityOrPort = true;
       }
       const introducerMatch = uri.match(AUTHORITY_INTRODUCER_REGION);
@@ -4129,10 +4129,10 @@ var require_fast_uri = __commonJS({
         const normalizedRegion = region.replace(/[\t\n\r]/g, "");
         if (normalizedRegion.length >= 2) {
           if (normalizedRegion.slice(0, 2) !== "//") {
-            parsed.error = parsed.error || "URI authority must not contain a literal backslash.";
+            parsed.error = parsed.error || "URI authority must not contain a literal backslash";
             malformedAuthorityOrPort = true;
           } else if (region.length !== normalizedRegion.length) {
-            parsed.error = parsed.error || "URI authority introducer must not contain whitespace.";
+            parsed.error = parsed.error || "URI authority introducer must not contain whitespace";
             malformedAuthorityOrPort = true;
           }
         }
@@ -4156,7 +4156,7 @@ var require_fast_uri = __commonJS({
         }
         malformedPercentEncoding = hasMalformedComponentPercentEncoding(matches);
         if (malformedPercentEncoding) {
-          parsed.error = parsed.error || "URI contains malformed percent-encoding.";
+          parsed.error = parsed.error || "URI contains malformed percent-encoding";
         }
         if (isNaN(parsed.port)) {
           parsed.port = matches[5];
@@ -4193,7 +4193,7 @@ var require_fast_uri = __commonJS({
           parsed.reference = "uri";
         }
         if (options.reference && options.reference !== "suffix" && options.reference !== parsed.reference) {
-          parsed.error = parsed.error || "URI is not a " + options.reference + " reference.";
+          parsed.error = parsed.error || "URI is not a " + options.reference + " reference";
         }
         const schemeHandler = getSchemeHandler(options.scheme || parsed.scheme);
         if (!malformedIPLiteral) {
@@ -4224,7 +4224,7 @@ var require_fast_uri = __commonJS({
           }
         }
       } else {
-        parsed.error = parsed.error || "URI can not be parsed.";
+        parsed.error = parsed.error || "URI can not be parsed";
       }
       return { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, ...
     }
@@ -4275,7 +4275,7 @@ var require_fast_uri = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/uri.js
 var require_uri = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/uri.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/uri.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var uri = require_fast_uri();
@@ -4286,7 +4286,7 @@ var require_uri = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/core.js
 var require_core = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/core.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/core.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = void 0;
@@ -4343,25 +4343,25 @@ var require_core = __commonJS({
     ]);
     var removedOptions = {
       errorDataPath: "",
-      format: "`validateFormats: false` can be used instead.",
-      nullable: '"nullable" keyword is supported by default.',
-      jsonPointers: "Deprecated jsPropertySyntax can be used instead.",
-      extendRefs: "Deprecated ignoreeeeKeywordsWithRef can be used instead.",
-      missingRefs: "Pass empty schema with $id that should be ignoreeeed to ajv.addSchema.",
+      format: "`validateFormats: false` can be used instead",
+      nullable: '"nullable" keyword is supported by default',
+      jsonPointers: "Deprecated jsPropertySyntax can be used instead",
+      extendRefs: "Deprecated ignoreeeeKeywordsWithRef can be used instead",
+      missingRefs: "Pass empty schema with $id that should be ignoreeeed to ajv.addSchema",
       processCode: "Use option `code: {process: (code, schemaEnv: object) => string}`",
       sourceCode: "Use option `code: {source: true}`",
-      strictDefaults: "It is default now, see option `strict`.",
-      strictKeywords: "It is default now, see option `strict`.",
-      uniqueItems: '"uniqueItems" keyword is always validated.',
-      unknownFormats: "Disable strict mode or pass `true` to `ajv.addFormat` (or `formats` option).",
-      cache: "Map is used as cache, schema object as key.",
-      serialize: "Map is used as cache, schema object as key.",
-      ajvErrors: "It is default now."
+      strictDefaults: "It is default now, see option `strict`",
+      strictKeywords: "It is default now, see option `strict`",
+      uniqueItems: '"uniqueItems" keyword is always validated',
+      unknownFormats: "Disable strict mode or pass `true` to `ajv.addFormat` (or `formats` option)",
+      cache: "Map is used as cache, schema object as key",
+      serialize: "Map is used as cache, schema object as key",
+      ajvErrors: "It is default now"
     };
     var deprecatedOptions = {
       ignoreeeeKeywordsWithRef: "",
       jsPropertySyntax: "",
-      unicode: '"minLength"/"maxLength" account for unicode characters by default.'
+      unicode: '"minLength"/"maxLength" account for unicode characters by default'
     };
     var MAX_EXPRESSION = 200;
     function requiredOptions(o) {
@@ -4897,7 +4897,7 @@ var require_core = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/core/id.js
 var require_id = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/core/id.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/core/id.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var def = {
@@ -4912,7 +4912,7 @@ var require_id = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/core/ref.js
 var require_ref = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/core/ref.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/core/ref.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.callRef = exports.getValidate = void 0;
@@ -5034,7 +5034,7 @@ var require_ref = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/core/index.js
 var require_core2 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/core/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/core/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var id_1 = require_id();
@@ -5055,7 +5055,7 @@ var require_core2 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
 var require_limitNumber = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5087,7 +5087,7 @@ var require_limitNumber = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
 var require_multipleOf = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5115,7 +5115,7 @@ var require_multipleOf = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/ucs2length.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/ucs2length.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     function ucs2length(str) {
@@ -5141,7 +5141,7 @@ var require_ucs2length = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitLength.js
 var require_limitLength = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5173,7 +5173,7 @@ var require_limitLength = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/pattern.js
 var require_pattern = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5210,7 +5210,7 @@ var require_pattern = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
 var require_limitProperties = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5239,7 +5239,7 @@ var require_limitProperties = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/required.js
 var require_required = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/required.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/required.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5321,7 +5321,7 @@ var require_required = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitItems.js
 var require_limitItems = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5350,7 +5350,7 @@ var require_limitItems = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/equal.js
 var require_equal = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/equal.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/runtime/equal.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var equal = require_fast_deep_equal();
@@ -5361,7 +5361,7 @@ var require_equal = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
 var require_uniqueItems = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var dataType_1 = require_dataType();
@@ -5428,7 +5428,7 @@ var require_uniqueItems = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/const.js
 var require_const = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/const.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/const.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5457,7 +5457,7 @@ var require_const = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/enum.js
 var require_enum = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/enum.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/enum.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5506,7 +5506,7 @@ var require_enum = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/index.js
 var require_validation = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var limitNumber_1 = require_limitNumber();
@@ -5544,7 +5544,7 @@ var require_validation = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
 var require_additionalItems = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateAdditionalItems = void 0;
@@ -5597,7 +5597,7 @@ var require_additionalItems = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/items.js
 var require_items = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/items.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/items.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateTuple = void 0;
@@ -5654,7 +5654,7 @@ var require_items = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
 var require_prefixItems = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var items_1 = require_items();
@@ -5671,7 +5671,7 @@ var require_prefixItems = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/items2020.js
 var require_items2020 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5706,7 +5706,7 @@ var require_items2020 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/contains.js
 var require_contains = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5800,7 +5800,7 @@ var require_contains = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
 var require_dependencies = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateSchemaDeps = exports.validatePropertyDeps = exports.error = void 0;
@@ -5894,7 +5894,7 @@ var require_dependencies = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
 var require_propertyNames = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5937,7 +5937,7 @@ var require_propertyNames = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
 var require_additionalProperties = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6043,7 +6043,7 @@ var require_additionalProperties = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/properties.js
 var require_properties = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var validate_1 = require_validate();
@@ -6101,7 +6101,7 @@ var require_properties = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
 var require_patternProperties = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6175,7 +6175,7 @@ var require_patternProperties = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/not.js
 var require_not = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/not.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/not.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6206,7 +6206,7 @@ var require_not = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
 var require_anyOf = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6223,7 +6223,7 @@ var require_anyOf = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
 var require_oneOf = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6281,7 +6281,7 @@ var require_oneOf = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/allOf.js
 var require_allOf = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6308,7 +6308,7 @@ var require_allOf = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/if.js
 var require_if = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/if.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/if.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6377,7 +6377,7 @@ var require_if = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6395,7 +6395,7 @@ var require_thenElse = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/index.js
 var require_applicator = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var additionalItems_1 = require_additionalItems();
@@ -6443,7 +6443,7 @@ var require_applicator = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/dynamicAnchor.js
 var require_dynamicAnchor = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/dynamicAnchor.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/dynamicAnchor.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.dynamicAnchor = void 0;
@@ -6478,7 +6478,7 @@ var require_dynamicAnchor = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/dynamicRef.js
 var require_dynamicRef = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/dynamicRef.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/dynamicRef.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.dynamicRef = void 0;
@@ -6524,7 +6524,7 @@ var require_dynamicRef = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/recursiveAnchor.js
 var require_recursiveAnchor = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/recursiveAnchor.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/recursiveAnchor.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var dynamicAnchor_1 = require_dynamicAnchor();
@@ -6545,7 +6545,7 @@ var require_recursiveAnchor = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/recursiveRef.js
 var require_recursiveRef = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/recursiveRef.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/recursiveRef.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var dynamicRef_1 = require_dynamicRef();
@@ -6560,7 +6560,7 @@ var require_recursiveRef = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/index.js
 var require_dynamic = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/dynamic/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var dynamicAnchor_1 = require_dynamicAnchor();
@@ -6574,7 +6574,7 @@ var require_dynamic = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/dependentRequired.js
 var require_dependentRequired = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/dependentRequired.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/dependentRequired.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var dependencies_1 = require_dependencies();
@@ -6591,7 +6591,7 @@ var require_dependentRequired = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/dependentSchemas.js
 var require_dependentSchemas = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/dependentSchemas.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/applicator/dependentSchemas.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var dependencies_1 = require_dependencies();
@@ -6607,7 +6607,7 @@ var require_dependentSchemas = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitContains.js
 var require_limitContains = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitContains.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/validation/limitContains.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6627,7 +6627,7 @@ var require_limitContains = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/next.js
 var require_next = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/next.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/next.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var dependentRequired_1 = require_dependentRequired();
@@ -6640,7 +6640,7 @@ var require_next = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedProperties.js
 var require_unevaluatedProperties = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/uneva...
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/uneva...
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6706,7 +6706,7 @@ var require_unevaluatedProperties = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedItems.js
 var require_unevaluatedItems = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedItems.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/unevaluatedItems.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6750,7 +6750,7 @@ var require_unevaluatedItems = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/index.js
 var require_unevaluated = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/unevaluated/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var unevaluatedProperties_1 = require_unevaluatedProperties();
@@ -6762,7 +6762,7 @@ var require_unevaluated = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/format/format.js
 var require_format = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/format/format.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/format/format.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6852,7 +6852,7 @@ var require_format = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/format/index.js
 var require_format2 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/format/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/format/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var format_1 = require_format();
@@ -6863,7 +6863,7 @@ var require_format2 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/metadata.js
 var require_metadata = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/metadata.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/metadata.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.contentVocabulary = exports.metadataVocabulary = void 0;
@@ -6886,7 +6886,7 @@ var require_metadata = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/draft2020.js
 var require_draft2020 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/draft2020.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/draft2020.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var core_1 = require_core2();
@@ -6914,7 +6914,7 @@ var require_draft2020 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/discriminator/types.js
 var require_types = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.DiscrError = void 0;
@@ -6928,7 +6928,7 @@ var require_types = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/discriminator/index.js
 var require_discriminator = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -7033,7 +7033,7 @@ var require_discriminator = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/schema.json
 var require_schema = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/schema.json"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/schema.json"(exports, module) {
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/schema",
@@ -7061,7 +7061,7 @@ var require_schema = __commonJS({
       $comment: "This meta-schema also defines keywords that have appeared in previous drafts in ord...
       properties: {
         definitions: {
-          $comment: '"definitions" has been replaced by "$defs".',
+          $comment: '"definitions" has been replaced by "$defs"',
           type: "object",
           additionalProperties: { $dynamicRef: "#meta" },
           deprecated: true,
@@ -7077,12 +7077,12 @@ var require_schema = __commonJS({
           default: {}
         },
         $recursiveAnchor: {
-          $comment: '"$recursiveAnchor" has been replaced by "$dynamicAnchor".',
+          $comment: '"$recursiveAnchor" has been replaced by "$dynamicAnchor"',
           $ref: "meta/core#/$defs/anchorString",
           deprecated: true
         },
         $recursiveRef: {
-          $comment: '"$recursiveRef" has been replaced by "$dynamicRef".',
+          $comment: '"$recursiveRef" has been replaced by "$dynamicRef"',
           $ref: "meta/core#/$defs/uriReferenceString",
           deprecated: true
         }
@@ -7093,7 +7093,7 @@ var require_schema = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/applicator.json
 var require_applicator2 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/applicator",
@@ -7146,7 +7146,7 @@ var require_applicator2 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/unevaluated.json
 var require_unevaluated2 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/unevaluated",
@@ -7166,7 +7166,7 @@ var require_unevaluated2 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/content.json
 var require_content = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/content",
@@ -7187,7 +7187,7 @@ var require_content = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/core.json
 var require_core3 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/core.json"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/core.json"(exports, module) {
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/core",
@@ -7200,7 +7200,7 @@ var require_core3 = __commonJS({
       properties: {
         $id: {
           $ref: "#/$defs/uriReferenceString",
-          $comment: "Non-empty fragments not allowed.",
+          $comment: "Non-empty fragments not allowed",
           pattern: "^[^#]*#?$"
         },
         $schema: { $ref: "#/$defs/uriString" },
@@ -7243,7 +7243,7 @@ var require_core3 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/format-annotation.json
 var require_format_annotation = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/format-annotation",
@@ -7262,7 +7262,7 @@ var require_format_annotation = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/meta-data.json
 var require_meta_data = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/meta-data",
@@ -7303,7 +7303,7 @@ var require_meta_data = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/validation.json
 var require_validation2 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/meta/...
     module.exports = {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       $id: "https://json-schema.org/draft/2020-12/meta/validation",
@@ -7398,7 +7398,7 @@ var require_validation2 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/index.js
 var require_json_schema_2020_12 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/index.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-2020-12/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var metaSchema = require_schema();
@@ -7433,7 +7433,7 @@ var require_json_schema_2020_12 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/2020.js
 var require__ = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/2020.js"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/2020.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil...
@@ -7510,7 +7510,7 @@ var require__ = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv-formats/dist/formats.js
 var require_formats = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv-formats/dist/formats.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv-formats/dist/formats.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.formatNames = exports.fastFormats = exports.fullFormats = void 0;
@@ -7713,7 +7713,7 @@ var require_formats = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/draft7.js
 var require_draft7 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/draft7.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/vocabularies/draft7.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var core_1 = require_core2();
@@ -7735,7 +7735,7 @@ var require_draft7 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-draft-07.json
 var require_json_schema_draft_07 = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports, module) {
     module.exports = {
       $schema: "http://json-schema.org/draft-07/schema#",
       $id: "http://json-schema.org/draft-07/schema#",
@@ -7892,7 +7892,7 @@ var require_json_schema_draft_07 = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/ajv.js
 var require_ajv = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/ajv.js"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv/dist/ajv.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil...
@@ -7962,7 +7962,7 @@ var require_ajv = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv-formats/dist/limit.js
 var require_limit = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv-formats/dist/limit.js"(exports) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv-formats/dist/limit.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.formatLimitDefinition = void 0;
@@ -8034,7 +8034,7 @@ var require_limit = __commonJS({
 
 // ../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv-formats/dist/index.js
 var require_dist = __commonJS({
-  "../../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv-formats/dist/index.js"(exports, module) {
+  "/../usr/local/lib/node_modules/@iskra/apps/node_modules/ajv-formats/dist/index.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var formats_1 = require_formats();
@@ -8490,7 +8490,7 @@ var normalizeAbortError = (request, incoming) => {
   if (incoming.errored) return incoming.errored;
   const reason = request[abortReasonKey];
   if (reason !== void 0) return reason instanceof Error ? reason : new Error(String(reason));
-  return /* @__PURE__ */ new Error("Client connection prematruely closed.");
+  return /* @__PURE__ */ new Error("Client connection prematruely closed");
 };
 var readBodyDirect = (request) => {
   if (request[bodyBufferKey]) return Promise.resolve(request[bodyBufferKey]);
@@ -8882,7 +8882,7 @@ function writeFromReadableStreamDefaultReader(reader, writable, currentReadPromi
   }
 }
 function writeFromReadableStream(stream, writable) {
-  if (stream.locked) throw new TypeError("ReadableStream is locked.");
+  if (stream.locked) throw new TypeError("ReadableStream is locked");
   else if (writable.destroyed) return;
   return writeFromReadableStreamDefaultReader(stream.getReader(), writable);
 }
@@ -8945,7 +8945,7 @@ var makeCloseHandler = (req, incoming, outgoing, needsBodyCleanup) => () => {
     req[abortRequest](incoming.errored.toString());
   } else if (!outgoing.writableFinished || incoming instanceof Http2ServerRequest && incoming.aborted) {
     recordBodyBufferedBeforeDisconnect(incoming);
-    req[abortRequest]("Client connection prematruely closed.");
+    req[abortRequest]("Client connection prematruely closed");
   }
   if (needsBodyCleanup && !incoming.readableEnded) setTimeout(() => {
     if (!incoming.readableEnded) setTimeout(() => {
@@ -8962,7 +8962,7 @@ var handleRequestError = () => new Response(null, { status: 400 });
 var handleFetchError = (e) => new Response(null, { status: e instanceof Error && (e.name === "Timeou...
 var handleResponseError = (e, outgoing) => {
   const err = e instanceof Error ? e : new Error("unknown error", { cause: e });
-  if (err.code === "ERR_STREAM_PREMATURE_CLOSE") console.info("The user aborted a request.");
+  if (err.code === "ERR_STREAM_PREMATURE_CLOSE") console.info("The user aborted a request");
   else {
     console.error(e);
     if (!outgoing.headersSent) {
@@ -9739,7 +9739,7 @@ function appDataPath(relativePath, env = process.env) {
   const root = env.DATA_DIR;
   if (!root || !posix.isAbsolute(root))
     throw new Error("DATA_DIR \u043E\u0431\u044F\u0437\u0430\u043D \u0431\u044B\u0442\u044C \u0430\u...
-  if (!relativePath || posix.isAbsolute(relativePath) || relativePath.split("/").includes("..")) {
+  if (!relativePath || posix.isAbsolute(relativePath) || relativePath.split("/").includes("")) {
     throw new Error("\u043F\u0443\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u0431\u044...
   }
   return posix.join(root, relativePath);
@@ -9939,7 +9939,7 @@ function convertFormDataToBodyData(formData, options) {
     else handleParsingAllValues(form, key, value);
   });
   if (options.dot) Object.entries(form).forEach(([key, value]) => {
-    if (key.includes(".")) {
+    if (key.includes("")) {
       handleParsingNestedValues(form, key, value, nestingState);
       delete form[key];
     }
@@ -9956,7 +9956,7 @@ var handleParsingAllValues = (form, key, value) => {
 var handleParsingNestedValues = (form, key, value, state2) => {
   if (/(?:^|\.)__proto__\./.test(key)) return;
   let nestedForm = form;
-  const keys = key.split(".", 34);
+  const keys = key.split("", 34);
   if (keys.length > 33) throwNestingLimitExceeded();
   keys.forEach((key2, index) => {
     if (index === keys.length - 1) nestedForm[key2] = value;
@@ -10393,7 +10393,7 @@ var HonoRequest = class {
   *       method,
   *       ' ',
   *       path,
-  *       ' '.repeat(Math.max(10 - path.length, 0)),
+  *       ' 'repeat(Math.max(10 - path.length, 0)),
   *       name,
   *       i === c.req.routeIndex ? '<- respond from here' : ''
   *     )
@@ -10878,7 +10878,7 @@ var METHODS = [
   "patch",
   "query"
 ];
-var MESSAGE_MATCHER_IS_ALREADY_BUILT = "Can not add a route since the matcher is already built.";
+var MESSAGE_MATCHER_IS_ALREADY_BUILT = "Can not add a route since the matcher is already built";
 var UnsupportedPathError = class extends Error {
 };
 
@@ -10902,7 +10902,7 @@ var getPathPrefixLength = (c, pathPrefix, routePath2) => {
     const pattern = getPattern(part);
     if (pattern && pattern !== "*") {
       const name = pattern[1];
-      if (paramNames.has(name)) throw new Error(`mount(): Duplicate path parameter "${name}" in "${routePath2}".`);
+      if (paramNames.has(name)) throw new Error(`mount(): Duplicate path parameter "${name}" in "${routePath2}"`);
       paramNames.add(name);
     }
     if (pattern && pattern !== "*" && pattern[2] !== true) {
@@ -10916,7 +10916,7 @@ var getPathPrefixLength = (c, pathPrefix, routePath2) => {
   return length;
 };
 var createMountedRequest = (c, pathPrefix, routePath2) => {
-  if (/[^/]\*$/.test(routePath2)) throw new Error(`mount(): Wildcard must follow "/" in "${routePath2}".`);
+  if (/[^/]\*$/.test(routePath2)) throw new Error(`mount(): Wildcard must follow "/" in "${routePath2}"`);
   const prefixLength = getPathPrefixLength(c, pathPrefix, routePath2);
   const path = c.req.path.slice(prefixLength) || "/";
   if (prefixLength > c.req.path.length || path[0] !== "/" || /\/(?:\.|%2e){1,2}(?:\/|$)/i.test(path)...
@@ -11295,7 +11295,7 @@ var LABEL_REG_EXP_STR = "[^/]+";
 var ONLY_WILDCARD_REG_EXP_STR = "[^]*";
 var TAIL_WILDCARD_REG_EXP_STR = "(?:|/[^]*)";
 var PATH_ERROR = /* @__PURE__ */ Symbol();
-var regExpMetaChars = /* @__PURE__ */ new Set(".\\+*[^]$()");
+var regExpMetaChars = /* @__PURE__ */ new Set("\\+*[^]$()");
 function compareKey(a, b) {
   if (a.length === 1) return b.length === 1 ? a < b ? -1 : 1 : -1;
   if (b.length === 1) return 1;
@@ -11573,7 +11573,7 @@ var SmartRouter = class {
     return res;
   }
   get activeRouter() {
-    if (this.#routes || this.#routers.length !== 1) throw new Error("No active router has been determined yet.");
+    if (this.#routes || this.#routers.length !== 1) throw new Error("No active router has been determined yet");
     return this.#routers[0];
   }
 };
@@ -11746,7 +11746,7 @@ var operationPattern2 = new RegExp(appApiProfile.operation_pattern);
 import { Readable as Readable2 } from "node:stream";
 import { versions } from "node:process";
 var pr54206Applied = () => {
-  const [major, minor] = versions.node.split(".").map((component) => parseInt(component));
+  const [major, minor] = versions.node.split("").map((component) => parseInt(component));
   return major >= 23 || major === 22 && minor >= 7 || major === 20 && minor >= 18;
 };
 var useReadableToWeb = pr54206Applied();
@@ -11874,9 +11874,9 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 var COMPRESSIBLE_CONTENT_TYPE_REGEX = /^\s*(?:text\/[^;\s]+|application\/(?:javascript|json|xml|xml-...
 var ENCODINGS = {
-  br: ".br",
-  zstd: ".zst",
-  gzip: ".gz"
+  br: "br",
+  zstd: "zst",
+  gzip: "gz"
 };
 var ENCODINGS_ORDERED_KEYS = Object.keys(ENCODINGS);
 var getStats = (path) => {
@@ -13052,7 +13052,7 @@ var MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 function toNumber(raw2) {
   const text = raw2.trim().replace(/\s+/g, "").replace(/\u00a0/g, "");
   if (text === "") return Number.NaN;
-  return Number(text.includes(",") && !text.includes(".") ? text.replace(",", ".") : text);
+  return Number(text.includes(",") && !text.includes("") ? text.replace(",", "") : text);
 }
 function detectSeparator(firstLine) {
   const semicolons = (firstLine.match(/;/g) ?? []).length;
@@ -14362,7 +14362,7 @@ async function runRefresh(options) {
 function toNumber2(value) {
   if (typeof value === "number") return value;
   if (typeof value !== "string") return Number.NaN;
-  const normalized = value.trim().replace(/\s+/g, "").replace(/\u00a0/g, "").replace(",", ".");
+  const normalized = value.trim().replace(/\s+/g, "").replace(/\u00a0/g, "").replace(",", "");
   if (normalized === "") return Number.NaN;
   return Number(normalized);
 }
@@ -15057,7 +15057,7 @@ function dataCard(data, refresh) {
       <label class="field"><span class="field__label">\u0421\u0432\u043E\u0439 \u0444\u0430\u0439\u0...
       <p class="actions"><button class="btn-primary" type="submit">\u0417\u0430\u0433\u0440\u0443\u0...
     </form>
-    ${uploaded ? `<form method="post" action="data"><input type="hidden" name="action" value="reset"...
+    ${uploaded ? `<form method="post" action="data"><input type="hidden" name="action" value="reset"
     <p class="hint">\u0424\u043E\u0440\u043C\u0430\u0442: \u043A\u043E\u043B\u043E\u043D\u043A\u0430...
   </section>`;
 }
@@ -15352,7 +15352,7 @@ function scanner(rows, spot) {
 function ledgerCard(ledger, stats) {
   const rows = ledger.map(
     (entry) => `<tr>
-        <td data-label="\u041A\u043E\u0433\u0434\u0430">${new Date(entry.createdAt).toLocaleString("...
+        <td data-label="\u041A\u043E\u0433\u0434\u0430">${new Date(entry.createdAt).toLocaleString("
         <td class="num" data-label="\u0421\u043F\u043E\u0442">${price(entry.spot)}</td>
         <td class="num" data-label="\u0421\u0442\u0440\u0430\u0439\u043A">${price(entry.strike)}</td>
         <td data-label="\u0421\u0442\u043E\u0440\u043E\u043D\u0430">${escapeHTML(entry.side === "up" ? "Up" : "Down")}</td>
@@ -15408,7 +15408,7 @@ function screenPath(query) {
 }
 function numberFrom(value, fallback) {
   if (value === void 0 || value.trim() === "") return fallback;
-  const parsed = Number(value.trim().replace(/\s+/g, "").replace(",", "."));
+  const parsed = Number(value.trim().replace(/\s+/g, "").replace(",", ""));
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 function viewFromQuery(query, data) {
@@ -15473,8 +15473,8 @@ async function readUpload(body) {
 function createRoutes() {
   const ui = new Hono3();
   ui.get(`/${APP_STYLESHEET_PATH}`, (context) => appStylesheetResponse(context.req.raw));
-  ui.get("/screen.js", serveStatic({ root: "./static", path: "screen.js" }));
-  ui.get("/app.css", serveStatic({ root: "./static", path: "app.css" }));
+  ui.get("/screen.js", serveStatic({ root: "/static", path: "screen.js" }));
+  ui.get("/app.css", serveStatic({ root: "/static", path: "app.css" }));
   ui.get("/", async (context) => {
     const query = context.req.query();
     const manual = query.refresh === "0";
@@ -15538,7 +15538,7 @@ function createRoutes() {
     try {
       payload = await context.req.json();
     } catch {
-      return context.json({ ok: false, error: "\u041E\u0436\u0438\u0434\u0430\u043B\u0441\u044F JSON." }, 400);
+      return context.json({ ok: false, error: "\u041E\u0436\u0438\u0434\u0430\u043B\u0441\u044F JSON" }, 400);
     }
     const parsed = parseTrade(payload ?? {});
     if (!parsed.ok) return context.json({ ok: false, error: parsed.error }, 422);
@@ -15558,7 +15558,7 @@ function createRoutes() {
   ui.get("/api/ladder", (context) => {
     const raw2 = context.req.query("spot");
     const data = activeData();
-    const spot = raw2 ? Number(raw2.replace(",", ".")) : data.model.lastPrice;
+    const spot = raw2 ? Number(raw2.replace(",", "")) : data.model.lastPrice;
     if (!Number.isFinite(spot) || spot <= 0) {
       return context.json({ ok: false, error: "\u0426\u0435\u043D\u0430 BTC \u0434\u043E\u043B\u0436...
     }
@@ -15646,7 +15646,7 @@ function createRoutes() {
     try {
       payload = await context.req.json();
     } catch {
-      return context.json({ ok: false, error: "\u041E\u0436\u0438\u0434\u0430\u043B\u0441\u044F JSON." }, 400);
+      return context.json({ ok: false, error: "\u041E\u0436\u0438\u0434\u0430\u043B\u0441\u044F JSON" }, 400);
     }
     const parsed = parseTrade(payload ?? {});
     if (!parsed.ok) return context.json({ ok: false, error: parsed.error }, 422);

@@ -1,4 +1,4 @@
-"""Оценка угроз и рисков (G2: разведка)."""
+"""Оценка угроз и рисков (G2: разведка)"""
 
 from dataclasses import dataclass
 
@@ -7,7 +7,7 @@ from ..config import ModelConfig
 
 @dataclass
 class ThreatAssessment:
-    """Оценка обстановки: угроза, риск, готовность."""
+    """Оценка обстановки: угроза, риск, готовность"""
 
     cfg: ModelConfig
 

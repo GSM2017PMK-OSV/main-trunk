@@ -9,10 +9,10 @@
  * приложение снова имеет право спросить биржу, и это правильно.
  */
 
-import { activeData, applyBarsChecked, candlesOf, invalidate } from "./data.js";
-import { MIN_BARS } from "./dataset.js";
-import { OKX, type Bar, type Venue } from "./market.js";
-import { decideRefresh, fetchBars, fetchFresh, shouldAttempt, type FetchLike } from "./sync.js";
+import { activeData, applyBarsChecked, candlesOf, invalidate } from "/data.js";
+import { MIN_BARS } from "/dataset.js";
+import { OKX, type Bar, type Venue } from "/market.js";
+import { decideRefresh, fetchBars, fetchFresh, shouldAttempt, type FetchLike } from "/sync.js";
 
 export type RefreshOutcome =
   | "updated"
@@ -76,7 +76,7 @@ export function refreshState(): RefreshSnapshot {
   return { ...state };
 }
 
-/** Сбрасывает состояние попыток: нужно тестам и кнопке «обновить сейчас». */
+/** Сбрасывает состояние попыток: нужно тестам и кнопке «обновить сейчас» */
 export function resetRefreshState(): void {
   state.lastAttemptAt = null;
   state.lastSuccessAt = null;

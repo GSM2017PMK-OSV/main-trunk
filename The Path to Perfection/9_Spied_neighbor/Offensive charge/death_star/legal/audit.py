@@ -1,4 +1,4 @@
-"""Аудит: кто, когда, как использовал модель."""
+"""Аудит: кто, когда, как использовал модель"""
 
 import hashlib
 import json
@@ -21,7 +21,7 @@ class AuditEntry:
 
 
 class AuditLog:
-    """Неизменяемый (append-only) журнал с цепочкой хешей."""
+    """Неизменяемый (append-only) журнал с цепочкой хешей"""
 
     def __init__(self, path: str = "legal_audit.jsonl"):
         self.path = Path(path)

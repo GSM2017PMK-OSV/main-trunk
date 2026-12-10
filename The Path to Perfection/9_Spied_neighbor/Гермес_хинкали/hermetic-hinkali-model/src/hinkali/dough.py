@@ -1,4 +1,4 @@
-"""Тесто: замес, инварианты, спектр."""
+"""Тесто: замес, инварианты, спектр"""
 
 import numpy as np
 
@@ -14,6 +14,6 @@ class Dough:
         return self.flour / self.water
 
     def membrane_frequency(self, r_cm: float, h_mm: float, sigma: float = 1.0, rho: float = 1.0) -> float:
-        """omega ~ alpha/r * sqrt(sigma/(rho*h))."""
+        """omega ~ alpha/r * sqrt(sigma/(rho*h))"""
         alpha = 2.4048  # первый корень J0
         return float(alpha / r_cm * np.sqrt(sigma / (rho * h_mm)))

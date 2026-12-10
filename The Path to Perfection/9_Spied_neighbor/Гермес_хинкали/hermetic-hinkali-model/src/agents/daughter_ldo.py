@@ -1,8 +1,8 @@
-"""Дочка LDO — железо/ОС, «кушает» ресурсы и растёт."""
+"""Дочка LDO — железо/ОС, «кушает» ресурсы и растёт"""
 
 
 class DaughterLDO:
-    """LDO = Low-level Device Operator: железо + ОС."""
+    """LDO = Low-level Device Operator: железо + ОС"""
 
     def __init__(self, cpu_cores: int = 8, ram_gb: float = 16.0, disk_gb: float = 512.0):
         self.cpu_cores = cpu_cores
@@ -12,7 +12,7 @@ class DaughterLDO:
         self.growth = 0.0
 
     def eat(self, meal: dict):
-        """Кушает ресурсы: CPU, RAM, диск."""
+        """Кушает ресурсы: CPU, RAM, диск"""
         cpu = meal.get("cpu", 0.1)
         ram = meal.get("ram", 0.1)
         disk = meal.get("disk", 0.1)

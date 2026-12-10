@@ -1,4 +1,4 @@
-"""FastAPI-приложение Death Star."""
+"""FastAPI-приложение Death Star"""
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware

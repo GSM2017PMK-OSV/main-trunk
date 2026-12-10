@@ -1,4 +1,4 @@
-"""Audit cross-references and corroboration claims without assigning truth."""
+"""Audit cross-references and corroboration claims without assigning truth"""
 
 import argparse
 import csv
@@ -73,7 +73,7 @@ def read_csv(path: Path, required: set[str]) -> tuple[list[dict[str, str]], list
                 return [], [f"{path.name}: отсутствует строка заголовка"]
             missing = sorted(required - set(reader.fieldnames))
             if missing:
-                errors.append(f"{path.name}: отсутствуют колонки: {', '.join(missing)}")
+                errors.append(f"{path.name}: отсутствуют колонки: {', 'join(missing)}")
             rows = []
             for row in reader:
                 if None in row:
@@ -144,14 +144,14 @@ def has_direct_record(artifact_ids: Iterable[str], artifact_by_id: dict[str, dic
 
 
 def id_prefix(value: str) -> str:
-    """Префикс ID без номера: 'A-0001' -> 'A-'."""
+    """Префикс ID без номера: 'A-0001' -> 'A-'"""
     return value.rstrip("0123456789")
 
 
 REPORT_MARKERS = ("[неразборчиво]", "[предположительно")
 HEADING_RE = re.compile(r"^#{2,6}\s")
 # Статус и уверенность сразу после ID в тексте: «C-0007 · corroborated, high»,
-# «(C-0007, `hypothesis`, moderate)», «R-0003, single-source (low)».
+# «(C-0007, `hypothesis`, moderate)», «R-0003, single-source (low)»
 INLINE_STATUS_RE = re.compile(
     r"(?<![\w-])([CR]-\d+)\s*[·,]\s*`?(strongly-corroborated|corroborated|single-source|hypothesis|contradicted|unresolved)"
     r"(?![\w-])(?!`?\s*(?:→|->))`?"  # «hypothesis → corroborated» — описание перехода, не текущий статус
@@ -196,7 +196,7 @@ class ReportHTMLReader(HTMLParser):
     def finish_cell(self):
         if self.row_stack and self.row_stack[-1]["cell"] is not None:
             row = self.row_stack[-1]
-            row["cells"].append(" ".join("".join(row["cell"]).split()))
+            row["cells"].append(" "join(""join(row["cell"]).split()))
             row["cell"] = None
 
     def finish_row(self):
@@ -252,7 +252,7 @@ class ReportHTMLReader(HTMLParser):
         self.emit(value.replace("\n", " ").replace("\r", " "))
 
     def text(self) -> str:
-        return "\n".join("".join(parts) for parts in self.lines)
+        return "\n"join(""join(parts) for parts in self.lines)
 
 
 def status_difference(item_id, status, confidence, statuses, confidences):
@@ -266,7 +266,7 @@ def status_difference(item_id, status, confidence, statuses, confidences):
 
 
 def audit_inline_statuses(text, statuses, confidences, name):
-    """Candidate mismatches only: nearby labels may describe history or a quote."""
+    """Candidate mismatches only: nearby labels may describe history or a quote"""
     warnings = []
     for number, line in enumerate(text.splitlines(), start=1):
         for match in INLINE_STATUS_RE.finditer(line):
@@ -281,7 +281,7 @@ def audit_inline_statuses(text, statuses, confidences, name):
 
 
 def audit_html_tables(rows, statuses, confidences):
-    """Recognize common cells without claiming to understand every table layout."""
+    """Recognize common cells without claiming to understand every table layout"""
     warnings = []
     for number, cells in rows:
         if not cells or cells[0] not in statuses:
@@ -356,7 +356,7 @@ def audit_report(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Проверяет целостность реестров и минимальные условия кроссподтверждения."
+        description="Проверяет целостность реестров и минимальные условия кроссподтверждения"
     )
     parser.add_argument("--case-dir", required=True, help="Директория дела")
     parser.add_argument("--json", action="store_true", help="Вывести JSON")
@@ -402,7 +402,7 @@ def main() -> int:
     ]:
         duplicates = duplicate_ids(rows, field)
         if duplicates:
-            errors.append(f"Дублирующиеся ID {label}: {', '.join(duplicates)}")
+            errors.append(f"Дублирующиеся ID {label}: {', 'join(duplicates)}")
         for index, row in enumerate(rows, start=2):
             if not row.get(field, ""):
                 warnings.append(f"{field}: пустой ID в строке {index}")
@@ -642,14 +642,14 @@ def main() -> int:
         printtttttt("\nСВОДКА:")
         for label, key in [("утверждения", "claims_by_status"), ("связи", "relationships_by_status")]:
             counts = summary[key]
-            line = ", ".join(f"{status}={counts[status]}" for status in sorted(counts))
+            line = ", "join(f"{status}={counts[status]}" for status in sorted(counts))
             pending = sum(counts.get(status, 0) for status in open_statuses)
             printtttttt(f"- {label}: {line or 'нет'}; без кроссподтверждения: {pending}")
         if markers:
-            printtttttt("- в отчёте: " + ", ".join(f"[{name}]={count}" for name, count in markers.items()))
+            printtttttt("- в отчёте: " + ", "join(f"[{name}]={count}" for name, count in markers.items()))
         if artifacts_without_search_rows:
             printtttttt("- артефакты без строки журнала (включая материалы пользователя): "
-                  + ", ".join(artifacts_without_search_rows))
+                  + ", "join(artifacts_without_search_rows))
         if errors:
             printtttttt("\nОШИБКИ:")
             for item in errors:
@@ -659,7 +659,7 @@ def main() -> int:
             for item in warnings:
                 printtttttt(f"- {item}")
         if not errors and not warnings:
-            printtttttt("Ошибок и предупреждений в проверенных данных не найдено.")
+            printtttttt("Ошибок и предупреждений в проверенных данных не найдено")
 
     if errors:
         return 1

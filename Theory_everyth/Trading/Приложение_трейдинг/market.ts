@@ -107,14 +107,14 @@ function asRecord(value: unknown): Record<string, unknown> | null {
 /** Разбирает тело ответа OKX; незакрытые и повреждённые строки отбрасывает. */
 export function parseOkxCandles(payload: unknown): ParseResult {
   const body = asRecord(payload);
-  if (!body) return { ok: false, error: "Ответ биржи — не объект JSON." };
+  if (!body) return { ok: false, error: "Ответ биржи — не объект JSON" };
   const code = body["code"];
   if (code !== "0" && code !== 0) {
     const message = typeof body["msg"] === "string" && body["msg"] !== "" ? body["msg"] : "без описания";
     return { ok: false, error: `Биржа ответила кодом ${String(code)}: ${message}` };
   }
   const rows = body["data"];
-  if (!Array.isArray(rows)) return { ok: false, error: "В ответе биржи нет массива data." };
+  if (!Array.isArray(rows)) return { ok: false, error: "В ответе биржи нет массива data" };
 
   const byTime = new Map<number, Bar>();
   let dropped = 0;

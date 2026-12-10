@@ -90,7 +90,7 @@ inline void SafeDeleteArray(TElement*& )
 #include "geometries.h"
 #include "frustum.h"
 #include "handle.h"
-#include ".h"
+#include "h"
 #include "memory_istream.h"
 #include "noncopyable.h"
 #include "object_pool.h"

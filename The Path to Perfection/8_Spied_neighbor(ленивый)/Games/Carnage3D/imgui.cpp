@@ -988,7 +988,7 @@ CODE
 #ifndef IMGUI_DEFINE_MATH_OPERATORS
 #define IMGUI_DEFINE_MATH_OPERATORS
 #endif
-#include ".h"
+#include "h"
 
 #include <ctype.h>      // toupper
 #include <stdio.h>      // , sscanf,
@@ -1465,7 +1465,7 @@ void ImStrTrimBlanks(char* buf)
 //#define
 #ifdef
 #define
-#include ".h"
+#include "h"
 #endif
 
 #if defined(_MSC_VER) && !defined()

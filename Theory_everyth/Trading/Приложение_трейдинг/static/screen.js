@@ -98,7 +98,7 @@
         const strike = form.elements.namedItem("strike");
         if (spot instanceof HTMLInputElement) spot.value = demo;
         if (strike instanceof HTMLInputElement) strike.value = demo;
-        say("Подставлена демонстрационная цена. Нажмите «Только рассчитать».", "warn");
+        say("Подставлена демонстрационная цена. Нажмите «Только рассчитать»", "warn");
       });
     }
 

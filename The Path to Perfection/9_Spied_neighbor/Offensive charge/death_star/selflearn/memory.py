@@ -1,4 +1,4 @@
-"""Опыт: replay buffer для обучения на своих ошибках."""
+"""Опыт: replay buffer для обучения на своих ошибках"""
 
 import random
 from collections import deque
@@ -33,7 +33,7 @@ class ExperienceMemory:
         return random.sample(list(self.buf), k)
 
     def hard_examples(self, k: int = 32) -> list[Experience]:
-        """Самые ошибочные примеры — учиться на них в первую очередь."""
+        """Самые ошибочные примеры — учиться на них в первую очередь"""
         return sorted(self.buf, key=lambda e: e.error, reverse=True)[:k]
 
     def __len__(self) -> int:

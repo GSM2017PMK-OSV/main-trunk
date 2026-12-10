@@ -24,7 +24,7 @@
 //
 //========================================================================
 
-#include ".h"
+#include "h"
 
 // Display link callback for manual swap  implementation
 // This is based on a similar workaround added to SDL2

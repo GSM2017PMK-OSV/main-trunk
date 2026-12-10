@@ -33,7 +33,7 @@ def build_dot_graph(
     task: Task,
     path: str = "output/task_dependencies.dot",
 ):
-    """Экспортирует граф зависимостей задачи в формат DOT для Graphviz."""
+    """Экспортирует граф зависимостей задачи в формат DOT для Graphviz"""
 
     engine = TaskModelEngine()
     lines = [
@@ -79,7 +79,7 @@ def build_dot_graph(
     lines.append("}")
 
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text("\n".join(lines), encoding="utf-8")
+    Path(path).write_text("\n"join(lines), encoding="utf-8")
     return path
 
 
@@ -152,7 +152,7 @@ def build_dependency_graph(
             f"вес: {sl.weight:.2f}\n"
             f"выполнено: {sl.completed * 100:.0f}%\n"
             f"осталось: {sl.remaining * 100:.0f}%\n"
-            f"время: {sl.duration_days:.2f} дн."
+            f"время: {sl.duration_days:.2f} дн"
         )
 
         ax.text(x, y, label, ha="center", va="center", fontsize=8, color="white", weight="bold")

@@ -1,11 +1,11 @@
-"""Часовые метки в стиле RFC 3161 (Time-Stamp Protocol)."""
+"""Часовые метки в стиле RFC 3161 (Time-Stamp Protocol)"""
 
 import hashlib
 import time
 
 
 class TimeStamper:
-    """Простой TSP: хеш + время + подпись Ed25519 (если есть)."""
+    """Простой TSP: хеш + время + подпись Ed25519 (если есть)"""
 
     def __init__(self, crypto=None):
         self.crypto = crypto

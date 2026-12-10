@@ -1,4 +1,4 @@
-"""Демонстрация элемента «Эфир»: переход как наслаждение."""
+"""Демонстрация элемента «Эфир»: переход как наслаждение"""
 
 from army import ArmyAgent, ArmyContext
 from army.aether import AetherEngine, simulate_nymphomania

@@ -6,7 +6,7 @@
  * разбирает `market.ts`, поэтому сетевые сбои и ошибки формата не смешиваются.
  */
 
-import { OKX, parseOkxCandles, historyUrl, type Bar, type Venue } from "./market.js";
+import { OKX, parseOkxCandles, historyUrl, type Bar, type Venue } from "/market.js";
 
 /**
  * Адрес запроса без учётных данных — для текста ошибки и диагностики.
@@ -120,11 +120,11 @@ export function explainNetworkError(error: unknown): string {
     return `Соединение с биржей не установлено (${code ?? "сеть"}): прокси или межсетевой экран закрывает выход.`;
   }
   if (/CERT|TLS|SSL|self.signed/i.test(text)) {
-    return "Ошибка TLS при подключении к бирже: проверьте сертификат прокси контура.";
+    return "Ошибка TLS при подключении к бирже: проверьте сертификат прокси контура";
   }
   return code
     ? `Сеть недоступна (${code}): проверьте прокси и DNS контура.`
-    : "Сеть недоступна: биржа не ответила, подробности в журнале контейнера.";
+    : "Сеть недоступна: биржа не ответила, подробности в журнале контейнера";
 }
 
 type PageResult =
@@ -137,7 +137,7 @@ async function readPage(venue: Venue, after: number | null, fetchImpl: FetchLike
   try {
     response = await fetchImpl(historyUrl(venue, after));
   } catch (error) {
-    // Адрес в тексте: без него «сеть недоступна» не отличить от «ходит не туда».
+    // Адрес в тексте: без него «сеть недоступна» не отличить от «ходит не туда»
     return { ok: false, error: `${explainNetworkError(error)} Адрес: ${url}`, url };
   }
   if (!response.ok) {
@@ -191,7 +191,7 @@ export async function fetchBars(venue: Venue, options: FetchOptions = {}): Promi
 }
 
 /**
- * Обновление «при открытии».
+ * Обновление «при открытии»
  *
  * Биржа отдаёт страницу от новых баров к старым, а параметр `after` уводит
  * назад по времени. Поэтому первая страница запрашивается без параметров —

@@ -17,7 +17,7 @@ class Environment(str, Enum):
 
 
 def is_civil_appropriate(civil: HorizontalRequest) -> bool:
-    """Гражданский запрос уместен только в гражданской среде."""
+    """Гражданский запрос уместен только в гражданской среде"""
     return civil.is_appropriate
 
 
@@ -27,7 +27,7 @@ def from_civil(
     addressee: ArmyAgent,
     context: ArmyContext,
 ) -> VerticalRequest:
-    """Трансформация гражданского запроса в армейский."""
+    """Трансформация гражданского запроса в армейский"""
     return transform(civil, asker, addressee, context)
 
 
@@ -38,7 +38,7 @@ def route(
     addressee: ArmyAgent | None = None,
     context: ArmyContext | None = None,
 ) -> str:
-    """Маршрутизация: где гражданское, где армейское."""
+    """Маршрутизация: где гражданское, где армейское"""
     if env == Environment.CIVIL:
         return civil.utterance
     if env == Environment.ARMY:

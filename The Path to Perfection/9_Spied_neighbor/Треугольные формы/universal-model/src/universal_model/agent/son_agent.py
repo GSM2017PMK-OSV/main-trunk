@@ -47,5 +47,5 @@ class SonAgent:
     def recommend(self) -> str:
         info = self.compute()
         if info["P_attack"] > self.target:
-            return f"P_attack={info['P_attack']:.2e} > {self.target}. " f"Увеличьте f до {info['f_required']} или N."
-        return f"Безопасно: f={info['f_required']}, " f"P_attack={info['P_attack']:.2e}."
+            return f"P_attack={info['P_attack']:.2e} > {self.target}. " f"Увеличьте f до {info['f_required']} или N"
+        return f"Безопасно: f={info['f_required']}, " f"P_attack={info['P_attack']:.2e}"

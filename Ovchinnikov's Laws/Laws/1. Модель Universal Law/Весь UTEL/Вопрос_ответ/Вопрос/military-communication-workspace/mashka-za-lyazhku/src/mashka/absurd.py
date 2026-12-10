@@ -1,4 +1,4 @@
-"""Оператор абсурдизации Δ (только в штатском мире)."""
+"""Оператор абсурдизации Δ (только в штатском мире)"""
 
 from .ontology import AbsurdAction
 
@@ -10,7 +10,7 @@ _CATALOG = {
 
 
 def abduce(name: str) -> AbsurdAction:
-    """Прямой оператор Δ: обычное действие → абсурдное."""
+    """Прямой оператор Δ: обычное действие → абсурдное"""
     return AbsurdAction(name=_CATALOG.get(name, name))
 
 

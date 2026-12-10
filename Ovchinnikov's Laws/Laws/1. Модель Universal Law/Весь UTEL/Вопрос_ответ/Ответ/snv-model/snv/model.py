@@ -1,4 +1,4 @@
-"""Ядро модели «Сложно, но возможно»."""
+"""Ядро модели «Сложно, но возможно»"""
 
 from dataclasses import dataclass, field
 
@@ -18,7 +18,7 @@ class Params:
 
 
 def difficulty(x: np.ndarray, p: Params) -> float:
-    """D = clip(w1 s + w2 u + w3(1-F) + w4(1-M) - w5 R, 0, 1)."""
+    """D = clip(w1 s + w2 u + w3(1-F) + w4(1-M) - w5 R, 0, 1)"""
     return float(np.clip((np.asarray(x) * SIGN) @ p.w, 0.0, 1.0))
 
 
@@ -31,7 +31,7 @@ def error_prob(D: float, n: int, t: float, p: Params) -> float:
 
 
 def interval(D: float, n: int, p: Params, theta: float = 0.8) -> float:
-    """I_n = ln(1/theta) / lambda_n (дни)."""
+    """I_n = ln(1/theta) / lambda_n (дни)"""
     if not 0 < theta < 1:
         raise ValueError("theta должно быть в (0, 1)")
     return float(np.log(1 / theta) / forgetting_rate(D, n, p))
@@ -42,11 +42,11 @@ def time_needed(D: float, p: Params, n_rep: int = 5, theta: float = 0.8) -> floa
 
 
 def is_feasible(D: float, p: Params, budget_days: float, n_rep: int = 5, theta: float = 0.8) -> bool:
-    """Критерий «возможно»: T_need <= T_budget."""
+    """Критерий «возможно»: T_need <= T_budget"""
     return time_needed(D, p, n_rep, theta) <= budget_days
 
 
 def sensitivity(c_K: int, p: Params, s_max: float = 48, u_max: float = 4) -> dict:
-    """Частные производные D по параметрам."""
+    """Частные производные D по параметрам"""
     w = p.w
     return {"dD/dS": w[0] / s_max, "dD/dU": w[1] / u_max + w[4] / c_K, "dD/dF": -w[2], "dD/dM": -w[3]}

@@ -1,4 +1,4 @@
-"""Визуализация."""
+"""Визуализация"""
 
 import matplotlib
 import numpy as np

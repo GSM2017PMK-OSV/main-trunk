@@ -5108,7 +5108,7 @@ class BalmerSphereModel:
     plt.close(matplotlib_fig)
     # Интерактивная визуализация
     plotly_fig = model.visualize_sphere(=True)
-    plotly_fig.write_html('.html')
+    plotly_fig.write_html('html')
     # Энергетическая поверхность
     energy_fig = model.visualize_energy_surface()
     energy_fig.write_html('energy_surface.html')
@@ -9297,12 +9297,12 @@ class :
         cbar.set_label('Баланс свет-тепло')
         ax.legend(loc='upper right')
         # Сохранение на рабочий стол
-        save_path=os.path.join(desktop, ".mp4")
+        save_path=os.path.join(desktop, "mp4")
             # Для сохранения в MP4 (требуется ffmpeg)
             ani.save(save_path, writer='ffmpeg', fps=self.fps, dpi=100)
                 f"Анимация сохранена: {save_path}")
             # Альтернативное сохранение в GIF
-            save_path=os.path.join(desktop, ".gif")
+            save_path=os.path.join(desktop, "gif")
             ani.save(save_path, writer='pillow', fps=self.fps, dpi=100)
                 f"Анимация сохранена как GIF: {save_path}")
         "Запуск модели взаимодействия свет-тепло")

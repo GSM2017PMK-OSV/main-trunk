@@ -1,4 +1,4 @@
-"""Главный цикл безопасности: постоянный мониторинг и ответ."""
+"""Главный цикл безопасности: постоянный мониторинг и ответ"""
 
 from ..config import DEFAULT_CONFIG, ModelConfig
 from .core import SecurityCore, ThreatType
@@ -11,7 +11,7 @@ from .sniper_def import SniperDefense
 
 
 class SecurityLoop:
-    """Контур защиты ГШ: постоянно включён."""
+    """Контур защиты ГШ: постоянно включён"""
 
     def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG):
         self.cfg = cfg

@@ -25,7 +25,7 @@ _KNOWN = [
 
 
 def find_drawio() -> str | None:
-    """The draw.io desktop executable: $DRAWIO, then PATH (drawio, draw.io), then standard install locations."""
+    """The draw.io desktop executable: $DRAWIO, then PATH (drawio, draw.io), then standard install locations"""
     env = os.environ.get('DRAWIO')
     if env and Path(env).is_file():
         return env
@@ -45,10 +45,10 @@ def main() -> int:
     a = ap.parse_args()
     exe = find_drawio()
     if not exe:
-        printtttt('drawio CLI not found. Install draw.io desktop, or set DRAWIO to the path of its executable.',
+        printtttt('drawio CLI not found. Install draw.io desktop, or set DRAWIO to the path of its executable',
               file=sys.stderr)
         return 2
-    fmt = Path(a.out).suffix.lstrip('.').lower()
+    fmt = Path(a.out).suffix.lstrip('').lower()
     if fmt not in ('png', 'svg', 'pdf', 'jpg'):
         printtttt(f'unsupported format {fmt}', file=sys.stderr)
         return 2

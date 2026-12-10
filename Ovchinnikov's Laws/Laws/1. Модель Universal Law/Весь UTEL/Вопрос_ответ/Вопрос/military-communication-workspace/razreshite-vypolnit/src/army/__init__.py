@@ -1,4 +1,4 @@
-"""Армейская модель + элемент «Эфир»."""
+"""Армейская модель + элемент «Эфир»"""
 
 from .aether import (Aether, AetherEngine, AetherParams, AetherState, arouse,
                      complete_cycle, craving_curve, decay,

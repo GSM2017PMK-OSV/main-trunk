@@ -1,4 +1,4 @@
-"""Самогенерация задач: модель сама создаёт себе вызовы."""
+"""Самогенерация задач: модель сама создаёт себе вызовы"""
 
 import random
 
@@ -7,7 +7,7 @@ from ..core.game import GameModel
 
 
 class SelfPlay:
-    """Генерирует конфигурации, где модель чаще всего ошибается."""
+    """Генерирует конфигурации, где модель чаще всего ошибается"""
 
     def __init__(self, memory=None):
         self.memory = memory
@@ -35,7 +35,7 @@ class SelfPlay:
         return cfgs
 
     def label(self, cfg: ModelConfig) -> tuple[int, float]:
-        """Оптимальное действие и его полезность (учитель = игра)."""
+        """Оптимальное действие и его полезность (учитель = игра)"""
         res = GameModel(cfg).decide()
         if "DJ" in res.strategy:
             a = 0

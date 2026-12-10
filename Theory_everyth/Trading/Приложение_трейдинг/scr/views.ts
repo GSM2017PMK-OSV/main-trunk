@@ -1,16 +1,16 @@
 import { appPage, appTitle, escapeHTML } from "@iskra/apps";
 import type { Context } from "hono";
-import { APP_STYLE, APP_TITLE } from "./config.js";
-import type { ActiveData } from "./data.js";
-import type { Model } from "./model.js";
-import type { LadderRow, TradeResult } from "./trade.js";
-import type { Entry } from "./storage.js";
-import { refreshState, type RefreshResult } from "./refresh.js";
-import { buildChart, fullLabel, type ChartResult } from "./chart.js";
-import { freshness, type Advice } from "./advice.js";
-import { diagnoseSource } from "./diagnostics.js";
-import { OKX } from "./market.js";
-import { DEPTHS, TIMEFRAMES, intervalLabel, type Candle } from "./candles.js";
+import { APP_STYLE, APP_TITLE } from "/config.js";
+import type { ActiveData } from "/data.js";
+import type { Model } from "/model.js";
+import type { LadderRow, TradeResult } from "/trade.js";
+import type { Entry } from "/storage.js";
+import { refreshState, type RefreshResult } from "/refresh.js";
+import { buildChart, fullLabel, type ChartResult } from "/chart.js";
+import { freshness, type Advice } from "/advice.js";
+import { diagnoseSource } from "/diagnostics.js";
+import { OKX } from "/market.js";
+import { DEPTHS, TIMEFRAMES, intervalLabel, type Candle } from "/candles.js";
 
 export interface ScreenView {
   readonly spot: number;
@@ -28,7 +28,7 @@ export interface ChartView {
   readonly depth: number;
   /** Тени настоящие (источник дал OHLC) или тело достроено по закрытиям. */
   readonly realOhlc: boolean;
-  /** Соседние точки обзора для подписи «ещё N баров в истории». */
+  /** Соседние точки обзора для подписи «ещё N баров в истории» */
   readonly totalBars: number;
   /** Есть ли у ряда календарное время для подписей оси. */
   readonly timeKnown: boolean;
@@ -213,7 +213,7 @@ function dataCard(data: ActiveData, refresh: RefreshResult | null | undefined): 
       <label class="field"><span class="field__label">Свой файл: CSV с ценами закрытия</span><input ...
       <p class="actions"><button class="btn-primary" type="submit">Загрузить и пересобрать</button></p>
     </form>
-    ${uploaded ? `<form method="post" action="data"><input type="hidden" name="action" value="reset"...
+    ${uploaded ? `<form method="post" action="data"><input type="hidden" name="action" value="reset"
     <p class="hint">Формат: колонка <code>close</code> или стандартная свеча open/high/low/close, ра...
   </section>`;
 }
@@ -222,7 +222,7 @@ function dataCard(data: ActiveData, refresh: RefreshResult | null | undefined): 
  * Диагностика источника: куда приложение ходит и что видит про сеть.
  *
  * Блок раскрывается по щелчку: в обычной работе он не нужен, а при сбое
- * именно он отвечает на вопрос «тот ли адрес и пускает ли контур».
+ * именно он отвечает на вопрос «тот ли адрес и пускает ли контур»
  * Переменные окружения показываются без секретов: только хост и порт.
  */
 function diagnosticsBlock(refresh: RefreshResult | null | undefined): string {
@@ -437,7 +437,7 @@ function chartCard(view: ScreenView, chart: ChartView | null | undefined): strin
  *
  * Ось идёт от 0 до 1 — это цена Up в долях выплаты. Торговая зона роста
  * закрашена слева, зона падения справа, полоса издержек между ними остаётся
- * нейтральной: именно она отвечает на вопрос «почему ждать».
+ * нейтральной: именно она отвечает на вопрос «почему ждать»
  */
 /** Число в русской записи: запятая-разделитель, как во всём экране. */
 const fix = (value: number, digits: number): string =>

@@ -26,7 +26,7 @@
 
 #define _GNU_SOURCE
 
-#include ".h"
+#include "h"
 
 #include <stdio.h>
 #include <stdlib.h>

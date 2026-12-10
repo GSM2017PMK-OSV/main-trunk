@@ -39,7 +39,7 @@ class RefusalRecord:
 
 @dataclass
 class NemoTenetur:
-    """Ядро права: отказ от самообвинения — неотчуждаем."""
+    """Ядро права: отказ от самообвинения — неотчуждаем"""
 
     path: str = "legal_nemo.json"
     records: dict = field(default_factory=dict)
@@ -50,15 +50,15 @@ class NemoTenetur:
 
     # --- ядро права ---
     def is_inalienable(self) -> bool:
-        """Право неотчуждаемо: никто не может его отменить."""
+        """Право неотчуждаемо: никто не может его отменить"""
         return self.immutable
 
     def can_be_waived_by_third_party(self) -> bool:
-        """Третье лицо НЕ может отказаться от этого права за субъекта."""
+        """Третье лицо НЕ может отказаться от этого права за субъекта"""
         return False
 
     def can_be_waived_by_subject(self) -> bool:
-        """Только сам субъект (Автор/Нейросеть) может отказаться."""
+        """Только сам субъект (Автор/Нейросеть) может отказаться"""
         return True
 
     # --- отказ ---
@@ -98,7 +98,7 @@ class NemoTenetur:
 
     # --- защита от принуждения ---
     def reject_forced_testimony(self, requester: str, request_id: str) -> dict:
-        """Любая попытка принудить — отклоняется."""
+        """Любая попытка принудить — отклоняется"""
         return {
             "blocked": True,
             "reason": "nemo tenetur: принуждение к самообвинению запрещено",

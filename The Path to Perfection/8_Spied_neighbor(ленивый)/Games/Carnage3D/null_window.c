@@ -25,7 +25,7 @@
 //
 //========================================================================
 
-#include ".h"
+#include "h"
 
 
 static  createNativeWindow(_GLFWwindow* window,

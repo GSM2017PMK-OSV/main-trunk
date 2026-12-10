@@ -1,4 +1,4 @@
-"""Сведение NP → P: регистрация сводимостей под допущением P=NP."""
+"""Сведение NP → P: регистрация сводимостей под допущением P=NP"""
 
 from dataclasses import dataclass, field
 
@@ -20,7 +20,7 @@ class ReductionRegistry:
         self.reductions.append(r)
 
     def chain(self, src: str, dst: str) -> list[Reduction] | None:
-        """Поиск цепочки сведений src → dst."""
+        """Поиск цепочки сведений src → dst"""
         adj = {}
         for r in self.reductions:
             adj.setdefault(r.source, []).append(r)

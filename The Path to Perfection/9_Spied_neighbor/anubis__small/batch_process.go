@@ -44,9 +44,9 @@ func main() {
 		relPath, _ := filepath.Rel(cleanedDir, path)
 		policyName := strings.ReplaceAll(relPath, "/", "-")
 		policyName = strings.TrimSuffix(policyName, "-robots.txt")
-		policyName = strings.ReplaceAll(policyName, ".", "-")
+		policyName = strings.ReplaceAll(policyName, "", "-")
 
-		outputFile := filepath.Join(outputDir, policyName+".yaml")
+		outputFile := filepath.Join(outputDir, policyName+"yaml")
 
 		cmd := exec.Command("go", "run", "main.go",
 			"-input", path,
@@ -63,7 +63,7 @@ func main() {
 		if count%100 == 0 {
 			fmt.Printf("Processed %d files...\n", count)
 		} else if count%10 == 0 {
-			fmt.Print(".")
+			fmt.Print("")
 		}
 
 		return nil

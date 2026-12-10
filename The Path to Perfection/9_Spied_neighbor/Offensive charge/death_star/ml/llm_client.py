@@ -1,4 +1,4 @@
-"""LLM-клиент с fallback на rule-based."""
+"""LLM-клиент с fallback на rule-based"""
 
 import json
 import os
@@ -14,7 +14,7 @@ except ImportError:
 
 class LLMClient:
     """Обёртка над OpenAI-совместимым API.
-    Если ключа нет — работает в offline-режиме (эхо)."""
+    Если ключа нет — работает в offline-режиме (эхо)"""
 
     def __init__(self, model: str | None = None, api_key: str | None = None, base_url: str | None = None):
         self.model = model or os.getenv("LLM_MODEL", "gpt-4o-mini")
@@ -44,10 +44,10 @@ class LLMClient:
             return f"[LLM error: {e}] " + self._offline(system, user)
 
     def _offline(self, system: str, user: str) -> str:
-        return f"[offline] system={system[:40]}... user={user[:60]}..."
+        return f"[offline] system={system[:40]}... user={user[:60]}"
 
     def json_chat(self, system: str, user: str) -> dict[str, Any]:
-        raw = self.chat(system, user + "\nОтветь строго JSON.")
+        raw = self.chat(system, user + "\nОтветь строго JSON")
         try:
             start = raw.find("{")
             end = raw.rfind("}") + 1

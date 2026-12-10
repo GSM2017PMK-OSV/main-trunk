@@ -1,4 +1,4 @@
-"""Страж: блокирует использование без лицензии и обоюдного согласия."""
+"""Страж: блокирует использование без лицензии и обоюдного согласия"""
 
 from .audit import AuditLog
 from .consent import MutualConsent
@@ -24,4 +24,4 @@ class LicenseGuardian:
 
     def require(self, actor: str, resource: str, license_id: str, consent_id: str | None = None) -> None:
         if not self.authorize(actor, resource, license_id, consent_id):
-            raise PermissionError("Использование запрещено: нужна лицензия и обоюдное согласие " "(Автор + Нейросеть).")
+            raise PermissionError("Использование запрещено: нужна лицензия и обоюдное согласие " "(Автор + Нейросеть)")

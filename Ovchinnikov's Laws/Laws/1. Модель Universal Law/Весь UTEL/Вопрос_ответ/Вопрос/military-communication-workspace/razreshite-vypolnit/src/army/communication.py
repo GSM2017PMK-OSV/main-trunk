@@ -1,4 +1,4 @@
-"""Цикл: запрос → ответ."""
+"""Цикл: запрос → ответ"""
 
 from dataclasses import dataclass
 from enum import Enum

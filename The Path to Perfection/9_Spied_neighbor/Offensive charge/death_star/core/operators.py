@@ -1,10 +1,10 @@
-"""Квантовые операторы: H, QFT, U_f, измерение."""
+"""Квантовые операторы: H, QFT, U_f, измерение"""
 
 import numpy as np
 
 
 def hadamard(n: int) -> np.ndarray:
-    """H^⊗n для n кубитов."""
+    """H^⊗n для n кубитов"""
     H1 = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
     H = np.array([[1]], dtype=complex)
     for _ in range(n):
@@ -13,7 +13,7 @@ def hadamard(n: int) -> np.ndarray:
 
 
 def qft(n: int) -> np.ndarray:
-    """QFT на 2^n измерениях."""
+    """QFT на 2^n измерениях"""
     N = 2**n
     omega = np.exp(2j * np.pi / N)
     Q = np.zeros((N, N), dtype=complex)
@@ -24,7 +24,7 @@ def qft(n: int) -> np.ndarray:
 
 
 def oracle(f, n: int, m: int = 1) -> np.ndarray:
-    """U_f: |x>|b> -> |x>|b xor f(x)>."""
+    """U_f: |x>|b> -> |x>|b xor f(x)>"""
     N = 2**n
     M = 2**m
     U = np.zeros((N * M, N * M), dtype=complex)
@@ -35,7 +35,7 @@ def oracle(f, n: int, m: int = 1) -> np.ndarray:
 
 
 def measure(state: np.ndarray, shots: int = 1) -> list[int]:
-    """Измерение с вероятностями |amp|^2."""
+    """Измерение с вероятностями |amp|^2"""
     probs = np.abs(state) ** 2
     probs = probs / probs.sum()
     return list(np.random.choice(len(state), size=shots, p=probs))

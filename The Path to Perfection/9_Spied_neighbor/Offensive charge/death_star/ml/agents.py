@@ -1,4 +1,4 @@
-"""LLM-подобные агенты (rule-based, заменяемы на LLM)."""
+"""LLM-подобные агенты (rule-based, заменяемы на LLM)"""
 
 from ..config import DEFAULT_CONFIG, ModelConfig
 from ..ml.recommender import Recommender
@@ -12,28 +12,28 @@ class BaseAgent:
 
 
 class ScoutAgent(BaseAgent):
-    """Разведка: оценивает p_theta и шум."""
+    """Разведка: оценивает p_theta и шум"""
 
     name = "Скорцени (разведка)"
 
     def act(self, context: dict) -> str:
         q = context.get("q", 1e-3)
         n = context.get("n", 8)
-        return f"[{self.name}] разведка: n={n}, q={q:.2e}; карта целей построена."
+        return f"[{self.name}] разведка: n={n}, q={q:.2e}; карта целей построена"
 
 
 class SniperAgent(BaseAgent):
-    """Прицел: выбирает eps и цель r."""
+    """Прицел: выбирает eps и цель r"""
 
     name = "Снайпер (QFT-прицел)"
 
     def act(self, context: dict) -> str:
         eps = 1 if context.get("strong", False) else 0
-        return f"[{self.name}] прицел: eps={eps}; наведение на r̂."
+        return f"[{self.name}] прицел: eps={eps}; наведение на r̂"
 
 
 class CommanderAgent(BaseAgent):
-    """Командир: итоговое решение."""
+    """Командир: итоговое решение"""
 
     name = "Командир (кулак)"
 

@@ -12,7 +12,7 @@
  * мелким шрифтом.
  */
 
-import type { Candle } from "./candles.js";
+import type { Candle } from "/candles.js";
 
 export const CHART_WIDTH = 360;
 export const CHART_HEIGHT = 220;
@@ -39,7 +39,7 @@ export interface ChartInput {
    * показывает смещение в барах.
    */
   readonly timeKnown?: boolean;
-  /** Цена последнего бара: линия «сейчас». */
+  /** Цена последнего бара: линия «сейчас» */
   readonly spot: number | null;
   /** Страйк из калькулятора: линия порога. */
   readonly strike: number | null;

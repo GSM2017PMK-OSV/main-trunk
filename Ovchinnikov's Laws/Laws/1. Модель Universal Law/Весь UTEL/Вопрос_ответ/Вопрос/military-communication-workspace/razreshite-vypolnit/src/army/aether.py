@@ -18,7 +18,7 @@ from .transformation import VerticalRequest, transform
 
 
 class AetherEngine:
-    """Движок эфира: связывает трансформацию с наслаждением перехода."""
+    """Движок эфира: связывает трансформацию с наслаждением перехода"""
 
     def __init__(self, params: AetherParams | None = None):
         self.params = params or AetherParams()
@@ -31,7 +31,7 @@ class AetherEngine:
         addressee: ArmyAgent,
         context: ArmyContext,
     ) -> tuple[VerticalRequest, Aether]:
-        """Трансформация + возбуждение эфира + завершение цикла."""
+        """Трансформация + возбуждение эфира + завершение цикла"""
         # 1. возбуждение (переход начат)
         self.aether = arouse(self.aether, self.params)
 
@@ -44,11 +44,11 @@ class AetherEngine:
         return request, self.aether
 
     def wants_more(self) -> bool:
-        """Нимфомания: эфир требует нового акта."""
+        """Нимфомания: эфир требует нового акта"""
         return self.aether.wants_more
 
     def next_cycle(self) -> "AetherEngine":
-        """Подготовка к следующему циклу (если эфир жаждет)."""
+        """Подготовка к следующему циклу (если эфир жаждет)"""
         if not self.wants_more():
             raise RuntimeError("эфир не требует нового акта")
         return self

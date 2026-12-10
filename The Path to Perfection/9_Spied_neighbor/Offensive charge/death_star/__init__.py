@@ -1,4 +1,4 @@
-"""Death Star — universal quantum blitzkrieg model."""
+"""Death Star — universal quantum blitzkrieg model"""
 
 from .chain import Block, LocalChain
 from .config import DEFAULT_CONFIG, ModelConfig

@@ -1,4 +1,4 @@
-"""Совместные тесты: проверяют контракт между репозиториями."""
+"""Совместные тесты: проверяют контракт между репозиториями"""
 
 from army import ArmyAgent, ArmyContext, transform
 from army.bridge import Environment, route
@@ -14,7 +14,7 @@ def _civil():
 
 
 def test_contract_civil_to_army():
-    """Гражданский объект трансформируется в армейский."""
+    """Гражданский объект трансформируется в армейский"""
     c = _civil()
     p = ArmyAgent(name="рядовой", rank=1)
     s = ArmyAgent(name="сержант", rank=3)
@@ -24,7 +24,7 @@ def test_contract_civil_to_army():
 
 
 def test_contract_abduce_involution():
-    """Δ⁻¹ ∘ Δ = id (на уровне имён)."""
+    """Δ⁻¹ ∘ Δ = id (на уровне имён)"""
     c = _civil()
     p = ArmyAgent(name="рядовой", rank=1)
     s = ArmyAgent(name="сержант", rank=3)
@@ -34,7 +34,7 @@ def test_contract_abduce_involution():
 
 
 def test_environment_routing():
-    """Маршрутизация: где гражданское, где армейское."""
+    """Маршрутизация: где гражданское, где армейское"""
     c = _civil()
     civil_out = route(c, Environment.CIVIL)
     assert civil_out == "Можно Машку за ляжку?"

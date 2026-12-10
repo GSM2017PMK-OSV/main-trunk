@@ -1,4 +1,4 @@
-"""Сыночек — AI-агент, учится готовить."""
+"""Сыночек — AI-агент, учится готовить"""
 
 import numpy as np
 
@@ -6,7 +6,7 @@ from .base_agent import BaseAgent
 
 
 class SonAgent(BaseAgent):
-    """AI-агент: учится на рецептах, оптимизирует Q."""
+    """AI-агент: учится на рецептах, оптимизирует Q"""
 
     def __init__(self, seed: int = 42):
         super().__init__(name="son_ai_agent", dim=8, seed=seed)

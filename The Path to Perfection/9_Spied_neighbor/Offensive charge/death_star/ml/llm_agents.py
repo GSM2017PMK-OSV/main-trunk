@@ -1,4 +1,4 @@
-"""LLM-агенты с fallback на rule-based."""
+"""LLM-агенты с fallback на rule-based"""
 
 from ..config import DEFAULT_CONFIG, ModelConfig
 from ..ml.agents import CommanderAgent, ScoutAgent, SniperAgent
@@ -33,7 +33,7 @@ class LLMSniper:
         prompt = (
             f"Соперник strong={context.get('strong')}, "
             f"q={context.get('q')}, g={context.get('g')}. "
-            f"Выбери eps (0/1) и объясни."
+            f"Выбери eps (0/1) и объясни"
         )
         return self.client.chat(SNIPER_SYSTEM, prompt)
 
@@ -55,7 +55,7 @@ class LLMCommander:
         payload = (
             f"Данные рекомендателя: {r}. "
             f"p_theta={self.cfg.p_theta}, V={self.cfg.V}, L={self.cfg.L}. "
-            f"Выбери стратегию."
+            f"Выбери стратегию"
         )
         out = self.client.json_chat(COMMANDER_SYSTEM, payload)
         if "strategy" not in out:

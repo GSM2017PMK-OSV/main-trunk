@@ -94,5 +94,5 @@ class Chernomor:
             printtttttt("[Черномор]: Оборона прорвана! Состояние искажено!")
             return protected_state
 
-        printtttttt("[Черномор]: Оборона устояла! Состояние в порядке.")
+        printtttttt("[Черномор]: Оборона устояла! Состояние в порядке")
         return state

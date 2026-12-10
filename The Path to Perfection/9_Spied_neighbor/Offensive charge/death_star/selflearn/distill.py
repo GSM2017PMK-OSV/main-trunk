@@ -1,4 +1,4 @@
-"""Дистилляция: модель учится у самой себя + EMA-стабилизация."""
+"""Дистилляция: модель учится у самой себя + EMA-стабилизация"""
 
 import copy
 
@@ -9,7 +9,7 @@ from ..ml.neural import StrategyNet
 
 
 class Distiller:
-    """Обучение на опыте с EMA-учителем (self-distillation)."""
+    """Обучение на опыте с EMA-учителем (self-distillation)"""
 
     def __init__(self, net: StrategyNet | None = None, lr: float = 1e-3, ema: float = 0.99):
         self.student = net or StrategyNet()

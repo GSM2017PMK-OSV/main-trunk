@@ -7469,7 +7469,7 @@ if __name__ == "__main__":
     
     # Интерактивная визуализация
     plotly_fig = model.visualize_sphere(=True)
-    plotly_fig.write_html('.html')
+    plotly_fig.write_html('html')
     
     # Энергетическая поверхность
     energy_fig = model.visualize_energy_surface()
@@ -14527,7 +14527,7 @@ class :
         
         # Сохранение на рабочий стол
         desktop = os.path.join(os.path.expanduser("~"), "Desktop")
-        save_path = os.path.join(desktop, ".mp4")
+        save_path = os.path.join(desktop, "mp4")
         
         try:
             # Для сохранения в MP4 (требуется ffmpeg)
@@ -14535,7 +14535,7 @@ class :
             (f"Анимация сохранена: {save_path}")
         except:
             # Альтернативное сохранение в GIF
-            save_path = os.path.join(desktop, ".gif")
+            save_path = os.path.join(desktop, "gif")
             ani.save(save_path, writer='pillow', fps=self.fps, dpi=100)
             (f"Анимация сохранена как GIF: {save_path}")
         

@@ -1,4 +1,4 @@
-"""Конфигурация модели."""
+"""Конфигурация модели"""
 
 from dataclasses import dataclass
 

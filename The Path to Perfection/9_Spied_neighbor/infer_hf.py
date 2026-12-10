@@ -16,7 +16,7 @@ image_path = sys.argv[1]
 
 
 def flatten_alpha(image):
-    """Composite transparent pixels onto white so they do not turn black."""
+    """Composite transparent pixels onto white so they do not turn black"""
     if image.mode not in ("RGBA", "LA", "PA") and "transparency" not in image.info:
         return image.convert("RGB")
     rgba = image.convert("RGBA")
@@ -81,7 +81,7 @@ with TemporaryDirectory() as directory:
 Path("output.txt").write_text(raw, encoding="utf-8")
 match = re.search(r"<svg\b.*?</svg>", raw, re.DOTALL)
 if match is None:
-    raise RuntimeError("Incomplete SVG. See output.txt.")
+    raise RuntimeError("Incomplete SVG. See output.txt")
 svg = match.group()
 ElementTree.fromstring(svg)
 Path("output.svg").write_text(svg, encoding="utf-8")

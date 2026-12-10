@@ -1,4 +1,4 @@
-"""Правовой контур защиты модели Death Star."""
+"""Правовой контур защиты модели Death Star"""
 
 from .audit import AuditLog
 from .consent import MutualConsent

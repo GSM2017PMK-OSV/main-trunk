@@ -1,4 +1,4 @@
-"""Пространство состояний системы (раздел 1 модели)."""
+"""Пространство состояний системы (раздел 1 модели)"""
 
 from dataclasses import dataclass, field
 from typing import Dict
@@ -8,7 +8,7 @@ import numpy as np
 
 @dataclass
 class SystemState:
-    """Полное состояние: (psi, x, lambda, omega, p, Phi, m)."""
+    """Полное состояние: (psi, x, lambda, omega, p, Phi, m)"""
 
     # Физические переменные хинкали
     m_t: float = 40.0  # масса теста, г

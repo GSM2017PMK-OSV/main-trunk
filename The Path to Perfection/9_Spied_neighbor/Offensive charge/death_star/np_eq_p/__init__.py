@@ -1,4 +1,4 @@
-"""Контур NP = P: задача выполнена только за полиномиальное время."""
+"""Контур NP = P: задача выполнена только за полиномиальное время"""
 
 from .audit import PolyAudit
 from .certificate import ComplexityClass, PolyCertificate

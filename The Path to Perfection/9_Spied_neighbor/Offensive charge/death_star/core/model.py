@@ -1,4 +1,4 @@
-"""Ядро: оператор блицкрига B = M ∘ Q^ε ∘ U_f ∘ H^⊗n."""
+"""Ядро: оператор блицкрига B = M ∘ Q^ε ∘ U_f ∘ H^⊗n"""
 
 import numpy as np
 
@@ -12,7 +12,7 @@ class BlitzkriegModel:
         self.cfg = cfg
 
     def run(self, f, n: int | None = None, eps: int = 0, shots: int = 1, seed: int | None = None) -> dict:
-        """Полный проход B."""
+        """Полный проход B"""
         cfg = self.cfg
         n = n or cfg.n
         if seed is not None:

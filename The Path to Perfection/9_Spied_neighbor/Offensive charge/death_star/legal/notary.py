@@ -1,4 +1,4 @@
-"""Блокчейн-нотаризация: фиксация хешей авторства."""
+"""Блокчейн-нотаризация: фиксация хешей авторства"""
 
 import hashlib
 import json
@@ -20,7 +20,7 @@ class NotaryRecord:
 
 
 class Notary:
-    """Нотаризация: локальная цепочка + опционально публичная."""
+    """Нотаризация: локальная цепочка + опционально публичная"""
 
     def __init__(self, chain_path: str = "legal_chain.jsonl", public_notary=None):
         self.chain = LocalChain(path=chain_path)

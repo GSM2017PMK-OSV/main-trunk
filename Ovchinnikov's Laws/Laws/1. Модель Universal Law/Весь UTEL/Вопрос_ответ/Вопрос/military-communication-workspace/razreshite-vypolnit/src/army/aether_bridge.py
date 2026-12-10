@@ -19,7 +19,7 @@ def route_with_aether(
     addressee: ArmyAgent | None = None,
     context: ArmyContext | None = None,
 ) -> str:
-    """Маршрутизация с учётом эфира."""
+    """Маршрутизация с учётом эфира"""
     if env == Environment.CIVIL:
         # гражданская среда: эфир дремлет, перехода нет
         return civil.utterance

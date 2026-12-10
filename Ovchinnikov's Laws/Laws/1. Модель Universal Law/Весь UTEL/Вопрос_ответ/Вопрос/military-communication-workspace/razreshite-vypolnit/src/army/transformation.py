@@ -1,4 +1,4 @@
-"""T = M ∘ K ∘ L ∘ Φ ∘ Δ⁻¹ — трансформация гражданского в армейское."""
+"""T = M ∘ K ∘ L ∘ Φ ∘ Δ⁻¹ — трансформация гражданского в армейское"""
 
 from mashka import AbsurdAction, HorizontalRequest
 
@@ -12,29 +12,29 @@ _INVERSE = {
 
 
 def abduce_inverse(action: AbsurdAction) -> str:
-    """Δ⁻¹: снятие абсурда."""
+    """Δ⁻¹: снятие абсурда"""
     return _INVERSE.get(action.name, action.name)
 
 
 def verbalize(plain: str) -> str:
-    """Φ: вербализация действия."""
+    """Φ: вербализация действия"""
     return plain
 
 
 def lexical_replace(s: str) -> str:
-    """L: «можно» → «разрешите»."""
+    """L: «можно» → «разрешите»"""
     return s.replace("Можно", "Разрешите")
 
 
 def syntactic_reconstruct(s: str) -> str:
-    """K: добавление «нам» и уставной конструкции."""
+    """K: добавление «нам» и уставной конструкции"""
     if s.startswith("Разрешите") and " нам " not in s:
         s = s.replace("Разрешите", "Разрешите нам", 1)
     return s
 
 
 def modal_legitimize(s: str, addressee: ArmyAgent) -> str:
-    """M: введение адресата власти."""
+    """M: введение адресата власти"""
     return f"{s}, товарищ {addressee.name}"
 
 
@@ -45,7 +45,7 @@ def transform(
     context: ArmyContext,
     recognized: bool = True,
 ) -> "VerticalRequest":
-    """Полная композиция T = M ∘ K ∘ L ∘ Φ ∘ Δ⁻¹."""
+    """Полная композиция T = M ∘ K ∘ L ∘ Φ ∘ Δ⁻¹"""
     if not context.is_vertical:
         raise ValueError("army context required")
     if not addressee.rank > asker.rank:

@@ -12,7 +12,7 @@
  * поднимают цену входа и вероятность безубытка.
  */
 
-import { probabilitiesFor, type Model, type Probabilities, type Side } from "./model.js";
+import { probabilitiesFor, type Model, type Probabilities, type Side } from "/model.js";
 
 export interface TradeInput {
   readonly spot: number;
@@ -53,7 +53,7 @@ export type ParseResult =
 function toNumber(value: unknown): number {
   if (typeof value === "number") return value;
   if (typeof value !== "string") return Number.NaN;
-  const normalized = value.trim().replace(/\s+/g, "").replace(/\u00a0/g, "").replace(",", ".");
+  const normalized = value.trim().replace(/\s+/g, "").replace(/\u00a0/g, "").replace(",", "");
   if (normalized === "") return Number.NaN;
   return Number(normalized);
 }
@@ -76,17 +76,17 @@ export function parseTrade(fields: Record<string, unknown>): ParseResult {
       ? 1000
       : toNumber(stakeRaw);
 
-  if (!Number.isFinite(spot) || spot <= 0) return { ok: false, error: "Укажите цену BTC больше нуля." };
-  if (!Number.isFinite(strike) || strike <= 0) return { ok: false, error: "Страйк должен быть больше нуля." };
+  if (!Number.isFinite(spot) || spot <= 0) return { ok: false, error: "Укажите цену BTC больше нуля" };
+  if (!Number.isFinite(strike) || strike <= 0) return { ok: false, error: "Страйк должен быть больше нуля" };
   if (!Number.isFinite(priceUp) || priceUp <= 0 || priceUp >= 1) {
-    return { ok: false, error: "Цена Up задаётся долей от 0 до 1, например 0,52." };
+    return { ok: false, error: "Цена Up задаётся долей от 0 до 1, например 0,52" };
   }
   if (!Number.isFinite(costPoints) || costPoints < 0 || costPoints > 20) {
-    return { ok: false, error: "Издержки задаются в процентных пунктах от 0 до 20." };
+    return { ok: false, error: "Издержки задаются в процентных пунктах от 0 до 20" };
   }
-  if (!Number.isFinite(stake) || stake < 0) return { ok: false, error: "Ставка не может быть отрицательной." };
+  if (!Number.isFinite(stake) || stake < 0) return { ok: false, error: "Ставка не может быть отрицательной" };
   if (Math.abs(Math.log(strike / spot)) > 1.5) {
-    return { ok: false, error: "Страйк слишком далеко от спота: расчёт потерял бы смысл." };
+    return { ok: false, error: "Страйк слишком далеко от спота: расчёт потерял бы смысл" };
   }
   return {
     ok: true,

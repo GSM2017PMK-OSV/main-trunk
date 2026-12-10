@@ -1,4 +1,4 @@
-"""QRF: быстрое реагирование на прорыв (диверсанты)."""
+"""QRF: быстрое реагирование на прорыв (диверсанты)"""
 
 from dataclasses import dataclass
 
@@ -9,7 +9,7 @@ class QuickReactionForce:
     readiness: float = 0.9
 
     def neutralize(self, threat) -> dict:
-        """Нейтрализация диверсанта/прорыва."""
+        """Нейтрализация диверсанта/прорыва"""
         if self.readiness > 0.7:
             return {"blocked": True, "units": self.units, "status": "нейтрализован"}
         return {"blocked": False, "status": "требуется подкрепление"}

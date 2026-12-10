@@ -14,14 +14,14 @@ K_FACTOR = 2
 
 
 def triangular_number(k: int) -> int:
-    """T_k = k(k+1)/2."""
+    """T_k = k(k+1)/2"""
     if k < 0:
         raise ValueError("k должно быть >= 0")
     return k * (k + 1) // 2
 
 
 def delta_k(N: int) -> int:
-    """Δk = T_{floor(2N)} - N."""
+    """Δk = T_{floor(2N)} - N"""
     if N < 0:
         raise ValueError("N должно быть >= 0")
     k = N * K_FACTOR
@@ -29,7 +29,7 @@ def delta_k(N: int) -> int:
 
 
 def generate_id(N: int) -> int:
-    """ID_N = (T_k ⊕ Δk) mod M."""
+    """ID_N = (T_k ⊕ Δk) mod M"""
     if N < 0:
         raise ValueError("N должно быть >= 0")
     k = N * K_FACTOR

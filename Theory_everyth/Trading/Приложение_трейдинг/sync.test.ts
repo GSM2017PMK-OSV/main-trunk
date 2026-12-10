@@ -8,8 +8,8 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { OKX, mergeBars, type Bar } from "../src/market.js";
-import { BACKFILL_PAGES, fetchBars, fetchFresh, MAX_FETCH_BARS, OPEN_PAGES, type FetchLike } from "../src/sync.js";
+import { OKX, mergeBars, type Bar } from "/src/market.js";
+import { BACKFILL_PAGES, fetchBars, fetchFresh, MAX_FETCH_BARS, OPEN_PAGES, type FetchLike } from "/src/sync.js";
 
 function bar(openTime: number, close: number): (string | number)[] {
   return [String(openTime), "1", "1", "1", String(close), "1", "1", "1", "1"];
@@ -196,7 +196,7 @@ test("fetchBars: каждая следующая страница запраши
 
 /* ---------- Политика обновления при открытии ---------- */
 
-import { decideRefresh, MIN_REFRESH_INTERVAL_MS, shouldAttempt } from "../src/sync.js";
+import { decideRefresh, MIN_REFRESH_INTERVAL_MS, shouldAttempt } from "/src/sync.js";
 
 const NOW = 1_796_502_600_000; // 2026-12-05 20:30 UTC
 
@@ -260,7 +260,7 @@ test("shouldAttempt: повторный запрос не чаще минуты"
 /* ---------- Разбор вложенной причины сетевой ошибки ---------- */
 
 test("explainCause: причина лежит в cause, а не в message", async () => {
-  const { explainNetworkError } = await import("../src/sync.js");
+  const { explainNetworkError } = await import("/src/sync.js");
   const inner = Object.assign(new Error("connect ECONNREFUSED 127.0.0.1:9"), { code: "ECONNREFUSED" });
   const outer = new TypeError("fetch failed", { cause: inner });
   const text = explainNetworkError(outer);
@@ -269,14 +269,14 @@ test("explainCause: причина лежит в cause, а не в message", asy
 });
 
 test("explainCause: DNS во вложенной причине распознаётся", async () => {
-  const { explainNetworkError } = await import("../src/sync.js");
+  const { explainNetworkError } = await import("/src/sync.js");
   const inner = Object.assign(new Error("getaddrinfo EAI_AGAIN www.okx.com"), { code: "EAI_AGAIN" });
   const outer = new TypeError("fetch failed", { cause: inner });
   assert.match(explainNetworkError(outer), /EAI_AGAIN/);
 });
 
 test("explainCause: таймаут объясняется человеческим текстом", async () => {
-  const { explainNetworkError } = await import("../src/sync.js");
+  const { explainNetworkError } = await import("/src/sync.js");
   const outer = new DOMException("The operation was aborted due to timeout", "TimeoutError");
   assert.match(explainNetworkError(outer), /8 секунд|не ответила/i);
 });
@@ -311,7 +311,7 @@ test("докачка хвоста тоже просит полную стран�
 });
 
 test("ошибка HTTP показывает адрес запроса, а не только код", async () => {
-  const { fetchBars: fetchOnce } = await import("../src/sync.js");
+  const { fetchBars: fetchOnce } = await import("/src/sync.js");
   const result = await fetchOnce(OKX, {
     pages: 1,
     fetchImpl: async () => ({ ok: false, status: 403, json: async () => ({}) }),

@@ -495,7 +495,7 @@ if __name__ == "__main__":
 
     # Интерактивная визуализация
     plotly_fig = model.visualize_sphere(=True)
-    plotly_fig.write_html(".html")
+    plotly_fig.write_html("html")
 
     # Энергетическая поверхность
     energy_fig = model.visualize_energy_surface()

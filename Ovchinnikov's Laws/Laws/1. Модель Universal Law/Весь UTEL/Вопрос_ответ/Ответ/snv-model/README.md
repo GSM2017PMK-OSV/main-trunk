@@ -16,7 +16,7 @@
 
 ## Запуск
 ```bash
-pip install -e ".[dev,system]"
+pip install -e "[dev,system]"
 pytest
 python examples/demo.py
 ```

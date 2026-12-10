@@ -1870,7 +1870,7 @@
                   "name": "Confirmed Transactions Per Day",
                   "unit": "Transactions",
                   "period": "day",
-                  "description": "The number of daily confirmed Bitcoin transactions.",
+                  "description": "The number of daily confirmed Bitcoin transactions",
                   "values": [
                     {
                       "x": 1704067200,
@@ -1951,7 +1951,7 @@
                   "name": "Market Price (USD)",
                   "unit": "USD",
                   "period": "day",
-                  "description": "Average USD market price across major bitcoin exchanges.",
+                  "description": "Average USD market price across major bitcoin exchanges",
                   "values": [
                     {
                       "x": 1704067200,
@@ -2113,7 +2113,7 @@
                   "name": "Average Number Of Transactions Per Block",
                   "unit": "Transactions Per Block",
                   "period": "day",
-                  "description": "The average number of transactions per block.",
+                  "description": "The average number of transactions per block",
                   "values": [
                     {
                       "x": 1704067200,
@@ -2194,7 +2194,7 @@
                   "name": "Average Block Size",
                   "unit": "MB",
                   "period": "day",
-                  "description": "The average block size in MB.",
+                  "description": "The average block size in MB",
                   "values": [
                     {
                       "x": 1704067200,
@@ -2356,7 +2356,7 @@
                   "name": "Blockchain Size",
                   "unit": "MB",
                   "period": "day",
-                  "description": "The total size of all block headers and transactions. Not including database indexes.",
+                  "description": "The total size of all block headers and transactions. Not including database indexes",
                   "values": [
                     {
                       "x": 1704067200,
@@ -2518,7 +2518,7 @@
                   "name": "Number of Unspent Transaction Outputs",
                   "unit": "Number of Outputs",
                   "period": "day",
-                  "description": "The number of unspent Bitcoin transactions outputs, also known as the UTXO set size.",
+                  "description": "The number of unspent Bitcoin transactions outputs, also known as the UTXO set size",
                   "values": [
                     {
                       "x": 1704067200,
@@ -2599,7 +2599,7 @@
                   "name": "Number Of Unique Addresses Used",
                   "unit": "Unique Addresses",
                   "period": "day",
-                  "description": "The total number of unique addresses used on the Bitcoin blockchain.",
+                  "description": "The total number of unique addresses used on the Bitcoin blockchain",
                   "values": [
                     {
                       "x": 1704067200,
@@ -2906,7 +2906,7 @@
         "properties": {
           "total": {
             "type": "integer",
-            "description": "Total transactions in the block — drives pagination. Matches `transactionCount` on `/sol/block`."
+            "description": "Total transactions in the block — drives pagination. Matches `transactionCount` on `/sol/block`"
           },
           "transactions": {
             "type": "array",
@@ -3012,7 +3012,7 @@
             "items": {
               "$ref": "#/components/schemas/GetTransactionResponse"
             },
-            "description": "Absent from the response entirely when the request set `includeTransactions: false`."
+            "description": "Absent from the response entirely when the request set `includeTransactions: false`"
           },
           "rewards": {
             "type": "array",
@@ -3057,7 +3057,7 @@
           },
           "voteTransactionCount": {
             "type": "integer",
-            "description": "Transactions that are validator votes. Included in `transactionCount`."
+            "description": "Transactions that are validator votes. Included in `transactionCount`"
           },
           "nonVoteTransactionCount": {
             "type": "integer",
@@ -3268,7 +3268,7 @@
           "decimals": {
             "type": "integer",
             "nullable": true,
-            "description": "Decimals of the token. 9 for native SOL, null when unknown."
+            "description": "Decimals of the token. 9 for native SOL, null when unknown"
           }
         }
       },
@@ -3358,7 +3358,7 @@
                         "type": "integer",
                         "format": "int64",
                         "nullable": true,
-                        "description": "Absolute lamports (not micro-lamports per compute unit, unlike v0's SetComputeUnitPrice)."
+                        "description": "Absolute lamports (not micro-lamports per compute unit, unlike v0's SetComputeUnitPrice)"
                       }
                     }
                   }
@@ -3787,7 +3787,7 @@
           },
           "explorerUrl": {
             "type": "string",
-            "description": "The transaction's page on the Blockchain.com explorer.",
+            "description": "The transaction's page on the Blockchain.com explorer",
             "example": "https://www.blockchain.com/explorer/transactions/btc/4a5e1e4baab89f3a32518a8...
           }
         }
@@ -4062,7 +4062,7 @@
           "mainchain",
           "txCount"
         ],
-        "description": "Block header with transaction count — returned by the latest-blocks endpoint.",
+        "description": "Block header with transaction count — returned by the latest-blocks endpoint",
         "properties": {
           "hash": {
             "type": "string",
@@ -4160,13 +4160,13 @@
         "properties": {
           "hash": {
             "type": "string",
-            "description": "Block hash — exactly 64 hex characters. Provide either hash or height, not both.",
+            "description": "Block hash — exactly 64 hex characters. Provide either hash or height, not both",
             "example": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
           },
           "height": {
             "type": "integer",
             "format": "int64",
-            "description": "Block height (non-negative integer). Provide either hash or height, not both.",
+            "description": "Block height (non-negative integer). Provide either hash or height, not both",
             "example": 850000
           },
           "includeTransactions": {
@@ -4239,7 +4239,7 @@
           },
           "txCount": {
             "type": "integer",
-            "description": "Number of transactions in the block. Always returned, including when `txs` is omitted."
+            "description": "Number of transactions in the block. Always returned, including when `txs` is omitted"
           },
           "txs": {
             "type": "array",
@@ -4255,7 +4255,7 @@
               }
             ],
             "nullable": true,
-            "description": "The block's coinbase transaction. Returned regardless of `includeTransactions`."
+            "description": "The block's coinbase transaction. Returned regardless of `includeTransactions`"
           },
           "aggregates": {
             "$ref": "#/components/schemas/HaskoinBlockAggregates"
@@ -4354,13 +4354,13 @@
         "properties": {
           "hash": {
             "type": "string",
-            "description": "Block hash — exactly 64 hex characters. Provide either hash or height, not both.",
+            "description": "Block hash — exactly 64 hex characters. Provide either hash or height, not both",
             "example": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
           },
           "height": {
             "type": "integer",
             "format": "int64",
-            "description": "Block height (non-negative integer). Provide either hash or height, not both.",
+            "description": "Block height (non-negative integer). Provide either hash or height, not both",
             "example": 850000
           },
           "limit": {
@@ -4405,7 +4405,7 @@
         "properties": {
           "total": {
             "type": "integer",
-            "description": "Total transactions in the block — drives pagination. Matches `txCount` on `/{chain}/block`."
+            "description": "Total transactions in the block — drives pagination. Matches `txCount` on `/{chain}/block`"
           },
           "transactions": {
             "type": "array",
@@ -4417,7 +4417,7 @@
       },
       "HaskoinBlockTransactionResponse": {
         "type": "object",
-        "description": "The `/{chain}/transaction` schema plus the summed output value that `sort=value` orders by.",
+        "description": "The `/{chain}/transaction` schema plus the summed output value that `sort=value` orders by",
         "required": [
           "txId",
           "mempool",
@@ -5051,7 +5051,7 @@
           "internalTransactionCount": {
             "type": "integer",
             "nullable": true,
-            "description": "Always returned, including when the transaction arrays are omitted."
+            "description": "Always returned, including when the transaction arrays are omitted"
           },
           "aggregates": {
             "$ref": "#/components/schemas/EthBlockAggregates"
@@ -5061,14 +5061,14 @@
             "items": {
               "$ref": "#/components/schemas/EthBlockTransaction"
             },
-            "description": "Absent from the response entirely when the request set `includeTransactions: false`."
+            "description": "Absent from the response entirely when the request set `includeTransactions: false`"
           },
           "internalTransactions": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/EthBlockInternalTransaction"
             },
-            "description": "Absent from the response entirely when the request set `includeTransactions: false`."
+            "description": "Absent from the response entirely when the request set `includeTransactions: false`"
           }
         }
       },
@@ -5100,12 +5100,12 @@
           },
           "minGasPrice": {
             "type": "string",
-            "description": "Lowest effective gas price across the block's transactions, Wei per gas. \"0\" for an empty block.",
+            "description": "Lowest effective gas price across the block's transactions, Wei per gas. \"0\" for an empty block",
             "example": "802453596"
           },
           "maxGasPrice": {
             "type": "string",
-            "description": "Highest effective gas price across the block's transactions, Wei per gas. \"0\" for an empty block.",
+            "description": "Highest effective gas price across the block's transactions, Wei per gas. \"0\" for an empty block",
             "example": "25802453596"
           }
         }
@@ -5174,7 +5174,7 @@
         "properties": {
           "total": {
             "type": "integer",
-            "description": "Total transactions in the block — drives pagination. Matches `transactionCount` on `/eth/block`."
+            "description": "Total transactions in the block — drives pagination. Matches `transactionCount` on `/eth/block`"
           },
           "transactions": {
             "type": "array",
@@ -5563,7 +5563,7 @@
           },
           "rollingAverage": {
             "type": "string",
-            "description": "Rolling average window (e.g., \"8h\", \"24h\"). Omit for no averaging.",
+            "description": "Rolling average window (e.g., \"8h\", \"24h\"). Omit for no averaging",
             "example": "8h"
           },
           "cors": {

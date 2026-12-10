@@ -20,7 +20,7 @@ class Agent:
 
 
 class Smersh:
-    """Военная контрразведка: проверка агентов и внутренних процессов."""
+    """Военная контрразведка: проверка агентов и внутренних процессов"""
 
     def __init__(self, threshold: float = 0.6):
         self.threshold = threshold
@@ -34,7 +34,7 @@ class Smersh:
         return a
 
     def vet(self, agent_id: str, evidence: dict) -> dict:
-        """Проверка агента: доверие по уликам."""
+        """Проверка агента: доверие по уликам"""
         a = self.agents.get(agent_id)
         if not a:
             return {"error": "unknown agent"}
@@ -53,12 +53,12 @@ class Smersh:
         return {"agent": agent_id, "trust": a.trust, "flagged": a.flagged}
 
     def detect(self, threat) -> dict:
-        """Обнаружение внутренней угрозы."""
+        """Обнаружение внутренней угрозы"""
         flagged = [aid for aid, a in self.agents.items() if a.flagged]
         return {"blocked": len(flagged) > 0, "flagged": flagged}
 
     def purge(self, agent_id: str) -> bool:
-        """Изоляция скомпрометированного агента."""
+        """Изоляция скомпрометированного агента"""
         if agent_id in self.agents:
             self.agents[agent_id].flagged = True
             self.blacklist.add(agent_id)

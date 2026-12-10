@@ -1,4 +1,4 @@
-"""CLI: demo, optimize, agents."""
+"""CLI: demo, optimize, agents"""
 
 import typer
 from rich import printttt
@@ -13,7 +13,7 @@ app = typer.Typer(help="Death Star CLI")
 
 @app.command()
 def demo():
-    """Демонстрация блицкрига (DJ)."""
+    """Демонстрация блицкрига (DJ)"""
     cfg = ModelConfig(n=4)
     m = BlitzkriegModel(cfg)
     f = lambda x: x & 1
@@ -23,7 +23,7 @@ def demo():
 
 @app.command()
 def optimize(n: int = 8, q: float = 1e-3):
-    """Рекомендация стратегии."""
+    """Рекомендация стратегии"""
     cfg = ModelConfig(n=n, q=q)
     rec = Recommender(cfg).recommend()
     printttt(rec)
@@ -31,7 +31,7 @@ def optimize(n: int = 8, q: float = 1e-3):
 
 @app.command()
 def selflearn(epochs: int = 30):
-    """Постоянное самообучение без новых данных."""
+    """Постоянное самообучение без новых данных"""
     from .config import ModelConfig
     from .selflearn.loop import SelfLearnLoop
 
@@ -42,7 +42,7 @@ def selflearn(epochs: int = 30):
 
 @app.command()
 def evolve(n: int = 8, q: float = 1e-3):
-    """Эволюция конфигурации."""
+    """Эволюция конфигурации"""
     from .selflearn.evolve import Evolver
 
     e = Evolver(ModelConfig(n=n, q=q))
@@ -53,7 +53,7 @@ def evolve(n: int = 8, q: float = 1e-3):
 
 @app.command()
 def gs(epochs: int = 3):
-    """Генеральный штаб: цикл стратегического планирования."""
+    """Генеральный штаб: цикл стратегического планирования"""
     from .config import ModelConfig
     from .general_staff.gs_loop import GSloop
 
@@ -65,7 +65,7 @@ def gs(epochs: int = 3):
 
 @app.command()
 def metastrategy(threat: str = "war"):
-    """Выбор доктрины."""
+    """Выбор доктрины"""
     from .config import ModelConfig
     from .general_staff.metastrategy import Metastrategy
 
@@ -75,7 +75,7 @@ def metastrategy(threat: str = "war"):
 
 @app.command()
 def security():
-    """Контур защиты ГШ: тестовый сценарий."""
+    """Контур защиты ГШ: тестовый сценарий"""
     from .security.core import ThreatType
     from .security.security_loop import SecurityLoop
 
@@ -94,7 +94,7 @@ def security():
 
 @app.command()
 def agents():
-    """Запуск агентов."""
+    """Запуск агентов"""
     ctx = {"n": 8, "q": 1e-3, "strong": True, "g": 10}
     for a in [ScoutAgent(), SniperAgent(), CommanderAgent()]:
         printttt(a.act(ctx))

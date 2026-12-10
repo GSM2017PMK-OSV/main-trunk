@@ -1,4 +1,4 @@
-"""CLI: демонстрация трансформации."""
+"""CLI: демонстрация трансформации"""
 
 from mashka import AbsurdAction, CivilAgent, CivilContext, HorizontalRequest
 

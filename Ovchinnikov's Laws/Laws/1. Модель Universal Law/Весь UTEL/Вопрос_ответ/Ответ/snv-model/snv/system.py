@@ -1,4 +1,4 @@
-"""Слой «железо / ОС»: обнаружение ресурсов и безопасные настройки."""
+"""Слой «железо / ОС»: обнаружение ресурсов и безопасные настройки"""
 
 import os
 import platform
@@ -29,7 +29,7 @@ def detect() -> Resources:
 
 
 def recommended_config(res: Resources | None = None, reserve_cores: int = 1) -> dict:
-    """Сколько потоков и бутстрэп-повторов безопасно использовать."""
+    """Сколько потоков и бутстрэп-повторов безопасно использовать"""
     r = res or detect()
     jobs = max(1, r.cpu_count - reserve_cores)
     boot = 30 if r.cpu_count <= 2 else 100 if r.cpu_count <= 8 else 300
@@ -39,7 +39,7 @@ def recommended_config(res: Resources | None = None, reserve_cores: int = 1) -> 
 
 
 def benchmark(fn, *args, repeat: int = 3) -> float:
-    """Среднее время вызова в секундах."""
+    """Среднее время вызова в секундах"""
     t = []
     for _ in range(repeat):
         s = time.perf_counter()

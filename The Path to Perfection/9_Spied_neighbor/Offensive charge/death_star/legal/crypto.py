@@ -1,4 +1,4 @@
-"""Криптография: Ed25519 подписи, шифрование лицензий."""
+"""Криптография: Ed25519 подписи, шифрование лицензий"""
 
 import base64
 import json
@@ -22,7 +22,7 @@ class SignedLicense:
 
 
 class CryptoLayer:
-    """Ed25519: подпись лицензий и согласий (неотрицаемая)."""
+    """Ed25519: подпись лицензий и согласий (неотрицаемая)"""
 
     def __init__(self, private_key_hex: str | None = None):
         if not _HAS_CRYPTO:

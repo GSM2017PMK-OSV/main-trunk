@@ -10,12 +10,12 @@
  * десятые доли секунды, но на каждом запросе это всё равно лишнее.
  */
 
-import { BUILTIN, builtinCloses } from "./builtin-series.js";
-import { syntheticCandles, type Candle } from "./candles.js";
-import { parseDataset, MAX_UPLOAD_BYTES, type Dataset } from "./dataset.js";
-import { toBars, type Bar } from "./market.js";
-import { buildModel, type Model } from "./model.js";
-import { clearSeries, loadSeries, saveSeries, type StoredBar, type StoredSeries } from "./storage.js";
+import { BUILTIN, builtinCloses } from "/builtin-series.js";
+import { syntheticCandles, type Candle } from "/candles.js";
+import { parseDataset, MAX_UPLOAD_BYTES, type Dataset } from "/dataset.js";
+import { toBars, type Bar } from "/market.js";
+import { buildModel, type Model } from "/model.js";
+import { clearSeries, loadSeries, saveSeries, type StoredBar, type StoredSeries } from "/storage.js";
 
 export interface ActiveData {
   readonly dataset: Dataset;
@@ -210,7 +210,7 @@ export type ApplyResult =
  * Слишком короткий результат отвергается: модель на нём не построить.
  */
 export function applyBarsChecked(input: ApplyInput): ApplyResult {
-  if (input.bars.length === 0) return { ok: false, error: "Биржа не вернула ни одного закрытого бара." };
+  if (input.bars.length === 0) return { ok: false, error: "Биржа не вернула ни одного закрытого бара" };
   const current = currentDataset();
   const sameVenue = current.venue === input.venue && current.kind !== "builtin";
   const { bars, gaps } = compose(barsOf(current), input, sameVenue);
@@ -222,7 +222,7 @@ export function applyBarsChecked(input: ApplyInput): ApplyResult {
   }
   const first = bars[0];
   const last = bars[bars.length - 1];
-  if (!first || !last) return { ok: false, error: "Пустой ряд после обновления." };
+  if (!first || !last) return { ok: false, error: "Пустой ряд после обновления" };
   const fetchedAt = new Date().toISOString();
   const dataset: Dataset = {
     kind: "venue",
@@ -257,7 +257,7 @@ export type UploadResult =
 
 export function uploadDataset(text: string, filename: string): UploadResult {
   if (Buffer.byteLength(text, "utf8") > MAX_UPLOAD_BYTES) {
-    return { ok: false, error: "Файл больше 8 МБ — сократите историю." };
+    return { ok: false, error: "Файл больше 8 МБ — сократите историю" };
   }
   const parsed = parseDataset(text, filename, new Date().toISOString());
   if (!parsed.ok) return { ok: false, error: parsed.error };
@@ -265,7 +265,7 @@ export function uploadDataset(text: string, filename: string): UploadResult {
   try {
     model = buildModel(parsed.dataset);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Ряд не подошёл для модели.";
+    const message = error instanceof Error ? error.message : "Ряд не подошёл для модели";
     return { ok: false, error: message };
   }
   persist(parsed.dataset, parsed.dataset.uploadedAt ?? new Date().toISOString());

@@ -1,4 +1,4 @@
-"""DEFCON: уровни правовой защиты (1–5)."""
+"""DEFCON: уровни правовой защиты (1–5)"""
 
 from dataclasses import dataclass, field
 from enum import IntEnum
@@ -20,7 +20,7 @@ class DefconState:
 
 
 class DefconManager:
-    """Управление уровнем правовой защиты."""
+    """Управление уровнем правовой защиты"""
 
     def __init__(self):
         self.state = DefconState()

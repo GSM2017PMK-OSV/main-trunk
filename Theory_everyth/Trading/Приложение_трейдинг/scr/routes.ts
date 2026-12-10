@@ -1,16 +1,16 @@
 import { Hono } from "hono";
 import { APP_STYLESHEET_PATH, appBasePath, appStylesheetResponse } from "@iskra/apps";
 import { serveStatic } from "@hono/node-server/serve-static";
-import { activeData, candlesOf, datasetHasTime, datasetOhlc, resetDataset, uploadDataset, type ActiveData } from "./data.js";
-import { refreshOnOpen, refreshState, resetRefreshState } from "./refresh.js";
-import { OKX } from "./market.js";
-import { DEFAULT_DEPTH, DEFAULT_TIMEFRAME, chartWindow, parseDepth, timeframeById } from "./candles.js";
-import { MAX_UPLOAD_BYTES } from "./dataset.js";
-import { evaluateTrade, ladder, parseTrade } from "./trade.js";
-import { advise, type Advice } from "./advice.js";
-import { diagnoseSource } from "./diagnostics.js";
-import { createEntry, entries, entryStats, removeEntry } from "./storage.js";
-import { screen, type ScreenView } from "./views.js";
+import { activeData, candlesOf, datasetHasTime, datasetOhlc, resetDataset, uploadDataset, type ActiveData } from "/data.js";
+import { refreshOnOpen, refreshState, resetRefreshState } from "/refresh.js";
+import { OKX } from "/market.js";
+import { DEFAULT_DEPTH, DEFAULT_TIMEFRAME, chartWindow, parseDepth, timeframeById } from "/candles.js";
+import { MAX_UPLOAD_BYTES } from "/dataset.js";
+import { evaluateTrade, ladder, parseTrade } from "/trade.js";
+import { advise, type Advice } from "/advice.js";
+import { diagnoseSource } from "/diagnostics.js";
+import { createEntry, entries, entryStats, removeEntry } from "/storage.js";
+import { screen, type ScreenView } from "/views.js";
 
 const MAX_TEXT = 240;
 
@@ -24,7 +24,7 @@ function screenPath(query: string): string {
 
 function numberFrom(value: string | undefined, fallback: number): number {
   if (value === undefined || value.trim() === "") return fallback;
-  const parsed = Number(value.trim().replace(/\s+/g, "").replace(",", "."));
+  const parsed = Number(value.trim().replace(/\s+/g, "").replace(",", ""));
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
@@ -84,10 +84,10 @@ async function readUpload(body: Record<string, unknown>): Promise<
 > {
   const file = body.file;
   if (!(file instanceof File)) {
-    return { ok: false, error: "Прикрепите CSV-файл с историей цен." };
+    return { ok: false, error: "Прикрепите CSV-файл с историей цен" };
   }
   if (file.size > MAX_UPLOAD_BYTES) {
-    return { ok: false, error: "Файл больше 8 МБ — сократите историю." };
+    return { ok: false, error: "Файл больше 8 МБ — сократите историю" };
   }
   const text = await file.text();
   const name = (file.name || "history.csv").slice(0, 120);
@@ -98,8 +98,8 @@ export function createRoutes(): Hono {
   const ui = new Hono();
 
   ui.get(`/${APP_STYLESHEET_PATH}`, (context) => appStylesheetResponse(context.req.raw));
-  ui.get("/screen.js", serveStatic({ root: "./static", path: "screen.js" }));
-  ui.get("/app.css", serveStatic({ root: "./static", path: "app.css" }));
+  ui.get("/screen.js", serveStatic({ root: "/static", path: "screen.js" }));
+  ui.get("/app.css", serveStatic({ root: "/static", path: "app.css" }));
 
   ui.get("/", async (context) => {
     const query = context.req.query();
@@ -177,7 +177,7 @@ export function createRoutes(): Hono {
     try {
       payload = await context.req.json();
     } catch {
-      return context.json({ ok: false, error: "Ожидался JSON." }, 400);
+      return context.json({ ok: false, error: "Ожидался JSON" }, 400);
     }
     const parsed = parseTrade((payload ?? {}) as Record<string, unknown>);
     if (!parsed.ok) return context.json({ ok: false, error: parsed.error }, 422);
@@ -205,9 +205,9 @@ export function createRoutes(): Hono {
   ui.get("/api/ladder", (context) => {
     const raw = context.req.query("spot");
     const data = activeData();
-    const spot = raw ? Number(raw.replace(",", ".")) : data.model.lastPrice;
+    const spot = raw ? Number(raw.replace(",", "")) : data.model.lastPrice;
     if (!Number.isFinite(spot) || spot <= 0) {
-      return context.json({ ok: false, error: "Цена BTC должна быть больше нуля." }, 422);
+      return context.json({ ok: false, error: "Цена BTC должна быть больше нуля" }, 422);
     }
     return context.json({ ok: true, spot, rows: ladder(data.model, spot) });
   });
@@ -247,13 +247,13 @@ export function createRoutes(): Hono {
   ui.post("/api/data", async (context) => {
     const contentType = context.req.header("content-type") ?? "";
     if (!contentType.includes("multipart/form-data")) {
-      return context.json({ ok: false, error: "Ожидалась форма с файлом CSV." }, 415);
+      return context.json({ ok: false, error: "Ожидалась форма с файлом CSV" }, 415);
     }
     let body: Record<string, unknown>;
     try {
       body = (await context.req.parseBody()) as Record<string, unknown>;
     } catch {
-      return context.json({ ok: false, error: "Не удалось прочитать форму." }, 400);
+      return context.json({ ok: false, error: "Не удалось прочитать форму" }, 400);
     }
     const upload = await readUpload(body);
     if (!upload.ok) return context.json({ ok: false, error: upload.error }, 422);
@@ -274,12 +274,12 @@ export function createRoutes(): Hono {
     try {
       body = (await context.req.parseBody()) as Record<string, unknown>;
     } catch {
-      return context.redirect(screenPath("notice=Не удалось прочитать форму."), 303);
+      return context.redirect(screenPath("notice=Не удалось прочитать форму"), 303);
     }
     const action = typeof body.action === "string" ? body.action : "upload";
     if (action === "reset") {
       resetDataset();
-      return context.redirect(screenPath("notice=Возвращена встроенная история Binance."), 303);
+      return context.redirect(screenPath("notice=Возвращена встроенная история Binance"), 303);
     }
     const upload = await readUpload(body);
     if (!upload.ok) {
@@ -298,7 +298,7 @@ export function createRoutes(): Hono {
     try {
       payload = await context.req.json();
     } catch {
-      return context.json({ ok: false, error: "Ожидался JSON." }, 400);
+      return context.json({ ok: false, error: "Ожидался JSON" }, 400);
     }
     const parsed = parseTrade((payload ?? {}) as Record<string, unknown>);
     if (!parsed.ok) return context.json({ ok: false, error: parsed.error }, 422);
@@ -324,9 +324,9 @@ export function createRoutes(): Hono {
   ui.post("/api/entries/:id/delete", (context) => {
     const id = Number(context.req.param("id"));
     if (!Number.isInteger(id) || id <= 0) {
-      return context.json({ ok: false, error: "Неверный номер записи." }, 422);
+      return context.json({ ok: false, error: "Неверный номер записи" }, 422);
     }
-    if (!removeEntry(id)) return context.json({ ok: false, error: "Запись не найдена." }, 404);
+    if (!removeEntry(id)) return context.json({ ok: false, error: "Запись не найдена" }, 404);
     return context.json({ ok: true });
   });
 
@@ -354,7 +354,7 @@ export function createRoutes(): Hono {
       price: String(parsed.input.priceUp),
       costs: String(parsed.input.costPoints),
       stake: String(parsed.input.stake),
-      notice: "Расчёт сохранён в журнал.",
+      notice: "Расчёт сохранён в журнал",
     });
     return context.redirect(screenPath(query.toString()), 303);
   });
@@ -362,7 +362,7 @@ export function createRoutes(): Hono {
   ui.post("/entries/:id/delete", (context) => {
     const id = Number(context.req.param("id"));
     if (Number.isInteger(id) && id > 0) removeEntry(id);
-    return context.redirect(screenPath("notice=Запись удалена."), 303);
+    return context.redirect(screenPath("notice=Запись удалена"), 303);
   });
 
   return ui;

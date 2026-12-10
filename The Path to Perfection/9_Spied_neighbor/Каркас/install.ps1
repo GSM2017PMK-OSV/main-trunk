@@ -71,7 +71,7 @@ function Fetch([string]$url, [string]$out) {
     }
 }
 # <path-step>
-# Adds $dir to the user PATH and changes nothing else in it: the value is read as it is stored ("%USERPROFILE%\..." entries are not expanded,
+# Adds $dir to the user PATH and changes nothing else in it: the value is read as it is stored ("%USERPROFILE%\" entries are not expanded,
 # a trailing ";" stays) and written back with the type it had (REG_EXPAND_SZ stays REG_EXPAND_SZ). [Environment]::GetEnvironmentVariable
 # expands the %VAR% entries and SetEnvironmentVariable stores the result as a plain string, which flattened them. $sub is only for tests.
 function Add-ToUserPath([string]$dir, [string]$sub = 'Environment') {
@@ -100,9 +100,9 @@ function Add-ToUserPath([string]$dir, [string]$sub = 'Environment') {
 if (-not $feed) {
     Die 'this installer does not know where the Strata release folder is. Set $env:STRATA_FEED to its address and run it again, for example: $env:STRATA_FEED=''https://example.org/strata'''
 }
-if ([Environment]::OSVersion.Platform -ne 'Win32NT') { Die 'this is the Windows installer; on Linux or macOS use install.sh.' }
+if ([Environment]::OSVersion.Platform -ne 'Win32NT') { Die 'this is the Windows installer; on Linux or macOS use install.sh' }
 $arch = $env:PROCESSOR_ARCHITEW6432; if (-not $arch) { $arch = $env:PROCESSOR_ARCHITECTURE }
-if ($arch -ne 'AMD64') { Die "this computer ($arch) is a Windows on ARM PC. Strata needs an NVIDIA or AMD graphics card and has no engine for ARM processors, so it could not run a model here. Run this installer on a Windows PC with an Intel or AMD processor (x64) and one of those cards." }
+if ($arch -ne 'AMD64') { Die "this computer ($arch) is a Windows on ARM PC. Strata needs an NVIDIA or AMD graphics card and has no engine for ARM processors, so it could not run a model here. Run this installer on a Windows PC with an Intel or AMD processor (x64) and one of those cards" }
 $platform = 'windows-x86_64'
 $gpu = ''
 # a discrete card is named before a built-in one (a Ryzen's "AMD Radeon(TM) Graphics" is listed first on many PCs); this line is only for the person to read
@@ -111,7 +111,7 @@ Write-Host 'Strata Terminal installer'
 Write-Host "  This computer: Windows $arch ($platform)$(if ($gpu) { ", graphics: $gpu" })"
 Write-Host "  Release folder: $feed"
 
-if (-not $env:STRATA_DATA_DIR -and -not $env:LOCALAPPDATA) { Die 'Windows did not say where your user folder is. Set $env:STRATA_DATA_DIR to a folder you own, for example $env:STRATA_DATA_DIR=''C:\Strata'', and run this again.' }
+if (-not $env:STRATA_DATA_DIR -and -not $env:LOCALAPPDATA) { Die 'Windows did not say where your user folder is. Set $env:STRATA_DATA_DIR to a folder you own, for example $env:STRATA_DATA_DIR=''C:\Strata'', and run this again' }
 $data = if ($env:STRATA_DATA_DIR) { $env:STRATA_DATA_DIR } else { Join-Path $env:LOCALAPPDATA 'Strata' }
 $work = Join-Path ([IO.Path]::GetTempPath()) ("strata-install-" + [Guid]::NewGuid().ToString('N').Substring(0, 8))
 New-Item -ItemType Directory -Path $work | Out-Null
@@ -119,29 +119,29 @@ try {
     try { Fetch "$feed/install-manifest.txt" (Join-Path $work 'manifest.txt') }
     catch {
         [Console]::Error.WriteLine("    $($_.Exception.Message)")   # the reason, as curl prints its own
-        Die "$feedHost did not answer (or this computer is offline), so the installer could not start. Check that this computer can open https://$feedHost, then run the same line again. Nothing was installed. If this PC is behind a company proxy or firewall, ask for the release folder to be allowed."
+        Die "$feedHost did not answer (or this computer is offline), so the installer could not start. Check that this computer can open https://$feedHost, then run the same line again. Nothing was installed. If this PC is behind a company proxy or firewall, ask for the release folder to be allowed"
     }
     $line = Get-Content (Join-Path $work 'manifest.txt') | Where-Object { $_ -match "^$platform\s" } | Select-Object -First 1
-    if (-not $line) { Die "this release has no Terminal for $platform." }
+    if (-not $line) { Die "this release has no Terminal for $platform" }
     $f = -split $line
     $version, $rel, $want, $size = $f[1], $f[2], $f[3].ToLower(), $f[4]
     Write-Host "  Terminal $version ($([math]::Round([double]$size / 1MB)) MB)"
-    Write-Host 'Downloading...'
+    Write-Host 'Downloading'
     $zip = Join-Path $work 'terminal.zip'
     try { Fetch "$feed/$rel" $zip }
     catch {
         [Console]::Error.WriteLine("    $($_.Exception.Message)")
-        Die "the download stopped: $feedHost did not answer, or no data came for 60 seconds. Run the same line again; nothing was installed."
+        Die "the download stopped: $feedHost did not answer, or no data came for 60 seconds. Run the same line again; nothing was installed"
     }
     $got = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLower()
-    if ($got -ne $want) { Die "the download does not match the release's checksum (got $got, wanted $want). It was not installed; try again." }
-    Write-Host '  Checksum ok.'
+    if ($got -ne $want) { Die "the download does not match the release's checksum (got $got, wanted $want). It was not installed; try again" }
+    Write-Host '  Checksum ok'
 
     $dest = Join-Path $data "terminal\$version"
     $incoming = "$dest.incoming"
     New-Item -ItemType Directory -Force -Path (Join-Path $data 'terminal') | Out-Null
     if (Test-Path $incoming) { Remove-Item -Recurse -Force $incoming }
-    $tooLong = 'If it says a path is too long, set $env:STRATA_DATA_DIR to a short folder such as C:\Strata and run this again; otherwise check the free disk space.'
+    $tooLong = 'If it says a path is too long, set $env:STRATA_DATA_DIR to a short folder such as C:\Strata and run this again; otherwise check the free disk space'
     try {
         # tar.exe (Windows 10 1803 and later) handles long paths; Expand-Archive in Windows PowerShell 5.1 does not.
         # tar.exe receives its arguments through the ANSI/OEM code page, so a folder with an accented letter in its name turns into one with a question mark and the
@@ -168,11 +168,11 @@ try {
             Remove-Item -Recurse -Force -ErrorAction SilentlyContinue -LiteralPath (Join-Path $terminalDir $tag)
         } else { Expand-Archive -LiteralPath $zip -DestinationPath $incoming -Force }
     }
-    catch { Remove-Item -Recurse -Force $incoming -ErrorAction SilentlyContinue; Die "the archive could not be unpacked ($($_.Exception.Message)). $tooLong Nothing was installed." }
+    catch { Remove-Item -Recurse -Force $incoming -ErrorAction SilentlyContinue; Die "the archive could not be unpacked ($($_.Exception.Message)). $tooLong Nothing was installed" }
     # the archive of a release folder is rooted at the bundle itself (control package) or in one folder (terminal archive)
     if (-not (Test-Path (Join-Path $incoming 'bin\strata.cmd'))) {
         $inner = Get-ChildItem $incoming -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'bin\strata.cmd') } | Select-Object -First 1
-        if (-not $inner) { Remove-Item -Recurse -Force $incoming; Die 'the archive does not look like a Strata Terminal.' }
+        if (-not $inner) { Remove-Item -Recurse -Force $incoming; Die 'the archive does not look like a Strata Terminal' }
         $moved = "$dest.moved"; Move-Item $inner.FullName $moved; Remove-Item -Recurse -Force $incoming; Move-Item $moved $incoming
     }
 
@@ -181,7 +181,7 @@ try {
         try { Fetch "$feed/test-trust.json" $trust } catch { Remove-Item -Recurse -Force $incoming; Die 'the test feed has no test-trust.json' }
         $env:STRATA_UPDATE_TRUSTED_KEYS = $trust
     }
-    Write-Host "Checking the release's signature..."
+    Write-Host "Checking the release's signature"
     $strata = Join-Path $incoming 'bin\strata.cmd'
     $prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'      # a native program's stderr note must not stop the script
     $out = & $strata update --check --no-engine --feed $feed 2>&1 | Out-String
@@ -190,13 +190,13 @@ try {
     if ($code -ne 0) {
         ($out -split "`r?`n" | Where-Object { $_.Trim() } | ForEach-Object { "    $_" }) | ForEach-Object { [Console]::Error.WriteLine($_) }
         Remove-Item -Recurse -Force $incoming
-        Die "the release folder's signed feed could not be verified, so nothing was installed. The reason is printed above; if it names a newer feed already accepted here, use the newest release folder, or follow the step it gives. If you trust this source and see no such reason, ask its owner to publish a signed feed."
+        Die "the release folder's signed feed could not be verified, so nothing was installed. The reason is printed above; if it names a newer feed already accepted here, use the newest release folder, or follow the step it gives. If you trust this source and see no such reason, ask its owner to publish a signed feed"
     }
-    Write-Host '  Signature ok.'
+    Write-Host '  Signature ok'
 
     if (Test-Path $dest) {
         try { Remove-Item -Recurse -Force $dest }
-        catch { Remove-Item -Recurse -Force $incoming -ErrorAction SilentlyContinue; Die "Strata $version is already installed and a program is using it (a Strata window or server is running). Close it (run: strata launch --stop), then run this again. Nothing was changed." }
+        catch { Remove-Item -Recurse -Force $incoming -ErrorAction SilentlyContinue; Die "Strata $version is already installed and a program is using it (a Strata window or server is running). Close it (run: strata launch --stop), then run this again. Nothing was changed" }
     }
     Move-Item $incoming $dest
     $current = Join-Path $data 'terminal\current'

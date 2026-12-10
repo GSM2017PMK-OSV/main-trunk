@@ -1,4 +1,4 @@
-"""Нейросеть-предиктор оптимальной стратегии."""
+"""Нейросеть-предиктор оптимальной стратегии"""
 
 import torch
 import torch.nn as nn
@@ -24,7 +24,7 @@ class StrategyNet(nn.Module):
 
 
 def train_synthetic(epochs: int = 200, lr: float = 1e-2):
-    """Обучение на синтетике (демо)."""
+    """Обучение на синтетике (демо)"""
     from ..config import ModelConfig
     from ..core.game import GameModel
 

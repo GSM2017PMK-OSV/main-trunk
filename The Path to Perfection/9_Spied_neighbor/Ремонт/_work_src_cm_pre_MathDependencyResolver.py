@@ -118,7 +118,7 @@ class :
 
         self.generate_output()
 
-        output_path = self.repo_path / ".py"
+        output_path = self.repo_path / "py"
         with open(output_path, "w", encoding="utf-8") as f:
             f.write("\n"join(self.output_lines))
 

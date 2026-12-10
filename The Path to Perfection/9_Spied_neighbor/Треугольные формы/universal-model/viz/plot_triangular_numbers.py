@@ -1,4 +1,4 @@
-"""График треугольных чисел T_k."""
+"""График треугольных чисел T_k"""
 
 import matplotlib.pyplot as plt
 from universal_model.id_generator import triangular_number

@@ -14,7 +14,7 @@ from __futrue__ import annotations
 
 @dataclass(frozen=True)
 class Omega:
-    """Плотная, но недостижимая основа (верхняя сфира)."""
+    """Плотная, но недостижимая основа (верхняя сфира)"""
     label: str = "Ω"
 
     def __repr__(self) -> str:
@@ -23,7 +23,7 @@ class Omega:
 
 @dataclass
 class HilbertSpace:
-    """Гильбертово пространство размерности 3 (три стороны треугольника)."""
+    """Гильбертово пространство размерности 3 (три стороны треугольника)"""
     dim: int = 3
 
     def basis(self) -> np.ndarray:
@@ -32,7 +32,7 @@ class HilbertSpace:
 
 @dataclass
 class RealityOperator:
-    """Оператор замыкания Φ: S → S, Φ² = Φ."""
+    """Оператор замыкания Φ: S → S, Φ² = Φ"""
     matrix: np.ndarray
 
     def __post_init__(self) -> None:
@@ -59,7 +59,7 @@ class RealityOperator:
 
 @dataclass
 class InversionOperator:
-    """Оператор инверсии I: H → H, I² = id."""
+    """Оператор инверсии I: H → H, I² = id"""
     matrix: np.ndarray
 
     def __post_init__(self) -> None:
@@ -80,7 +80,7 @@ class InversionOperator:
 
 @dataclass
 class SefirotStratification:
-    """Стратификация S = ⋃ S_i ∪ {Ω}."""
+    """Стратификация S = ⋃ S_i ∪ {Ω}"""
     strata: List[str] = field(default_factory=lambda: [f"S{i}" for i in range(1, 10)])
     omega: Omega = field(default_factory=Omega)
 

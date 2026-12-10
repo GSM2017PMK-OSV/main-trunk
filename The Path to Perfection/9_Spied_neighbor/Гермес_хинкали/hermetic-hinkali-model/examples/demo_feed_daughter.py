@@ -1,4 +1,4 @@
-"""Кормим дочку LDO (железо/ОС), чтобы росла."""
+"""Кормим дочку LDO (железо/ОС), чтобы росла"""
 
 from src.agents.daughter_ldo import DaughterLDO
 

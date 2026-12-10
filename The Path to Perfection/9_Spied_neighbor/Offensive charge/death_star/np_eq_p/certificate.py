@@ -1,4 +1,4 @@
-"""Сертификат полиномиальности: чем и как доказано."""
+"""Сертификат полиномиальности: чем и как доказано"""
 
 import math
 from dataclasses import dataclass
@@ -14,7 +14,7 @@ class ComplexityClass(str, Enum):
 
 @dataclass
 class PolyCertificate:
-    """Сертификат: класс, степень, доказательство, допущение."""
+    """Сертификат: класс, степень, доказательство, допущение"""
 
     claimed_class: ComplexityClass
     degree: int

@@ -12,7 +12,7 @@
  * пишет прямо над графиком.
  */
 
-import type { Bar } from "./market.js";
+import type { Bar } from "/market.js";
 
 /** Свеча для графика: те же четыре цены, что у бара. */
 export type Candle = Bar;
@@ -159,7 +159,7 @@ export function chartWindow(
   return aggregated.length <= take ? aggregated : aggregated.slice(aggregated.length - take);
 }
 
-/** Подпись интервала: «15 мин», «4 часа», «1 день». */
+/** Подпись интервала: «15 мин», «4 часа», «1 день» */
 export function intervalLabel(minutes: number): string {
   if (minutes >= 1440 && minutes % 1440 === 0) {
     const days = minutes / 1440;

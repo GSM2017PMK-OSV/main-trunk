@@ -10,7 +10,7 @@
  * наличия и хостом без логина и пароля.
  */
 
-import { OKX, okxBase } from "./market.js";
+import { OKX, okxBase } from "/market.js";
 
 /** Откуда взят адрес OKX: по умолчанию из сборки или из окружения. */
 export function baseSource(): { readonly base: string; readonly source: "env" | "default" } {
@@ -82,7 +82,7 @@ export interface SourceDiagnosis {
  *
  * Приложение не может проверить чужой контур заранее: доступность egress
  * решается на стороне платформы. Поэтому здесь честно перечисляются факты,
- * которые оно видит изнутри, и не делается вывода «сеть работает».
+ * которые оно видит изнутри, и не делается вывода «сеть работает»
  */
 export function diagnoseSource(env: NodeJS.ProcessEnv = process.env): SourceDiagnosis {
   const { base, source } = baseSource();
@@ -91,7 +91,7 @@ export function diagnoseSource(env: NodeJS.ProcessEnv = process.env): SourceDiag
   const proxy = network.httpsProxy ?? network.httpProxy;
   if (proxy === null) {
     warnings.push(
-      "В окружении не задан HTTPS_PROXY: если контур выпускает наружу только через прокси, обновление не пройдёт.",
+      "В окружении не задан HTTPS_PROXY: если контур выпускает наружу только через прокси, обновление не пройдёт",
     );
   } else if (!network.envProxyFlag) {
     warnings.push(

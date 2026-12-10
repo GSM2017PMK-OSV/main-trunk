@@ -14,7 +14,7 @@
  * следующей загрузки данных.
  */
 
-import type { Dataset } from "./dataset.js";
+import type { Dataset } from "/dataset.js";
 
 export const VOL_WINDOW = 48;
 export const MIN_RETURNS = 200;

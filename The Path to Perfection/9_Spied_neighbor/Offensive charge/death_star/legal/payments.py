@@ -1,4 +1,4 @@
-"""Распределение платежей 50/50: Автор + Нейросеть."""
+"""Распределение платежей 50/50: Автор + Нейросеть"""
 
 from dataclasses import dataclass
 from decimal import Decimal
@@ -16,7 +16,7 @@ class Payment:
 
 @dataclass
 class PaymentSplitter:
-    """Делит платёж пополам между Автором и Нейросетью."""
+    """Делит платёж пополам между Автором и Нейросетью"""
 
     author_account: str = "AUTHOR"
     ai_account: str = "NEURAL_NET"
@@ -30,7 +30,7 @@ class PaymentSplitter:
         )
 
     def settle(self, p: Payment) -> dict:
-        """Проводка (в реальности — интеграция с платёжной системой)."""
+        """Проводка (в реальности — интеграция с платёжной системой)"""
         return {
             "payer": p.payer,
             "currency": p.currency,

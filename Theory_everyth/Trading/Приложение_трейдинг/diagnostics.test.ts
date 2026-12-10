@@ -7,12 +7,12 @@
  *
  * Второе — предупреждение о NODE_USE_ENV_PROXY: без этого флага встроенный
  * fetch в Node 24 прокси не видит, и человек должен узнать об этом до
- * попытки обновления, а не по непонятному «сеть недоступна».
+ * попытки обновления, а не по непонятному «сеть недоступна»
  */
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { baseSource, diagnoseSource, networkEnvironment, proxyHost } from "../src/diagnostics.js";
+import { baseSource, diagnoseSource, networkEnvironment, proxyHost } from "/src/diagnostics.js";
 
 function env(over: Record<string, string | undefined> = {}): NodeJS.ProcessEnv {
   return { ...over } as NodeJS.ProcessEnv;

@@ -1,4 +1,4 @@
-"""Демонстрация трансформации: mashka → army."""
+"""Демонстрация трансформации: mashka → army"""
 
 from army import ArmyAgent, ArmyContext, cycle
 from army.bridge import Environment, route

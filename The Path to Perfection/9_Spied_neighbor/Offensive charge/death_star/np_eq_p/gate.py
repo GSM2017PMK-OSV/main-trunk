@@ -1,4 +1,4 @@
-"""Ворота P-строгости: пропускают только полиномиальные решения."""
+"""Ворота P-строгости: пропускают только полиномиальные решения"""
 
 from dataclasses import dataclass, field
 from enum import Enum
@@ -41,7 +41,7 @@ class StrictnessGate:
 
         errs = estimate.certificate.validate()
         if errs:
-            return GateResult(False, "; ".join(errs), estimate, errs)
+            return GateResult(False, "; "join(errs), estimate, errs)
 
         poly = estimate.is_polynomial(self.cfg.max_degree)
         if not poly:

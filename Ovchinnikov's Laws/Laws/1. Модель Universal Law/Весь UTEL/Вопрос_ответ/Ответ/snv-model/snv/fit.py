@@ -1,4 +1,4 @@
-"""Обучение: логистическая потеря + регуляризация, CV, бутстрэп."""
+"""Обучение: логистическая потеря + регуляризация, CV, бутстрэп"""
 
 import numpy as np
 from scipy.optimize import minimize
@@ -90,7 +90,7 @@ def bootstrap_std(df, rho0=50.0, B=30, seed=1):
 
 
 def fit_with_history(df, **kw):
-    """Возвращает результат и историю (theta, loss) по итерациям."""
+    """Возвращает результат и историю (theta, loss) по итерациям"""
     d = prepare(df)
     y = d["E"].values
     n = len(d)

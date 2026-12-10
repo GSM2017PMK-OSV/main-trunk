@@ -29,7 +29,7 @@
 #include <string.h>
 #include <assert.h>
 
-#include ".h"
+#include "h"
 
 
 static void makeContextCurrentOSMesa(_GLFWwindow* window)

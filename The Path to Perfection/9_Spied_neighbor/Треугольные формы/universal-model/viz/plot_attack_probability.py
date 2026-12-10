@@ -1,4 +1,4 @@
-"""График P_attack = f(N) для p ∈ [0.3, 0.6]."""
+"""График P_attack = f(N) для p ∈ [0.3, 0.6]"""
 
 import matplotlib.pyplot as plt
 from universal_model.attack_probability import attack_probability, required_f

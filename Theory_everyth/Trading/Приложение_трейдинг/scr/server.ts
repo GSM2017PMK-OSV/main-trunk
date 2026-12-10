@@ -1,7 +1,7 @@
 import { serve } from "@hono/node-server";
 import { APP_CSP, appBasePath } from "@iskra/apps";
 import { Hono } from "hono";
-import { createRoutes } from "./routes.js";
+import { createRoutes } from "/routes.js";
 
 // Проба публикации и зрители обращаются к корню с завершающим слэшем.
 const app = new Hono({ strict: false });

@@ -1,4 +1,4 @@
-"""FastAPI правового контура."""
+"""FastAPI правового контура"""
 
 import base64
 from decimal import Decimal

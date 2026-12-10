@@ -1,4 +1,4 @@
-"""Pydantic-схемы правового API."""
+"""Pydantic-схемы правового API"""
 
 from pydantic import BaseModel, Field
 

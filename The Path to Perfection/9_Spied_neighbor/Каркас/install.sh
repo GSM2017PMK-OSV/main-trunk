@@ -45,16 +45,16 @@ main() {
       fetch() { wget -q -T 60 -O "$2" "$1"; }
     fi
   else
-    die "neither curl nor wget is installed, so nothing can be downloaded. Install one (for example: sudo apt install curl) and run this again."
+    die "neither curl nor wget is installed, so nothing can be downloaded. Install one (for example: sudo apt install curl) and run this again"
   fi
   if command -v sha256sum >/dev/null 2>&1; then
     sha() { sha256sum "$1" | cut -d' ' -f1; }
   elif command -v shasum >/dev/null 2>&1; then
     sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
   else
-    die "no sha256sum or shasum was found, so the download cannot be checked. Install coreutils and run this again."
+    die "no sha256sum or shasum was found, so the download cannot be checked. Install coreutils and run this again"
   fi
-  command -v tar >/dev/null 2>&1 || die "tar is not installed; install it and run this again."
+  command -v tar >/dev/null 2>&1 || die "tar is not installed; install it and run this again"
 
   # ---- 1. this computer
   os=$(uname -s); arch=$(uname -m)
@@ -62,8 +62,8 @@ main() {
     Linux-x86_64|Linux-amd64) platform=linux-x86_64 ;;
     Darwin-arm64|Darwin-aarch64) platform=macos-arm64 ;;
     Linux-aarch64|Linux-arm64) platform=linux-aarch64 ;;      # the NVIDIA DGX Spark (GB10); the note below says so for any other ARM computer
-    Darwin-x86_64) die "this Mac has an Intel processor. Strata for Mac needs Apple silicon (M1 or newer), so it could not run a model here." ;;
-    *) die "this computer ($os $arch) has no Strata Terminal. Supported: Linux x86_64 with an NVIDIA or AMD card, Linux ARM64 on an NVIDIA DGX Spark, macOS on Apple silicon (Windows: use install.ps1)." ;;
+    Darwin-x86_64) die "this Mac has an Intel processor. Strata for Mac needs Apple silicon (M1 or newer), so it could not run a model here" ;;
+    *) die "this computer ($os $arch) has no Strata Terminal. Supported: Linux x86_64 with an NVIDIA or AMD card, Linux ARM64 on an NVIDIA DGX Spark, macOS on Apple silicon (Windows: use install.ps1)" ;;
   esac
   # The cards, for the person to read (nothing here decides which engine is used). Every card is named, with its count when several are the
   # same ("2 x NVIDIA RTX A4000"); a name carries its maker once ("NVIDIA RTX A4000", not "NVIDIA NVIDIA RTX A4000").
@@ -124,7 +124,7 @@ main() {
   if [ "$platform" = linux-aarch64 ]; then      # recommend, never force: the Terminal installs on any ARM Linux, its engine is for one machine
     case "$gpu" in
       *GB10*) ;;
-      *) say "  Note: Strata's engine for ARM Linux is built and tested on the NVIDIA DGX Spark (GB10) only. This computer reports ${gpu:-no NVIDIA graphics}: the Terminal installs, but 'strata launch' may find no engine for it." ;;
+      *) say "  Note: Strata's engine for ARM Linux is built and tested on the NVIDIA DGX Spark (GB10) only. This computer reports ${gpu:-no NVIDIA graphics}: the Terminal installs, but 'strata launch' may find no engine for it" ;;
     esac
   fi
   say "  Release folder: $FEED"
@@ -134,30 +134,30 @@ main() {
   trap 'rm -rf "$work"' EXIT INT TERM
   host=$(printf '%s' "$FEED" | sed -n 's#^[A-Za-z][A-Za-z0-9+.-]*://\([^/:]*\).*#\1#p')
   host=${host:-$FEED}
-  fetch "$FEED/install-manifest.txt" "$work/manifest.txt" || die "$host did not answer (or this computer is offline), so the installer could not start. Check that this computer can open https://$host, then run the same line again. Nothing was installed."
+  fetch "$FEED/install-manifest.txt" "$work/manifest.txt" || die "$host did not answer (or this computer is offline), so the installer could not start. Check that this computer can open https://$host, then run the same line again. Nothing was installed"
   line=$(awk -v p="$platform" '{ sub(/\r$/, "") } $1 == p { print; exit }' "$work/manifest.txt")   # a manifest saved with CRLF line ends reads the same
-  [ -n "$line" ] || die "this release has no Terminal for $platform."
+  [ -n "$line" ] || die "this release has no Terminal for $platform"
   set -- $line
   version=$2; rel=$3; want=$4
   say "  Terminal $version ($(( ${5:-0} / 1048576 )) MB)"
   say "Downloading…"
-  fetch "$FEED/$rel" "$work/terminal.tar.gz" || die "the download stopped: $host did not answer, or no data came for 60 seconds. Run the same line again; nothing was installed."
+  fetch "$FEED/$rel" "$work/terminal.tar.gz" || die "the download stopped: $host did not answer, or no data came for 60 seconds. Run the same line again; nothing was installed"
   got=$(sha "$work/terminal.tar.gz")
-  [ "$got" = "$want" ] || die "the download does not match the release's checksum (got $got, wanted $want). It was not installed; try again, and if it repeats the release folder is damaged."
-  say "  Checksum ok."
+  [ "$got" = "$want" ] || die "the download does not match the release's checksum (got $got, wanted $want). It was not installed; try again, and if it repeats the release folder is damaged"
+  say "  Checksum ok"
 
   # ---- 3. unpack
   dest="$DATA_DIR/terminal/$version"
   mkdir -p "$DATA_DIR/terminal" "$BIN_DIR"
   rm -rf "$dest.incoming"; mkdir -p "$dest.incoming"
-  tar -xzf "$work/terminal.tar.gz" -C "$dest.incoming" || die "the archive could not be unpacked (is the disk full?). Nothing was installed."
+  tar -xzf "$work/terminal.tar.gz" -C "$dest.incoming" || die "the archive could not be unpacked (is the disk full?). Nothing was installed"
   if [ ! -f "$dest.incoming/bin/strata" ]; then                  # an archive with one top folder (a terminal archive instead of the feed's control package)
     inner=$(ls -d "$dest.incoming"/*/ 2>/dev/null | head -1)
     if [ -n "$inner" ] && [ -f "${inner}bin/strata" ]; then
       mv "${inner%/}" "$dest.inner" && rm -rf "$dest.incoming" && mv "$dest.inner" "$dest.incoming"
     fi
   fi
-  [ -f "$dest.incoming/bin/strata" ] || { rm -rf "$dest.incoming"; die "the archive does not look like a Strata Terminal (no bin/strata). Nothing was installed."; }
+  [ -f "$dest.incoming/bin/strata" ] || { rm -rf "$dest.incoming"; die "the archive does not look like a Strata Terminal (no bin/strata). Nothing was installed"; }
   chmod +x "$dest.incoming/bin/strata" 2>/dev/null || true
 
   # ---- 4. the signed feed, checked with the Terminal just unpacked
@@ -169,9 +169,9 @@ main() {
   if ! "$dest.incoming/bin/strata" update --check --no-engine --feed "$FEED" >"$work/check.txt" 2>&1; then
     sed -e 's/^/    /' "$work/check.txt" >&2
     rm -rf "$dest.incoming"
-    die "the release folder's signed feed could not be verified, so nothing was installed. The reason is printed above; if it names a newer feed already accepted here, use the newest release folder, or follow the step it gives. If you trust this source and see no such reason, ask its owner to publish a signed feed."
+    die "the release folder's signed feed could not be verified, so nothing was installed. The reason is printed above; if it names a newer feed already accepted here, use the newest release folder, or follow the step it gives. If you trust this source and see no such reason, ask its owner to publish a signed feed"
   fi
-  say "  Signature ok."
+  say "  Signature ok"
 
   # ---- 5. in place
   rm -rf "$dest"

@@ -1,4 +1,4 @@
-"""Аудит P-решений: append-only, hash-chain."""
+"""Аудит P-решений: append-only, hash-chain"""
 
 import hashlib
 import json

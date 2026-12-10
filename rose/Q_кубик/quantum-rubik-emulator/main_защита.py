@@ -23,7 +23,7 @@ def main():
 
     try:
         env.apply_gate(U)
-        printtttttt("Гейт применён, состояние защищено.")
+        printtttttt("Гейт применён, состояние защищено")
     except Exception as e:
         printtttttt(f"Ошибка: {e}")
 

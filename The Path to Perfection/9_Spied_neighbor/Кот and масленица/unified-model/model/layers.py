@@ -2,7 +2,7 @@ import numpy as np
 
 
 class Layer1:
-    """Молекулярная диссоциация (Овчинников)."""
+    """Молекулярная диссоциация (Овчинников)"""
 
     def __init__(self, lambda_star: float, eps: float):
         self.lambda_star = lambda_star
@@ -28,7 +28,7 @@ class Layer1:
 
 
 class Layer2:
-    """9D-USTE: топологическое расщепление."""
+    """9D-USTE: топологическое расщепление"""
 
     def __init__(self, kappa_critical: float, delta_critical: float):
         self.kappa_critical = kappa_critical
@@ -42,7 +42,7 @@ class Layer2:
 
 
 class Layer3:
-    """Kintsugi: термодинамика разрыва."""
+    """Kintsugi: термодинамика разрыва"""
 
     def __init__(self, w: float):
         self.w = w
@@ -52,7 +52,7 @@ class Layer3:
 
 
 class Layer4:
-    """Orch OR: квантовая когерентность."""
+    """Orch OR: квантовая когерентность"""
 
     def __init__(self, lambda_star: float, w: float):
         self.lambda_star = lambda_star
@@ -63,7 +63,7 @@ class Layer4:
 
 
 class Layer5:
-    """Диссоциация сознания: predictive coding."""
+    """Диссоциация сознания: predictive coding"""
 
     def __init__(self, Pi_ratio_star: float, w: float):
         self.Pi_ratio_star = Pi_ratio_star

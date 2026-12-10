@@ -1,8 +1,8 @@
-"""Проверка уместности абсурда в штатском контексте."""
+"""Проверка уместности абсурда в штатском контексте"""
 
 from .ontology import CivilContext
 
 
 def is_appropriate(context: CivilContext) -> bool:
-    """Абсурд уместен только в штатских контекстах."""
+    """Абсурд уместен только в штатских контекстах"""
     return context.allows_absurd

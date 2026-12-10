@@ -15,9 +15,9 @@ const dir = mkdtempSync(join(tmpdir(), "iskra-routes-"));
 process.env.DATA_DIR = dir;
 process.env.APP_BASE_PATH = "/analiz-ekstremalnykh-dvizhenij-btc";
 
-const { createRoutes } = await import("../src/routes.js");
-const store = await import("../src/storage.js");
-const data = await import("../src/data.js");
+const { createRoutes } = await import("/src/routes.js");
+const store = await import("/src/storage.js");
+const data = await import("/src/data.js");
 
 // Статика отдаётся из ./static относительно рабочего каталога — так же, как
 // в собранном runtime. Каталог проекта приходит от сборщика тестов:
@@ -53,7 +53,7 @@ test("tf=1h меняет интервал графика", async () => {
   const html = await response.text();
   assert.match(html, /tf=1h&depth=/);
   assert.match(html, /aria-label="Таймфрейм"/);
-  // Подпись KPI интервала — «1 час».
+  // Подпись KPI интервала — «1 час»
   assert.match(html, /1 час/);
 });
 
@@ -111,7 +111,7 @@ test("скрипт содержит подсказку графика, а не �
  * Свежий ряд для проверок рекомендации.
  *
  * Встроенная история — снимок прошлого месяца, и рекомендация по ней честно
- * отвечает «ждать». Чтобы проверить сами вердикты, подкладываем ряд, у
+ * отвечает «ждать» Чтобы проверить сами вердикты, подкладываем ряд, у
  * которого последний бар только что закрылся.
  */
 function seedFresh(count = 1500): void {

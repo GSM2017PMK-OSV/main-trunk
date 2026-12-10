@@ -24,7 +24,7 @@
 //
 //========================================================================
 
-#include ".h"
+#include "h"
 #include <sys/param.h> // For MAXPATHLEN
 
 // Needed for _NSGetProgname

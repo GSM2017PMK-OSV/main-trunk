@@ -24,7 +24,7 @@ class Metastrategy:
     doctrine: str = "adaptive"  # adaptive / blitz / siege
 
     def select_doctrine(self, threat_level: str, resources: dict) -> str:
-        """Выбор доктрины по уровню угрозы и ресурсам."""
+        """Выбор доктрины по уровню угрозы и ресурсам"""
         if threat_level == "war" and resources.get("budget", 1e6) > 1e5:
             self.doctrine = "siege"  # осада (Шор + QFT)
         elif threat_level in ("calm", "tense"):
@@ -34,7 +34,7 @@ class Metastrategy:
         return self.doctrine
 
     def allowed_strategies(self) -> list[str]:
-        """Какие стратегии разрешены доктриной."""
+        """Какие стратегии разрешены доктриной"""
         if self.doctrine == "blitz":
             return ["DJ (блицкриг)"]
         if self.doctrine == "siege":
@@ -42,7 +42,7 @@ class Metastrategy:
         return ["DJ (блицкриг)", "Shor (осада+QFT)", "смешанная"]
 
     def frame(self, threat_level: str) -> dict:
-        """Концептуальные рамки для планирования."""
+        """Концептуальные рамки для планирования"""
         return {
             "doctrine": self.doctrine,
             "allowed": self.allowed_strategies(),

@@ -1,4 +1,4 @@
-"""Главный цикл самообучения: работает без новых данных."""
+"""Главный цикл самообучения: работает без новых данных"""
 
 import torch
 
@@ -27,7 +27,7 @@ class SelfLearnLoop:
         self.history: list[dict] = []
 
     def _anchor(self):
-        """Фиксируем эталон для защиты от забывания."""
+        """Фиксируем эталон для защиты от забывания"""
         xs, ys = [], []
         for _ in range(64):
             cfg = ModelConfig(n=self.curriculum.n)
@@ -39,7 +39,7 @@ class SelfLearnLoop:
         self.guard = ForgetGuard(self.net, x, y)
 
     def _collect(self, k: int):
-        """Самогенерация + разметка учителем (игра)."""
+        """Самогенерация + разметка учителем (игра)"""
         cfgs = self.selfplay.generate(k, focus_hard=True)
         xs, ys, rs = [], [], []
         for cfg in cfgs:

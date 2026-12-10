@@ -187,7 +187,7 @@ class (QuantumState):
         self.state = np.zeros(2)
 
     def calculate_state(self, *args, **kwargs):
-        raise NotImplementedError(".calculate_state: тело утрачено, нужно восстановление")
+        raise NotImplementedError("calculate_state: тело утрачено, нужно восстановление")
 
 
 def calculate_entanglement(self, state):

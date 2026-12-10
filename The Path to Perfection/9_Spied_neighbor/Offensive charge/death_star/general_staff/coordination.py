@@ -10,7 +10,7 @@ from .planning import PlanningCell
 
 
 class Coordinator:
-    """Связующее звено между метастратегией, стратегией и тактикой."""
+    """Связующее звено между метастратегией, стратегией и тактикой"""
 
     def __init__(self, cfg: ModelConfig):
         self.cfg = cfg
@@ -18,7 +18,7 @@ class Coordinator:
         self.plan = PlanningCell(cfg)
 
     def coordinate(self, threat_level: str, resources: dict) -> dict:
-        """Согласовать уровни."""
+        """Согласовать уровни"""
         doctrine = self.meta.select_doctrine(threat_level, resources)
         frame = self.meta.frame(threat_level)
         T = self.plan.suggest_T(threat_level)

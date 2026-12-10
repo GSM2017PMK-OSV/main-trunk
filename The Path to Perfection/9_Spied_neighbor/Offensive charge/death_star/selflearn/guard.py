@@ -1,4 +1,4 @@
-"""Защита от забывания: якорь на эталонные примеры."""
+"""Защита от забывания: якорь на эталонные примеры"""
 
 import copy
 
@@ -8,7 +8,7 @@ from ..ml.neural import StrategyNet
 
 
 class ForgetGuard:
-    """Elastic anchor: не даём весам уйти от эталона."""
+    """Elastic anchor: не даём весам уйти от эталона"""
 
     def __init__(
         self, net: StrategyNet, anchor_batch: torch.Tensor, anchor_labels: torch.Tensor, strength: float = 0.1

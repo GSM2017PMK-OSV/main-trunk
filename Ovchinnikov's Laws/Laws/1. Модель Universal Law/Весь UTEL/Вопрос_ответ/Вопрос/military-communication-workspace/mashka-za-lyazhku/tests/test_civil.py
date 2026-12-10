@@ -26,6 +26,6 @@ def test_horizontal_request_utterance():
 
 
 def test_army_context_not_defined_here():
-    """Армейский контекст — за пределами этого репозитория."""
+    """Армейский контекст — за пределами этого репозитория"""
     with pytest.raises(ValueError):
         CivilContext(kind="армейский")

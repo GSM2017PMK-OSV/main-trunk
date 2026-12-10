@@ -1,4 +1,4 @@
-"""Лицензионные ключи: кто, что, сколько и до каких пор может использовать."""
+"""Лицензионные ключи: кто, что, сколько и до каких пор может использовать"""
 
 import hashlib
 import hmac
@@ -24,7 +24,7 @@ class License:
 
 
 class LicenseManager:
-    """Выдача и проверка лицензий (HMAC-подпись)."""
+    """Выдача и проверка лицензий (HMAC-подпись)"""
 
     def __init__(self, secret: str, registry_path: str = "legal_licenses.json"):
         self.secret = secret.encode()
@@ -38,7 +38,7 @@ class LicenseManager:
 
     def issue(self, licensee: str, work_id: str, scope: Scope, days: int = 365) -> License:
         now = time.time()
-        lid = hashlib.sha256(f"{licensee}{work_id}{now}".encode()).hexdigest()[:16]
+        lid = hashlib.sha256(f"{licensee}{work_id}{now}"encode()).hexdigest()[:16]
         payload = f"{lid}|{licensee}|{work_id}|{scope}|{now}|{now+days*86400}"
         lic = License(
             license_id=lid,

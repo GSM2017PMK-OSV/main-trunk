@@ -1,10 +1,10 @@
-"""Болевая точка и функция поражения."""
+"""Болевая точка и функция поражения"""
 
 from math import gcd
 
 
 def phi(r: int, a: int, N: int, peak_prob: float) -> float:
-    """Φ(r) = Pr[пик] * 1[gcd(a^{r/2}±1,N) ∈ {p,q}]."""
+    """Φ(r) = Pr[пик] * 1[gcd(a^{r/2}±1,N) ∈ {p,q}]"""
     if r <= 0 or r % 2 != 0:
         return 0.0
     g1 = gcd(a ** (r // 2) - 1, N)
@@ -14,7 +14,7 @@ def phi(r: int, a: int, N: int, peak_prob: float) -> float:
 
 
 def find_target(a: int, N: int, r_max: int, peak_prob_fn) -> tuple[int, float]:
-    """r̂ = argmax Φ(r)."""
+    """r̂ = argmax Φ(r)"""
     best_r, best_v = 0, -1.0
     for r in range(2, r_max + 1):
         v = phi(r, a, N, peak_prob_fn(r))

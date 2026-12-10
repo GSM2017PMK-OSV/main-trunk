@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 
 class AetherState(str, Enum):
-    """Состояния эфира в процессе перехода."""
+    """Состояния эфира в процессе перехода"""
 
     DORMANT = "дремлющий"  # эфир не активен
     AROUSED = "возбуждённый"  # переход начат
@@ -24,7 +24,7 @@ class AetherState(str, Enum):
 
 
 class Aether(BaseModel):
-    """Элемент «Эфир»: среда перехода с памятью и влечением."""
+    """Элемент «Эфир»: среда перехода с памятью и влечением"""
 
     symbol: str = "Ae"
     atomic_number: int = 0  # в первых изданиях эфир шёл «нулевым»
@@ -39,5 +39,5 @@ class Aether(BaseModel):
 
     @property
     def wants_more(self) -> bool:
-        """Нимфомания перехода: насыщение порождает новое желание."""
+        """Нимфомания перехода: насыщение порождает новое желание"""
         return self.craving >= 0.5

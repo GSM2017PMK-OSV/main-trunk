@@ -50,8 +50,8 @@ export type ParseDatasetResult =
 function toNumber(raw: string): number {
   const text = raw.trim().replace(/\s+/g, "").replace(/\u00a0/g, "");
   if (text === "") return Number.NaN;
-  // Ячейка вида "43 341,04" после удаления пробелов станет "43341,04".
-  return Number(text.includes(",") && !text.includes(".") ? text.replace(",", ".") : text);
+  // Ячейка вида "43 341,04" после удаления пробелов станет "43341,04"
+  return Number(text.includes(",") && !text.includes("") ? text.replace(",", "") : text);
 }
 
 function detectSeparator(firstLine: string): string {
@@ -120,7 +120,7 @@ export function parseDataset(
     .split("\n")
     .map((line) => line.trim())
     .filter((line) => line !== "" && !line.startsWith("#"));
-  if (lines.length < 2) return { ok: false, error: "В файле нет строк с данными." };
+  if (lines.length < 2) return { ok: false, error: "В файле нет строк с данными" };
 
   const first = lines[0] ?? "";
   const separator = detectSeparator(first);

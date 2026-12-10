@@ -1,4 +1,4 @@
-"""Рекомендатель оптимальной стратегии."""
+"""Рекомендатель оптимальной стратегии"""
 
 from ..config import DEFAULT_CONFIG, ModelConfig
 from ..core.game import GameModel

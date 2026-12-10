@@ -19,7 +19,7 @@ from ..selflearn.loop import SelfLearnLoop
 
 @dataclass
 class GSState:
-    """Текущее состояние ГШ."""
+    """Текущее состояние ГШ"""
 
     cfg: ModelConfig
     strategy: str = "DJ"  # выбранная стратегия
@@ -47,7 +47,7 @@ class GeneralStaff:
         self.security = SecurityLoop(cfg)
 
     def assess(self, context: dict | None = None) -> dict:
-        """Оценка обстановки (G2: разведка + анализ)."""
+        """Оценка обстановки (G2: разведка + анализ)"""
         ctx = context or {}
         p_theta = ctx.get("p_theta", self.cfg.p_theta)
         q = ctx.get("q", self.cfg.q)
@@ -69,7 +69,7 @@ class GeneralStaff:
         return {"threat": threat, "p_theta": p_theta, "q": q, "g": g}
 
     def decide(self, context: dict | None = None) -> dict:
-        """Стратегическое решение (G3/G5: операции + планы)."""
+        """Стратегическое решение (G3/G5: операции + планы)"""
         assessment = self.assess(context)
         decision = self.game.decide()
 
@@ -88,13 +88,13 @@ class GeneralStaff:
         return order
 
     def run_selflearn(self, epochs: int = 10) -> dict:
-        """Мобилизация модели (self-learn как обучение войск)."""
+        """Мобилизация модели (self-learn как обучение войск)"""
         loop = SelfLearnLoop(self.cfg, epochs=epochs, batch=8)
         loop.run()
         return loop.summary()
 
     def evolve_config(self, steps: int = 5) -> dict:
-        """Эволюция конфигурации (модернизация вооружений)."""
+        """Эволюция конфигурации (модернизация вооружений)"""
         evo = Evolver(self.cfg)
         for _ in range(steps):
             evo.step()

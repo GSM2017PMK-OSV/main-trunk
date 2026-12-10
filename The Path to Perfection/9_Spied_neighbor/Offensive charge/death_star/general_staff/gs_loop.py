@@ -1,4 +1,4 @@
-"""Главный цикл ГШ: оценка → метастратегия → координация → приказ."""
+"""Главный цикл ГШ: оценка → метастратегия → координация → приказ"""
 
 from ..config import DEFAULT_CONFIG, ModelConfig
 from .assessment import ThreatAssessment
@@ -7,7 +7,7 @@ from .gs_core import GeneralStaff
 
 
 class GSloop:
-    """Цикл стратегического планирования (аналог OODA + метастратегия)."""
+    """Цикл стратегического планирования (аналог OODA + метастратегия)"""
 
     def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG):
         self.cfg = cfg

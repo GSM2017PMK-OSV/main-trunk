@@ -1,4 +1,4 @@
-"""Право молчания: API может не отвечать на самообвиняющие запросы."""
+"""Право молчания: API может не отвечать на самообвиняющие запросы"""
 
 from dataclasses import dataclass, field
 
@@ -10,7 +10,7 @@ class RightToSilence:
     nemo: NemoTenetur = field(default_factory=NemoTenetur)
 
     def handle(self, request_id: str, requester: str, question: str) -> dict:
-        """Если вопрос ведёт к самообвинению — отказ."""
+        """Если вопрос ведёт к самообвинению — отказ"""
         if self._is_self_incriminating(question):
             rec = self.nemo.refuse(request_id, requester, Subject.AUTHOR, RefusalReason.SELF_INCRIMINATION)
             self.nemo.sign_author(request_id)

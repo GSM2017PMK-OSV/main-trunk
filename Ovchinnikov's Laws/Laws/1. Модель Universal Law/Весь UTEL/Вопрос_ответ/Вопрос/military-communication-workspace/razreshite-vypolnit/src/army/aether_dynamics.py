@@ -1,4 +1,4 @@
-"""Динамика эфира: «хочу ещё и ещё».
+"""Динамика эфира: «хочу ещё и ещё»
 
 Модель вдохновлена:
   - уравнением Орнштейна–Уленбека (релаксация с шумом),
@@ -18,7 +18,7 @@ from .aether_ontology import Aether, AetherState
 
 @dataclass
 class AetherParams:
-    """Параметры динамики эфира."""
+    """Параметры динамики эфира"""
 
     arousal_rate: float = 1.5  # скорость возбуждения при переходе
     decay_rate: float = 0.3  # затухание после пика
@@ -29,7 +29,7 @@ class AetherParams:
 
 
 def arouse(aether: Aether, p: AetherParams, dt: float = 0.1) -> Aether:
-    """Возбуждение эфира при начале перехода."""
+    """Возбуждение эфира при начале перехода"""
     excitation = min(1.0, aether.excitation + p.arousal_rate * dt)
     state = AetherState.PEAK if excitation >= p.peak_threshold else AetherState.AROUSED
     return aether.model_copy(
@@ -41,7 +41,7 @@ def arouse(aether: Aether, p: AetherParams, dt: float = 0.1) -> Aether:
 
 
 def complete_cycle(aether: Aether, p: AetherParams) -> Aether:
-    """Завершение акта трансформации: пик → насыщение → новое желание."""
+    """Завершение акта трансформации: пик → насыщение → новое желание"""
     # после пика — насыщение
     excitation = max(0.0, aether.excitation - p.decay_rate)
     cycles = aether.cycles_completed + 1
@@ -67,7 +67,7 @@ def complete_cycle(aether: Aether, p: AetherParams) -> Aether:
 
 
 def decay(aether: Aether, p: AetherParams, dt: float = 0.1) -> Aether:
-    """Естественное затухание желания со временем."""
+    """Естественное затухание желания со временем"""
     craving = max(0.0, aether.craving - p.craving_decay * dt)
     state = AetherState.DORMANT if craving < 0.1 and aether.excitation < 0.1 else aether.state
     return aether.model_copy(update={"craving": craving, "state": state})
@@ -99,7 +99,7 @@ def simulate_nymphomania(
 
 
 def craving_curve(n: int = 20, p: AetherParams | None = None) -> np.ndarray:
-    """Кривая желания: асимптотически растёт к 1 (нимфомания)."""
+    """Кривая желания: асимптотически растёт к 1 (нимфомания)"""
     p = p or AetherParams()
     c = 0.0
     out = []

@@ -11,16 +11,16 @@
  *   порог Down = p + c        выше него выгодно падение (цена Up дорога)
  *
  * Между порогами лежит полоса шириной ровно 2c: в ней издержки съедают
- * преимущество модели на обеих сторонах, и честный ответ — «ждать».
+ * преимущество модели на обеих сторонах, и честный ответ — «ждать»
  *
  * Что здесь не считается. Это не прогноз движения цены и не совет покупать
  * актив: «покупать Up» означает лишь «рынок оценивает рост дешевле, чем
- * модель». Модель не знает новостей, ликвидности и комиссий конкретной
+ * модель» Модель не знает новостей, ликвидности и комиссий конкретной
  * площадки; при устаревшем ряду рекомендация не выдаётся вовсе.
  */
 
-import { probabilitiesFor, type Model } from "./model.js";
-import type { TradeInput } from "./trade.js";
+import { probabilitiesFor, type Model } from "/model.js";
+import type { TradeInput } from "/trade.js";
 
 /** Минимальный перевес, при котором сигнал считается торговым, в долях цены. */
 export const MIN_EDGE = 0.005;
@@ -304,7 +304,7 @@ export function advise(model: Model, input: TradeInput, context: AdviceContext):
   const fresh = freshness(context.lastAt, barMinutes, context.now);
   const cautions: string[] = [];
   if (fresh.bars === null) {
-    cautions.push("У ряда нет календарного времени: приложение не может подтвердить, что модель построена по свежему рынку.");
+    cautions.push("У ряда нет календарного времени: приложение не может подтвердить, что модель построена по свежему рынку");
   }
   if (confidence.level === "low") cautions.push(confidence.text);
   if (regime && regime.bars < 400) {
@@ -327,7 +327,7 @@ export function advise(model: Model, input: TradeInput, context: AdviceContext):
       side: null,
       headline: "Ждать",
       reason: `${fresh.text}. Модель построена по прошлому рынку, и любой вход по ней был бы ставкой...
-      trigger: "Обновите ряд с биржи — тогда пороги пересчитаются по свежим барам.",
+      trigger: "Обновите ряд с биржи — тогда пороги пересчитаются по свежим барам",
       modelProbability: pUp,
       marketPrice: input.priceUp,
       fairPrice: pUp,

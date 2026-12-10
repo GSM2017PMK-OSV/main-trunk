@@ -16,10 +16,10 @@ import {
   advise,
   freshness,
   type Advice,
-} from "../src/advice.js";
-import { buildModel, probabilitiesFor, type Model } from "../src/model.js";
-import type { Dataset } from "../src/dataset.js";
-import type { TradeInput } from "../src/trade.js";
+} from "/src/advice.js";
+import { buildModel, probabilitiesFor, type Model } from "/src/model.js";
+import type { Dataset } from "/src/dataset.js";
+import type { TradeInput } from "/src/trade.js";
 
 const MIN = 60_000;
 const BASE = 1_699_999_200_000;
@@ -257,7 +257,7 @@ test("доля банка ограничена потолком, даже при
   const advice = run({ priceUp: 0.02, costPoints: 0.5 });
   const size = advice.exits.find((rule) => rule.id === "size");
   assert.ok(size);
-  const share = Number(/(\d+(?:,\d+)?)%/.exec(size.detail)?.[1]?.replace(",", ".") ?? "NaN");
+  const share = Number(/(\d+(?:,\d+)?)%/.exec(size.detail)?.[1]?.replace(",", "") ?? "NaN");
   assert.ok(Number.isFinite(share));
   assert.ok(share <= MAX_STAKE_SHARE * 100 + 1e-9, `доля ${share}% выше потолка ${MAX_STAKE_SHARE * 100}%`);
 });
@@ -297,7 +297,7 @@ test("порог устаревания один на приложение: гр
 });
 
 test("рекомендация и карточка называют одинаковый срок отставания", async () => {
-  const { freshness } = await import("../src/advice.js");
+  const { freshness } = await import("/src/advice.js");
   const nineBars = freshness(lastAt, 15, lastAt + 9 * 15 * MIN);
   assert.equal(nineBars.stale, true);
   const eightBars = freshness(lastAt, 15, lastAt + 8 * 15 * MIN);

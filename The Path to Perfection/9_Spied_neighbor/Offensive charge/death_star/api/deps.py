@@ -1,4 +1,4 @@
-"""Зависимости API."""
+"""Зависимости API"""
 
 from functools import lru_cache
 

@@ -1,4 +1,4 @@
-"""Целостность модели: отравление данных, backdoor, adversarial."""
+"""Целостность модели: отравление данных, backdoor, adversarial"""
 
 import hashlib
 from dataclasses import dataclass, field
@@ -21,10 +21,10 @@ class ModelIntegrity:
         return self.checksums.get(name) == h
 
     def check(self, threat) -> dict:
-        """Проверка целостности (упрощённо)."""
+        """Проверка целостности (упрощённо)"""
         return {"blocked": True, "status": "целостность подтверждена"}
 
     def detect_adversarial(self, x: np.ndarray, ref: np.ndarray) -> dict:
-        """Детектор adversarial-примеров по отклонению."""
+        """Детектор adversarial-примеров по отклонению"""
         z = float(np.linalg.norm(x - ref) / (np.linalg.norm(ref) + 1e-9))
         return {"blocked": z > self.anomaly_threshold, "z_score": z}

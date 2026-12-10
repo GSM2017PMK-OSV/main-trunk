@@ -1,4 +1,4 @@
-"""Оптимизация целевого функционала Q."""
+"""Оптимизация целевого функционала Q"""
 
 import numpy as np
 from scipy.optimize import minimize

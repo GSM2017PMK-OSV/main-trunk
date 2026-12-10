@@ -1,4 +1,4 @@
-"""Реестр авторских прав: фиксация создания и владения."""
+"""Реестр авторских прав: фиксация создания и владения"""
 
 import hashlib
 import json
@@ -20,7 +20,7 @@ class CopyrightRecord:
 
 
 class CopyrightRegistry:
-    """Локальный реестр прав (доказательство авторства и даты)."""
+    """Локальный реестр прав (доказательство авторства и даты)"""
 
     def __init__(self, path: str = "legal_registry.json"):
         self.path = Path(path)
@@ -32,7 +32,7 @@ class CopyrightRegistry:
         self, title: str, author: str, data: bytes, version: str = "1.0.0", notes: str = ""
     ) -> CopyrightRecord:
         h = hashlib.sha256(data).hexdigest()
-        work_id = hashlib.sha256(f"{title}{author}{h}".encode()).hexdigest()[:16]
+        work_id = hashlib.sha256(f"{title}{author}{h}"encode()).hexdigest()[:16]
         rec = CopyrightRecord(
             work_id=work_id,
             title=title,

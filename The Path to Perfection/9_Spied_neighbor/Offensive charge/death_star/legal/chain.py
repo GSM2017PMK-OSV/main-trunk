@@ -1,4 +1,4 @@
-"""Локальная блокчейн-цепочка: Merkle-дерево + PoW."""
+"""Локальная блокчейн-цепочка: Merkle-дерево + PoW"""
 
 import hashlib
 import json
@@ -20,7 +20,7 @@ class Block:
 
 @dataclass
 class LocalChain:
-    """Локальная цепочка (для неотрицаемости внутри организации)."""
+    """Локальная цепочка (для неотрицаемости внутри организации)"""
 
     difficulty: int = 3
     path: str = "legal_chain.jsonl"

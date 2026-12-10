@@ -1,4 +1,4 @@
-"""Интерфейс для AI-агента: функции-инструменты с JSON-входом и выходом."""
+"""Интерфейс для AI-агента: функции-инструменты с JSON-входом и выходом"""
 
 import json
 
@@ -31,7 +31,7 @@ class SNVTool:
         }
 
     def record(self, rec: dict) -> None:
-        """Добавить результат проверки: char,S,K,U,F,M,n,t,E."""
+        """Добавить результат проверки: char,S,K,U,F,M,n,t,E"""
         self.log.append(rec)
 
     def refit(self, min_records: int = 200) -> dict:
@@ -57,7 +57,7 @@ class SNVTool:
 
     @staticmethod
     def schema() -> list[dict]:
-        """Описание инструмента для function calling."""
+        """Описание инструмента для function calling"""
         return [
             {
                 "name": "snv_assess",
