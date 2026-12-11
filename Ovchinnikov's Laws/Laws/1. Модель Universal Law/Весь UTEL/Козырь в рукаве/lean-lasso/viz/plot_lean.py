@@ -1,5 +1,7 @@
 """8 видов потерь Lean — столбчатая диаграмма."""
+
 import os
+
 import matplotlib.pyplot as plt
 from model.lean import LeanAnalyzer
 
@@ -8,9 +10,15 @@ def plot_lean(out_dir="output"):
     os.makedirs(out_dir, exist_ok=True)
     la = LeanAnalyzer(
         path_xy=[(0, 0), (1, 0.5), (2, -0.3), (3, 0.2), (4, 0)],
-        optimal_len=4.0, optimal_tension=5.0,
-        rope_len=12.0, rope_opt=10.0, n_defects=2,
-        quiet_used=3, quiet_total=10, hand_speed=1.2, transport=0.8,
+        optimal_len=4.0,
+        optimal_tension=5.0,
+        rope_len=12.0,
+        rope_opt=10.0,
+        n_defects=2,
+        quiet_used=3,
+        quiet_total=10,
+        hand_speed=1.2,
+        transport=0.8,
     )
     losses = la.losses()
 

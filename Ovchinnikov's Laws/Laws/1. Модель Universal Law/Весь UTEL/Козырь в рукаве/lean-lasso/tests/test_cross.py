@@ -4,9 +4,15 @@ from model.cross import InflatableCross
 
 def make_cross():
     return InflatableCross(
-        arm_length=0.15, arm_radius=0.03, mass=0.006,
-        pressure=1.05e5, thickness=1e-4, strength=2e7,
-        contact_length=0.05, theta=0.5, sigma=2.0,
+        arm_length=0.15,
+        arm_radius=0.03,
+        mass=0.006,
+        pressure=1.05e5,
+        thickness=1e-4,
+        strength=2e7,
+        contact_length=0.05,
+        theta=0.5,
+        sigma=2.0,
         rng=np.random.default_rng(0),
     )
 

@@ -1,6 +1,9 @@
 """Command line interface."""
+
 import argparse
+
 from .io import predict_csv
+
 
 def main():
     p = argparse.ArgumentParser(description="Tidal harmonic prediction from station constants")
@@ -14,5 +17,7 @@ def main():
         print("Validation metrics:")
         for k, v in metrics.items():
             print(f"  {k}: {v:.4f}")
+
+
 if __name__ == "__main__":
     main()

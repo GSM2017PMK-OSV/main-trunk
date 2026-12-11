@@ -1,5 +1,7 @@
 """Монте-Карло симуляция захвата."""
+
 import numpy as np
+
 from .balloon import Balloon
 from .lasso import Lasso
 
@@ -18,14 +20,19 @@ class Simulation:
 
         for _ in range(cfg.N_TRIALS):
             balloon = Balloon(
-                cfg.BALLOON_MASS, cfg.BALLOON_RADIUS,
-                cfg.BALLOON_PRESSURE, cfg.FILM_THICKNESS,
-                cfg.FILM_STRENGTH, cfg.CONTACT_LENGTH,
-                cfg.THETA, cfg.SIGMA, rng=self.rng,
+                cfg.BALLOON_MASS,
+                cfg.BALLOON_RADIUS,
+                cfg.BALLOON_PRESSURE,
+                cfg.FILM_THICKNESS,
+                cfg.FILM_STRENGTH,
+                cfg.CONTACT_LENGTH,
+                cfg.THETA,
+                cfg.SIGMA,
+                rng=self.rng,
             )
-            lasso = Lasso(cfg.LASSO_RADIUS, cfg.LASSO_MASS,
-                          cfg.HORSE_SPEED, cfg.THROW_SPEED,
-                          wind=(cfg.WIND_SPEED, 0, 0))
+            lasso = Lasso(
+                cfg.LASSO_RADIUS, cfg.LASSO_MASS, cfg.HORSE_SPEED, cfg.THROW_SPEED, wind=(cfg.WIND_SPEED, 0, 0)
+            )
 
             hit_time = None
             for step in range(n):

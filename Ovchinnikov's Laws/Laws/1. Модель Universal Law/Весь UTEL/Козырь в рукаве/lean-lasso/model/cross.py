@@ -1,6 +1,8 @@
 """Модель надувного креста: анизотропная инерция + концентраторы напряжения."""
+
 import numpy as np
-from .quaternion import Quaternion, random_quaternion
+
+from .quaternion import random_quaternion
 
 
 class InflatableCross:
@@ -9,11 +11,11 @@ class InflatableCross:
     Ось X — горизонтальный луч, ось Z — вертикальный луч.
     """
 
-    def __init__(self, arm_length, arm_radius, mass, pressure,
-                 thickness, strength, contact_length,
-                 theta, sigma, rng=None):
-        self.L_arm = arm_length          # длина луча (от центра)
-        self.r_arm = arm_radius          # радиус сечения луча
+    def __init__(
+        self, arm_length, arm_radius, mass, pressure, thickness, strength, contact_length, theta, sigma, rng=None
+    ):
+        self.L_arm = arm_length  # длина луча (от центра)
+        self.r_arm = arm_radius  # радиус сечения луча
         self.m = mass
         self.p = pressure
         self.t = thickness
@@ -27,7 +29,7 @@ class InflatableCross:
         # I_цил_ось = 0.5*m_arm*r², I_цил_попер = m_arm*(3r²+L²)/12
         m_arm = mass / 2
         I_along = 0.5 * m_arm * arm_radius**2
-        I_perp = m_arm * (3 * arm_radius**2 + (2 * arm_length)**2) / 12
+        I_perp = m_arm * (3 * arm_radius**2 + (2 * arm_length) ** 2) / 12
         self.I = np.array([I_perp, I_perp, I_along])  # по x, y, z
 
         self.q = random_quaternion(self.rng)
@@ -37,10 +39,15 @@ class InflatableCross:
 
         # Четыре конца лучей (точки захвата)
         L = arm_length
-        self.tips = np.array([
-            [ L, 0, 0], [-L, 0, 0],
-            [ 0, 0, L], [ 0, 0, -L],
-        ], dtype=float)
+        self.tips = np.array(
+            [
+                [L, 0, 0],
+                [-L, 0, 0],
+                [0, 0, L],
+                [0, 0, -L],
+            ],
+            dtype=float,
+        )
 
     def step(self, dt):
         # 1. Свободное вращение с анизотропной инерцией (уравнение Эйлера)

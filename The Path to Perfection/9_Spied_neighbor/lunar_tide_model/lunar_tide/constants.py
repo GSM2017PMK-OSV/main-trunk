@@ -1,5 +1,4 @@
 """Physical constants and standard tidal constituent speeds."""
-import numpy as np
 
 G = 6.67430e-11
 M_EARTH = 5.9722e24

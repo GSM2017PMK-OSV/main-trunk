@@ -1,18 +1,33 @@
 """Lean-анализ: 8 видов потерь + диаграмма спагетти."""
+
 import numpy as np
 
 
 class LeanAnalyzer:
     LOSS_NAMES = [
-        "Перемещения", "Ожидание", "Лишняя обработка",
-        "Дефекты", "Запасы", "Движения",
-        "Транспортировка", "Нереализованный потенциал",
+        "Перемещения",
+        "Ожидание",
+        "Лишняя обработка",
+        "Дефекты",
+        "Запасы",
+        "Движения",
+        "Транспортировка",
+        "Нереализованный потенциал",
     ]
 
-    def __init__(self, path_xy, optimal_len,
-                 optimal_tension, rope_len, rope_opt,
-                 n_defects, quiet_used, quiet_total,
-                 hand_speed, transport):
+    def __init__(
+        self,
+        path_xy,
+        optimal_len,
+        optimal_tension,
+        rope_len,
+        rope_opt,
+        n_defects,
+        quiet_used,
+        quiet_total,
+        hand_speed,
+        transport,
+    ):
         self.path_xy = np.asarray(path_xy)
         self.optimal_len = optimal_len
         self.optimal_tension = optimal_tension
@@ -33,7 +48,7 @@ class LeanAnalyzer:
         return {
             "Перемещения": max(0.0, self.path_length() - self.optimal_len),
             "Ожидание": 0.0,  # заполняется в симуляции
-            "Лишняя обработка": float(np.sum((tension_series - self.optimal_tension)**2)),
+            "Лишняя обработка": float(np.sum((tension_series - self.optimal_tension) ** 2)),
             "Дефекты": float(self.n_defects),
             "Запасы": abs(self.rope_len - self.rope_opt),
             "Движения": float(self.hand_speed),

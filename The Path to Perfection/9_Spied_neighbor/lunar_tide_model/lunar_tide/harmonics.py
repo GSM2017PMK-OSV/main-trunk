@@ -3,9 +3,13 @@
 A useful coastal prediction requires locally calibrated harmonic constants.
 This module predicts from supplied amplitudes/phases; it does not invent them.
 """
+
 from datetime import datetime, timezone
+
 import numpy as np
+
 from .constants import CONSTITUENT_SPEEDS
+
 
 def parse_utc(value):
     dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -13,12 +17,13 @@ def parse_utc(value):
         raise ValueError("Datetime must include timezone, preferably UTC (Z).")
     return dt.astimezone(timezone.utc)
 
+
 def hours_since_epoch(times, epoch="2000-01-01T00:00:00Z"):
     epoch_dt = parse_utc(epoch)
-    return np.array([(parse_utc(t) - epoch_dt).total_seconds()/3600 for t in times])
+    return np.array([(parse_utc(t) - epoch_dt).total_seconds() / 3600 for t in times])
 
-def predict_tide(times, constituents, epoch="2000-01-01T00:00:00Z",
-                 mean_level=0.0):
+
+def predict_tide(times, constituents, epoch="2000-01-01T00:00:00Z", mean_level=0.0):
     """Synthesize water level from station harmonic constants.
 
     constituents format:
@@ -36,8 +41,9 @@ def predict_tide(times, constituents, epoch="2000-01-01T00:00:00Z",
         h = float(item["amplitude_m"])
         phase = np.deg2rad(float(item["phase_deg"]))
         speed = np.deg2rad(CONSTITUENT_SPEEDS[name])
-        result += h * np.cos(speed*t - phase)
+        result += h * np.cos(speed * t - phase)
     return result
+
 
 def prediction_metrics(observed, predicted):
     """Return bias, MAE, RMSE and correlation; inputs must share units."""

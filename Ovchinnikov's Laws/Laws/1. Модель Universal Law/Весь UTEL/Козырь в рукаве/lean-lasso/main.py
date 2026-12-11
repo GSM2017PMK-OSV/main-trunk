@@ -1,10 +1,11 @@
 """Точка входа: запуск модели, тесты, графики, отчёт."""
 import os
-from model.simulation import Simulation
-from viz.plot_trajectory import plot_trajectory
-from viz.plot_spaghetti import plot_spaghetti
-from viz.plot_lean import plot_lean
+
 import config as cfg
+from model.simulation import Simulation
+from viz.plot_lean import plot_lean
+from viz.plot_spaghetti import plot_spaghetti
+from viz.plot_trajectory import plot_trajectory
 
 
 def main():
@@ -39,6 +40,7 @@ def main():
 
 # --- Крест ---
 from viz.plot_cross import plot_cross
+
 cross_path = plot_cross()
 print(f"Крест: {cross_path}")
 

@@ -1,11 +1,12 @@
 """Модель хаотически вращающегося шара."""
+
 import numpy as np
-from .quaternion import Quaternion, random_quaternion
+
+from .quaternion import random_quaternion
 
 
 class Balloon:
-    def __init__(self, mass, radius, pressure, thickness,
-                 strength, contact_length, theta, sigma, rng=None):
+    def __init__(self, mass, radius, pressure, thickness, strength, contact_length, theta, sigma, rng=None):
         self.m = mass
         self.R = radius
         self.p = pressure

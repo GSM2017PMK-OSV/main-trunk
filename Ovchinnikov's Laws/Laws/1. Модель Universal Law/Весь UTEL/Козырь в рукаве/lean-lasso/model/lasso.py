@@ -1,4 +1,5 @@
 """Модель лассо: траектория петли и проверка попадания."""
+
 import numpy as np
 
 
@@ -12,9 +13,7 @@ class Lasso:
 
     def position(self, t):
         g = np.array([0, 0, -9.81])
-        return (self.start + self.v0 * t
-                + 0.5 * g * t**2
-                + self.wind * t)
+        return self.start + self.v0 * t + 0.5 * g * t**2 + self.wind * t
 
     def hits(self, target, t):
         return np.linalg.norm(self.position(t) - target) < self.rho

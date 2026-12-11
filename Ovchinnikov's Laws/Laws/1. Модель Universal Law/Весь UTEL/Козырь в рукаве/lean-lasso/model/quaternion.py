@@ -1,4 +1,5 @@
 """Кватернионы для описания ориентации шара."""
+
 import numpy as np
 
 
@@ -20,10 +21,10 @@ class Quaternion:
         w1, x1, y1, z1 = self.q
         w2, x2, y2, z2 = other.q
         return Quaternion(
-            w1*w2 - x1*x2 - y1*y2 - z1*z2,
-            w1*x2 + x1*w2 + y1*z2 - z1*y2,
-            w1*y2 - x1*z2 + y1*w2 + z1*x2,
-            w1*z2 + x1*y2 - y1*x2 + z1*w2,
+            w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2,
+            w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2,
+            w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
+            w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2,
         )
 
     def rotate(self, v):
@@ -43,8 +44,8 @@ def random_quaternion(rng=None):
     rng = rng or np.random.default_rng()
     u1, u2, u3 = rng.random(3)
     return Quaternion(
-        np.sqrt(1-u1) * np.sin(2*np.pi*u2),
-        np.sqrt(1-u1) * np.cos(2*np.pi*u2),
-        np.sqrt(u1) * np.sin(2*np.pi*u3),
-        np.sqrt(u1) * np.cos(2*np.pi*u3),
+        np.sqrt(1 - u1) * np.sin(2 * np.pi * u2),
+        np.sqrt(1 - u1) * np.cos(2 * np.pi * u2),
+        np.sqrt(u1) * np.sin(2 * np.pi * u3),
+        np.sqrt(u1) * np.cos(2 * np.pi * u3),
     )

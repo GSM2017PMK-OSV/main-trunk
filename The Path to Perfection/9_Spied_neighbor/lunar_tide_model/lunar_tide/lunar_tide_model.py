@@ -32,13 +32,14 @@ FES / TPXO.
 """
 
 from __future__ import annotations
+
 import argparse
 import csv
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 # SI constants
 G = 6.67430e-11
@@ -79,17 +80,11 @@ def approximate_body_directions(t):
     # Moon: sidereal orbital period and 5.145-degree inclination to ecliptic.
     inc_m = np.deg2rad(5.145)
     Lm = OMEGA_MOON_ORBIT * t + np.deg2rad(218.0)
-    moon_ecl = np.array([
-        np.cos(Lm),
-        np.sin(Lm) * np.cos(inc_m),
-        np.sin(Lm) * np.sin(inc_m)
-    ])
+    moon_ecl = np.array([np.cos(Lm), np.sin(Lm) * np.cos(inc_m), np.sin(Lm) * np.sin(inc_m)])
     # Rotate ecliptic coordinates into equatorial coordinates.
-    rot = np.array([
-        [1.0, 0.0, 0.0],
-        [0.0, np.cos(OBLIQUITY), -np.sin(OBLIQUITY)],
-        [0.0, np.sin(OBLIQUITY),  np.cos(OBLIQUITY)]
-    ])
+    rot = np.array(
+        [[1.0, 0.0, 0.0], [0.0, np.cos(OBLIQUITY), -np.sin(OBLIQUITY)], [0.0, np.sin(OBLIQUITY), np.cos(OBLIQUITY)]]
+    )
     moon_eq = rot @ moon_ecl
 
     # Sun's geocentric direction: one-year apparent orbit in ecliptic plane.
@@ -99,11 +94,13 @@ def approximate_body_directions(t):
 
     # Earth-fixed frame rotates eastward relative to inertial space.
     earth_angle = OMEGA_EARTH * t
-    rot_z = np.array([
-        [np.cos(earth_angle), np.sin(earth_angle), 0.0],
-        [-np.sin(earth_angle), np.cos(earth_angle), 0.0],
-        [0.0, 0.0, 1.0]
-    ])
+    rot_z = np.array(
+        [
+            [np.cos(earth_angle), np.sin(earth_angle), 0.0],
+            [-np.sin(earth_angle), np.cos(earth_angle), 0.0],
+            [0.0, 0.0, 1.0],
+        ]
+    )
     return rot_z @ moon_eq, rot_z @ sun_eq
 
 
@@ -119,16 +116,8 @@ class GlobalTideModel:
         self.PHI, self.LAM = np.meshgrid(self.phi, self.lam, indexing="ij")
         self.cosphi = np.cos(self.PHI)
         self.sinphi = np.sin(self.PHI)
-        self.east = np.stack(
-            (-np.sin(self.LAM), np.cos(self.LAM), np.zeros_like(self.LAM)),
-            axis=-1
-        )
-        self.north = np.stack(
-            (-self.sinphi * np.cos(self.LAM),
-             -self.sinphi * np.sin(self.LAM),
-             self.cosphi),
-            axis=-1
-        )
+        self.east = np.stack((-np.sin(self.LAM), np.cos(self.LAM), np.zeros_like(self.LAM)), axis=-1)
+        self.north = np.stack((-self.sinphi * np.cos(self.LAM), -self.sinphi * np.sin(self.LAM), self.cosphi), axis=-1)
         self.radial = unit_vector(self.LAM, self.PHI)
         self.H = np.full(self.PHI.shape, cfg.depth, dtype=float)
         self.f = 2.0 * OMEGA_EARTH * self.sinphi
@@ -147,16 +136,15 @@ class GlobalTideModel:
         sun_cos = np.clip(np.sum(self.radial * sun_dir, axis=-1), -1.0, 1.0)
 
         # Degree-2 tide-generating potential, m^2/s^2.
-        moon_U = (G * M_MOON * R_EARTH**2 / D_MOON**3) * 0.5 * (3*moon_cos**2 - 1)
-        sun_U = (G * M_SUN * R_EARTH**2 / AU**3) * 0.5 * (3*sun_cos**2 - 1)
+        moon_U = (G * M_MOON * R_EARTH**2 / D_MOON**3) * 0.5 * (3 * moon_cos**2 - 1)
+        sun_U = (G * M_SUN * R_EARTH**2 / AU**3) * 0.5 * (3 * sun_cos**2 - 1)
         return moon_U + sun_U
 
     def derivatives(self, field):
         """Longitude periodic; latitude one-sided at closed boundaries."""
         dlam = 2.0 * np.pi / len(self.lon)
         dphi = np.deg2rad(self.cfg.step_deg)
-        d_lon = (np.roll(field, -1, axis=1) -
-                 np.roll(field, 1, axis=1)) / (2.0 * dlam)
+        d_lon = (np.roll(field, -1, axis=1) - np.roll(field, 1, axis=1)) / (2.0 * dlam)
         d_lat = np.gradient(field, dphi, axis=0, edge_order=2)
         return d_lon, d_lat
 
@@ -166,16 +154,8 @@ class GlobalTideModel:
         eta_lon, eta_lat = self.derivatives(eta)
 
         # Linearized spherical shallow-water momentum equations.
-        du = (
-            self.f * v
-            - (g / (R_EARTH * self.cosphi)) * (eta_lon + U_lon / g)
-            - self.cfg.drag * u
-        )
-        dv = (
-            -self.f * u
-            - (g / R_EARTH) * (eta_lat + U_lat / g)
-            - self.cfg.drag * v
-        )
+        du = self.f * v - (g / (R_EARTH * self.cosphi)) * (eta_lon + U_lon / g) - self.cfg.drag * u
+        dv = -self.f * u - (g / R_EARTH) * (eta_lat + U_lat / g) - self.cfg.drag * v
 
         # Linearized mass conservation:
         # eta_t + div(H * velocity) = 0 on a sphere.
@@ -183,10 +163,7 @@ class GlobalTideModel:
         flux_n = self.H * v * self.cosphi
         flux_e_lon, _ = self.derivatives(flux_e)
         _, flux_n_lat = self.derivatives(flux_n)
-        deta = -(
-            flux_e_lon / (R_EARTH * self.cosphi)
-            + flux_n_lat / (R_EARTH * self.cosphi)
-        )
+        deta = -(flux_e_lon / (R_EARTH * self.cosphi) + flux_n_lat / (R_EARTH * self.cosphi))
 
         # Closed north/south boundaries: no normal flow.
         dv[0, :] = 0.0
@@ -242,9 +219,7 @@ class GlobalTideModel:
 
         # Map at final time
         fig, ax = plt.subplots(figsize=(13, 5.5))
-        mesh = ax.pcolormesh(
-            self.lon, self.lat, self.eta, shading="auto", cmap="RdBu_r"
-        )
+        mesh = ax.pcolormesh(self.lon, self.lat, self.eta, shading="auto", cmap="RdBu_r")
         fig.colorbar(mesh, ax=ax, label="Model sea-level anomaly (m)")
         ax.set_xlabel("Longitude (degrees east)")
         ax.set_ylabel("Latitude (degrees)")
@@ -269,10 +244,7 @@ class GlobalTideModel:
         with (out / "tide_summary.csv").open("w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
             writer.writerow(["time_hours", "global_mean_m", "global_min_m", "global_max_m"])
-            writer.writerows(zip(
-                self.history_t, self.history_mean,
-                self.history_min, self.history_max
-            ))
+            writer.writerows(zip(self.history_t, self.history_mean, self.history_min, self.history_max))
 
         print(f"Saved outputs in: {out.resolve()}")
         print(f"Final anomaly range: {self.eta.min():.4f} to {self.eta.max():.4f} m")
@@ -289,11 +261,7 @@ def main():
     parser.add_argument("--output-dir", default=".")
     args = parser.parse_args()
 
-    cfg = Config(
-        hours=args.hours, dt=args.dt,
-        step_deg=args.step_deg, depth=args.depth,
-        output_dir=args.output_dir
-    )
+    cfg = Config(hours=args.hours, dt=args.dt, step_deg=args.step_deg, depth=args.depth, output_dir=args.output_dir)
     model = GlobalTideModel(cfg)
     model.run()
     model.save_outputs()
