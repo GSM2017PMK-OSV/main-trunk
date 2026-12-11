@@ -1,0 +1,102 @@
+{
+  "name": "AXIOM — Acoustic Instrument",
+  "sourceWidth": 1024,
+  "sourceHeight": 768,
+  "aspectRatio": "4 / 3",
+  "chassis": "assets/chassis_master.jpg",
+  "led": {
+    "id": "local_led",
+    "cx": 23.3,
+    "cy": 33.1,
+    "sizePct": 1.6
+  },
+  "screens": {
+    "prompt": {
+      "x": 53.9,
+      "y": 24.4,
+      "w": 12.3,
+      "h": 9.4,
+      "radius": "3px"
+    },
+    "spectrogram": {
+      "x": 20.9,
+      "y": 45.2,
+      "w": 58.1,
+      "h": 18.1,
+      "radius": "10px"
+    }
+  },
+  "controls": {
+    "generate": {
+      "type": "push_dial",
+      "cx": 74.2,
+      "cy": 29.0,
+      "wPct": 8.0,
+      "hPct": 10.67,
+      "asset": "assets/generate_dial.png"
+    },
+    "play": {
+      "type": "push_button",
+      "cx": 25.4,
+      "cy": 72.0,
+      "wPct": 5.08,
+      "hPct": 6.77,
+      "asset": "assets/btn_play.png"
+    },
+    "ab": {
+      "type": "toggle_button",
+      "cx": 32.2,
+      "cy": 72.0,
+      "wPct": 5.08,
+      "hPct": 6.77,
+      "asset": "assets/btn_ab.png"
+    },
+    "length": {
+      "type": "rotary_knob",
+      "label": "Length",
+      "cx": 41.2,
+      "cy": 72.0,
+      "wPct": 5.27,
+      "hPct": 7.03,
+      "asset": "assets/knob_cap_static.png",
+      "min": 0.2,
+      "max": 3.0,
+      "default": 1.1,
+      "unit": "s"
+    },
+    "gain": {
+      "type": "rotary_knob",
+      "label": "Gain",
+      "cx": 50.0,
+      "cy": 72.0,
+      "wPct": 5.27,
+      "hPct": 7.03,
+      "asset": "assets/knob_cap_static.png",
+      "min": -24,
+      "max": 6,
+      "default": 0,
+      "unit": "dB"
+    },
+    "space": {
+      "type": "rotary_knob",
+      "label": "Space",
+      "cx": 58.8,
+      "cy": 72.0,
+      "wPct": 5.27,
+      "hPct": 7.03,
+      "asset": "assets/knob_cap_static.png",
+      "min": 0,
+      "max": 1,
+      "default": 0.28,
+      "unit": ""
+    },
+    "export": {
+      "type": "rect_button",
+      "x": 65.2,
+      "y": 70.0,
+      "w": 5.1,
+      "h": 4.2,
+      "asset": "assets/btn_export.png"
+    }
+  }
+}
