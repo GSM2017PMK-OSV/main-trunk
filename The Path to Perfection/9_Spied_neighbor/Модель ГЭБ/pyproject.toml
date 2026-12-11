@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bbb-model"
+version = "0.1.0"
+description = "Mathematical model of the blood-brain barrier"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+minversion = "7.4"
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+    "unit: fast isolated tests",
+    "integration: coupled solver tests",
+]
+
+[tool.coverage.run]
+source = ["src"]
