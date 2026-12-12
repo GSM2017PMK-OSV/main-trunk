@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-cov httpx ruff
+
+      - name: Lint (ruff)
+        run: ruff check src/ api/ tests/
+
+      - name: Test with coverage ≥70%
+        run: pytest tests/ -v --cov=src --cov=api --cov-fail-under=70 --cov-report=term-missing
+
+      - name: Smoke test demo
+        run: python examples/build_house_demo.py
