@@ -1,0 +1,4 @@
+URE_Universal_Reality_Ecosystem_v0.3.0")
+if root.exists():
+    import shutil
+    shutil.rmtree(root)
