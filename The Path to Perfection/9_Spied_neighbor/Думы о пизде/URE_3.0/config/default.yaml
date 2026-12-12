@@ -1,0 +1,17 @@
+system:
+  name: URE
+  version: 0.3.0
+  mode: simulation
+safety:
+  default_mode: read_only
+  require_human_confirmation_for_external_effects: true
+water_cycle:
+  timestep_days: 1.0
+  area_km2: 100.0
+  initial_storage_mm:
+    ocean: 100000.0
+    atmosphere: 20.0
+    snow: 10.0
+    soil: 120.0
+    surface: 30.0
+    groundwater: 500.0
