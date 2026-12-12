@@ -1,0 +1,26 @@
+name: Deploy to Serverspace
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test  # если у тебя уже есть job test в ci.yml
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            cd /opt/smart-house
+            git pull origin main
+            docker compose down
+            docker compose up --build -d
+            docker system prune -f
+            echo "Deployed at $(date)"
