@@ -1,0 +1,20 @@
+[DEFAULT]
+# Время блокировки (12 часов)
+bantime = 43200
+# Окно детекции (5 минут)
+findtime = 300
+# Максимум попыток
+maxretry = 3
+# Твой домашний/рабочий IP — НИКОГДА не банится (замени на свой!)
+ignoreip = 127.0.0.1/8 ::1 ТВОЙ_ДОМАШНИЙ_IP
+# Прогрессивное увеличение бана при рецидивах
+bantime.increment = true
+bantime.factor = 2
+bantime.maxtime = 604800
+
+[sshd]
+enabled = true
+port = 2222
+filter = sshd
+logpath = /var/log/auth.log
+maxretry = 3
