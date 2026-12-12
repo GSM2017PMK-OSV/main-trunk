@@ -2,7 +2,12 @@ version: "3.9"
 
 services:
   api:
-    build: .
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    build:
     container_name: smart-house-api
     deploy:
       resources:
