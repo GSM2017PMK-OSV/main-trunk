@@ -1,0 +1,23 @@
+family:
+  mama:
+    name: "NeuralMama"
+    role: "architect"
+    model: "transformer-xl"
+    iq: 150
+  son:
+    name: "AISon"
+    role: "engineer"
+    specialty: "calculations"
+  daughter:
+    name: "LazyIron"
+    role: "logistics"
+    quirk: "lazy_but_genius"
+  os:
+    name: "FamilyOS"
+    version: "1.0.0"
+    kernel: "love-driven"
+
+house:
+  floors: 2
+  area_m2: 120
+  concrete_volume_m3: 45
