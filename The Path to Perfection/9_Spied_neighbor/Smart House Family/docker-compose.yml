@@ -1,29 +1,40 @@
-version: "3.9"
-
 services:
   api:
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
-    build:
+    build: .
     container_name: smart-house-api
-    deploy:
-      resources:
-        limits:
-          memory: 1G
+    # ⚠️ КРИТИЧНО: только localhost — Nginx будет проксировать
     ports:
       - "127.0.0.1:8000:8000"
     environment:
       - PYTHONUNBUFFERED=1
     volumes:
       - ./outputs:/app/outputs
-      uptime-kuma:
-    image: louislam/uptime-kuma:1
-    ports:
-      - "127.0.0.1:3001:3001"
-    volumes:
-      - uptime-kuma:/app/data 
     restart: unless-stopped
-    
+    # Ограничение памяти — защита от OOM
+    mem_limit: 1g
+    mem_reservation: 256m
+    memswap_limit: 1g
+    # Ротация логов
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    ports:
+      - "127.0.0.1:3001:3001"   # тоже только localhost
+    volumes:
+      - uptime-kuma-data:/app/data
+    restart: unless-stopped
+    mem_limit: 256m
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  uptime-kuma-data:
