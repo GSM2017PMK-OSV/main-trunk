@@ -7,8 +7,6 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    needs: test  # если у тебя уже есть job test в ci.yml
-
     steps:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
@@ -18,9 +16,32 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
+            set -e
             cd /opt/smart-house
+
+            # 1. Бэкап текущего состояния
+            BACKUP="/opt/smart-house.backup.$(date +%Y%m%d_%H%M%S)"
+            cp -r /opt/smart-house "$BACKUP"
+            echo "✅ Backup: $BACKUP"
+
+            # 2. Подтянуть код
             git pull origin main
+
+            # 3. Пересобрать и перезапустить
             docker compose down
             docker compose up --build -d
-            docker system prune -f
-            echo "Deployed at $(date)"
+
+            # 4. Healthcheck после деплоя
+            sleep 10
+            if ! curl -sf http://127.0.0.1:8000/health/ready > /dev/null; then
+              echo "❌ Healthcheck FAILED — откат!"
+              docker compose down
+              rm -rf /opt/smart-house
+              cp -r "$BACKUP" /opt/smart-house
+              cd /opt/smart-house && docker compose up -d
+              exit 1
+            fi
+
+            # 5. Очистка старых образов
+            docker image prune -f
+            echo "✅ Deploy OK at $(date)"
