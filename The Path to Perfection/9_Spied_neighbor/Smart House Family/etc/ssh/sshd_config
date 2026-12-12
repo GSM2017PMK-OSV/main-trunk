@@ -1,0 +1,21 @@
+Port 2222
+AddressFamily inet
+ListenAddress 0.0.0.0
+
+# Только ключи, никаких паролей
+PubkeyAuthentication yes
+PasswordAuthentication no
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no
+UsePAM yes
+
+# Root — только по ключу (или полностью запрети, если создал sudo-юзера)
+PermitRootLogin prohibit-password
+MaxAuthTries 3
+MaxSessions 5
+LoginGraceTime 20
+
+# Отключи лишнее
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding no
