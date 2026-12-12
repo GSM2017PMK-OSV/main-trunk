@@ -1,0 +1,5421 @@
+[
+  {
+    "part": "_terrain",
+    "module": "terrain.mjs",
+    "params": {
+      "colorway": "high-summer",
+      "edges": "island",
+      "res": 1,
+      "span": 2,
+      "relief": 1,
+      "harbour": 1,
+      "seaRim": 0.67,
+      "hill": 0.75,
+      "ridge": 0.5,
+      "headland": 0,
+      "terrace": 1,
+      "pad": 0,
+      "flatten": 0,
+      "erosion": 0,
+      "earth": "#9a8270",
+      "scrub": "#5a6b38",
+      "rubble": "#a7a5a1",
+      "rock": "#888782",
+      "waterfront": "#aba9a4",
+      "seabed": "#8e8572",
+      "sea": "#4678a8",
+      "cx": -9,
+      "cz": 12,
+      "seed": 1
+    },
+    "x": 512,
+    "y": -1.2,
+    "z": -832,
+    "ry": 0
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -26,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.5
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -22,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.38,
+      "tone": 0.41
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -18,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.26,
+      "tone": 0.53
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -14,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.56,
+      "tone": 0.47
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -10,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.19,
+      "tone": 0.26
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -6,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.39,
+      "tone": 0.58
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -2,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.38,
+      "tone": 0.46
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 2,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.23,
+      "tone": 0.39
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 6,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.32,
+      "tone": 0.35
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 10,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.55,
+      "tone": 0.39
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 14,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.3,
+      "tone": 0.53
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 18,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.45,
+      "tone": 0.41
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 22,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.35
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 26,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.48,
+      "tone": 0.49
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 30,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.57,
+      "tone": 0.28
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 34,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.48,
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -22,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.31,
+      "tone": 0.41
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -18,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.46,
+      "tone": 0.54
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -14,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.17,
+      "tone": 0.5
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -10,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.31,
+      "tone": 0.4
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -6,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.24,
+      "tone": 0.21
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -2,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 2,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.17,
+      "tone": 0.51
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 6,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.42,
+      "tone": 0.23
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 10,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.52,
+      "tone": 0.56
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 14,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.17,
+      "tone": 0.38
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 18,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.17,
+      "tone": 0.37
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 22,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.24,
+      "tone": 0.36
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 26,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.19
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 30,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.17,
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 34,
+    "y": 0,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.49,
+      "tone": 0.5
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -26,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.57,
+      "tone": 0.28
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -22,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.39,
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -18,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.35
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -14,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.13,
+      "tone": 0.51
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 14,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.19,
+      "tone": 0.26
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 18,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.37,
+      "tone": 0.29
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 22,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.26,
+      "tone": 0.53
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 26,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.56,
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 30,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.5
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 34,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.55,
+      "tone": 0.41
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 26,
+    "y": 0,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.55,
+      "tone": 0.57
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 30,
+    "y": 0,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.3,
+      "tone": 0.39
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 34,
+    "y": 0,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.31,
+      "tone": 0.28
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 30,
+    "y": 0,
+    "z": 14,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.54,
+      "tone": 0.23
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -18,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.44,
+      "tone": 0.51
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -14,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.44,
+      "tone": 0.23
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -10,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.42,
+      "tone": 0.4
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -6,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.45,
+      "tone": 0.49
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 2,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.56,
+      "tone": 0.56
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 6,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.57,
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 10,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.54,
+      "tone": 0.2
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 10,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.36,
+      "tone": 0.19
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 14,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.54,
+      "tone": 0.48
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 18,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.48,
+      "tone": 0.22
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 22,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.4,
+      "tone": 0.28
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 26,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.16,
+      "tone": 0.47
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -18,
+    "y": 6,
+    "z": -22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -14,
+    "y": 6,
+    "z": -22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.31,
+      "tone": 0.56
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -10,
+    "y": 6,
+    "z": -22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.44,
+      "tone": 0.36
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -6,
+    "y": 6,
+    "z": -22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.16,
+      "tone": 0.28
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -2,
+    "y": 6,
+    "z": -22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.49,
+      "tone": 0.22
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 6,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.53,
+      "tone": 0.24
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 10,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.32,
+      "tone": 0.56
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 14,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.15,
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 18,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.22,
+      "tone": 0.28
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 22,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.25,
+      "tone": 0.25
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 10,
+    "y": 9,
+    "z": -22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.41,
+      "tone": 0.57
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 14,
+    "y": 9,
+    "z": -22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.39,
+      "tone": 0.47
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 18,
+    "y": 9,
+    "z": -22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.22,
+      "tone": 0.28
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 22,
+    "y": 9,
+    "z": -22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.2,
+      "tone": 0.35
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -14,
+    "y": 9,
+    "z": -30,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.56,
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -10,
+    "y": 9,
+    "z": -30,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.43,
+      "tone": 0.51
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -6,
+    "y": 9,
+    "z": -30,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.35
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -2,
+    "y": 9,
+    "z": -30,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.33,
+      "tone": 0.21
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 2,
+    "y": 9,
+    "z": -30,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.53,
+      "tone": 0.35
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 6,
+    "y": 9,
+    "z": -30,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.42,
+      "tone": 0.33
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -2,
+    "y": 9,
+    "z": -34,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.44,
+      "tone": 0.39
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -2,
+    "y": 9,
+    "z": -38,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.46,
+      "tone": 0.48
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 2,
+    "y": 9,
+    "z": -38,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.22,
+      "tone": 0.32
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -34,
+    "y": 3,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.39,
+      "tone": 0.45
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -10,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.3,
+      "tone": 0.53
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -6,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.48,
+      "tone": 0.45
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -2,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.32,
+      "tone": 0.35
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 2,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.22,
+      "tone": 0.39
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 6,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.38,
+      "tone": 0.46
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 10,
+    "y": 0,
+    "z": 6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.42,
+      "tone": 0.32
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": -18,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 0,
+      "whitewash": 0.48,
+      "tone": 0.25
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": -14,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 1,
+      "whitewash": 0.26,
+      "tone": 0.32
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": -10,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 2,
+      "whitewash": 0.32,
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": -6,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 1,
+      "whitewash": 0.25,
+      "tone": 0.41
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": -2,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 0,
+      "whitewash": 0.21,
+      "tone": 0.46
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": 2,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 1,
+      "whitewash": 0.29,
+      "tone": 0.4
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": 6,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 0,
+      "whitewash": 0.35,
+      "tone": 0.49
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": 10,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 1,
+      "whitewash": 0.3,
+      "tone": 0.35
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": 14,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 2,
+      "whitewash": 0.36,
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": 18,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 1,
+      "whitewash": 0.42,
+      "tone": 0.34
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": 22,
+    "y": -1.155,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "rings": 0,
+      "whitewash": 0.27,
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": 26,
+    "y": -1.155,
+    "z": 14,
+    "ry": -90,
+    "params": {
+      "rings": 1,
+      "whitewash": 0.46,
+      "tone": 0.27
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": 26,
+    "y": -1.155,
+    "z": 22,
+    "ry": -90,
+    "params": {
+      "rings": 1,
+      "whitewash": 0.49,
+      "tone": 0.54
+    }
+  },
+  {
+    "part": "quay-edge-run",
+    "x": 26,
+    "y": -1.155,
+    "z": 26,
+    "ry": -90,
+    "params": {
+      "piece": "end",
+      "rings": 0,
+      "whitewash": 0.4,
+      "tone": 0.29
+    }
+  },
+  {
+    "part": "stone-slipway",
+    "x": 24,
+    "y": -1.18,
+    "z": 18,
+    "ry": -90,
+    "params": {
+      "runners": "pair"
+    }
+  },
+  {
+    "part": "boathouse",
+    "x": 32,
+    "y": -1.155,
+    "z": 18,
+    "ry": -90,
+    "params": {
+      "colorway": "aegean-blue",
+      "doors": "half",
+      "whitewash": 0.13
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": -14,
+    "y": -1.155,
+    "z": 14,
+    "ry": -90,
+    "params": {
+      "whitewash": 0.22,
+      "tone": 0.49
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": -14,
+    "y": -1.155,
+    "z": 18,
+    "ry": -90,
+    "params": {
+      "whitewash": 0.11,
+      "tone": 0.42
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": -14,
+    "y": -1.155,
+    "z": 22,
+    "ry": -90,
+    "params": {
+      "piece": "corner"
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": -10,
+    "y": -1.155,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.13,
+      "tone": 0.37
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": -6,
+    "y": -1.155,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.13,
+      "tone": 0.45
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": -2,
+    "y": -1.155,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.1,
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": 2,
+    "y": -1.155,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.16,
+      "tone": 0.46
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": 6,
+    "y": -1.155,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.13,
+      "tone": 0.45
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": 10,
+    "y": -1.155,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.42
+    }
+  },
+  {
+    "part": "harbour-mole-run",
+    "x": 14,
+    "y": -1.155,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "piece": "end"
+    }
+  },
+  {
+    "part": "mole-lighthouse",
+    "x": 14.4,
+    "y": 0.045,
+    "z": 21.25,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.09
+    }
+  },
+  {
+    "part": "caique",
+    "x": -7.6,
+    "y": -1.2,
+    "z": 13.75,
+    "ry": 90,
+    "params": {
+      "colorway": "aegean-blue"
+    }
+  },
+  {
+    "part": "caique",
+    "x": 5,
+    "y": -1.2,
+    "z": 13.75,
+    "ry": -90,
+    "params": {
+      "sail": "furled",
+      "colorway": "harbour-red"
+    }
+  },
+  {
+    "part": "painted-rowing-boat",
+    "x": 11.4,
+    "y": -1.2,
+    "z": 13.2,
+    "ry": 83.1,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "oars": "none",
+      "colorway": "white-red"
+    }
+  },
+  {
+    "part": "painted-rowing-boat",
+    "x": 18.6,
+    "y": -1.17,
+    "z": 13.25,
+    "ry": -87.1,
+    "params": {
+      "colorway": "blue-ochre",
+      "beam": 1.25,
+      "thwarts": 3,
+      "sheer": 0.8
+    }
+  },
+  {
+    "part": "caique",
+    "x": 22.5,
+    "y": -1.2,
+    "z": 24,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "mast": "pole",
+      "sail": "none",
+      "colorway": "green-white"
+    }
+  },
+  {
+    "part": "caique",
+    "x": -3.2,
+    "y": -1.2,
+    "z": 18.5,
+    "ry": 90,
+    "params": {
+      "deckhouse": "cuddy",
+      "sail": "furled",
+      "colorway": "blue-ochre"
+    }
+  },
+  {
+    "part": "painted-rowing-boat",
+    "x": 20.15,
+    "y": -1.16,
+    "z": 24.6,
+    "ry": -3.4,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "white-blue"
+    }
+  },
+  {
+    "part": "harbour-lamp-post",
+    "x": -14,
+    "y": 0.045,
+    "z": 9.2,
+    "ry": 0
+  },
+  {
+    "part": "harbour-lamp-post",
+    "x": -2,
+    "y": 0.045,
+    "z": 9.2,
+    "ry": 0
+  },
+  {
+    "part": "harbour-lamp-post",
+    "x": 10,
+    "y": 0.045,
+    "z": 9.2,
+    "ry": 0
+  },
+  {
+    "part": "harbour-lamp-post",
+    "x": 22,
+    "y": 0.045,
+    "z": 9.2,
+    "ry": 0
+  },
+  {
+    "part": "cannon-bollard",
+    "x": -8,
+    "y": 0.045,
+    "z": 11.35,
+    "ry": 0
+  },
+  {
+    "part": "cannon-bollard",
+    "x": 4,
+    "y": 0.045,
+    "z": 11.35,
+    "ry": 0
+  },
+  {
+    "part": "cannon-bollard",
+    "x": 16,
+    "y": 0.045,
+    "z": 11.35,
+    "ry": 0
+  },
+  {
+    "part": "cannon-bollard",
+    "x": 24.65,
+    "y": 0.045,
+    "z": 14,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-navy"
+    }
+  },
+  {
+    "part": "cannon-bollard",
+    "x": 24.65,
+    "y": 0.045,
+    "z": 26,
+    "ry": 0
+  },
+  {
+    "part": "saffron-net-heap",
+    "x": -12,
+    "y": 0.045,
+    "z": 10.1,
+    "ry": 8.6
+  },
+  {
+    "part": "octopus-drying-line",
+    "x": -6,
+    "y": 0.045,
+    "z": 9.4,
+    "ry": 0,
+    "params": {
+      "count": 5
+    }
+  },
+  {
+    "part": "fish-crate",
+    "x": -3.2,
+    "y": 0.045,
+    "z": 10.6,
+    "ry": 17.2,
+    "params": {
+      "count": 3
+    }
+  },
+  {
+    "part": "fish-crate",
+    "x": -2.4,
+    "y": 0.045,
+    "z": 10.95,
+    "ry": -11.5,
+    "params": {
+      "count": 2,
+      "colorway": "salt-grey"
+    }
+  },
+  {
+    "part": "fish-crate",
+    "x": 16.6,
+    "y": 0.045,
+    "z": 10.7,
+    "ry": 74.5,
+    "params": {
+      "colorway": "oiled",
+      "count": 1,
+      "fishCount": 6
+    }
+  },
+  {
+    "part": "ticket-office-kiosk",
+    "x": 29.6,
+    "y": 0.05,
+    "z": 9.6,
+    "ry": -90,
+    "params": {
+      "whitewash": 0.09
+    }
+  },
+  {
+    "part": "rental-quad-bike",
+    "x": 30.2,
+    "y": 0.05,
+    "z": -2.8,
+    "ry": 86.6
+  },
+  {
+    "part": "kafeneio",
+    "x": -16,
+    "y": 0,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "name": "greek",
+      "colorway": "island-green",
+      "whitewash": 0.08
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -10,
+    "y": 0,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue",
+      "storeys": 2,
+      "sideWindow": "none",
+      "whitewash": 0.13
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -6,
+    "y": 0,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "colorway": "ochre-yellow",
+      "shutters": 0.4,
+      "whitewash": 0.12
+    }
+  },
+  {
+    "part": "stepped-lane-run",
+    "x": -2,
+    "y": 0,
+    "z": -8,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.15
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 2,
+    "y": 0,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "whitewash": 0.1,
+      "colorway": "aegean-blue",
+      "shutters": 0
+    }
+  },
+  {
+    "part": "waterfront-taverna",
+    "x": 8,
+    "y": 0,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue",
+      "whitewash": 0.06
+    }
+  },
+  {
+    "part": "village-shopfront",
+    "x": 14,
+    "y": 0,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "sign": "greek",
+      "trade": "bakery",
+      "colorway": "ochre",
+      "whitewash": 0.09
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 18,
+    "y": 0,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "colorway": "oxblood-red",
+      "storeys": 2,
+      "sideWindow": "none",
+      "whitewash": 0.09
+    }
+  },
+  {
+    "part": "village-shopfront",
+    "x": 22,
+    "y": 0,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "trade": "grocer",
+      "colorway": "harbour-green",
+      "doorSide": "right",
+      "whitewash": 0.06
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 26,
+    "y": 0,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "colorway": "island-green",
+      "storeys": 2,
+      "sideWindow": "none",
+      "whitewash": 0.09
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 30,
+    "y": -0.01,
+    "z": -6,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "roof": "flat",
+      "colorway": "aegean-blue",
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "exterior-staircase-run",
+    "x": 28.63,
+    "y": 2.99,
+    "z": -6,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "whitewash": 0.07
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -10,
+    "y": 0,
+    "z": -10.02,
+    "ry": 0,
+    "params": {
+      "colorway": "island-green",
+      "storeys": 3,
+      "sideWindow": "left",
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -5.98,
+    "y": 0,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre-yellow",
+      "storeys": 2,
+      "sideWindow": "none",
+      "shutters": 0.2,
+      "whitewash": 0.03
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 1.98,
+    "y": 0,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue",
+      "storeys": 2,
+      "sideWindow": "none",
+      "whitewash": 0.03
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 6,
+    "y": 0,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "colorway": "oxblood-red",
+      "storeys": 2,
+      "sideWindow": "right",
+      "whitewash": 0.08
+    }
+  },
+  {
+    "part": "rooftop-parapet-run",
+    "x": 6,
+    "y": 3,
+    "z": -4.125,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.12
+    }
+  },
+  {
+    "part": "rooftop-parapet-run",
+    "x": 10,
+    "y": 3,
+    "z": -4.125,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.04
+    }
+  },
+  {
+    "part": "rooftop-parapet-run",
+    "x": 14,
+    "y": 3,
+    "z": -4.125,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.03
+    }
+  },
+  {
+    "part": "rooftop-water-tank",
+    "x": -9.4,
+    "y": 6.002,
+    "z": -7,
+    "ry": 0
+  },
+  {
+    "part": "rooftop-water-tank",
+    "x": -10,
+    "y": 8.944,
+    "z": -10.6,
+    "ry": 90,
+    "params": {
+      "capacity": "long",
+      "colorway": "dark-steel"
+    }
+  },
+  {
+    "part": "rooftop-water-tank",
+    "x": 10.8,
+    "y": 3.002,
+    "z": -7,
+    "ry": 0,
+    "params": {
+      "capacity": "small"
+    }
+  },
+  {
+    "part": "solar-water-heater",
+    "x": 18,
+    "y": 5.943,
+    "z": -6.6,
+    "ry": 0
+  },
+  {
+    "part": "solar-water-heater",
+    "x": 25.6,
+    "y": 5.95,
+    "z": -6.6,
+    "ry": 0,
+    "params": {
+      "colorway": "green",
+      "collectors": 1
+    }
+  },
+  {
+    "part": "chimney-cap",
+    "x": -4.7,
+    "y": 2.929,
+    "z": -7.1,
+    "ry": 0
+  },
+  {
+    "part": "chimney-cap",
+    "x": -7,
+    "y": 5.938,
+    "z": -11,
+    "ry": 0,
+    "params": {
+      "colorway": "dark-clay",
+      "pots": 2
+    }
+  },
+  {
+    "part": "chimney-cap",
+    "x": 3.2,
+    "y": 5.932,
+    "z": -11.2,
+    "ry": 0,
+    "params": {
+      "pots": 1
+    }
+  },
+  {
+    "part": "vine-pergola-run",
+    "x": 6,
+    "y": 0.05,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "piece": "straight",
+      "lit": true
+    }
+  },
+  {
+    "part": "vine-pergola-run",
+    "x": 10,
+    "y": 0.05,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "piece": "end",
+      "lit": true
+    }
+  },
+  {
+    "part": "vine-pergola-run",
+    "x": 6,
+    "y": 0.05,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "piece": "straight",
+      "lit": true
+    }
+  },
+  {
+    "part": "vine-pergola-run",
+    "x": 10,
+    "y": 0.05,
+    "z": 2,
+    "ry": 0,
+    "params": {
+      "piece": "end",
+      "lit": true
+    }
+  },
+  {
+    "part": "taverna-table-set",
+    "x": 6,
+    "y": 0.05,
+    "z": -2.2,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue"
+    }
+  },
+  {
+    "part": "taverna-table-set",
+    "x": 10,
+    "y": 0.05,
+    "z": -1.8,
+    "ry": 0,
+    "params": {
+      "colorway": "harbour-navy"
+    }
+  },
+  {
+    "part": "taverna-table-set",
+    "x": 5.6,
+    "y": 0.05,
+    "z": 2.1,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue"
+    }
+  },
+  {
+    "part": "taverna-table-set",
+    "x": 9.9,
+    "y": 0.05,
+    "z": 2.2,
+    "ry": 0,
+    "params": {
+      "colorway": "harbour-navy"
+    }
+  },
+  {
+    "part": "kafeneio-table",
+    "x": -18.5,
+    "y": 0.05,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "game": "open",
+      "cups": 1
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": -18.5,
+    "y": 0.05,
+    "z": -2.55,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue"
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": -18.5,
+    "y": 0.05,
+    "z": -1.45,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "oxblood-red"
+    }
+  },
+  {
+    "part": "kafeneio-table",
+    "x": -15.4,
+    "y": 0.05,
+    "z": -1.5,
+    "ry": 0,
+    "params": {
+      "game": "closed",
+      "cups": 2
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": -15.4,
+    "y": 0.05,
+    "z": -2.05,
+    "ry": 0,
+    "params": {
+      "colorway": "harbour-green"
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": -15.4,
+    "y": 0.05,
+    "z": -0.95,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "sun-ochre"
+    }
+  },
+  {
+    "part": "kafeneio-table",
+    "x": -12.9,
+    "y": 0.05,
+    "z": -2.3,
+    "ry": 0,
+    "params": {
+      "game": "open",
+      "cups": 3
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": -12.9,
+    "y": 0.05,
+    "z": -2.85,
+    "ry": 0,
+    "params": {
+      "colorway": "oxblood-red"
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": -12.9,
+    "y": 0.05,
+    "z": -1.75,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "aegean-blue"
+    }
+  },
+  {
+    "part": "melon-cart",
+    "x": 13.2,
+    "y": 0.05,
+    "z": -2.75,
+    "ry": 90
+  },
+  {
+    "part": "pottery-stall",
+    "x": 18,
+    "y": 0.05,
+    "z": -3.1,
+    "ry": 0
+  },
+  {
+    "part": "postcard-stand",
+    "x": 20.6,
+    "y": 0.05,
+    "z": -3.25,
+    "ry": 11.5
+  },
+  {
+    "part": "rental-scooter",
+    "x": 26.4,
+    "y": 0.05,
+    "z": -2.9,
+    "ry": 85.4,
+    "rx": -180,
+    "rz": -180
+  },
+  {
+    "part": "kafeneio-table",
+    "x": 16,
+    "y": 0.05,
+    "z": -0.6,
+    "ry": 0,
+    "params": {
+      "game": "closed",
+      "cups": 2
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": 16,
+    "y": 0.05,
+    "z": -1.15,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue"
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": 16,
+    "y": 0.05,
+    "z": -0.05,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "oxblood-red"
+    }
+  },
+  {
+    "part": "kafeneio-table",
+    "x": 21.6,
+    "y": 0.05,
+    "z": -0.5,
+    "ry": 0,
+    "params": {
+      "game": "open",
+      "cups": 3
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": 21.6,
+    "y": 0.05,
+    "z": -1.05,
+    "ry": 0,
+    "params": {
+      "colorway": "sun-ochre"
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": 21.6,
+    "y": 0.05,
+    "z": 0.05,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "harbour-green"
+    }
+  },
+  {
+    "part": "kafeneio-table",
+    "x": 27.6,
+    "y": 0.05,
+    "z": -0.7,
+    "ry": 0,
+    "params": {
+      "game": "closed",
+      "cups": 1
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": 27.6,
+    "y": 0.05,
+    "z": -1.25,
+    "ry": 6.9,
+    "params": {
+      "colorway": "oxblood-red"
+    }
+  },
+  {
+    "part": "painted-chair",
+    "x": 27.6,
+    "y": 0.05,
+    "z": -0.15,
+    "ry": 5.7,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "harbour-green"
+    }
+  },
+  {
+    "part": "shaded-bench",
+    "x": 33.8,
+    "y": 0.05,
+    "z": -2.3,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-posts"
+    }
+  },
+  {
+    "part": "delivery-mini-truck",
+    "x": 15.2,
+    "y": 0.05,
+    "z": 2,
+    "ry": -90,
+    "params": {
+      "load": "fruit-crates"
+    }
+  },
+  {
+    "part": "shaded-bench",
+    "x": -8.8,
+    "y": 0.05,
+    "z": 2.6,
+    "ry": 0
+  },
+  {
+    "part": "geranium-tins",
+    "x": -9,
+    "y": 0.05,
+    "z": -3.75,
+    "ry": 0,
+    "params": {
+      "count": 4
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": 16.6,
+    "y": 0.05,
+    "z": -3.75,
+    "ry": 0,
+    "params": {
+      "colorway": "turquoise-tin",
+      "count": 3
+    }
+  },
+  {
+    "part": "basil-pot",
+    "x": -0.65,
+    "y": 0.36,
+    "z": -5.5,
+    "ry": 0
+  },
+  {
+    "part": "wall-lantern",
+    "x": -5.85,
+    "y": 0,
+    "z": -4.005,
+    "ry": 0
+  },
+  {
+    "part": "wall-lantern",
+    "x": 1.1,
+    "y": 0,
+    "z": -4.005,
+    "ry": 0
+  },
+  {
+    "part": "stepped-lane-run",
+    "x": -2,
+    "y": 3,
+    "z": -16,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.1
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -14,
+    "y": 3,
+    "z": -18,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "colorway": "oxblood-red",
+      "whitewash": 0.04
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -10,
+    "y": 3,
+    "z": -17.98,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "colorway": "aegean-blue",
+      "shutters": 0.3,
+      "whitewash": 0.08
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -6,
+    "y": 3,
+    "z": -18,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre-yellow",
+      "storeys": 2,
+      "sideWindow": "none",
+      "whitewash": 0.13
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 2,
+    "y": 3,
+    "z": -18,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "colorway": "island-green",
+      "whitewash": 0.15
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 6,
+    "y": 3,
+    "z": -18,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.1,
+      "colorway": "aegean-blue",
+      "storeys": 2,
+      "sideWindow": "right"
+    }
+  },
+  {
+    "part": "rooftop-parapet-run",
+    "x": 2,
+    "y": 6,
+    "z": -16.125,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.06
+    }
+  },
+  {
+    "part": "chimney-cap",
+    "x": 3.1,
+    "y": 5.936,
+    "z": -18.9,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre-clay"
+    }
+  },
+  {
+    "part": "solar-water-heater",
+    "x": 6,
+    "y": 8.95,
+    "z": -18.4,
+    "ry": 0,
+    "params": {
+      "colorway": "oxblood"
+    }
+  },
+  {
+    "part": "laundry-line",
+    "x": -2,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "count": 6
+    }
+  },
+  {
+    "part": "laundry-line",
+    "x": -10,
+    "y": 3,
+    "z": -14,
+    "ry": 90,
+    "params": {
+      "colorway": "olive-grove",
+      "count": 4
+    }
+  },
+  {
+    "part": "wall-lantern",
+    "x": -13.85,
+    "y": 3,
+    "z": -16.005,
+    "ry": 0
+  },
+  {
+    "part": "basil-pot",
+    "x": -11,
+    "y": 3.05,
+    "z": -15.6,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-band"
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -22,
+    "y": 2.99,
+    "z": -15.3,
+    "ry": 0
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -18,
+    "y": 2.99,
+    "z": -15.3,
+    "ry": 0
+  },
+  {
+    "part": "prickly-pear",
+    "x": -19.5,
+    "y": 3.05,
+    "z": -14.3,
+    "ry": 0
+  },
+  {
+    "part": "cube-house-module",
+    "x": 14,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "colorway": "island-green",
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 18,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre-yellow",
+      "storeys": 2,
+      "sideWindow": "none",
+      "whitewash": 0.13
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 22,
+    "y": 3,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "colorway": "oxblood-red",
+      "sideWindow": "right",
+      "shutters": 0.5,
+      "whitewash": 0.05
+    }
+  },
+  {
+    "part": "rooftop-parapet-run",
+    "x": 14,
+    "y": 6,
+    "z": -12.125,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.03
+    }
+  },
+  {
+    "part": "rooftop-parapet-run",
+    "x": 22,
+    "y": 6,
+    "z": -12.125,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.1
+    }
+  },
+  {
+    "part": "rooftop-water-tank",
+    "x": 18.5,
+    "y": 8.951,
+    "z": -14.4,
+    "ry": 0
+  },
+  {
+    "part": "bougainvillea",
+    "x": 21.25,
+    "y": 3,
+    "z": -12,
+    "ry": 0,
+    "params": {
+      "spread": "full"
+    }
+  },
+  {
+    "part": "bougainvillea",
+    "x": 15.3,
+    "y": 3,
+    "z": -12,
+    "ry": 0,
+    "params": {
+      "spread": "young",
+      "variation": "b"
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": 16.8,
+    "y": 3.05,
+    "z": -11.75,
+    "ry": 0,
+    "params": {
+      "colorway": "scarlet",
+      "count": 3
+    }
+  },
+  {
+    "part": "wall-lantern",
+    "x": 13.1,
+    "y": 3,
+    "z": -12.005,
+    "ry": 0
+  },
+  {
+    "part": "arched-passage",
+    "x": 30,
+    "y": 3,
+    "z": -10,
+    "ry": 90,
+    "params": {
+      "whitewash": 0.06
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 30,
+    "y": 6,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "colorway": "aegean-blue",
+      "whitewash": 0.06
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 33.6,
+    "y": 3,
+    "z": -4.6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.04
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 37.6,
+    "y": 3,
+    "z": -4.6,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.14
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 41.6,
+    "y": 3,
+    "z": -4.6,
+    "ry": 0,
+    "params": {
+      "piece": "corner",
+      "whitewash": 0.03
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 41.6,
+    "y": 3,
+    "z": -8.6,
+    "ry": 90,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.04
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 39.2,
+    "y": 3.01,
+    "z": -6.6,
+    "ry": 65.4,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "sunbleached",
+      "spread": 0.85,
+      "twist": 0.6
+    }
+  },
+  {
+    "part": "lounging-wall-cat",
+    "x": 34.6,
+    "y": 4,
+    "z": -4.6,
+    "ry": 90
+  },
+  {
+    "part": "geranium-tins",
+    "x": 32.4,
+    "y": 4,
+    "z": -4.6,
+    "ry": 0,
+    "params": {
+      "colorway": "crimson-ochre",
+      "count": 3
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 34.6,
+    "y": 3,
+    "z": -5.9,
+    "ry": 40.1,
+    "params": {
+      "spread": 0.8
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -22,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.48,
+      "tone": 0.32
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -18,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21,
+      "tone": 0.53
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -14,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.33,
+      "tone": 0.46
+    }
+  },
+  {
+    "part": "shaded-bench",
+    "x": -17.6,
+    "y": 3.05,
+    "z": -9.8,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-posts"
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": -21,
+    "y": 3.05,
+    "z": -10.3,
+    "ry": 34.4,
+    "params": {
+      "colorway": "old-wood",
+      "spread": 0.85
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": -26.3,
+    "y": 3.01,
+    "z": -10.2,
+    "ry": 90,
+    "params": {
+      "colorway": "dusty-olive",
+      "variation": 3
+    }
+  },
+  {
+    "part": "stepped-lane-run",
+    "x": 4,
+    "y": 6,
+    "z": -22,
+    "ry": -90,
+    "params": {
+      "whitewash": 0.05
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -18,
+    "y": 5.99,
+    "z": -23.3,
+    "ry": 0
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -10,
+    "y": 5.99,
+    "z": -23.3,
+    "ry": 0
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -2,
+    "y": 5.99,
+    "z": -23.3,
+    "ry": 0
+  },
+  {
+    "part": "cave-house-front",
+    "x": -14,
+    "y": 5.96,
+    "z": -25,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue",
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "cave-house-front",
+    "x": -6,
+    "y": 5.96,
+    "z": -25,
+    "ry": 0,
+    "params": {
+      "colorway": "harbour-red",
+      "windows": 2,
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "basil-pot",
+    "x": -12.6,
+    "y": 6.05,
+    "z": -22.6,
+    "ry": 0,
+    "params": {
+      "colorway": "pale-clay"
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": -7.5,
+    "y": 6.05,
+    "z": -22.7,
+    "ry": 0,
+    "params": {
+      "colorway": "coral-blue",
+      "count": 2
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 10,
+    "y": 5.99,
+    "z": -19.3,
+    "ry": 0
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 14,
+    "y": 5.99,
+    "z": -19.3,
+    "ry": 0
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 18,
+    "y": 5.99,
+    "z": -19.3,
+    "ry": 0
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 22,
+    "y": 5.99,
+    "z": -19.3,
+    "ry": 0
+  },
+  {
+    "part": "prickly-pear",
+    "x": 10.5,
+    "y": 6,
+    "z": -18.4,
+    "ry": 0,
+    "params": {
+      "variation": 3
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 20.2,
+    "y": 6,
+    "z": -18.4,
+    "ry": 0,
+    "params": {
+      "colorway": "burgundy-ripe",
+      "variation": 6
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 26.2,
+    "y": 6.01,
+    "z": -13.4,
+    "ry": 0,
+    "params": {
+      "spike": "none",
+      "colorway": "green-century"
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 30,
+    "y": 6.01,
+    "z": -13.3,
+    "ry": 5.7,
+    "params": {
+      "colorway": "burgundy-ripe",
+      "variation": 1
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": 37.2,
+    "y": 6.01,
+    "z": -13.6,
+    "ry": 0,
+    "params": {
+      "colorway": "summer",
+      "height": 7
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 40.2,
+    "y": 6.01,
+    "z": -13.2,
+    "ry": 2.9,
+    "params": {
+      "variation": 6
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 39.6,
+    "y": 3.01,
+    "z": -9.4,
+    "ry": 0,
+    "params": {
+      "colorway": "dry-summer",
+      "spike": "budding"
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": -21.5,
+    "y": 6.01,
+    "z": -17.6,
+    "ry": 0,
+    "params": {
+      "variation": 8
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 34,
+    "y": 3,
+    "z": -10,
+    "ry": 0,
+    "params": {
+      "colorway": "oxblood-red",
+      "sideWindow": "right",
+      "shutters": 0.45,
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 34,
+    "y": 6,
+    "z": -14,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue",
+      "storeys": 2,
+      "sideWindow": "left",
+      "shutters": 0.7,
+      "whitewash": 0.12
+    }
+  },
+  {
+    "part": "rooftop-parapet-run",
+    "x": 34,
+    "y": 6,
+    "z": -8.125,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.06
+    }
+  },
+  {
+    "part": "chimney-cap",
+    "x": 35.2,
+    "y": 5.932,
+    "z": -11.2,
+    "ry": 0,
+    "params": {
+      "pots": 1
+    }
+  },
+  {
+    "part": "cave-house-front",
+    "x": -26,
+    "y": -0.04,
+    "z": -5,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre",
+      "windows": 1,
+      "sideWindows": "none",
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -22,
+    "y": -0.01,
+    "z": -3.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.36
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -27.3,
+    "y": -0.02,
+    "z": -2,
+    "ry": 90,
+    "params": {
+      "tone": 0.34
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 34,
+    "y": -0.01,
+    "z": -3.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 37.4,
+    "y": -0.02,
+    "z": -3.25,
+    "ry": 0,
+    "params": {
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -26,
+    "y": 2.99,
+    "z": -11.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -27.3,
+    "y": 2.98,
+    "z": -10,
+    "ry": 90,
+    "params": {
+      "tone": 0.47
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -30,
+    "y": 2.99,
+    "z": -7.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.3
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -31.3,
+    "y": 2.98,
+    "z": -6,
+    "ry": 90,
+    "params": {
+      "tone": 0.49
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -23.3,
+    "y": 2.98,
+    "z": -14,
+    "ry": 90,
+    "params": {
+      "tone": 0.4
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 10,
+    "y": 2.99,
+    "z": -15.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.46
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 26,
+    "y": 2.99,
+    "z": -11.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.26
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 38,
+    "y": 2.99,
+    "z": -11.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.49
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 41.2,
+    "y": 2.98,
+    "z": -11.25,
+    "ry": 0,
+    "params": {
+      "tone": 0.28
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -19.3,
+    "y": 5.98,
+    "z": -22,
+    "ry": 90,
+    "params": {
+      "tone": 0.38
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 2,
+    "y": 5.99,
+    "z": -23.7,
+    "ry": 0,
+    "params": {
+      "tone": 0.35
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -22,
+    "y": 5.99,
+    "z": -19.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.4
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -23.3,
+    "y": 5.98,
+    "z": -18,
+    "ry": 90,
+    "params": {
+      "tone": 0.39
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -26,
+    "y": 5.99,
+    "z": -15.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 26,
+    "y": 5.99,
+    "z": -15.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 30,
+    "y": 5.99,
+    "z": -15.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.3
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 38,
+    "y": 5.99,
+    "z": -15.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.48
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -34,
+    "y": -0.01,
+    "z": 4.7,
+    "ry": 0,
+    "params": {
+      "tone": 0.31
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -35.3,
+    "y": -0.02,
+    "z": 6,
+    "ry": 90,
+    "params": {
+      "tone": 0.34
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -37.2,
+    "y": -0.02,
+    "z": 8.75,
+    "ry": 0,
+    "params": {
+      "tone": 0.33
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -42,
+    "y": 2.99,
+    "z": 4.7,
+    "ry": 0,
+    "params": {
+      "tone": 0.49
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -43.3,
+    "y": 2.98,
+    "z": 6,
+    "ry": 90,
+    "params": {
+      "tone": 0.5
+    }
+  },
+  {
+    "part": "domed-church",
+    "x": 12,
+    "y": 9,
+    "z": -34,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.21
+    }
+  },
+  {
+    "part": "tiered-bell-tower",
+    "x": 18,
+    "y": 9,
+    "z": -30,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.19
+    }
+  },
+  {
+    "part": "church-bell",
+    "x": 18,
+    "y": 9,
+    "z": -30,
+    "ry": 0
+  },
+  {
+    "part": "church-bell",
+    "x": 18,
+    "y": 11.44,
+    "z": -30,
+    "ry": 0,
+    "params": {
+      "rope": false,
+      "colorway": "cast-bronze"
+    }
+  },
+  {
+    "part": "domed-chapel",
+    "x": -20,
+    "y": 9,
+    "z": -30,
+    "ry": 90,
+    "params": {
+      "whitewash": 0.24
+    }
+  },
+  {
+    "part": "church-bell",
+    "x": -16.175,
+    "y": 9.62,
+    "z": -30,
+    "ry": 90,
+    "params": {
+      "colorway": "blue-yoke"
+    }
+  },
+  {
+    "part": "stone-windmill",
+    "x": -12,
+    "y": 9,
+    "z": -36,
+    "ry": 0,
+    "params": {
+      "sails": "set",
+      "whitewash": 0.14
+    }
+  },
+  {
+    "part": "stone-windmill",
+    "x": 6,
+    "y": 9,
+    "z": -44,
+    "ry": 0,
+    "params": {
+      "sails": "furled",
+      "colorway": "island-green",
+      "whitewash": 0.2
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -14,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "sideWindow": "none",
+      "colorway": "aegean-blue",
+      "shutters": 0.83,
+      "whitewash": 0.15
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -10,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "island-green",
+      "sideWindow": "both",
+      "shutters": 0.88,
+      "storeys": 2,
+      "whitewash": 0.31
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -2,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "oxblood-red",
+      "sideWindow": "right",
+      "shutters": 0.65,
+      "whitewash": 0.23
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 2,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "ochre-yellow",
+      "sideWindow": "left",
+      "shutters": 0.54,
+      "storeys": 2,
+      "whitewash": 0.21
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -6,
+    "y": 9,
+    "z": -34,
+    "ry": 0,
+    "params": {
+      "sideWindow": "both",
+      "colorway": "island-green",
+      "shutters": 0.88,
+      "whitewash": 0.29
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 2,
+    "y": 9,
+    "z": -34,
+    "ry": 0,
+    "params": {
+      "colorway": "oxblood-red",
+      "sideWindow": "right",
+      "shutters": 0.56,
+      "storeys": 2,
+      "whitewash": 0.19
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 6,
+    "y": 9,
+    "z": -34,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "colorway": "aegean-blue",
+      "shutters": 0.57,
+      "whitewash": 0.27
+    }
+  },
+  {
+    "part": "rooftop-water-tank",
+    "x": -13.4,
+    "y": 11.956,
+    "z": -26.4,
+    "ry": 0,
+    "params": {
+      "capacity": "small",
+      "colorway": "dark-steel"
+    }
+  },
+  {
+    "part": "chimney-cap",
+    "x": -3.1,
+    "y": 11.936,
+    "z": -25.2,
+    "ry": 0,
+    "params": {
+      "pots": 2
+    }
+  },
+  {
+    "part": "solar-water-heater",
+    "x": -6,
+    "y": 11.943,
+    "z": -34.6,
+    "ry": 0,
+    "params": {
+      "collectors": 1
+    }
+  },
+  {
+    "part": "chimney-cap",
+    "x": 7.1,
+    "y": 11.936,
+    "z": -35,
+    "ry": 0,
+    "params": {
+      "colorway": "dark-clay"
+    }
+  },
+  {
+    "part": "wall-lantern",
+    "x": -5.1,
+    "y": 9,
+    "z": -32.005,
+    "ry": 0
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -14,
+    "y": 9,
+    "z": -32.3,
+    "ry": 0,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "whitewash": 0.2
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -10,
+    "y": 9,
+    "z": -32.3,
+    "ry": 0,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "whitewash": 0.17
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -6,
+    "y": 9,
+    "z": -46,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.41,
+      "tone": 0.2
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -6,
+    "y": 9,
+    "z": -42,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.46,
+      "tone": 0.23
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -2,
+    "y": 9,
+    "z": -46,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.22,
+      "tone": 0.24
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -2,
+    "y": 9,
+    "z": -42,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.33,
+      "tone": 0.3
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 2,
+    "y": 9,
+    "z": -42,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.34,
+      "tone": 0.34
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 6,
+    "y": 9,
+    "z": -42,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.32,
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 0,
+    "y": 9,
+    "z": -40,
+    "ry": 0,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "height": 0.8,
+      "piece": "corner",
+      "whitewash": 0.15
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 0,
+    "y": 9,
+    "z": -48,
+    "ry": 90,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "height": 0.8,
+      "piece": "corner",
+      "whitewash": 0.12
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -8,
+    "y": 9,
+    "z": -48,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "height": 0.8,
+      "piece": "corner",
+      "whitewash": 0.24
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -8,
+    "y": 9,
+    "z": -40,
+    "ry": -90,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "height": 0.8,
+      "piece": "corner",
+      "whitewash": 0.17
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -4,
+    "y": 9,
+    "z": -48,
+    "ry": 0,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "height": 0.8,
+      "whitewash": 0.3
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 0,
+    "y": 9,
+    "z": -44,
+    "ry": 90,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "whitewash": 0.2,
+      "height": 0.8
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -8,
+    "y": 9,
+    "z": -44,
+    "ry": 90,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "height": 0.8,
+      "whitewash": 0.16
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 11.6,
+    "y": 9,
+    "z": -44.6,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "piece": "corner",
+      "colorway": "sandstone-rubble",
+      "whitewash": 0.17
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 15.6,
+    "y": 9,
+    "z": -44.6,
+    "ry": 0,
+    "params": {
+      "colorway": "sandstone-rubble",
+      "whitewash": 0.22
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 19.6,
+    "y": 9,
+    "z": -44.6,
+    "ry": 90,
+    "params": {
+      "piece": "corner",
+      "colorway": "sandstone-rubble",
+      "whitewash": 0.27
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 19.6,
+    "y": 9,
+    "z": -40.6,
+    "ry": -90,
+    "params": {
+      "piece": "end",
+      "colorway": "sandstone-rubble",
+      "whitewash": 0.16
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 14.2,
+    "y": 9.01,
+    "z": -42.5,
+    "ry": 51.6,
+    "params": {
+      "spread": 0.8,
+      "twist": 0.3
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 17.5,
+    "y": 9.01,
+    "z": -42,
+    "ry": 42.5,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "shaded-grove",
+      "spread": 0.75
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 10.6,
+    "y": 9.01,
+    "z": -46.4,
+    "ry": 0,
+    "params": {
+      "spike": "none",
+      "colorway": "green-century"
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 21.6,
+    "y": 9.01,
+    "z": -37.6,
+    "ry": 84.3,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "variation": 2
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": -17.6,
+    "y": 9.01,
+    "z": -38.8,
+    "ry": 22.9,
+    "params": {
+      "colorway": "dusty-olive",
+      "variation": 5
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": -21.6,
+    "y": 9.01,
+    "z": -34.4,
+    "ry": 0,
+    "params": {
+      "spike": "budding",
+      "colorway": "coastal-grey"
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": -6,
+    "y": 9,
+    "z": -26,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.19,
+      "tone": 0.22
+    }
+  },
+  {
+    "part": "shaded-bench",
+    "x": -6,
+    "y": 9.05,
+    "z": -25.4,
+    "ry": 0,
+    "params": {
+      "colorway": "island-white",
+      "length": 2.6
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": -4.45,
+    "y": 9.05,
+    "z": -24.45,
+    "ry": 17.2,
+    "params": {
+      "count": 2,
+      "colorway": "olive-yellow"
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": -22.5,
+    "y": 9.01,
+    "z": -26.2,
+    "ry": 0
+  },
+  {
+    "part": "pencil-cypress",
+    "x": -17.5,
+    "y": 9.01,
+    "z": -26.2,
+    "ry": 0,
+    "params": {
+      "height": 9
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": 8.9,
+    "y": 9.06,
+    "z": -26.6,
+    "ry": 0,
+    "params": {
+      "colorway": "churchyard",
+      "height": 9.5
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": 15.1,
+    "y": 9.06,
+    "z": -26.6,
+    "ry": 0,
+    "params": {
+      "colorway": "churchyard",
+      "height": 9.5
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": -19,
+    "y": 9.01,
+    "z": -36.5,
+    "ry": 0,
+    "params": {
+      "height": 7.5
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": 6.5,
+    "y": 9.01,
+    "z": -37.5,
+    "ry": 0,
+    "params": {
+      "colorway": "summer",
+      "height": 8.5
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": -15.6,
+    "y": 9.01,
+    "z": -33.5,
+    "ry": 0,
+    "params": {
+      "height": 7
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": -8.4,
+    "y": 9.01,
+    "z": -33.5,
+    "ry": 0,
+    "params": {
+      "colorway": "summer",
+      "height": 7.8
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": -7.3,
+    "y": 9.06,
+    "z": -27.3,
+    "ry": 0,
+    "params": {
+      "height": 8.2
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": -4.7,
+    "y": 9.06,
+    "z": -27.3,
+    "ry": 0,
+    "params": {
+      "colorway": "churchyard",
+      "height": 7.4
+    }
+  },
+  {
+    "part": "dovecote-tower",
+    "x": -26,
+    "y": 9,
+    "z": -24,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.12
+    }
+  },
+  {
+    "part": "shaded-bench",
+    "x": 16.5,
+    "y": 9.05,
+    "z": -20.9,
+    "ry": 0,
+    "params": {
+      "colorway": "fresh-cane"
+    }
+  },
+  {
+    "part": "harbour-lamp-post",
+    "x": 21.5,
+    "y": 9.05,
+    "z": -22.6,
+    "ry": -22.9,
+    "params": {
+      "colorway": "aegean-blue",
+      "height": 3.2
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 27,
+    "y": 9,
+    "z": -20,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre-yellow",
+      "whitewash": 0.1,
+      "sideWindow": "left",
+      "shutters": 0.6
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 31,
+    "y": 9,
+    "z": -20,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-blue",
+      "storeys": 2,
+      "sideWindow": "right",
+      "whitewash": 0.12
+    }
+  },
+  {
+    "part": "rooftop-water-tank",
+    "x": 31.4,
+    "y": 14.951,
+    "z": -20.6,
+    "ry": 0
+  },
+  {
+    "part": "prickly-pear",
+    "x": 36.6,
+    "y": 9.01,
+    "z": -18,
+    "ry": 80.2,
+    "params": {
+      "variation": 7
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 24.6,
+    "y": 9.01,
+    "z": -17.6,
+    "ry": 0,
+    "params": {
+      "spike": "none",
+      "colorway": "dry-summer"
+    }
+  },
+  {
+    "part": "stepped-lane-run",
+    "x": -28,
+    "y": 0,
+    "z": 2,
+    "ry": 90,
+    "params": {
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -34,
+    "y": 3,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "colorway": "oxblood-red",
+      "sideWindow": "right",
+      "shutters": 0.7,
+      "whitewash": 0.12
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -38,
+    "y": 3,
+    "z": 2,
+    "ry": 90,
+    "params": {
+      "sideWindow": "none",
+      "whitewash": 0.1,
+      "colorway": "aegean-blue",
+      "shutters": 0.35
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -38,
+    "y": 6,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "colorway": "island-green",
+      "sideWindow": "left",
+      "whitewash": 0.07
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -30,
+    "y": 3,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre-yellow",
+      "storeys": 2,
+      "sideWindow": "none",
+      "shutters": 0.8,
+      "whitewash": 0.04
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -26,
+    "y": 3,
+    "z": -6,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "island-green",
+      "storeys": 2,
+      "sideWindow": "none",
+      "whitewash": 0.12
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -22,
+    "y": 3,
+    "z": -6,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "oxblood-red",
+      "sideWindow": "left",
+      "shutters": 0.25,
+      "whitewash": 0.13
+    }
+  },
+  {
+    "part": "solar-water-heater",
+    "x": -30,
+    "y": 8.946,
+    "z": -2.5,
+    "ry": 0,
+    "params": {
+      "colorway": "green"
+    }
+  },
+  {
+    "part": "rooftop-water-tank",
+    "x": -25.7,
+    "y": 8.946,
+    "z": -5.5,
+    "ry": 90,
+    "params": {
+      "capacity": "long"
+    }
+  },
+  {
+    "part": "chimney-cap",
+    "x": -39.1,
+    "y": 5.932,
+    "z": 3.2,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre-clay",
+      "pots": 1
+    }
+  },
+  {
+    "part": "wall-lantern",
+    "x": -33.1,
+    "y": 3,
+    "z": -0.005,
+    "ry": 0
+  },
+  {
+    "part": "bougainvillea",
+    "x": -35.2,
+    "y": 3,
+    "z": 0,
+    "ry": 0,
+    "params": {
+      "spread": "young",
+      "variation": "c"
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": -37.8,
+    "y": 3.01,
+    "z": 5.2,
+    "ry": 0,
+    "params": {
+      "spike": "none"
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": -34.4,
+    "y": 0.01,
+    "z": 9.5,
+    "ry": 22.9,
+    "params": {
+      "variation": 5
+    }
+  },
+  {
+    "part": "painted-rowing-boat",
+    "x": -31.5,
+    "y": 0.27,
+    "z": 10.6,
+    "ry": 65.9,
+    "rz": 4.6,
+    "params": {
+      "oars": "none",
+      "colorway": "blue-ochre"
+    }
+  },
+  {
+    "part": "saffron-net-heap",
+    "x": -27.4,
+    "y": 0.01,
+    "z": 7.4,
+    "ry": 28.6,
+    "params": {
+      "colorway": "olive-green",
+      "length": 1.7
+    }
+  },
+  {
+    "part": "fish-crate",
+    "x": -25.6,
+    "y": 0.01,
+    "z": 9.6,
+    "ry": 22.9,
+    "params": {
+      "count": 2,
+      "colorway": "salt-grey",
+      "fishCount": 4
+    }
+  },
+  {
+    "part": "octopus-drying-line",
+    "x": -33.8,
+    "y": 0.01,
+    "z": 6.8,
+    "ry": 14.3,
+    "params": {
+      "colorway": "tarred-timber",
+      "count": 3
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 34,
+    "y": 0,
+    "z": 14,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.48,
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 38,
+    "y": 0,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.4,
+      "tone": 0.48
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 30,
+    "y": 0,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.44,
+      "tone": 0.22
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 34,
+    "y": 0,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.4,
+      "tone": 0.26
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 30,
+    "y": 0,
+    "z": 26,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.34,
+      "tone": 0.45
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 34,
+    "y": 0,
+    "z": 26,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.18,
+      "tone": 0.36
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 34,
+    "y": 0,
+    "z": 30,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.36,
+      "tone": 0.43
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 38.5,
+    "y": 0,
+    "z": 21.5,
+    "ry": -90,
+    "params": {
+      "colorway": "island-green",
+      "whitewash": 0.1,
+      "sideWindow": "right",
+      "shutters": 0.5
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 38.5,
+    "y": 0,
+    "z": 26,
+    "ry": -90,
+    "params": {
+      "colorway": "aegean-blue",
+      "storeys": 2,
+      "sideWindow": "left",
+      "whitewash": 0.15
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": 38.5,
+    "y": 0,
+    "z": 14,
+    "ry": -90,
+    "params": {
+      "colorway": "oxblood-red",
+      "sideWindow": "right",
+      "shutters": 0.65,
+      "whitewash": 0.09
+    }
+  },
+  {
+    "part": "chimney-cap",
+    "x": 39.4,
+    "y": 2.942,
+    "z": 22.4,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre-clay",
+      "pots": 2
+    }
+  },
+  {
+    "part": "rooftop-water-tank",
+    "x": 39.3,
+    "y": 2.956,
+    "z": 13.2,
+    "ry": 0,
+    "params": {
+      "capacity": "small"
+    }
+  },
+  {
+    "part": "wall-lantern",
+    "x": 36.505,
+    "y": 0,
+    "z": 20.6,
+    "ry": -90
+  },
+  {
+    "part": "wall-lantern",
+    "x": 36.505,
+    "y": 0,
+    "z": 14.9,
+    "ry": -90
+  },
+  {
+    "part": "cannon-bollard",
+    "x": 24.65,
+    "y": 0.045,
+    "z": 22,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-navy"
+    }
+  },
+  {
+    "part": "saffron-net-heap",
+    "x": 29.4,
+    "y": 0.05,
+    "z": 21.9,
+    "ry": 74.5,
+    "params": {
+      "colorway": "aegean-blue"
+    }
+  },
+  {
+    "part": "fish-crate",
+    "x": 29,
+    "y": 0.05,
+    "z": 24.4,
+    "ry": 40.1,
+    "params": {
+      "count": 3,
+      "colorway": "oiled",
+      "fishCount": 8
+    }
+  },
+  {
+    "part": "fish-crate",
+    "x": 29.7,
+    "y": 0.05,
+    "z": 25.1,
+    "ry": 11.5,
+    "params": {
+      "count": 2,
+      "colorway": "salt-grey"
+    }
+  },
+  {
+    "part": "fish-crate",
+    "x": 34.4,
+    "y": 0.05,
+    "z": 22.6,
+    "ry": 80.2,
+    "params": {
+      "count": 4
+    }
+  },
+  {
+    "part": "octopus-drying-line",
+    "x": 29.6,
+    "y": 0.05,
+    "z": 14.2,
+    "ry": 90,
+    "params": {
+      "count": 4
+    }
+  },
+  {
+    "part": "octopus-drying-line",
+    "x": 28.8,
+    "y": 0.05,
+    "z": 26.9,
+    "ry": 90,
+    "params": {
+      "colorway": "tarred-timber",
+      "count": 5
+    }
+  },
+  {
+    "part": "pack-donkey",
+    "x": 33.6,
+    "y": 0.05,
+    "z": 12.8,
+    "ry": -34.4,
+    "params": {
+      "withers": 1.05,
+      "build": 0.55,
+      "mane": 1
+    }
+  },
+  {
+    "part": "caique",
+    "x": 41.4,
+    "y": 0.45,
+    "z": 17.8,
+    "ry": 87.7,
+    "rx": -180,
+    "rz": -176.6,
+    "params": {
+      "sail": "none",
+      "colorway": "harbour-red"
+    }
+  },
+  {
+    "part": "painted-rowing-boat",
+    "x": 32.3,
+    "y": -0.68,
+    "z": 34,
+    "ry": 83.1,
+    "rx": -180,
+    "rz": 175.4,
+    "params": {
+      "colorway": "green-white",
+      "oars": "shipped"
+    }
+  },
+  {
+    "part": "painted-rowing-boat",
+    "x": 38,
+    "y": 0.27,
+    "z": 34.4,
+    "ry": 78.5,
+    "rx": -180,
+    "rz": -174.8,
+    "params": {
+      "oars": "none",
+      "colorway": "white-blue",
+      "thwarts": 2
+    }
+  },
+  {
+    "part": "saffron-net-heap",
+    "x": 29.3,
+    "y": -0.94,
+    "z": 30.3,
+    "ry": 22.9,
+    "params": {
+      "colorway": "olive-green",
+      "length": 1.4
+    }
+  },
+  {
+    "part": "fish-crate",
+    "x": 30.4,
+    "y": -0.94,
+    "z": 29.5,
+    "ry": 71.1,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "oiled",
+      "count": 2,
+      "fishCount": 3
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -26,
+    "y": 6,
+    "z": -11.82,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.15
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": -28.1,
+    "y": 6.01,
+    "z": -14.2,
+    "ry": 68.8,
+    "params": {
+      "colorway": "shaded-grove",
+      "spread": 0.8,
+      "twist": 0.5
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -22,
+    "y": 6,
+    "z": -15.82,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.13
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -18,
+    "y": 6,
+    "z": -15.82,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.09
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": -18.2,
+    "y": 6.01,
+    "z": -18.3,
+    "ry": 31,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "spread": 0.75,
+      "twist": 0.2
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": -21.2,
+    "y": 7,
+    "z": -15.82,
+    "ry": 0,
+    "params": {
+      "colorway": "olive-tin",
+      "count": 3
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -30,
+    "y": 9,
+    "z": -15.82,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.08
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -26,
+    "y": 9,
+    "z": -15.82,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.09
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": -25.4,
+    "y": 10,
+    "z": -15.82,
+    "ry": 5.7,
+    "params": {
+      "colorway": "coral-blue",
+      "count": 2
+    }
+  },
+  {
+    "part": "basil-pot",
+    "x": -24.6,
+    "y": 9.01,
+    "z": -21.5,
+    "ry": 0,
+    "params": {
+      "colorway": "pale-clay"
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": -26.1,
+    "y": 9.01,
+    "z": -27.8,
+    "ry": 90,
+    "params": {
+      "variation": 7,
+      "colorway": "summer-fruit"
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": -25.8,
+    "y": 9.01,
+    "z": -30.1,
+    "ry": 0,
+    "params": {
+      "spike": "none",
+      "colorway": "dry-summer"
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -34,
+    "y": 6,
+    "z": -4.22,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": -35,
+    "y": 6.01,
+    "z": -6.4,
+    "ry": 22.9,
+    "params": {
+      "colorway": "sunbleached",
+      "spread": 0.75
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": -34.4,
+    "y": 0.01,
+    "z": 5.7,
+    "ry": 0,
+    "params": {
+      "spike": "none",
+      "colorway": "coastal-grey"
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -42,
+    "y": 5.99,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "sideWindow": "none",
+      "colorway": "aegean-blue",
+      "shutters": 0.55,
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -46,
+    "y": 5.99,
+    "z": 0.7,
+    "ry": 0,
+    "params": {
+      "tone": 0.49
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -43.82,
+    "y": 6,
+    "z": 8.18,
+    "ry": 0,
+    "params": {
+      "piece": "corner",
+      "whitewash": 0.07
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": -41.62,
+    "y": 6,
+    "z": 4.18,
+    "ry": 0,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.08
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -46,
+    "y": 2.99,
+    "z": 8.7,
+    "ry": 0,
+    "params": {
+      "tone": 0.46
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": -46.4,
+    "y": 6.01,
+    "z": 4.4,
+    "ry": 51.6,
+    "params": {
+      "colorway": "shaded-grove",
+      "spread": 0.65,
+      "twist": 0.4
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": -42.4,
+    "y": 7,
+    "z": 4.18,
+    "ry": 0,
+    "params": {
+      "colorway": "scarlet",
+      "count": 3
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": -48.2,
+    "y": 6.01,
+    "z": 2.2,
+    "ry": 0,
+    "params": {
+      "colorway": "churchyard",
+      "height": 8.4
+    }
+  },
+  {
+    "part": "pencil-cypress",
+    "x": -48.2,
+    "y": 6.01,
+    "z": 6.2,
+    "ry": 0,
+    "params": {
+      "height": 7.2
+    }
+  },
+  {
+    "part": "cube-house-module",
+    "x": -42,
+    "y": 2.99,
+    "z": 10,
+    "ry": 0,
+    "params": {
+      "colorway": "ochre-yellow",
+      "sideWindow": "left",
+      "shutters": 0.3,
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -42,
+    "y": -0.01,
+    "z": 12.7,
+    "ry": 0,
+    "params": {
+      "tone": 0.37
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -39.3,
+    "y": -0.03,
+    "z": 10.2,
+    "ry": 90,
+    "params": {
+      "tone": 0.28
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -43.3,
+    "y": -0.02,
+    "z": 13.6,
+    "ry": 90,
+    "params": {
+      "tone": 0.38
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": -46.8,
+    "y": 3.01,
+    "z": 10.2,
+    "ry": 0,
+    "params": {
+      "spike": "budding",
+      "colorway": "coastal-grey"
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -39.3,
+    "y": 5.98,
+    "z": -6,
+    "ry": 90,
+    "params": {
+      "tone": 0.34
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -38,
+    "y": 5.99,
+    "z": -7.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.42
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": -38.2,
+    "y": 6.01,
+    "z": -6.6,
+    "ry": 2.9,
+    "params": {
+      "variation": 2,
+      "colorway": "summer-fruit"
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -35.3,
+    "y": 5.98,
+    "z": -9.2,
+    "ry": 90,
+    "params": {
+      "tone": 0.4
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": -31.8,
+    "y": 6.01,
+    "z": -8.9,
+    "ry": 63,
+    "params": {
+      "spread": 0.65,
+      "colorway": "island-silver"
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": -30,
+    "y": 5.99,
+    "z": -15.3,
+    "ry": 0,
+    "params": {
+      "tone": 0.44
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 14.6,
+    "y": 6.01,
+    "z": -17.6,
+    "ry": 17.2,
+    "params": {
+      "spread": 0.8,
+      "colorway": "island-silver"
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 17.9,
+    "y": 6.01,
+    "z": -18.2,
+    "ry": 0,
+    "params": {
+      "spike": "none",
+      "colorway": "coastal-grey"
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 26,
+    "y": 9,
+    "z": -15.82,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.14
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 30,
+    "y": 9,
+    "z": -15.82,
+    "ry": 0,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 38,
+    "y": 9,
+    "z": -15.82,
+    "ry": 0,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": 27.3,
+    "y": 10,
+    "z": -15.82,
+    "ry": 0,
+    "params": {
+      "colorway": "scarlet",
+      "count": 4
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": 30.9,
+    "y": 10,
+    "z": -15.82,
+    "ry": 8.6,
+    "params": {
+      "colorway": "turquoise-tin",
+      "count": 2
+    }
+  },
+  {
+    "part": "basil-pot",
+    "x": 25.3,
+    "y": 9.01,
+    "z": -17.6,
+    "ry": 0,
+    "params": {
+      "colorway": "aegean-band"
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 34.4,
+    "y": 9.01,
+    "z": -18.7,
+    "ry": 0,
+    "params": {
+      "spike": "none",
+      "colorway": "green-century"
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 26,
+    "y": 6,
+    "z": -11.82,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.05
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 38,
+    "y": 6,
+    "z": -11.82,
+    "ry": 0,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.06
+    }
+  },
+  {
+    "part": "geranium-tins",
+    "x": 37.4,
+    "y": 7,
+    "z": -11.82,
+    "ry": 0,
+    "params": {
+      "colorway": "crimson-ochre",
+      "count": 3
+    }
+  },
+  {
+    "part": "lane-paving-tile",
+    "x": 38,
+    "y": 0,
+    "z": -2,
+    "ry": 0,
+    "params": {
+      "whitewash": 0.51,
+      "tone": 0.33
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 37.6,
+    "y": 0.01,
+    "z": 2.2,
+    "ry": 0,
+    "params": {
+      "spike": "flowering",
+      "colorway": "dry-summer"
+    }
+  },
+  {
+    "part": "terrace-retaining-wall-run",
+    "x": 40,
+    "y": -0.03,
+    "z": -3.28,
+    "ry": 0,
+    "params": {
+      "tone": 0.37
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 42.9,
+    "y": 3.01,
+    "z": -10.4,
+    "ry": 90,
+    "params": {
+      "colorway": "dusty-olive",
+      "variation": 3
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 42.8,
+    "y": 3.01,
+    "z": -6.4,
+    "ry": 0,
+    "params": {
+      "spike": "none",
+      "colorway": "green-century"
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 41.8,
+    "y": 6.01,
+    "z": -14.4,
+    "ry": 84.3,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "burgundy-ripe",
+      "variation": 7
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 39.2,
+    "y": 9.01,
+    "z": -18.8,
+    "ry": 0,
+    "params": {
+      "spike": "none",
+      "colorway": "dry-summer"
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 28.3,
+    "y": 9.01,
+    "z": -25.6,
+    "ry": 11.5,
+    "params": {
+      "variation": 4
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": -11,
+    "y": 9.01,
+    "z": -45.2,
+    "ry": 82.6,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "old-wood",
+      "spread": 0.8,
+      "twist": 0.8
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 21,
+    "y": 9.01,
+    "z": -34.6,
+    "ry": 28.6,
+    "params": {
+      "spread": 0.8,
+      "colorway": "island-silver",
+      "twist": 0.4
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 43.2,
+    "y": 0,
+    "z": 23,
+    "ry": 90,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.08
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 43.2,
+    "y": 0,
+    "z": 27,
+    "ry": 90,
+    "params": {
+      "whitewash": 0.04
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 43.2,
+    "y": 0,
+    "z": 31,
+    "ry": 0,
+    "params": {
+      "piece": "corner",
+      "whitewash": 0.11
+    }
+  },
+  {
+    "part": "garden-wall-run",
+    "x": 39.2,
+    "y": 0,
+    "z": 31,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "piece": "end",
+      "whitewash": 0.06
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 42.6,
+    "y": 0.01,
+    "z": 21.2,
+    "ry": 90,
+    "params": {
+      "variation": 1,
+      "colorway": "summer-fruit"
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 42.4,
+    "y": 0.01,
+    "z": 26.4,
+    "ry": 85.4,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "variation": 5
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 42.1,
+    "y": 0.01,
+    "z": 24.6,
+    "ry": 45.8,
+    "params": {
+      "spread": 0.8,
+      "colorway": "island-silver",
+      "twist": 0.7
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 41.2,
+    "y": 0.01,
+    "z": 29.4,
+    "ry": 80.2,
+    "params": {
+      "colorway": "shaded-grove",
+      "spread": 0.75,
+      "twist": 0.3
+    }
+  },
+  {
+    "part": "flowering-agave",
+    "x": 37.9,
+    "y": 0.01,
+    "z": 29.6,
+    "ry": 0,
+    "params": {
+      "spike": "budding",
+      "colorway": "coastal-grey"
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 40.5,
+    "y": 0.01,
+    "z": 33,
+    "ry": 53.9,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "old-wood",
+      "spread": 0.8
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 37,
+    "y": 0.01,
+    "z": 32.4,
+    "ry": 2.9,
+    "params": {
+      "colorway": "dusty-olive",
+      "variation": 6
+    }
+  },
+  {
+    "part": "prickly-pear",
+    "x": 41.6,
+    "y": 0.01,
+    "z": 12.8,
+    "ry": 72.8,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "colorway": "dusty-olive",
+      "variation": 8
+    }
+  },
+  {
+    "part": "olive-tree",
+    "x": 44.8,
+    "y": 0.01,
+    "z": 14.6,
+    "ry": 17.2,
+    "params": {
+      "spread": 0.7,
+      "colorway": "island-silver",
+      "twist": 0.5
+    }
+  },
+  {
+    "part": "fish-crate",
+    "x": 34.6,
+    "y": 0.05,
+    "z": 15.1,
+    "ry": 68.8,
+    "params": {
+      "count": 4,
+      "colorway": "salt-grey",
+      "fishCount": 5
+    }
+  },
+  {
+    "part": "net-mending-fisherman",
+    "x": -18.5,
+    "y": 0.08,
+    "z": -2.24,
+    "ry": 0,
+    "anim": "Sitting talking",
+    "params": {
+      "height": 1.86,
+      "build": 0.35,
+      "headSize": 0.97,
+      "moustacheSize": 0.8
+    }
+  },
+  {
+    "part": "net-mending-fisherman",
+    "x": -12,
+    "y": 0.045,
+    "z": 8.6,
+    "ry": 0,
+    "anim": "Fixing",
+    "params": {
+      "height": 1.76,
+      "build": 0.65,
+      "moustacheSize": 1.15
+    }
+  },
+  {
+    "part": "older-woman-with-basket",
+    "x": 6,
+    "y": 0.13,
+    "z": -1.823,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "anim": "Sitting",
+    "params": {
+      "height": 1.7,
+      "build": 0.7,
+      "bun": 0.85,
+      "skirtFlare": 0.3
+    }
+  },
+  {
+    "part": "sun-hat-visitor",
+    "x": 6,
+    "y": 0.03,
+    "z": -2.577,
+    "ry": 0,
+    "anim": "Sitting talking",
+    "params": {
+      "height": 1.86,
+      "build": 0.4,
+      "brimWidth": 0.8,
+      "shortsLength": 0.3
+    }
+  },
+  {
+    "part": "taverna-waiter",
+    "x": 8.1,
+    "y": 0.05,
+    "z": -1.1,
+    "ry": -90,
+    "anim": "Talking"
+  },
+  {
+    "part": "older-woman-with-basket",
+    "x": 23.8,
+    "y": 0.05,
+    "z": -0.4,
+    "ry": 20.1,
+    "rx": -180,
+    "rz": -180,
+    "params": {
+      "height": 1.62,
+      "build": 0.3,
+      "headSize": 0.78
+    }
+  },
+  {
+    "part": "net-mending-fisherman",
+    "x": 16,
+    "y": 0.08,
+    "z": -0.84,
+    "ry": 0,
+    "anim": "Sitting",
+    "params": {
+      "height": 1.72,
+      "build": 0.55,
+      "headSize": 1,
+      "moustacheSize": 1
+    }
+  },
+  {
+    "part": "sun-hat-visitor",
+    "x": 16,
+    "y": 0.08,
+    "z": -0.36,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "anim": "Sitting talking",
+    "params": {
+      "height": 1.75,
+      "build": 0.5,
+      "brimWidth": 0.5,
+      "shortsLength": 0.5
+    }
+  },
+  {
+    "part": "older-woman-with-basket",
+    "x": 21.6,
+    "y": 0.15,
+    "z": -0.74,
+    "ry": 0,
+    "anim": "Sitting talking",
+    "params": {
+      "height": 1.6,
+      "build": 0.55,
+      "bun": 1.1
+    }
+  },
+  {
+    "part": "sun-hat-visitor",
+    "x": 17.4,
+    "y": 0.045,
+    "z": 9.8,
+    "ry": 34.4,
+    "params": {
+      "height": 1.7,
+      "build": 0.7,
+      "brimWidth": 0.3,
+      "hatTilt": 0.8
+    }
+  },
+  {
+    "part": "sun-hat-visitor",
+    "x": 14.5,
+    "y": 9.05,
+    "z": -24.5,
+    "ry": 0,
+    "rx": -180,
+    "rz": -180,
+    "anim": "Phone call",
+    "params": {
+      "height": 1.78,
+      "build": 0.55,
+      "headSize": 1.04,
+      "shortsLength": 0.8,
+      "brimWidth": 0.6
+    }
+  },
+  {
+    "part": "older-woman-with-basket",
+    "x": -13,
+    "y": 6.05,
+    "z": -21.5,
+    "ry": 90,
+    "params": {
+      "height": 1.58,
+      "build": 0.5,
+      "skirtFlare": 0.7,
+      "bun": 1.2
+    }
+  },
+  {
+    "part": "pack-donkey",
+    "x": -4.6,
+    "y": 0.05,
+    "z": -1.6,
+    "ry": 90
+  },
+  {
+    "part": "net-mending-fisherman",
+    "x": -28.4,
+    "y": 0.01,
+    "z": 8.4,
+    "ry": 44.8,
+    "rx": -180,
+    "rz": -180,
+    "anim": "Fixing",
+    "params": {
+      "height": 1.7,
+      "build": 0.5,
+      "headSize": 1.03,
+      "moustacheSize": 0.5
+    }
+  },
+  {
+    "part": "net-mending-fisherman",
+    "x": 30.7,
+    "y": 0.05,
+    "z": 21.3,
+    "ry": -72.8,
+    "rx": 180,
+    "rz": 180,
+    "anim": "Fixing",
+    "params": {
+      "height": 1.8,
+      "build": 0.45,
+      "headSize": 0.95,
+      "moustacheSize": 1.3
+    }
+  },
+  {
+    "part": "older-woman-with-basket",
+    "x": -14.6,
+    "y": 9.05,
+    "z": -29.4,
+    "ry": -61.4,
+    "params": {
+      "height": 1.66,
+      "build": 0.42,
+      "headSize": 0.9,
+      "bun": 1,
+      "skirtFlare": 0.5
+    }
+  }
+]
