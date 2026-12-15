@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Wolfram Ruliad Demo</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <h1>Wolfram Ruliad Model — интерактивное демо</h1>
+
+    <section>
+        <h2>Rule 110 (несводимость)</h2>
+        <button onclick="loadRule110()">Запустить</button>
+        <div id="rule110-grid"></div>
+    </section>
+
+    <section>
+        <h2>Эффективная энтропия</h2>
+        <label>Бюджет: <input id="budget" type="number" value="1000"></label>
+        <button onclick="loadEntropy()">Показать</button>
+        <div id="entropy-plot"></div>
+    </section>
+
+    <section>
+        <h2>Мультипутевая система</h2>
+        <button onclick="loadMultiway()">Показать</button>
+        <div id="multiway-plot"></div>
+    </section>
+
+    <section>
+        <h2>P vs NP бенчмарк</h2>
+        <button onclick="loadBenchmark()">Запустить</button>
+        <div id="benchmark-plot"></div>
+    </section>
+
+    <section>
+        <h2>Квантовый скепсис</h2>
+        <button onclick="loadQuantum()">Запустить</button>
+        <pre id="quantum-out"></pre>
+    </section>
+
+    <script>
+    async function loadRule110() {
+        const r = await fetch('/api/rule110?width=80&steps=60');
+        const data = await r.json();
+        Plotly.newPlot('rule110-grid', [{
+            z: data.grid, type: 'heatmap', colorscale: 'Greys',
+            showscale: false
+        }], {title: 'Rule 110', margin: {t: 40}});
+    }
+
+    async function loadEntropy() {
+        const b = document.getElementById('budget').value;
+        const r = await fetch(`/api/entropy?budget=${b}`);
+        const data = await r.json();
+        Plotly.newPlot('entropy-plot', [{
+            y: data.curve, type: 'scatter', mode: 'lines'
+        }], {title: `S_eff(t), budget=${data.budget}`});
+    }
+
+    async function loadMultiway() {
+        const r = await fetch('/api/multiway?depth=3');
+        const data = await r.json();
+        const x = data.nodes.map(n => n.depth);
+        const y = data.nodes.map(n => Math.random());
+        Plotly.newPlot('multiway-plot', [{
+            x, y, mode: 'markers', type: 'scatter',
+            marker: {size: 12}
+        }], {title: 'Мультипутевая система'});
+    }
+
+    async function loadBenchmark() {
+        const r = await fetch('/api/benchmark?sizes=5,10,15');
+        const data = await r.json();
+        const byAlgo = {};
+        for (const row of data.results) {
+            (byAlgo[row.algorithm] = byAlgo[row.algorithm] || []).push(row);
+        }
+        const traces = Object.entries(byAlgo).map(([name, rows]) => ({
+            x: rows.map(r => r.n),
+            y: rows.map(r => r.steps),
+            mode: 'lines+markers',
+            name
+        }));
+        Plotly.newPlot('benchmark-plot', traces, {
+            title: 'P vs NP: шаги vs n',
+            yaxis: {type: 'log'}
+        });
+    }
+
+    async function loadQuantum() {
+        const r = await fetch('/api/quantum?sizes=4,6,8');
+        const data = await r.json();
+        document.getElementById('quantum-out').textContent =
+            JSON.stringify(data, null, 2);
+    }
+    </script>
+</body>
+</html>
