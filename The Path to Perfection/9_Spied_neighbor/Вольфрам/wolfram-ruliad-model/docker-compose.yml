@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  test:
+    build: .
+    command: pytest tests/ -v
+    volumes:
+      - .:/app
+
+  benchmark:
+    build: .
+    command: python -m ruliad.cli benchmark --sizes 5 10 15 20
+    volumes:
+      - .:/app
+
+  viz:
+    build: .
+    command: python viz/visualize_entropy.py
+    volumes:
+      - .:/app
+      - ./output:/app/output
+    environment:
+      - MPLBACKEND=Agg
+
+  web:
+    build: .
+    command: uvicorn web.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+
+  notebook:
+    build: .
+    command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/app
