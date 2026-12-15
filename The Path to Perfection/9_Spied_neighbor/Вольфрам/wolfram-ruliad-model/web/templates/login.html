@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Вход в Ruliad Demo</h1>
+    <section>
+        <h2>Регистрация</h2>
+        <input id="reg-user" placeholder="username">
+        <input id="reg-pass" type="password" placeholder="password">
+        <button onclick="register()">Зарегистрироваться</button>
+    </section>
+    <section>
+        <h2>Вход</h2>
+        <input id="login-user" placeholder="username">
+        <input id="login-pass" type="password" placeholder="password">
+        <button onclick="login()">Войти</button>
+    </section>
+    <pre id="out"></pre>
+    <script>
+    async function register() {
+        const u = document.getElementById('reg-user').value;
+        const p = document.getElementById('reg-pass').value;
+        const r = await fetch(`/auth/register?username=${u}&password=${p}`, {method: 'POST'});
+        document.getElementById('out').textContent = await r.text();
+    }
+    async function login() {
+        const u = document.getElementById('login-user').value;
+        const p = document.getElementById('login-pass').value;
+        const form = new FormData();
+        form.append('username', u);
+        form.append('password', p);
+        const r = await fetch('/auth/token', {method: 'POST', body: form});
+        const data = await r.json();
+        if (data.access_token) {
+            localStorage.setItem('token', data.access_token);
+            document.getElementById('out').textContent = 'Токен сохранён';
+        } else {
+            document.getElementById('out').textContent = JSON.stringify(data);
+        }
+    }
+    </script>
+</body>
+</html>
