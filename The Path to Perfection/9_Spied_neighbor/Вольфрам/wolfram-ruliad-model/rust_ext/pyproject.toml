@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.4"]
+build-backend = "maturin"
+
+[project]
+name = "ruliad_rs"
+version = "0.1.0"
+description = "Rust acceleration for Wolfram Ruliad Model"
+requires-python = ">=3.10"
+
+[tool.maturin]
+module-name = "ruliad_rs"
