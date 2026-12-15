@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Рулиада 3D</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #0a0a0a; }
+        #info {
+            position: absolute; top: 10px; left: 10px;
+            color: #e2e8f0; font-family: monospace;
+            background: rgba(0,0,0,0.5);
+            padding: 8px; border-radius: 4px;
+        }
+        #controls {
+            position: absolute; bottom: 10px; left: 10px;
+            color: white; font-family: monospace;
+        }
+        button {
+            background: #3b82f6; color: white; border: none;
+            padding: 6px 12px; border-radius: 4px;
+            cursor: pointer; margin: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div id="info">Рулиада: 3D-визуализация мультипутевой системы</div>
+    <div id="controls">
+        <button onclick="loadDepth(2)">Глубина 2</button>
+        <button onclick="loadDepth(3)">Глубина 3</button>
+        <button onclick="loadDepth(4)">Глубина 4</button>
+    </div>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="/static/ruliad3d.js"></script>
+</body>
+</html>
