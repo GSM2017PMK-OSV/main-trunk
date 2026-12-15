@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wolfram-ruliad-model"
+version = "0.4.0"
+description = "Executable formalization of Wolfram's ruliad ideas"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "networkx>=3.1"]
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.7"]
+web = [
+    "fastapi>=0.104", "uvicorn>=0.24", "jinja2>=3.1",
+    "plotly>=5.18", "strawberry-graphql[fastapi]>=0.220",
+    "python-multipart>=0.0.6", "websockets>=12.0",
+]
+verify = ["z3-solver>=4.12", "sympy>=1.12"]
+gpu = ["cupy-cuda12x>=13.0"]
+jax = ["jax>=0.4", "jaxlib>=0.4"]
+rust = ["maturin>=1.4"]
+dev = ["pytest>=7.4", "ruff>=0.1", "httpx>=0.25", "jupyter>=1.0"]
+all = [
+    "matplotlib>=3.7", "fastapi>=0.104", "uvicorn>=0.24",
+    "jinja2>=3.1", "plotly>=5.18",
+    "strawberry-graphql[fastapi]>=0.220",
+    "python-multipart>=0.0.6", "websockets>=12.0",
+    "z3-solver>=4.12", "sympy>=1.12",
+    "pytest>=7.4", "ruff>=0.1", "httpx>=0.25", "jupyter>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourname/wolfram-ruliad-model"
+Documentation = "https://yourname.github.io/wolfram-ruliad-model/"
+Source = "https://github.com/yourname/wolfram-ruliad-model"
+
+[project.scripts]
+ruliad = "ruliad.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
