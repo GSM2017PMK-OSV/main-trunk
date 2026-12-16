@@ -44,3 +44,12 @@ Lean 4 (опционально)
 ```bash
 python scripts/check_lean.py
 cat docs/LEAN_SETUP.md
+
+## Сингулярное развитие
+
+```python
+from cme import Params, singularity_run, self_improve_run
+p = Params()
+res_s = singularity_run(p, steps=200)
+res_si = self_improve_run(p, generations=20)
+print(res_s["phase"], res_si["capability_history"][-1])
