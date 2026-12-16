@@ -1,0 +1,13 @@
+model:
+  EF_eV: 0.1
+  T_K: 300
+  tau_s: 1.0e-13
+  B_T: 0.0
+graphite:
+  sigma_par: 1.0e5
+  sigma_perp: 1.0e2
+calibration:
+  data_path: data/sample_conductivity.csv
+  bounds_tau: [1.0e-15, 1.0e-11]
+  bounds_EF_eV: [0.01, 0.5]
+seed: 42
