@@ -20,7 +20,8 @@ python scripts/run_pdf_report_demo.py
 python scripts/benchmark.py
 python scripts/run_singularity_demo.py
 python scripts/run_self_improve_demo.py
-Структура
+
+## Структура
 
 · src/cme/potential.py — потенциал V(X; A, L), градиент.
 · src/cme/model.py — градиентный поток, RK4.
