@@ -1,6 +1,4 @@
-# 
-# проверка доступности локального сервера Ollama и модели
-ollama listBare-Metal Swarm Organism
+# Bare-Metal Swarm Organism
 
 > **«Безмятежность»** — распределённый организм на голом железе.
 > Терминатор + Хищник + Кит. Без Linux. Без ОС. Без CUDA.
