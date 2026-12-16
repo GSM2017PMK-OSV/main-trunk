@@ -35,3 +35,10 @@
 - Репликация: r = ⌈N/q⌉, P_loss = f^r.
 
 ## 6. Сводная модель
+T_tok = max(W_act/B_mem, M_KV/B_mem, F_tok/F_peak) + T_ovh
+P(patch correct | accepted) = q_LLM / (q_LLM + (1−q_LLM) p_c^M)
+P_quorum = Σ_{k≥⌈N/2⌉} C(N,k) π^k (1−π)^{N−k}
+P_attack(q) ≤ q · 2^{−256}
+η_ex = P_compute / (P_GPU + P_link)
+V̇(x) < 0 (Lyapunov)
+T_transfer ≪ T_soft
