@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  swarm-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: swarm-demo
+    volumes:
+      - ./:/work
+    working_dir: /work
+    command: python examples/run_swarm.py
+
+  swarm-viz:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: swarm-viz
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./:/work
+    working_dir: /work
+    command: streamlit run viz/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+
+  swarm-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: swarm-test
+    volumes:
+      - ./:/work
+    working_dir: /work
+    command: pytest -q
