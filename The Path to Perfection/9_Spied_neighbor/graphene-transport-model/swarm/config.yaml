@@ -1,0 +1,20 @@
+swarm:
+  n_agents: 12
+  roles:
+    - theorist
+    - simulator
+    - critic
+    - explorer
+    - integrator
+  mutation_rate: 0.15
+  crossover_rate: 0.3
+  elite_fraction: 0.2
+  generations_per_cycle: 10
+  singularity:
+    novelty_threshold: 0.75
+    improvement_threshold: 0.05
+    window: 20
+    max_cycles: 1000
+  memory:
+    capacity: 1000
+    decay: 0.99
