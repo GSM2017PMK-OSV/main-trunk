@@ -1,0 +1,38 @@
+params:
+  alpha: 1.0
+  beta: 0.6
+  gamma: 0.8
+  delta: 0.5
+  kappa: 1.2
+  rho: 0.4
+  lam: 0.3
+  sigma: 0.9
+  mu: 0.5
+  eta: 0.7
+  zeta: 1.0
+  K: 4
+  theta: 1.0
+control:
+  A: 0.5
+  L: 1.0
+  Ad: 0.4
+  Ar: 0.1
+initial:
+  F: 2.0
+  U: 0.5
+  V: 0.2
+  H_frac_of_lnK: 0.3
+  S: 0.2
+simulation:
+  horizon: 60.0
+  dt: 0.02
+singularity:
+  steps: 200
+  dt: 0.1
+  recursion_gain: 0.05
+  capability_cap: 100.0
+self_improve:
+  generations: 20
+  population: 6
+  mutation_rate: 0.15
+  elite_frac: 0.3
