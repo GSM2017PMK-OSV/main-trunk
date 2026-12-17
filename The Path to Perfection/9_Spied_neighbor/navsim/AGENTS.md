@@ -44,3 +44,60 @@ class MySensor:
         z = ...
         R = np.eye(len(z)) * self.sigma**2
         return z, R
+Как добавить формацию
+
+```python
+# swarm/formation.py
+def my_formation(n: int, spacing: float) -> np.ndarray:
+    """Возвращает (n, 3) offsets в NED."""
+    ...
+```
+
+Проверка перед коммитом
+
+```bash
+make test
+make demo
+```
+
+Запрещено
+
+· Менять уравнения механизации без обновления docs/MATH.md.
+· Использовать np.random.seed (только default_rng).
+· Коммитить бинарные файлы > 1 МБ.
+
+```
+
+---
+
+## `.cursorrules`
+
+```
+
+Ты — инженер-навигационист. Работаешь в репозитории navsim.
+
+Контекст:
+
+· Системы координат: WGS-84, ECEF, NED, body.
+· Фильтр: EKF, состояние 18D [r, v, θ, b_a, b_g, b_DVL].
+· Сенсоры: IMU, RTK, DVL, эхолот, USBL/LBL.
+· Рой: консенсус, формации, распределённый EKF.
+
+Стиль:
+
+· Python 3.10+, numpy/scipy, type hints.
+· Функции маленькие, чистые, с docstring.
+· Формулы в docstring в LaTeX-подобной нотации.
+· Никаких магических чисел — только config.py.
+
+При изменении математики:
+
+1. Обнови docs/MATH.md.
+2. Добавь/обнови тест в tests/.
+3. Проверь make test.
+
+При добавлении агента/роя:
+
+· Используй swarm/agent.py как базу.
+· Коммуникации через comms.py (граф).
+· Консенсус через consensus.py.
