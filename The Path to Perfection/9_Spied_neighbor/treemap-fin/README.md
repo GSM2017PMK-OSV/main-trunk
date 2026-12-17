@@ -30,7 +30,24 @@ GLSL-шейдер
 src/treemap/shaders/cushion.glsl — полноценный шейдер с нормалями,
 Ламбертом и спекуляром. Пояснения — в docs/SHADER_NOTES.md.
 
-Тесты
+## NTFS/MFT
 
 ```bash
-pytest -q
+python examples/demo_ntfs.py "\\\\.\\C:"
+```
+
+Требует прав администратора на Windows. На Linux/macOS можно передать
+путь к образу диска (созданному dd). Парсер читает BPB, записи MFT,
+атрибуты $FILE_NAME (0x30) и $DATA (0x80), строит дерево по
+parent_ref. Не поддерживает сжатые/разреженные файлы и ADS.
+
+Экспорт/импорт JSON
+
+```python
+from treemap.io_json import save, load
+save(root, "layout.json", 1200, 800)
+root2, w, h = load("layout.json")
+```
+
+Формат версионирован (version: 1), хранит геометрию каждого узла —
+удобно для кэширования раскладки и обмена между инструментами.
