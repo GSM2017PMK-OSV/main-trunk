@@ -1,0 +1,14 @@
+name,k,n,wavelength_nm,series,source
+Ly-alpha,1,2,121.567,Lyman,NIST_ASD
+Ly-beta,1,3,102.572,Lyman,NIST_ASD
+Ly-gamma,1,4,97.254,Lyman,NIST_ASD
+H-alpha,2,3,656.279,Balmer,NIST_ASD
+H-beta,2,4,486.135,Balmer,NIST_ASD
+H-gamma,2,5,434.047,Balmer,NIST_ASD
+H-delta,2,6,410.174,Balmer,NIST_ASD
+H-epsilon,2,7,397.007,Balmer,NIST_ASD
+Pa-alpha,3,4,1875.10,Paschen,NIST_ASD
+Pa-beta,3,5,1281.81,Paschen,NIST_ASD
+Pa-gamma,3,6,1093.80,Paschen,NIST_ASD
+Br-alpha,4,5,4051.2,Brackett,NIST_ASD
+Pf-alpha,5,6,7458,Pfund,NIST_ASD
