@@ -1,0 +1,10 @@
+[project]
+name = "treemap-fin"
+version = "0.1.0"
+description = "Extended treemap model + LLM finance protocol"
+requires-python = ">=3.10"
+dependencies = ["pillow>=10.0.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
