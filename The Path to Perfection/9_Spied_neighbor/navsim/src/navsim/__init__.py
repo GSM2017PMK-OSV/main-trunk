@@ -34,3 +34,28 @@ __all__ += [
     "GNSSRO", "GNSSR", "StarTracker", "XNAV",
     "TransitionManager", "Phase",
 ]
+from .relativity import (
+    gravitational_time_dilation, kinematic_time_dilation,
+    sagnac_correction, clock_bias_from_relativity,
+)
+from .gating import GatedEKF, mahalanobis_distance
+from .health import HealthMonitor, SensorHealth
+from .registry import sensors_for_phase, SENSOR_PHASE_MAP
+from .simulator import Simulator, SimulatorState
+from .aero import AscentModel, atmospheric_density, drag_force, heat_flux
+from .radiation import RadiationModel
+from .ambiguity import AmbiguityResolver, PhaseObservable
+from .imu_calib import IMUCalibration, allan_variance
+
+__all__ += [
+    "gravitational_time_dilation", "kinematic_time_dilation",
+    "sagnac_correction", "clock_bias_from_relativity",
+    "GatedEKF", "mahalanobis_distance",
+    "HealthMonitor", "SensorHealth",
+    "sensors_for_phase", "SENSOR_PHASE_MAP",
+    "Simulator", "SimulatorState",
+    "AscentModel", "atmospheric_density", "drag_force", "heat_flux",
+    "RadiationModel",
+    "AmbiguityResolver", "PhaseObservable",
+    "IMUCalibration", "allan_variance",
+]
