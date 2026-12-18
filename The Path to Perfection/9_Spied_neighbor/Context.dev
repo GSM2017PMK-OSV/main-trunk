@@ -1,0 +1,7 @@
+Integrate Context.dev into this codebase. First ask what I am building and what result I want.
+
+Inspect the project and read https://docs.context.dev/llms.txt. Choose and combine the APIs that fit the goal. Check each endpoint’s docs before coding.
+
+Use the matching official SDK. Read CONTEXT_DEV_API_KEY on the server. Ask me to configure it if missing. Never print it or expose it to the browser.
+
+Implement the workflow, handle errors and empty results, and verify with a small end-to-end example. Ask before any bulk or recurring calls.
