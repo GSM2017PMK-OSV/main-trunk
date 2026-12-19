@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  thermal:
+    build: .
+    volumes:
+      - .:/app
+    command: pytest -v
+  viz:
+    build: .
+    volumes:
+      - .:/app
+    command: python -m visualization.plot_spectra
