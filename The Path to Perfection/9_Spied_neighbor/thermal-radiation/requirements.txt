@@ -11,6 +11,12 @@ streamlit>=1.35
 gradio>=4.40
 jupyter>=1.0
 sphinx>=7.3
-# опционально для GPU:
+# опциональные:
+emcee>=3.1
+aiogram>=3.5
+xarray>=2024.1
+astropy>=6.0
+jupyter-book>=1.0
+# gpu:
 # jax>=0.4
-# jaxlib>=0.4
+# cupy>=12.0
