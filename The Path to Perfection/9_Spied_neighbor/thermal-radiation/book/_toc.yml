@@ -1,0 +1,8 @@
+format: jb-book
+root: intro
+chapters:
+  - file: planck
+  - file: limits
+  - file: inverse
+  - file: stellar
+  - file: quantum
