@@ -1,0 +1,22 @@
+name: Jupyter Book
+
+on:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install jupyter-book
+          pip install -e .
+      - run: jupyter-book build book
+      - uses: actions/upload-artifact@v4
+        with:
+          name: book
+          path: book/_build/html
