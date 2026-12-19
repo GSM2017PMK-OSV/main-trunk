@@ -28,3 +28,21 @@ julia --project=. -e 'using Pkg; Pkg.test()'
 ```python
 from thermal_radiation import julia_bridge
 julia_bridge.benchmark()
+
+Результат
+
+jupyterlite/_output/index.html — открыть в браузере.
+
+Добавление пакета
+
+build.py собирает wheel thermal_radiation и кладёт в _output/files/.
+В ноутбуке:
+
+```python
+import micropip
+await micropip.install("thermal-radiation")
+```
+
+Публикация
+
+GitHub Pages: положить _output/ в ветку gh-pages.
