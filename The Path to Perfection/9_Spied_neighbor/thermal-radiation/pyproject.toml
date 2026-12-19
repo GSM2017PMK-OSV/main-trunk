@@ -29,7 +29,7 @@ all = [
   "streamlit>=1.35", "gradio>=4.40", "sympy>=1.12", "sphinx>=7.3",
   "astropy>=6.0", "emcee>=3.1", "aiogram>=3.5", "xarray>=2024.1",
   "fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2.6",
-]"
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
