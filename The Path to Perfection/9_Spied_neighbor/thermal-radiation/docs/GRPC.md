@@ -26,6 +26,29 @@ python -m thermal_radiation.grpc_server
 import grpc
 from thermal_radiation import thermal_pb2, thermal_pb2_grpc
 
+Использование в браузере
+
+```html
+<script type="module">
+  import init, { b_lambda_array, wien_shift } from './pkg/thermal_radiation_wasm.js';
+  await init();
+  const lam = new Float64Array([1e-7, 5e-7, 1e-6]);
+  const B = b_lambda_array(lam, 5778.0);
+  console.log(B);
+  console.log(wien_shift(5778.0));
+</script>
+```
+
+Преимущества
+
+· Скорость Rust в браузере.
+· Нет Python-зависимостей.
+· Идеально для Pyodide-демо (заменяет NumPy-часть).
+
+Ограничения
+
+· Нужна сборка wasm-pack.
+· Размер ~50 КБ (gzip).
 channel = grpc.insecure_channel("localhost:50051")
 stub = thermal_pb2_grpc.ThermalRadiationStub(channel)
 reply = stub.Planck(thermal_pb2.PlanckRequest(
