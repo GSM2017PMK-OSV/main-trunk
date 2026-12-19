@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Тепловое излучение — 3D</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; color: #fff; font-family: sans-serif; }
+    #info { position: absolute; top: 10px; left: 10px; padding: 10px; background: rgba(0,0,0,0.7); border-radius: 8px; }
+    input[type=range] { width: 200px; }
+  </style>
+</head>
+<body>
+  <div id="info">
+    <h3>🔥 Спектр Планка в 3D</h3>
+    <label>Температура: <input type="range" id="T" min="1000" max="10000" value="5778" step="100"></label>
+    <span id="T-val">5778</span> K<br>
+    <span id="peak-info"></span>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
