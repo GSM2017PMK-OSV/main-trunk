@@ -13,7 +13,6 @@ authors = [{ name = "thermal-radiation contributors" }]
 dependencies = [
     "numpy>=1.26",
     "scipy>=1.11",
-    "matplotlib>=3.8",
 ]
 
 [project.optional-dependencies]
@@ -23,15 +22,18 @@ viz = ["matplotlib>=3.8", "plotly>=5.22"]
 apps = ["streamlit>=1.35", "gradio>=4.40"]
 symbolic = ["sympy>=1.12"]
 gpu = ["jax>=0.4", "jaxlib>=0.4"]
+astro = ["astropy>=6.0"]
 docs = ["sphinx>=7.3"]
 all = [
-  "pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.5", "pre-commit>=3.7",
-  "jupyter>=1.0", "matplotlib>=3.8", "plotly>=5.22",
-  "streamlit>=1.35", "gradio>=4.40", "sympy>=1.12", "sphinx>=7.3",
+    "pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.5", "pre-commit>=3.7",
+    "jupyter>=1.0", "matplotlib>=3.8", "plotly>=5.22",
+    "streamlit>=1.35", "gradio>=4.40", "sympy>=1.12", "sphinx>=7.3",
+    "astropy>=6.0",
 ]
 
 [project.scripts]
 thermal-radiation = "thermal_radiation.cli:main"
+thermal-fetch = "thermal_radiation.download:fetch_all"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -39,3 +41,15 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = [
+    "network: тесты, требующие доступа к сети",
+    "slow: медленные тесты",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+ignore = ["E501"]
