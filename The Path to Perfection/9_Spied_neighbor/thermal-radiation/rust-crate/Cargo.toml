@@ -1,0 +1,11 @@
+[package]
+name = "thermal_radiation"
+version = "0.1.0"
+edition = "2021"
+description = "Thermal black-body radiation: Planck, Wien, Rayleigh-Jeans"
+license = "MIT"
+repository = "https://github.com/your-org/thermal-radiation"
+keywords = ["physics", "thermal", "planck", "blackbody", "radiation"]
+categories = ["science", "simulation"]
+
+[dependencies]
