@@ -1,0 +1,12 @@
+[package]
+name = "thermal_radiation_rs"
+version = "0.1.0"
+edition = "2026"
+
+[lib]
+name = "thermal_radiation_rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+numpy = "0.22"
