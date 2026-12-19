@@ -1,0 +1,26 @@
+name: conda
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: "3.12"
+      - name: Install conda-build
+        run: conda install -y conda-build
+      - name: Build
+        run: conda build conda/
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: conda-package
+          path: /usr/share/miniconda/conda-bld/noarch/*.tar.bz2
