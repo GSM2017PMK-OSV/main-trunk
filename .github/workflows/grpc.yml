@@ -1,0 +1,25 @@
+name: gRPC
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install grpcio grpcio-tools
+          pip install -e .
+      - name: Generate stubs
+        run: |
+          python -m grpc_tools.protoc -Iproto \
+            --python_out=src/thermal_radiation \
+            --grpc_python_out=src/thermal_radiation \
+            proto/thermal.proto
+      - run: pytest tests/test_grpc.py -v
