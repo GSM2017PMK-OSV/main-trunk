@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Тепловое излучение — Pyodide демо</title>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: inline-block; width: 200px; }
+    input[type=range] { width: 400px; }
+    #output { margin-top: 1rem; padding: 1rem; background: #f5f5f5; border-radius: 8px; }
+    #plot { margin-top: 1rem; }
+    #status { color: #666; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>🔥 Тепловое излучение: Планк и пределы</h1>
+  <p id="status">Загрузка Pyodide...</p>
+
+  <div>
+    <label for="T">Температура, К:</label>
+    <input type="range" id="T" min="100" max="20000" value="5778" step="50">
+    <span id="T-val">5778</span>
+  </div>
+  <div>
+    <label for="lam_min">λ min, нм:</label>
+    <input type="range" id="lam_min" min="50" max="500" value="100">
+    <span id="lam_min-val">100</span>
+  </div>
+  <div>
+    <label for="lam_max">λ max, нм:</label>
+    <input type="range" id="lam_max" min="1000" max="10000" value="3000">
+    <span id="lam_max-val">3000</span>
+  </div>
+
+  <div id="output"></div>
+  <canvas id="plot" width="800" height="400"></canvas>
+
+  <script src="pyodide_app.js"></script>
+</body>
+</html>
