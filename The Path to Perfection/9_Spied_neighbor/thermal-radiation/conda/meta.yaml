@@ -1,0 +1,42 @@
+{% set name = "thermal-radiation" %}
+{% set version = "0.8.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: REPLACE_WITH_SHA256
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.10
+    - pip
+    - setuptools >=68
+  run:
+    - python >=3.10
+    - numpy >=1.26
+    - scipy >=1.11
+
+test:
+  imports:
+    - thermal_radiation
+  commands:
+    - pytest -v tests/
+
+about:
+  home: https://github.com/your-org/thermal-radiation
+  license: MIT
+  license_family: MIT
+  summary: Thermal black-body radiation: Wien, Rayleigh-Jeans, Planck, quantum limit
+  doc_url: https://your-org.github.io/thermal-radiation/
+
+extra:
+  recipe-maintainers:
+    - your-github-handle
