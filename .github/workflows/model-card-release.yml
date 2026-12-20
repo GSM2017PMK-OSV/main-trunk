@@ -1,0 +1,37 @@
+name: Model Card Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Тег релиза"
+        required: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install reportlab pyyaml
+          pip install -e .
+      - name: Build PDF
+        run: python scripts/build_pdf_card.py
+      - name: Upload PDF to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.release.tag_name || github.event.inputs.tag }}"
+          gh release upload "$TAG" model-card.pdf --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-card-pdf
+          path: model-card.pdf
