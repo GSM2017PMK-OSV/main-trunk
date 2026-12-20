@@ -1,0 +1,28 @@
+{
+  "title": "Thermal Radiation Datasets",
+  "id": "your-username/thermal-radiation-datasets",
+  "licenses": [
+    { "name": "CC-BY-4.0" }
+  ],
+  "subtitle": "Sun spectrum (ASTM G173) and CMB (COBE/FIRAS)",
+  "description": "Наборы данных для пакета thermal-radiation: спектр Солнца и CMB.",
+  "isPrivate": false,
+  "keywords": [
+    "physics",
+    "thermal radiation",
+    "black-body",
+    "CMB",
+    "solar spectrum"
+  ],
+  "collaborators": [],
+  "data": [
+    {
+      "description": "Спектр Солнца (ASTM G173/E-490)",
+      "name": "sun_spectrum.csv"
+    },
+    {
+      "description": "Спектр CMB (COBE/FIRAS)",
+      "name": "cmb_spectrum.csv"
+    }
+  ]
+}
