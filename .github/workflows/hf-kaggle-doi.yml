@@ -1,0 +1,19 @@
+name: HF/Kaggle DOI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check HF DOI
+        run: python scripts/check_hf_doi.py || true
+      - name: Check Kaggle DOI
+        run: python scripts/check_kaggle_doi.py || true
