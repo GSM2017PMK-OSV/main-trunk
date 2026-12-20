@@ -43,6 +43,8 @@ pip install -e .
 
 - [thermal-radiation](https://github.com/your-org/thermal-radiation) — Тепловое излучение: Планк, Вин, Рэлей—Джинс, квантовый предел. Python, Rust, Julia, WASM, WebGPU.
 
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
 ## Установка
 
 ```bash
