@@ -1,0 +1,46 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": { "@id": "https://w3id.org/ro/crate/1.1" },
+      "about": { "@id": "./" }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "thermal-radiation-datasets",
+      "description": "Наборы данных для thermal-radiation: спектр Солнца и CMB.",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2025-01-01",
+      "version": "0.8.0",
+      "author": [{ "@id": "#organization" }],
+      "hasPart": [
+        { "@id": "sun_spectrum.csv" },
+        { "@id": "cmb_spectrum.csv" }
+      ]
+    },
+    {
+      "@id": "#organization",
+      "@type": "Organization",
+      "name": "thermal-radiation contributors"
+    },
+    {
+      "@id": "sun_spectrum.csv",
+      "@type": "File",
+      "name": "sun_spectrum.csv",
+      "description": "Спектр Солнца (ASTM G173/E-490)",
+      "encodingFormat": "text/csv",
+      "contentSize": "PLACEHOLDER"
+    },
+    {
+      "@id": "cmb_spectrum.csv",
+      "@type": "File",
+      "name": "cmb_spectrum.csv",
+      "description": "Спектр CMB (COBE/FIRAS)",
+      "encodingFormat": "text/csv",
+      "contentSize": "PLACEHOLDER"
+    }
+  ]
+}
