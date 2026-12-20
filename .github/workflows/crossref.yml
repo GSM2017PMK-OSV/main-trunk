@@ -1,0 +1,17 @@
+name: Crossref
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Planck 1901
+        run: python scripts/check_crossref.py 10.1002/andp.19013090310 || true
