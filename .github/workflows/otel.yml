@@ -1,0 +1,27 @@
+name: OpenTelemetry
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "src/thermal_radiation/tracing.py"
+      - "observability/otel/**"
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install pyyaml
+          pip install -e .
+      - name: Validate collector YAML
+        run: |
+          python -c "import yaml; yaml.safe_load(open('observability/otel/collector.yml'))"
+      - name: Test
+        run: pytest tests/test_tracing.py -v
