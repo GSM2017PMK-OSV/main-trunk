@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+pip install -e .
+python -c "import thermal_radiation; print(thermal_radiation.__version__)"
