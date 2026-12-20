@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Локальная копия DataCite 4.5 XSD для CI.
+  Источник: https://schema.datacite.org/meta/kernel-4.5/metadata.xsd
+  Используется в .github/workflows/datacite-schema.yml.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://datacite.org/schema/kernel-4"
+           targetNamespace="http://datacite.org/schema/kernel-4"
+           elementFormDefault="qualified">
+
+  <xs:element name="resource">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="identifier" minOccurs="1" maxOccurs="1">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="xs:string">
+                <xs:attribute name="identifierType" type="xs:string" use="required"/>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="creators" minOccurs="1" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="creator" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="creatorName" minOccurs="1" maxOccurs="1">
+                      <xs:complexType>
+                        <xs:simpleContent>
+                          <xs:extension base="xs:string">
+                            <xs:attribute name="nameType" type="xs:string"/>
+                          </xs:extension>
+                        </xs:simpleContent>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="titles" minOccurs="1" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="title" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:string">
+                      <xs:attribute name="xml:lang" type="xs:string"/>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="publisher" minOccurs="1" maxOccurs="1" type="xs:string"/>
+        <xs:element name="publicationYear" minOccurs="1" maxOccurs="1" type="xs:gYear"/>
+        <xs:element name="resourceType" minOccurs="1" maxOccurs="1">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="xs:string">
+                <xs:attribute name="resourceTypeGeneral" type="xs:string" use="required"/>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="subjects" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="contributors" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="dates" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="language" minOccurs="0" maxOccurs="1" type="xs:string"/>
+        <xs:element name="alternateIdentifiers" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="rightsList" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="descriptions" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="relatedIdentifiers" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="sizes" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="formats" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="version" minOccurs="0" maxOccurs="1" type="xs:string"/>
+        <xs:element name="fundingReferences" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="geoLocations" minOccurs="0" maxOccurs="1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
