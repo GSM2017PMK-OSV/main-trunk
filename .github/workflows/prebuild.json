@@ -1,0 +1,23 @@
+{
+  "name": "thermal-radiation-prebuild",
+  "description": "Prebuild для GitHub Codespaces: Python 3.12 + Rust + Julia + зависимости",
+  "devcontainer_path": ".devcontainer/devcontainer.json",
+  "machine": "standardLinux32gb",
+  "location": "WestUs2",
+  "retention_days": 14,
+  "triggers": {
+    "branches": ["main", "master"],
+    "paths": [
+      ".devcontainer/**",
+      "requirements.txt",
+      "pyproject.toml",
+      "rust/**",
+      "rust-wasm/**"
+    ]
+  },
+  "postCreateCommand": "bash .devcontainer/postCreateCommand.sh",
+  "env": {
+    "PYTHONUNBUFFERED": "1",
+    "MPLBACKEND": "Agg"
+  }
+}
