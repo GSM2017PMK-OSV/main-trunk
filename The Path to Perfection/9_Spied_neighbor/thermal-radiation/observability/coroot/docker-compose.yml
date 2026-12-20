@@ -1,0 +1,58 @@
+version: "3.9"
+
+# Coroot Community Edition (self-hosted Datadog alternative)
+# Требования: Linux kernel 5.1+ (4.2 supported) [citation:3]
+# UI: http://localhost:8080
+
+services:
+  coroot:
+    image: ghcr.io/coroot/coroot:latest
+    restart: always
+    volumes:
+      - coroot_data:/data
+    ports:
+      - "8080:8080"
+    command:
+      - "--data-dir=/data"
+      - "--bootstrap-refresh-interval=15s"
+      - "--bootstrap-clickhouse-address=127.0.0.1:9000"
+      - "--bootstrap-prometheus-url=http://127.0.0.1:9090"
+      - "--global-prometheus-use-clickhouse"
+      - "--cache-ttl=31d"
+      - "--traces-ttl=21d"
+      - "--logs-ttl=21d"
+      - "--metrics-ttl=21d"
+    environment:
+      - GLOBAL_PROMETHEUS_USE_CLICKHOUSE=true
+
+  node-agent:
+    image: ghcr.io/coroot/coroot-node-agent:latest
+    restart: always
+    privileged: true
+    pid: "host"
+    volumes:
+      - /sys/kernel/tracing:/sys/kernel/tracing
+      - /sys/kernel/debug:/sys/kernel/debug
+      - /sys/fs/cgroup:/host/sys/fs/cgroup
+      - node_agent_data:/data
+    command:
+      - "--collector-endpoint=http://coroot:8080"
+      - "--cgroupfs-root=/host/sys/fs/cgroup"
+      - "--wal-dir=/data"
+
+  cluster-agent:
+    image: ghcr.io/coroot/coroot-cluster-agent:latest
+    restart: always
+    volumes:
+      - cluster_agent_data:/data
+    command:
+      - "--coroot-url=http://coroot:8080"
+      - "--metrics-scrape-interval=15s"
+      - "--metrics-wal-dir=/data"
+    depends_on:
+      - coroot
+
+volumes:
+  coroot_data:
+  node_agent_data:
+  cluster_agent_data:
