@@ -1,0 +1,35 @@
+name: Observability
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "observability/**"
+      - "src/thermal_radiation/metrics.py"
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install pyyaml prometheus-client
+          pip install -e .
+      - name: Build configs
+        run: |
+          python scripts/build_grafana_dashboards.py
+          python scripts/build_healthchecks.py
+          python scripts/build_betterstack.py
+      - name: Validate YAML
+        run: |
+          python -c "import yaml; yaml.safe_load(open('observability/prometheus/prometheus.yml'))"
+          python -c "import yaml; yaml.safe_load(open('observability/prometheus/alerts.yml'))"
+          python -c "import yaml; yaml.safe_load(open('observability/grafana/provisioning/datasources.yml'))"
+      - name: Test
+        run: |
+          pytest tests/test_metrics.py tests/test_prometheus_config.py tests/test_grafana_dashboards.py tests/test_healthchecks.py tests/test_betterstack.py -v
