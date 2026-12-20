@@ -1,0 +1,82 @@
+version: "3.9"
+
+# Минимальный стек OpenReplay (single-host)
+# Требования: 2 vCPU, 8 GB RAM, 50 GB storage, x86 [citation:3][citation:15]
+# UI: http://localhost:9000
+# Документация: https://docs.openreplay.com
+
+services:
+  # --- Инфраструктура ---
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: openreplay
+      POSTGRES_PASSWORD: openreplay
+      POSTGRES_DB: openreplay
+    volumes:
+      - openreplay-pg:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    environment:
+      CLICKHOUSE_USER: openreplay
+      CLICKHOUSE_PASSWORD: openreplay
+      CLICKHOUSE_DB: openreplay
+    volumes:
+      - openreplay-ch:/var/lib/clickhouse
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: openreplay
+      MINIO_ROOT_PASSWORD: openreplay
+    volumes:
+      - openreplay-minio:/data
+    ports:
+      - "9001:9001"
+    restart: unless-stopped
+
+  # --- OpenReplay backend (s6 bundle) ---
+  openreplay:
+    image: ghcr.io/openreplay/openreplay:latest
+    environment:
+      # Same-origin ingest через nginx edge [citation:1]
+      PUBLIC_ORIGIN: "http://localhost:9000"
+      AWS_ENDPOINT: "http://localhost:9000"
+      HTTP_PORT: "8080"
+      API_PORT: "8081"
+      DATABASE_URL: "postgres://openreplay:openreplay@postgres:5432/openreplay"
+      CLICKHOUSE_URL: "http://clickhouse:8123"
+      REDIS_URL: "redis://redis:6379"
+      MINIO_URL: "http://minio:9000"
+    depends_on:
+      - postgres
+      - clickhouse
+      - redis
+      - minio
+    restart: unless-stopped
+
+  # --- UI + nginx edge ---
+  frontend:
+    image: ghcr.io/openreplay/openreplay-frontend:latest
+    ports:
+      - "9000:9000"
+    environment:
+      PUBLIC_ORIGIN: "http://localhost:9000"
+      API_URL: "http://openreplay:8081"
+      INGEST_URL: "http://openreplay:8080"
+    depends_on:
+      - openreplay
+    restart: unless-stopped
+
+volumes:
+  openreplay-pg:
+  openreplay-ch:
+  openreplay-minio:
