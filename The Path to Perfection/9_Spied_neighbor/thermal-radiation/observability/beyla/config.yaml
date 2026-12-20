@@ -1,0 +1,43 @@
+# Grafana Beyla: eBPF auto-instrumentation
+# Требования: Linux kernel 5.8+ with BTF [citation:7]
+# Vendor-agnostic: OpenTelemetry + Prometheus
+
+beyla:
+  # Что инструментировать
+  open_port: "8000"              # REST API
+  # или exe_path: "/usr/local/bin/uvicorn"
+
+  # Экспорт метрик (Prometheus)
+  prometheus:
+    port: 9400
+
+  # Экспорт трейсов (OTLP)
+  otlp:
+    endpoint: "http://otel-collector:4317"
+    insecure: true
+
+  # Сэмплирование
+  sampler:
+    name: "traceidratio"
+    arg: "0.1"
+
+  # Инструментация
+  instrumentations:
+    - "http"
+    - "grpc"
+    - "sql"
+
+  # Kubernetes metadata
+  kubernetes:
+    enabled: true
+    namespace: "thermal-radiation"
+
+  # Привилегии (минимальные)
+  # В Kubernetes: privileged: false + capabilities [citation:13]
+  capabilities:
+    - BPF
+    - NET_ADMIN
+    - NET_RAW
+    - PERFMON
+    - SYS_PTRACE
+    - CHECKPOINT_RESTORE
