@@ -1,0 +1,12 @@
+# Пример: обогащение атрибутами из T
+processors:
+  attributes/thermal:
+    actions:
+      - key: thermal.peak_nm
+        action: insert
+        value: 501.4
+      - key: thermal.regime
+        action: from_attribute
+        from_attribute: regime
+      - key: http.user_agent
+        action: delete
