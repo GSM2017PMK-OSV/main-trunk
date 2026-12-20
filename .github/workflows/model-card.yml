@@ -15,12 +15,12 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: |
-          pip install pyyaml jsonschema
+          pip install pyyaml jsonschema cffconvert
           pip install -e .
-      - name: Validate JSON
-        run: python -c "import json; json.load(open('model-card.json'))"
-      - name: Validate YAML
-        run: python -c "import yaml; yaml.safe_load(open('model-card.yaml'))"
+      - name: Validate JSON Schema
+        run: pytest tests/test_model_card_schema.py -v
+      - name: Validate CITATION.cff
+        run: cffconvert --validate
       - name: Sync card with code
         run: python scripts/build_model_card.py
       - name: Check no drift
@@ -30,7 +30,10 @@ jobs:
             git diff model-card.json model-card.yaml
             exit 1
           fi
-      - name: Validate CITATION.cff
-        run: |
-          pip install cffconvert
-          cffconvert --validate
+      - name: Sync CHANGELOG
+        run: python scripts/sync_changelog.py
+      - name: Validate PwC metadata
+        run: python -c "
+          import yaml
+          yaml.safe_load(open('.paperswithcode.yml'))
+        "
