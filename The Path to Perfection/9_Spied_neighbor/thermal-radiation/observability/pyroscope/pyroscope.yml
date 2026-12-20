@@ -1,0 +1,15 @@
+# Pyroscope monolithic mode with filesystem storage
+server:
+  http_listen_port: 4040
+
+storage:
+  backend: filesystem
+  filesystem:
+    dir: /data
+
+limits:
+  max_nodes_per_profile: 16384
+  compactor_blocks_retention_period: 168h   # 7 дней
+
+self_profiling:
+  disable_push: true
