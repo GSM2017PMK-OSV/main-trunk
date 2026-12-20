@@ -1,0 +1,20 @@
+# Grafana Cloud: Prometheus, Loki, Tempo
+prometheus:
+  remote_write_url: "https://prometheus-prod-XX-prod-us-central-0.grafana.net/api/prom/push"
+  username: "${GRAFANA_CLOUD_USER}"
+  password: "${GRAFANA_CLOUD_API_KEY}"
+
+loki:
+  url: "https://logs-prod-XX.grafana.net/loki/api/v1/push"
+  username: "${GRAFANA_CLOUD_USER}"
+  password: "${GRAFANA_CLOUD_API_KEY}"
+
+tempo:
+  endpoint: "https://tempo-prod-XX-prod-us-central-0.grafana.net:443"
+  username: "${GRAFANA_CLOUD_USER}"
+  password: "${GRAFANA_CLOUD_API_KEY}"
+
+# Dashboard
+dashboards:
+  overview: "thermal-radiation-overview"
+  api: "thermal-radiation-api"
