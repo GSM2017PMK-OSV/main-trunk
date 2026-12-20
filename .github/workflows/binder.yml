@@ -1,0 +1,27 @@
+name: Binder
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "binder/**"
+      - "notebooks/**"
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check binder files
+        run: |
+          test -f binder/requirements.txt
+          test -f binder/postBuild
+          test -x binder/postBuild || chmod +x binder/postBuild
+      - name: Check notebooks
+        run: |
+          ls notebooks/*.ipynb# Binder
+
+Интерактивный запуск ноутбуков в браузере через Binder.
+
+## Ссылка
