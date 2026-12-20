@@ -1,0 +1,81 @@
+# Upptime — GitHub-native statuspage
+# https://upptime.js.org
+
+owner: your-org
+repo: thermal-radiation-status
+
+sites:
+  - name: REST API
+    url: https://thermal-radiation.your-org.dev/api/health
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 1000
+
+  - name: GraphQL API
+    url: https://thermal-radiation.your-org.dev/graphql
+    expectedStatusCodes:
+      - 200
+      - 400
+    maxResponseTime: 1000
+
+  - name: Docs
+    url: https://your-org.github.io/thermal-radiation/
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 2000
+
+  - name: Jupyter Book
+    url: https://your-org.github.io/thermal-radiation/book/
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 2000
+
+  - name: JupyterLite
+    url: https://your-org.github.io/thermal-radiation/jupyterlite/
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 3000
+
+  - name: Pyodide demo
+    url: https://your-org.github.io/thermal-radiation/web/
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 3000
+
+  - name: PyPI
+    url: https://pypi.org/project/thermal-radiation/
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 2000
+
+  - name: DOI (code)
+    url: https://doi.org/10.5281/zenodo.REPLACE
+    expectedStatusCodes:
+      - 200
+      - 302
+    maxResponseTime: 3000
+
+  - name: DOI (data)
+    url: https://doi.org/10.5281/zenodo.REPLACE_DATA
+    expectedStatusCodes:
+      - 200
+      - 302
+    maxResponseTime: 3000
+
+status-website:
+  baseUrl: /thermal-radiation-status
+  name: thermal-radiation status
+  logoUrl: https://raw.githubusercontent.com/your-org/thermal-radiation/main/docs/logo.svg
+  theme: dark
+  navbar:
+    - title: Status
+      href: /
+    - title: GitHub
+      href: https://github.com/your-org/thermal-radiation
+
+i18n:
+  activeIncidents: Активные инциденты
+  allSystemsOperational: Все системы работают
+  degradedPerformance: Деградация
+  completeOutage: Полный сбой
+  partialOutage: Частичный сбой
