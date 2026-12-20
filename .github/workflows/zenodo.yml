@@ -1,0 +1,15 @@
+name: Zenodo
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger Zenodo archive
+        run: |
+          echo "Zenodo автоматически архивирует релиз при публикации."
+          echo "Проверьте настройки в https://zenodo.org/account/settings/github/"
