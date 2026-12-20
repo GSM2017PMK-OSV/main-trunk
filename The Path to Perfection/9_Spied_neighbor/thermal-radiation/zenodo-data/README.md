@@ -15,3 +15,11 @@
 ## Обновить DOI
 ```bash
 python scripts/update_data_doi.py 10.5281/zenodo.XXXXXXX
+Скрипт обновляет:
+
+· datacite/metadata.xml → identifier
+· zenodo-data/.zenodo.json → related_identifiers[0].identifier
+· data/schema.org.jsonld → citation
+· data/datapackage.json → homepage
+· data/croissant.json → citeAs
+· README.md → бейдж Data DOI
