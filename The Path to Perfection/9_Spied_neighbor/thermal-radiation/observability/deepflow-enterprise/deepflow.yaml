@@ -1,0 +1,47 @@
+# DeepFlow Enterprise конфигурация
+deepflow:
+  edition: enterprise
+  license: "${DEEPFLOW_LICENSE}"
+
+  # AutoTracing
+  auto_tracing:
+    enabled: true
+    protocols:
+      - "http"
+      - "grpc"
+      - "dubbo"
+      - "kafka"
+      - "mysql"
+      - "postgresql"
+      - "redis"
+
+  # AutoProfiling (On-CPU)
+  auto_profiling:
+    enabled: true
+    mode: "on_cpu"             # или "off_cpu"
+    sampling_rate: 99          # Hz
+    max_stack_depth: 128
+
+  # AutoMetrics (RED)
+  auto_metrics:
+    enabled: true
+    protocols:
+      - "http"
+      - "grpc"
+      - "dns"
+
+  # eBPF
+  ebpf:
+    kprobe:
+      enabled: true
+    uprobe:
+      enabled: true
+    tracepoint:
+      enabled: true
+
+  # Retention
+  retention:
+    metrics_days: 30
+    traces_days: 14
+    logs_days: 14
+    profiles_days: 7
