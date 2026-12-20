@@ -1,0 +1,44 @@
+groups:
+  - name: thermal-radiation
+    interval: 30s
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          rate(thermal_radiation_errors_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Высокий уровень ошибок"
+          description: "Ошибок > 0.1/с за 5 минут"
+
+      - alert: HighLatency
+        expr: |
+          histogram_quantile(0.95,
+            rate(thermal_radiation_request_duration_seconds_bucket[5m])
+          ) > 1.0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Высокая задержка (p95 > 1 с)"
+          description: "p95 латентности > 1 с за 5 минут"
+
+      - alert: APIDown
+        expr: up{job="thermal-radiation-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API недоступен"
+          description: "API не отвечает > 1 минуты"
+
+      - alert: NoRequests
+        expr: |
+          rate(thermal_radiation_requests_total[10m]) == 0
+        for: 10m
+        labels:
+          severity: info
+        annotations:
+          summary: "Нет запросов"
+          description: "Запросов нет за 10 минут"
