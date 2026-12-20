@@ -1,0 +1,34 @@
+version: "3.9"
+
+# DeepFlow Enterprise
+# Требования: Linux kernel 4.14+
+# UI: http://localhost:20416
+
+services:
+  deepflow-server:
+    image: ghcr.io/deepflowio/deepflow-server-enterprise:latest
+    ports:
+      - "20416:20416"
+      - "20417:20417"
+    volumes:
+      - deepflow-data:/var/lib/deepflow
+    environment:
+      DEEPFLOW_LICENSE: "${DEEPFLOW_LICENSE}"
+    restart: unless-stopped
+
+  deepflow-agent:
+    image: ghcr.io/deepflowio/deepflow-agent-enterprise:latest
+    privileged: true
+    pid: host
+    volumes:
+      - /sys/kernel/tracing:/sys/kernel/tracing:ro
+      - /sys/kernel/debug:/sys/kernel/debug:ro
+      - /proc:/host/proc:ro
+    environment:
+      DEEPFLOW_SERVER: "deepflow-server:20417"
+    depends_on:
+      - deepflow-server
+    restart: unless-stopped
+
+volumes:
+  deepflow-data:
