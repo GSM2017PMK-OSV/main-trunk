@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<record xmlns="http://namespace.openaire.eu/schema/collaboration/record/1.0"
+        xmlns:datacite="http://datacite.org/schema/kernel-4"
+        xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <header>
+    <dri:dateOfCollection xmlns:dri="http://www.driver-repository.eu/namespace/dri">2025-01-01</dri:dateOfCollection>
+    <dri:dateOfCollection xmlns:dri="http://www.driver-repository.eu/namespace/dri">2025-01-01</dri:dateOfCollection>
+  </header>
+  <metadata>
+    <entity>
+      <resource>
+        <datacite:identifier identifierType="DOI">10.5281/zenodo.REPLACE_DATA</datacite:identifier>
+        <datacite:titles>
+          <datacite:title xml:lang="en">Thermal Radiation Datasets</datacite:title>
+        </datacite:titles>
+        <datacite:creators>
+          <datacite:creator>
+            <datacite:creatorName nameType="Organizational">thermal-radiation contributors</datacite:creatorName>
+          </datacite:creator>
+        </datacite:creators>
+        <datacite:publisher>Zenodo</datacite:publisher>
+        <datacite:publicationYear>2025</datacite:publicationYear>
+        <datacite:resourceType resourceTypeGeneral="Dataset">Tabular dataset</datacite:resourceType>
+        <datacite:subjects>
+          <datacite:subject>thermal radiation</datacite:subject>
+          <datacite:subject>black-body</datacite:subject>
+          <datacite:subject>solar spectrum</datacite:subject>
+          <datacite:subject>CMB</datacite:subject>
+          <datacite:subject>COBE/FIRAS</datacite:subject>
+        </datacite:subjects>
+        <datacite:descriptions>
+          <datacite:description descriptionType="Abstract" xml:lang="en">
+            Наборы данных для пакета thermal-radiation: спектр Солнца и CMB.
+          </datacite:description>
+        </datacite:descriptions>
+        <datacite:rightsList>
+          <datacite:rights rightsURI="https://creativecommons.org/licenses/by/4.0/">
+            CC-BY-4.0
+          </datacite:rights>
+        </datacite:rightsList>
+        <datacite:relatedIdentifiers>
+          <datacite:relatedIdentifier relatedIdentifierType="DOI"
+                                       relationType="IsSupplementTo">
+            10.5281/zenodo.REPLACE
+          </datacite:relatedIdentifier>
+        </datacite:relatedIdentifiers>
+      </resource>
+    </entity>
+  </metadata>
+</record>
