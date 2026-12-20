@@ -6,6 +6,19 @@ Google Dataset Search индексирует JSON-LD (Schema.org Dataset) на �
 - `validate.py` — валидация JSON-LD.
 - `data/schema.org.jsonld` — метаданные.
 
+HTML-вставка
+
+```html
+<script type="application/ld+json">
+  <!-- содержимое schema.org.jsonld -->
+</script>
+```
+
+Проверка
+
+· Google Rich Results Test
+· Schema.org Validator
+· Google Dataset Search
 ## Как индексироваться
 1. Опубликовать `schema.org.jsonld` на веб-странице (GitHub Pages).
 2. Добавить `<script type="application/ld+json">` в HTML.
