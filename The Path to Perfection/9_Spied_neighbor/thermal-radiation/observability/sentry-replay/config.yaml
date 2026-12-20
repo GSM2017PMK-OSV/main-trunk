@@ -1,0 +1,18 @@
+# Sentry Session Replay
+sentry:
+  dsn: "${SENTRY_DSN}"
+  environment: production
+  release: "thermal-radiation@0.8.0"
+
+  # Session Replay sampling
+  replays_session_sample_rate: 0.1    # 10% сессий
+  replays_on_error_sample_rate: 1.0   # 100% сессий с ошибкой
+
+  # Privacy
+  mask_all_text: true
+  mask_all_inputs: true
+  block_all_media: true
+
+  # Интеграции
+  integrations:
+    - ReplayIntegration
