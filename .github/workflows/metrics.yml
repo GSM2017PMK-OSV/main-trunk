@@ -1,0 +1,21 @@
+name: Metrics
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "src/thermal_radiation/metrics.py"
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install prometheus-client fastapi
+          pip install -e .
+      - run: pytest tests/test_metrics.py -v
