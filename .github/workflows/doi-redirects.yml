@@ -1,0 +1,19 @@
+name: DOI Redirects
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # каждый понедельник в 7:00 UTC
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check DOI redirects
+        run: python scripts/check_doi_redirects.py || true
+      - name: Check OpenAIRE
+        run: python scripts/monitor_openaire.py || true
