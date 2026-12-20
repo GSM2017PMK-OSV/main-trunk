@@ -1,0 +1,23 @@
+# Datadog Agent конфигурация
+api_key: ${DD_API_KEY}
+site: datadoghq.com
+
+logs_enabled: true
+apm_config:
+  enabled: true
+  apm_non_local_traffic: true
+
+logs_config:
+  container_collect_all: true
+
+listeners:
+  - name: otlp_grpc
+    config:
+      grpc_port: 4317
+
+tags:
+  - project:thermal-radiation
+  - env:production
+  - version:0.8.0
+
+confd_path: /etc/datadog-agent/conf.d
