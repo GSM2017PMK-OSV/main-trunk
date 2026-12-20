@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "Если вы используете thermal-radiation в исследовании, пожалуйста, цитируйте так:"
+type: software
+title: "thermal-radiation: Thermal black-body radiation from Wien to Planck and the quantum limit"
+version: 0.8.0
+date-released: "2025-01-01"
+license: MIT
+url: "https://github.com/your-org/thermal-radiation"
+repository-code: "https://github.com/your-org/thermal-radiation"
+abstract: >
+  Воспроизводимая реализация теплового излучения абсолютно чёрного тела:
+  формула Планка, закон Вина, Рэлей—Джинс, Стефан—Больцман, принцип
+  соответствия, обратные задачи, космология CMB, квантовая оптика,
+  перенос излучения с поляризацией, REST/gRPC/GraphQL API, ускорение
+  на JAX/Rust/Julia/WASM/WebGPU и 7 приложений.
+keywords:
+  - thermal radiation
+  - black-body
+  - Planck
+  - Wien
+  - Rayleigh-Jeans
+  - Stefan-Boltzmann
+  - quantum limit
+  - CMB
+  - radiative transfer
+authors:
+  - name: "thermal-radiation contributors"
+    affiliation: "Open source community"
+contact:
+  - name: "your-github-handle"
+    url: "https://github.com/your-github-handle"
+references:
+  - type: article
+    title: "On the Law of Distribution of Energy in the Normal Spectrum"
+    authors:
+      - name: "Max Planck"
+    year: 1901
+    journal: "Annalen der Physik"
+    volume: 4
+    start: 553
+    end: 563
+  - type: article
+    title: "On the Laws of the Distribution of Energy in the Normal Spectrum"
+    authors:
+      - name: "Wilhelm Wien"
+    year: 1896
+    journal: "Annalen der Physik"
+    volume: 294
+    start: 662
+    end: 669
+  - type: article
+    title: "The Radiation of the Black Body and the Theory of Quanta"
+    authors:
+      - name: "Lord Rayleigh"
+    year: 1900
+    journal: "Philosophical Magazine"
+    volume: 49
+    start: 539
+    end: 546
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.REPLACE"
+    description: "Zenodo DOI (заменить после первого релиза)"Svo1975pnv1982@gmail.com 
