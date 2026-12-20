@@ -1,0 +1,47 @@
+{
+  "title": "Thermal Radiation Datasets",
+  "description": "Наборы данных для пакета thermal-radiation: спектр Солнца (ASTM G173/E-490) и спектр монополя CMB (COBE/FIRAS). Включает внеатмосферный (AM0) и наземный (AM1.5) спектры Солнца, а также частотный спектр CMB с ошибками измерений.",
+  "creators": [
+    {
+      "name": "thermal-radiation contributors",
+      "affiliation": "Open source community"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "your-github-handle",
+      "type": "ContactPerson",
+      "affiliation": "Open source community"
+    }
+  ],
+  "keywords": [
+    "thermal radiation",
+    "black-body",
+    "solar spectrum",
+    "CMB",
+    "COBE/FIRAS",
+    "ASTM G173",
+    "dataset"
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "upload_type": "dataset",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.REPLACE",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/your-org/thermal-radiation/tree/main/data",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "communities": [
+    { "identifier": "physics" },
+    { "identifier": "astronomy" }
+  ],
+  "version": "0.8.0"
+}
