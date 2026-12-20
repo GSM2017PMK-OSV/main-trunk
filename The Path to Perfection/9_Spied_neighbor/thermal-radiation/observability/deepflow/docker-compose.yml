@@ -1,0 +1,32 @@
+version: "3.9"
+
+# DeepFlow: eBPF observability (AutoTracing, AutoProfiling)
+# Требования: Linux kernel 4.14+ [citation:10]
+# UI: http://localhost:20416
+
+services:
+  deepflow-server:
+    image: ghcr.io/deepflowio/deepflow-server:latest
+    ports:
+      - "20416:20416"   # UI
+      - "20417:20417"   # API
+    volumes:
+      - deepflow-data:/var/lib/deepflow
+    restart: unless-stopped
+
+  deepflow-agent:
+    image: ghcr.io/deepflowio/deepflow-agent:latest
+    privileged: true
+    pid: host
+    volumes:
+      - /sys/kernel/tracing:/sys/kernel/tracing:ro
+      - /sys/kernel/debug:/sys/kernel/debug:ro
+      - /proc:/host/proc:ro
+    environment:
+      DEEPFLOW_SERVER: "deepflow-server:20417"
+    depends_on:
+      - deepflow-server
+    restart: unless-stopped
+
+volumes:
+  deepflow-data:
