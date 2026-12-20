@@ -1,0 +1,29 @@
+name: Croissant
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "data/**"
+      - "schemas/**"
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install mlcroissant jsonschema
+      - name: Validate JSON
+        run: |
+          for f in data/croissant*.json; do
+            python -c "import json; json.load(open('$f'))"
+          done
+      - name: Validate Croissant
+        run: python scripts/validate_croissant.py
+      - name: Test
+        run: pytest tests/test_croissant.py -v
