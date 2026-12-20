@@ -1,0 +1,26 @@
+# OpenTelemetry Operator: auto-instrumentation через eBPF
+# Требует: OpenTelemetry Operator в Kubernetes
+# Go auto-instrumentation использует eBPF sidecar [citation:6][citation:13]
+
+apiVersion: opentelemetry.io/v1alpha1
+kind: Instrumentation
+metadata:
+  name: thermal-radiation-instrumentation
+  namespace: thermal-radiation
+spec:
+  exporter:
+    endpoint: http://otel-collector:4317
+  propagators:
+    - tracecontext
+    - baggage
+  sampler:
+    type: parentbased_traceidratio
+    argument: "0.1"
+  go:
+    resourceAttributes:
+      service.name: thermal-radiation-api
+      service.version: "0.8.0"
+  python:
+    resourceAttributes:
+      service.name: thermal-radiation-api
+      service.version: "0.8.0"
