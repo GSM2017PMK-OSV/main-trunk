@@ -42,6 +42,9 @@ pip install -e .
 космологии и переноса излучения.
 
 - [thermal-radiation](https://github.com/your-org/thermal-radiation) — Тепловое излучение: Планк, Вин, Рэлей—Джинс, квантовый предел. Python, Rust, Julia, WASM, WebGPU.
+[![Version](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/your-org/thermal-radiation/main/shields/version.json)](https://github.com/your-org/thermal-radiation/releases)
+[![DOI](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/your-org/thermal-radiation/main/shields/doi.json)](https://doi.org/10.5281/zenodo.REPLACE)
+[![Croissant](https://img.shields.io/badge/croissant-valid-brightgreen.svg)](data/croissant.json)
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
