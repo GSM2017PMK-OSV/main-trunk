@@ -1,0 +1,30 @@
+{
+  "@context": "https://mlcommons.org/croissant/1.0",
+  "@type": "sc:Dataset",
+  "name": "sun-spectrum",
+  "description": "Спектр Солнца (ASTM G173/E-490): внеатмосферный (AM0) и наземный (AM1.5).",
+  "version": "0.8.0",
+  "license": "https://www.nrel.gov/",
+  "url": "https://github.com/your-org/thermal-radiation/blob/main/data/sun_spectrum.csv",
+  "creator": {
+    "@type": "Organization",
+    "name": "NREL (original), thermal-radiation contributors (packaging)"
+  },
+  "distribution": {
+    "@type": "cr:FileObject",
+    "name": "sun_spectrum.csv",
+    "contentUrl": "https://raw.githubusercontent.com/your-org/thermal-radiation/main/data/sun_spectrum.csv",
+    "encodingFormat": "text/csv"
+  },
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "name": "sun_spectrum",
+      "field": [
+        { "name": "wavelength_nm", "dataType": "sc:Float" },
+        { "name": "extraterrestrial", "dataType": "sc:Float" },
+        { "name": "global", "dataType": "sc:Float" }
+      ]
+    }
+  ]
+}
