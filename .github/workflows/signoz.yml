@@ -1,0 +1,25 @@
+name: SigNoz
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "observability/signoz/**"
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install pyyaml
+      - name: Validate YAML
+        run: |
+          python -c "import yaml; yaml.safe_load(open('observability/signoz/docker-compose.yml'))"
+          python -c "import yaml; yaml.safe_load(open('observability/signoz/otel-collector.yml'))"
+      - name: Test
+        run: pytest tests/test_signoz.py -v
