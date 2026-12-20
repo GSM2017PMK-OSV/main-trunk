@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Thermal Radiation Datasets",
+  "description": "Наборы данных для thermal-radiation: спектр Солнца (ASTM G173/E-490) и спектр CMB (COBE/FIRAS).",
+  "version": "0.8.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {
+    "@type": "Organization",
+    "name": "thermal-radiation contributors"
+  },
+  "datePublished": "2025-01-01",
+  "keywords": [
+    "thermal radiation",
+    "black-body",
+    "solar spectrum",
+    "CMB",
+    "COBE/FIRAS"
+  ],
+  "url": "https://github.com/your-org/thermal-radiation/tree/main/data",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "sun_spectrum.csv",
+      "description": "Спектр Солнца (ASTM G173/E-490)",
+      "contentUrl": "https://raw.githubusercontent.com/your-org/thermal-radiation/main/data/sun_spectrum.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "PLACEHOLDER"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "cmb_spectrum.csv",
+      "description": "Спектр CMB (COBE/FIRAS)",
+      "contentUrl": "https://raw.githubusercontent.com/your-org/thermal-radiation/main/data/cmb_spectrum.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "PLACEHOLDER"
+    }
+  ],
+  "citation": "https://doi.org/10.5281/zenodo.REPLACE"
+}
