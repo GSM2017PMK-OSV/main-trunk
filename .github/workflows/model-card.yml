@@ -1,0 +1,36 @@
+name: Model Card
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install pyyaml jsonschema
+          pip install -e .
+      - name: Validate JSON
+        run: python -c "import json; json.load(open('model-card.json'))"
+      - name: Validate YAML
+        run: python -c "import yaml; yaml.safe_load(open('model-card.yaml'))"
+      - name: Sync card with code
+        run: python scripts/build_model_card.py
+      - name: Check no drift
+        run: |
+          if ! git diff --quiet model-card.json model-card.yaml; then
+            echo "Карточка устарела. Запустите: python scripts/build_model_card.py"
+            git diff model-card.json model-card.yaml
+            exit 1
+          fi
+      - name: Validate CITATION.cff
+        run: |
+          pip install cffconvert
+          cffconvert --validate
