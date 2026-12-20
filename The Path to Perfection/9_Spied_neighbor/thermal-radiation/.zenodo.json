@@ -1,0 +1,50 @@
+{
+  "title": "thermal-radiation: Thermal black-body radiation from Wien to Planck and the quantum limit",
+  "description": "Воспроизводимая реализация теплового излучения абсолютно чёрного тела: формула Планка, закон Вина, Рэлей—Джинс, Стефан—Больцман, принцип соответствия, обратные задачи, космология CMB, квантовая оптика, перенос излучения с поляризацией, REST/gRPC/GraphQL API, ускорение на JAX/Rust/Julia/WASM/WebGPU и 7 приложений.",
+  "creators": [
+    {
+      "name": "thermal-radiation contributors",
+      "affiliation": "Open source community"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "your-github-handle",
+      "type": "ContactPerson",
+      "affiliation": "Open source community"
+    }
+  ],
+  "keywords": [
+    "thermal radiation",
+    "black-body",
+    "Planck",
+    "Wien",
+    "Rayleigh-Jeans",
+    "Stefan-Boltzmann",
+    "quantum limit",
+    "CMB",
+    "radiative transfer",
+    "astrophysics"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "upload_type": "software",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/your-org/thermal-radiation",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://pypi.org/project/thermal-radiation/",
+      "relation": "isAlternateIdentifier",
+      "scheme": "url"
+    }
+  ],
+  "communities": [
+    { "identifier": "physics" },
+    { "identifier": "astronomy" }
+  ],
+  "grants": []
+}
