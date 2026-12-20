@@ -1,0 +1,26 @@
+name: DataCite Schema
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "datacite/**"
+      - "schemas/datacite-4.5.xsd"
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install xmllint
+        run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      - name: Validate DataCite XML
+        run: |
+          xmllint --noout --schema schemas/datacite-4.5.xsd datacite/metadata.xml
+      - name: Validate OpenAIRE XML
+        run: |
+          xmllint --noout openaire/metadata.xml
