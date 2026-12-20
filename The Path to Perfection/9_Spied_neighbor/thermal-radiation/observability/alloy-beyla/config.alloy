@@ -1,0 +1,96 @@
+// Grafana Alloy: единый агент (Loki + Prometheus + Beyla + OTLP)
+
+// ===== 1. Beyla (eBPF auto-instrumentation) =====
+beyla.ebpf "default" {
+  open_port = "8000"
+
+  metrics {
+    features = ["application"]
+    histogram_buckets = [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0]
+  }
+
+  traces {
+    instrumentations = ["http", "grpc", "sql"]
+    sampler {
+      name = "traceidratio"
+      arg  = "0.1"
+    }
+  }
+
+  output {
+    otel_traces = [otelcol.exporter.otlp.default.input]
+    prometheus_metrics = [prometheus.remote_write.default.receiver]
+  }
+}
+
+// ===== 2. OTLP exporter (→ Collector) =====
+otelcol.exporter.otlp "default" {
+  client {
+    endpoint = "otel-collector:4317"
+    tls {
+      insecure = true
+    }
+  }
+}
+
+// ===== 3. Prometheus remote_write =====
+prometheus.remote_write "default" {
+  endpoint {
+    url = "http://prometheus:9090/api/v1/write"
+  }
+}
+
+// ===== 4. Loki (логи) =====
+loki.source.file "thermal_radiation" {
+  targets = [
+    {
+      "__path__" = "/var/log/thermal-radiation/*.log",
+      "job"      = "thermal-radiation",
+      "service"  = "api",
+    },
+  ]
+  forward_to = [loki.process.thermal_radiation.receiver]
+}
+
+loki.process "thermal_radiation" {
+  stage.json {
+    expressions = {
+      level     = "level",
+      timestamp = "timestamp",
+      logger    = "logger",
+      message   = "message",
+    }
+  }
+  stage.labels {
+    values = {
+      level  = "",
+      logger = "",
+    }
+  }
+  stage.timestamp {
+    source = "timestamp"
+    format = "RFC3339"
+  }
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+
+// ===== 5. Prometheus scrape (метрики API) =====
+prometheus.scrape "thermal_radiation" {
+  targets = [
+    {
+      "__address__" = "api:8000",
+      "job"         = "thermal-radiation-api",
+    },
+  ]
+  forward_to = [prometheus.remote_write.default.receiver]
+}
+
+// ===== 6. Привилегии (capabilities для Beyla) =====
+// Alloy требует: BPF, SYS_PTRACE, NET_RAW, CAP_CHECKPOINT_RESTORE,
+//                 DAC_READ_SEARCH, PERFMON
