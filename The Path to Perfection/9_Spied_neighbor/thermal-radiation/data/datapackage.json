@@ -1,0 +1,75 @@
+{
+  "name": "thermal-radiation-datasets",
+  "title": "Thermal Radiation Datasets",
+  "description": "Наборы данных для thermal-radiation: спектр Солнца (ASTM G173/E-490) и спектр CMB (COBE/FIRAS).",
+  "version": "0.8.0",
+  "created": "2025-01-01",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "thermal-radiation contributors",
+      "role": "author"
+    }
+  ],
+  "keywords": [
+    "thermal radiation",
+    "black-body",
+    "solar spectrum",
+    "CMB",
+    "COBE/FIRAS",
+    "ASTM G173"
+  ],
+  "homepage": "https://github.com/your-org/thermal-radiation",
+  "resources": [
+    {
+      "name": "sun_spectrum",
+      "title": "Спектр Солнца (ASTM G173/E-490)",
+      "description": "Внеатмосферный (AM0) и наземный (AM1.5) спектры Солнца.",
+      "path": "sun_spectrum.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "wavelength_nm", "type": "number", "description": "Длина волны, нм" },
+          { "name": "extraterrestrial", "type": "number", "description": "Внеатмосферный поток, Вт·м⁻²·нм⁻¹" },
+          { "name": "global", "type": "number", "description": "Наземный поток (AM1.5), Вт·м⁻²·нм⁻¹" }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ASTM G173 / E-490",
+          "path": "https://www.nrel.gov/grid/solar-resource/assets/data/astmg173.csv"
+        }
+      ]
+    },
+    {
+      "name": "cmb_spectrum",
+      "title": "Спектр CMB (COBE/FIRAS)",
+      "description": "Спектр монополя CMB: частота, интенсивность, ошибка.",
+      "path": "cmb_spectrum.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "frequency_ghz", "type": "number", "description": "Частота, ГГц" },
+          { "name": "intensity", "type": "number", "description": "Интенсивность (произв. ед.)" },
+          { "name": "uncertainty", "type": "number", "description": "1σ-ошибка" }
+        ]
+      },
+      "sources": [
+        {
+          "title": "COBE/FIRAS",
+          "path": "https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt"
+        }
+      ]
+    }
+  ]
+}
