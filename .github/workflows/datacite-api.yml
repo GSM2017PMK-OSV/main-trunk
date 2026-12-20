@@ -1,0 +1,19 @@
+name: DataCite API
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check code DOI
+        run: python scripts/check_datacite_api.py 10.5281/zenodo.REPLACE || true
+      - name: Check data DOI
+        run: python scripts/check_datacite_api.py 10.5281/zenodo.REPLACE_DATA || true
