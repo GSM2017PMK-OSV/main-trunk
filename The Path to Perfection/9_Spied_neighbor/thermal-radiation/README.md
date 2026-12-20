@@ -41,6 +41,8 @@ pip install -e .
 абсолютно чёрного тела — от классических пределов до квантовой оптики,
 космологии и переноса излучения.
 
+- [thermal-radiation](https://github.com/your-org/thermal-radiation) — Тепловое излучение: Планк, Вин, Рэлей—Джинс, квантовый предел. Python, Rust, Julia, WASM, WebGPU.
+
 ## Установка
 
 ```bash
