@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "name": "DOI redirects",
+      "slug": "doi-redirects",
+      "schedule": "0 7 * * 1",
+      "timeout": 3600,
+      "grace": 600,
+      "description": "Проверка DOI-редиректов (Binder, Colab, JupyterLite)"
+    },
+    {
+      "name": "OpenAIRE monitor",
+      "slug": "openaire-monitor",
+      "schedule": "0 6 * * 1",
+      "timeout": 3600,
+      "grace": 600,
+      "description": "Мониторинг OpenAIRE Graph"
+    },
+    {
+      "name": "DataCite API",
+      "slug": "datacite-api",
+      "schedule": "0 8 * * 1",
+      "timeout": 1800,
+      "grace": 600,
+      "description": "Проверка DataCite API"
+    },
+    {
+      "name": "Crossref",
+      "slug": "crossref",
+      "schedule": "0 9 * * 1",
+      "timeout": 1800,
+      "grace": 600,
+      "description": "Проверка Crossref (Planck 1901)"
+    },
+    {
+      "name": "HF/Kaggle DOI",
+      "slug": "hf-kaggle-doi",
+      "schedule": "0 10 * * 1",
+      "timeout": 1800,
+      "grace": 600,
+      "description": "Проверка DOI на HF/Kaggle"
+    },
+    {
+      "name": "Model card validation",
+      "slug": "model-card",
+      "schedule": "0 11 * * 1",
+      "timeout": 1800,
+      "grace": 600,
+      "description": "Валидация model-card.json"
+    }
+  ]
+}
