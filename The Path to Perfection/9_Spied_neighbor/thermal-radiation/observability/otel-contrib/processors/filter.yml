@@ -1,0 +1,9 @@
+# Пример: только фильтрация шумных спанов
+processors:
+  filter/health:
+    error_mode: ignore
+    traces:
+      span:
+        - 'attributes["http.route"] == "/health"'
+        - 'attributes["http.route"] == "/metrics"'
+        - 'attributes["http.target"] == "/favicon.ico"'
