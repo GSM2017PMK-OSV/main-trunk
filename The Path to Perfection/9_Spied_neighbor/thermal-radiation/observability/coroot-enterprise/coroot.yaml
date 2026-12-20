@@ -1,0 +1,37 @@
+# Coroot Enterprise конфигурация
+coroot:
+  edition: enterprise
+  license_key: "${COROOT_LICENSE_KEY}"
+
+  # AI RCA
+  ai:
+    enabled: true
+    provider: "openai"         # или "local"
+    model: "gpt-4"
+    api_key: "${OPENAI_API_KEY}"
+
+  # SLO
+  slo:
+    enabled: true
+    default_slo: 0.99
+    alerting:
+      - name: "API SLO breach"
+        threshold: 0.95
+        window: 5m
+      - name: "Inverse SLO breach"
+        threshold: 0.90
+        window: 10m
+
+  # Data sources
+  data_sources:
+    metrics: "clickhouse"
+    traces: "clickhouse"
+    logs: "clickhouse"
+    profiles: "clickhouse"
+
+  # Retention
+  retention:
+    metrics_days: 21
+    traces_days: 21
+    logs_days: 21
+    profiles_days: 21
