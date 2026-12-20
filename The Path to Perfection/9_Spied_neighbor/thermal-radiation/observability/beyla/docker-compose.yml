@@ -1,0 +1,23 @@
+version: "3.9"
+
+# Beyla standalone (Docker Compose)
+# Требует privileged или SYS_ADMIN [citation:7]
+
+services:
+  beyla:
+    image: grafana/beyla:latest
+    privileged: true
+    pid: host
+    volumes:
+      - /sys/kernel/tracing:/sys/kernel/tracing:ro
+      - /sys/kernel/debug:/sys/kernel/debug:ro
+    environment:
+      BEYLA_OPEN_PORT: "8000"
+      BEYLA_PROMETHEUS_PORT: "9400"
+      BEYLA_OTLP_ENDPOINT: "http://otel-collector:4317"
+      BEYLA_OTLP_INSECURE: "true"
+      BEYLA_TRACE_SAMPLER: "traceidratio"
+      BEYLA_TRACE_SAMPLER_ARG: "0.1"
+    ports:
+      - "9400:9400"
+    restart: unless-stopped
