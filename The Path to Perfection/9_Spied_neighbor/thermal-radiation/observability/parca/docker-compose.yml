@@ -1,0 +1,38 @@
+version: "3.9"
+
+# Parca: continuous profiling (eBPF)
+# Требования: Linux kernel 5.3+ with BTF [citation:5]
+# UI: http://localhost:7070
+
+services:
+  parca:
+    image: ghcr.io/parca-dev/parca:latest
+    ports:
+      - "7070:7070"
+    volumes:
+      - parca-data:/data
+    command:
+      - "/parca"
+      - "--http-address=0.0.0.0:7070"
+      - "--storage-filesystem-directory=/data"
+    restart: unless-stopped
+
+  parca-agent:
+    image: ghcr.io/parca-dev/parca-agent:latest
+    privileged: true
+    pid: host
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command:
+      - "/parca-agent"
+      - "--remote-store-address=parca:7070"
+      - "--remote-store-insecure"
+      - "--node=$(hostname)"
+    depends_on:
+      - parca
+    restart: unless-stopped
+
+volumes:
+  parca-data:
