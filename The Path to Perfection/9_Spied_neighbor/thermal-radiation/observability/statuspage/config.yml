@@ -1,0 +1,38 @@
+# Конфигурация Statuspage (Atlassian Statuspage / Cachet / Upptime)
+page:
+  name: "thermal-radiation"
+  url: "https://status.your-org.dev"
+  description: "Статус сервисов thermal-radiation"
+  theme: dark
+
+components:
+  - name: "REST API"
+    description: "FastAPI-сервер (порт 8000)"
+    group: "API"
+  - name: "GraphQL API"
+    description: "Strawberry GraphQL (порт 8001)"
+    group: "API"
+  - name: "gRPC"
+    description: "gRPC-сервис (порт 50051)"
+    group: "API"
+  - name: "Streamlit Demo"
+    description: "Веб-демо (порт 8501)"
+    group: "Демо"
+  - name: "JupyterLite"
+    description: "Браузерный Jupyter"
+    group: "Демо"
+  - name: "Docs"
+    description: "Sphinx + Jupyter Book"
+    group: "Документация"
+  - name: "PyPI"
+    description: "Пакет на PyPI"
+    group: "Распространение"
+  - name: "DOI"
+    description: "Zenodo DOI (code + data)"
+    group: "Распространение"
+
+incidents:
+  - name: "API недоступен"
+    status: "investigating"
+    impact: "major"
+    components: ["REST API", "GraphQL API", "gRPC"]
