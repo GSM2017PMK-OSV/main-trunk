@@ -1,0 +1,26 @@
+name: Papers with Code
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate PwC metadata
+        run: |
+          pip install pyyaml
+          python -c "
+          import yaml
+          data = yaml.safe_load(open('.paperswithcode.yml'))
+          assert 'name' in data
+          assert 'url' in data
+          assert 'tasks' in data
+          print('PwC metadata OK:', data['name'])
+          "
