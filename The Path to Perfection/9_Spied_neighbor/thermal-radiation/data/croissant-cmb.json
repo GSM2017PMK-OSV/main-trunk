@@ -1,0 +1,30 @@
+{
+  "@context": "https://mlcommons.org/croissant/1.0",
+  "@type": "sc:Dataset",
+  "name": "cmb-spectrum",
+  "description": "Спектр монополя CMB (COBE/FIRAS): частота, интенсивность, ошибка.",
+  "version": "0.8.0",
+  "license": "https://lambda.gsfc.nasa.gov/",
+  "url": "https://github.com/your-org/thermal-radiation/blob/main/data/cmb_spectrum.csv",
+  "creator": {
+    "@type": "Organization",
+    "name": "NASA COBE/FIRAS (original), thermal-radiation contributors (packaging)"
+  },
+  "distribution": {
+    "@type": "cr:FileObject",
+    "name": "cmb_spectrum.csv",
+    "contentUrl": "https://raw.githubusercontent.com/your-org/thermal-radiation/main/data/cmb_spectrum.csv",
+    "encodingFormat": "text/csv"
+  },
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "name": "cmb_spectrum",
+      "field": [
+        { "name": "frequency_ghz", "dataType": "sc:Float" },
+        { "name": "intensity", "dataType": "sc:Float" },
+        { "name": "uncertainty", "dataType": "sc:Float" }
+      ]
+    }
+  ]
+}
