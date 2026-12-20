@@ -1,0 +1,64 @@
+// Grafana Alloy: замена Promtail (EOL 2 марта 2026) [citation:7][citation:14]
+// Миграция: alloy convert --source-format=promtail --output=config.alloy promtail.yml
+
+// --- Источники логов ---
+loki.source.file "thermal_radiation" {
+  targets = [
+    {
+      "__path__" = "/var/log/thermal-radiation/*.log",
+      "job"      = "thermal-radiation",
+      "service"  = "api",
+    },
+  ]
+  forward_to = [loki.process.thermal_radiation.receiver]
+}
+
+// --- Обработка ---
+loki.process "thermal_radiation" {
+  stage.json {
+    expressions = {
+      level     = "level",
+      timestamp = "timestamp",
+      logger    = "logger",
+      message   = "message",
+    }
+  }
+
+  stage.labels {
+    values = {
+      level  = "",
+      logger = "",
+    }
+  }
+
+  stage.timestamp {
+    source            = "timestamp"
+    format            = "RFC3339"
+  }
+
+  forward_to = [loki.write.default.receiver]
+}
+
+// --- Отправка в Loki ---
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+
+// --- Prometheus scraping (опционально) ---
+prometheus.scrape "thermal_radiation" {
+  targets = [
+    {
+      "__address__" = "api:8000",
+      "job"         = "thermal-radiation-api",
+    },
+  ]
+  forward_to = [prometheus.remote_write.default.receiver]
+}
+
+prometheus.remote_write "default" {
+  endpoint {
+    url = "http://prometheus:9090/api/v1/write"
+  }
+}
