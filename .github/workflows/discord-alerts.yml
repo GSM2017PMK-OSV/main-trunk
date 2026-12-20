@@ -1,0 +1,23 @@
+name: Discord Alerts
+
+on:
+  workflow_run:
+    workflows: ["Monitor OpenAIRE", "DOI Redirects"]
+    types: [completed]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send Discord alert
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          python scripts/notify_discord.py \
+            "⚠ Workflow ${{ github.event.workflow_run.name }} failed: ${{ github.event.workflow_run.html_url }}" \
+            --title "thermal-radiation alert"
