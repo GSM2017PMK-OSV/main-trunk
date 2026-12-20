@@ -1,0 +1,37 @@
+name: Validate Data Packages
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "data/**"
+      - "scripts/build_*.py"
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install frictionless mlcroissant jsonschema
+          pip install -e .
+      - name: Regenerate artifacts
+        run: |
+          python scripts/build_frictionless.py
+          python scripts/build_ro_crate.py
+          python scripts/build_schema_org.py
+      - name: Check no drift
+        run: |
+          if ! git diff --quiet data/; then
+            echo "Артефакты устарели. Запустите scripts/build_*.py"
+            git diff data/
+            exit 1
+          fi
+      - name: Validate all
+        run: |
+          pytest tests/test_datapackage.py tests/test_ro_crate.py tests/test_schema_org.py -v
