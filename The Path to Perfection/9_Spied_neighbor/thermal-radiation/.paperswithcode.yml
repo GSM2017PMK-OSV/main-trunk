@@ -1,0 +1,23 @@
+# Метаданные для Papers with Code
+name: thermal-radiation
+description: >
+  Thermal black-body radiation: Wien, Rayleigh-Jeans, Planck, quantum limit.
+  Reproducible implementation with REST/gRPC/GraphQL APIs, GPU acceleration,
+  and 7 applications.
+url: https://github.com/your-org/thermal-radiation
+paper: null
+code: https://github.com/your-org/thermal-radiation
+tasks:
+  - physics-simulation
+  - scientific-computing
+datasets:
+  - COBE/FIRAS
+  - ASTM G173
+languages:
+  - Python
+  - Rust
+  - Julia
+  - JavaScript
+license: MIT
+authors:
+  - thermal-radiation contributors
