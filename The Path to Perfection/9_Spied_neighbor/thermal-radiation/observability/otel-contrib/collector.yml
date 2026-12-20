@@ -1,0 +1,227 @@
+# OpenTelemetry Collector Contrib — расширенная конфигурация
+# Образ: otel/opentelemetry-collector-contrib:latest
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: "thermal-radiation-api"
+          scrape_interval: 15s
+          static_configs:
+            - targets: ["api:8000"]
+
+  filelog:
+    include:
+      - /var/log/thermal-radiation/*.log
+    operators:
+      - type: json_parser
+        timestamp:
+          parse_from: attributes.timestamp
+          layout: "%Y-%m-%dT%H:%M:%S.%LZ"
+      - type: severity_parser
+        parse_from: attributes.level
+
+processors:
+  # 1. Memory limiter (защита от OOM)
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+
+  # 2. Batch (агрегация)
+  batch:
+    timeout: 10s
+    send_batch_size: 1024
+    send_batch_max_size: 2048
+
+  # 3. Resource (обогащение)
+  resource:
+    attributes:
+      - key: service.name
+        value: thermal-radiation
+        action: upsert
+      - key: service.version
+        value: "0.8.0"
+        action: upsert
+      - key: deployment.environment
+        value: production
+        action: upsert
+      - key: cloud.provider
+        value: self-hosted
+        action: upsert
+
+  # 4. Attributes (обогащение атрибутами)
+  attributes:
+    actions:
+      - key: http.route
+        action: delete
+        pattern: "/health"
+      - key: thermal.temperature
+        action: upsert
+        from_attribute: T
+      - key: thermal.regime
+        action: upsert
+        from_attribute: regime
+
+  # 5. Filter (фильтрация шумных спанов)
+  filter:
+    error_mode: ignore
+    traces:
+      span:
+        - 'name == "healthcheck"'
+        - 'attributes["http.route"] == "/metrics"'
+        - 'name == "GET /favicon.ico"'
+    metrics:
+      metric:
+        - 'name == "process_runtime_total_alloc_bytes_total"'
+
+  # 6. Transform (переименование, вычисления)
+  transform:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - set(attributes["thermal.peak_nm"], attributes["T"] * 0.0 + 2897771.955 / attributes["T"]) where attributes["T"] != nil
+          - set(name, "planck.compute") where name == "planck"
+    metric_statements:
+      - context: datapoint
+        statements:
+          - set(attributes["unit"], "kelvin") where name == "thermal_radiation_temperature_last_kelvin"
+    log_statements:
+      - context: log
+        statements:
+          - set(attributes["severity_text"], attributes["level"]) where attributes["level"] != nil
+
+  # 7. Tail sampling (умное сэмплирование)
+  tail_sampling:
+    decision_wait: 10s
+    num_traces: 100
+    expected_new_traces_per_sec: 100
+    policies:
+      # 100% ошибок
+      - name: errors
+        type: status_code
+        status_code:
+          status_codes: [ERROR]
+      # 100% медленных (>1s)
+      - name: slow
+        type: latency
+        latency:
+          threshold_ms: 1000
+      # 10% остальных
+      - name: probabilistic
+        type: probabilistic
+        probabilistic:
+          sampling_percentage: 10
+      # 100% inverse-запросов
+      - name: inverse
+        type: string_attribute
+        string_attribute:
+          key: thermal.endpoint
+          values: ["/inverse", "/mcmc"]
+
+  # 8. Delattr (удаление лишних атрибутов)
+  attributes/cleanup:
+    actions:
+      - key: net.peer.ip
+        action: delete
+      - key: http.user_agent
+        action: delete
+
+exporters:
+  # Jaeger
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+  # Tempo
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+
+  # Prometheus
+  prometheus:
+    endpoint: "0.0.0.0:8889"
+    resource_to_telemetry_conversion:
+      enabled: true
+
+  # Loki
+  loki:
+    endpoint: http://loki:3100/loki/api/v1/push
+
+  # Debug
+  debug:
+    verbosity: basic
+
+  # Spanmetrics (RED metrics из трейсов)
+  spanmetrics:
+    metrics_exporter: prometheus
+    latency_histogram_buckets: [2ms, 6ms, 10ms, 50ms, 100ms, 250ms, 500ms, 1s, 2s, 5s]
+    dimensions:
+      - name: http.method
+        default: GET
+      - name: http.status_code
+      - name: service.name
+    exemplars:
+      enabled: true
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+  pprof:
+    endpoint: 0.0.0.0:1777
+
+  zpages:
+    endpoint: 0.0.0.0:55679
+
+  file_storage:
+    directory: /var/lib/otelcol/storage
+    create_directory: true
+
+service:
+  extensions: [health_check, pprof, zpages, file_storage]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: detailed
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors:
+        - memory_limiter
+        - resource
+        - attributes
+        - filter
+        - transform
+        - tail_sampling
+        - attributes/cleanup
+        - batch
+      exporters: [otlp/jaeger, otlp/tempo, spanmetrics, debug]
+    metrics:
+      receivers: [otlp, prometheus]
+      processors:
+        - memory_limiter
+        - resource
+        - filter
+        - transform
+        - batch
+      exporters: [prometheus, debug]
+    logs:
+      receivers: [otlp, filelog]
+      processors:
+        - memory_limiter
+        - resource
+        - transform
+        - batch
+      exporters: [loki, debug]docs/COROOT.md
