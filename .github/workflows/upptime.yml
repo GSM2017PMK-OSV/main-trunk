@@ -1,0 +1,23 @@
+name: Upptime
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # каждые 5 минут
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  uptime:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upptime action
+        uses: upptime/uptime-monitor@v1.40.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
