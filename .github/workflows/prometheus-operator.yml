@@ -1,0 +1,23 @@
+name: Prometheus Operator
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "observability/prometheus-operator/**"
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: |
+          python -c "import yaml; yaml.safe_load(open('observability/prometheus-operator/prometheus.yaml'))"
+          python -c "import yaml; yaml.safe_load(open('observability/prometheus-operator/servicemonitor.yaml'))"
+          python -c "import yaml; yaml.safe_load(open('observability/prometheus-operator/prometheusrule.yaml'))"
+      - run: pytest tests/test_prometheus_operator.py -v
