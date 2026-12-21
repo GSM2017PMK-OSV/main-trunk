@@ -1,0 +1,38 @@
+# Prometheus Operator: Prometheus CRD
+apiVersion: monitoring.coreos.com/v1
+kind: Prometheus
+metadata:
+  name: thermal-radiation
+  namespace: monitoring
+spec:
+  replicas: 2
+  retention: 30d
+  serviceAccountName: prometheus
+  serviceMonitorSelector:
+    matchLabels:
+      team: thermal-radiation
+  ruleSelector:
+    matchLabels:
+      team: thermal-radiation
+  resources:
+    requests:
+      memory: 1Gi
+      cpu: 200m
+    limits:
+      memory: 2Gi
+  storage:
+    volumeClaimTemplate:
+      spec:
+        storageClassName: standard
+        resources:
+          requests:
+            storage: 50Gi
+  remoteWrite:
+    - url: http://thanos-receive:19291/api/v1/receive
+      headers:
+        THANOS-TENANT: thermal-radiation
+  alerting:
+    alertmanagers:
+      - namespace: monitoring
+        name: alertmanager
+        port: web
