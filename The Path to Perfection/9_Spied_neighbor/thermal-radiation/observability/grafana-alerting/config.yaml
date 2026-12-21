@@ -1,0 +1,52 @@
+# Grafana Alerting (unified)
+apiVersion: 1
+
+# Контактные точки
+contactPoints:
+  - orgId: 1
+    name: slack-critical
+    receivers:
+      - uid: slack-critical
+        type: slack
+        settings:
+          url: "${SLACK_WEBHOOK}"
+          channel: "#thermal-radiation-alerts"
+          title: "{{ template \"slack.title\" . }}"
+          text: "{{ template \"slack.text\" . }}"
+
+  - orgId: 1
+    name: pagerduty-critical
+    receivers:
+      - uid: pagerduty-critical
+        type: pagerduty
+        settings:
+          integrationKey: "${PAGERDUTY_SERVICE_KEY}"
+          severity: critical
+
+  - orgId: 1
+    name: telegram-info
+    receivers:
+      - uid: telegram-info
+        type: telegram
+        settings:
+          bottoken: "${TELEGRAM_TOKEN}"
+          chatid: "${TELEGRAM_CHAT}"
+
+# Политики уведомлений
+policies:
+  - orgId: 1
+    receiver: slack-critical
+    group_by: ["alertname", "severity", "team"]
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 4h
+    routes:
+      - receiver: pagerduty-critical
+        matchers:
+          - severity = critical
+        continue: true
+        repeat_interval: 1h
+      - receiver: telegram-info
+        matchers:
+          - severity = info
+        repeat_interval: 12h
