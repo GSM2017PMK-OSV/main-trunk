@@ -1,0 +1,62 @@
+# Thanos Helm chart values
+global:
+  image:
+    registry: quay.io
+    repository: thanos/thanos
+    tag: v0.35.0
+
+# MinIO (dev)
+minio:
+  enabled: true
+  auth:
+    rootUser: thanos
+    rootPassword: thanos
+  defaultBuckets: "thanos"
+
+# Thanos components
+sidecar:
+  enabled: true
+
+query:
+  enabled: true
+  replicaCount: 2
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: 100m
+    limits:
+      memory: 1Gi
+  stores:
+    - thanos-store:10901
+
+store:
+  enabled: true
+  replicaCount: 2
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: 100m
+    limits:
+      memory: 1Gi
+
+compactor:
+  enabled: true
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: 100m
+    limits:
+      memory: 1Gi
+  retentionResolutionRaw: 30d
+  retentionResolution5m: 90d
+  retentionResolution1h: 365d
+
+queryFrontend:
+  enabled: true
+  replicaCount: 2
+  resources:
+    requests:
+      memory: 256Mi
+      cpu: 50m
+    limits:
+      memory: 512Mi
