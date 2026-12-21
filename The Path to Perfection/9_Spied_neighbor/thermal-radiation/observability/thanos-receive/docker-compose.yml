@@ -1,0 +1,98 @@
+version: "3.9"
+
+# Thanos Receive: приём remote_write
+# UI: http://localhost:10902
+
+services:
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: thanos
+      MINIO_ROOT_PASSWORD: thanos
+    volumes:
+      - thanos-receive-minio:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    restart: unless-stopped
+
+  # Router (маршрутизация по tenant)
+  thanos-receive-router:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "receive"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--remote-write.address=0.0.0.0:19291"
+      - "--label=replica=\"$(HOSTNAME)\""
+      - "--receive.local-endpoint=thanos-receive-router:10901"
+      - "--receive.hashrings-file=/etc/thanos/hashrings.json"
+      - "--receive.tenant-header=THANOS-TENANT"
+      - "--receive.tenant-certificate-field="
+      - "--objstore.config-file=/etc/thanos/thanos.yml"
+    volumes:
+      - ./thanos-receive.yml:/etc/thanos/thanos.yml:ro
+    ports:
+      - "19291:19291"
+    depends_on:
+      - minio
+    restart: unless-stopped
+
+  # Receive (хранит данные)
+  thanos-receive:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "receive"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--remote-write.address=0.0.0.0:19291"
+      - "--label=replica=\"$(HOSTNAME)\""
+      - "--receive.local-endpoint=thanos-receive:10901"
+      - "--receive.hashrings-file=/etc/thanos/hashrings.json"
+      - "--objstore.config-file=/etc/thanos/thanos.yml"
+      - "--tsdb.path=/data"
+    volumes:
+      - thanos-receive-data:/data
+      - ./thanos-receive.yml:/etc/thanos/thanos.yml:ro
+    depends_on:
+      - minio
+    restart: unless-stopped
+
+  # Query (единая точка запросов)
+  thanos-query:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "query"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--endpoint=thanos-receive:10901"
+      - "--query.replica-label=replica"
+    ports:
+      - "10912:10902"
+    depends_on:
+      - thanos-receive
+    restart: unless-stopped
+
+  # Compactor
+  thanos-compactor:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "compact"
+      - "--data-dir=/data"
+      - "--objstore.config-file=/etc/thanos/thanos.yml"
+      - "--wait"
+      - "--retention.resolution-raw=30d"
+      - "--retention.resolution-5m=90d"
+      - "--retention.resolution-1h=365d"
+    volumes:
+      - thanos-compactor-data:/data
+      - ./thanos-receive.yml:/etc/thanos/thanos.yml:ro
+    depends_on:
+      - minio
+    restart: unless-stopped
+
+volumes:
+  thanos-receive-minio:
+  thanos-receive-data:
+  thanos-compactor-data:
