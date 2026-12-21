@@ -1,0 +1,21 @@
+version: "3.9"
+
+# VictoriaMetrics (single-node)
+# UI: http://localhost:8428/vmui
+
+services:
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:latest
+    command:
+      - "--storageDataPath=/storage"
+      - "--httpListenAddr=:8428"
+      - "--retentionPeriod=12"     # 12 месяцев
+      - "--selfScrapeInterval=10s"
+    volumes:
+      - vm-data:/storage
+    ports:
+      - "8428:8428"
+    restart: unless-stopped
+
+volumes:
+  vm-data:
