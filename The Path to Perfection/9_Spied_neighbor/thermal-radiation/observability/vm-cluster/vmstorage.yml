@@ -1,0 +1,17 @@
+# vmstorage конфигурация
+storage:
+  data_path: /storage
+  retention_period: 12      # месяцев
+
+http:
+  listen_addr: ":8482"
+
+vminsert:
+  listen_addr: ":8400"
+
+vmselect:
+  listen_addr: ":8401"
+
+# Кэш
+cache:
+  max_concurrent_requests: 16
