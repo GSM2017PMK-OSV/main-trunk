@@ -1,0 +1,57 @@
+# VictoriaMetrics Helm chart values
+vmcluster:
+  enabled: true
+  spec:
+    retentionPeriod: "12"
+    replicationFactor: 3
+    vmstorage:
+      replicaCount: 3
+      resources:
+        requests:
+          memory: 1Gi
+          cpu: 200m
+        limits:
+          memory: 2Gi
+      storage:
+        volumeClaimTemplate:
+          spec:
+            storageClassName: standard
+            resources:
+              requests:
+                storage: 50Gi
+    vmselect:
+      replicaCount: 2
+      resources:
+        requests:
+          memory: 512Mi
+          cpu: 100m
+        limits:
+          memory: 1Gi
+    vminsert:
+      replicaCount: 2
+      resources:
+        requests:
+          memory: 256Mi
+          cpu: 100m
+        limits:
+          memory: 512Mi
+
+vmagent:
+  enabled: true
+  spec:
+    remoteWrite:
+      - url: http://vmcluster-vminsert.default.svc.cluster.local:8480/insert/0/prometheus/
+    resources:
+      requests:
+        memory: 256Mi
+        cpu: 100m
+      limits:
+        memory: 512Mi
+
+vmalert:
+  enabled: true
+  spec:
+    notifier:
+      url: http://alertmanager:9093
+    remoteWrite:
+      - url: http://vmcluster-vminsert.default.svc.cluster.local:8480/insert/0/prometheus/
