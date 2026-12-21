@@ -1,0 +1,76 @@
+version: "3.9"
+
+# Thanos Ruler: алерты для Thanos
+# UI: http://localhost:10902
+
+services:
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: thanos
+      MINIO_ROOT_PASSWORD: thanos
+    volumes:
+      - thanos-ruler-minio:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    restart: unless-stopped
+
+  thanos-query:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "query"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--endpoint=thanos-store:10901"
+      - "--query.replica-label=replica"
+    restart: unless-stopped
+
+  thanos-ruler:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "rule"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--query.config-file=/etc/thanos/thanos-ruler.yml"
+      - "--objstore.config-file=/etc/thanos/thanos-ruler.yml"
+      - "--eval-interval=30s"
+      - "--label=replica=\"$(HOSTNAME)\""
+      - "--alert.label-drop=replica"
+    volumes:
+      - ./thanos-ruler.yml:/etc/thanos/thanos-ruler.yml:ro
+      - ./rules:/etc/thanos/rules:ro
+    ports:
+      - "10912:10902"
+    depends_on:
+      - thanos-query
+      - minio
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "9093:9093"
+    restart: unless-stopped
+
+  thanos-store:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "store"
+      - "--data-dir=/data"
+      - "--objstore.config-file=/etc/thanos/thanos-ruler.yml"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+    volumes:
+      - thanos-store-data:/data
+      - ./thanos-ruler.yml:/etc/thanos/thanos-ruler.yml:ro
+    depends_on:
+      - minio
+    restart: unless-stopped
+
+volumes:
+  thanos-ruler-minio:
+  thanos-store-data:
