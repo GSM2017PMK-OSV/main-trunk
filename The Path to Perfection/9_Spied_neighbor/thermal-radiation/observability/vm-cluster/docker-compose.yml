@@ -1,0 +1,94 @@
+version: "3.9"
+
+# VictoriaMetrics Cluster
+# UI: http://localhost:8428/vmui
+
+services:
+  # --- vmstorage (3 инстанса) ---
+  vmstorage-1:
+    image: victoriametrics/vmstorage:latest
+    command:
+      - "--storageDataPath=/storage"
+      - "--httpListenAddr=:8482"
+      - "--vminsertAddr=:8400"
+      - "--vmselectAddr=:8401"
+      - "--retentionPeriod=12"
+    volumes:
+      - vmstorage-1-data:/storage
+    restart: unless-stopped
+
+  vmstorage-2:
+    image: victoriametrics/vmstorage:latest
+    command:
+      - "--storageDataPath=/storage"
+      - "--httpListenAddr=:8482"
+      - "--vminsertAddr=:8400"
+      - "--vmselectAddr=:8401"
+      - "--retentionPeriod=12"
+    volumes:
+      - vmstorage-2-data:/storage
+    restart: unless-stopped
+
+  vmstorage-3:
+    image: victoriametrics/vmstorage:latest
+    command:
+      - "--storageDataPath=/storage"
+      - "--httpListenAddr=:8482"
+      - "--vminsertAddr=:8400"
+      - "--vmselectAddr=:8401"
+      - "--retentionPeriod=12"
+    volumes:
+      - vmstorage-3-data:/storage
+    restart: unless-stopped
+
+  # --- vminsert ---
+  vminsert:
+    image: victoriametrics/vminsert:latest
+    command:
+      - "--storageNode=vmstorage-1:8400"
+      - "--storageNode=vmstorage-2:8400"
+      - "--storageNode=vmstorage-3:8400"
+      - "--httpListenAddr=:8480"
+    ports:
+      - "8480:8480"
+    depends_on:
+      - vmstorage-1
+      - vmstorage-2
+      - vmstorage-3
+    restart: unless-stopped
+
+  # --- vmselect ---
+  vmselect:
+    image: victoriametrics/vmselect:latest
+    command:
+      - "--storageNode=vmstorage-1:8401"
+      - "--storageNode=vmstorage-2:8401"
+      - "--storageNode=vmstorage-3:8401"
+      - "--httpListenAddr=:8481"
+    ports:
+      - "8481:8481"
+    depends_on:
+      - vmstorage-1
+      - vmstorage-2
+      - vmstorage-3
+    restart: unless-stopped
+
+  # --- vmagent ---
+  vmagent:
+    image: victoriametrics/vmagent:latest
+    command:
+      - "--promscrape.config=/etc/vmagent/scrape.yml"
+      - "--remoteWrite.url=http://vminsert:8480/insert/0/prometheus/"
+      - "--httpListenAddr=:8429"
+    volumes:
+      - ./vmagent.yml:/etc/vmagent/scrape.yml:ro
+    ports:
+      - "8429:8429"
+    depends_on:
+      - vminsert
+    restart: unless-stopped
+
+volumes:
+  vmstorage-1-data:
+  vmstorage-2-data:
+  vmstorage-3-data:
