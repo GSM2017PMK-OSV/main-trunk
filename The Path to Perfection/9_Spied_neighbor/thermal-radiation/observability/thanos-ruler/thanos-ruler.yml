@@ -1,0 +1,24 @@
+# Thanos Ruler конфигурация
+type: S3
+config:
+  bucket: "thanos-ruler"
+  endpoint: "minio:9000"
+  access_key: "thanos"
+  secret_key: "thanos"
+  insecure: true
+  region: "us-east-1"
+
+query:
+  - http://thanos-query:10902
+
+rule:
+  - /etc/thanos/rules/*.yaml
+
+alertmanager:
+  - http://alertmanager:9093
+
+# Evaluation interval
+eval_interval: 30s
+
+# Alert label drop
+alert_label_drop: replica
