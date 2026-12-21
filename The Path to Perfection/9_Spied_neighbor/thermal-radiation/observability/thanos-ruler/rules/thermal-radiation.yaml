@@ -1,0 +1,105 @@
+groups:
+  - name: thermal-radiation
+    interval: 30s
+    rules:
+      # --- API ---
+      - alert: APIDown
+        expr: up{job="thermal-radiation-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: thermal-radiation
+        annotations:
+          summary: "REST API недоступен"
+          description: "API не отвечает > 1 минуты"
+          runbook_url: "https://your-org.github.io/thermal-radiation/runbooks/api-down"
+
+      - alert: HighErrorRate
+        expr: |
+          rate(thermal_radiation_errors_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          team: thermal-radiation
+        annotations:
+          summary: "Высокий уровень ошибок"
+          description: "Ошибок > 0.1/с за 5 минут"
+
+      - alert: HighLatency
+        expr: |
+          histogram_quantile(0.95,
+            rate(thermal_radiation_request_duration_seconds_bucket[5m])
+          ) > 1.0
+        for: 5m
+        labels:
+          severity: warning
+          team: thermal-radiation
+        annotations:
+          summary: "Высокая задержка (p95 > 1 с)"
+          description: "p95 латентности > 1 с за 5 минут"
+
+      # --- Inverse ---
+      - alert: InverseFitsFailing
+        expr: |
+          rate(thermal_radiation_inverse_fits_total[5m]) > 0
+          and
+          rate(thermal_radiation_errors_total{type="ConvergenceError"}[5m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+          team: thermal-radiation
+        annotations:
+          summary: "Обратные задачи не сходятся"
+          description: "MCMC/inverse фитинги падают с ConvergenceError"
+
+      # --- DOI ---
+      - alert: DOINotIndexed
+        expr: |
+          probe_success{job="doi-code"} == 0
+        for: 1h
+        labels:
+          severity: info
+          team: thermal-radiation
+        annotations:
+          summary: "DOI не индексирован"
+          description: "DOI код не найден в OpenAIRE/DataCite"
+
+      # --- Model card ---
+      - alert: ModelCardDrift
+        expr: |
+          model_card_version != on() package_version
+        for: 1h
+        labels:
+          severity: warning
+          team: thermal-radiation
+        annotations:
+          summary: "Model card устарела"
+          description: "Версия в model-card.json ≠ версии пакета"
+
+      # --- SLO ---
+      - alert: APISLOBreach
+        expr: |
+          (1 - (sum(rate(thermal_radiation_requests_total{status=~"5.."}[5m]))
+                / sum(rate(thermal_radiation_requests_total[5m])))) < 0.99
+        for: 10m
+        labels:
+          severity: critical
+          team: thermal-radiation
+          slo: "availability-99"
+        annotations:
+          summary: "API SLO breach (< 99%)"
+          description: "Доступность API ниже 99% за 10 минут"
+
+      - alert: LatencySLOBreach
+        expr: |
+          histogram_quantile(0.95,
+            rate(thermal_radiation_request_duration_seconds_bucket[5m])
+          ) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+          team: thermal-radiation
+          slo: "latency-p95-500ms"
+        annotations:
+          summary: "Latency SLO breach (p95 > 500ms)"
+          description: "p95 латентности выше 500 мс за 10 минут"
