@@ -1,0 +1,54 @@
+version: "3.9"
+
+# Thanos Query Frontend (кэш + split)
+# UI: http://localhost:10912
+
+services:
+  thanos-query:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "query"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--endpoint=thanos-store:10901"
+      - "--query.replica-label=replica"
+    restart: unless-stopped
+
+  thanos-query-frontend:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "query-frontend"
+      - "--http-address=0.0.0.0:10902"
+      - "--query-frontend.downstream-url=http://thanos-query:10902"
+      - "--query-frontend.log-queries-longer-than=10s"
+      - "--query-frontend.cache-results"
+      - "--query-frontend.split-queries-by-interval=2h"
+    volumes:
+      - ./thanos-query-frontend.yml:/etc/thanos/thanos-query-frontend.yml:ro
+    ports:
+      - "10912:10902"
+    depends_on:
+      - thanos-query
+    restart: unless-stopped
+
+  thanos-query-cache:
+    image: memcached:latest
+    command:
+      - "-m", "512"
+      - "-p", "11211"
+    restart: unless-stopped
+
+  thanos-store:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "store"
+      - "--data-dir=/data"
+      - "--objstore.config-file=/etc/thanos/thanos.yml"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+    volumes:
+      - thanos-store-data:/data
+    restart: unless-stopped
+
+volumes:
+  thanos-store-data:
