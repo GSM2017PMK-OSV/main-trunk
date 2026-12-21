@@ -1,0 +1,65 @@
+# PagerDuty (on-call)
+pagerduty:
+  # Service keys
+  services:
+    critical:
+      service_key: "${PAGERDUTY_SERVICE_KEY}"
+      escalation_policy: "thermal-radiation-critical"
+      severity: "critical"
+
+    slo:
+      service_key: "${PAGERDUTY_SLO_KEY}"
+      escalation_policy: "thermal-radiation-slo"
+      severity: "warning"
+
+  # Расписание on-call
+  schedules:
+    - name: "thermal-radiation-primary"
+      time_zone: "UTC"
+      layers:
+        - start: "2025-01-01T00:00:00Z"
+          rotation_virtual_start: "2025-01-01T00:00:00Z"
+          rotation_turn_length_seconds: 604800   # 1 неделя
+          users:
+            - "PUSER1"
+            - "PUSER2"
+            - "PUSER3"
+
+    - name: "thermal-radiation-secondary"
+      time_zone: "UTC"
+      layers:
+        - start: "2025-01-01T00:00:00Z"
+          rotation_virtual_start: "2025-01-01T00:00:00Z"
+          rotation_turn_length_seconds: 604800
+          users:
+            - "PUSER4"
+            - "PUSER5"
+
+  # Эскалация
+  escalation_policies:
+    - name: "thermal-radiation-critical"
+      rules:
+        - escalation_delay_in_minutes: 5
+          targets:
+            - type: "user"
+              id: "PUSER1"
+        - escalation_delay_in_minutes: 15
+          targets:
+            - type: "schedule"
+              id: "thermal-radiation-secondary"
+        - escalation_delay_in_minutes: 30
+          targets:
+            - type: "user"
+              id: "PUSER_MANAGER"
+
+  # Уведомления
+  notification_channels:
+    - type: "email"
+      address: "oncall@your-org.dev"
+    - type: "sms"
+      number: "+1234567890"
+    - type: "slack"
+      webhook: "${SLACK_WEBHOOK}"
+      channel: "#thermal-radiation-alerts"
+    - type: "push"
+      # PagerDuty mobile app
