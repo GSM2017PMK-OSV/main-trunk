@@ -1,0 +1,17 @@
+# ServiceMonitor: scrape API
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: thermal-radiation-api
+  namespace: monitoring
+  labels:
+    team: thermal-radiation
+spec:
+  selector:
+    matchLabels:
+      app: thermal-radiation-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
