@@ -1,0 +1,22 @@
+name: Mimir Microservices
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "observability/mimir-microservices/**"
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: |
+          python -c "import yaml; yaml.safe_load(open('observability/mimir-microservices/docker-compose.yml'))"
+          python -c "import yaml; yaml.safe_load(open('observability/mimir-microservices/mimir.yml'))"
+      - run: pytest tests/test_mimir_microservices.py -v
