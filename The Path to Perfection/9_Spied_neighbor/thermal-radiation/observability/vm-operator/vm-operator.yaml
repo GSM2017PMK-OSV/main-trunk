@@ -1,0 +1,39 @@
+# VictoriaMetrics Operator (Kubernetes)
+# Установка: kubectl apply -f vm-operator.yaml
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vm
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vm-operator
+  namespace: vm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vm-operator
+  template:
+    metadata:
+      labels:
+        app: vm-operator
+    spec:
+      serviceAccountName: vm-operator
+      containers:
+        - name: operator
+          image: victoriametrics/operator:latest
+          args:
+            - "--controller.create-default-vmservices=false"
+          env:
+            - name: WATCH_NAMESPACE
+              value: ""
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
