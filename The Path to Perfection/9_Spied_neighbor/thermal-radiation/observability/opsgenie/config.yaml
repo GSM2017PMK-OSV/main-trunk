@@ -1,0 +1,74 @@
+# Opsgenie (on-call)
+opsgenie:
+  # API key
+  api_key: "${OPSGENIE_API_KEY}"
+  region: "eu"   # или "us"
+
+  # Команды
+  teams:
+    - name: "thermal-radiation"
+      description: "Команда thermal-radiation"
+      members:
+        - username: "user1@your-org.dev"
+          role: "admin"
+        - username: "user2@your-org.dev"
+          role: "user"
+        - username: "user3@your-org.dev"
+          role: "user"
+
+  # Расписания
+  schedules:
+    - name: "thermal-radiation-primary"
+      timezone: "UTC"
+      rotations:
+        - name: "weekly"
+          startDate: "2025-01-01T00:00:00Z"
+          type: "weekly"
+          length: 168   # часы
+          participants:
+            - type: "user"
+              username: "user1@your-org.dev"
+            - type: "user"
+              username: "user2@your-org.dev"
+            - type: "user"
+              username: "user3@your-org.dev"
+
+  # Эскалации
+  escalations:
+    - name: "thermal-radiation-critical"
+      rules:
+        - condition: "if-not-acked"
+          notifyType: "default"
+          delay: 5   # минут
+          recipients:
+            - type: "schedule"
+              name: "thermal-radiation-primary"
+        - condition: "if-not-acked"
+          notifyType: "default"
+          delay: 15
+          recipients:
+            - type: "user"
+              username: "user_manager@your-org.dev"
+
+  # Интеграции
+  integrations:
+    - type: "Prometheus"
+      name: "thermal-radiation-prometheus"
+      enabled: true
+      direction: "incoming"
+      sendAlertActions: true
+      suppressNotifications: false
+
+    - type: "Grafana"
+      name: "thermal-radiation-grafana"
+      enabled: true
+
+  # Уведомления
+  notification_channels:
+    - type: "email"
+    - type: "sms"
+    - type: "slack"
+      webhook: "${SLACK_WEBHOOK}"
+      channel: "#thermal-radiation-alerts"
+    - type: "ios"
+    - type: "android"
