@@ -1,0 +1,14 @@
+# VictoriaMetrics single-node конфигурация
+storage:
+  data_path: /storage
+  retention_period: 12      # месяцев
+
+http:
+  listen_addr: ":8428"
+
+self_scrape:
+  interval: 10s
+
+# Оптимизации
+cache:
+  max_concurrent_requests: 16
