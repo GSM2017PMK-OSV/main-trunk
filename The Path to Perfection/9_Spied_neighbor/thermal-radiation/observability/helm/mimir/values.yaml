@@ -1,0 +1,86 @@
+# Mimir Helm chart values
+mimir:
+  enabled: true
+  structuredConfig:
+    multitenancy_enabled: true
+    server:
+      http_listen_port: 9009
+    common:
+      storage:
+        backend: s3
+        s3:
+          endpoint: minio:9000
+          bucket_name: mimir
+          access_key_id: mimir
+          secret_access_key: mimir
+          insecure: true
+    blocks_storage:
+      backend: s3
+      s3:
+        endpoint: minio:9000
+        bucket_name: mimir-blocks
+        access_key_id: mimir
+        secret_access_key: mimir
+        insecure: true
+    compactor:
+      data_dir: /data/compactor
+    distributor:
+      ring:
+        kvstore:
+          store: memberlist
+    ingester:
+      ring:
+        kvstore:
+          store: memberlist
+        replication_factor: 3
+    store_gateway:
+      sharding_ring:
+        replication_factor: 3
+
+# Defaults
+defaults:
+  compactor:
+    resources:
+      requests:
+        memory: 512Mi
+        cpu: 100m
+      limits:
+        memory: 1Gi
+  distributor:
+    resources:
+      requests:
+        memory: 256Mi
+        cpu: 100m
+      limits:
+        memory: 512Mi
+  ingester:
+    replicas: 3
+    resources:
+      requests:
+        memory: 1Gi
+        cpu: 200m
+      limits:
+        memory: 2Gi
+  querier:
+    replicas: 2
+    resources:
+      requests:
+        memory: 512Mi
+        cpu: 100m
+      limits:
+        memory: 1Gi
+  store_gateway:
+    replicas: 3
+    resources:
+      requests:
+        memory: 512Mi
+        cpu: 100m
+      limits:
+        memory: 1Gi
+
+# MinIO (dev)
+minio:
+  enabled: true
+  auth:
+    rootUser: mimir
+    rootPassword: mimir
