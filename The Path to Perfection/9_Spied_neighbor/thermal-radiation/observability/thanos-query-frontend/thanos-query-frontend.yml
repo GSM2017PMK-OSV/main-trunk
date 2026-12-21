@@ -1,0 +1,16 @@
+# Thanos Query Frontend конфигурация
+type: INMEMORY
+config:
+  max_size_bytes: 1073741824   # 1 GB
+  max_size_items: 1000000
+  max_ttl: 1h
+
+# Split
+split_queries:
+  by_interval: 2h
+
+# Cache
+cache_results: true
+
+# Логирование долгих запросов
+log_queries_longer_than: 10s
