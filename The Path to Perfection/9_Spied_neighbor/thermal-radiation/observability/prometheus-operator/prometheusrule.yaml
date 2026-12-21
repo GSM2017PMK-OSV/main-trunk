@@ -1,0 +1,32 @@
+# PrometheusRule: алерты (как в Thanos Ruler)
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: thermal-radiation
+  namespace: monitoring
+  labels:
+    team: thermal-radiation
+spec:
+  groups:
+    - name: thermal-radiation
+      interval: 30s
+      rules:
+        - alert: APIDown
+          expr: up{job="thermal-radiation-api"} == 0
+          for: 1m
+          labels:
+            severity: critical
+            team: thermal-radiation
+          annotations:
+            summary: "REST API недоступен"
+            description: "API не отвечает > 1 минуты"
+
+        - alert: HighErrorRate
+          expr: rate(thermal_radiation_errors_total[5m]) > 0.1
+          for: 5m
+          labels:
+            severity: warning
+            team: thermal-radiation
+          annotations:
+            summary: "Высокий уровень ошибок"
+            description: "Ошибок > 0.1/с за 5 минут"
