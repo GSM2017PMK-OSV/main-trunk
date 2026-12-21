@@ -1,0 +1,113 @@
+version: "3.9"
+
+# Thanos: long-term storage для Prometheus
+# Требования: S3-совместимое хранилище (MinIO для dev)
+# UI: http://localhost:10902
+
+services:
+  # --- MinIO (S3-совместимое хранилище) ---
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: thanos
+      MINIO_ROOT_PASSWORD: thanos
+    volumes:
+      - thanos-minio:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    restart: unless-stopped
+
+  # --- Prometheus с Thanos sidecar ---
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.min-block-duration=2h"
+      - "--storage.tsdb.max-block-duration=2h"
+      - "--web.enable-lifecycle"
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+  thanos-sidecar:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "sidecar"
+      - "--tsdb.path=/prometheus"
+      - "--prometheus.url=http://prometheus:9090"
+      - "--objstore.config-file=/etc/thanos/thanos.yml"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--http-address=0.0.0.0:10902"
+    volumes:
+      - prometheus-data:/prometheus
+      - ./thanos.yml:/etc/thanos/thanos.yml:ro
+    ports:
+      - "10901:10901"
+      - "10902:10902"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  # --- Thanos Query ---
+  thanos-query:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "query"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--endpoint=thanos-sidecar:10901"
+      - "--endpoint=thanos-store:10901"
+      - "--query.replica-label=replica"
+    ports:
+      - "10912:10902"
+      - "10911:10901"
+    depends_on:
+      - thanos-sidecar
+      - thanos-store
+    restart: unless-stopped
+
+  # --- Thanos Store ---
+  thanos-store:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "store"
+      - "--data-dir=/data"
+      - "--objstore.config-file=/etc/thanos/thanos.yml"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+    volumes:
+      - thanos-store-data:/data
+      - ./thanos.yml:/etc/thanos/thanos.yml:ro
+    depends_on:
+      - minio
+    restart: unless-stopped
+
+  # --- Thanos Compactor ---
+  thanos-compactor:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "compact"
+      - "--data-dir=/data"
+      - "--objstore.config-file=/etc/thanos/thanos.yml"
+      - "--wait"
+      - "--retention.resolution-raw=30d"
+      - "--retention.resolution-5m=90d"
+      - "--retention.resolution-1h=365d"
+    volumes:
+      - thanos-compactor-data:/data
+      - ./thanos.yml:/etc/thanos/thanos.yml:ro
+    depends_on:
+      - minio
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  thanos-minio:
+  thanos-store-data:
+  thanos-compactor-data:
