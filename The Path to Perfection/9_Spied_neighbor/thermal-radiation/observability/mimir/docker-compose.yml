@@ -1,0 +1,21 @@
+version: "3.9"
+
+# Grafana Mimir (монолитный режим)
+# UI: http://localhost:9009
+
+services:
+  mimir:
+    image: grafana/mimir:latest
+    command:
+      - "-config.file=/etc/mimir/mimir.yml"
+      - "-target=all"
+    volumes:
+      - ./mimir.yml:/etc/mimir/mimir.yml:ro
+      - mimir-data:/data
+    ports:
+      - "9009:9009"     # HTTP API + UI
+      - "9095:9095"     # gRPC
+    restart: unless-stopped
+
+volumes:
+  mimir-data:
