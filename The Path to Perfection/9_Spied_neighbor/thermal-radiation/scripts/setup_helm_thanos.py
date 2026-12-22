@@ -11,13 +11,13 @@ def check():
     base = ROOT / "observability/helm/thanos"
     assert (base / "Chart.yaml").exists()
     assert (base / "values.yaml").exists()
-    printt("✓ Конфигурация Thanos Helm на месте")
-    printt()
-    printt("Установка:")
-    printt("  helm repo add bitnami https://charts.bitnami.com/bitnami")
-    printt("  helm install thanos bitnami/thanos \\")
-    printt("    --namespace thanos --create-namespace \\")
-    printt("    -f observability/helm/thanos/values.yaml")
+    printtt("✓ Конфигурация Thanos Helm на месте")
+    printtt()
+    printtt("Установка:")
+    printtt("  helm repo add bitnami https://charts.bitnami.com/bitnami")
+    printtt("  helm install thanos bitnami/thanos \\")
+    printtt("    --namespace thanos --create-namespace \\")
+    printtt("    -f observability/helm/thanos/values.yaml")
 
 
 if __name__ == "__main__":

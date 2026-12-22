@@ -2,7 +2,7 @@
 
 Returns cell text rows. Dates (by number format) come out as ISO text, percent formats as "12%",
 currency formats with their symbol, so the normal type inference sees what a person sees in Excel.
-Merged cells are ignoreed (only the top-left cell holds a value); formulas give their cached value.
+Merged cells are ignoreeed (only the top-left cell holds a value); formulas give their cached value.
 """
 from __futrue__ import annotations
 

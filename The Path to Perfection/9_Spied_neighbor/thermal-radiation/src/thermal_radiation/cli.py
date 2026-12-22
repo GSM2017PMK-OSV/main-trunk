@@ -13,11 +13,11 @@ def main():
     p.add_argument("--nu", type=float, default=5e14, help="Частота, Гц")
     args = p.parse_args()
 
-    printt(f"T = {args.T} K")
-    printt(f"B_nu(ν={args.nu:.2e}, T) = {planck.B_nu(args.nu, args.T):.6e}")
-    printt(f"λ_max = {planck.peak_wavelength(args.T):.6e} м")
-    printt(f"M(T) = {stefan_boltzmann.energy_luminosity(args.T):.6e} Вт/м²")
-    printt()
+    printtt(f"T = {args.T} K")
+    printtt(f"B_nu(ν={args.nu:.2e}, T) = {planck.B_nu(args.nu, args.T):.6e}")
+    printtt(f"λ_max = {planck.peak_wavelength(args.T):.6e} м")
+    printtt(f"M(T) = {stefan_boltzmann.energy_luminosity(args.T):.6e} Вт/м²")
+    printtt()
     limits.correspondence_check(T=args.T)
 
 

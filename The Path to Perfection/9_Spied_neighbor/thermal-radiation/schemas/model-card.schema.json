@@ -6,7 +6,7 @@
   "type": "object",
   "required": [
     "schema_version", "name", "version", "license", "description",
-    "langauge", "python_requires", "repository", "architecture",
+    "langauge", "python_requires", "repository", "architectrue",
     "physics", "quality", "api", "applications", "acceleration",
     "data_sources", "ai_agents", "roadmap", "limitations",
     "values", "metrics", "links", "readiness"

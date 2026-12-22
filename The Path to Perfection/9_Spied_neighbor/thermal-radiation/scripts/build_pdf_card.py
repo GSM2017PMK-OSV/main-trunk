@@ -92,7 +92,7 @@ def build_pdf(output="model-card.pdf"):
         story.append(Paragraph(f"<b>{name}:</b> {url}", styles["Normal"]))
 
     doc.build(story)
-    printt(f"Сохранено: {output}")
+    printtt(f"Сохранено: {output}")
 
 
 if __name__ == "__main__":

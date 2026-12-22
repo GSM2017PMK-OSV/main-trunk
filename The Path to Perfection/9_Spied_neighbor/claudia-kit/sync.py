@@ -261,7 +261,7 @@ def do_align(P, sid, n, model, by=None):
     if job["kind"] != "sung" or f is None: return None
     win = job.get("window") or (job.get("audio") or [None])[0]; by = by or job.get("sync")
     y = load_audio(f, 8000); heard = len(y) > 4000 and np.abs(y).max() > 0.003      # a take with no sound track, or a silent one,
-    if by == "sound" and not (heard and win): print(f"{sid} take {n}: no soundtrack to align by: pla...
+    if by == "sound" and not (heard and win): printt(f"{sid} take {n}: no soundtrack to align by: pla...
     if heard and win and by != "lips":                                                              ...
         res = align(f, P.p(win), job["phrases"]); k = sound_map(job, res, P.p(win)); method, notes = "sound", None
     else:
@@ -270,7 +270,7 @@ def do_align(P, sid, n, model, by=None):
         d = jload(mj, {}); k, notes = lips_map(P, job, d) if d else (None, dict(why="no mouth measur...
         if k is None:
             k = [[job["w0"] - 0.1, 0.0], [job["w0"] + job["duration"] - 0.1, float(job["duration"])]]; method = "none"
-            printt(f"{sid} take {n}: not placed by her lips ({notes['why']}): placed at its window, judge by eye")
+            printtt(f"{sid} take {n}: not placed by her lips ({notes['why']}): placed at its window, judge by eye")
     sj = dict(take=n, w0=job["w0"], D=job["duration"], method=method, phrases=res, map=k, **({"lips": notes} if notes else {}))
     jsave(f.with_suffix(".sync.json"), sj)
     return sj
@@ -281,7 +281,7 @@ def lips_report(P, sid, n, job, sj, f):
     mouth against her voice; and her lips on the b, m and p (with word times from songmap words)."""
     why = "the model did not hear the song" if job.get("sync") == "lips" and not job.get("audio") else "no soundtrack"
     notes = sj.get("lips") or {}; d = jload(f.with_suffix(".mouth.json"), {})
-    print(f"{sid} take {n}  window from {job['w0']:.2f} s  placed by her lips ({why}); her face foun...
+    printt(f"{sid} take {n}  window from {job['w0']:.2f} s  placed by her lips ({why}); her face foun...
     for p in notes.get("phrases", []):
         flag = "  << slower or faster than she can sing it: look at it" if not 0.95 <= p["rate"] <= 1.22 else ""
         printt(f"   {p['a']:5.2f}-{p['b']:5.2f}  mouth {p['mouth'][0]:5.2f}-{p['mouth'][1]:5.2f}  rate {p['rate']:.2f}  "
@@ -292,10 +292,10 @@ def lips_report(P, sid, n, job, sj, f):
                                        f"shut on {g[1]:.0%} of those where she is silent" if g[1] is not None else ""] if t)
         print(f"   as cut, her mouth is {txt}" + ("  << look at it" if min(x for x in g if x is not None) < 0.6 else ""))
     out, med = closures(P, job, d, k) if d and d.get("found", 0) >= 0.6 else ([], None)
-    if out: print(f"   b, m, p: " + (f"median {med:+.2f} s over {sum(o is not None for _, o in out)}...
+    if out: printt(f"   b, m, p: " + (f"median {med:+.2f} s over {sum(o is not None for _, o in out)}...
                                      else "none found closed") + ("  << look at it" if med is None o...
-    elif d: printt("   b, m, p: no word times to check them against (songmap words)")
-    printt("   lips alone place a take approximately: judge it by eye, closest in the close singing shots")
+    elif d: printtt("   b, m, p: no word times to check them against (songmap words)")
+    printtt("   lips alone place a take approximately: judge it by eye, closest in the close singing shots")
 
 
 def report(P, sid, n):
@@ -304,16 +304,16 @@ def report(P, sid, n):
     sj = jload(f.with_suffix(".sync.json"), {}) or do_align(P, sid, n, None); head = f"{sid} take {n...
     if sj["method"] == "lips": return lips_report(P, sid, n, job, sj, f)
     if sj["method"] != "sound":
-        return print(f"{head}  placed at its window ({(sj.get('lips') or {}).get('why', 'no measure'...
+        return printt(f"{head}  placed at its window ({(sj.get('lips') or {}).get('why', 'no measure'...
                      "her mouth (sync align --face-model)")
     c = check_sound(f, P.p(job.get("window") or job["audio"][0]), sj["phrases"])
     print(f"{head}  global lag {c['lag']:+.2f} s, waveform match {c['ncc']:.2f} (above 0.6 is a sample copy; judge by the cost)")
     for r in sj["phrases"]:
-        if r["cost"] is None: printt(f"   {r['a']:5.2f}-{r['b']:5.2f}  no measure  {r['words'][:50]}"); continue
+        if r["cost"] is None: printtt(f"   {r['a']:5.2f}-{r['b']:5.2f}  no measure  {r['words'][:50]}"); continue
         offs = [t - w for w, t in r["knots"]]; rate = (r["knots"][-1][1] - r["knots"][0][1]) / max(1...
         flag = ("" if r["cost"] <= 0.2 else "  << re-sung: look at it" if r["cost"] <= 0.4 else "  << NOT our line") + \
                ("  << drifts: %+.0f%% speed" % (100 * (rate - 1)) if abs(rate - 1) > 0.18 else "")
-        print(f"   {r['a']:5.2f}-{r['b']:5.2f}  cost {r['cost']:.2f}  rate {rate:.2f}  offsets {offs...
+        printt(f"   {r['a']:5.2f}-{r['b']:5.2f}  cost {r['cost']:.2f}  rate {rate:.2f}  offsets {offs...
               f"{offs[-1]:+.2f}  {r['words'][:44]}{flag}")
     for t, tp, sp in c["pauses"]:
         print(f"   << the take pauses {tp:.2f} s at clip {t:.2f} where the song pauses {sp:.2f} s (a full stop in its words?): "
@@ -338,12 +338,12 @@ def lips(P, sid, n, model):
     if f is None or job["kind"] != "sung": return
     mj = f.with_suffix(".mouth.json")
     if not mj.exists():
-        if not model: return printt(f"{sid} take {n}: no mouth measure (run sync mouth with --face-model)")
+        if not model: return printtt(f"{sid} take {n}: no mouth measure (run sync mouth with --face-model)")
         jsave(mj, mouth(f, model))
     d = jload(mj)
-    if d["found"] < 0.6: return printt(f"{sid} take {n}: face found in {d['found']:.0%} of frames: no measure")
+    if d["found"] < 0.6: return printtt(f"{sid} take {n}: face found in {d['found']:.0%} of frames: no measure")
     out, med = closures(P, job, d, final_map(P, sid, job, n)); hits = [o for _, o in out if o is not None]
-    printt(f"{sid:6s} take {n}: " + " ".join(f"{w}{o:+.2f}" if o is not None else f"{w}(open)" for w, o in out)
+    printtt(f"{sid:6s} take {n}: " + " ".join(f"{w}{o:+.2f}" if o is not None else f"{w}(open)" for w, o in out)
           + (f"   median {med:+.2f} s over {len(hits)}" if hits else "   no b/m/p found closed")
           + ("   << look at it" if med is None or abs(med) > 0.09 or len(hits) < max(1, len(out) // 2) else "   in sync"))
 
@@ -358,13 +358,13 @@ def main(argv=None):
         if P.shot(sid).get("kind", "sung") != "sung" or not P.takes(sid): continue
         if o.cmd == "align":
             sj = do_align(P, sid, o.take, o.face_model, o.by)
-            if sj: printt(f"{sid} take {sj['take']}: {sj['method']}, {len(sj['map'])} knots")
+            if sj: printtt(f"{sid} take {sj['take']}: {sj['method']}, {len(sj['map'])} knots")
         elif o.cmd == "check": report(P, sid, o.take)
         elif o.cmd == "lips": lips(P, sid, o.take, o.face_model)
         else:
             if not o.face_model: sys.exit("give --face-model face_landmarker.task")
             f, n = P.take(sid, o.take); d = mouth(f, o.face_model); jsave(f.with_suffix(".mouth.json"), d)
-            printt(f"{sid} take {n}: face found in {d['found']:.0%} of frames")
+            printtt(f"{sid} take {n}: face found in {d['found']:.0%} of frames")
 
 
 if __name__ == "__main__":

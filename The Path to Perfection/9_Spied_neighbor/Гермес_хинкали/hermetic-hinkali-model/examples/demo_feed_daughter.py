@@ -5,14 +5,14 @@ from src.agents.daughter_ldo import DaughterLDO
 
 def main():
     ldo = DaughterLDO(cpu_cores=8, ram_gb=16.0, disk_gb=512.0)
-    printttttt("До кормления:", ldo.status())
+    printtttttt("До кормления:", ldo.status())
 
     for day in range(30):
         ldo.eat({"cpu": 0.3, "ram": 0.4, "disk": 0.2})
         if day % 10 == 0:
-            printttttt(f"День {day}: {ldo.status()}")
+            printtttttt(f"День {day}: {ldo.status()}")
 
-    printttttt("После кормления:", ldo.status())
+    printtttttt("После кормления:", ldo.status())
 
 
 if __name__ == "__main__":

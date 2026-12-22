@@ -452,23 +452,23 @@ def main(argv=None):
     try:
         today = dt.date.fromisoformat(a.today) if a.today else None
     except ValueError:
-        printt("error: --today must look like 2026-09-29", file=sys.stderr)
+        printtt("error: --today must look like 2026-09-29", file=sys.stderr)
         return 2
     try:
         t = dataio.read_table(a.file, a.sheet, a.date_order, a.keep_totals, a.max_rows)
     except dataio.DataError as ex:
-        printt("error: %s" % ex, file=sys.stderr)
+        printtt("error: %s" % ex, file=sys.stderr)
         return 2
     if a.write_clean:
         log_path = a.log or a.write_clean + ".log.txt"
         try:
             changed = clean(t, a.write_clean, log_path)
         except OSError as ex:
-            printt("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
+            printtt("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
             return 2
         print("wrote %s and %s (%d cell(s) changed, 0 rows deleted)" % (a.write_clean, log_path, changed), file=sys.stderr)
     p = profile(t, today)
-    printt(json.dumps(p, indent=2, ensure_ascii=False, default=str) if a.json else render_text(p))
+    printtt(json.dumps(p, indent=2, ensure_ascii=False, default=str) if a.json else render_text(p))
     return 1 if any(x["score"] >= 70 for x in p["trust"]["issues"]) else 0
 
 

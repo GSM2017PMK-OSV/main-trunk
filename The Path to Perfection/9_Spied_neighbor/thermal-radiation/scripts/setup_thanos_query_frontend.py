@@ -12,10 +12,10 @@ def check():
     base = ROOT / "observability/thanos-query-frontend"
     assert (base / "docker-compose.yml").exists()
     assert (base / "thanos-query-frontend.yml").exists()
-    printt("✓ Конфигурация Thanos Query Frontend на месте")
-    printt()
-    printt("Split: 2h, cache: INMEMORY 1GB")
-    printt("UI: http://localhost:10912")
+    printtt("✓ Конфигурация Thanos Query Frontend на месте")
+    printtt()
+    printtt("Split: 2h, cache: INMEMORY 1GB")
+    printtt("UI: http://localhost:10912")
 
 
 if __name__ == "__main__":

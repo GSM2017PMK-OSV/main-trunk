@@ -11,13 +11,13 @@ def check():
     base = ROOT / "observability/helm/victoriametrics"
     assert (base / "Chart.yaml").exists()
     assert (base / "values.yaml").exists()
-    printt("✓ Конфигурация VictoriaMetrics Helm на месте")
-    printt()
-    printt("Установка:")
-    printt("  helm repo add vm https://victoriametrics.github.io/helm-charts/")
-    printt("  helm install vm vm/victoria-metrics-k8s-stack \\")
-    printt("    --namespace vm --create-namespace \\")
-    printt("    -f observability/helm/victoriametrics/values.yaml")
+    printtt("✓ Конфигурация VictoriaMetrics Helm на месте")
+    printtt()
+    printtt("Установка:")
+    printtt("  helm repo add vm https://victoriametrics.github.io/helm-charts/")
+    printtt("  helm install vm vm/victoria-metrics-k8s-stack \\")
+    printtt("    --namespace vm --create-namespace \\")
+    printtt("    -f observability/helm/victoriametrics/values.yaml")
 
 
 if __name__ == "__main__":

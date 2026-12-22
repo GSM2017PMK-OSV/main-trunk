@@ -67,7 +67,7 @@ def benchmark(n_points=1_000_000, T=5778.0):
         t0 = time.perf_counter()
         _ = B_nu_julia(nu, T)
         t_jl = time.perf_counter() - t0
-        printt(f"NumPy: {t_np:.4f} с")
-        printt(f"Julia: {t_jl:.4f} с  (×{t_np / t_jl:.2f})")
+        printtt(f"NumPy: {t_np:.4f} с")
+        printtt(f"Julia: {t_jl:.4f} с  (×{t_np / t_jl:.2f})")
     else:
-        printt("Julia не установлена. pip install juliacall")
+        printtt("Julia не установлена. pip install juliacall")

@@ -65,13 +65,13 @@ def update_json(card):
 def main():
     card_path = ROOT / "model-card.json"
     if not card_path.exists():
-        printt("Нет model-card.json — создайте его сначала.")
+        printtt("Нет model-card.json — создайте его сначала.")
         sys.exit(1)
 
     card = json.loads(card_path.read_text())
     card = update_json(card)
     card_path.write_text(json.dumps(card, ensure_ascii=False, indent=2) + "\n")
-    printt(f"Обновлён model-card.json (v{card['version']})")
+    printtt(f"Обновлён model-card.json (v{card['version']})")
 
     # YAML — если установлен pyyaml
     try:
@@ -80,9 +80,9 @@ def main():
         yaml_path.write_text(
             yaml.safe_dump(card, allow_unicode=True, sort_keys=False)
         )
-        printt("Обновлён model-card.yaml")
+        printtt("Обновлён model-card.yaml")
     except ImportError:
-        printt("pyyaml не установлен — YAML не обновлён.")
+        printtt("pyyaml не установлен — YAML не обновлён.")
 
 
 if __name__ == "__main__":

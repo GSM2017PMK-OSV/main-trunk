@@ -11,12 +11,12 @@ def check():
     base = ROOT / "observability/mimir-microservices"
     assert (base / "docker-compose.yml").exists()
     assert (base / "mimir.yml").exists()
-    printt("✓ Конфигурация Mimir microservices на месте")
-    printt()
-    printt("Компоненты: distributor, ingester, querier, query-frontend,")
-    printt("           store-gateway, compactor, ruler, gateway")
-    printt("Remote write: http://gateway:9009/api/v1/push")
-    printt("UI: http://localhost:9009")
+    printtt("✓ Конфигурация Mimir microservices на месте")
+    printtt()
+    printtt("Компоненты: distributor, ingester, querier, query-frontend,")
+    printtt("           store-gateway, compactor, ruler, gateway")
+    printtt("Remote write: http://gateway:9009/api/v1/push")
+    printtt("UI: http://localhost:9009")
 
 
 if __name__ == "__main__":

@@ -11,10 +11,10 @@ def check():
     base = ROOT / "observability/thanos-receive"
     assert (base / "docker-compose.yml").exists()
     assert (base / "thanos-receive.yml").exists()
-    printt("✓ Конфигурация Thanos Receive на месте")
-    printt()
-    printt("Remote write: http://thanos-receive-router:19291/api/v1/receive")
-    printt("UI: http://localhost:10912")
+    printtt("✓ Конфигурация Thanos Receive на месте")
+    printtt()
+    printtt("Remote write: http://thanos-receive-router:19291/api/v1/receive")
+    printtt("UI: http://localhost:10912")
 
 
 if __name__ == "__main__":

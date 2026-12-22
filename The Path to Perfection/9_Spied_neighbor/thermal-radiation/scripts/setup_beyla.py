@@ -15,13 +15,13 @@ def check():
     compose = ROOT / "observability/beyla/docker-compose.yml"
     assert config.exists(), f"Нет {config}"
     assert compose.exists(), f"Нет {compose}"
-    printt("✓ Конфигурация Beyla на месте")
-    printt()
-    printt("Требования: Linux kernel 5.8+ with BTF")
-    printt("Метрики: http://localhost:9400/metrics")
-    printt()
-    printt("Запуск:")
-    printt("  cd observability/beyla && docker compose up -d")
+    printtt("✓ Конфигурация Beyla на месте")
+    printtt()
+    printtt("Требования: Linux kernel 5.8+ with BTF")
+    printtt("Метрики: http://localhost:9400/metrics")
+    printtt()
+    printtt("Запуск:")
+    printtt("  cd observability/beyla && docker compose up -d")
 
 
 def start():
@@ -30,7 +30,7 @@ def start():
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    printt("✓ Beyla запущен: http://localhost:9400/metrics")
+    printtt("✓ Beyla запущен: http://localhost:9400/metrics")
 
 
 if __name__ == "__main__":

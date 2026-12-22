@@ -69,7 +69,7 @@ def write_config():
     out.write_text(
         json.dumps({"checks": checks}, ensure_ascii=False, indent=2) + "\n"
     )
-    printt(f"✓ {out} ({len(checks)} проверок)")
+    printtt(f"✓ {out} ({len(checks)} проверок)")
 
 
 if __name__ == "__main__":

@@ -82,7 +82,7 @@ def write_config():
     out.write_text(
         json.dumps({"monitors": monitors}, ensure_ascii=False, indent=2) + "\n"
     )
-    printt(f"✓ {out} ({len(monitors)} мониторов)")
+    printtt(f"✓ {out} ({len(monitors)} мониторов)")
 
 
 def build_markdown():
@@ -99,7 +99,7 @@ def build_markdown():
         )
     out = ROOT / "docs/UPTIMEROBOT.md"
     out.write_text("\n".join(lines) + "\n")
-    printt(f"✓ {out}")
+    printtt(f"✓ {out}")
 
 
 def main():

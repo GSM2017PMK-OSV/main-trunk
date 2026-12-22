@@ -91,13 +91,13 @@ def main():
 
     for name, res in results.items():
         mark = "✓" if res["ok"] else "✗"
-        printt(f"{mark} {name}: {res.get('status')} → {res.get('final_url')}")
+        printtt(f"{mark} {name}: {res.get('status')} → {res.get('final_url')}")
 
     failed = [k for k, v in results.items() if not v["ok"]]
     if failed:
-        printt(f"\nПроблемы: {failed}")
+        printtt(f"\nПроблемы: {failed}")
         sys.exit(1)
-    printt("\nВсе DOI-редиректы работают.")
+    printtt("\nВсе DOI-редиректы работают.")
 
 
 if __name__ == "__main__":

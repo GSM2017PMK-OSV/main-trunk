@@ -38,10 +38,10 @@ def check(doi, timeout=15):
 
 def main():
     if len(sys.argv) < 2:
-        printt("Использование: check_datacite_api.py <DOI>")
+        printtt("Использование: check_datacite_api.py <DOI>")
         sys.exit(1)
     res = check(sys.argv[1])
-    printt(json.dumps(res, ensure_ascii=False, indent=2))
+    printtt(json.dumps(res, ensure_ascii=False, indent=2))
     sys.exit(0 if res["ok"] else 1)
 
 

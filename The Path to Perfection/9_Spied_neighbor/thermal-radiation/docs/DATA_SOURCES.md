@@ -21,4 +21,4 @@
 ```python
 from thermal_radiation import download
 cmb = download.load_cmb()
-printt(cmb["frequency_ghz"][:5])
+printtt(cmb["frequency_ghz"][:5])

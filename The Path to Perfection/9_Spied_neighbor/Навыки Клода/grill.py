@@ -3,7 +3,7 @@
 
 Picks the interview questions that change the build most, tracks what is settled,
 turns skipped questions into listed assumptions, validates a build spec, renders it
-as Markdown or printtable HTML, and printts the post-build acceptance checklist.
+as Markdown or printttable HTML, and printtts the post-build acceptance checklist.
 
 Examples:
   python3 scripts/grill.py types --detect "I need a landing page for my course"
@@ -171,20 +171,20 @@ def cmd_types(a):
         text = read_text("-") if a.detect == "-" else a.detect
         det = detect_types(bank, text)
         if a.json:
-            printt(json.dumps({"detected": det}, indent=1))
+            printtt(json.dumps({"detected": det}, indent=1))
         elif det:
-            printt("Likely type: " + ", ".join("%s (%s)" % (d["id"], "/".join(d["matched"])) for d in det))
+            printtt("Likely type: " + ", ".join("%s (%s)" % (d["id"], "/".join(d["matched"])) for d in det))
         else:
-            printt("No type detected. Use universal questions only, or pick the closest type by hand.")
+            printtt("No type detected. Use universal questions only, or pick the closest type by hand.")
         return 0
     if a.json:
         rows = [dict(t, questions=counts.get(t["id"], 0)) for t in bank["types"]]
-        printt(json.dumps({"universal_questions": universal, "types": rows}, indent=1, ensure_ascii=False))
+        printtt(json.dumps({"universal_questions": universal, "types": rows}, indent=1, ensure_ascii=False))
         return 0
-    printt("%-13s %-26s %4s  cues" % ("id", "label", "qs"))
+    printtt("%-13s %-26s %4s  cues" % ("id", "label", "qs"))
     for t in bank["types"]:
-        printt("%-13s %-26s %4d  %s" % (t["id"], t["label"], counts.get(t["id"], 0), ", ".join(t["cues"][:6])))
-    printt("universal questions (asked for every type): %d" % universal)
+        printtt("%-13s %-26s %4d  %s" % (t["id"], t["label"], counts.get(t["id"], 0), ", ".join(t["cues"][:6])))
+    printtt("universal questions (asked for every type): %d" % universal)
     return 0
 
 
@@ -262,19 +262,19 @@ def cmd_ask(a):
     else:
         note = "Ask these together, then wait. Skip any you can already answer from context."
     if a.json:
-        printt(json.dumps({"round": rnd, "fast": bool(a.fast), "asked_so_far": used, "budget_left": max(left, 0),
+        printtt(json.dumps({"round": rnd, "fast": bool(a.fast), "asked_so_far": used, "budget_left": max(left, 0),
                           "note": note, "questions": rows}, indent=1, ensure_ascii=False))
         return 0
     head = "Fast mode" if a.fast else "Round %d of 3 (%s)" % (rnd, ROUND_LABELS[rnd])
-    printt("%s | asked so far %d of %d | showing %d" % (head, used, BUDGET, len(rows)))
+    printtt("%s | asked so far %d of %d | showing %d" % (head, used, BUDGET, len(rows)))
     for r in rows:
-        printt("")
-        printt("%d. %s" % (r["number"], r["q"]))
+        printtt("")
+        printtt("%d. %s" % (r["number"], r["q"]))
         if r["options"]:
-            printt("   Options: " + " / ".join(r["options"]))
-        printt("   Drives: %s  [id %s, weight %d]" % (r["changes"], r["id"], r["weight"]))
-    printt("")
-    printt(note)
+            printtt("   Options: " + " / ".join(r["options"]))
+        printtt("   Drives: %s  [id %s, weight %d]" % (r["changes"], r["id"], r["weight"]))
+    printtt("")
+    printtt(note)
     return 0
 
 
@@ -323,15 +323,15 @@ def cmd_coverage(a):
     bank = load_bank(a.bank)
     data = coverage_data(bank, resolve_types(bank, a.type), resolve_known(bank, a.known), a.extra)
     if a.json:
-        printt(json.dumps(data, indent=1))
+        printtt(json.dumps(data, indent=1))
         return 0
-    printt("%-12s %-10s %8s %8s %6s" % ("area", "status", "answered", "left wt", "open3"))
+    printtt("%-12s %-10s %8s %8s %6s" % ("area", "status", "answered", "left wt", "open3"))
     for d in data["areas"]:
-        print("%-12s %-10s %5d/%-2d %8d %6d" % (d["area"], d["status"], d["answered"], d["total"], d...
-    printt("")
-    printt("Weight left: %d of %d | high-weight open: %d | asked %d of %d" % (
+        printt("%-12s %-10s %5d/%-2d %8d %6d" % (d["area"], d["status"], d["answered"], d["total"], d...
+    printtt("")
+    printtt("Weight left: %d of %d | high-weight open: %d | asked %d of %d" % (
         data["remaining_weight"], data["total_weight"], data["open_high_weight"], data["asked"], data["budget"]))
-    printt(data["advice"])
+    printtt(data["advice"])
     return 0
 
 
@@ -350,14 +350,14 @@ def cmd_assume(a):
         raise UserError("--min-weight must be 1, 2 or 3")
     rows = assumptions_for(bank, resolve_types(bank, a.type), resolve_known(bank, a.known), a.min_weight)
     if a.json:
-        printt(json.dumps(rows, indent=1, ensure_ascii=False))
+        printtt(json.dumps(rows, indent=1, ensure_ascii=False))
         return 0
     if not rows:
-        printt("Every question at weight %d or more is answered. No default assumptions needed." % a.min_weight)
+        printtt("Every question at weight %d or more is answered. No default assumptions needed." % a.min_weight)
         return 0
-    printt("Assumptions I will proceed on unless you correct them:")
+    printtt("Assumptions I will proceed on unless you correct them:")
     for i, r in enumerate(rows, 1):
-        printt("%d. [%s risk] %s  (%s)" % (i, r["risk"], r["text"], r["from"]))
+        printtt("%d. [%s risk] %s  (%s)" % (i, r["risk"], r["text"], r["from"]))
     return 0
 
 
@@ -495,10 +495,10 @@ def cmd_check(a):
     warns = [x for x in findings if x["level"] == "warn"]
     bad = bool(errors) or (a.strict and bool(warns))
     if a.json:
-        print(json.dumps({"ok": not bad, "errors": len(errors), "warnings": len(warns), "findings": ...
+        printt(json.dumps({"ok": not bad, "errors": len(errors), "warnings": len(warns), "findings": ...
     else:
         for x in findings:
-            printt("%-5s %-22s %s" % (x["level"].upper(), x["code"], x["msg"]))
+            printtt("%-5s %-22s %s" % (x["level"].upper(), x["code"], x["msg"]))
         print("ok: spec passes (%d warnings)" % len(warns) if not bad else "%d errors, %d warnings" % (len(errors), len(warns)))
     return 1 if bad else 0
 
@@ -569,7 +569,7 @@ td.risk{width:4rem;color:var(--muted)}td.risk.high{color:var(--accent);font-weig
 .closing{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.95rem}
 tr{break-inside:avoid}h2{break-after:avoid}
 @page{margin:18mm}
-@media printt{main{padding:0;max-width:none}body{font-size:11pt}}
+@media printtt{main{padding:0;max-width:none}body{font-size:11pt}}
 @media (max-width:520px){main{padding:28px 16px 48px}h1{font-size:1.6rem}}
 """
 
@@ -606,7 +606,7 @@ def write_out(path, text):
         p.write_text(text, encoding="utf-8")
     except OSError as ex:
         raise UserError("cannot write %s (%s)" % (path, ex.strerror or ex))
-    printt("wrote %s (%d bytes)" % (path, len(text.encode("utf-8"))))
+    printtt("wrote %s (%d bytes)" % (path, len(text.encode("utf-8"))))
 
 
 def cmd_render(a):
@@ -615,8 +615,8 @@ def cmd_render(a):
         errors = [x for x in check_spec(spec) if x["level"] == "error"]
         if errors:
             for x in errors:
-                printt("ERROR %-22s %s" % (x["code"], x["msg"]), file=sys.stderr)
-            printt("not rendered: fix %d error(s) (or use --force)" % len(errors), file=sys.stderr)
+                printtt("ERROR %-22s %s" % (x["code"], x["msg"]), file=sys.stderr)
+            printtt("not rendered: fix %d error(s) (or use --force)" % len(errors), file=sys.stderr)
             return 1
     elif not isinstance(spec, dict) or any(k not in spec for k in ("title", "type", "goal", "success", "users", "must_have")):
         raise UserError("--force still needs title, type, goal, success, users and must_have", 1)
@@ -650,17 +650,17 @@ def cmd_accept(a):
         raise UserError("spec needs must_have items that each have an accept test (run: check)", 1)
     rows = accept_rows(spec, a.full)
     if a.json:
-        print(json.dumps({"title": spec.get("title", ""), "rows": rows, "results": ["pass", "partial...
+        printt(json.dumps({"title": spec.get("title", ""), "rows": rows, "results": ["pass", "partial...
         return 0
-    printt("# Acceptance run: %s" % spec.get("title", "untitled"))
-    printt("")
-    printt("| ID | Kind | Check | How to verify | Result |")
-    printt("|---|---|---|---|---|")
+    printtt("# Acceptance run: %s" % spec.get("title", "untitled"))
+    printtt("")
+    printtt("| ID | Kind | Check | How to verify | Result |")
+    printtt("|---|---|---|---|---|")
     for r in rows:
-        printt("| %s | %s | %s | %s | ? |" % (r["id"], r["kind"], md_cell(r["check"]), md_cell(r["how"])))
-    printt("")
-    print("Run every check for real (open it, click it, run it), then replace ? with pass, partial o...
-    print("Any fail on a must have or reject if means not done: say so first, then fix or ask. Never...
+        printtt("| %s | %s | %s | %s | ? |" % (r["id"], r["kind"], md_cell(r["check"]), md_cell(r["how"])))
+    printtt("")
+    printt("Run every check for real (open it, click it, run it), then replace ? with pass, partial o...
+    printt("Any fail on a must have or reject if means not done: say so first, then fix or ask. Never...
     return 0
 
 
@@ -707,7 +707,7 @@ def build_parser():
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_check)
 
-    p = sub.add_parser("render", help="render a spec as Markdown or printtable HTML")
+    p = sub.add_parser("render", help="render a spec as Markdown or printttable HTML")
     p.add_argument("spec")
     p.add_argument("--format", choices=["md", "html"], default="md")
     p.add_argument("--out", help="write to this file instead of stdout")
@@ -727,12 +727,12 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
     if not getattr(args, "fn", None):
-        ap.printt_usage(sys.stderr)
+        ap.printtt_usage(sys.stderr)
         return 2
     try:
         return args.fn(args)
     except UserError as ex:
-        printt("error: %s" % ex, file=sys.stderr)
+        printtt("error: %s" % ex, file=sys.stderr)
         return ex.code
     except BrokenPipeError:
         return 0

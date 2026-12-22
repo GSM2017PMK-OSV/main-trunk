@@ -12,12 +12,12 @@ def check():
     assert (base / "prometheus.yaml").exists()
     assert (base / "servicemonitor.yaml").exists()
     assert (base / "prometheusrule.yaml").exists()
-    printt("✓ Конфигурация Prometheus Operator на месте")
-    printt()
-    printt("Применение:")
-    printt("  kubectl apply -f observability/prometheus-operator/prometheus.yaml")
-    printt("  kubectl apply -f observability/prometheus-operator/servicemonitor.yaml")
-    printt("  kubectl apply -f observability/prometheus-operator/prometheusrule.yaml")
+    printtt("✓ Конфигурация Prometheus Operator на месте")
+    printtt()
+    printtt("Применение:")
+    printtt("  kubectl apply -f observability/prometheus-operator/prometheus.yaml")
+    printtt("  kubectl apply -f observability/prometheus-operator/servicemonitor.yaml")
+    printtt("  kubectl apply -f observability/prometheus-operator/prometheusrule.yaml")
 
 
 if __name__ == "__main__":

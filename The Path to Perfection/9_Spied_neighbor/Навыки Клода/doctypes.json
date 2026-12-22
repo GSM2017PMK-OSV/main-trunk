@@ -2,7 +2,7 @@
  "_meta": {
   "version": "1.0.0",
   "updated": "2026-09-29",
-  "notes": "14 document blueprints. Keys: aliases, purpose, reader, length_words [min,max], grade_ma...
+  "notes": "14 document blueprintts. Keys: aliases, purpose, reader, length_words [min,max], grade_ma...
  },
  "types": {
   "decision-doc": {
@@ -1588,7 +1588,7 @@
      "name": "Purpose",
      "aka": ["objective", "intent", "overview", "background", "summary", "policy statement"],
      "purpose": "Say what the policy protects or achieves in one short paragraph.",
-     "good_looks_like": "The risk or goal behind the rules, and the printciple in a sentence.",
+     "good_looks_like": "The risk or goal behind the rules, and the printtciple in a sentence.",
      "words": [20, 120],
      "common_failure": "A history of the company."
     },
@@ -1622,7 +1622,7 @@
       "policy",
       "requirements",
       "policy requirements",
-      "printciples",
+      "printtciples",
       "standards",
       "what is required",
       "the policy",

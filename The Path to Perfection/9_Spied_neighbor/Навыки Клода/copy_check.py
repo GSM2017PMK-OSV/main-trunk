@@ -70,7 +70,7 @@ def read_arg(arg: str, literal_ok: bool = True) -> str:
 
 
 def emit_json(obj) -> None:
-    printt(json.dumps(obj, indent=2, ensure_ascii=False, sort_keys=False))
+    printtt(json.dumps(obj, indent=2, ensure_ascii=False, sort_keys=False))
 
 
 def pct(x: float, digits: int = 1) -> str:
@@ -280,7 +280,7 @@ def cmd_fit(a) -> int:
     if a.json:
         emit_json({"verify_note": specs["_meta"]["verify_note"], "results": results})
     else:
-        printt("\n\n".join(render_fit(r) for r in results))
+        printtt("\n\n".join(render_fit(r) for r in results))
     bad = any(r["status"] == "over" or (a.strict and r["status"] == "cut") for r in results)
     return 1 if bad else 0
 
@@ -297,12 +297,12 @@ def cmd_specs(a) -> int:
         emit_json({"_meta": specs["_meta"], **{k: specs[k] for k in keys}})
         return 0
     for k in keys:
-        printt(k)
+        printtt(k)
         for f, s in specs[k].items():
             lim = "-" if s["limit"] is None else s["limit"]
             vis = "-" if s["visible"] is None else s["visible"]
-            printt("  %-24s limit %-5s visible %-5s %s" % (f, lim, vis, s["confidence"]))
-    printt("\n" + specs["_meta"]["verify_note"])
+            printtt("  %-24s limit %-5s visible %-5s %s" % (f, lim, vis, s["confidence"]))
+    printtt("\n" + specs["_meta"]["verify_note"])
     return 0
 
 
@@ -781,7 +781,7 @@ def cmd_score(a) -> int:
     if a.json:
         emit_json({"score": res, "headlines": ranked})
     else:
-        printt(render_score(res, ranked))
+        printtt(render_score(res, ranked))
     return 1 if (res and res["fix"]) else 0
 
 
@@ -896,7 +896,7 @@ def cmd_abtest(a) -> int:
     if a.json:
         emit_json(r)
     else:
-        printt(render_abtest(r))
+        printtt(render_abtest(r))
     return 0
 
 
@@ -941,7 +941,7 @@ def main(argv=None) -> int:
     ap = build_parser()
     a = ap.parse_args(argv)
     if not getattr(a, "fn", None):
-        ap.printt_help()
+        ap.printtt_help()
         return 2
     try:
         if hasattr(sys.stdout, "reconfigure"):

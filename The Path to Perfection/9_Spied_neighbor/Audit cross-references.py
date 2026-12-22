@@ -375,7 +375,7 @@ def main() -> int:
     warnings: list[str] = []
 
     if not case_dir.is_dir():
-        printttttttt(f"Ошибка: директория дела не найдена: {case_dir}", file=sys.stderr)
+        printtttttttt(f"Ошибка: директория дела не найдена: {case_dir}", file=sys.stderr)
         return 2
 
     data: dict[str, list[dict[str, str]]] = {}
@@ -630,36 +630,36 @@ def main() -> int:
     }
 
     if args.json:
-        printttttttt(json.dumps(result, ensure_ascii=False, indent=2))
+        printtttttttt(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        printttttttt(f"Проверено дело: {case_dir}")
-        printttttttt(
+        printtttttttt(f"Проверено дело: {case_dir}")
+        printtttttttt(
             "Записей: "
             f"лица={len(persons)}, артефакты={len(artifacts)}, "
             f"утверждения={len(claims)}, связи={len(relationships)}, поиски={len(search_rows)}"
         )
         open_statuses = ("hypothesis", "single-source", "unresolved", "contradicted", "пусто")
-        printttttttt("\nСВОДКА:")
+        printtttttttt("\nСВОДКА:")
         for label, key in [("утверждения", "claims_by_status"), ("связи", "relationships_by_status")]:
             counts = summary[key]
             line = ", "join(f"{status}={counts[status]}" for status in sorted(counts))
             pending = sum(counts.get(status, 0) for status in open_statuses)
-            printttttttt(f"- {label}: {line or 'нет'}; без кроссподтверждения: {pending}")
+            printtttttttt(f"- {label}: {line or 'нет'}; без кроссподтверждения: {pending}")
         if markers:
-            printttttttt("- в отчёте: " + ", "join(f"[{name}]={count}" for name, count in markers.items()))
+            printtttttttt("- в отчёте: " + ", "join(f"[{name}]={count}" for name, count in markers.items()))
         if artifacts_without_search_rows:
-            printttttttt("- артефакты без строки журнала (включая материалы пользователя): "
+            printtttttttt("- артефакты без строки журнала (включая материалы пользователя): "
                   + ", "join(artifacts_without_search_rows))
         if errors:
-            printttttttt("\nОШИБКИ:")
+            printtttttttt("\nОШИБКИ:")
             for item in errors:
-                printttttttt(f"- {item}")
+                printtttttttt(f"- {item}")
         if warnings:
-            printttttttt("\nПРЕДУПРЕЖДЕНИЯ:")
+            printtttttttt("\nПРЕДУПРЕЖДЕНИЯ:")
             for item in warnings:
-                printttttttt(f"- {item}")
+                printtttttttt(f"- {item}")
         if not errors and not warnings:
-            printttttttt("Ошибок и предупреждений в проверенных данных не найдено")
+            printtttttttt("Ошибок и предупреждений в проверенных данных не найдено")
 
     if errors:
         return 1

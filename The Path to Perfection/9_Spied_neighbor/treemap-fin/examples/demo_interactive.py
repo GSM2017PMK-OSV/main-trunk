@@ -35,7 +35,7 @@ def main():
     st.drill_down(media)
     st.render().save("view_media.png")
 
-    printt("saved view_root.png, view_mp4.png, view_media.png")
+    printtt("saved view_root.png, view_mp4.png, view_media.png")
 
 
 if __name__ == "__main__":

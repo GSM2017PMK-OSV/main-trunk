@@ -15,23 +15,23 @@ def validate_croissant(path):
     try:
         import mlcroissant as mlc
     except ImportError:
-        printt("Установите: pip install mlcroissant")
+        printtt("Установите: pip install mlcroissant")
         sys.exit(1)
 
     path = Path(path)
     if not path.exists():
-        printt(f"Файл не найден: {path}")
+        printtt(f"Файл не найден: {path}")
         sys.exit(1)
 
     try:
         dataset = mlc.Dataset(str(path))
         metadata = dataset.metadata
-        printt(f"✓ {path.name}: {metadata.name}")
-        printt(f"  - записей: {len(metadata.record_sets)}")
-        printt(f"  - файлов: {len(metadata.distribution)}")
+        printtt(f"✓ {path.name}: {metadata.name}")
+        printtt(f"  - записей: {len(metadata.record_sets)}")
+        printtt(f"  - файлов: {len(metadata.distribution)}")
         return True
     except Exception as e:
-        printt(f"✗ {path.name}: {e}")
+        printtt(f"✗ {path.name}: {e}")
         return False
 
 
@@ -39,13 +39,13 @@ def validate_all():
     """Валидирует все Croissant-файлы в data/."""
     files = sorted((ROOT / "data").glob("croissant*.json"))
     if not files:
-        printt("Нет Croissant-файлов.")
+        printtt("Нет Croissant-файлов.")
         return 0
     ok = 0
     for f in files:
         if validate_croissant(f):
             ok += 1
-    printt(f"\nВалидировано: {ok}/{len(files)}")
+    printtt(f"\nВалидировано: {ok}/{len(files)}")
     return 0 if ok == len(files) else 1
 
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-doc_check.py: document blueprintts, a mechanical quality check, and a cold-reader test kit.
+doc_check.py: document blueprinttts, a mechanical quality check, and a cold-reader test kit.
 
   python3 scripts/doc_check.py types
-  python3 scripts/doc_check.py blueprintt decision-doc
+  python3 scripts/doc_check.py blueprinttt decision-doc
   python3 scripts/doc_check.py check draft.md --type decision-doc
   python3 scripts/doc_check.py check draft.md --json
   python3 scripts/doc_check.py kit draft.md --type decision-doc --out reader-test.txt
@@ -11,8 +11,8 @@ doc_check.py: document blueprintts, a mechanical quality check, and a cold-reade
 
 Subcommands
   types       list the 14 document types (keys, aliases, length, purpose)
-  blueprintt   printt one blueprintt: sections with word budgets, write order, reader questions, must-have checks
-  check       lint a Markdown/plain-text draft: placeholders, bottom line up front, headings vs blueprintt,
+  blueprinttt   printtt one blueprinttt: sections with word budgets, write order, reader questions, must-have checks
+  check       lint a Markdown/plain-text draft: placeholders, bottom line up front, headings vs blueprinttt,
               word budgets, reading time and grade, long sentences and paragraphs, undefined acronyms,
               vague words and filler, relative dates, action items without owner/date, unsourced statistics
   kit         build ONE paste-ready file for a fresh chat (cold-reader test) plus an author-only answer key
@@ -218,7 +218,7 @@ DATE_RE = re.compile(
 BARE_YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 _WD = r"(?:mon|tues?|wednes|thurs?|fri|satur|sun)day"
 REL_RE = re.compile(
-    r"\b(?:next|last|this|coming|previous|past)\s+(?:week|weekend|month|quarter|year|sprintt|cycle|half)\b"
+    r"\b(?:next|last|this|coming|previous|past)\s+(?:week|weekend|month|quarter|year|sprinttt|cycle|half)\b"
     r"|\b(?:next|this|last|coming)\s+" + _WD + r"\b"
     r"|\b(?:today|tomorrow|yesterday|tonight)\b"
     r"|\b(?:recently|soon|shortly|lately)\b"
@@ -661,7 +661,7 @@ def words_between(d, first_line, end_line):
     return d.prefix[b] - d.prefix[a] if b > a else 0
 
 
-# ------------------------------------------------------------------ blueprintt matching
+# ------------------------------------------------------------------ blueprinttt matching
 
 
 def score_heading(h_tokens, cand_tokens):
@@ -682,7 +682,7 @@ def score_heading(h_tokens, cand_tokens):
 
 
 def match_sections(d, bp):
-    """One-to-one match of document headings to blueprintt sections. Returns {section_index: Heading}."""
+    """One-to-one match of document headings to blueprinttt sections. Returns {section_index: Heading}."""
     cands = []
     for si, sec in enumerate(bp["sections"]):
         names = [sec["name"]] + list(sec.get("aka", []))
@@ -778,7 +778,7 @@ def check_bottom_line(d):
 
 
 def check_sections(d, bp):
-    """Headings vs blueprintt, word budgets. Returns (findings, section_rows)."""
+    """Headings vs blueprinttt, word budgets. Returns (findings, section_rows)."""
     out = []
     matched = match_sections(d, bp) if bp else {}
     by_heading = {id(h): si for si, h in matched.items()}
@@ -804,7 +804,7 @@ def check_sections(d, bp):
         return out, rows
     secs = bp["sections"]
     if not d.sections:
-        out.append(F("warn", "no-headings", None, "No headings found, so the %s blueprint cannot be ...
+        out.append(F("warn", "no-headings", None, "No headings found, so the %s blueprintt cannot be ...
         return out, rows
     missing = [sec for si, sec in enumerate(secs) if si not in matched and not sec.get("optional")]
     for sec in missing:
@@ -830,7 +830,7 @@ def check_sections(d, bp):
     extra = [h.text for h in d.sections if h.level == d.sec_level and id(h) not in used]
     if extra:
         more = " and %d more" % (len(extra) - 8) if len(extra) > 8 else ""
-        out.append(F("info", "extra-sections", None, "Sections outside the blueprint: %s%s" % (", "....
+        out.append(F("info", "extra-sections", None, "Sections outside the blueprintt: %s%s" % (", "....
     lo, hi = bp["length_words"]
     if d.total_words > hi * OVER_BUDGET:
         out.append(F("warn", "doc-long", None, "The document is %d words; a %s runs %d to %d. Cut, o...
@@ -1041,7 +1041,7 @@ def check_stats(d):
     return out
 
 
-# ---- blueprintt must-haves
+# ---- blueprinttt must-haves
 
 _RX_CACHE = {}
 
@@ -1058,7 +1058,7 @@ def rx_of(p):
 
 
 class Scope(object):
-    """Units of text for blueprintt checks, addressable by blueprintt section name."""
+    """Units of text for blueprinttt checks, addressable by blueprinttt section name."""
 
     def __init__(self, d, bp):
         self.d = d
@@ -1456,24 +1456,24 @@ def cmd_types(args):
     types = load_types()
     if args.json:
         rows = [{"key": k, "name": v["name"], "aliases": v["aliases"], "length_words": v["length_wor...
-        printt(json.dumps(rows, indent=2, ensure_ascii=False))
+        printtt(json.dumps(rows, indent=2, ensure_ascii=False))
         return 0
-    printt("Document types (pass the key or any alias to --type):")
+    printtt("Document types (pass the key or any alias to --type):")
     for k, v in types.items():
         lo, hi = v["length_words"]
-        printt("  %-14s %4d-%-4d words  %s" % (k, lo, hi, v["purpose"]))
-        printt("  %-14s also: %s" % ("", ", ".join(v["aliases"])))
+        printtt("  %-14s %4d-%-4d words  %s" % (k, lo, hi, v["purpose"]))
+        printtt("  %-14s also: %s" % ("", ", ".join(v["aliases"])))
     return 0
 
 
-def cmd_blueprintt(args):
+def cmd_blueprinttt(args):
     types = load_types()
     key = resolve_type(args.type, types)
     bp = types[key]
     if args.json:
         out = dict(bp)
         out["key"] = key
-        printt(json.dumps(out, indent=2, ensure_ascii=False))
+        printtt(json.dumps(out, indent=2, ensure_ascii=False))
         return 0
     lo, hi = bp["length_words"]
     L = ["%s  (%s)" % (bp["name"], key), "also: %s" % ", ".join(bp["aliases"]),
@@ -1488,7 +1488,7 @@ def cmd_blueprintt(args):
     L += [" %d. %s" % (i, q) for i, q in enumerate(bp["reader_questions"], 1)]
     L += ["", "Must-have checks (run by `check --type %s`)" % key]
     L += ["  [%s] %s: %s" % (c.get("sev", "warn"), c["id"], c["label"]) for c in bp["checks"]]
-    printt("\n".join(L))
+    printtt("\n".join(L))
     return 0
 
 
@@ -1505,9 +1505,9 @@ def cmd_check(args):
     res["type"] = key
     if args.json:
         ordered = {"file": res["file"], "type": key, "stats": res["stats"], "counts": res["counts"],...
-        printt(json.dumps(ordered, indent=2, ensure_ascii=False))
+        printtt(json.dumps(ordered, indent=2, ensure_ascii=False))
     else:
-        printt(render_text(res, args.all))
+        printtt(render_text(res, args.all))
     c = res["counts"]
     return 1 if c["error"] or (args.strict and c["warn"]) else 0
 
@@ -1554,7 +1554,7 @@ def cmd_kit(args):
         write_text(key_path, build_key(name, questions))
     log = sys.stderr if to_stdout else sys.stdout
     if args.json and not to_stdout:
-        printt(json.dumps({"kit": str(out_path), "key": str(key_path), "questions": len(questions), "stripped": removed,
+        printtt(json.dumps({"kit": str(out_path), "key": str(key_path), "questions": len(questions), "stripped": removed,
                           "warnings": warns, "words": count_words(clean_text)}, indent=2, ensure_ascii=False))
         return 0
     if not to_stdout:
@@ -1586,14 +1586,14 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_types)
 
-    p = sub.add_parser("blueprint", help="print one blueprint", description="Print a blueprint: sect...
+    p = sub.add_parser("blueprintt", help="printt one blueprintt", description="Printt a blueprintt: sect...
     p.add_argument("type", help="type key or alias, for example decision-doc, prd, sop, post-mortem")
-    p.add_argument("--json", action="store_true", help="printt the raw blueprintt as JSON")
-    p.set_defaults(func=cmd_blueprintt)
+    p.add_argument("--json", action="store_true", help="printtt the raw blueprinttt as JSON")
+    p.set_defaults(func=cmd_blueprinttt)
 
     p = sub.add_parser("check", help="lint a draft", description="Mechanical quality check with line...
     p.add_argument("file", help="Markdown or text file, or - for stdin")
-    p.add_argument("--type", help="blueprintt key or alias: adds heading, word-budget and must-have checks")
+    p.add_argument("--type", help="blueprinttt key or alias: adds heading, word-budget and must-have checks")
     p.add_argument("--json", action="store_true", help="machine-readable output (all findings)")
     p.add_argument("--all", action="store_true", help="do not cap repeated findings in the text report")
     p.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
@@ -1602,11 +1602,11 @@ def build_parser():
 
     p = sub.add_parser("kit", help="build the cold-reader test file", description="Build one paste-r...
     p.add_argument("file", help="Markdown or text file, or - for stdin")
-    p.add_argument("--questions", help="text file with one question per line (numbering and # comments ignoreed)")
-    p.add_argument("--type", help="also use this blueprintt's reader-question seeds")
+    p.add_argument("--questions", help="text file with one question per line (numbering and # comments ignoreeed)")
+    p.add_argument("--type", help="also use this blueprinttt's reader-question seeds")
     p.add_argument("--out", default="reader-test.txt", help="paste-ready file to write (default reader-test.txt, - for stdout)")
     p.add_argument("--key", help="answer-key file (default: <out>-key.md next to --out)")
-    p.add_argument("--json", action="store_true", help="printt a JSON summary instead of the log lines")
+    p.add_argument("--json", action="store_true", help="printtt a JSON summary instead of the log lines")
     p.set_defaults(func=cmd_kit)
     return ap
 

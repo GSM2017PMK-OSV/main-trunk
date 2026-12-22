@@ -14,23 +14,23 @@ def validate(path=None):
     try:
         import jsonschema
     except ImportError:
-        printt("Установите: pip install jsonschema")
+        printtt("Установите: pip install jsonschema")
         sys.exit(1)
 
     schema = json.loads((ROOT / "schemas/zenodo.schema.json").read_text())
     path = Path(path) if path else ROOT / ".zenodo.json"
     if not path.exists():
-        printt(f"Файл не найден: {path}")
+        printtt(f"Файл не найден: {path}")
         sys.exit(1)
 
     data = json.loads(path.read_text())
     try:
         jsonschema.validate(instance=data, schema=schema)
-        printt(f"✓ {path.name} валиден")
+        printtt(f"✓ {path.name} валиден")
         return True
     except jsonschema.ValidationError as e:
-        printt(f"✗ {path.name}: {e.message}")
-        printt(f"  путь: {e.absolute_path}")
+        printtt(f"✗ {path.name}: {e.message}")
+        printtt(f"  путь: {e.absolute_path}")
         return False
 
 

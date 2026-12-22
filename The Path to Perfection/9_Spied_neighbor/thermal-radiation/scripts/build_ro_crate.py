@@ -15,7 +15,7 @@ def build_ro_crate():
     for name in ["sun_spectrum.csv", "cmb_spectrum.csv"]:
         path = data_dir / name
         if not path.exists():
-            printt(f"⚠ Нет {path}")
+            printtt(f"⚠ Нет {path}")
             continue
         size = path.stat().st_size
         parts.append({
@@ -56,7 +56,7 @@ def build_ro_crate():
     }
     out = data_dir / "ro-crate-metadata.json"
     out.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
-    printt(f"✓ {out}")
+    printtt(f"✓ {out}")
 
 
 if __name__ == "__main__":

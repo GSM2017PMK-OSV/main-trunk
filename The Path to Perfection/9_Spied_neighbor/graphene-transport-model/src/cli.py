@@ -10,15 +10,15 @@ def cmd_demo(args):
     g = GrapheneModel()
     sigma = g.sigma()
     checks = invariants.validate_all(g.EF, g.T, g.tau, sigma)
-    printt(json.dumps({"sigma": sigma, "invariants": checks}, indent=2))
+    printtt(json.dumps({"sigma": sigma, "invariants": checks}, indent=2))
 
 def cmd_calibrate(args):
     EF, tau, sigma = load_csv(args.data)
     tau_fit = fit_tau(EF, sigma)
-    printt(json.dumps({"tau_fit": tau_fit}, indent=2))
+    printtt(json.dumps({"tau_fit": tau_fit}, indent=2))
 
 def cmd_symbolic(args):
-    printt(json.dumps(symbolic.run_all(), indent=2))
+    printtt(json.dumps(symbolic.run_all(), indent=2))
 
 def cmd_swarm(args):
     from swarm.swarm import Swarm
@@ -26,7 +26,7 @@ def cmd_swarm(args):
     s = Swarm(n_agents=args.n, dim=6)
     evo = ContinuousEvolution(s, max_cycles=args.cycles)
     log = evo.run(cycles=args.cycles)
-    printt(json.dumps(log[-1], indent=2))
+    printtt(json.dumps(log[-1], indent=2))
 
 def main():
     setup_logging()

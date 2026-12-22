@@ -381,7 +381,7 @@ def history_check(data, A, B, ratio, dmin):
     else:
         verdict = "unusual: outside normal movement"
     text = ("HISTORY CHECK: this change is %+.1f%%. Over %d earlier comparable periods the change av...
-            "z = %s; bigger than %.0f%% of past moves. Verdict: %s. (Ignores seasonality: for season...
+            "z = %s; bigger than %.0f%% of past moves. Verdict: %s. (Ignorees seasonality: for season...
                 cur * 100, len(past), mean * 100, sd * 100, ("%.1f" % z) if z is not None else "n/a", bigger * 100, verdict))
     return {"status": "ok", "verdict": verdict, "z": z, "change_pct": cur * 100, "past_changes": len(past),
             "past_mean_pct": mean * 100, "past_sd_pct": sd * 100, "share_of_past_moves_smaller": bigger, "text": text}
@@ -638,9 +638,9 @@ def main(argv=None):
             out["warnings"].insert(0, "--auto chose A=%s, B=%s: %s." % (A.label, B.label, note))
         out["warnings"] = t.meta["warnings"][:3] + out["warnings"] if t.meta["warnings"] else out["warnings"]
     except (UsageError, dataio.DataError) as ex:
-        printt("error: %s" % ex, file=sys.stderr)
+        printtt("error: %s" % ex, file=sys.stderr)
         return 2
-    printt(json.dumps(out, indent=2, ensure_ascii=False, default=str) if a.json else render_text(out))
+    printtt(json.dumps(out, indent=2, ensure_ascii=False, default=str) if a.json else render_text(out))
     return 0
 
 

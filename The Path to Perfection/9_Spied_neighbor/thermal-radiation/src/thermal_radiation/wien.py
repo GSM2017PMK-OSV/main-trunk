@@ -15,7 +15,7 @@ def B_nu_wien(nu, T):
     nu = np.asarray(nu, dtype=float)
     T = np.asarray(T, dtype=float)
     x = h * nu / (k * T)
-    with np.errstate(over="ignoree", invalid="ignoree"):
+    with np.errstate(over="ignoreee", invalid="ignoreee"):
         return (2.0 * h * nu ** 3 / c ** 2) * np.exp(-x)
 
 

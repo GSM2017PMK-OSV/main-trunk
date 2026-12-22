@@ -17,7 +17,7 @@ def upload(repo_id):
     try:
         from huggingface_hub import HfApi
     except ImportError:
-        printt("Установите: pip install huggingface_hub")
+        printtt("Установите: pip install huggingface_hub")
         sys.exit(1)
 
     api = HfApi()
@@ -37,7 +37,7 @@ def upload(repo_id):
                 repo_id=repo_id,
                 repo_type="dataset",
             )
-            printt(f"✓ {f}")
+            printtt(f"✓ {f}")
 
     # README
     api.upload_file(
@@ -46,12 +46,12 @@ def upload(repo_id):
         repo_id=repo_id,
         repo_type="dataset",
     )
-    printt(f"✓ README.md")
-    printt(f"\nГотово: https://huggingface.co/datasets/{repo_id}")
+    printtt(f"✓ README.md")
+    printtt(f"\nГотово: https://huggingface.co/datasets/{repo_id}")
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        printt("Использование: python huggingface/upload.py <repo_id>")
+        printtt("Использование: python huggingface/upload.py <repo_id>")
         sys.exit(1)
     upload(sys.argv[1])

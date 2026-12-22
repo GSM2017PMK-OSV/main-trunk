@@ -18,4 +18,4 @@ pdf = generate_pdf_from_loop(res, p,
                              OptimizerConfig(horizon=10.0, dt=0.05),
                              outdir="out/report",
                              filename="report.pdf")
-printt("PDF:", pdf)
+printtt("PDF:", pdf)

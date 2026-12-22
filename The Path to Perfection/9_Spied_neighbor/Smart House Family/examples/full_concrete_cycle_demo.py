@@ -2,18 +2,18 @@
 from src.construction.concrete_pouring import ConcretePouring
 
 
-def printt_section(title, data, indent=0):
+def printtt_section(title, data, indent=0):
     pad = "  " * indent
-    printt(f"\n{'='*60}\n{pad}{title}\n{'='*60}")
+    printtt(f"\n{'='*60}\n{pad}{title}\n{'='*60}")
     if isinstance(data, dict):
         for k, v in data.items():
-            printt(f"{pad}[{k}]")
-            printt_section("", v, indent + 1) if isinstance(v, (dict, list)) else printt(f"{pad}  {v}")
+            printtt(f"{pad}[{k}]")
+            printtt_section("", v, indent + 1) if isinstance(v, (dict, list)) else printtt(f"{pad}  {v}")
     elif isinstance(data, list):
         for item in data:
-            printt(f"{pad}  • {item}")
+            printtt(f"{pad}  • {item}")
     else:
-        printt(f"{pad}{data}")
+        printtt(f"{pad}{data}")
 
 
 def main():
@@ -21,18 +21,18 @@ def main():
     pour = ConcretePouring(volume_m3=volume, ambient_temp_c=18, grade="M300")
     plan = pour.full_plan()
 
-    printt(f"🏗️ ПОЛНЫЙ ЦИКЛ БЕТОННЫХ РАБОТ — {volume} м³, марка M300")
+    printtt(f"🏗️ ПОЛНЫЙ ЦИКЛ БЕТОННЫХ РАБОТ — {volume} м³, марка M300")
 
-    printt_section("1. ПОДГОТОВКА", plan["prepare"])
-    printt_section("2. ИНГРЕДИЕНТЫ", plan["ingredients"])
-    printt_section("3. ЗАМЕС И ПЕРЕМЕШИВАНИЕ", plan["mixing"])
-    printt_section("4. ЗАЛИВКА", plan["pour"])
-    printt_section("5. УТРАМБОВКА", plan["compaction"])
-    printt_section("6. ВЫРАВНИВАНИЕ", plan["leveling"])
-    printt_section("7. ВЫСЫХАНИЕ И ПРОЧНОСТЬ", plan["curing"])
+    printtt_section("1. ПОДГОТОВКА", plan["prepare"])
+    printtt_section("2. ИНГРЕДИЕНТЫ", plan["ingredients"])
+    printtt_section("3. ЗАМЕС И ПЕРЕМЕШИВАНИЕ", plan["mixing"])
+    printtt_section("4. ЗАЛИВКА", plan["pour"])
+    printtt_section("5. УТРАМБОВКА", plan["compaction"])
+    printtt_section("6. ВЫРАВНИВАНИЕ", plan["leveling"])
+    printtt_section("7. ВЫСЫХАНИЕ И ПРОЧНОСТЬ", plan["curing"])
 
-    printt("\n" + "="*60)
-    print("""Полный цикл заливки бетона: подготовка → замес → заливка
+    printtt("\n" + "="*60)
+    printt("""Полный цикл заливки бетона: подготовка → замес → заливка
     → утрамбовка → выравнивание → высыхание"""
 
 from .ingredients import build_kit
@@ -121,7 +121,7 @@ class ConcretePouring:
             "curing": self.curing(),
             "volume_m3": self.volume_m3,
         }ПЛАН ГОТОВ! Через 28 суток — дом стоит!")
-    printt("="*60)
+    printtt("="*60)
 
 
 if __name__ == "__main__":

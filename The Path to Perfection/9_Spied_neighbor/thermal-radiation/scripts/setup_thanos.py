@@ -14,12 +14,12 @@ def check():
     base = ROOT / "observability/thanos"
     assert (base / "docker-compose.yml").exists()
     assert (base / "thanos.yml").exists()
-    printt("✓ Конфигурация Thanos на месте")
-    printt()
-    printt("Компоненты: sidecar, store, query, compactor")
-    printt("UI: http://localhost:10912")
-    printt("Prometheus: http://localhost:9090")
-    printt("MinIO: http://localhost:9001 (thanos/thanos)")
+    printtt("✓ Конфигурация Thanos на месте")
+    printtt()
+    printtt("Компоненты: sidecar, store, query, compactor")
+    printtt("UI: http://localhost:10912")
+    printtt("Prometheus: http://localhost:9090")
+    printtt("MinIO: http://localhost:9001 (thanos/thanos)")
 
 
 def start():
@@ -28,7 +28,7 @@ def start():
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    printt("✓ Thanos запущен: http://localhost:10912")
+    printtt("✓ Thanos запущен: http://localhost:10912")
 
 
 if __name__ == "__main__":

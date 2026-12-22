@@ -39,12 +39,12 @@ def upload():
             ["kaggle", "datasets", "create", "-p", str(staging)],
             check=True, cwd=ROOT,
         )
-        printt("✓ Датасет загружен на Kaggle")
+        printtt("✓ Датасет загружен на Kaggle")
     except FileNotFoundError:
-        printt("Установите kaggle CLI: pip install kaggle")
+        printtt("Установите kaggle CLI: pip install kaggle")
         sys.exit(1)
     except subprocess.CalledProcessError as e:
-        printt(f"✗ Ошибка: {e}")
+        printtt(f"✗ Ошибка: {e}")
         sys.exit(1)
 
 

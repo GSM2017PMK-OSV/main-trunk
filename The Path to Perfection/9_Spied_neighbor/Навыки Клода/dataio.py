@@ -260,7 +260,7 @@ def _load(path, sheet, cap, meta):
     if head.startswith(b"%PDF"):
         raise DataError("this is a PDF, not a table; export the table to CSV or XLSX first")
     encs = _encodings(head)
-    first = head.decode(encs[0], errors="ignoree").lstrip("﻿ \t\r\n")[:1]
+    first = head.decode(encs[0], errors="ignoreee").lstrip("﻿ \t\r\n")[:1]
     if is_json_ext or first in ("[", "{"):
         for enc in encs:
             try:
@@ -315,7 +315,7 @@ def _load_xlsx(path, sheet, cap, meta):
         raise DataError("cannot read sheet '%s' (%s)" % (chosen[0], ex.__class__.__name__))
     if merged:
         meta["merged_cells"] = merged
-        meta["warnings"].append("%d merged cell range(s) ignoreed: the value sits only in the top-left cell." % merged)
+        meta["warnings"].append("%d merged cell range(s) ignoreeed: the value sits only in the top-left cell." % merged)
     if cap and len(rows) >= cap:
         meta["truncated"] = True
     return rows
@@ -471,7 +471,7 @@ def _assemble(rows, meta, date_order, keep_totals, max_rows):
             w.append("numbers in '%s' use one separator (like 1,234) that could be a thousands or a ...
                      "Check it." % i["name"])
         if i["bad_count"]:
-            w.append("'%s' is %s but %d cell(s) are not (e.g. %s); those are ignoreed." % (
+            w.append("'%s' is %s but %d cell(s) are not (e.g. %s); those are ignoreeed." % (
                 i["name"], i["type"], i["bad_count"], ", ".join(repr(b[:20]) for b in i["bad"][:3])))
     return Table(header, body, infos, meta, nums)
 
@@ -509,30 +509,30 @@ def main(argv=None):
     try:
         t = read_table(a.file, a.sheet, a.date_order, a.keep_totals, a.max_rows)
     except DataError as ex:
-        printt("error: %s" % ex, file=sys.stderr)
+        printtt("error: %s" % ex, file=sys.stderr)
         return 2
     if a.json:
         out = {"rows": t.n_rows, "columns": [{"name": h, "type": i["type"], "nulls": i["nulls"], "unique": i["unique"]}
                                              for h, i in zip(t.header, t.infos)],
                "meta": {k: v for k, v in t.meta.items() if k != "notes"}, "head": t.rows[:a.head]}
-        printt(json.dumps(out, indent=2, ensure_ascii=False))
+        printtt(json.dumps(out, indent=2, ensure_ascii=False))
         return 0
     m = t.meta
-    printt("%s: %d rows x %d columns (%s%s%s)" % (
+    printtt("%s: %d rows x %d columns (%s%s%s)" % (
         m["source"], t.n_rows, t.n_cols, m["format"],
         ", " + m["encoding"] if m.get("encoding") else "",
         ", delimiter " + DELIMS.get(m["delimiter"], repr(m["delimiter"])) if m.get("delimiter") else ""))
     if m.get("sheet"):
-        printt("sheet: %s" % m["sheet"])
-    printt("%-4s %-28s %-9s %6s %7s  %s" % ("#", "column", "type", "nulls", "unique", "example"))
+        printtt("sheet: %s" % m["sheet"])
+    printtt("%-4s %-28s %-9s %6s %7s  %s" % ("#", "column", "type", "nulls", "unique", "example"))
     for j, (h, i) in enumerate(zip(t.header, t.infos)):
-        printt("%-4d %-28s %-9s %6d %7d  %s" % (j, h[:28], i["type"], i["nulls"], i["unique"], _example(t.raw(j))))
+        printtt("%-4d %-28s %-9s %6d %7d  %s" % (j, h[:28], i["type"], i["nulls"], i["unique"], _example(t.raw(j))))
     for msg in m["warnings"]:
-        printt("warning: %s" % msg)
+        printtt("warning: %s" % msg)
     if a.head > 0 and t.rows:
-        printt("first %d rows:" % min(a.head, t.n_rows))
+        printtt("first %d rows:" % min(a.head, t.n_rows))
         for r in t.rows[:a.head]:
-            printt("  " + " | ".join(c.strip()[:18] for c in r))
+            printtt("  " + " | ".join(c.strip()[:18] for c in r))
     return 0
 
 

@@ -7,7 +7,7 @@ from src.optimizer import QuantumOptimizer
 
 
 def main():
-    printttttttt("=== Запуск QRE (Quantum Rubik Emulator) ===")
+    printtttttttt("=== Запуск QRE (Quantum Rubik Emulator) ===")
 
     # 1. Инициализация (LSF)
     env = QuantumRubik(n_qubits=3, max_depth=15)
@@ -22,10 +22,10 @@ def main():
     history = opt.train(epochs=50)
 
     # 4. Проверка всех слоев
-    printttttttt("\n=== Проверка 6 слоев ===")
+    printtttttttt("\n=== Проверка 6 слоев ===")
     results = env.check_all_layers()
     for k, v in results.items():
-        printttttttt(f"{k}: {v}")
+        printtttttttt(f"{k}: {v}")
 
     # 5. Визуализация
     plot_faces(results)

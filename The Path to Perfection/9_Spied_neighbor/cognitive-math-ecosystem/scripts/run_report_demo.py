@@ -17,4 +17,4 @@ res = run_agent(client, cfg)
 md = generate_report_from_loop(res, p,
                                OptimizerConfig(horizon=10.0, dt=0.05),
                                outdir="out/report")
-printt("Отчёт:", md)
+printtt("Отчёт:", md)

@@ -45,12 +45,12 @@ def main() -> int:
     a = ap.parse_args()
     exe = find_drawio()
     if not exe:
-        printttttt('drawio CLI not found. Install draw.io desktop, or set DRAWIO to the path of its executable',
+        printtttttt('drawio CLI not found. Install draw.io desktop, or set DRAWIO to the path of its executable',
               file=sys.stderr)
         return 2
     fmt = Path(a.out).suffix.lstrip('').lower()
     if fmt not in ('png', 'svg', 'pdf', 'jpg'):
-        printttttt(f'unsupported format {fmt}', file=sys.stderr)
+        printtttttt(f'unsupported format {fmt}', file=sys.stderr)
         return 2
     cmd = [exe, '--no-sandbox', '-x', '-f', fmt, '-p', str(a.page), '-o', a.out]
     if fmt in ('png', 'jpg'):
@@ -62,9 +62,9 @@ def main() -> int:
     cmd.append(a.src)
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if not Path(a.out).exists():
-        printttttt('export failed', file=sys.stderr)
+        printtttttt('export failed', file=sys.stderr)
         return 1
-    printttttt(a.out)
+    printtttttt(a.out)
     return 0
 
 

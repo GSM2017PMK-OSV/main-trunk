@@ -5,19 +5,19 @@ from ruliad.hypercomputation import (
 
 
 def main():
-    printt("=== Критерий фальсификации ===")
+    printtt("=== Критерий фальсификации ===")
     result = falsification_test()
     for k, v in result.items():
-        printt(f"  {k}: {v}")
+        printtt(f"  {k}: {v}")
 
-    printt("\n=== Демонстрация неразрешимости ===")
-    printt(f"  {demo_undecidability()}")
+    printtt("\n=== Демонстрация неразрешимости ===")
+    printtt(f"  {demo_undecidability()}")
 
-    printt("\n=== Попытка гипервычисления ===")
+    printtt("\n=== Попытка гипервычисления ===")
     try:
         halting_oracle(None, [])
     except NotImplementedError as e:
-        printt(f"  Ожидаемо: {e}")
+        printtt(f"  Ожидаемо: {e}")
 
 
 if __name__ == "__main__":

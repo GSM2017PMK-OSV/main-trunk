@@ -43,7 +43,7 @@ EM_DASH = chr(0x2014)
 
 
 class SiteError(Exception):
-    """A problem the user can fix; printted as one clear message, never a traceback."""
+    """A problem the user can fix; printtted as one clear message, never a traceback."""
 
 
 class UsageError(SiteError):
@@ -460,7 +460,7 @@ def _fmt(v, raw: bool, path: str) -> str:
     if v is None or v is False:
         return ""
     if isinstance(v, (dict, list, tuple)):
-        raise TemplateError(f"{{{{{path}}}}} is a {type(v).__name__}; printt one of its fields instead")
+        raise TemplateError(f"{{{{{path}}}}} is a {type(v).__name__}; printtt one of its fields instead")
     if isinstance(v, bool):
         return "true"
     s = v if isinstance(v, str) else str(v)
@@ -498,7 +498,7 @@ def render_template(nodes, context: dict) -> SafeStr:
 
 
 def template_vars(nodes, prefix=()):
-    """Every variable path a template printts or tests (used by the tests to catch typos)."""
+    """Every variable path a template printtts or tests (used by the tests to catch typos)."""
     found = []
     for n in nodes:
         if n[0] == "var":
@@ -623,7 +623,7 @@ def image_size(path: Path):
                 w, h = struct.unpack("<HH", head[26:30])
                 return w & 0x3FFF, h & 0x3FFF
         if path.suffix.lower() == ".svg":
-            txt = head.decode("utf-8", "ignoree")
+            txt = head.decode("utf-8", "ignoreee")
             m = re.search(r'viewBox\s*=\s*"\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)', txt)
             if m:
                 return int(float(m.group(1))), int(float(m.group(2)))
@@ -1309,7 +1309,7 @@ def build_model(raw, base_dir: Path, opts: dict, ctx: Ctx) -> Model:
             if rel not in m.public:
                 ctx.err("og_image", f'"{og}" not found in public/')
             elif not m.url:
-                ctx.warn("og_image", "share image ignoreed until url is set (share cards need an absolute address)")
+                ctx.warn("og_image", "share image ignoreeed until url is set (share cards need an absolute address)")
             else:
                 m.og_image = "%s/%s" % (m.url, rel)
     return m
@@ -1710,38 +1710,38 @@ def cmd_presets(a) -> int:
         rows.append({"name": n, "label": p.get("label", n), "best_for": p.get("best_for", ""), "mood": p.get("mood", ""),
                      "accent": p["colors"]["accent"], "dark_variant": bool(p.get("dark")), "fonts": ...
     if a.json:
-        printt(json.dumps(rows, indent=2))
+        printtt(json.dumps(rows, indent=2))
         return 0
     for r in rows:
-        printt("%-15s %s" % (r["name"], r["best_for"]))
+        printtt("%-15s %s" % (r["name"], r["best_for"]))
         print("%-15s %s Accent %s%s." % ("", r["mood"], r["accent"], "; follows dark mode" if r["dark_variant"] else ""))
-    printt("\nUse one with: python3 scripts/build_site.py site.json --preset NAME   (or \"preset\" in site.json)")
-    printt("See its numbers with: python3 scripts/build_site.py tokens NAME")
+    printtt("\nUse one with: python3 scripts/build_site.py site.json --preset NAME   (or \"preset\" in site.json)")
+    printtt("See its numbers with: python3 scripts/build_site.py tokens NAME")
     return 0
 
 
 def cmd_tokens(a) -> int:
     t = build_tokens(load_preset(a.preset), None, a.accent)
     if a.json:
-        printt(json.dumps({k: v for k, v in t.items() if k != "fonts_mode"}, indent=2, ensure_ascii=False))
+        printtt(json.dumps({k: v for k, v in t.items() if k != "fonts_mode"}, indent=2, ensure_ascii=False))
         return 1 if t["issues"] else 0
     p = load_preset(a.preset)
-    printt("%s: %s" % (t["label"], p.get("best_for", "")))
-    printt("fonts   heading %s, body %s%s" % (t["fonts"]["heading"]["family"], t["fonts"]["body"]["family"],
+    printtt("%s: %s" % (t["label"], p.get("best_for", "")))
+    printtt("fonts   heading %s, body %s%s" % (t["fonts"]["heading"]["family"], t["fonts"]["body"]["family"],
                                             (", accent " + t["fonts"]["accent"]["family"]) if t["fonts"].get("accent") else ""))
     for label, c in (("colors", t["colors"]), ("dark", t["dark"])):
         if not c:
             continue
-        printt("%s" % label)
+        printtt("%s" % label)
         for k in COLOR_KEYS + ["accent_text", "accent_hover", "accent_soft"] + (["accent_2"] if c.get("accent_2") else []):
-            printt("  %-13s %s" % (k, c[k]))
+            printtt("  %-13s %s" % (k, c[k]))
         checks = ["%s/%s %.1f" % (x.replace("accent_", "a-"), y, contrast(c[x], c[y])) for x, y, _ in PAIRS[:7]]
-        printt("  contrast      " + ", ".join(checks))
-    print("radius  sm %s, md %s, lg %s   container %s   space unit %s" % (t["radius"]["sm"], t["radi...
-    printt("style   " + ", ".join("%s=%s" % (k, v) for k, v in t["style"].items() if k in p.get("style", {})))
+        printtt("  contrast      " + ", ".join(checks))
+    printt("radius  sm %s, md %s, lg %s   container %s   space unit %s" % (t["radius"]["sm"], t["radi...
+    printtt("style   " + ", ".join("%s=%s" % (k, v) for k, v in t["style"].items() if k in p.get("style", {})))
     for i in t["issues"]:
-        printt("problem " + i)
-    print('\nOverride in site.json, for example:\n  "tokens": {"colors": {"accent": "#B0481D"}, "rad...
+        printtt("problem " + i)
+    printt('\nOverride in site.json, for example:\n  "tokens": {"colors": {"accent": "#B0481D"}, "rad...
     return 1 if t["issues"] else 0
 
 
@@ -1754,25 +1754,25 @@ def cmd_blocks(a) -> int:
     if a.name and entry is None:
         raise UsageError('unknown block "%s".%s Blocks: %s, site' % (a.name, suggest(a.name, sp["blo...
     if a.json:
-        printt(json.dumps(entry if a.name else {k: v.get("desc", "") for k, v in sp["blocks"].items()}, indent=2))
+        printtt(json.dumps(entry if a.name else {k: v.get("desc", "") for k, v in sp["blocks"].items()}, indent=2))
         return 0
     if not a.name:
         for k, v in sp["blocks"].items():
-            printt("%-13s %s" % (k, v["desc"]))
-        printt("%-13s %s" % ("site", sp["site"]["desc"]))
-        printt("\nDetails and an example: python3 scripts/build_site.py blocks NAME")
+            printtt("%-13s %s" % (k, v["desc"]))
+        printtt("%-13s %s" % ("site", sp["site"]["desc"]))
+        printtt("\nDetails and an example: python3 scripts/build_site.py blocks NAME")
         return 0
-    printt("%s: %s" % (a.name, entry["desc"]))
+    printtt("%s: %s" % (a.name, entry["desc"]))
     if entry.get("slots"):
-        printt("\nslots (* = required):")
-        printt("\n".join(slot_lines(entry["slots"])))
+        printtt("\nslots (* = required):")
+        printtt("\n".join(slot_lines(entry["slots"])))
     if a.name != "site" and not entry.get("auto"):
-        print("\nevery block also takes: " + ", ".join("%s (%s)" % (k, v["desc"].split(".")[0].lower...
+        printt("\nevery block also takes: " + ", ".join("%s (%s)" % (k, v["desc"].split(".")[0].lower...
     if entry.get("example"):
-        printt("\nexample:\n  " + json.dumps(entry["example"], ensure_ascii=False))
+        printtt("\nexample:\n  " + json.dumps(entry["example"], ensure_ascii=False))
     if a.name == "site":
-        printt("\nui keys (text the builder adds): " + ", ".join(UI_DEFAULT))
-        printt("presets: " + ", ".join(preset_names()))
+        printtt("\nui keys (text the builder adds): " + ", ".join(UI_DEFAULT))
+        printtt("presets: " + ", ".join(preset_names()))
     return 0
 
 
@@ -1851,7 +1851,7 @@ def build_schema() -> dict:
 
 
 def cmd_schema(a) -> int:
-    printt(json.dumps(build_schema(), indent=2, ensure_ascii=False))
+    printtt(json.dumps(build_schema(), indent=2, ensure_ascii=False))
     return 0
 
 
@@ -1867,12 +1867,12 @@ def cmd_build(a) -> int:
         errors += ["(--strict) " + w for w in ctx.warnings]
     if errors:
         if a.json:
-            printt(json.dumps({"ok": False, "errors": errors, "warnings": ctx.warnings}, indent=2, ensure_ascii=False))
+            printtt(json.dumps({"ok": False, "errors": errors, "warnings": ctx.warnings}, indent=2, ensure_ascii=False))
         else:
-            print("%s has %d problem%s. Nothing was built.\n" % ("site.json" if a.site == "-" else a...
+            printt("%s has %d problem%s. Nothing was built.\n" % ("site.json" if a.site == "-" else a...
             for i, e in enumerate(errors, 1):
-                printt("  %d. %s" % (i, e), file=sys.stderr)
-            printt("\nFix them in site.json and run the same command again.", file=sys.stderr)
+                printtt("  %d. %s" % (i, e), file=sys.stderr)
+            printtt("\nFix them in site.json and run the same command again.", file=sys.stderr)
         return 1
     files = build_files(m)
     out = guard_out(Path(a.out), a.site, getattr(m, "public_dir", None))
@@ -1884,19 +1884,19 @@ def cmd_build(a) -> int:
               "files": written, "bytes": total, "warnings": ctx.warnings, "notes": ctx.notes, "todo": ctx.todos,
               "external_requests": ["fonts.googleapis.com", "fonts.gstatic.com"] if google else []}
     if a.json:
-        printt(json.dumps(result, indent=2, ensure_ascii=False))
+        printtt(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
-    print("built %d page%s (preset %s, fonts %s) into %s" % (len(m.pages), "" if len(m.pages) == 1 e...
+    printt("built %d page%s (preset %s, fonts %s) into %s" % (len(m.pages), "" if len(m.pages) == 1 e...
     for w in written:
-        printt("  %-24s %6.1f KB" % (w, (out / w).stat().st_size / 1024.0))
-    printt("total %.0f KB. External requests: %s. Scripts: %s." % (
+        printtt("  %-24s %6.1f KB" % (w, (out / w).stat().st_size / 1024.0))
+    printtt("total %.0f KB. External requests: %s. Scripts: %s." % (
         total / 1024.0, "Google Fonts (use --fonts system to remove)" if google else "none",
         "one small inline script for the phone menu" if m.uses_script else "none"))
     for label, items in (("notes", ctx.notes), ("warnings", ctx.warnings), ("still open (TODO markers)", ctx.todos)):
         if items:
-            printt("\n%s (%d):" % (label, len(items)))
+            printtt("\n%s (%d):" % (label, len(items)))
             for it in items:
-                printt("  - " + it)
+                printtt("  - " + it)
     print("\nnext: python3 scripts/check_site.py %s   (preview: python3 -m http.server 8000 --directory %s)" % (a.out, a.out))
     return 0
 
@@ -1926,7 +1926,7 @@ def make_parser() -> argparse.ArgumentParser:
     k.add_argument("name", nargs="?", help="block name, or site")
     k.add_argument("--json", action="store_true")
     k.set_defaults(fn=cmd_blocks)
-    s = sub.add_parser("schema", help="print the JSON Schema of site.json", description="Print asset...
+    s = sub.add_parser("schema", help="printt the JSON Schema of site.json", description="Printt asset...
     s.set_defaults(fn=cmd_schema)
     return ap
 
@@ -1938,15 +1938,15 @@ def main(argv=None) -> int:
     ap = make_parser()
     a = ap.parse_args(argv)
     if not a.cmd:
-        ap.printt_help()
+        ap.printtt_help()
         return 2
     try:
         return a.fn(a)
     except UsageError as ex:
-        printt("error: %s" % ex, file=sys.stderr)
+        printtt("error: %s" % ex, file=sys.stderr)
         return 2
     except SiteError as ex:
-        printt("error: %s" % ex, file=sys.stderr)
+        printtt("error: %s" % ex, file=sys.stderr)
         return 1
     except BrokenPipeError:
         return 0

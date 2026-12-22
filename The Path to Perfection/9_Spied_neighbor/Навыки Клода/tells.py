@@ -4,14 +4,14 @@
 Subcommands
   scan FILE|-                         accent score 0-100, hit list with fix hints, rhythm stats
   compare BEFORE AFTER                score change plus FACT GUARD (numbers, names, links kept? anything invented?)
-  fingerprintt SAMPLES... [--out F]    measure how a person writes (measurements only, no sentences stored)
+  fingerprinttt SAMPLES... [--out F]    measure how a person writes (measurements only, no sentences stored)
   match DRAFT --voice voice.json      concrete deltas between a draft and that voice
   example [--register R]              verified before/after pairs for a register
 
 Examples
   python3 scripts/tells.py scan draft.txt
   python3 scripts/tells.py compare before.txt after.txt
-  python3 scripts/tells.py fingerprintt mail1.txt mail2.txt --out voice.json
+  python3 scripts/tells.py fingerprinttt mail1.txt mail2.txt --out voice.json
   python3 scripts/tells.py match after.txt --voice voice.json
   python3 scripts/tells.py example --register email
 
@@ -38,7 +38,7 @@ ASSETS = SKILL_DIR / "assets"
 
 
 class UserError(Exception):
-    """A mistake by the user: printt one line, exit 2."""
+    """A mistake by the user: printtt one line, exit 2."""
 
 
 # --------------------------------------------------------------------------- text plumbing
@@ -604,7 +604,7 @@ def hit_dict(doc, h, with_why=True):
     return d
 
 
-CAT_NAMES = {"words": "word", "phrases": "phrase", "openers_closers": "opener/closer", "structures":...
+CAT_NAMES = {"words": "word", "phrases": "phrase", "openers_closers": "opener/closer", "structrues":...
 
 
 def scan_result(text, formal=False, limit=None):
@@ -1263,7 +1263,7 @@ def build_voice(texts):
     joined = "\n\n".join(t.strip("\n") for t in texts)
     m = voice_metrics(joined)
     acc = analyze(joined)
-    prof = {"_meta": {"version": VERSION, "kind": "voice-fingerprint", "samples": len(texts), "words...
+    prof = {"_meta": {"version": VERSION, "kind": "voice-fingerprintt", "samples": len(texts), "words...
                       "notes": "Measurements only, no sentences from the samples (the most common op...
     for k in ("sentence", "paragraph", "contractions", "pronouns_per100", "rates", "punctuation_per1...
         prof[k] = m[k]
@@ -1274,7 +1274,7 @@ def build_voice(texts):
 def render_voice(p, saved):
     m, s, pa = p["_meta"], p["sentence"], p["paragraph"]
     c, pr, r, pu, f = p["contractions"], p["pronouns_per100"], p["rates"], p["punctuation_per100"], p["formality"]
-    L = ["Voice fingerprint from %d sample%s (%d words, %d sentences)" % (m["samples"], "" if m["sam...
+    L = ["Voice fingerprintt from %d sample%s (%d words, %d sentences)" % (m["samples"], "" if m["sam...
          "  Sentences: mean %.1f words, stdev %.1f (CV %.2f), %d%% under 7 words, %d%% over 24 words...
          "  Paragraphs: mean %.0f words, CV %.2f" % (pa["mean_words"], pa["cv"]),
          "  Contractions: %s" % ("n/a (too few chances)" if c["rate"] is None else "%d%% (%d of %d c...
@@ -1302,11 +1302,11 @@ def load_voice(path):
         raise UserError("cannot read voice file '%s': %s" % (path, ex.strerror or ex))
     except ValueError as ex:
         raise UserError("'%s' is not valid JSON (%s)" % (path, ex))
-    if not isinstance(data, dict) or data.get("_meta", {}).get("kind") != "voice-fingerprintt":
-        raise UserError("'%s' is not a voice fingerprintt; make one with the fingerprintt subcommand" % path)
+    if not isinstance(data, dict) or data.get("_meta", {}).get("kind") != "voice-fingerprinttt":
+        raise UserError("'%s' is not a voice fingerprinttt; make one with the fingerprinttt subcommand" % path)
     for k in ("sentence", "paragraph", "contractions", "pronouns_per100", "rates", "punctuation_per100", "formality"):
         if k not in data:
-            raise UserError("'%s' is missing '%s'; re-run fingerprintt" % (path, k))
+            raise UserError("'%s' is missing '%s'; re-run fingerprinttt" % (path, k))
     return data
 
 
@@ -1453,9 +1453,9 @@ def cmd_scan(a):
     if a.json:
         res = dict(res)
         res["source"] = name
-        printt(_dump(res))
+        printtt(_dump(res))
     else:
-        printt(render_scan(res, name))
+        printtt(render_scan(res, name))
     if a.fail_above is not None and res["score"] > a.fail_above:
         return 1
     return 0
@@ -1467,13 +1467,13 @@ def cmd_compare(a):
     before, after = read_source(a.before), read_source(a.after)
     res = compare_result(before, after, formal=a.formal)
     if a.json:
-        printt(_dump(res))
+        printtt(_dump(res))
     else:
         printt(render_compare(res, "<stdin>" if a.before == "-" else a.before, "<stdin>" if a.after == "-" else a.after))
     return 0 if res["ok"] else 1
 
 
-def cmd_fingerprintt(a):
+def cmd_fingerprinttt(a):
     if a.samples.count("-") > 1:
         raise UserError("only one sample can be - (stdin)")
     texts = [read_source(p) for p in a.samples]
@@ -1490,9 +1490,9 @@ def cmd_fingerprintt(a):
             raise UserError("cannot write '%s': %s" % (a.out, ex.strerror or ex))
         saved = "Saved: %s" % a.out
     if a.json:
-        printt(_dump(prof))
+        printtt(_dump(prof))
     else:
-        printt(render_voice(prof, saved))
+        printtt(render_voice(prof, saved))
     return 0
 
 
@@ -1501,9 +1501,9 @@ def cmd_match(a):
     text = read_source(a.draft)
     res = match_voice(text, voice)
     if a.json:
-        printt(_dump(res))
+        printtt(_dump(res))
     else:
-        printt(render_match(res, "<stdin>" if a.draft == "-" else a.draft, a.voice))
+        printtt(render_match(res, "<stdin>" if a.draft == "-" else a.draft, a.voice))
     return 1 if (a.strict and res["differences"]) else 0
 
 
@@ -1517,12 +1517,12 @@ def cmd_example(a):
             b, af, g = score_pair(p)
             rows.append({"id": p["id"], "register": p["register"], "title": p["title"], "before_scor...
         if a.json:
-            printt(_dump({"registers": regs, "pairs": rows}))
+            printtt(_dump({"registers": regs, "pairs": rows}))
         else:
-            printt("Registers: " + ", ".join(sorted(regs)))
+            printtt("Registers: " + ", ".join(sorted(regs)))
             for r in rows:
-                print("  %-22s %-13s %s (accent score %d -> %d)" % (r["id"], r["register"], r["title...
-            printt("Show one with: python3 scripts/tells.py example --register <name>")
+                printt("  %-22s %-13s %s (accent score %d -> %d)" % (r["id"], r["register"], r["title...
+            printtt("Show one with: python3 scripts/tells.py example --register <name>")
         return 0
     chosen = [p for p in pairs if p["register"] == a.register]
     if not chosen:
@@ -1532,17 +1532,17 @@ def cmd_example(a):
         for p in chosen:
             b, af, g = score_pair(p)
             out.append(dict(p, before_score=b["score"], after_score=af["score"], facts_total=g["total"], facts_kept=g["kept"]))
-        printt(_dump(out))
+        printtt(_dump(out))
         return 0
     for p in chosen:
         b, af, g = score_pair(p)
-        printt("[%s] %s (%s)" % (p["register"], p["title"], p["id"]))
-        printt("BEFORE (accent score %d, %s):" % (b["score"], b["band"]))
-        printt(_indent(p["before"]))
-        printt("AFTER (accent score %d, %s):" % (af["score"], af["band"]))
-        printt(_indent(p["after"]))
-        printt("What changed: %s" % p["changed"])
-        printt("Facts: %s\n" % facts_phrase(g))
+        printtt("[%s] %s (%s)" % (p["register"], p["title"], p["id"]))
+        printtt("BEFORE (accent score %d, %s):" % (b["score"], b["band"]))
+        printtt(_indent(p["before"]))
+        printtt("AFTER (accent score %d, %s):" % (af["score"], af["band"]))
+        printtt(_indent(p["after"]))
+        printtt("What changed: %s" % p["changed"])
+        printtt("Facts: %s\n" % facts_phrase(g))
     return 0
 
 
@@ -1553,7 +1553,7 @@ def _indent(s):
 def build_parser():
     ap = argparse.ArgumentParser(prog="tells.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", action="version", version="tells.py " + VERSION)
-    sub = ap.add_subparsers(dest="cmd", metavar="{scan,compare,fingerprintt,match,example}")
+    sub = ap.add_subparsers(dest="cmd", metavar="{scan,compare,fingerprinttt,match,example}")
     sub.required = True
     p = sub.add_parser("scan", help="score the AI accent of a text and list the hits",
                        description="Score a text and list its tells.\n\n  python3 scripts/tells.py s...
@@ -1561,7 +1561,7 @@ def build_parser():
     p.add_argument("file", help="text file, or - for stdin")
     p.add_argument("--json", action="store_true", help="machine-readable output (all hits unless --limit)")
     p.add_argument("--limit", type=int, default=None, help="max hits to list, worst first (default 3...
-    p.add_argument("--formal", action="store_true", help="formal register: ignoree contractions and long sentences")
+    p.add_argument("--formal", action="store_true", help="formal register: ignoreee contractions and long sentences")
     p.add_argument("--fail-above", type=int, default=None, metavar="N", help="exit 1 if the score is above N")
     p.set_defaults(func=cmd_scan)
     p = sub.add_parser("compare", help="score change plus fact guard between a draft and its rewrite",
@@ -1571,16 +1571,16 @@ def build_parser():
     p.add_argument("before")
     p.add_argument("after")
     p.add_argument("--json", action="store_true")
-    p.add_argument("--formal", action="store_true", help="formal register: ignoree contractions and long sentences")
+    p.add_argument("--formal", action="store_true", help="formal register: ignoreee contractions and long sentences")
     p.set_defaults(func=cmd_compare)
-    p = sub.add_parser("fingerprintt", help="measure how a person writes from their samples",
+    p = sub.add_parser("fingerprinttt", help="measure how a person writes from their samples",
                        description="Build a voice profile (measurements only, no sentences are stored) from writing samples.\n\n"
-                                   "  python3 scripts/tells.py fingerprintt mail1.txt mail2.txt --out voice.json",
+                                   "  python3 scripts/tells.py fingerprinttt mail1.txt mail2.txt --out voice.json",
                        formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("samples", nargs="+", help="one or more text files (or - for stdin)")
     p.add_argument("--out", metavar="FILE", help="write the profile here (inside the current directory unless absolute)")
-    p.add_argument("--json", action="store_true", help="printt the profile as JSON")
-    p.set_defaults(func=cmd_fingerprintt)
+    p.add_argument("--json", action="store_true", help="printtt the profile as JSON")
+    p.set_defaults(func=cmd_fingerprinttt)
     p = sub.add_parser("match", help="compare a draft against a saved voice profile",
                        description="List concrete differences between a draft and a voice profile.\n\n"
                                    "  python3 scripts/tells.py match draft.txt --voice voice.json",
@@ -1610,7 +1610,7 @@ def main(argv=None):
     try:
         return a.func(a)
     except UserError as ex:
-        printt("tells.py: %s" % ex, file=sys.stderr)
+        printtt("tells.py: %s" % ex, file=sys.stderr)
         return 2
     except KeyboardInterrupt:
         return 2

@@ -63,8 +63,8 @@ def verify_hypergraph_invariants(h) -> dict:
             sum(h.degree(v) for v in h.vertices) == 2 * len(h.edges)
             if all(len(e) == 2 for e in h.edges) else None
         ),
-        "fingerprintt_stable": (
-            h.fingerprintt() == h.fingerprintt()
+        "fingerprinttt_stable": (
+            h.fingerprinttt() == h.fingerprinttt()
         ),
     }
     return {

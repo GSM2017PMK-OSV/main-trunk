@@ -1,7 +1,7 @@
 # Пример: вычисление peak_nm из T
 processors:
   transform/peak:
-    error_mode: ignoree
+    error_mode: ignoreee
     trace_statements:
       - context: span
         statements:

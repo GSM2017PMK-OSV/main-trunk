@@ -30,8 +30,8 @@ class GraphiteModel:
 
 if __name__ == "__main__":
     g = GrapheneModel()
-    printt("σ_graphene [S]:", g.sigma())
-    printt("σ_min [S]:", cond.sigma_min())
+    printtt("σ_graphene [S]:", g.sigma())
+    printtt("σ_min [S]:", cond.sigma_min())
     gr = GraphiteModel()
-    printt("σ_graphite tensor:\n", gr.tensor())
-    printt("v_d [m/s]:", gr.drift(1e3))
+    printtt("σ_graphite tensor:\n", gr.tensor())
+    printtt("v_d [m/s]:", gr.drift(1e3))

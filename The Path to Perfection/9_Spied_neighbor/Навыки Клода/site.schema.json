@@ -176,7 +176,7 @@
         },
         "legal": {
           "type": "string",
-          "description": "Small printt such as a company number."
+          "description": "Small printtt such as a company number."
         }
       },
       "required": [],
@@ -1182,7 +1182,7 @@
         },
         "note": {
           "type": "string",
-          "description": "Small printt under the plans (taxes, terms)."
+          "description": "Small printtt under the plans (taxes, terms)."
         }
       },
       "required": [

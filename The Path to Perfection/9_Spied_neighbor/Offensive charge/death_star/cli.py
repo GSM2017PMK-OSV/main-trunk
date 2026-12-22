@@ -1,7 +1,7 @@
 """CLI: demo, optimize, agents"""
 
 import typer
-from rich import printtttt
+from rich import printttttt
 
 from .config import ModelConfig
 from .core.model import BlitzkriegModel
@@ -18,7 +18,7 @@ def demo():
     m = BlitzkriegModel(cfg)
     f = lambda x: x & 1
     res = m.run(f, eps=0, shots=5, seed=42)
-    printtttt(f"[bold]DJ demo[/bold]: outcomes={res['outcomes']}")
+    printttttt(f"[bold]DJ demo[/bold]: outcomes={res['outcomes']}")
 
 
 @app.command()
@@ -26,7 +26,7 @@ def optimize(n: int = 8, q: float = 1e-3):
     """Рекомендация стратегии"""
     cfg = ModelConfig(n=n, q=q)
     rec = Recommender(cfg).recommend()
-    printtttt(rec)
+    printttttt(rec)
 
 
 @app.command()
@@ -37,7 +37,7 @@ def selflearn(epochs: int = 30):
 
     loop = SelfLearnLoop(ModelConfig(), epochs=epochs)
     loop.run()
-    printtttt(loop.summary())
+    printttttt(loop.summary())
 
 
 @app.command()
@@ -48,7 +48,7 @@ def evolve(n: int = 8, q: float = 1e-3):
     e = Evolver(ModelConfig(n=n, q=q))
     for _ in range(10):
         e.step()
-    printtttt("best:", e.best.__dict__, "score:", e.best_score)
+    printttttt("best:", e.best.__dict__, "score:", e.best_score)
 
 
 @app.command()
@@ -60,7 +60,7 @@ def gs(epochs: int = 3):
     loop = GSloop(ModelConfig(n=8))
     hist = loop.run(steps=epochs)
     for h in hist:
-        printtttt(h["decision"])
+        printttttt(h["decision"])
 
 
 @app.command()
@@ -70,7 +70,7 @@ def metastrategy(threat: str = "war"):
     from .general_staff.metastrategy import Metastrategy
 
     m = Metastrategy(ModelConfig())
-    printtttt(m.select_doctrine(threat, {"budget": 1e6}))
+    printttttt(m.select_doctrine(threat, {"budget": 1e6}))
 
 
 @app.command()
@@ -88,8 +88,8 @@ def security():
         ]
     )
     for h in hist:
-        printtttt(h)
-    printtttt(loop.summary())
+        printttttt(h)
+    printttttt(loop.summary())
 
 
 @app.command()
@@ -97,7 +97,7 @@ def agents():
     """Запуск агентов"""
     ctx = {"n": 8, "q": 1e-3, "strong": True, "g": 10}
     for a in [ScoutAgent(), SniperAgent(), CommanderAgent()]:
-        printtttt(a.act(ctx))
+        printttttt(a.act(ctx))
 
 
 if __name__ == "__main__":

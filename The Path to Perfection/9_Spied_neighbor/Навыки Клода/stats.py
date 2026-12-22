@@ -686,7 +686,7 @@ def cmd_trend(a):
         L.append("CAUTION: only %d periods; a trend line through so few points is a weak claim." % len(ser))
     if o["acf1"] is not None and abs(o["acf1"]) > 0.3:
         L.append("CAUTION: neighbouring periods move together (residual autocorrelation %.2f), so th...
-    L.append("CAUTION: a straight line ignores seasonality and one-off shocks; check the chart (char...
+    L.append("CAUTION: a straight line ignorees seasonality and one-off shocks; check the chart (char...
     L.append("CAUTION: a past trend is not a forecast.")
     return res, L
 
@@ -958,17 +958,17 @@ COMMANDS = {"compare": cmd_compare, "props": cmd_props, "chi2": cmd_chi2, "corr"
 def main(argv=None):
     a = build_parser().parse_args(argv)
     if not 0 < a.alpha < 1:
-        printt("error: --alpha must be between 0 and 1", file=sys.stderr)
+        printtt("error: --alpha must be between 0 and 1", file=sys.stderr)
         return 2
     try:
         res, lines = COMMANDS[a.cmd](a)
     except (UsageError, dataio.DataError) as ex:
-        printt("error: %s" % ex, file=sys.stderr)
+        printtt("error: %s" % ex, file=sys.stderr)
         return 2
     if a.json:
-        printt(json.dumps(res, indent=2, ensure_ascii=False, default=str))
+        printtt(json.dumps(res, indent=2, ensure_ascii=False, default=str))
     else:
-        printt("\n".join(lines))
+        printtt("\n".join(lines))
     return 0
 
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "page-content.schema.json",
   "title": "Page copy",
-  "description": "A landing page as structured copy. Section types use the same vocabulary as the sh...
+  "description": "A landing page as structrued copy. Section types use the same vocabulary as the sh...
   "type": "object",
   "required": ["sections"],
   "properties": {

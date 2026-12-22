@@ -66,7 +66,7 @@ class MultiwaySystem:
         queue = deque([(0, h0)])
         while queue:
             d, h = queue.popleft()
-            fp = h.fingerprintt()
+            fp = h.fingerprinttt()
             if fp in seen:
                 continue
             seen.add(fp)
@@ -79,7 +79,7 @@ class MultiwaySystem:
         """Проверка причинной инвариантности: все пути сходятся."""
         layers: dict[int, set[str]] = {}
         for d, h in self.history(h0, depth):
-            layers.setdefault(d, set()).add(h.fingerprintt())
+            layers.setdefault(d, set()).add(h.fingerprinttt())
         if not layers:
             return True
         final = layers.get(depth, set())

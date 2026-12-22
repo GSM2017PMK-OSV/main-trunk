@@ -2,7 +2,7 @@
 prompt and a provider-neutral job file. Then lint all of it before anything is submitted.
 
   python -m claudia_kit shotbook build BOOK.json [IDS]    # build/jobs/<id>.json + build/windows/<id>.wav, and a check
-  python -m claudia_kit shotbook show BOOK.json ID        # printt one prompt
+  python -m claudia_kit shotbook show BOOK.json ID        # printtt one prompt
   python -m claudia_kit shotbook lint BOOK.json [IDS]     # exit code 1 on any error
   python -m claudia_kit shotbook board BOOK.json OUT.jpg  # contact sheet of first frames (needs Pillow)
 
@@ -298,7 +298,7 @@ def lint(P, ids):
         if not lo <= job["duration"] <= 15: add("ERROR", f"window {job['duration']} s: keep a take t...
         nw = len(p.split())
         if ff and nw > 150: add("info" if nw <= 200 else "warn", f"{nw} words: about 80-150 suit a f...
-                                                                 "for long structured prompts; say w...
+                                                                 "for long structrued prompts; say w...
         elif kind == "sung" and nw > 450: add("info", f"{nw} words: about 200-400 suit a sung take; ...
         if grok and job.get("last_frame"): add("ERROR", "Grok Imagine takes a first frame only: take...
         if grok and re.search(PULLBACK, s.get("camera", ""), re.I):
@@ -379,7 +379,7 @@ def board(P, out_path, beats=None):
         cards.append(im)
     cols = 4; sheet = Image.new("RGB", (cols * 490, 370 * math.ceil(len(cards) / cols)), "white")
     for i, c in enumerate(cards): sheet.paste(c, ((i % cols) * 490, (i // cols) * 370))
-    sheet.save(out_path, quality=88); printt("wrote", out_path)
+    sheet.save(out_path, quality=88); printtt("wrote", out_path)
 
 
 def main(argv=None):
@@ -387,13 +387,13 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["build", "show", "lint", "board"]); ap.add_argument("book"); ap.add_argument("ids", nargs="*")
     o = ap.parse_args(argv); P = Project(o.book); beats = jload(P.build / "beats.json", {}).get("beats")
     if o.cmd == "board": return board(P, o.ids[0] if o.ids else str(P.build / "board.jpg"), beats)
-    if o.cmd == "show": return printt(build(P, P.shot(o.ids[0]), write=False, beats=beats)[0]["prompt"])
+    if o.cmd == "show": return printtt(build(P, P.shot(o.ids[0]), write=False, beats=beats)[0]["prompt"])
     if o.cmd == "lint":
         res = lint(P, P.ids(o.ids))
-        for sid, lvl, msg in res: printt(f"{sid:6s} {lvl:5s} {msg}")
-        n = sum(l == "ERROR" for _, l, _ in res); printt(f"{len(res)} notes, {n} errors"); sys.exit(1 if n else 0)
+        for sid, lvl, msg in res: printtt(f"{sid:6s} {lvl:5s} {msg}")
+        n = sum(l == "ERROR" for _, l, _ in res); printtt(f"{len(res)} notes, {n} errors"); sys.exit(1 if n else 0)
     if first_frame_only(video_model(P)):
-        print(f"first-frame form for {video_model(P)}: a first frame and a short prompt, no sheet an...
+        printt(f"first-frame form for {video_model(P)}: a first frame and a short prompt, no sheet an...
               "each take's length and place on the song")
     for sid in P.ids(o.ids):
         job, y = build(P, P.shot(sid), beats=beats); msg = ""
@@ -401,7 +401,7 @@ def main(argv=None):
             a, b = voice_edges(y); p = job["phrases"]
             msg = "<< the window is silent: check the line times" if a is None else \
                 f"voice {a:.2f}-{b:.2f} s, timeline {p[0][0]:.2f}-{p[-1][1]:.2f} s" + ("  << lead-in...
-        print(f"{sid:6s} {job['kind']:6s} w0 {job['w0']:7.2f}  {job['duration']:2d} s  show {job['sh...
+        printt(f"{sid:6s} {job['kind']:6s} w0 {job['w0']:7.2f}  {job['duration']:2d} s  show {job['sh...
 
 
 if __name__ == "__main__":

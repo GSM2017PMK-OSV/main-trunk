@@ -72,7 +72,7 @@ processors:
 
   # 5. Filter (фильтрация шумных спанов)
   filter:
-    error_mode: ignoree
+    error_mode: ignoreee
     traces:
       span:
         - 'name == "healthcheck"'
@@ -84,7 +84,7 @@ processors:
 
   # 6. Transform (переименование, вычисления)
   transform:
-    error_mode: ignoree
+    error_mode: ignoreee
     trace_statements:
       - context: span
         statements:

@@ -12,10 +12,10 @@ def check():
     base = ROOT / "observability/thanos-agent"
     assert (base / "docker-compose.yml").exists()
     assert (base / "prometheus-agent.yml").exists()
-    printt("✓ Конфигурация Thanos + Agent на месте")
-    printt()
-    printt("Remote write: http://thanos-receive:19291/api/v1/receive")
-    printt("UI: http://localhost:10912")
+    printtt("✓ Конфигурация Thanos + Agent на месте")
+    printtt()
+    printtt("Remote write: http://thanos-receive:19291/api/v1/receive")
+    printtt("UI: http://localhost:10912")
 
 
 if __name__ == "__main__":

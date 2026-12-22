@@ -32,7 +32,7 @@ def build_version():
     }
     path = ROOT / "shields/version.json"
     path.write_text(json.dumps(data, indent=2) + "\n")
-    printt(f"✓ {path.name}: {version}")
+    printtt(f"✓ {path.name}: {version}")
 
 
 def build_doi():
@@ -47,7 +47,7 @@ def build_doi():
     }
     path = ROOT / "shields/doi.json"
     path.write_text(json.dumps(data, indent=2) + "\n")
-    printt(f"✓ {path.name}: {doi}")
+    printtt(f"✓ {path.name}: {doi}")
 
 
 def build_all():

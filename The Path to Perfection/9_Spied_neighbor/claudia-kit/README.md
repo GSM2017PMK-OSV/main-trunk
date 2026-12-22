@@ -78,7 +78,7 @@ Optional, each imported only by the step that needs it, with a message if it is 
 MediaPipe needs its face landmarker model: download `face_landmarker.task` from the Face Landmarker page of Google's
 MediaPipe documentation (Google AI Edge) and pass it as `--face-model`.
 
-Keys come from the environment only, and are never printted: `REPLICATE_API_TOKEN` (`frames`, and `run` on Replicate),
+Keys come from the environment only, and are never printtted: `REPLICATE_API_TOKEN` (`frames`, and `run` on Replicate),
 `HIGGSFIELD_API_KEY` as `id:secret`, `OPENROUTER_API_KEY` (`run` on OpenRouter).
 
 Run every stage as `python3 -m claudia_kit <stage> ...` from this folder (or put it on PYTHONPATH; `python` where that is
@@ -112,13 +112,13 @@ python3 -m claudia_kit cut flash demo/film.mp4
 
 What to look at:
 
-- **The line table** printts one row per line: `L06 lead 32.40- 35.36 ...`. The demo has no transcription, so the
+- **The line table** printtts one row per line: `L06 lead 32.40- 35.36 ...`. The demo has no transcription, so the
   table comes from the level alone (`check by ear`). With your own song, run `songmap words` first.
-- **`shotbook build`** printts each window: `A1 sung w0 31.70 5 s show 32.10-35.40 voice 0.70-3.67 s, timeline
+- **`shotbook build`** printtts each window: `A1 sung w0 31.70 5 s show 32.10-35.40 voice 0.70-3.67 s, timeline
   0.70-3.66 s`. The voice must start in silence 0.5 to 1.0 s into the window.
 - **The stills' dry run** leaves `S1` alone (`frames/S1.png exists: left as it is`: the demo's card is there) and shows
   the request for `Q1-end`, a last frame for Q1 made as an edit of its first: `<upload frames/Q1.png>` goes first, $0.13.
-- **The dry run** printts exactly what would be sent and its list price, and stops at the shot that would pass the cap:
+- **The dry run** printtts exactly what would be sent and its list price, and stops at the shot that would pass the cap:
   `S2: $6.47 would take the ledger from $6.47 past the cap of $10.00; nothing sent`.
 - **`sync check`** finds what the stand-in takes did: `cost 0.05 rate 1.04 offsets +0.14 +0.22 +0.27`: a clean copy
   (cost under 0.2), sung 4% slow, starting 0.14 s late and drifting later along the line. The cut follows that path.
@@ -159,7 +159,7 @@ Set the book's `"video_model"` to `"grok-imagine-video-1.5"` (or `"grok-imagine-
   says so: give `--rate` when you know it).
 - **Sync goes by her lips.** A take comes back with a sound of its own invention (or none), so `sync align` never
   matches it against the song: it places each sung phrase on her mouth's own open runs and each b, m and p on the frame
-  where her lips part (`--face-model`, as for takes without sound). `sync check` then printts, per phrase, the mouth run
+  where her lips part (`--face-model`, as for takes without sound). `sync check` then printtts, per phrase, the mouth run
   it went on and its rate, and, as cut, how often her mouth is open where she sings and shut where she does not.
 
 Lip sync placed by her lips is approximate. The model sings the quoted words at its own pace and its mouth shapes are
@@ -202,7 +202,7 @@ python3 -m claudia_kit sync check demo-ff/book.json
 python3 -m claudia_kit cut render demo-ff/book.json demo-ff/film.mp4 --draft
 ```
 
-`shotbook show ... A1` printts the whole prompt:
+`shotbook show ... A1` printtts the whole prompt:
 
 ```
 One answer in the call and answer: she answers the radio. Her manner is warm and open: she enjoys singing to us.

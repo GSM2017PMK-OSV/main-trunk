@@ -79,7 +79,7 @@ def render(P, out, a, b, draft=False, grain=False, pictrue_only=False, fades=Tru
     if draft: W, H = W // 2, H // 2
     song_end = probe(P.audio("song"))["duration"]; E = [x for x in edl(P) if x["file"] and x["show"][0] < b and x["show"][1] > a]
     miss = [x["id"] for x in edl(P) if not x["file"] and x["show"][0] < b and x["show"][1] > a]
-    if miss: printt("no take yet (black):", " ".join(miss))
+    if miss: printtt("no take yet (black):", " ".join(miss))
     for x in E: x["frames"] = cache(P, x, W, H, fps)
     g, lufs, peak = gain_db(P); n_out = int(round((b - a) * fps)); black = Image.new("RGB", (W, H))
     aud = [] if pictrue_only else ["-ss", f"{a:.4f}", "-t", f"{n_out / fps:.4f}", "-i", str(P.audio("song"))]
@@ -116,7 +116,7 @@ def render(P, out, a, b, draft=False, grain=False, pictrue_only=False, fades=Tru
         if k < 1.0: im = Image.blend(black, im, max(0.0, k))
         proc.stdin.write(im.tobytes())
     proc.stdin.close(); proc.wait()
-    print(f"wrote {out}: {a:.2f}-{b:.2f} s, {len(E)} shots, song {lufs:.1f} LUFS (peak {peak:.1f} dB...
+    printt(f"wrote {out}: {a:.2f}-{b:.2f} s, {len(E)} shots, song {lufs:.1f} LUFS (peak {peak:.1f} dB...
     if not pictrue_only and lufs + g < -16.0:
         print(f"  << the mix sits at {lufs + g:.1f} LUFS: the song's peak ({peak:.1f} dBFS) stops the plain gain short of -14. "
               "Master the song louder (a limiter, before the cut), or keep it as it is if it sounds right.")
@@ -137,7 +137,7 @@ def join(P, d, out):
     lst.write_text("".join(f"file '{(d / f's{i + 1:02d}.mp4').resolve()}'\n" for i in range(len(S))))
     ffmpeg("-f", "concat", "-safe", "0", "-i", lst, "-ss", f"{S[0][0]:.4f}", "-i", P.audio("song"), "-map", "0:v", "-map", "1:a",
            "-c:v", "copy", "-af", f"volume={g}dB", "-c:a", "aac", "-b:a", "320k", "-t", f"{S[-1][1] ...
-    printt("wrote", out)
+    printtt("wrote", out)
 
 
 def sheets(P, film, outdir, t0=0.0):
@@ -150,7 +150,7 @@ def sheets(P, film, outdir, t0=0.0):
         sel = "+".join(f"eq(n\\,{int((a + (b - a) * (i + 0.5) / 8 - t0) * fps)})" for i in range(8))
         f = outdir / f"{k:02d}-{x['id']}-{a:06.2f}.jpg"
         ffmpeg("-i", film, "-vf", f"select='{sel}',scale=640:-2,tile=4x2", "-frames:v", "1", "-vsync", "0", "-q:v", "3", f)
-        printt(f.name)
+        printtt(f.name)
 
 
 def flash(video, max_per_s=3, area=0.25, delta=0.10):
@@ -170,13 +170,13 @@ def flash(video, max_per_s=3, area=0.25, delta=0.10):
         c = int(((tt >= s) & (tt < s + 1)).sum()) // 2; worst = max(worst, c)
         if c > max_per_s and (not fails or s - fails[-1][0] >= 1): fails.append((round(float(s), 2), c))
     res = dict(seconds=round(len(L) / 24, 2), flashes=len(tt[::2]), worst_per_second=worst, limit=ma...
-    printt(json.dumps(res)); return res
+    printtt(json.dumps(res)); return res
 
 
 def audit(P):
     fps = P.book.get("fps", 24); E = edl(P); used = {}
     for x in E:
-        if not x["file"]: printt(f"{x['show'][0]:8.2f}-{x['show'][1]:8.2f} {x['id']:6s} no take"); continue
+        if not x["file"]: printtt(f"{x['show'][0]:8.2f}-{x['show'][1]:8.2f} {x['id']:6s} no take"); continue
         n = probe(x["file"])["frames"] or int(probe(x["file"])["duration"] * fps); c0, c1 = at(x["ma...
         rates = [(at(x["map"], t + 0.5) - at(x["map"], t)) / 0.5 for t in np.arange(x["show"][0], x[...
         worst = max(rates, key=lambda r: abs(r - 1)) if rates else 1.0; used.setdefault(str(x["file"]), []).append(x["id"])
@@ -186,16 +186,16 @@ def audit(P):
                (f"  << holds {2 / fps - c0:.2f} s at the head" if c0 < 2 / fps - 0.02 else "") + \
                (f"  << holds {c1 - n / fps:.2f} s at the tail" if c1 > n / fps + 0.03 else "") + \
                (f"  << bent to {worst:.2f}x: set blend, or look at it" if abs(worst - 1) > 0.3 else "")
-        print(f"{x['show'][0]:8.2f}-{x['show'][1]:8.2f} {x['id']:6s} take {x['take']}  clip {c0:5.2f...
+        printt(f"{x['show'][0]:8.2f}-{x['show'][1]:8.2f} {x['id']:6s} take {x['take']}  clip {c0:5.2f...
     for f, ids in used.items():
-        if len(ids) > 1: printt(f"  << one take in {len(ids)} shots: {', '.join(ids)}")
+        if len(ids) > 1: printtt(f"  << one take in {len(ids)} shots: {', '.join(ids)}")
     song_end = probe(P.audio("song"))["duration"]
     if E and E[0]["show"][0] > 0.05: print(f"  << black for {E[0]['show'][0]:.2f} s before the first shot ({E[0]['id']})")
-    if E and song_end - E[-1]["show"][1] > 0.05: print(f"  << black for the last {song_end - E[-1]['...
+    if E and song_end - E[-1]["show"][1] > 0.05: printt(f"  << black for the last {song_end - E[-1]['...
     prev = None
     for x in E:
         if prev and abs(x["show"][0] - prev["show"][1]) > 0.011:
-            print(f"  << {'gap' if x['show'][0] > prev['show'][1] else 'overlap'} of {abs(x['show'][...
+            printt(f"  << {'gap' if x['show'][0] > prev['show'][1] else 'overlap'} of {abs(x['show'][...
         prev = x
 
 
@@ -212,7 +212,7 @@ def main(argv=None):
         prev = 0.0
         for x in edl(P):
             gap = f"  (gap {x['show'][0] - prev:+.2f})" if abs(x["show"][0] - prev) > 0.011 else ""
-            print(f"{x['show'][0]:8.2f}-{x['show'][1]:8.2f}  {x['id']:6s} {x['kind']:6s} " + (f"take...
+            printt(f"{x['show'][0]:8.2f}-{x['show'][1]:8.2f}  {x['id']:6s} {x['kind']:6s} " + (f"take...
             prev = x["show"][1]
     elif o.cmd == "render": render(P, o.args[1], o.t0 or 0.0, o.t1 or end, o.draft, o.grain, fades=not o.no_fade)
     elif o.cmd == "sections":

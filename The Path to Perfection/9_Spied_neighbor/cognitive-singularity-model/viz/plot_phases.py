@@ -61,7 +61,7 @@ def main():
 
     plt.tight_layout()
     plt.savefig("phases.png", dpi=140)
-    printt("Saved phases.png")
+    printtt("Saved phases.png")
 
 if __name__ == "__main__":
     main()

@@ -23,7 +23,7 @@ def main():
     plt.grid(alpha=0.3)
     plt.tight_layout()
     plt.savefig("planck_vs_rj.png", dpi=150)
-    printt("Сохранено: planck_vs_rj.png")
+    printtt("Сохранено: planck_vs_rj.png")
 
 
 if __name__ == "__main__":
