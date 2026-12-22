@@ -4,7 +4,7 @@
 Установка: pip install juliacall
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -67,7 +67,7 @@ def benchmark(n_points=1_000_000, T=5778.0):
         t0 = time.perf_counter()
         _ = B_nu_julia(nu, T)
         t_jl = time.perf_counter() - t0
-        print(f"NumPy: {t_np:.4f} с")
-        print(f"Julia: {t_jl:.4f} с  (×{t_np / t_jl:.2f})")
+        printt(f"NumPy: {t_np:.4f} с")
+        printt(f"Julia: {t_jl:.4f} с  (×{t_np / t_jl:.2f})")
     else:
-        print("Julia не установлена. pip install juliacall")
+        printt("Julia не установлена. pip install juliacall")

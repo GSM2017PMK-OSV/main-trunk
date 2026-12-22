@@ -1,0 +1,72 @@
+version: "3.9"
+
+# Thanos Receive + Prometheus Agent
+# Агент отправляет метрики в Thanos Receive
+
+services:
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: thanos
+      MINIO_ROOT_PASSWORD: thanos
+    volumes:
+      - thanos-agent-minio:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    restart: unless-stopped
+
+  thanos-receive:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "receive"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--remote-write.address=0.0.0.0:19291"
+      - "--label=replica=\"$(HOSTNAME)\""
+      - "--receive.local-endpoint=thanos-receive:10901"
+      - "--receive.hashrings-file=/etc/thanos/hashrings.json"
+      - "--objstore.config-file=/etc/thanos/thanos-receive.yml"
+      - "--tsdb.path=/data"
+    volumes:
+      - thanos-receive-data:/data
+      - ./thanos-receive.yml:/etc/thanos/thanos-receive.yml:ro
+    ports:
+      - "19291:19291"
+    depends_on:
+      - minio
+    restart: unless-stopped
+
+  prometheus-agent:
+    image: prom/prometheus:latest
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--enable-feature=agent"
+    volumes:
+      - ./prometheus-agent.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-agent-wal:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - thanos-receive
+    restart: unless-stopped
+
+  thanos-query:
+    image: quay.io/thanos/thanos:latest
+    command:
+      - "query"
+      - "--http-address=0.0.0.0:10902"
+      - "--grpc-address=0.0.0.0:10901"
+      - "--endpoint=thanos-receive:10901"
+      - "--query.replica-label=replica"
+    ports:
+      - "10912:10902"
+    depends_on:
+      - thanos-receive
+    restart: unless-stopped
+
+volumes:
+  thanos-agent-minio:
+  thanos-receive-data:
+  prometheus-agent-wal:

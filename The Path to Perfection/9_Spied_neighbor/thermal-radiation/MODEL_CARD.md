@@ -24,9 +24,9 @@
 ## 🧱 Архитектура
 
 8 слоёв: core-physics → extensions → data → acceleration → api →
-visualization → applications → infrastructure.
+visualization → applications → infrastructrue.
 
-(Полная карта модулей — в `model-card.json`, раздел `architecture`.)
+(Полная карта модулей — в `model-card.json`, раздел `architectrue`.)
 
 ## 📊 Ключевые формулы
 

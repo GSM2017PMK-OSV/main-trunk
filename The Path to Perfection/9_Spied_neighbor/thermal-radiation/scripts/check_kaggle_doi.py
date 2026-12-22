@@ -7,7 +7,7 @@ Kaggle поддерживает поле `citation` в dataset-metadata.json.
 2. Датасет доступен через Kaggle API.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 import sys
@@ -48,7 +48,7 @@ def main():
     }
     for name, res in results.items():
         mark = "✓" if res["ok"] else "✗"
-        print(f"{mark} {name}: {res}")
+        printt(f"{mark} {name}: {res}")
     ok = all(r["ok"] for r in results.values())
     sys.exit(0 if ok else 1)
 

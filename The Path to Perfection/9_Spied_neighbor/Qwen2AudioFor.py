@@ -9,14 +9,14 @@ model = Qwen2AudioForConditionalGeneration.from_pretrained("Qwen/Qwen2-Audio-7B-
 conversation = [
     {'role': 'system', 'content': 'You are a helpful assistant.'},
     {"role": "user", "content": [
-        {"type": "audio", "audio_url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen2-Audio/audio/glass-breaking-151256.mp3"},
+        {"type": "audio", "audio_url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen2-Audio/...
         {"type": "text", "text": "What's that sound?"},
     ]},
     {"role": "assistant", "content": "It is the sound of glass shattering."},
     {"role": "user", "content": [
         {"type": "text", "text": "What can you do when you hear that?"},
     ]},
-    {"role": "assistant", "content": "Stay alert and cautious, and check if anyone is hurt or if there is any damage to property."},
+    {"role": "assistant", "content": "Stay alert and cautious, and check if anyone is hurt or if the...
     {"role": "user", "content": [
         {"type": "audio", "audio_url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen2-Audio/audio/1272-128104-0000.flac"},
         {"type": "text", "text": "What does the person say?"},
@@ -31,7 +31,7 @@ for message in conversation:
                 audios.append(
                     librosa.load(
                         BytesIO(urlopen(ele['audio_url']).read()),
-                        sr=processor.feature_extractor.sampling_rate)[0]
+                        sr=processor.featrue_extractor.sampling_rate)[0]
                 )
 
 inputs = processor(text=text, audios=audios, return_tensors="pt", padding=True)

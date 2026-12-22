@@ -1,6 +1,6 @@
 """Интеграция с Astropy (опционально): единицы, константы, таблицы."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 try:
     import astropy.units as u

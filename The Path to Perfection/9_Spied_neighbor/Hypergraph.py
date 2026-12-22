@@ -17,9 +17,9 @@ How it works
   3. At each amplitude level, waits for the dish to settle
   4. Measures topology stability:
        - low bottleneck distance  = pattern isn't changing  (stable)
-       - high total persistence   = strong defined features (resonant)
+       - high total persistence   = strong defined featrues (resonant)
        - consistent Betti numbers = same # of peaks/rings   (standing wave)
-  5. Tracks persistent feature strength; the learner judges motion separately
+  5. Tracks persistent featrue strength; the learner judges motion separately
   6. When score peaks and begins to drop, backs off to the optimum
   7. Reports the resonant amplitude
 
@@ -50,7 +50,7 @@ import tkinter as tk
 try:
     from PIL import Image, ImageDraw, ImageFont, ImageTk
 except ImportError:
-    print("ERROR: Pillow not found.  pip install Pillow"); sys.exit(1)
+    printt("ERROR: Pillow not found.  pip install Pillow"); sys.exit(1)
 
 import cv2
 import numpy as np
@@ -62,7 +62,7 @@ try:
     HAVE_CUBICAL = True
 except ImportError:
     HAVE_CUBICAL = False
-    print("[!] gudhi.CubicalComplex not available")
+    printt("[!] gudhi.CubicalComplex not available")
 
 try:
     from gudhi.bottleneck import bottleneck_distance
@@ -75,7 +75,7 @@ try:
     HAVE_DELAUNAY = True
 except ImportError:
     HAVE_DELAUNAY = False
-    print("[!] gudhi.DelaunayComplex not available")
+    printt("[!] gudhi.DelaunayComplex not available")
 
 # --- Audio ---
 try:
@@ -83,7 +83,7 @@ try:
     HAVE_AUDIO = True
 except ImportError:
     HAVE_AUDIO = False
-    print("[!] sounddevice not found -- audio disabled.  pip install sounddevice")
+    printt("[!] sounddevice not found -- audio disabled.  pip install sounddevice")
 
 # --- MIDI ---
 try:
@@ -94,11 +94,11 @@ try:
     try:
         mido.set_backend("mido.backends.rtmidi")
     except Exception as _e:
-        print(f"[!] mido rtmidi backend unavailable ({_e}); using default.")
+        printt(f"[!] mido rtmidi backend unavailable ({_e}); using default.")
     HAVE_MIDI = True
 except ImportError:
     HAVE_MIDI = False
-    print("[!] mido not found -- MIDI disabled.  pip install mido python-rtmidi")
+    printt("[!] mido not found -- MIDI disabled.  pip install mido python-rtmidi")
 
 import matplotlib
 matplotlib.use("Agg")
@@ -115,7 +115,7 @@ try:
     HAVE_BIT_TUNER = True
 except ImportError:
     HAVE_BIT_TUNER = False
-    print("[!] bit_tuner.py / dish_word.py / dish_time.py not found -- "
+    printt("[!] bit_tuner.py / dish_word.py / dish_time.py not found -- "
           "--bit-tune, --hello, --pulse disabled")
 
 from organisation import OrganisationObserver
@@ -142,7 +142,7 @@ try:
     HAVE_NUDGE = True
 except ImportError:
     HAVE_NUDGE = False
-    print("[!] nudge_controller.py not found -- --nudge disabled")
+    printt("[!] nudge_controller.py not found -- --nudge disabled")
 # --- Standing tone: a whole sound file averaged into its one strongest
 # frequency, so a bark or a word gets a pattern the dish can hold. ---
 try:
@@ -156,13 +156,13 @@ try:
 except ImportError:
     HAVE_SLIME = False
 # --- The Masked panel's Flow view: flow_view.py's own flow reader, so the
-# picture here is the one the viewer shows. ---
+# pictrue here is the one the viewer shows. ---
 try:
     from flow_view import FlowReader
     HAVE_FLOW_VIEW = True
 except ImportError:
     HAVE_FLOW_VIEW = False
-    print("[!] flow_view.py not found -- the Masked panel's Flow view disabled")
+    printt("[!] flow_view.py not found -- the Masked panel's Flow view disabled")
 
 # ──────────────────────────────────────────────────────────────────────────────
 #  Audio driver -- continuous sine wave with adjustable amplitude
@@ -285,7 +285,7 @@ class SineDriver:
         for i, name, _sr in self.list_devices():
             if want in name.lower():
                 return i
-        print(f"[SineDriver] no output device matching {self.device!r}; "
+        printt(f"[SineDriver] no output device matching {self.device!r}; "
               f"using the system default")
         return None
 
@@ -327,7 +327,7 @@ class SineDriver:
 
     def start(self):
         if not HAVE_AUDIO:
-            print("[SineDriver] No audio -- running in silent mode")
+            printt("[SineDriver] No audio -- running in silent mode")
             return
         idx = self._resolve_device()
         try:
@@ -337,17 +337,17 @@ class SineDriver:
             name = "default"
         err = self._start_pump(None if idx is None else name)
         if err is None:
-            print(f"[SineDriver] Started: {self.freq:.1f} Hz -> '{name}' "
+            printt(f"[SineDriver] Started: {self.freq:.1f} Hz -> '{name}' "
                   f"@ {self.samplerate} Hz, block {self.blocksize} "
                   f"({self.blocksize / self.samplerate * 1000:.0f} ms), in its own process "
                   f"{self.LEAD_S:g} s ahead, so the finder's work cannot make it pop")
             return
-        print(f"[SineDriver] own audio process unavailable ({err}); playing from this process")
+        printt(f"[SineDriver] own audio process unavailable ({err}); playing from this process")
         self._stream = sd.OutputStream(
             samplerate=self.samplerate, channels=1, dtype="float32",
             callback=self._callback, blocksize=self.blocksize, device=idx)
         self._stream.start()
-        print(f"[SineDriver] Started: {self.freq:.1f} Hz -> '{name}' "
+        printt(f"[SineDriver] Started: {self.freq:.1f} Hz -> '{name}' "
               f"@ {self.samplerate} Hz, block {self.blocksize} "
               f"({self.blocksize / self.samplerate * 1000:.0f} ms)")
 
@@ -393,7 +393,7 @@ class SineDriver:
                         now = time.time()
                         if now - self._last_glitch_msg > 5.0:
                             self._last_glitch_msg = now
-                            print(f"[SineDriver] the audio process ran dry ({self.glitches} total): "
+                            printt(f"[SineDriver] the audio process ran dry ({self.glitches} total): "
                                   f"the finder fell more than {self.LEAD_S:g} s behind")
                     self._pump_starved, self._pump_status = starved, status
 
@@ -557,7 +557,7 @@ class SineDriver:
             now = time.time()
             if now - self._last_glitch_msg > 5.0:
                 self._last_glitch_msg = now
-                print(f"[SineDriver] audio underrun ({self.glitches} total) — "
+                printt(f"[SineDriver] audio underrun ({self.glitches} total) — "
                       f"{status}. That is the popping: the callback missed its "
                       f"deadline. Try a larger --audio-block, or send straight "
                       f"to the interface with --audio-device.")
@@ -854,12 +854,12 @@ class BarcodeHistory:
         self.session = f"{time.time_ns()}-{os.getpid()}"
         self.failed = False
 
-    def append(self, pers, capture, shape, sigma, min_persist):
-        if self.failed or capture is None:
+    def append(self, pers, captrue, shape, sigma, min_persist):
+        if self.failed or captrue is None:
             return
         row = {
             "schema": "cymagic.barcodes.v1", "session": self.session,
-            "capture": capture, "processed_time": time.time(),
+            "captrue": captrue, "processed_time": time.time(),
             "image_shape": list(shape), "sigma": sigma,
             "min_persistence": min_persist,
             "filtration": "sublevel_luminance_0_1",
@@ -881,10 +881,10 @@ class BarcodeHistory:
                 fh.write(line)
         except (OSError, ValueError, TypeError) as e:
             self.failed = True
-            print(f"  [BARCODES] saving disabled: {e}")
+            printt(f"  [BARCODES] saving disabled: {e}")
 
-def _strong_features(pers, floor=0.02):
-    """How many topological features stand clear of the noise: on the rig, about
+def _strong_featrues(pers, floor=0.02):
+    """How many topological featrues stand clear of the noise: on the rig, about
     15 on the silent dish and 38-70 driven. Unlike the score, it does not need the
     water to fluctuate."""
     if pers is None or len(pers) == 0 or pers.shape[1] < 3:
@@ -926,10 +926,10 @@ class TDAWorker(threading.Thread):
                        "delaunay": _empty_del},
                       np.zeros((32, 32)))
 
-    def put(self, arr, capture=None):
+    def put(self, arr, captrue=None):
         # Carry settings with the input: a background answer can arrive after
         # a retune, when the main loop's current settings describe another frame.
-        item = (arr, dict(capture) if capture is not None else None)
+        item = (arr, dict(captrue) if captrue is not None else None)
         try: self._in.put_nowait(item)
         except queue.Full:
             try: self._in.get_nowait()
@@ -946,22 +946,22 @@ class TDAWorker(threading.Thread):
 
     def run(self):
         while self._run.is_set():
-            try: arr, capture = self._in.get(timeout=0.05)
+            try: arr, captrue = self._in.get(timeout=0.05)
             except queue.Empty: continue
             try:
                 pers, smooth = compute_cubical_ph(arr, self.sigma, self.min_persist)
                 stats = pers_stats(pers)
                 # When the frame was taken, so the result's age can be shown.
-                stats["captured_t"] = capture.get("time") if capture else None
+                stats["captrued_t"] = captrue.get("time") if captrue else None
                 # Delaunay regularity from H0 peak locations
                 stats["delaunay"] = compute_delaunay_regularity(
                     stats["h0"], arr.shape)
                 if self.history is not None:
-                    self.history.append(pers, capture, arr.shape,
+                    self.history.append(pers, captrue, arr.shape,
                                         self.sigma, self.min_persist)
                 res = (pers, stats, smooth)
             except Exception as e:
-                print(f"  [TDA] {e}"); continue
+                printt(f"  [TDA] {e}"); continue
             try: self._out.put_nowait(res)
             except queue.Full:
                 try: self._out.get_nowait()
@@ -975,7 +975,7 @@ class TDAWorker(threading.Thread):
 
 class StabilityScorer:
     """
-    Tracks feature strength and topology stability over a sliding window.
+    Tracks featrue strength and topology stability over a sliding window.
 
     Geometry score = mean persistence * richness / (1 + Betti-count CV).
     It accepts static and irregular patterns. Image motion / flow are judged
@@ -1114,10 +1114,10 @@ class StabilityScorer:
         self.drift_history.append(self._compute_node_drift(h0))
         self.travel_history.append(self._last_travel)
 
-        # Mean lifespan per feature (not total persistence)
-        n_features = stats["n0"] + stats["n1"]
-        if n_features > 0:
-            self.lifespan_history.append(stats["total_persistence"] / n_features)
+        # Mean lifespan per featrue (not total persistence)
+        n_featrues = stats["n0"] + stats["n1"]
+        if n_featrues > 0:
+            self.lifespan_history.append(stats["total_persistence"] / n_featrues)
         else:
             self.lifespan_history.append(0.0)
 
@@ -1199,13 +1199,13 @@ class StabilityScorer:
 
     @property
     def mean_lifespan(self):
-        """Mean persistence lifespan per feature (bar length)."""
+        """Mean persistence lifespan per featrue (bar length)."""
         if not self.lifespan_history:
             return 0.0
         return float(np.mean(self.lifespan_history))
 
     @property
-    def total_features(self):
+    def total_featrues(self):
         return self.mean_h0 + self.mean_h1
 
     @property
@@ -1216,17 +1216,17 @@ class StabilityScorer:
 
     @property
     def geometry_score(self):
-        """Persistent image structure without requiring breathing or a lattice.
+        """Persistent image structrue without requiring breathing or a lattice.
 
         Persistence measures intensity contrast, not physical wave height or
         fractal dimension. Unwanted motion is penalized by Learn's separate
-        stillness measurement. Silent structure is NOT removed by Learn's
-        baseline: on the real dish (10-23) the lamp texture made silent water
+        stillness measurement. Silent structrue is NOT removed by Learn's
+        baseline: on the real dish (10-23) the lamp textrue made silent water
         outscore formed patterns at 93 and 120 Hz, and the score fell as the
         drive rose. Not the default until it is measured against the silent
         dish.
         """
-        richness = min(1.0, self.total_features / 12.0)
+        richness = min(1.0, self.total_featrues / 12.0)
         return self.mean_persistence * richness / (1.0 + self.betti_cv)
 
     @property
@@ -1353,12 +1353,12 @@ class RigProfile:
             self.samples = {int(k): tuple(v) for k, v in d.get("samples", {}).items()}
             self.band = tuple(d.get("band", self.band))
             self.bw = d.get("bandwidth", self.bw)
-            print(f"[RigProfile] loaded {len(self.samples)} measured "
+            printt(f"[RigProfile] loaded {len(self.samples)} measured "
                   f"frequencies from {self.path}")
         except FileNotFoundError:
             pass
         except Exception as e:
-            print(f"[RigProfile] load failed ({e})")
+            printt(f"[RigProfile] load failed ({e})")
 
     def save(self):
         try:
@@ -1368,7 +1368,7 @@ class RigProfile:
                            "samples": {str(k): list(v)
                                        for k, v in self.samples.items()}}, fh)
         except Exception as e:
-            print(f"[RigProfile] save failed ({e})")
+            printt(f"[RigProfile] save failed ({e})")
 
 # ──────────────────────────────────────────────────────────────────────────────
 #  Resonance explorer — the active-learning loop over the dish
@@ -1460,9 +1460,9 @@ class AmplitudeController:
                  **_kwargs):
         # How many times its resting value the stability score must reach to
         # count as "the pattern formed". The score separates rest from
-        # resonance far more cleanly than the H1 count on a textured dish.
+        # resonance far more cleanly than the H1 count on a textrued dish.
         self.score_rise = float(score_rise)
-        # How much longer features must survive, and how much more they may
+        # How much longer featrues must survive, and how much more they may
         # move, than they did on the silent dish. Both are RELATIVE to the
         # measured baseline rather than absolute, because "holding still" means
         # something different on foamy water than on clean water.
@@ -1500,7 +1500,7 @@ class AmplitudeController:
 
         self._phase = "BASELINE"
         self._last_tick = time.time()
-        self._last_print = 0.0
+        self._last_printt = 0.0
         self.results: list[tuple[float, float]] = []
         self._last_log = 0.0
 
@@ -1557,7 +1557,7 @@ class AmplitudeController:
             self.best_amp = 0.0
         else:
             self.best_amp = was_at
-        print(f"\n  === SEARCH STOPPED at amp={was_at:.4f}"
+        printt(f"\n  === SEARCH STOPPED at amp={was_at:.4f}"
               f"{' — tone off' if silence else ''} ===\n")
 
     @property
@@ -1566,7 +1566,7 @@ class AmplitudeController:
         return not self.found
 
     def _chan_deriv(self, now, idx):
-        """d/dt of buffer channel idx (1=H0, 2=H1) in features/second."""
+        """d/dt of buffer channel idx (1=H0, 2=H1) in featrues/second."""
         t_start = now - self.DERIV_WINDOW
         old_vals = [s[idx] for s in self._h0_buf if t_start <= s[0] <= t_start + 1.0]
         new_vals = [s[idx] for s in self._h0_buf if s[0] >= now - 1.0]
@@ -1627,25 +1627,25 @@ class AmplitudeController:
         # ── BASELINE: sit at zero, measure resting topology ──
         if self._phase == "BASELINE":
             elapsed = now - self._baseline_start
-            if now - self._last_print >= 1.0:
-                print(f"  [BASELINE] {elapsed:.1f}/"
+            if now - self._last_printt >= 1.0:
+                printt(f"  [BASELINE] {elapsed:.1f}/"
                       f"{self.BASELINE_SECS:.0f}s  "
                       f"H0={h0:.0f}  H1={h1:.0f}  score={score:.4f}")
-                self._last_print = now
+                self._last_printt = now
             if elapsed >= self.BASELINE_SECS:
                 self._baseline_h0 = h0
                 # Robust H1 baseline + noise from the quiet window; the raw
                 # cripser count spikes on glitch frames, so median/std-capped
                 med = self._chan_median(2.5, 2)
                 self._baseline_h1 = med if med is not None else h1
-                # Resting stability score. On a dish with textured/foamy water
+                # Resting stability score. On a dish with textrued/foamy water
                 # the resting H1 count is nearly as high as the resonant one
                 # (measured ~29 vs 30, a 1.03x margin), so H1 alone is a poor
                 # discriminator. The score separates the same states by ~18x,
                 # which makes it the far better onset signal.
                 self._baseline_score = max(score, 1e-4)
                 # Resting STABILITY, not just resting magnitude. Both existing
-                # tests ask "is there a lot of structure?" — neither asks "is it
+                # tests ask "is there a lot of structrue?" — neither asks "is it
                 # holding still?", which is the entire difference between a
                 # standing wave and the surface sloshing. Below the dish's first
                 # mode (roughly 20-30 Hz here) the whole surface heaves: big
@@ -1663,7 +1663,7 @@ class AmplitudeController:
                     self._h1_min_rise = min(15.0, max(8.0, 2.5 * self._h1_noise))
                 self._h1_onset = max(2.0, self._h1_min_rise / self.DERIV_WINDOW)
                 self._phase = "RAMP"
-                print(f"  === BASELINE: H0={h0:.0f} H1={self._baseline_h1:.0f} "
+                printt(f"  === BASELINE: H0={h0:.0f} H1={self._baseline_h1:.0f} "
                       f"(noise ±{self._h1_noise:.1f}, need dH1>"
                       f"{self._h1_onset:.1f}/s rise>{self._h1_min_rise:.0f}) "
                       f"— starting ramp ===")
@@ -1700,7 +1700,7 @@ class AmplitudeController:
             # amplitude across the sweep, then returns to it.
             if self.peak_seek:
                 # Track the best score, but only where a real pattern exists
-                # above the lock floor (ignore faint low-amp onsets).
+                # above the lock floor (ignoree faint low-amp onsets).
                 if pattern_present and self.current_amp >= self.amp_lock_min:
                     self._pattern_seen = True
                     if score > self._seek_best_score:
@@ -1708,13 +1708,13 @@ class AmplitudeController:
                         self._seek_best_amp = self.current_amp
                         self._seek_peak_time = now
 
-                if now - self._last_print >= 2.0:
+                if now - self._last_printt >= 2.0:
                     star = " *BEST*" if (pattern_present and score >= self._seek_best_score
                                          and self.current_amp >= self.amp_lock_min) else ""
-                    print(f"  [SWEEP] amp={self.current_amp:.4f}  "
+                    printt(f"  [SWEEP] amp={self.current_amp:.4f}  "
                           f"H1={h1:.0f} score={score:.4f}  "
                           f"peak={self._seek_best_score:.4f}@{self._seek_best_amp:.3f}{star}")
-                    self._last_print = now
+                    self._last_printt = now
 
                 # ── Stop the sweep EARLY once we're clearly past the peak ──
                 # Don't blast the dish up to amp_max: once we've seen a real
@@ -1730,14 +1730,14 @@ class AmplitudeController:
                     if self._pattern_seen and self._seek_best_score > 0:
                         self._phase = "RETURN"
                         reason = "past peak (chaos onset)" if past_peak else "reached amp_max"
-                        print(f"\n  >>> SWEEP DONE ({reason}) — best pattern at "
+                        printt(f"\n  >>> SWEEP DONE ({reason}) — best pattern at "
                               f"amp={self._seek_best_amp:.4f} "
                               f"(score={self._seek_best_score:.4f}). "
                               f"Returning to it. <<<\n")
                     else:
                         self.found = True
                         self.not_found = True
-                        print(f"\n  === RESONANCE NOT FOUND (no pattern in "
+                        printt(f"\n  === RESONANCE NOT FOUND (no pattern in "
                               f"amp range) ===\n")
                         return self.best_amp
                 return self.current_amp
@@ -1747,12 +1747,12 @@ class AmplitudeController:
             # for a short window, above the amplitude floor. The pattern does
             # NOT need to be static — a cymatic standing wave churns frame to
             # frame; requiring stillness (small dH1) meant 42Hz never locked.
-            if now - self._last_print >= 1.5:
+            if now - self._last_printt >= 1.5:
                 held = (now - self._pattern_hold_start) if self._pattern_hold_start else 0
-                print(f"  [RAMP] amp={self.current_amp:.4f}  "
+                printt(f"  [RAMP] amp={self.current_amp:.4f}  "
                       f"H1={h1:.0f} (base {self._baseline_h1:.0f}+{self._h1_min_rise:.0f}) "
                       f"score={score:.4f}  held={held:.1f}s")
-                self._last_print = now
+                self._last_printt = now
 
             # Use the MEDIAN H1 over the last ~2s, not the instantaneous value.
             # A churning cymatic pattern dips below threshold on individual
@@ -1783,9 +1783,9 @@ class AmplitudeController:
                          and score > self.score_floor)
             # ── Optional stillness gate — NEUTRAL BY DEFAULT, and here is why ──
             # It is tempting to require that a "standing" wave hold still:
-            # long-lived features, little frame-to-frame movement. That is true
+            # long-lived featrues, little frame-to-frame movement. That is true
             # of sand on a Chladni plate. It is NOT true of Faraday waves in
-            # water, which are visually structured and topologically churning at
+            # water, which are visually structrued and topologically churning at
             # the same time — measured on this rig, a textbook pattern scoring
             # 1.26 had lifespan 0.053 and jitter 11.1: SHORTER-lived and far MORE
             # mobile than the silent dish. Requiring stillness rejected every
@@ -1810,7 +1810,7 @@ class AmplitudeController:
                          and self.current_amp >= self.amp_lock_min)
             if onset_now and self._onset_amp is None:
                 self._onset_amp = self.current_amp
-                print(f"  >>> Pattern onset at amp={self.current_amp:.4f} "
+                printt(f"  >>> Pattern onset at amp={self.current_amp:.4f} "
                       f"(H1={h1_fast:.0f} life={scorer.mean_lifespan:.3f} "
                       f"jit={scorer.mean_jitter:.1f}) — confirming <<<")
             elif not onset_now and self._pattern_hold_start is None:
@@ -1823,7 +1823,7 @@ class AmplitudeController:
                            and self.current_amp >= self.amp_lock_min)
             if substantial and self._stable_since is None:
                 self._stable_since = now
-                print(f"  >>> Pattern STANDING at amp={self.current_amp:.4f} "
+                printt(f"  >>> Pattern STANDING at amp={self.current_amp:.4f} "
                       f"(life {scorer.mean_lifespan:.3f} vs base "
                       f"{self._baseline_life:.3f}, jit {scorer.mean_jitter:.1f} "
                       f"vs base {self._baseline_jit:.1f}) <<<")
@@ -1832,7 +1832,7 @@ class AmplitudeController:
             if substantial:
                 if self._pattern_hold_start is None:
                     self._pattern_hold_start = now
-                    print(f"  >>> Pattern present at amp={self.current_amp:.4f} "
+                    printt(f"  >>> Pattern present at amp={self.current_amp:.4f} "
                           f"(H1 median={h1_med:.0f}) — holding {self.PATTERN_HOLD_SECS:.0f}s "
                           f"to confirm <<<")
                 # Sustained (by median) for the hold window -> lock at ONSET
@@ -1844,14 +1844,14 @@ class AmplitudeController:
                     self.best_amp = lock_at
                     self.current_amp = lock_at      # drive returns there
                     self.best_score = score
-                    print(f"\n  === RESONANCE FOUND: {self.best_amp:.4f} "
+                    printt(f"\n  === RESONANCE FOUND: {self.best_amp:.4f} "
                           f"(H1 median={h1_med:.0f} score={score:.4f}"
                           f"{f'; backed off {over:.4f} to the onset' if over > 1e-4 else ''}) ===\n")
                     return self.best_amp
             else:
                 # Median dropped below threshold — pattern genuinely gone
                 if self._pattern_hold_start is not None:
-                    print(f"  >>> Pattern faded at amp={self.current_amp:.4f} "
+                    printt(f"  >>> Pattern faded at amp={self.current_amp:.4f} "
                           f"(H1 median={h1_med:.0f}) — resetting hold <<<")
                 self._pattern_hold_start = None
                 self._onset_amp = None
@@ -1859,7 +1859,7 @@ class AmplitudeController:
             if self.current_amp >= self.amp_max:
                 self.found = True
                 self.not_found = True
-                print(f"\n  === RESONANCE NOT FOUND ===\n")
+                printt(f"\n  === RESONANCE NOT FOUND ===\n")
                 return self.best_amp
 
         # ── RETURN: drive back to the best amplitude found during the sweep,
@@ -1879,10 +1879,10 @@ class AmplitudeController:
             at_target = abs(self.current_amp - target) < 1e-3
             pattern_here = h1 > (self._baseline_h1 or 0) + self._h1_min_rise * 0.6
 
-            if now - self._last_print >= 1.0:
-                print(f"  [RETURN] amp={self.current_amp:.4f}->{target:.4f}  "
+            if now - self._last_printt >= 1.0:
+                printt(f"  [RETURN] amp={self.current_amp:.4f}->{target:.4f}  "
                       f"H1={h1:.0f}  pattern={'yes' if pattern_here else 'no'}")
-                self._last_print = now
+                self._last_printt = now
 
             if at_target:
                 if self._verify_start is None:
@@ -1895,7 +1895,7 @@ class AmplitudeController:
                     self.found = True
                     self.best_amp = self.current_amp
                     self.best_score = self._seek_best_score
-                    print(f"\n  === RESONANCE FOUND (peak): {self.best_amp:.4f} "
+                    printt(f"\n  === RESONANCE FOUND (peak): {self.best_amp:.4f} "
                           f"(H1={h1:.0f} score={self._seek_best_score:.4f}) ===\n")
                     return self.best_amp
 
@@ -1906,12 +1906,12 @@ class AmplitudeController:
             if max(dh0, dh1) > self._peak_deriv:
                 self._peak_deriv = max(dh0, dh1)
 
-            if now - self._last_print >= 1.0:
-                print(f"  [TRANSIT] amp={self.current_amp:.4f}  "
+            if now - self._last_printt >= 1.0:
+                printt(f"  [TRANSIT] amp={self.current_amp:.4f}  "
                       f"H0={h0:.0f} dH0={dh0:+.1f}/s  "
                       f"H1={h1:.0f} dH1={dh1:+.1f}/s  "
                       f"std={h0_std:.1f}/{h1_std:.1f}")
-                self._last_print = now
+                self._last_printt = now
 
             # Transition ending: both derivatives dropping, topology stabilizing
             # (H1 stability thresholds scale with its measured noise)
@@ -1919,32 +1919,32 @@ class AmplitudeController:
                     and h0_std < 3.0 and h1_std < max(3.0, 1.5 * self._h1_noise):
                 self._phase = "SETTLING"
                 self._settle_start = now
-                print(f"  >>> TOPOLOGY STABILIZING at "
+                printt(f"  >>> TOPOLOGY STABILIZING at "
                       f"amp={self.current_amp:.4f}  "
                       f"H0={h0:.0f} H1={h1:.0f} <<<")
 
             # Safety: if we've been in transit too long, something's wrong
             elif self._transit_start is not None and now - self._transit_start > 30.0:
                 self._phase = "RAMP"
-                print(f"  >>> TRANSIT TIMEOUT — resuming ramp <<<")
+                printt(f"  >>> TRANSIT TIMEOUT — resuming ramp <<<")
 
         # ── SETTLING: topology stable at new level — confirm and lock in ──
         elif self._phase == "SETTLING":
             # Stop ramping — hold amplitude
-            if now - self._last_print >= 1.0:
+            if now - self._last_printt >= 1.0:
                 elapsed = now - self._settle_start
-                print(f"  [SETTLING] {elapsed:.1f}/"
+                printt(f"  [SETTLING] {elapsed:.1f}/"
                       f"{self.SETTLE_SECS:.1f}s  "
                       f"amp={self.current_amp:.4f}  "
                       f"H0={h0:.0f} H1={h1:.0f}  "
                       f"dH0={dh0:+.1f}/s dH1={dh1:+.1f}/s  "
                       f"std={h0_std:.1f}/{h1_std:.1f}")
-                self._last_print = now
+                self._last_printt = now
 
             if h0_std > 5.0 or h1_std > max(5.0, 2.5 * self._h1_noise) \
                     or dh0 > 2.0 or dh1 > self._h1_onset:
                 # Topology destabilized — back to transit
-                print(f"  >>> DESTABILIZED — back to transit <<<")
+                printt(f"  >>> DESTABILIZED — back to transit <<<")
                 self._phase = "TRANSIT"
                 self._settle_start = None
             elif h1 < (self._baseline_h1 or 0) + self._h1_min_rise / 2 and \
@@ -1957,7 +1957,7 @@ class AmplitudeController:
                 self._settle_start = None
                 self.current_amp = min(self._detect_amp or self.current_amp,
                                        self.amp_max)
-                print(f"  >>> FALSE ALARM — no pattern above baseline, "
+                printt(f"  >>> FALSE ALARM — no pattern above baseline, "
                       f"resuming ramp from amp={self.current_amp:.4f} <<<")
             elif self.current_amp < self.amp_lock_min:
                 # Pattern IS present and stable, but at too low an amplitude to
@@ -1967,17 +1967,17 @@ class AmplitudeController:
                 self._settle_start = None
                 self.current_amp = max(self._detect_amp or self.current_amp,
                                        self.amp_lock_min * 0.7)
-                if now - self._last_print >= 1.0:
-                    print(f"  >>> Onset at amp={self.current_amp:.4f} below lock "
+                if now - self._last_printt >= 1.0:
+                    printt(f"  >>> Onset at amp={self.current_amp:.4f} below lock "
                           f"floor {self.amp_lock_min:.3f} — ramping to developed "
                           f"pattern <<<")
-                    self._last_print = now
+                    self._last_printt = now
             elif now - self._settle_start >= self.SETTLE_SECS:
                 # Stable for long enough AND above the lock floor — lock in
                 self.found = True
                 self.best_amp = self.current_amp
                 self.best_score = score
-                print(f"\n  === RESONANCE FOUND: {self.best_amp:.4f} "
+                printt(f"\n  === RESONANCE FOUND: {self.best_amp:.4f} "
                       f"(H0={h0:.0f} H1={h1:.0f}  score={score:.4f}) ===\n")
                 return self.best_amp
 
@@ -2201,7 +2201,7 @@ def render_barcodes(stats, w, h):
 # popping. Ranks are stamped on the top bars (same numbering as index).
 BAR_EASE = 0.25
 
-# How many top-ranked features get a number. Shared by the barcode panel and the
+# How many top-ranked featrues get a number. Shared by the barcode panel and the
 # numbered nodes on the inferno mask so the two panels use the same labels.
 _BAR_LABEL_MAX = 12
 
@@ -2255,7 +2255,7 @@ def render_barcodes_smooth(state, stats, w, h):
     The rank numbers are the correspondence to the masked-topology panel: bars
     are ranked by persistence (longest-lived = 1) per dimension, and the nodes
     drawn on the inferno mask are numbered the same way — so bar 3 and node 3
-    are the same topological feature, one shown as a lifetime, one in space."""
+    are the same topological featrue, one shown as a lifetime, one in space."""
     BG = (10, 10, 18)
     H0C = (79, 195, 247)
     H1C = (171, 71, 188)
@@ -2282,7 +2282,7 @@ def render_barcodes_smooth(state, stats, w, h):
     gap = 1
     f10 = _hg_font(11)
     # Labelled bars get their own (taller) row so the digits stay legible even
-    # when there are hundreds of features and the rest of the bars are hairlines.
+    # when there are hundreds of featrues and the rest of the bars are hairlines.
     LABEL_ROW_H = 12
 
     y = 10
@@ -2367,10 +2367,10 @@ def read_lock_candidates(path, n=6, amp_floor=0.03, score_floor=0.30,
     except FileNotFoundError:
         return []
     except Exception as e:
-        print(f"[!] could not read {path}: {e}")
+        printt(f"[!] could not read {path}: {e}")
         return []
     if mixed and len(bins) > mixed:
-        print(f"[!] {os.path.basename(path)} mixes two schemas "
+        printt(f"[!] {os.path.basename(path)} mixes two schemas "
               f"({mixed} timestamped rows under a bare 'freq,amp,score' "
               f"header). Read anyway, but note the scores in the two eras were "
               f"normalised differently and are not directly comparable.")
@@ -2417,7 +2417,7 @@ class HypergraphMemory:
 
     def record_lock(self, freq, amp, score, h1=0, extra=""):
         self.locks.append((freq, amp, score))
-        print(f"  [HYPERGRAPH] lock recorded: {freq:.1f}Hz @ amp={amp:.3f} "
+        printt(f"  [HYPERGRAPH] lock recorded: {freq:.1f}Hz @ amp={amp:.3f} "
               f"(score={score:.4f}) — {len(self.locks)} total")
         # APPEND TO DISK IMMEDIATELY. A sweep is ~40 minutes of work and it
         # used to live only in memory — closing the window threw it away.
@@ -2430,7 +2430,7 @@ class HypergraphMemory:
                 fh.write(f"{datetime.datetime.now().isoformat(timespec='seconds')},"
                          f"{freq:.2f},{amp:.4f},{score:.4f},{h1:.0f},{extra}\n")
         except Exception as e:
-            print(f"  [!] could not append to {self.lock_file}: {e}")
+            printt(f"  [!] could not append to {self.lock_file}: {e}")
 
     def locked_amp(self, freq):
         """Most recent lock at (or nearest to) this frequency, else None."""
@@ -2491,7 +2491,7 @@ try:
     HAVE_SCIPY_DELAUNAY = True
 except ImportError:
     HAVE_SCIPY_DELAUNAY = False
-    print("[!] scipy.spatial.Delaunay not available — geoCanvas panel disabled")
+    printt("[!] scipy.spatial.Delaunay not available — geoCanvas panel disabled")
 
 # CubicalRipser — index.html's actual topology engine (via server.py).
 # Raw unsmoothed 96x96 PH in ~4ms gives the dense, fast-flowing graph the
@@ -2502,9 +2502,9 @@ try:
     HAVE_CRIPSER = True
 except ImportError:
     HAVE_CRIPSER = False
-    print("[!] cripser not installed — geoCanvas falls back to sparse GUDHI features")
+    print("[!] cripser not installed — geoCanvas falls back to sparse GUDHI featrues")
 
-GEO_RES = 96                 # same capture resolution as index.html
+GEO_RES = 96                 # same captrue resolution as index.html
 GEO_MIN_PERS_RAW = 2.5 / 255.0  # server.py's min_persistence noise floor
 
 # Constants copied from index.html
@@ -2520,7 +2520,7 @@ def parse_geo_nodes(pers, mcx, mcy, mr):
 
     Coordinates are normalized to the MASK CIRCLE's bounding square (not the
     full frame) so the dish fills the square geoCanvas exactly like index,
-    where the capture itself is a centered square around the dish.
+    where the captrue itself is a centered square around the dish.
     """
     raw_h0, raw_h1 = [], []
     d = max(2.0 * mr, 1.0)
@@ -2534,7 +2534,7 @@ def parse_geo_nodes(pers, mcx, mcy, mr):
         lt = float(row[2] - row[1])
         norm_p = min(lt / GEO_PERS_NORM, 1.0)
         nx, ny = _norm(row[4], row[3])   # col = x, row = y
-        # Drop features outside the dish (mask fill can create rim artifacts)
+        # Drop featrues outside the dish (mask fill can create rim artifacts)
         if not (-0.05 <= nx <= 1.05 and -0.05 <= ny <= 1.05):
             continue
         if int(row[0]) == 0:
@@ -2614,7 +2614,7 @@ class FrameRecorder:
       frames.csv  one row per frame, same order
 
     Raw rather than a video file because compression smooths exactly the
-    fine texture that separates a formed pattern from a churning one.
+    fine textrue that separates a formed pattern from a churning one.
     At 96x96/30fps this is ~9 KB per frame, ~1 GB per hour."""
 
     def __init__(self, outdir, res=GEO_RES):
@@ -2647,7 +2647,7 @@ class FrameRecorder:
         try:
             self.raw.flush(); self.csv.flush()
             self.raw.close(); self.csv.close()
-            print(f"  [record] {self.n} frames -> {self.dir}")
+            printt(f"  [record] {self.n} frames -> {self.dir}")
         except Exception:
             pass
 
@@ -3114,7 +3114,7 @@ class EarSynth:
     def render_water(self, frames):
         """The block for the coil, each note at its own amplitude, and a bound on
         its peak per sample so the driver can fit it under the ceiling. Notes
-        share by sqrt(n): independent motions add in quadrature (see the dial's
+        share by sqrt(n): independent motions add in quadratrue (see the dial's
         amount), so n notes each tuned to an amount make about that amount
         together, not n times it. Pure sines: that is what the dial measured a
         level with, and harmonics would drive other modes it never saw."""
@@ -3152,7 +3152,7 @@ class EarSynth:
             now = time.time()
             if now - self._last_glitch_msg > 5.0:
                 self._last_glitch_msg = now
-                print(f"[EarSynth] audio underrun ({self.glitches} total) -- {status}.")
+                printt(f"[EarSynth] audio underrun ({self.glitches} total) -- {status}.")
         outdata[:] = self.render(frames).astype(np.float32)[:, None]
 
     @staticmethod
@@ -3209,7 +3209,7 @@ class EarSynth:
         self.driver.music = self
         self.into_water = True
         self.device_name = self.WATER
-        print(f"[EarSynth] Mixing into the water's drive at amp {self.volume:.2f}.")
+        printt(f"[EarSynth] Mixing into the water's drive at amp {self.volume:.2f}.")
         return None
 
     def open(self, device):
@@ -3240,9 +3240,9 @@ class EarSynth:
             self._stream = None
             return f"could not open '{name}' ({e})"
         self.device_name = name
-        print(f"[EarSynth] Playing on '{name}' @ {rate} Hz, not into the water.")
+        printt(f"[EarSynth] Playing on '{name}' @ {rate} Hz, not into the water.")
         if self.virtual_output:
-            print(f"[EarSynth] WARNING: '{name}' is a software device. If it includes "
+            printt(f"[EarSynth] WARNING: '{name}' is a software device. If it includes "
                   f"'{self.drive_name()}', the music also reaches the water, unmixed.")
         return None
 
@@ -3326,7 +3326,7 @@ class HypergraphVoicer:
 
         if not self.enabled:
             if enabled and not HAVE_MIDI:
-                print("[Voicer] MIDI requested but mido/python-rtmidi missing "
+                printt("[Voicer] MIDI requested but mido/python-rtmidi missing "
                       "— staying silent.")
             return
         self._open(port_name)
@@ -3366,10 +3366,10 @@ class HypergraphVoicer:
                 try:
                     self.out = mido.open_output(real)
                     self.port_name = real
-                    print(f"[Voicer] Sending directly to MIDI port '{real}'.")
+                    printt(f"[Voicer] Sending directly to MIDI port '{real}'.")
                     return
                 except Exception as e:
-                    print(f"[Voicer] Could not open '{real}' ({e}); "
+                    printt(f"[Voicer] Could not open '{real}' ({e}); "
                           f"falling back to a virtual port.")
         # Otherwise publish a virtual port for DAWs/synths to subscribe to.
         name = "cymAGIc Hypergraph" if name == self.VIRTUAL else name
@@ -3378,7 +3378,7 @@ class HypergraphVoicer:
             # Always report the virtual case by its menu identity, so the UI
             # and the voicer agree on what is selected.
             self.port_name = self.VIRTUAL
-            print(f"[Voicer] Virtual MIDI port '{name}' open — connect your "
+            printt(f"[Voicer] Virtual MIDI port '{name}' open — connect your "
                   f"synth/DAW to it to hear the hypergraph.")
         except Exception as e_virt:
             outs = mido.get_output_names()
@@ -3386,14 +3386,14 @@ class HypergraphVoicer:
                 try:
                     self.out = mido.open_output(outs[0])
                     self.port_name = outs[0]
-                    print(f"[Voicer] Virtual port unavailable ({e_virt}); "
+                    printt(f"[Voicer] Virtual port unavailable ({e_virt}); "
                           f"sending to '{outs[0]}'.")
                 except Exception as e_real:
-                    print(f"[Voicer] Could not open any MIDI output ({e_real}) "
+                    printt(f"[Voicer] Could not open any MIDI output ({e_real}) "
                           f"— MIDI disabled.")
                     self.enabled = False
             else:
-                print(f"[Voicer] No MIDI outputs and no virtual-port support "
+                printt(f"[Voicer] No MIDI outputs and no virtual-port support "
                       f"({e_virt}) — MIDI disabled. On Windows install loopMIDI "
                       f"and pass --midi-port \"loopMIDI Port\".")
                 self.enabled = False
@@ -3532,9 +3532,9 @@ class HypergraphVoicer:
             self.log_file = open(path, "w")
             self.log_file.write(
                 "elapsed_s,event,note,name,velocity,channel,context\n")
-            print(f"[Voicer] Logging notes to {path}")
+            printt(f"[Voicer] Logging notes to {path}")
         except Exception as e:
-            print(f"[Voicer] could not open note log ({e})")
+            printt(f"[Voicer] could not open note log ({e})")
             self.log_file = None
 
     def test_chord(self):

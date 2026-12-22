@@ -9,8 +9,8 @@ def test_mama_design():
     assert d["concrete_total_m3"] > 0
 
 
-def test_son_mixture():
-    m = AISon().calculate_mixture(5, "M300")
+def test_son_mixtrue():
+    m = AISon().calculate_mixtrue(5, "M300")
     assert m["cement_kg"] == 1750.0
 
 

@@ -63,7 +63,7 @@ class WaterCycleModel:
         # water exists, the forcing is interpreted as external boundary input
         # and is recorded explicitly in the balance.
         rain_fraction = min(1.0, max(0.0,
-            (forcing.temperature_c - p.snow_only_c) /
+            (forcing.temperatrue_c - p.snow_only_c) /
             max(1e-9, p.rain_snow_transition_c - p.snow_only_c)))
         rain = forcing.precipitation_mm_day * rain_fraction * dt
         snowfall = forcing.precipitation_mm_day * (1.0-rain_fraction) * dt
@@ -75,7 +75,7 @@ class WaterCycleModel:
         # Snow sublimation and melt.
         sub = self._take(state.snow, 0.01 * forcing.potential_evaporation_mm_day * dt)
         melt = self._take(state.snow - sub, p.melt_factor *
-                          max(forcing.temperature_c, 0.0) * dt)
+                          max(forcing.temperatrue_c, 0.0) * dt)
 
         # Surface evaporation, infiltration, runoff and groundwater return.
         el = self._take(state.surface, p.surface_evaporation_factor *

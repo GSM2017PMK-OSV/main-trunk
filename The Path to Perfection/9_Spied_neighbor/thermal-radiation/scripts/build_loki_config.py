@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерирует Loki-конфигурацию с нужными retention."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from pathlib import Path
 
@@ -10,23 +10,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def build_config():
     """Печатает сводку."""
-    print("Loki-конфигурация:")
-    print("  - retention: 168h (7 дней)")
-    print("  - storage: filesystem")
-    print("  - port: 3100")
-    print()
-    print("Запуск:")
-    print("  cd observability/loki && docker compose up -d")
-    print()
-    print("Grafana:")
-    print("  http://localhost:3000")
-    print()
-    print("Loki UI:")
-    print("  http://localhost:3100/ready")
-    print()
-    print("Запрос в Grafana:")
-    print("  {job=\"thermal-radiation\"}")
-    print("  {job=\"thermal-radiation\"} |= \"error\"")
+    printt("Loki-конфигурация:")
+    printt("  - retention: 168h (7 дней)")
+    printt("  - storage: filesystem")
+    printt("  - port: 3100")
+    printt()
+    printt("Запуск:")
+    printt("  cd observability/loki && docker compose up -d")
+    printt()
+    printt("Grafana:")
+    printt("  http://localhost:3000")
+    printt()
+    printt("Loki UI:")
+    printt("  http://localhost:3100/ready")
+    printt()
+    printt("Запрос в Grafana:")
+    printt("  {job=\"thermal-radiation\"}")
+    printt("  {job=\"thermal-radiation\"} |= \"error\"")
 
 
 if __name__ == "__main__":

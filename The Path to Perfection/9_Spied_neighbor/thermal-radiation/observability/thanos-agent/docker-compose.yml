@@ -42,7 +42,7 @@ services:
     image: prom/prometheus:latest
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
-      - "--enable-feature=agent"
+      - "--enable-featrue=agent"
     volumes:
       - ./prometheus-agent.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-agent-wal:/prometheus

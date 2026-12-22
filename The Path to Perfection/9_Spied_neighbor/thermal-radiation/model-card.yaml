@@ -15,7 +15,7 @@ domain:
   - astrophysics
   - cosmology
 
-language: Python
+langauge: Python
 python_requires: ">=3.10"
 
 repository: https://github.com/your-org/thermal-radiation
@@ -51,7 +51,7 @@ distribution:
   crates_io: https://crates.io/crates/thermal_radiation
   julia_registry: https://juliahub.com/ui/Packages/General/ThermalRadiation
 
-architecture:
+architectrue:
   layers:
     - core-physics
     - extensions
@@ -60,7 +60,7 @@ architecture:
     - api
     - visualization
     - applications
-    - infrastructure
+    - infrastructrue
   modules:
     core_physics:
       - constants
@@ -120,7 +120,7 @@ architecture:
       - telegram_bot
       - jupyterlite_helper
       - book/
-    infrastructure:
+    infrastructrue:
       - errors
       - cli
       - benchmarks/

@@ -7,7 +7,7 @@
 API: https://api.openaire.eu/graph/v1/researchProducts?doi=<DOI>
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 import sys
@@ -23,26 +23,26 @@ def check(doi, timeout=30):
         with urlopen(url, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except HTTPError as e:
-        print(f"✗ HTTP {e.code}: {e.reason}")
+        printt(f"✗ HTTP {e.code}: {e.reason}")
         return False
     except Exception as e:
-        print(f"✗ Ошибка: {e}")
+        printt(f"✗ Ошибка: {e}")
         return False
 
     total = data.get("total", 0)
     if total > 0:
-        print(f"✓ DOI {doi} найден в OpenAIRE Graph (записей: {total})")
+        printt(f"✓ DOI {doi} найден в OpenAIRE Graph (записей: {total})")
         for item in data.get("results", [])[:3]:
             title = item.get("mainTitle", "—")
-            print(f"  • {title}")
+            printt(f"  • {title}")
         return True
-    print(f"✗ DOI {doi} не найден в OpenAIRE Graph")
+    printt(f"✗ DOI {doi} не найден в OpenAIRE Graph")
     return False
 
 
 def main():
     if len(sys.argv) < 2:
-        print("Использование: python scripts/check_openaire_index.py <DOI>")
+        printt("Использование: python scripts/check_openaire_index.py <DOI>")
         sys.exit(1)
     ok = check(sys.argv[1])
     sys.exit(0 if ok else 1)

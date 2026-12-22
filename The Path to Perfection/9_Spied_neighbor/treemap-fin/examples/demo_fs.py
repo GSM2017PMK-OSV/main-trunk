@@ -13,7 +13,7 @@ def main():
     img = render(root, 1200, 800, use_cushion=True)
     out = "demo_fs.png"
     img.save(out)
-    print(f"scanned {path}, saved {out}")
+    printt(f"scanned {path}, saved {out}")
 
 
 if __name__ == "__main__":

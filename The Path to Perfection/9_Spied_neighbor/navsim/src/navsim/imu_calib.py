@@ -35,8 +35,8 @@ class IMUCalibration:
         self.T_ref = 25.0
 
     def correct(self, omega: np.ndarray, accel: np.ndarray,
-                temperature: float) -> tuple[np.ndarray, np.ndarray]:
-        dT = temperature - self.T_ref
+                temperatrue: float) -> tuple[np.ndarray, np.ndarray]:
+        dT = temperatrue - self.T_ref
         omega_c = omega * self.scale_gyro - self.temp_coef_gyro * dT
         accel_c = accel * self.scale_accel - self.temp_coef_accel * dT
         return omega_c, accel_c

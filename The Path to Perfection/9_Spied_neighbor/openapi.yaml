@@ -4,9 +4,9 @@ info:
     description: |-
         [Документация Container Apps](https://cloud.ru/docs/container-apps-evolution/ug/index.html).
 
-        При каждом запросе к сервису в query необходимо передавать [идентификатор проекта](https://cloud.ru/docs/container-apps-evolution/ug/topics/guides__project-id).
+        При каждом запросе к сервису в query необходимо передавать [идентификатор проекта](https://c...
 
-        Для аутентификации в заголовке Authorization используйте [токен](https://cloud.ru/docs/container-apps-evolution/ug/topics/api-ref__authentication).
+        Для аутентификации в заголовке Authorization используйте [токен](https://cloud.ru/docs/conta...
     version: v2
 servers:
     - url: https://containers.api.cloud.ru
@@ -30,7 +30,7 @@ paths:
                     type: string
                 - name: pageToken
                   in: query
-                  description: Строковый идентификатор, который указывает с какого места нужно начать выборку данных для следующей страницы.
+                  description: Строковый идентификатор, который указывает с какого места нужно начат...
                   schema:
                     type: string
                 - name: filter
@@ -94,7 +94,7 @@ paths:
                     type: string
                 - name: pageToken
                   in: query
-                  description: Строковый идентификатор, который указывает с какого места нужно начать выборку данных для следующей страницы.
+                  description: Строковый идентификатор, который указывает с какого места нужно начат...
                   schema:
                     type: string
             responses:
@@ -131,7 +131,7 @@ paths:
                     type: string
                 - name: pageToken
                   in: query
-                  description: Строковый идентификатор, который указывает с какого места нужно начать выборку данных для следующей страницы.
+                  description: Строковый идентификатор, который указывает с какого места нужно начат...
                   schema:
                     type: string
                 - name: filter
@@ -293,7 +293,7 @@ paths:
                     type: string
                 - name: pageToken
                   in: query
-                  description: Строковый идентификатор, который указывает с какого места нужно начать выборку данных для следующей страницы.
+                  description: Строковый идентификатор, который указывает с какого места нужно начат...
                   schema:
                     type: string
                 - name: filter
@@ -1342,7 +1342,7 @@ components:
                     format: int32
                 message:
                     type: string
-                    description: Сообщение для разработчика на английском языке. Сообщение для пользователя должно быть локализовано и отправлено в поле ``google.rpc.Status.details`` или локализовано для каждого клиента в отдельности.
+                    description: Сообщение для разработчика на английском языке. Сообщение для польз...
                 details:
                     type: array
                     items:
@@ -1350,8 +1350,8 @@ components:
                     description: Подробная информация об ошибке.
             description: 'Модель логических ошибок для разных сред программирования, включая REST API и RPC API.
                          Она используется в [gRPC](https://github.com/grpc).
-                         Каждое сообщение ``Status`` содержит три элемента данных: код ошибки, сообщение об ошибке и подробная информация об ошибке.
-                         Подробнее об этой модели ошибок и работе с ней можно узнать в [Руководстве по проектированию API](https://cloud.google.com/apis/design/errors).'
+                         Каждое сообщение ``Status`` содержит три элемента данных: код ошибки, сообщ...
+                         Подробнее об этой модели ошибок и работе с ней можно узнать в [Руководстве ...
         StopRequest:
             type: object
             properties:
@@ -1416,7 +1416,7 @@ components:
                     type: string
                     description: 'Тип тома. Пример упрощенного варианта: s3'
                 volumeAttributes:
-                    example: {"bucketName": "bucket-name-1", "entrypoint": "https://s3.cloud.ru", "tenantId": "tenant-id-1", "region": "ru-central-1"}
+                    example: {"bucketName": "bucket-name-1", "entrypoint": "https://s3.cloud.ru", "t...
                     title: Атрибуты тома
                     type: string
                     additionalProperties:

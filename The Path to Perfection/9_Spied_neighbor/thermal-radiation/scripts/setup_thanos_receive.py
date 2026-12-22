@@ -1,6 +1,6 @@
 """Настройка Thanos Receive"""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from pathlib import Path
 
@@ -11,10 +11,10 @@ def check():
     base = ROOT / "observability/thanos-receive"
     assert (base / "docker-compose.yml").exists()
     assert (base / "thanos-receive.yml").exists()
-    print("✓ Конфигурация Thanos Receive на месте")
-    print()
-    print("Remote write: http://thanos-receive-router:19291/api/v1/receive")
-    print("UI: http://localhost:10912")
+    printt("✓ Конфигурация Thanos Receive на месте")
+    printt()
+    printt("Remote write: http://thanos-receive-router:19291/api/v1/receive")
+    printt("UI: http://localhost:10912")
 
 
 if __name__ == "__main__":

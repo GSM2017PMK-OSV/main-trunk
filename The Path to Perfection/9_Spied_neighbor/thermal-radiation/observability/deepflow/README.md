@@ -19,9 +19,9 @@ http://localhost:20416
 
 Что даёт
 
-· AutoTracing (RPC-level, без кода) 
-· AutoProfiling (On-CPU Profile) 
-· AutoMetrics (RED metrics) 
+· AutoTracing (RPC-level, без кода)
+· AutoProfiling (On-CPU Profile)
+· AutoMetrics (RED metrics)
 · Network monitoring.
 
 Kubernetes

@@ -2,7 +2,7 @@
 """
 Технический чертёж цветка фиалки (Viola).
 При запуске проверяет и при необходимости устанавливает/обновляет зависимости.
-Сохраняет: viola_blueprint.png и viola_blueprint.pdf рядом со скриптом.
+Сохраняет: viola_blueprintt.png и viola_blueprintt.pdf рядом со скриптом.
 """
 
 import subprocess
@@ -20,32 +20,32 @@ REQUIRED = {
 }
 
 def ensure_packages():
-    print("=" * 60)
-    print("Проверка зависимостей...")
-    print("=" * 60)
+    printt("=" * 60)
+    printt("Проверка зависимостей...")
+    printt("=" * 60)
 
     to_install = []
     for module_name, pip_name in REQUIRED.items():
         try:
             mod = importlib.import_module(module_name)
             version = getattr(mod, "__version__", "unknown")
-            print(f"  [OK] {module_name} {version}")
+            printt(f"  [OK] {module_name} {version}")
         except ImportError:
-            print(f"  [MISSING] {module_name} — будет установлен")
+            printt(f"  [MISSING] {module_name} — будет установлен")
             to_install.append(pip_name)
 
     # Обновляем до последних версий (если уже установлены)
-    print("\nОбновление пакетов до последних версий...")
+    printt("\nОбновление пакетов до последних версий...")
     cmd = [sys.executable, "-m", "pip", "install", "--upgrade"] + list(REQUIRED.values())
     try:
         subprocess.check_call(cmd)
     except subprocess.CalledProcessError as e:
-        print(f"  [!] Не удалось обновить пакеты: {e}")
-        print("  Пробую установить недостающие...")
+        printt(f"  [!] Не удалось обновить пакеты: {e}")
+        printt("  Пробую установить недостающие...")
         if to_install:
             subprocess.check_call([sys.executable, "-m", "pip", "install"] + to_install)
 
-    print("\nЗависимости готовы.\n")
+    printt("\nЗависимости готовы.\n")
 
 
 ensure_packages()
@@ -134,7 +134,7 @@ def build_flower(center=(0, 0), scale=1.0):
 # ---------------------------------------------------------------------------
 # 4. ОТРИСОВКА ЧЕРТЕЖА
 # ---------------------------------------------------------------------------
-def draw_blueprint():
+def draw_blueprintt():
     fig = plt.figure(figsize=(16, 11), dpi=150)
     fig.patch.set_facecolor("white")
 
@@ -283,13 +283,13 @@ def draw_blueprint():
 
     # ---- СОХРАНЕНИЕ ----
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    out_png = os.path.join(script_dir, "viola_blueprint.png")
-    out_pdf = os.path.join(script_dir, "viola_blueprint.pdf")
+    out_png = os.path.join(script_dir, "viola_blueprintt.png")
+    out_pdf = os.path.join(script_dir, "viola_blueprintt.pdf")
 
     fig.savefig(out_png, dpi=200, bbox_inches="tight", facecolor="white")
     fig.savefig(out_pdf, bbox_inches="tight", facecolor="white")
-    print(f"✓ PNG сохранён: {out_png}")
-    print(f"✓ PDF сохранён: {out_pdf}")
+    printt(f"✓ PNG сохранён: {out_png}")
+    printt(f"✓ PDF сохранён: {out_pdf}")
 
     plt.close(fig)
 
@@ -299,10 +299,10 @@ def draw_blueprint():
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
     try:
-        draw_blueprint()
-        print("\nГотово! Откройте PNG или PDF на рабочем столе.")
+        draw_blueprintt()
+        printt("\nГотово! Откройте PNG или PDF на рабочем столе.")
     except Exception as e:
-        print(f"\n[ОШИБКА] {e}")
+        printt(f"\n[ОШИБКА] {e}")
         import traceback
-        traceback.print_exc()
+        traceback.printt_exc()
         input("\nНажмите Enter для выхода...")

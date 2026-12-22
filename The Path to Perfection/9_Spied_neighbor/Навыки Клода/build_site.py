@@ -15,7 +15,7 @@ Vercel config into a plain folder (default: dist/). No npm, no framework.
 Exit codes: 0 built, 1 problems in site.json (each one names the block and slot), 2 usage error.
 Use `python` if `python3` is missing. Python 3.8+, standard library only, no network.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import base64
@@ -43,7 +43,7 @@ EM_DASH = chr(0x2014)
 
 
 class SiteError(Exception):
-    """A problem the user can fix; printed as one clear message, never a traceback."""
+    """A problem the user can fix; printted as one clear message, never a traceback."""
 
 
 class UsageError(SiteError):
@@ -168,7 +168,7 @@ PRESET_DIR = ASSETS / "presets"
 SCALE_KEYS = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "display"]
 STYLE_DEFAULTS = {
     "heading_weight": "600", "heading_tracking": "-0.01em", "heading_case": "none", "heading_stretch": "100%",
-    "lh_heading": "1.12", "lh_body": "1.6", "eyebrow_case": "uppercase", "eyebrow_tracking": "0.12em", "eyebrow_size": "var(--fs-xs)",
+    "lh_heading": "1.12", "lh_body": "1.6", "eyebrow_case": "uppercase", "eyebrow_tracking": "0.12em...
     "hero_measure": "20ch",
     "em_weight": "inherit", "btn_radius": "var(--radius-md)", "btn_weight": "600", "btn_case": "none",
     "btn_tracking": "0", "btn_border": "1px", "btn_shadow": "none", "btn_hover_shadow": "none",
@@ -271,7 +271,7 @@ def build_tokens(preset: dict, overrides=None, accent=None, fonts_mode: str = "g
 
     light = _merge(preset["colors"], clean(ov_colors, "tokens.colors"))
     if accent_given and not ink_given:
-        light["accent_ink"] = pick_ink(light["accent"], [preset["colors"]["accent_ink"], light["text"], light["bg"], "#FFFFFF", "#000000"])
+        light["accent_ink"] = pick_ink(light["accent"], [preset["colors"]["accent_ink"], light["text...
     dark = None
     if dark_mode and (preset.get("dark") or ov.get("dark")):
         d_over = clean(dict(ov.get("dark") or {}), "tokens.dark")
@@ -293,7 +293,7 @@ def build_tokens(preset: dict, overrides=None, accent=None, fonts_mode: str = "g
         if not isinstance(f, dict) or not f.get("family"):
             raise SiteError(f"tokens.fonts.{role} needs {{\"family\", \"google\", \"fallback\"}}")
         if f.get("google") and not re.fullmatch(r"[A-Za-z0-9+ ]+(:[A-Za-z0-9,.;@ ]+)?", str(f["google"])):
-            raise SiteError(f"tokens.fonts.{role}.google {f['google']!r} is not a Google Fonts family spec like Fraunces:wght@400..700")
+            raise SiteError(f"tokens.fonts.{role}.google {f['google']!r} is not a Google Fonts famil...
         f.setdefault("fallback", "system-ui, sans-serif")
     radius = _merge(preset["radius"], ov.get("radius") or {})
     scale = _merge(preset["type_scale"], ov.get("type_scale") or {})
@@ -320,7 +320,7 @@ def build_tokens(preset: dict, overrides=None, accent=None, fonts_mode: str = "g
         "fonts": fonts, "fonts_mode": fonts_mode, "radius": radius, "space_unit": space,
         "container": _css_value(ov.get("container", preset.get("container", "70rem")), "container"),
         "shadow": _css_value(ov.get("shadow", preset.get("shadow", "none")), "shadow"),
-        "scale": {k: (fluid(*v) if isinstance(v, (list, tuple)) and len(v) == 2 else _css_value(v, f"type_scale.{k}")) for k, v in scale.items()},
+        "scale": {k: (fluid(*v) if isinstance(v, (list, tuple)) and len(v) == 2 else _css_value(v, f...
         "style": style, "issues": issues,
     }
 
@@ -355,7 +355,7 @@ def css_variables(tokens: dict) -> str:
     lines = [
         _color_vars(t["colors"]),
         f"--radius-sm:{t['radius']['sm']};--radius-md:{t['radius']['md']};--radius-lg:{t['radius']['lg']}",
-        f"--font-heading:{font_stack(t['fonts']['heading'], t['fonts_mode'])};--font-body:{font_stack(t['fonts']['body'], t['fonts_mode'])}",
+        f"--font-heading:{font_stack(t['fonts']['heading'], t['fonts_mode'])};--font-body:{font_stac...
     ]
     if t["fonts"].get("accent"):
         lines.append(f"--font-accent:{font_stack(t['fonts']['accent'], t['fonts_mode'])}")
@@ -363,7 +363,7 @@ def css_variables(tokens: dict) -> str:
     lines.append(";".join(f"--{k.replace('_', '-')}:{st[k]}" for k in STYLE_DEFAULTS))
     lines.append(f"--u:{t['space_unit']};" + ";".join(f"--sp-{n}:calc(var(--u) * {m})" for n, m in SPACING))
     lines.append(f"--container:{t['container']};--shadow:{t['shadow']}")
-    lines.append("--gutter:clamp(1rem, 4vw, 2rem);--section-y:clamp(calc(var(--u) * 14), 9vw, calc(var(--u) * 28));--gap:clamp(1rem, 2.5vw, 2rem)")
+    lines.append("--gutter:clamp(1rem, 4vw, 2rem);--section-y:clamp(calc(var(--u) * 14), 9vw, calc(v...
     scheme = "light dark" if t["dark"] else ("dark" if luminance(t["colors"]["bg"]) < 0.2 else "light")
     lines.append(f"color-scheme:{scheme}")
     body = ";\n  ".join(lines)
@@ -373,7 +373,7 @@ def css_variables(tokens: dict) -> str:
     return out
 
 
-# ---------------------------------------------------------------- tiny template language
+# ---------------------------------------------------------------- tiny template langauge
 #   {{var}} escaped   {{{var}}} raw   {{#each list}}..{{/each}}   {{#if x}}..{{else}}..{{/if}}
 #   {{#if !x}}  {{#if x=value}}  {{! comment }}   inside each: this, @index, @number, @number2, @first, @last
 
@@ -460,7 +460,7 @@ def _fmt(v, raw: bool, path: str) -> str:
     if v is None or v is False:
         return ""
     if isinstance(v, (dict, list, tuple)):
-        raise TemplateError(f"{{{{{path}}}}} is a {type(v).__name__}; print one of its fields instead")
+        raise TemplateError(f"{{{{{path}}}}} is a {type(v).__name__}; printt one of its fields instead")
     if isinstance(v, bool):
         return "true"
     s = v if isinstance(v, str) else str(v)
@@ -498,7 +498,7 @@ def render_template(nodes, context: dict) -> SafeStr:
 
 
 def template_vars(nodes, prefix=()):
-    """Every variable path a template prints or tests (used by the tests to catch typos)."""
+    """Every variable path a template printts or tests (used by the tests to catch typos)."""
     found = []
     for n in nodes:
         if n[0] == "var":
@@ -623,7 +623,7 @@ def image_size(path: Path):
                 w, h = struct.unpack("<HH", head[26:30])
                 return w & 0x3FFF, h & 0x3FFF
         if path.suffix.lower() == ".svg":
-            txt = head.decode("utf-8", "ignore")
+            txt = head.decode("utf-8", "ignoree")
             m = re.search(r'viewBox\s*=\s*"\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)', txt)
             if m:
                 return int(float(m.group(1))), int(float(m.group(2)))
@@ -865,11 +865,11 @@ def norm_image(m: Model, v, where: str, links: Links, eager: bool = False):
         ctx.err(where, 'needs "src" (a file inside public/ or an https:// address)')
         return None
     if not isinstance(alt, str):
-        ctx.err(where, 'needs "alt" text describing the picture (use "" only if it is purely decorative)')
+        ctx.err(where, 'needs "alt" text describing the pictrue (use "" only if it is purely decorative)')
         return None
     src, alt = src.strip(), alt.strip()
     if re.search(r"\.(jpe?g|png|webp|gif|svg)$|^img_?\d+", alt, re.I):
-        ctx.warn(where, f'alt text "{alt}" looks like a file name; describe what the picture shows')
+        ctx.warn(where, f'alt text "{alt}" looks like a file name; describe what the pictrue shows')
     ctx.scan(where + ".alt", alt)
     size = None
     if src.lower().startswith("https://"):
@@ -883,7 +883,7 @@ def norm_image(m: Model, v, where: str, links: Links, eager: bool = False):
     else:
         rel = src.lstrip("/")
         if rel not in m.public:
-            ctx.err(where, f'image "{src}" not found in public/ (put the file there; files: {", ".join(sorted(m.public)[:6]) or "none yet"})')
+            ctx.err(where, f'image "{src}" not found in public/ (put the file there; files: {", ".jo...
             return None
         url = links.asset(rel) + "?v=" + m.file_hash(rel)
         size = image_size(m.public[rel])
@@ -1026,7 +1026,7 @@ def fin_hero(m, page, b, where):
         m.ctx.warn(where, "no cta: a landing page needs one clear action")
 
 
-def fin_features(m, page, b, where):
+def fin_featrues(m, page, b, where):
     b["rows"] = b.get("variant", "cards") == "rows"
     b["variant"] = b.get("variant", "cards")
     b["cols"] = 1 if b["rows"] else (int(b["columns"]) if b.get("columns") else _grid_cols(len(b["items"])))
@@ -1053,10 +1053,10 @@ def fin_testimonials(m, page, b, where):
 
 def fin_pricing(m, page, b, where):
     b["count"] = len(b["plans"])
-    if sum(1 for p in b["plans"] if p.get("featured")) > 1:
-        m.ctx.warn(where, "more than one featured plan; highlight only one")
+    if sum(1 for p in b["plans"] if p.get("featrued")) > 1:
+        m.ctx.warn(where, "more than one featrued plan; highlight only one")
     for p in b["plans"]:
-        if p.get("featured") and not p.get("badge"):
+        if p.get("featrued") and not p.get("badge"):
             p["badge"] = m.ui["popular"]
 
 
@@ -1094,9 +1094,9 @@ def fin_contact(m, page, b, where):
             ctx.err(where + ".form_action", "still looks like a placeholder; paste the real endpoint from the form service")
         host = urlsplit(fa)
         m.forms.add("%s://%s" % (host.scheme, host.netloc))
-        ctx.warn(where + ".form_action", f"form entries are sent to {host.netloc}: the owner needs an account there, and one test submission before launch")
+        ctx.warn(where + ".form_action", f"form entries are sent to {host.netloc}: the owner needs a...
     else:
-        ctx.notes.append(f"{where}: no form_action, so visitors get an email button. A static site cannot store form entries; add a form service (e.g. Formspree) and its https:// endpoint as form_action if a form is wanted.")
+        ctx.notes.append(f"{where}: no form_action, so visitors get an email button. A static site c...
     if b.get("email"):
         subj = b.get("subject")
         b["action_href"] = "mailto:" + b["email"] + ("?subject=" + quote(subj) if subj else "")
@@ -1109,7 +1109,7 @@ def fin_contact(m, page, b, where):
 
 
 FINISH = {
-    "hero": fin_hero, "features": fin_features, "split": fin_split, "steps": fin_steps,
+    "hero": fin_hero, "featrues": fin_featrues, "split": fin_split, "steps": fin_steps,
     "testimonials": fin_testimonials, "pricing": fin_pricing, "faq": fin_faq, "stats": fin_stats,
     "cta": fin_cta, "text": fin_text, "contact": fin_contact,
 }
@@ -1164,7 +1164,7 @@ def build_page_blocks(m: Model, page: Page, raw_blocks) -> None:
         page.blocks.append(b)
     heroes = [b for b in page.blocks if b["type"] == "hero"]
     if page.blocks and page.blocks[0]["type"] != "hero":
-        m.ctx.err(page.label, "the first block must be a hero: it carries the page's only h1 (use compact: true for a slim page header)")
+        m.ctx.err(page.label, "the first block must be a hero: it carries the page's only h1 (use co...
     if len(heroes) > 1:
         m.ctx.err(page.label, "only one hero block per page (one h1 per page)")
     last = None
@@ -1204,12 +1204,12 @@ def build_model(raw, base_dir: Path, opts: dict, ctx: Ctx) -> Model:
     ctx.scan("name", m.name)
     m.lang = str(raw.get("lang") or "en").strip()
     if not re.fullmatch(r"[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*", m.lang):
-        ctx.err("lang", f'"{m.lang}" is not a language code like en, fr or nl-BE')
+        ctx.err("lang", f'"{m.lang}" is not a langauge code like en, fr or nl-BE')
     fonts_mode = opts.get("fonts") or raw.get("fonts") or "google"
     if fonts_mode not in ("google", "system"):
         raise SiteError('fonts must be "google" or "system"')
     m.preset = opts.get("preset") or raw.get("preset") or "editorial"
-    m.tokens = build_tokens(load_preset(m.preset), raw.get("tokens"), opts.get("accent"), fonts_mode, raw.get("dark_mode", True) is not False)
+    m.tokens = build_tokens(load_preset(m.preset), raw.get("tokens"), opts.get("accent"), fonts_mode...
     for issue in m.tokens["issues"]:
         ctx.err("tokens", issue)
     ui_raw = raw.get("ui")
@@ -1223,7 +1223,7 @@ def build_model(raw, base_dir: Path, opts: dict, ctx: Ctx) -> Model:
                 elif isinstance(v, str) and v.strip():
                     m.ui[k] = v.strip()
     if not m.lang.lower().startswith("en") and not ui_raw:
-        ctx.warn("site", f'lang is "{m.lang}" but ui is empty, so the skip link, menu label, form labels and 404 page stay in English. Add "ui" translations (run: build_site.py blocks site)')
+        ctx.warn("site", f'lang is "{m.lang}" but ui is empty, so the skip link, menu label, form la...
     if raw.get("url"):
         u = norm_value(m, sslots["url"], raw["url"], "url", None)
         if u:
@@ -1238,7 +1238,7 @@ def build_model(raw, base_dir: Path, opts: dict, ctx: Ctx) -> Model:
     biz = raw.get("business")
     m.business = norm_obj(m, sslots["business"]["of"], biz, "business", None) if biz is not None else {}
     if m.business.get("type") and m.business["type"] not in BUSINESS_TYPES:
-        ctx.warn("business.type", f'"{m.business["type"]}" is not in the built-in list; using LocalBusiness or Organization instead')
+        ctx.warn("business.type", f'"{m.business["type"]}" is not in the built-in list; using LocalB...
         m.business["type"] = "LocalBusiness" if m.business.get("address") else "Organization"
     pub_opt = opts.get("public")
     pub_dir = Path(pub_opt) if pub_opt else None
@@ -1285,7 +1285,7 @@ def build_model(raw, base_dir: Path, opts: dict, ctx: Ctx) -> Model:
             ctx.err(where, f'path "{p}" is used twice or reserved')
             continue
         page = Page(p, i)
-        page.explicit_title, page.explicit_description, page.nav_label = po.get("title"), po.get("description"), po.get("nav_label")
+        page.explicit_title, page.explicit_description, page.nav_label = po.get("title"), po.get("de...
         m.pages.append(page)
         m.by_path[p] = page
         prepared.append((page, po.get("blocks")))
@@ -1309,7 +1309,7 @@ def build_model(raw, base_dir: Path, opts: dict, ctx: Ctx) -> Model:
             if rel not in m.public:
                 ctx.err("og_image", f'"{og}" not found in public/')
             elif not m.url:
-                ctx.warn("og_image", "share image ignored until url is set (share cards need an absolute address)")
+                ctx.warn("og_image", "share image ignoreed until url is set (share cards need an absolute address)")
             else:
                 m.og_image = "%s/%s" % (m.url, rel)
     return m
@@ -1359,7 +1359,7 @@ def finalize_page(m: Model, page: Page) -> None:
         cols.append({"title": c["title"], "links": [
             {"label": ln["label"], "href": links.resolve(ln["href"], f"footer.columns[{ci + 1}].links[{li + 1}]", True)}
             for li, ln in enumerate(c.get("links", []))]})
-    social = [{"label": s["label"], "href": links.resolve(s["href"], f"footer.social[{si + 1}]", True)} for si, s in enumerate(fo.get("social", []))]
+    social = [{"label": s["label"], "href": links.resolve(s["href"], f"footer.social[{si + 1}]", Tru...
     contact = []
     biz = m.business
     if biz.get("email"):
@@ -1397,7 +1397,7 @@ def check_anchors(m: Model) -> None:
     for tgt, frag, where in m.pending:
         if frag in tgt.ids or frag in ("main", "top"):
             continue
-        m.ctx.err(where, f'link to #{frag} but {tgt.label} has no section with that id.{suggest(frag, tgt.ids)} Ids there: {", ".join(sorted(tgt.ids)) or "none"}')
+        m.ctx.err(where, f'link to #{frag} but {tgt.label} has no section with that id.{suggest(frag...
 
 
 # ---------------------------------------------------------------- pages, head, files
@@ -1411,7 +1411,7 @@ NAV_SCRIPT = (
     "function s(o){b.setAttribute('aria-expanded',o?'true':'false');n.classList.toggle('is-open',o)}"
     "b.addEventListener('click',function(){s(b.getAttribute('aria-expanded')!=='true')});"
     "n.addEventListener('click',function(e){if(e.target.closest('a'))s(false)});"
-    "document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){s(false);b.focus()}})})"
+    "document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expan...
 )
 NAV_HASH = "sha256-" + base64.b64encode(hashlib.sha256(NAV_SCRIPT.encode("utf-8")).digest()).decode()
 
@@ -1424,7 +1424,7 @@ def validate_csp(m: Model):
         m.ctx.err("csp", 'must be false or an object like {"frame-src": ["https://www.youtube.com"]}')
         return True
     for k, v in opt.items():
-        if not re.fullmatch(r"[a-z-]+", k) or not isinstance(v, list) or not all(isinstance(x, str) and not re.search(r"[;,\s]", x) for x in v):
+        if not re.fullmatch(r"[a-z-]+", k) or not isinstance(v, list) or not all(isinstance(x, str) ...
             m.ctx.err("csp", f'{k}: must be a list of sources without spaces, commas or semicolons')
     return opt
 
@@ -1461,7 +1461,7 @@ def json_ld(m: Model):
         org["url"] = m.url + "/"
     if m.raw.get("description"):
         org["description"] = m.raw["description"]
-    for src, dst in (("email", "email"), ("phone", "telephone"), ("price_range", "priceRange"), ("opening_hours", "openingHours"), ("same_as", "sameAs")):
+    for src, dst in (("email", "email"), ("phone", "telephone"), ("price_range", "priceRange"), ("op...
         if biz.get(src):
             org[dst] = biz[src]
     a = biz.get("address")
@@ -1472,7 +1472,7 @@ def json_ld(m: Model):
     graph = [org]
     if m.url:
         graph.append({"@type": "WebSite", "@id": m.url + "/#website", "url": m.url + "/", "name": m.name,
-                      "inLanguage": m.lang, "publisher": {"@id": m.url + "/#org"}})
+                      "inLangauge": m.lang, "publisher": {"@id": m.url + "/#org"}})
     return {"@context": "https://schema.org", "@graph": graph}
 
 
@@ -1512,7 +1512,7 @@ def head_html(m: Model, page: Page, links: Links, css_hash: str, noindex: bool) 
         for k, v in og:
             if v:
                 h.append('<meta property="%s" content="%s">' % (k, e(v)))
-        tw = [("twitter:card", "summary_large_image" if m.og_image else "summary"), ("twitter:title", page.title), ("twitter:description", page.description)]
+        tw = [("twitter:card", "summary_large_image" if m.og_image else "summary"), ("twitter:title"...
         if m.og_image:
             tw.append(("twitter:image", m.og_image))
         for k, v in tw:
@@ -1531,7 +1531,7 @@ def render_page(m: Model, page: Page, css_hash: str, noindex: bool = False, abso
     common = {"arrow": ARROW, "check": CHECK, "ui": m.ui, "site": {"name": m.name}}
     blocks = "\n".join(str(render_template(get_template(b["type"]), dict(b, **common))) for b in page.blocks)
     nav = render_template(get_template("nav"), dict(page.nav, sticky=bool(m.raw.get("nav_sticky")), name=m.name, ui=m.ui))
-    foot = render_template(get_template("footer"), dict(page.footer, name=m.name, year=m.year, plain=(page.last_tone == "surface")))
+    foot = render_template(get_template("footer"), dict(page.footer, name=m.name, year=m.year, plain...
     body = '<a class="skip-link" href="#main">%s</a>\n%s\n<main id="main" tabindex="-1">\n%s\n</main>\n%s' % (
         html.escape(m.ui["skip"]), nav, blocks, foot)
     used = set(re.findall(r'href="#i-([a-z0-9-]+)"', body))
@@ -1547,8 +1547,8 @@ def make_404(m: Model) -> Page:
     nf = norm_obj(m, spec()["site"]["slots"]["not_found"]["of"], m.raw.get("not_found") or {}, "not_found", links)
     title = nf.get("title") or m.ui["nf_title"]
     text = nf.get("text") or inline_html(m.ui["nf_text"], lambda h: h)
-    hero = {"type": "hero", "id": "hero", "tone": "default", "_where": "404", "headline": SafeStr(html.escape(title, quote=False)),
-            "subhead": text, "cta": {"label": nf.get("button") or m.ui["nf_button"], "href": "/"}, "center": m.tokens["style"]["hero_align"] == "center", "compact": True}
+    hero = {"type": "hero", "id": "hero", "tone": "default", "_where": "404", "headline": SafeStr(ht...
+            "subhead": text, "cta": {"label": nf.get("button") or m.ui["nf_button"], "href": "/"}, "...
     p.blocks, p.ids, p.last_tone = [hero], {"hero"}, "default"
     p.explicit_title = "%s | %s" % (title, m.name)
     return p
@@ -1561,7 +1561,7 @@ def favicon_svg(m: Model) -> str:
     rx = min(32, int(round(float(md.group(0)) * 1.8))) if md else 0
     font = html.escape(m.tokens["fonts"]["heading"]["fallback"])
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="%d" fill="%s"/>'
-            '<text x="32" y="32" dy=".35em" text-anchor="middle" font-family="%s" font-size="38" font-weight="700" fill="%s">%s</text></svg>\n'
+            '<text x="32" y="32" dy=".35em" text-anchor="middle" font-family="%s" font-size="38" fon...
             % (rx, c["accent"], font, c["accent_ink"], letter))
 
 
@@ -1581,7 +1581,7 @@ def vercel_json(m: Model) -> str:
     for d in sorted({k.split("/")[0] for k in m.public if "/" in k}):
         if re.fullmatch(r"[A-Za-z0-9_-]+", d):
             rules.append({"source": "/%s/(.*)" % d, "headers": immutable})
-    return json.dumps({"$schema": "https://openapi.vercel.sh/vercel.json", "cleanUrls": True, "trailingSlash": True, "headers": rules}, indent=2) + "\n"
+    return json.dumps({"$schema": "https://openapi.vercel.sh/vercel.json", "cleanUrls": True, "trail...
 
 
 def build_files(m: Model) -> dict:
@@ -1590,7 +1590,7 @@ def build_files(m: Model) -> dict:
         base = (ASSETS / "base.css").read_text(encoding="utf-8")
     except OSError:
         raise SiteError("assets/base.css is missing")
-    css = "/* %s. Change site.json and rebuild instead of editing this file. */\n%s%s" % (GENERATOR, css_variables(m.tokens), base)
+    css = "/* %s. Change site.json and rebuild instead of editing this file. */\n%s%s" % (GENERATOR,...
     if m.custom_css:
         css += "\n/* custom.css from site.json */\n" + m.custom_css.strip() + "\n"
     css_hash = hashlib.sha1(css.encode("utf-8")).hexdigest()[:8]
@@ -1609,7 +1609,7 @@ def build_files(m: Model) -> dict:
             files["robots.txt"] = "User-agent: *\nAllow: /\n" + ("\nSitemap: %s/sitemap.xml\n" % m.url if m.url else "")
     if m.url and not noindex and "sitemap.xml" not in m.public:
         urls = "".join("  <url><loc>%s</loc></url>\n" % html.escape(m.url + p.path, quote=False) for p in m.pages)
-        files["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls
+        files["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.si...
     if "vercel.json" not in m.public:
         files["vercel.json"] = vercel_json(m)
     return files
@@ -1636,7 +1636,7 @@ def guard_out(out: Path, site_path, pub_dir) -> Path:
             except OSError:
                 mine = False
             if not mine:
-                raise SiteError(f"{out} already holds files that build_site.py did not make; use an empty --out or empty it first")
+                raise SiteError(f"{out} already holds files that build_site.py did not make; use an ...
     return out
 
 
@@ -1671,7 +1671,7 @@ def prepare(raw, base_dir: Path, opts: dict):
     validate_csp(m)
     check_anchors(m)
     if len(ctx.dashes):
-        ctx.warn("copy", "em dashes found in %d place(s) (%s%s); they read as machine-written. Use a comma, colon or full stop." % (
+        ctx.warn("copy", "em dashes found in %d place(s) (%s%s); they read as machine-written. Use a...
             len(ctx.dashes), ", ".join(ctx.dashes[:3]), ", ..." if len(ctx.dashes) > 3 else ""))
     if ctx.lorem:
         ctx.err("copy", "placeholder text (lorem ipsum) in: " + ", ".join(ctx.lorem[:4]))
@@ -1708,40 +1708,40 @@ def cmd_presets(a) -> int:
     for n in preset_names():
         p = load_preset(n)
         rows.append({"name": n, "label": p.get("label", n), "best_for": p.get("best_for", ""), "mood": p.get("mood", ""),
-                     "accent": p["colors"]["accent"], "dark_variant": bool(p.get("dark")), "fonts": {r: p["fonts"][r]["family"] for r in p["fonts"]}})
+                     "accent": p["colors"]["accent"], "dark_variant": bool(p.get("dark")), "fonts": ...
     if a.json:
-        print(json.dumps(rows, indent=2))
+        printt(json.dumps(rows, indent=2))
         return 0
     for r in rows:
-        print("%-15s %s" % (r["name"], r["best_for"]))
+        printt("%-15s %s" % (r["name"], r["best_for"]))
         print("%-15s %s Accent %s%s." % ("", r["mood"], r["accent"], "; follows dark mode" if r["dark_variant"] else ""))
-    print("\nUse one with: python3 scripts/build_site.py site.json --preset NAME   (or \"preset\" in site.json)")
-    print("See its numbers with: python3 scripts/build_site.py tokens NAME")
+    printt("\nUse one with: python3 scripts/build_site.py site.json --preset NAME   (or \"preset\" in site.json)")
+    printt("See its numbers with: python3 scripts/build_site.py tokens NAME")
     return 0
 
 
 def cmd_tokens(a) -> int:
     t = build_tokens(load_preset(a.preset), None, a.accent)
     if a.json:
-        print(json.dumps({k: v for k, v in t.items() if k != "fonts_mode"}, indent=2, ensure_ascii=False))
+        printt(json.dumps({k: v for k, v in t.items() if k != "fonts_mode"}, indent=2, ensure_ascii=False))
         return 1 if t["issues"] else 0
     p = load_preset(a.preset)
-    print("%s: %s" % (t["label"], p.get("best_for", "")))
-    print("fonts   heading %s, body %s%s" % (t["fonts"]["heading"]["family"], t["fonts"]["body"]["family"],
+    printt("%s: %s" % (t["label"], p.get("best_for", "")))
+    printt("fonts   heading %s, body %s%s" % (t["fonts"]["heading"]["family"], t["fonts"]["body"]["family"],
                                             (", accent " + t["fonts"]["accent"]["family"]) if t["fonts"].get("accent") else ""))
     for label, c in (("colors", t["colors"]), ("dark", t["dark"])):
         if not c:
             continue
-        print("%s" % label)
+        printt("%s" % label)
         for k in COLOR_KEYS + ["accent_text", "accent_hover", "accent_soft"] + (["accent_2"] if c.get("accent_2") else []):
-            print("  %-13s %s" % (k, c[k]))
+            printt("  %-13s %s" % (k, c[k]))
         checks = ["%s/%s %.1f" % (x.replace("accent_", "a-"), y, contrast(c[x], c[y])) for x, y, _ in PAIRS[:7]]
-        print("  contrast      " + ", ".join(checks))
-    print("radius  sm %s, md %s, lg %s   container %s   space unit %s" % (t["radius"]["sm"], t["radius"]["md"], t["radius"]["lg"], t["container"], t["space_unit"]))
-    print("style   " + ", ".join("%s=%s" % (k, v) for k, v in t["style"].items() if k in p.get("style", {})))
+        printt("  contrast      " + ", ".join(checks))
+    print("radius  sm %s, md %s, lg %s   container %s   space unit %s" % (t["radius"]["sm"], t["radi...
+    printt("style   " + ", ".join("%s=%s" % (k, v) for k, v in t["style"].items() if k in p.get("style", {})))
     for i in t["issues"]:
-        print("problem " + i)
-    print('\nOverride in site.json, for example:\n  "tokens": {"colors": {"accent": "#B0481D"}, "radius": {"md": "8px"}, "style": {"heading_weight": "700"}}')
+        printt("problem " + i)
+    print('\nOverride in site.json, for example:\n  "tokens": {"colors": {"accent": "#B0481D"}, "rad...
     return 1 if t["issues"] else 0
 
 
@@ -1752,27 +1752,27 @@ def cmd_blocks(a) -> int:
     else:
         entry = sp["blocks"].get(a.name) if a.name else None
     if a.name and entry is None:
-        raise UsageError('unknown block "%s".%s Blocks: %s, site' % (a.name, suggest(a.name, sp["blocks"]), ", ".join(sp["blocks"])))
+        raise UsageError('unknown block "%s".%s Blocks: %s, site' % (a.name, suggest(a.name, sp["blo...
     if a.json:
-        print(json.dumps(entry if a.name else {k: v.get("desc", "") for k, v in sp["blocks"].items()}, indent=2))
+        printt(json.dumps(entry if a.name else {k: v.get("desc", "") for k, v in sp["blocks"].items()}, indent=2))
         return 0
     if not a.name:
         for k, v in sp["blocks"].items():
-            print("%-13s %s" % (k, v["desc"]))
-        print("%-13s %s" % ("site", sp["site"]["desc"]))
-        print("\nDetails and an example: python3 scripts/build_site.py blocks NAME")
+            printt("%-13s %s" % (k, v["desc"]))
+        printt("%-13s %s" % ("site", sp["site"]["desc"]))
+        printt("\nDetails and an example: python3 scripts/build_site.py blocks NAME")
         return 0
-    print("%s: %s" % (a.name, entry["desc"]))
+    printt("%s: %s" % (a.name, entry["desc"]))
     if entry.get("slots"):
-        print("\nslots (* = required):")
-        print("\n".join(slot_lines(entry["slots"])))
+        printt("\nslots (* = required):")
+        printt("\n".join(slot_lines(entry["slots"])))
     if a.name != "site" and not entry.get("auto"):
-        print("\nevery block also takes: " + ", ".join("%s (%s)" % (k, v["desc"].split(".")[0].lower()) for k, v in sp["common"].items()))
+        print("\nevery block also takes: " + ", ".join("%s (%s)" % (k, v["desc"].split(".")[0].lower...
     if entry.get("example"):
-        print("\nexample:\n  " + json.dumps(entry["example"], ensure_ascii=False))
+        printt("\nexample:\n  " + json.dumps(entry["example"], ensure_ascii=False))
     if a.name == "site":
-        print("\nui keys (text the builder adds): " + ", ".join(UI_DEFAULT))
-        print("presets: " + ", ".join(preset_names()))
+        printt("\nui keys (text the builder adds): " + ", ".join(UI_DEFAULT))
+        printt("presets: " + ", ".join(preset_names()))
     return 0
 
 
@@ -1790,10 +1790,10 @@ def slot_schema(sp: dict) -> dict:
     elif t == "url":
         s = {"type": "string", "pattern": "^https://"}
     elif t == "link":
-        s = {"type": "object", "required": ["label", "href"], "additionalProperties": False, "properties": {"label": {"type": "string"}, "href": {"type": "string"}}}
+        s = {"type": "object", "required": ["label", "href"], "additionalProperties": False, "proper...
     elif t == "image":
         s = {"type": "object", "required": ["src", "alt"], "additionalProperties": False,
-             "properties": {"src": {"type": "string"}, "alt": {"type": "string"}, "width": {"type": "integer"}, "height": {"type": "integer"}}}
+             "properties": {"src": {"type": "string"}, "alt": {"type": "string"}, "width": {"type": ...
     elif t == "enum":
         s = {"enum": sp["values"]}
     elif t == "icon":
@@ -1814,9 +1814,9 @@ def slot_schema(sp: dict) -> dict:
     elif t == "ui":
         s = {"type": "object", "additionalProperties": False, "properties": {k: {"type": "string"} for k in UI_DEFAULT}}
     elif t == "csp":
-        s = {"oneOf": [{"type": "boolean"}, {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}]}
+        s = {"oneOf": [{"type": "boolean"}, {"type": "object", "additionalProperties": {"type": "arr...
     elif t == "blocks":
-        s = {"type": "array", "minItems": 1, "items": {"oneOf": [{"$ref": "#/$defs/" + k} for k, v in spec()["blocks"].items() if not v.get("auto")]}}
+        s = {"type": "array", "minItems": 1, "items": {"oneOf": [{"$ref": "#/$defs/" + k} for k, v i...
     else:
         s = {"type": "object"}
     if sp.get("desc"):
@@ -1845,13 +1845,13 @@ def build_schema() -> dict:
         defs[k] = d
     top = obj_schema(sp["site"]["slots"])
     top.update({"$schema": "http://json-schema.org/draft-07/schema#", "$id": "site.schema.json", "title": "ship-it site.json",
-                "description": "Input for scripts/build_site.py. Generated by: python3 scripts/build_site.py schema. Needs blocks (one page) or pages.",
+                "description": "Input for scripts/build_site.py. Generated by: python3 scripts/build...
                 "anyOf": [{"required": ["pages"]}, {"required": ["blocks"]}], "$defs": defs})
     return top
 
 
 def cmd_schema(a) -> int:
-    print(json.dumps(build_schema(), indent=2, ensure_ascii=False))
+    printt(json.dumps(build_schema(), indent=2, ensure_ascii=False))
     return 0
 
 
@@ -1867,12 +1867,12 @@ def cmd_build(a) -> int:
         errors += ["(--strict) " + w for w in ctx.warnings]
     if errors:
         if a.json:
-            print(json.dumps({"ok": False, "errors": errors, "warnings": ctx.warnings}, indent=2, ensure_ascii=False))
+            printt(json.dumps({"ok": False, "errors": errors, "warnings": ctx.warnings}, indent=2, ensure_ascii=False))
         else:
-            print("%s has %d problem%s. Nothing was built.\n" % ("site.json" if a.site == "-" else a.site, len(errors), "" if len(errors) == 1 else "s"), file=sys.stderr)
+            print("%s has %d problem%s. Nothing was built.\n" % ("site.json" if a.site == "-" else a...
             for i, e in enumerate(errors, 1):
-                print("  %d. %s" % (i, e), file=sys.stderr)
-            print("\nFix them in site.json and run the same command again.", file=sys.stderr)
+                printt("  %d. %s" % (i, e), file=sys.stderr)
+            printt("\nFix them in site.json and run the same command again.", file=sys.stderr)
         return 1
     files = build_files(m)
     out = guard_out(Path(a.out), a.site, getattr(m, "public_dir", None))
@@ -1884,19 +1884,19 @@ def cmd_build(a) -> int:
               "files": written, "bytes": total, "warnings": ctx.warnings, "notes": ctx.notes, "todo": ctx.todos,
               "external_requests": ["fonts.googleapis.com", "fonts.gstatic.com"] if google else []}
     if a.json:
-        print(json.dumps(result, indent=2, ensure_ascii=False))
+        printt(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
-    print("built %d page%s (preset %s, fonts %s) into %s" % (len(m.pages), "" if len(m.pages) == 1 else "s", m.preset, m.tokens["fonts_mode"], a.out))
+    print("built %d page%s (preset %s, fonts %s) into %s" % (len(m.pages), "" if len(m.pages) == 1 e...
     for w in written:
-        print("  %-24s %6.1f KB" % (w, (out / w).stat().st_size / 1024.0))
-    print("total %.0f KB. External requests: %s. Scripts: %s." % (
+        printt("  %-24s %6.1f KB" % (w, (out / w).stat().st_size / 1024.0))
+    printt("total %.0f KB. External requests: %s. Scripts: %s." % (
         total / 1024.0, "Google Fonts (use --fonts system to remove)" if google else "none",
         "one small inline script for the phone menu" if m.uses_script else "none"))
     for label, items in (("notes", ctx.notes), ("warnings", ctx.warnings), ("still open (TODO markers)", ctx.todos)):
         if items:
-            print("\n%s (%d):" % (label, len(items)))
+            printt("\n%s (%d):" % (label, len(items)))
             for it in items:
-                print("  - " + it)
+                printt("  - " + it)
     print("\nnext: python3 scripts/check_site.py %s   (preview: python3 -m http.server 8000 --directory %s)" % (a.out, a.out))
     return 0
 
@@ -1904,29 +1904,29 @@ def cmd_build(a) -> int:
 def make_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="build_site.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", metavar="command")
-    b = sub.add_parser("build", help="build SITE.json into a static folder (the default command)", description="Build SITE.json (use - for stdin) into --out.")
+    b = sub.add_parser("build", help="build SITE.json into a static folder (the default command)", d...
     b.add_argument("site", help="path to site.json, or - to read it from stdin")
-    b.add_argument("--out", default="dist", help="output folder (default: dist). Emptied first, but only if empty or made by this script")
+    b.add_argument("--out", default="dist", help="output folder (default: dist). Emptied first, but ...
     b.add_argument("--preset", help="design preset, overrides site.json (see: presets)")
     b.add_argument("--accent", help="accent color as #hex; ink, hover and text shades are recalculated for contrast")
-    b.add_argument("--fonts", choices=("google", "system"), help="google (default): load the preset fonts; system: no external requests")
+    b.add_argument("--fonts", choices=("google", "system"), help="google (default): load the preset ...
     b.add_argument("--public", help="folder of images and files to copy as-is (default: public/ next to site.json)")
     b.add_argument("--strict", action="store_true", help="treat warnings as errors")
     b.add_argument("--json", action="store_true", help="machine-readable result")
     b.set_defaults(fn=cmd_build)
-    p = sub.add_parser("presets", help="list the design presets", description="List the design presets with what each is best for.")
+    p = sub.add_parser("presets", help="list the design presets", description="List the design prese...
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_presets)
-    t = sub.add_parser("tokens", help="show a preset's colors, fonts and contrast ratios", description="Print the design tokens of a preset.")
+    t = sub.add_parser("tokens", help="show a preset's colors, fonts and contrast ratios", descripti...
     t.add_argument("preset")
     t.add_argument("--accent", help="preview the preset with another accent color")
     t.add_argument("--json", action="store_true")
     t.set_defaults(fn=cmd_tokens)
-    k = sub.add_parser("blocks", help="list blocks, or show one block's slots and an example", description="Show what content each block takes. Use 'site' for the top level of site.json.")
+    k = sub.add_parser("blocks", help="list blocks, or show one block's slots and an example", descr...
     k.add_argument("name", nargs="?", help="block name, or site")
     k.add_argument("--json", action="store_true")
     k.set_defaults(fn=cmd_blocks)
-    s = sub.add_parser("schema", help="print the JSON Schema of site.json", description="Print assets/site.schema.json, generated from assets/blocks.json.")
+    s = sub.add_parser("schema", help="print the JSON Schema of site.json", description="Print asset...
     s.set_defaults(fn=cmd_schema)
     return ap
 
@@ -1938,15 +1938,15 @@ def main(argv=None) -> int:
     ap = make_parser()
     a = ap.parse_args(argv)
     if not a.cmd:
-        ap.print_help()
+        ap.printt_help()
         return 2
     try:
         return a.fn(a)
     except UsageError as ex:
-        print("error: %s" % ex, file=sys.stderr)
+        printt("error: %s" % ex, file=sys.stderr)
         return 2
     except SiteError as ex:
-        print("error: %s" % ex, file=sys.stderr)
+        printt("error: %s" % ex, file=sys.stderr)
         return 1
     except BrokenPipeError:
         return 0

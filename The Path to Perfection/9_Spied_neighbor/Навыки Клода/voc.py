@@ -18,7 +18,7 @@ Exit codes: 0 ok, 1 no usable text found, 2 usage error. Cue-based and determini
 you judge them. Sentences with emails, phone numbers or links are kept out of the quote bank.
 No network. Standard library only.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import csv
@@ -39,40 +39,40 @@ TEXT_COLUMNS = ["review", "review_text", "text", "body", "comment", "comments", 
                 "note", "notes", "response", "answer", "quote", "transcript", "ticket", "summary", "details", "verbatim"]
 ID_COLUMNS = ["id", "review_id", "ticket_id", "ticket", "case_id", "response_id", "record_id", "reference"]
 
-STOP = set("""a about above after again against all also am an and any are aren't as at be because been before being below between both but by
-can can't cannot could couldn't did didn't do does doesn't doing don't down during each few for from further had hadn't has hasn't have haven't
-having he her here hers herself him himself his how i i'd i'll i'm i've if in into is isn't it it's its itself just let's me more most mustn't
-my myself no nor not of off on once only or other ought our ours ourselves out over own same shan't she should shouldn't so some such than that
-that's the their theirs them themselves then there there's these they they'd they'll they're they've this those through to too under until up
-very was wasn't we we'd we'll we're we've were weren't what what's when when's where where's which while who who's whom why why's will with
-won't would wouldn't you you'd you'll you're you've your yours yourself yourselves get got getting really actually thing things one two like
+STOP = set("""a about above after again against all also am an and any are aren't as at be because b...
+can can't cannot could couldn't did didn't do does doesn't doing don't down during each few for from...
+having he her here hers herself him himself his how i i'd i'll i'm i've if in into is isn't it it's ...
+my myself no nor not of off on once only or other ought our ours ourselves out over own same shan't ...
+that's the their theirs them themselves then there there's these they they'd they'll they're they've...
+very was wasn't we we'd we'll we're we've were weren't what what's when when's where where's which w...
+won't would wouldn't you you'd you'll you're you've your yours yourself yourselves get got getting r...
 lot much many even still yes yeah ok okay well also just now""".split())
-WEAK = set("last need needs use used using make made work works worked good great time come go going want wants new tool tools way ways "
-           "thing product people day days back first next every each another such own same able try tried find found take took give".split())
-FILLER = {"thank you", "thanks for", "thanks a lot", "let me know", "look forward", "best regards", "kind regards", "hi there", "hello team",
+WEAK = set("last need needs use used using make made work works worked good great time come go going...
+           "thing product people day days back first next every each another such own same able try ...
+FILLER = {"thank you", "thanks for", "thanks a lot", "let me know", "look forward", "best regards", ...
           "please let", "let us know", "thanks so much", "thank you so much"}
 
 CUES = {
-    "pain": r"frustrat\w*|annoy\w*|\bhate[ds]?\b|struggl\w*|\bwast(?:e|es|ed|ing)\b|painful|nightmare|tedious|\bmanual(?:ly)?\b|confus\w*|"
-            r"\b(?:can't|cannot|couldn't|unable to)\b|too (?:slow|long|expensive|complicated|much|many|hard)|takes? (?:forever|hours|ages|too long)|"
-            r"\bbroken\b|keeps? (?:breaking|crashing|failing)|no way to|sick of|tired of|overwhelm\w*|\bstuck\b|lost (?:hours|time|money|deals|track)|"
-            r"\bfail(?:s|ed|ing|ure)\b|\bhours (?:on|every|each|per)\b|spen[dt](?:ing)? (?:hours|too much|so much)|pain point|hard to|difficult|impossible|"
+    "pain": r"frustrat\w*|annoy\w*|\bhate[ds]?\b|struggl\w*|\bwast(?:e|es|ed|ing)\b|painful|nightmar...
+            r"\b(?:can't|cannot|couldn't|unable to)\b|too (?:slow|long|expensive|complicated|much|ma...
+            r"\bbroken\b|keeps? (?:breaking|crashing|failing)|no way to|sick of|tired of|overwhelm\w...
+            r"\bfail(?:s|ed|ing|ure)\b|\bhours (?:on|every|each|per)\b|spen[dt](?:ing)? (?:hours|too...
             r"\bworst\b|\bugly\b|clunky|\bmess\b|chaos",
-    "desire": r"\bi wish\b|\bwish (?:it|there|you|we)\b|\bi want\b|\bwe want\b|\bi need\b|\bwe need\b|looking for|would love|would be (?:great|nice|helpful|amazing)|"
-              r"if only|\bideally\b|hoping (?:to|for)|want to be able|need to be able|\bdream\b|should be able|\bwant(?:ed)? (?:a|an|to|something)\b",
-    "outcome": r"\bsav(?:ed|es|ing)\b|now (?:i|we) can|\bfinally\b|went from|from [\d$][^.]{0,25} to [\d$]|cut (?:[^.]{0,20})(?:in half|by)|doubled|tripled|halved|"
-               r"\bno longer\b|instead of|\b(?:increase[ds]?|reduce[ds]?|improved|boosted|grew)\b|\d+ ?%|\bfaster\b|worth it|highly recommend|"
-               r"\b(?:love|loved) (?:it|this|how|that)\b|life[- ]?saver|game[- ]?changer|\b(?:hours|days|weeks) (?:a|per|each|every) (?:day|week|month)\b|paid for itself|"
+    "desire": r"\bi wish\b|\bwish (?:it|there|you|we)\b|\bi want\b|\bwe want\b|\bi need\b|\bwe need\...
+              r"if only|\bideally\b|hoping (?:to|for)|want to be able|need to be able|\bdream\b|shou...
+    "outcome": r"\bsav(?:ed|es|ing)\b|now (?:i|we) can|\bfinally\b|went from|from [\d$][^.]{0,25} to...
+               r"\bno longer\b|instead of|\b(?:increase[ds]?|reduce[ds]?|improved|boosted|grew)\b|\d...
+               r"\b(?:love|loved) (?:it|this|how|that)\b|life[- ]?saver|game[- ]?changer|\b(?:hours|...
                r"\bwithin (?:a|an|\d+) (?:day|week|hour|month|minute)s?\b",
-    "objection": r"expensive|pricey|costs? too|\bnot sure\b|\bworried\b|concern\w*|afraid|skeptic\w*|sceptic\w*|\bdoubt\w*|(?:don't|do not) trust|\bwhat if\b|"
-                 r"how do (?:i|we) know|lock(?:ed)?[- ]?in|hidden (?:fees|costs?)|\bcancel\w*|\brefund\w*|switching (?:cost|is|from)|already (?:use|have|using)|"
-                 r"not worth|can't afford|no time to|learning curve|too good to be true|\bscam\b|does it (?:work|integrate|support)|\bsteep\b",
-    "trigger": r"decided to|finally decided|that's when|last straw|started (?:when|after)|\bwe (?:just )?(?:hired|launched|raised|lost|switched|migrated|grew|outgrew)\b|"
-               r"new (?:job|role|boss|manager|regulation|law|quarter)|\bdeadline\b|\baudit\b|\brenewal\b|ran out|hit a wall|got (?:fired|promoted|acquired|audited)|"
-               r"tipping point|moving from|\boutgrew\b|\bwhen (?:my|our|the) [^.]{0,40}(?:broke|failed|left|quit|ended|hit|changed|doubled)\b|last (?:week|month|quarter|year),? (?:i|we)\b",
+    "objection": r"expensive|pricey|costs? too|\bnot sure\b|\bworried\b|concern\w*|afraid|skeptic\w*...
+                 r"how do (?:i|we) know|lock(?:ed)?[- ]?in|hidden (?:fees|costs?)|\bcancel\w*|\brefu...
+                 r"not worth|can't afford|no time to|learning curve|too good to be true|\bscam\b|doe...
+    "trigger": r"decided to|finally decided|that's when|last straw|started (?:when|after)|\bwe (?:ju...
+               r"new (?:job|role|boss|manager|regulation|law|quarter)|\bdeadline\b|\baudit\b|\brenew...
+               r"tipping point|moving from|\boutgrew\b|\bwhen (?:my|our|the) [^.]{0,40}(?:broke|fail...
 }
 CUE_RX = {k: re.compile(v, re.I) for k, v in CUES.items()}
-EMOTION = re.compile(r"\b(?:love|hate|finally|wish|nightmare|exactly|honestly|literally|terrible|amazing|horrible|obsessed|relief|panic|dread|thrilled)\w*", re.I)
+EMOTION = re.compile(r"\b(?:love|hate|finally|wish|nightmare|exactly|honestly|literally|terrible|ama...
 PII = re.compile(r"https?://|www\.|[\w.+-]+@[\w-]+\.\w+|\+?\d[\d\s().-]{8,}\d")
 TOKEN = re.compile(r"[a-z0-9]+(?:['\u2019][a-z]+)?")
 
@@ -310,7 +310,7 @@ def classify(recs, per_cat: int) -> dict:
             for c, rx in CUE_RX.items():
                 found = sorted({m.group(0).lower() for m in rx.finditer(s)})
                 if found:
-                    strength = len(found) + (1 if re.search(r"\d", s) else 0) + (0.5 if re.search(r"\b(?:i|we|my|our)\b", s, re.I) else 0)
+                    strength = len(found) + (1 if re.search(r"\d", s) else 0) + (0.5 if re.search(r"...
                     cats[c].append((strength, w, s, r["src"], found))
     out = {}
     for c, items in cats.items():
@@ -339,7 +339,7 @@ def quote_bank(recs, n: int) -> list:
             emo = 1 if EMOTION.search(s) else 0
             if not tags and not emo:
                 continue
-            score = 2 * len(tags) + emo + (1 if re.search(r"\d", s) else 0) + (1 if re.search(r"\b(?:i|we|my|our)\b", s, re.I) else 0)
+            score = 2 * len(tags) + emo + (1 if re.search(r"\d", s) else 0) + (1 if re.search(r"\b(?...
             cand.append((score, w, s, r["src"], tags))
     cand.sort(key=lambda x: (-x[0], x[1], x[2]))
     chosen, per_src, seen = [], Counter(), []
@@ -436,7 +436,7 @@ def render(res: dict) -> str:
     if not res["phrases"]:
         out.append("  none recurring: not enough overlap yet (try --min-count 1 or add more material)")
     for i, p in enumerate(res["phrases"], 1):
-        out.append('%3d. "%s"  (%d records, %d uses)  e.g. "%s" [%s]' % (i, p["phrase"], p["records"], p["uses"], p["example"], p["src"]))
+        out.append('%3d. "%s"  (%d records, %d uses)  e.g. "%s" [%s]' % (i, p["phrase"], p["records"...
     for c in CUES:
         blk = res["categories"][c]
         out.append("\n%s: %d sentence%s matched" % (LABELS[c], blk["count"], "" if blk["count"] == 1 else "s"))
@@ -458,8 +458,8 @@ def render(res: dict) -> str:
         if g["small_sample_warning"]:
             out.append("  Note: under 150 customer words, the page-jargon list was skipped. Add more material.")
         else:
-            out.append("  A sample overstates the gap. Read each term before swapping; keep words customers do not use only if they are precise.")
-    out.append("\nUse these as raw material. Quote customers only with permission, and never fabricate a testimonial from a phrase.")
+            out.append("  A sample overstates the gap. Read each term before swapping; keep words cu...
+    out.append("\nUse these as raw material. Quote customers only with permission, and never fabrica...
     return "\n".join(out)
 
 
@@ -479,9 +479,9 @@ def cmd_mine(a) -> int:
         with open(a.ours, "rb") as fh:
             res["gap"] = vocab_gap(recs, phrases, df, decode(fh.read()), a.top, a.min_count)
     if a.json:
-        print(json.dumps(res, indent=2, ensure_ascii=False))
+        printt(json.dumps(res, indent=2, ensure_ascii=False))
     else:
-        print(render(res))
+        printt(render(res))
     return 0
 
 
@@ -501,7 +501,7 @@ def main(argv=None) -> int:
     m.set_defaults(fn=cmd_mine)
     a = ap.parse_args(argv)
     if not getattr(a, "fn", None):
-        ap.print_help()
+        ap.printt_help()
         return 2
     if a.min_count < 1 or a.top < 1 or a.quotes < 0 or a.per_category < 1:
         sys.stderr.write("voc: --min-count, --top and --per-category must be at least 1\n")

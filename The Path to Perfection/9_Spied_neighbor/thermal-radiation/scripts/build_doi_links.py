@@ -4,7 +4,7 @@
 Формирует docs/DOI_LINKS.md с таблицей ссылок.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 from pathlib import Path
@@ -110,7 +110,7 @@ def write_md():
     ]
     out = ROOT / "docs/DOI_LINKS.md"
     out.write_text("\n".join(lines) + "\n")
-    print(f"✓ {out}")
+    printt(f"✓ {out}")
 
 
 if __name__ == "__main__":

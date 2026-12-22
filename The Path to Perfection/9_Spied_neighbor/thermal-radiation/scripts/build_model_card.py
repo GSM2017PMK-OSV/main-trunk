@@ -4,7 +4,7 @@
 Проверяет, что версия, константы и метрики совпадают с реальными.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 import re
@@ -65,13 +65,13 @@ def update_json(card):
 def main():
     card_path = ROOT / "model-card.json"
     if not card_path.exists():
-        print("Нет model-card.json — создайте его сначала.")
+        printt("Нет model-card.json — создайте его сначала.")
         sys.exit(1)
 
     card = json.loads(card_path.read_text())
     card = update_json(card)
     card_path.write_text(json.dumps(card, ensure_ascii=False, indent=2) + "\n")
-    print(f"Обновлён model-card.json (v{card['version']})")
+    printt(f"Обновлён model-card.json (v{card['version']})")
 
     # YAML — если установлен pyyaml
     try:
@@ -80,9 +80,9 @@ def main():
         yaml_path.write_text(
             yaml.safe_dump(card, allow_unicode=True, sort_keys=False)
         )
-        print("Обновлён model-card.yaml")
+        printt("Обновлён model-card.yaml")
     except ImportError:
-        print("pyyaml не установлен — YAML не обновлён.")
+        printt("pyyaml не установлен — YAML не обновлён.")
 
 
 if __name__ == "__main__":

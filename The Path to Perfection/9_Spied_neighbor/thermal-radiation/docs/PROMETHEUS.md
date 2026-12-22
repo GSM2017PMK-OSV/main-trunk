@@ -7,7 +7,7 @@ markdown
 - `thermal_radiation_request_duration_seconds` — гистограмма латентности.
 - `thermal_radiation_planck_calls_total` — вызовы Планка.
 - `thermal_radiation_inverse_fits_total` — обратные задачи.
-- `thermal_radiation_temperature_last_kelvin` — gauge температуры.
+- `thermal_radiation_temperatrue_last_kelvin` — gauge температуры.
 - `thermal_radiation_active_requests` — активные запросы.
 - `thermal_radiation_errors_total` — ошибки.
 

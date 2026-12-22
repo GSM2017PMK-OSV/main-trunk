@@ -3,7 +3,7 @@
 Запуск: python app/gradio_app.py
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 import gradio as gr

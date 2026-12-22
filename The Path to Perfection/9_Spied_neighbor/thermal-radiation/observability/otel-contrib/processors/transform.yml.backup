@@ -1,0 +1,8 @@
+# Пример: вычисление peak_nm из T
+processors:
+  transform/peak:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - set(attributes["thermal.peak_nm"], 2897771.955 / attributes["T"]) where attributes["T"] != nil

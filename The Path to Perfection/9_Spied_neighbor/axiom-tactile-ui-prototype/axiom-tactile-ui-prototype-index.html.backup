@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXIOM — Acoustic Instrument</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="studio-stage">
+    <div class="hardware-frame" id="hardwareFrame">
+      <!-- Layer 0: Raster Studio Chassis -->
+      <img
+        class="chassis-img"
+        src="assets/chassis_master.jpg"
+        alt="AXIOM Acoustic Instrument Hardware"
+        draggable="false"
+      />
+
+      <!-- Local Status LED Glow -->
+      <div class="status-led" id="localLed" title="Local synthesis engine active"></div>
+
+      <!-- Layer 1A: Live Recessed E-Ink Prompt Display -->
+      <div class="screen-eink" id="einkScreen">
+        <textarea
+          id="promptInput"
+          spellcheck="false"
+          aria-label="Sound description prompt"
+        >Dry metal impact with a short dusty tail</textarea>
+      </div>
+
+      <!-- Layer 1B: Big Generate Push-Dial -->
+      <button
+        type="button"
+        class="ctrl-generate"
+        id="btnGenerate"
+        title="Generate sound (Ctrl + Enter)"
+        aria-label="Generate sound"
+      >
+        <span class="generate-ring" id="generateRing"></span>
+        <img class="generate-static-metal" src="assets/generate_dial.png" alt="" draggable="false" />
+        <span class="generate-knurl" id="generateKnurl"></span>
+        <span class="lighting-cap"></span>
+      </button>
+
+      <!-- Layer 1C: Live OLED Spectrogram & Laboratory Curve Display -->
+      <div class="screen-oled" id="oledScreen">
+        <canvas id="scopeCanvas"></canvas>
+        <div class="oled-hud">
+          <div class="oled-left">
+            <span id="readoutDuration">1.10 s</span>
+            <span class="oled-slot" id="readoutSlot">Bank A</span>
+          </div>
+          <div class="oled-right">
+            <span id="readoutPeak">-0.8 dBFS</span>
+            <span class="oled-status" id="readoutStatus">Ready</span>
+          </div>
+        </div>
+        <!-- Layer 3: Subtle Diagonal Studio Glass Reflection -->
+        <div class="glass-glare"></div>
+      </div>
+
+      <!-- Layer 2: Bottom Deck Hardware Controls -->
+      <button
+        type="button"
+        class="ctrl-circle ctrl-play"
+        id="btnPlay"
+        title="Audition sound (Space)"
+        aria-label="Play"
+      >
+        <img src="assets/btn_play.png" alt="" draggable="false" />
+        <span class="btn-ring"></span>
+      </button>
+
+      <button
+        type="button"
+        class="ctrl-circle ctrl-ab"
+        id="btnAB"
+        title="Compare Bank A / B"
+        aria-label="Compare A/B"
+      >
+        <img src="assets/btn_ab.png" alt="" draggable="false" />
+        <span class="btn-ring"></span>
+      </button>
+
+      <!-- Three Rotary Knobs (Static studio-lit aluminum + Rotating knurl & enamel notch) -->
+      <div class="ctrl-knob" id="knobLength" data-param="length" role="slider" tabindex="0" aria-label="Length">
+        <img class="knob-static-metal" src="assets/knob_cap_static.png" alt="" draggable="false" />
+        <div class="knob-rotor">
+          <span class="knob-knurl-ring"></span>
+          <span class="knob-notch"></span>
+        </div>
+        <div class="knob-lighting-fixed"></div>
+        <div class="knob-tooltip">1.10 s</div>
+      </div>
+
+      <div class="ctrl-knob" id="knobGain" data-param="gain" role="slider" tabindex="0" aria-label="Gain">
+        <img class="knob-static-metal" src="assets/knob_cap_static.png" alt="" draggable="false" />
+        <div class="knob-rotor">
+          <span class="knob-knurl-ring"></span>
+          <span class="knob-notch"></span>
+        </div>
+        <div class="knob-lighting-fixed"></div>
+        <div class="knob-tooltip">0.0 dB</div>
+      </div>
+
+      <div class="ctrl-knob" id="knobSpace" data-param="space" role="slider" tabindex="0" aria-label="Space">
+        <img class="knob-static-metal" src="assets/knob_cap_static.png" alt="" draggable="false" />
+        <div class="knob-rotor">
+          <span class="knob-knurl-ring"></span>
+          <span class="knob-notch"></span>
+        </div>
+        <div class="knob-lighting-fixed"></div>
+        <div class="knob-tooltip">28%</div>
+      </div>
+
+      <!-- Export WAV Key -->
+      <button
+        type="button"
+        class="ctrl-export"
+        id="btnExport"
+        title="Download 16-bit WAV"
+        aria-label="Export WAV"
+      >
+        <img src="assets/btn_export.png" alt="" draggable="false" />
+      </button>
+
+      <!-- Optional Pipeline Inspector Overlay -->
+      <div class="inspector-overlay" id="inspectorOverlay" aria-hidden="true"></div>
+    </div>
+
+    <!-- Subtle Studio Utility Bar (outside hardware) -->
+    <footer class="studio-bar">
+      <div class="preset-group">
+        <span class="bar-label">Prompts</span>
+        <button type="button" class="bar-pill" data-prompt="Dry metal impact with a short dusty tail">Dry metal impact</button>
+        <button type="button" class="bar-pill" data-prompt="Crisp digital click with tight sub transient">Digital click</button>
+        <button type="button" class="bar-pill" data-prompt="Heavy hydraulic press thud in concrete room">Heavy impact</button>
+        <button type="button" class="bar-pill" data-prompt="Granular analog tape machine texture">Machine texture</button>
+      </div>
+      <div class="bar-actions">
+        <span class="bar-label" title="Built-in procedural Web Audio mock — no external AI model connected">Prototype · Web Audio mock (no AI)</span>
+        <button type="button" class="bar-pill bar-toggle" id="btnInspector">Show layout.json map</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

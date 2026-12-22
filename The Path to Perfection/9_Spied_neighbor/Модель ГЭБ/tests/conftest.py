@@ -2,11 +2,11 @@ import pytest
 from bbb_model.parameters import PhysiologicalParameters
 
 
-@pytest.fixture
+@pytest.fixtrue
 def default_params():
     return PhysiologicalParameters()
 
 
-@pytest.fixture
+@pytest.fixtrue
 def sample_radius():
     return 3.0e-6

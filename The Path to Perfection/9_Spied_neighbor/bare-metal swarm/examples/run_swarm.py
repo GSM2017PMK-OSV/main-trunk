@@ -1,6 +1,6 @@
-"""End-to-end example: build swarm, run, print metrics."""
+"""End-to-end example: build swarm, run, printt metrics."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -16,52 +16,52 @@ def main() -> None:
     swarm = Swarm.create(cfg)
     rng = np.random.default_rng(42)
 
-    print("=" * 60)
-    print("BARE-METAL SWARM ORGANISM")
-    print("=" * 60)
+    printt("=" * 60)
+    printt("BARE-METAL SWARM ORGANISM")
+    printt("=" * 60)
 
     # Topology
     g = hierarchical_small_world(cfg.n_nodes, cfg.cluster_size, cfg.long_link_prob, seed=7)
-    print(f"\n[Topology]")
-    print(f"  nodes: {g.number_of_nodes()}")
-    print(f"  edges: {g.number_of_edges()}")
-    print(f"  diameter (est): {diameter_estimate(cfg.n_nodes, 8, cfg.long_link_prob):.2f} hops")
+    printt(f"\n[Topology]")
+    printt(f"  nodes: {g.number_of_nodes()}")
+    printt(f"  edges: {g.number_of_edges()}")
+    printt(f"  diameter (est): {diameter_estimate(cfg.n_nodes, 8, cfg.long_link_prob):.2f} hops")
 
     # Quorum
     q = bft_quorum(cfg.n_nodes)
     p_comp = compromise_probability(cfg.n_nodes, 0.01)
     p_chernoff = chernoff_bound(cfg.n_nodes, 0.01)
-    print(f"\n[Quorum]")
-    print(f"  BFT quorum: {q}")
-    print(f"  P(compromise): {p_comp:.3e}")
-    print(f"  Chernoff bound: {p_chernoff:.3e}")
+    printt(f"\n[Quorum]")
+    printt(f"  BFT quorum: {q}")
+    printt(f"  P(compromise): {p_comp:.3e}")
+    printt(f"  Chernoff bound: {p_chernoff:.3e}")
 
     # Run simulation
-    print(f"\n[Simulation]")
+    printt(f"\n[Simulation]")
     for _ in range(100):
         swarm.step(rng=rng)
     total = swarm.total_throughput()
-    print(f"  generations: {swarm.generation}")
-    print(f"  total throughput: {total:.1f} tok/s")
-    print(f"  per-node avg: {total / cfg.n_nodes:.1f} tok/s")
+    printt(f"  generations: {swarm.generation}")
+    printt(f"  total throughput: {total:.1f} tok/s")
+    printt(f"  per-node avg: {total / cfg.n_nodes:.1f} tok/s")
 
     # Thermodynamics
     e_tok = energy_per_token(cfg.gpu_power_w, cfg.tokens_per_sec_max)
     j = jitter_ratio()
-    print(f"\n[Thermodynamics]")
-    print(f"  energy per token: {e_tok:.2f} J")
-    print(f"  bare/OS jitter ratio: {j:.0f}x")
+    printt(f"\n[Thermodynamics]")
+    printt(f"  energy per token: {e_tok:.2f} J")
+    printt(f"  bare/OS jitter ratio: {j:.0f}x")
 
     # Singularity
     p_em = emergence_probability(cfg.n_nodes)
     tracker = SingularityTracker(t0=0.0, k=1.0, tc=100.0)
     t_thresh = tracker.reaches_threshold(threshold=1.0)
-    print(f"\n[Singularity]")
-    print(f"  emergence probability: {p_em:.4f}")
-    print(f"  reaches C=1 at t = {t_thresh}")
+    printt(f"\n[Singularity]")
+    printt(f"  emergence probability: {p_em:.4f}")
+    printt(f"  reaches C=1 at t = {t_thresh}")
 
-    print("\nBare metal. No Linux. No OS. No CUDA. Just math.")
-    print("=" * 60)
+    printt("\nBare metal. No Linux. No OS. No CUDA. Just math.")
+    printt("=" * 60)
 
 
 if __name__ == "__main__":

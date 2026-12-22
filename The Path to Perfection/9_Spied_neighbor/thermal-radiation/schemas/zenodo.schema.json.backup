@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://your-org.github.io/thermal-radiation/schemas/zenodo.schema.json",
+  "title": "Zenodo Metadata",
+  "description": "Схема валидации .zenodo.json",
+  "type": "object",
+  "required": [
+    "title", "description", "creators", "license",
+    "access_right", "upload_type"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 300
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 5000
+    },
+    "creators": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "affiliation": { "type": "string" },
+          "orcid": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[X\\d]$"
+          }
+        }
+      }
+    },
+    "contributors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "ContactPerson", "DataCollector", "DataCurator",
+              "DataManager", "Distributor", "Editor", "HostingInstitution",
+              "Other", "Producer", "ProjectLeader", "ProjectManager",
+              "ProjectMember", "RegistrationAgency", "RegistrationAuthority",
+              "RelatedPerson", "Researcher", "ResearchGroup",
+              "RightsHolder", "Sponsor", "Supervisor", "WorkPackageLeader"
+            ]
+          },
+          "affiliation": { "type": "string" },
+          "orcid": { "type": "string" }
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "license": {
+      "type": "string",
+      "enum": ["MIT", "Apache-2.0", "BSD-3-Clause", "CC-BY-4.0", "CC0-1.0", "GPL-3.0"]
+    },
+    "access_right": {
+      "type": "string",
+      "enum": ["open", "embargoed", "restricted", "closed"]
+    },
+    "upload_type": {
+      "type": "string",
+      "enum": ["software", "dataset", "publication", "image", "poster", "presentation"]
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{3}$"
+    },
+    "related_identifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["identifier", "relation", "scheme"],
+        "properties": {
+          "identifier": { "type": "string" },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "isSupplementTo", "isSupplementedBy", "isPartOf",
+              "hasPart", "isVersionOf", "hasVersion",
+              "isAlternateIdentifier", "isCitedBy", "cites",
+              "isDerivedFrom", "isSourceOf", "isDocumentedBy"
+            ]
+          },
+          "scheme": {
+            "type": "string",
+            "enum": ["url", "doi", "arxiv", "handle", "isbn", "pmid"]
+          }
+        }
+      }
+    },
+    "communities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["identifier"],
+        "properties": {
+          "identifier": { "type": "string" }
+        }
+      }
+    },
+    "grants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" }
+        }
+      }
+    },
+    "version": { "type": "string" },
+    "publication_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "doi": { "type": "string", "pattern": "^10\\." }
+  },
+  "additionalProperties": false
+}

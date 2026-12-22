@@ -1,0 +1,158 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "thermal-radiation-datasets",
+  "description": "Наборы данных для thermal-radiation: спектр Солнца (ASTM G173/E-490) и спектр CMB (COBE/FIRAS).",
+  "version": "0.8.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/your-org/thermal-radiation/tree/main/data",
+  "creator": {
+    "@type": "Organization",
+    "name": "thermal-radiation contributors"
+  },
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "sun-spectrum",
+      "name": "sun_spectrum.csv",
+      "description": "Спектр Солнца (ASTM G173/E-490): wavelength_nm, extraterrestrial, global",
+      "contentUrl": "https://raw.githubusercontent.com/your-org/thermal-radiation/main/data/sun_spectrum.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "REPLACE_SHA256_SUN"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cmb-spectrum",
+      "name": "cmb_spectrum.csv",
+      "description": "Спектр CMB (COBE/FIRAS): frequency_ghz, intensity, uncertainty",
+      "contentUrl": "https://raw.githubusercontent.com/your-org/thermal-radiation/main/data/cmb_spectrum.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "REPLACE_SHA256_CMB"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sun-records",
+      "name": "sun_spectrum",
+      "description": "Записи спектра Солнца",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sun/wavelength_nm",
+          "name": "wavelength_nm",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": { "@id": "sun-spectrum" },
+            "extract": { "column": "wavelength_nm" }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sun/extraterrestrial",
+          "name": "extraterrestrial",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": { "@id": "sun-spectrum" },
+            "extract": { "column": "extraterrestrial" }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sun/global",
+          "name": "global",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": { "@id": "sun-spectrum" },
+            "extract": { "column": "global" }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cmb-records",
+      "name": "cmb_spectrum",
+      "description": "Записи спектра CMB",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "cmb/frequency_ghz",
+          "name": "frequency_ghz",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": { "@id": "cmb-spectrum" },
+            "extract": { "column": "frequency_ghz" }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cmb/intensity",
+          "name": "intensity",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": { "@id": "cmb-spectrum" },
+            "extract": { "column": "intensity" }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "cmb/uncertainty",
+          "name": "uncertainty",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": { "@id": "cmb-spectrum" },
+            "extract": { "column": "uncertainty" }
+          }
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "thermal radiation",
+    "black-body",
+    "solar spectrum",
+    "CMB",
+    "COBE/FIRAS",
+    "ASTM G173"
+  ],
+  "citeAs": "thermal-radiation contributors (2025). thermal-radiation-datasets. https://doi.org/10.5281/zenodo.REPLACE"
+}

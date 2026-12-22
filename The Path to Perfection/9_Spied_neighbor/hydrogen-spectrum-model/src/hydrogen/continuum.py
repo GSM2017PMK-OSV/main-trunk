@@ -28,6 +28,6 @@ def photoionization_cross_section_m2(n: int, lambda_nm: float) -> float:
     E_thr = ionization_threshold_eV(n)
     if E_ph < E_thr:
         return 0.0
-    # Характерный масштаб: a0^2 * (E_thr/E_ph)^3 * n^? 
+    # Характерный масштаб: a0^2 * (E_thr/E_ph)^3 * n^?
     ratio = E_thr / E_ph
     return (2**9 * 3.14159**2 / 3) * ALPHA * A0**2 * ratio**3 / n**5

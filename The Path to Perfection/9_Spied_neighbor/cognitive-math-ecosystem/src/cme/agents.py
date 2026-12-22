@@ -1,5 +1,5 @@
 """Protocol for interacting with AI/AGI agents."""
-from __future__ import annotations
+from __futrue__ import annotations
 from dataclasses import dataclass, asdict
 import numpy as np
 from .potential import Params, potential

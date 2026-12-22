@@ -1,22 +1,22 @@
-Fairy tale princess
+Fairy tale printcess
 ====================
 
 WHAT IS IN HERE
 
-  fairy-tale-princess-base.glb
+  fairy-tale-printcess-base.glb
       The model.
       Drop it into Unity, Godot, Unreal, Blender, or anything that reads glTF.
 
-  fairy-tale-princess-base.mjs
+  fairy-tale-printcess-base.mjs
       The same asset as a three.js module, with every knob still live.
 
   index.html
       A complete working page: double-click it. It needs an internet
       connection the first time, for three.js from unpkg.com.
-      It carries a copy of fairy-tale-princess-base.mjs inside it, because browsers refuse
+      It carries a copy of fairy-tale-printcess-base.mjs inside it, because browsers refuse
       ES modules on file:// URLs. Serve the folder instead:
           python3 -m http.server
-      and it loads fairy-tale-princess-base.mjs from beside it, so your edits to that file
+      and it loads fairy-tale-printcess-base.mjs from beside it, so your edits to that file
       show up on reload.
 
 THIS IS THE PUBLISHED VERSION
@@ -26,12 +26,12 @@ THIS IS THE PUBLISHED VERSION
 
 IN CODE
 
-    import createAsset from './fairy-tale-princess-base.mjs';
+    import createAsset from './fairy-tale-printcess-base.mjs';
     scene.add(createAsset({}));
 
   createAsset() with no arguments always gives you the published asset back,
   so knobs are safe to add one at a time.
-  Every knob, its type and its range: https://polyfork.dev/cdn/fairy-tale-princess-base-params.json
+  Every knob, its type and its range: https://polyfork.dev/cdn/fairy-tale-printcess-base-params.json
 
 Licence
 
@@ -41,7 +41,7 @@ either licence, your choice:
 1. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
    Use, share, modify, re-upload and sell them, commercially too, as long as you
    credit Polyfork and say if you changed them. The credit line:
-   Fairy tale princess by Polyfork (https://polyfork.dev/asset/fairy-tale-princess-base), CC BY 4.0
+   Fairy tale printcess by Polyfork (https://polyfork.dev/asset/fairy-tale-printcess-base), CC BY 4.0
 
 2. The Polyfork licence, below: no credit needed, but no redistributing the files.
 
@@ -60,4 +60,4 @@ refund.
 
 Full terms: https://polyfork.dev/licensing
 
-https://polyfork.dev/asset/fairy-tale-princess-base
+https://polyfork.dev/asset/fairy-tale-printcess-base

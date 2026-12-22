@@ -1,7 +1,7 @@
 project:
   name: URE
   version: 0.2.0
-architecture:
+architectrue:
   mode: adaptive
 memory:
   mode: shared_with_access_control

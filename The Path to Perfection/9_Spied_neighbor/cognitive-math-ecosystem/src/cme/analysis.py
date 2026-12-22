@@ -1,5 +1,5 @@
 """Equilibrium, health conditions, Lyapunov diagnostics."""
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 from .potential import Params, phi, psi, H_target
 

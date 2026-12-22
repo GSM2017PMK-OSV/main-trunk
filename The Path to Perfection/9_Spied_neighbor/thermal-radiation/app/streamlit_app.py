@@ -3,7 +3,7 @@
 Запуск: streamlit run app/streamlit_app.py
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 import streamlit as st

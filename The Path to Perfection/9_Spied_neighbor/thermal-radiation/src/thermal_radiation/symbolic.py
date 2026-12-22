@@ -6,7 +6,7 @@
 - предельные переходы Планк → Рэлей—Джинс и Планк → Вин.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import sympy as sp
 

@@ -4,7 +4,7 @@ A more useful and scientifically honest next step: a modular tide toolkit separa
 (1) fundamental Earth–Moon–Sun tide-generating potential from
 (2) local ocean response represented by harmonic constants.
 
-## Why this architecture?
+## Why this architectrue?
 
 The gravitational potential is global and can be derived from Newtonian mechanics.
 The actual coastal water level is strongly controlled by bathymetry, coastlines,

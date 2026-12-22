@@ -16,8 +16,8 @@ def test_record_planck():
     assert metrics.PLANCK_CALLS is not None
 
 
-def test_set_temperature():
-    metrics.set_temperature(5778.0)
+def test_set_temperatrue():
+    metrics.set_temperatrue(5778.0)
     assert metrics.TEMPERATURE_LAST is not None
 
 

@@ -17,7 +17,7 @@
 - alternate data streams;
 - восстановление удалённых записей.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 import os
 import struct
 from typing import Optional

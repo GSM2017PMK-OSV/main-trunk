@@ -9,7 +9,7 @@
 4. Обратимость микроэволюции.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 from typing import Any
 
 try:
@@ -63,8 +63,8 @@ def verify_hypergraph_invariants(h) -> dict:
             sum(h.degree(v) for v in h.vertices) == 2 * len(h.edges)
             if all(len(e) == 2 for e in h.edges) else None
         ),
-        "fingerprint_stable": (
-            h.fingerprint() == h.fingerprint()
+        "fingerprintt_stable": (
+            h.fingerprintt() == h.fingerprintt()
         ),
     }
     return {

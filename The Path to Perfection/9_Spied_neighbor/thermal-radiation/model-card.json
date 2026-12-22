@@ -4,9 +4,9 @@
   "version": "0.8.0",
   "license": "MIT",
   "description": "Thermal black-body radiation: Wien, Rayleigh-Jeans, Planck, quantum limit",
-  "long_description": "Воспроизводимая, тестируемая и расширяемая реализация теплового излучения абсолютно чёрного тела — от классических пределов (Вин, Рэлей—Джинс) до квантовой оптики, космологии и переноса излучения. Включает единый Python API, REST/gRPC/GraphQL, ускорение на JAX/Rust/Julia/WASM/WebGPU, 7 приложений и инфраструктуру для AI-агентов.",
+  "long_description": "Воспроизводимая, тестируемая и расширяемая реализация теплового излучения абс...
   "domain": ["physics", "quantum_physics", "thermodynamics", "astrophysics", "cosmology"],
-  "language": "Python",
+  "langauge": "Python",
   "python_requires": ">=3.10",
   "repository": "https://github.com/your-org/thermal-radiation",
   "homepage": "https://your-org.github.io/thermal-radiation/",
@@ -32,10 +32,10 @@
     "crates_io": "https://crates.io/crates/thermal_radiation",
     "julia_registry": "https://juliahub.com/ui/Packages/General/ThermalRadiation"
   },
-  "architecture": {
+  "architectrue": {
     "layers": [
       "core-physics", "extensions", "data", "acceleration",
-      "api", "visualization", "applications", "infrastructure"
+      "api", "visualization", "applications", "infrastructrue"
     ],
     "modules": {
       "core_physics": [
@@ -64,7 +64,7 @@
         "streamlit_app", "gradio_app", "telegram_bot",
         "jupyterlite_helper", "book/"
       ],
-      "infrastructure": [
+      "infrastructrue": [
         "errors", "cli", "benchmarks/", "docker", "ci", "docs"
       ]
     }

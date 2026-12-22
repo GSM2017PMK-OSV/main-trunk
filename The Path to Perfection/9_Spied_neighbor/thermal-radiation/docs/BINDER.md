@@ -14,7 +14,7 @@ https://mybinder.org/v2/gh/your-org/thermal-radiation/main?urlpath=lab/tree/note
 
 ## Бейдж
 ```markdown
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/your-org/thermal-radiation/main?urlpath=lab/tree/notebooks/01_thermal_radiation.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/your-org/thermal-radiati...
 ```
 
 Альтернативы

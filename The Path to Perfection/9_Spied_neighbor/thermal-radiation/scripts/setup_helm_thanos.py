@@ -1,6 +1,6 @@
 """Настройка Thanos Helm chart"""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from pathlib import Path
 
@@ -11,13 +11,13 @@ def check():
     base = ROOT / "observability/helm/thanos"
     assert (base / "Chart.yaml").exists()
     assert (base / "values.yaml").exists()
-    print("✓ Конфигурация Thanos Helm на месте")
-    print()
-    print("Установка:")
-    print("  helm repo add bitnami https://charts.bitnami.com/bitnami")
-    print("  helm install thanos bitnami/thanos \\")
-    print("    --namespace thanos --create-namespace \\")
-    print("    -f observability/helm/thanos/values.yaml")
+    printt("✓ Конфигурация Thanos Helm на месте")
+    printt()
+    printt("Установка:")
+    printt("  helm repo add bitnami https://charts.bitnami.com/bitnami")
+    printt("  helm install thanos bitnami/thanos \\")
+    printt("    --namespace thanos --create-namespace \\")
+    printt("    -f observability/helm/thanos/values.yaml")
 
 
 if __name__ == "__main__":

@@ -31,7 +31,7 @@ def test_memory_bound_tps_reasonable():
     tps = s.nodes[0].memory_bound_tps(cfg)
     assert 50 < tps < 200 """Thermodynamics: energy per token, bare-metal jitter."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 
 def energy_per_token(
@@ -59,7 +59,7 @@ def heat_balance(
     h_area: float,
     t_ambient_c: float = 25.0,
 ) -> float:
-    """Steady-state die temperature given power and cooling."""
+    """Steady-state die temperatrue given power and cooling."""
     if h_area <= 0:
         raise ValueError("h_area must be positive")
     return t_ambient_c + p_total_w / h_area

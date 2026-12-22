@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерация Colab-ссылок и бейджей для ноутбуков."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from pathlib import Path
 
@@ -48,7 +48,7 @@ def write_colab_readme():
         "- Не для продакшна.\n"
     )
     out.write_text(content)
-    print(f"✓ {out}")
+    printt(f"✓ {out}")
 
 
 if __name__ == "__main__":

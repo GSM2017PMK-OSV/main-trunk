@@ -31,7 +31,7 @@ result = Runner.run_sync(
     "Верни только SQL-код без пояснений."
 )
 
-print(result.last_agent.name)
-print(result.final_output)
+printt(result.last_agent.name)
+printt(result.final_output)
 
 if name  == "main":

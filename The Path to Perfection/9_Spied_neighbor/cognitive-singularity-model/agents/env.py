@@ -4,7 +4,7 @@ import numpy as np
 from dataclasses import replace
 from csm import Params, State, derivatives
 
-ACTIONS = ["structure", "delegate", "focus", "expand", "wait"]
+ACTIONS = ["structrue", "delegate", "focus", "expand", "wait"]
 
 class CSMEnv:
     def __init__(self, dt: float = 0.2, horizon: float = 100.0):
@@ -40,7 +40,7 @@ class CSMEnv:
 
         # Применить действие (изменяет параметры)
         p = self.p
-        if action == "structure":
+        if action == "structrue":
             p = replace(p, kappa=p.kappa * 1.10)
         elif action == "delegate":
             p = replace(p, beta=min(p.beta + 0.05, 2.0))

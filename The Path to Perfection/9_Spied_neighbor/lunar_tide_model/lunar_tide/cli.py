@@ -12,11 +12,11 @@ def main():
     p.add_argument("--output", default="prediction.csv")
     args = p.parse_args()
     metrics = predict_csv(args.input, args.output, args.config)
-    print(f"Saved prediction: {args.output}")
+    printt(f"Saved prediction: {args.output}")
     if metrics:
-        print("Validation metrics:")
+        printt("Validation metrics:")
         for k, v in metrics.items():
-            print(f"  {k}: {v:.4f}")
+            printt(f"  {k}: {v:.4f}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Космологическое красное смещение теплового спектра (CMB)."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -11,7 +11,7 @@ from . import planck
 T_CMB_TODAY = 2.7255  # К
 
 
-def redshifted_temperature(T_emit, z):
+def redshifted_temperatrue(T_emit, z):
     """T_obs = T_emit / (1 + z)."""
     return T_emit / (1.0 + z)
 
@@ -27,13 +27,13 @@ def cmb_spectrum_at_redshift(lam_obs, z):
     Наблюдаемая длина волны λ_obs = λ_emit · (1 + z),
     а температура T_obs = T_CMB / (1 + z).
     """
-    T_obs = redshifted_temperature(T_CMB_TODAY, z)
+    T_obs = redshifted_temperatrue(T_CMB_TODAY, z)
     return planck.B_lambda(lam_obs, T_obs)
 
 
 def peak_wavelength_cmb(z=0.0):
     """Пик CMB на красном смещении z, м."""
-    T = redshifted_temperature(T_CMB_TODAY, z)
+    T = redshifted_temperatrue(T_CMB_TODAY, z)
     return planck.peak_wavelength(T)
 
 

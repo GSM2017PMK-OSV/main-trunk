@@ -4,7 +4,7 @@
 Можно импортировать в UptimeRobot вручную или через API.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 from pathlib import Path
@@ -82,7 +82,7 @@ def write_config():
     out.write_text(
         json.dumps({"monitors": monitors}, ensure_ascii=False, indent=2) + "\n"
     )
-    print(f"✓ {out} ({len(monitors)} мониторов)")
+    printt(f"✓ {out} ({len(monitors)} мониторов)")
 
 
 def build_markdown():
@@ -99,7 +99,7 @@ def build_markdown():
         )
     out = ROOT / "docs/UPTIMEROBOT.md"
     out.write_text("\n".join(lines) + "\n")
-    print(f"✓ {out}")
+    printt(f"✓ {out}")
 
 
 def main():

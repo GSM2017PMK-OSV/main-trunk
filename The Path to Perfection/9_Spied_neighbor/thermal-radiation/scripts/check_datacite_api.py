@@ -3,7 +3,7 @@
 API: https://api.datacite.org/dois/<DOI>
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 import sys
@@ -38,10 +38,10 @@ def check(doi, timeout=15):
 
 def main():
     if len(sys.argv) < 2:
-        print("Использование: check_datacite_api.py <DOI>")
+        printt("Использование: check_datacite_api.py <DOI>")
         sys.exit(1)
     res = check(sys.argv[1])
-    print(json.dumps(res, ensure_ascii=False, indent=2))
+    printt(json.dumps(res, ensure_ascii=False, indent=2))
     sys.exit(0 if res["ok"] else 1)
 
 

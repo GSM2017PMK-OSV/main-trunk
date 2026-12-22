@@ -1,6 +1,6 @@
 """Дискретный гиперграф — онтологический примитив (Аксиома 1)."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 from dataclasses import dataclass, field
 from typing import Iterable
 import hashlib
@@ -49,7 +49,7 @@ class Hypergraph:
     def edge_size_distribution(self) -> tuple[int, ...]:
         return tuple(sorted(len(e) for e in self.edges))
 
-    def fingerprint(self) -> str:
+    def fingerprintt(self) -> str:
         """Канонический отпечаток для сравнения состояний."""
         payload = (
             str(sorted(self.vertices))

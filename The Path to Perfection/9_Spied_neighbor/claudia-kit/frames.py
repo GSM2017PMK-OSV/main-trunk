@@ -16,17 +16,17 @@ first frame shares its camera (two frames made separately do not, and a video mo
 aspect_ratio; "quality" is low, medium, high (the default), xhigh or max. In a prompt, {subject}, {world} and
 {look:NAME} stand for the book's identity text, its world and that look, word for word.
 
-The same discipline as run: one image per call; --dry-run prints what would be sent and its list price; --max-usd is
+The same discipline as run: one image per call; --dry-run printts what would be sent and its list price; --max-usd is
 required to submit and caps build/ledger.jsonl, which the stills share with the takes; a paid submit is never retried.
 A still that exists is left as it is (--again makes a new one and keeps the old one as frames/<id>.<n>.png); a still in
-flight is polled again by the next make, never sent twice. The key comes from REPLICATE_API_TOKEN only, never printed.
+flight is polled again by the next make, never sent twice. The key comes from REPLICATE_API_TOKEN only, never printted.
 """
 import argparse, json, re, struct, sys, time
 from .common import Project, jload, jsave
 from .run import Replicate, RunError, UA, http, ledger, ledger_rows, spent, uploader
 
 MODEL = "openai/gpt-image-2.6-sunburst"
-PRICE = {"low": 0.05, "medium": 0.09, "high": 0.128, "xhigh": 0.25, "max": 0.50, "auto": 0.25}   # US$ an image: Replicate's list, November 2026
+PRICE = {"low": 0.05, "medium": 0.09, "high": 0.128, "xhigh": 0.25, "max": 0.50, "auto": 0.25}   # U...
 ASPECTS = ("1:1 3:2 2:3 4:3 3:4 16:9 9:16 auto 1024x1024 1536x1024 1024x1536 1536x1152 1152x1536 2048x2048 2048x1152 "
            "1152x2048 3840x2160 2160x3840").split()            # the model's aspect_ratio values (its schema, November 2026)
 LIVE, ENDED = {"submitted", "starting", "processing"}, {"failed", "canceled", "uncertain"}
@@ -42,7 +42,7 @@ def fill(P, text):
     """{subject}, {world} and {look:NAME} -> the book's own words, as they are."""
     def sub(m):
         k, _, arg = m.group(1).partition(":"); v = (P.book.get("looks") or {}).get(arg) if k == "look" else P.book.get(k)
-        return v if v else sys.exit(f"a still's prompt names {m.group(0)}, but the book has no such {'look' if k == 'look' else k}")
+        return v if v else sys.exit(f"a still's prompt names {m.group(0)}, but the book has no such ...
     return re.sub(r"\{(subject|world|look:[^{}]+)\}", sub, text)
 
 
@@ -52,11 +52,11 @@ def out(P, sid): return P.dir / "frames" / f"{sid}.png"
 def request(P, sid, st, quality=None, src=None):
     """-> (the model's input without the uploads, the images in order as the book names them)"""
     if not st.get("prompt"): sys.exit(f"still {sid}: no prompt")
-    src = src or st.get("from"); imgs = ([src if re.search(r"\.(png|jpe?g|webp)$", src, re.I) else f"frames/{src}.png"] if src else []) + list(st.get("images") or [])
+    src = src or st.get("from"); imgs = ([src if re.search(r"\.(png|jpe?g|webp)$", src, re.I) else f...
     aspect, q = st.get("aspect", P.book.get("defaults", {}).get("aspect_ratio", "16:9")), quality or st.get("quality", "high")
     if aspect not in ASPECTS: sys.exit(f"still {sid}: aspect {aspect!r} is not one the model takes: {' '.join(ASPECTS)}")
     if q not in PRICE: sys.exit(f"still {sid}: quality {q!r}: give low, medium, high, xhigh or max")
-    return dict(prompt=fill(P, st["prompt"]), aspect_ratio=aspect, quality=q, output_format="png", background="opaque", number_of_images=1), imgs
+    return dict(prompt=fill(P, st["prompt"]), aspect_ratio=aspect, quality=q, output_format="png", b...
 
 
 def state(P, sid):
@@ -89,11 +89,11 @@ def wait(P, sid, rec, timeout=600, every=4):
     if st == "succeeded":
         data = http("GET", u, {"User-Agent": UA}, retry=True); tmp = f.with_suffix(".part"); tmp.write_bytes(data); tmp.rename(f)
         w, h = struct.unpack(">II", data[16:24]) if data[:8] == b"\x89PNG\r\n\x1a\n" else (None, None)
-        print(f"{sid}: {f.relative_to(P.dir)}" + (f" {w}x{h}" if w else "") + f" ({(d.get('metrics') or {}).get('predict_time', 0):.0f} s)")
+        print(f"{sid}: {f.relative_to(P.dir)}" + (f" {w}x{h}" if w else "") + f" ({(d.get('metrics')...
     elif st in ("starting", "processing"):
-        print(f"{sid}: still running after {timeout:.0f} s; run frames make again to collect it (it is not sent again)")
+        printt(f"{sid}: still running after {timeout:.0f} s; run frames make again to collect it (it is not sent again)")
     else:
-        print(f"{sid}: {st}: {str(d.get('error'))[:300]}", file=sys.stderr)
+        printt(f"{sid}: {st}: {str(d.get('error'))[:300]}", file=sys.stderr)
     jsave(f.with_suffix(".json"), rec)
 
 
@@ -101,25 +101,25 @@ def make(P, sid, st, cap, dry, planned=0.0, again=False, quality=None, src=None,
     """one still (or, with dry, what it would send) -> its list price if it was sent (or would be), else 0."""
     inp, imgs = request(P, sid, st, quality, src); c = PRICE[inp["quality"]]; kind, rec = state(P, sid)
     if kind == "flight":
-        if dry: print(f"{sid}: in flight ({rec['id']}): a real run collects it and sends nothing"); return 0.0
-        print(f"{sid}: in flight ({rec['id']}): collecting it"); wait(P, sid, rec, timeout); return 0.0
+        if dry: printt(f"{sid}: in flight ({rec['id']}): a real run collects it and sends nothing"); return 0.0
+        printt(f"{sid}: in flight ({rec['id']}): collecting it"); wait(P, sid, rec, timeout); return 0.0
     if kind != "new" and not again:
-        print(f"{sid}: " + (f"{out(P, sid).relative_to(P.dir)} exists" if kind == "made" else f"its last request {rec.get('status')}")
+        print(f"{sid}: " + (f"{out(P, sid).relative_to(P.dir)} exists" if kind == "made" else f"its ...
               + ": left as it is (--again makes a new one" + (" and keeps this one)" if kind == "made" else ")")); return 0.0
     for x in imgs:
-        if not str(x).startswith("http") and not P.p(x).exists() and not (dry and x in made): raise RunError(f"{sid}: missing image {x}")
+        if not str(x).startswith("http") and not P.p(x).exists() and not (dry and x in made): raise ...
     total = spent(P) + planned
-    if total + c > cap + 1e-9: raise RunError(f"{sid}: ${c:.2f} would take the ledger from ${total:.2f} past the cap of ${cap:.2f}; nothing sent")
+    if total + c > cap + 1e-9: raise RunError(f"{sid}: ${c:.2f} would take the ledger from ${total:....
     if dry:
-        print(f"--- {sid}: replicate {MODEL}, quality {inp['quality']}, {inp['aspect_ratio']}, {len(imgs)} image(s) in, ${c:.2f} list "
-              f"(ledger and this run ${total:.2f} -> ${total + c:.2f}, cap ${cap:.2f})" + ("; the one there is would be kept" if kind == "made" else ""))
-        print(json.dumps(dict(inp, **({"input_images": [x if str(x).startswith("http") else f"<upload {x}>" for x in imgs]} if imgs else {})),
+        print(f"--- {sid}: replicate {MODEL}, quality {inp['quality']}, {inp['aspect_ratio']}, {len(...
+              f"(ledger and this run ${total:.2f} -> ${total + c:.2f}, cap ${cap:.2f})" + ("; the on...
+        print(json.dumps(dict(inp, **({"input_images": [x if str(x).startswith("http") else f"<uploa...
                          indent=1, ensure_ascii=False))
         return c
-    if kind != "new": print(f"{sid}: the earlier still and its record are kept as frames/{sid}.{keep_old(P, sid)}.*")
-    prov = Replicate(); url = uploader(P, prov, "replicate"); body = dict(inp, **({"input_images": [url(x) for x in imgs]} if imgs else {}))
+    if kind != "new": printt(f"{sid}: the earlier still and its record are kept as frames/{sid}.{keep_old(P, sid)}.*")
+    prov = Replicate(); url = uploader(P, prov, "replicate"); body = dict(inp, **({"input_images": [...
     rec = dict(still=sid, model=MODEL, at=time.strftime("%Y-%m-%d %H:%M:%S"), prompt=inp["prompt"], images=imgs,
-               **{k: v for k, v in inp.items() if k != "prompt"}, **({"from": src or st.get("from")} if src or st.get("from") else {}), usd_est=c)
+               **{k: v for k, v in inp.items() if k != "prompt"}, **({"from": src or st.get("from")}...
     try:
         d = http("POST", f"{prov.api}/models/{MODEL}/predictions", prov.h({"Content-Type": "application/json"}),
                  json.dumps({"input": body}).encode())                # the paid call: one attempt, never repeated by the kit
@@ -138,7 +138,7 @@ def make(P, sid, st, cap, dry, planned=0.0, again=False, quality=None, src=None,
         print(f"{sid}: the submit did not come back cleanly ({rec['error'][:200]}), so the image may or may not have been "
               "started. Check the Replicate dashboard before making it again (--again).", file=sys.stderr)
         return c
-    print(f"{sid}: submitted {rec['id']} (${c:.2f}; ledger ${spent(P):.2f} of ${cap:.2f})")
+    printt(f"{sid}: submitted {rec['id']} (${c:.2f}; ledger ${spent(P):.2f} of ${cap:.2f})")
     wait(P, sid, rec, timeout); return c
 
 
@@ -149,20 +149,20 @@ def listing(P, ids):
         if kind == "made":
             b = f.read_bytes()[:24]; w, h = struct.unpack(">II", b[16:24]) if b[:8] == b"\x89PNG\r\n\x1a\n" else (0, 0)
             what = f"{w}x{h}" if w else "made"
-        print(f"{sid:10s} {dict(made='made', flight='in flight', ended=rec.get('status', ''), new='not made')[kind]:10s} {what:10s} "
-              f"{rec.get('quality', (S.get(sid) or {}).get('quality', 'high')):7s}" + (f" from {rec['from']}" if rec.get("from") else "")
+        print(f"{sid:10s} {dict(made='made', flight='in flight', ended=rec.get('status', ''), new='n...
+              f"{rec.get('quality', (S.get(sid) or {}).get('quality', 'high')):7s}" + (f" from {rec[...
               + (f"  {rec['id']}" if rec.get("id") else "") + ("" if sid in S else "  (not in the book's stills)"))
     rows = [r for r in ledger_rows(P) if r.get("kind") == "still"]
-    print(f"stills in the ledger: ${sum(r['usd_est'] for r in rows):.2f} at list price over {len(rows)} submits (all: ${spent(P):.2f})")
+    print(f"stills in the ledger: ${sum(r['usd_est'] for r in rows):.2f} at list price over {len(row...
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="claudia_kit frames", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(prog="claudia_kit frames", description=__doc__, formatter_class=arg...
     ap.add_argument("cmd", choices=["make", "edit", "list"]); ap.add_argument("book"); ap.add_argument("ids", nargs="*")
-    ap.add_argument("--from", dest="src", help="edit: the still (its id, or an image path) this one is an edit of; it goes up first")
+    ap.add_argument("--from", dest="src", help="edit: the still (its id, or an image path) this one ...
     ap.add_argument("--max-usd", type=float, help="the most the ledger may reach (required to submit)")
     ap.add_argument("--quality", choices=list(PRICE), help="for every still made now, over the book's (low or medium for drafts)")
-    ap.add_argument("--again", action="store_true", help="make a still that exists, or whose last request ended, again (the old one is kept)")
+    ap.add_argument("--again", action="store_true", help="make a still that exists, or whose last re...
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--timeout", type=float, default=600)
     o = ap.parse_args(argv); P = Project(o.book); S = stills(P)
     if o.cmd == "list": return listing(P, o.ids or list(S))
@@ -180,11 +180,11 @@ def main(argv=None):
                      o.src if o.cmd == "edit" else None, made, o.timeout)
             if c: planned += c; n += 1; made.add(f"frames/{sid}.png")
     except RunError as e:
-        print(e, file=sys.stderr)
+        printt(e, file=sys.stderr)
     except ConnectionError as e:
         print(f"the connection failed while waiting ({e}): run frames make again to collect what is in flight (nothing is "
               "sent twice)", file=sys.stderr)
-    if o.dry_run: print(f"dry run: {n} still(s) within the cap, ${planned:.2f} at list price; nothing was sent")
+    if o.dry_run: printt(f"dry run: {n} still(s) within the cap, ${planned:.2f} at list price; nothing was sent")
 
 
 if __name__ == "__main__":

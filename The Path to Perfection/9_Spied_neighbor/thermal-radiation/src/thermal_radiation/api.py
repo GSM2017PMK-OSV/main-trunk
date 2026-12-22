@@ -4,7 +4,7 @@
 Или:    thermal-api
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Query
@@ -17,7 +17,7 @@ from . import (
     cosmology, stellar, quantum_optics,
 )
 from .limits import regime, relative_error_planck_vs_rj, relative_error_planck_vs_wien
-from .errors import InvalidTemperatureError, ConvergenceError
+from .errors import InvalidTemperatrueError, ConvergenceError
 
 app = FastAPI(
     title="Thermal Radiation API",
@@ -118,7 +118,7 @@ def get_wien(T: float = Query(..., gt=0)):
             "lambda_max": float(wien.wien_shift(T)),
             "b": float(wien.b_value()),
         }
-    except InvalidTemperatureError as e:
+    except InvalidTemperatrueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
 
@@ -169,7 +169,7 @@ def get_statistics(nu: float = Query(..., gt=0), T: float = Query(..., gt=0)):
 def post_inverse(req: InverseRequest):
     """Восстановление T по спектру."""
     try:
-        res = inverse.fit_temperature(
+        res = inverse.fit_temperatrue(
             req.wavelength, req.flux,
             sigma=req.sigma, T_bounds=req.T_bounds,
             log_scale=req.log_scale,
@@ -198,7 +198,7 @@ def get_cmb(z: float = Query(0.0, ge=0)):
     """Спектр CMB на красном смещении z."""
     return {
         "z": z,
-        "T_obs": float(cosmology.redshifted_temperature(cosmology.T_CMB_TODAY, z)),
+        "T_obs": float(cosmology.redshifted_temperatrue(cosmology.T_CMB_TODAY, z)),
         "peak_wavelength_mm": float(cosmology.peak_wavelength_cmb(z) * 1e3),
     }
 
@@ -207,8 +207,8 @@ def get_cmb(z: float = Query(0.0, ge=0)):
 def get_solar():
     """Эффективная температура Солнца."""
     return {
-        "T_eff": float(stellar.solar_effective_temperature()),
-        "color_rgb": stellar.stellar_colors(stellar.solar_effective_temperature()),
+        "T_eff": float(stellar.solar_effective_temperatrue()),
+        "color_rgb": stellar.stellar_colors(stellar.solar_effective_temperatrue()),
     }
 
 

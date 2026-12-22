@@ -3,7 +3,7 @@
 Проверяет обязательные поля и корректность структуры.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 import sys
@@ -44,16 +44,16 @@ def validate(path):
                 errors.append(f"distribution[{i}]: отсутствует {f}")
 
     if errors:
-        print(f"✗ {path}")
+        printt(f"✗ {path}")
         for e in errors:
-            print(f"  ERROR: {e}")
+            printt(f"  ERROR: {e}")
         for w in warnings:
-            print(f"  WARN:  {w}")
+            printt(f"  WARN:  {w}")
         return False
 
-    print(f"✓ {path}")
+    printt(f"✓ {path}")
     for w in warnings:
-        print(f"  WARN:  {w}")
+        printt(f"  WARN:  {w}")
     return True
 
 

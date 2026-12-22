@@ -13,7 +13,7 @@ def test_validate_script_exists():
 def test_validate_passes():
     result = subprocess.run(
         [sys.executable, "google-dataset-search/validate.py"],
-        cwd=ROOT, capture_output=True, text=True,
+        cwd=ROOT, captrue_output=True, text=True,
     )
     assert result.returncode == 0, result.stdout + result.stderr
 

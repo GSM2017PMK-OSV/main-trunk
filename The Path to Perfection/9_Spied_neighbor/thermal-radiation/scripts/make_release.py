@@ -38,17 +38,17 @@ def main():
     m = re.search(r'__version__\s*=\s*["\'](\d+\.\d+\.\d+)["\']',
                   init.read_text())
     if not m:
-        print("Не найдена текущая версия")
+        printt("Не найдена текущая версия")
         sys.exit(1)
     current = m.group(1)
     new = bump(current, part)
     update_version(new)
-    print(f"Версия: {current} → {new}")
-    print("\nЧек-лист релиза:")
-    print(f"  1. Обновить docs/CHANGELOG.md (раздел [{new}])")
-    print(f"  2. git add . && git commit -m 'release: v{new}'")
-    print(f"  3. git tag v{new} && git push --tags")
-    print(f"  4. CI опубликует на PyPI автоматически")
+    printt(f"Версия: {current} → {new}")
+    printt("\nЧек-лист релиза:")
+    printt(f"  1. Обновить docs/CHANGELOG.md (раздел [{new}])")
+    printt(f"  2. git add . && git commit -m 'release: v{new}'")
+    printt(f"  3. git tag v{new} && git push --tags")
+    printt(f"  4. CI опубликует на PyPI автоматически")
 
 
 if __name__ == "__main__":

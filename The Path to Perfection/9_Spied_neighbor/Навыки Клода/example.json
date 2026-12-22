@@ -2,14 +2,14 @@
   "_meta": {
     "version": "1.0",
     "updated": "2026-09-29",
-    "notes": "Worked example of a finished HANDOFF.json (kind: writing). Every verbatim value occurs literally in the thread it came from."
+    "notes": "Worked example of a finished HANDOFF.json (kind: writing). Every verbatim value occurs...
   },
   "title": "Fieldnote launch email sequence",
   "date": "2026-09-29",
   "recipient": "ai",
   "kind": "writing",
-  "objective": "Ship a 3-email launch sequence for Fieldnote (a note-taking app) to freelance designers, in a professional tone, and get it to the agency contact for scheduling before the deadline.",
-  "current_state": "All three emails and the unsubscribe footer are drafted and merged into one HTML file for the email platform. The email 1 subject line is fixed and approved. Audience: freelance designers. Outline: announcement, proof, last call; all three sections are drafted and none is signed off beyond the subject line. Legal has not yet approved the footer wording, so the merged file is a draft.",
+  "objective": "Ship a 3-email launch sequence for Fieldnote (a note-taking app) to freelance design...
+  "current_state": "All three emails and the unsubscribe footer are drafted and merged into one HTML...
   "decisions": [
     {
       "what": "Professional tone, not playful",
@@ -17,7 +17,7 @@
     },
     {
       "what": "Three-email arc: announcement, proof, last call",
-      "why": "The user approved this structure; each email stays under 150 words."
+      "why": "The user approved this structrue; each email stays under 150 words."
     },
     {
       "what": "No A/B test on the subject line",

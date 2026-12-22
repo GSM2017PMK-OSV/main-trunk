@@ -26,7 +26,7 @@ def test_anisotropic_inertia():
 
 def test_four_tips():
     c = make_cross()
-    assert len(c.capture_points()) == 4
+    assert len(c.captrue_points()) == 4
 
 
 def test_arm_tension_lower_than_sphere():

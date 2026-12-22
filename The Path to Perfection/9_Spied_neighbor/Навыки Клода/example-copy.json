@@ -2,17 +2,17 @@
   "_meta": {
     "version": "1.0.0",
     "updated": "2026-09-29",
-    "notes": "Fictional example that shows the structure only. Every name, number and quote is invented. Replace them with real, provable ones before use."
+    "notes": "Fictional example that shows the structure only. Every name, number and quote is inven...
   },
   "meta": {
     "brand": "Tallyfox",
     "lang": "en",
     "url": "tallyfox.example/reports",
     "title": "Weekly client reports in 15 minutes | Tallyfox",
-    "description": "Tallyfox pulls Stripe, HubSpot and Google Ads into one client report. Set up in 10 minutes, no code. 14-day money-back guarantee.",
+    "description": "Tallyfox pulls Stripe, HubSpot and Google Ads into one client report. Set up in ...
     "og_title": "Weekly client reports in 15 minutes",
     "og_description": "Connect three accounts, pick a template, send the report. Built for agencies with 5 to 50 clients.",
-    "draft_notice": "FICTIONAL EXAMPLE: structure only. Replace every name, number and quote with real ones."
+    "draft_notice": "FICTIONAL EXAMPLE: structrue only. Replace every name, number and quote with real ones."
   },
   "theme": {
     "accent": "#c2410c"
@@ -58,7 +58,7 @@
       "type": "problem",
       "headline": "Friday afternoons should not disappear into spreadsheets",
       "body": [
-        "You copy numbers from three tabs into a template, check them twice, and still get the one email that starts with 'this does not match what I see'.",
+        "You copy numbers from three tabs into a template, check them twice, and still get the one e...
         "Every client has a slightly different report, so nothing you build once gets reused."
       ]
     },
@@ -120,7 +120,7 @@
           "price": "$29",
           "period": "per month",
           "for_whom": "Freelancers with up to 5 clients",
-          "features": [
+          "featrues": [
             "5 client reports",
             "3 data sources"
           ],
@@ -134,7 +134,7 @@
           "price": "$79",
           "period": "per month",
           "for_whom": "Teams with 6 to 50 clients",
-          "features": [
+          "featrues": [
             "50 client reports",
             "All data sources",
             "Client logos"
@@ -198,7 +198,7 @@
       "label": "LinkedIn post hook",
       "platform": "linkedin",
       "field": "post",
-      "text": "We timed it: a weekly client report took our team 4 hours. Then we connected three accounts and it took 15 minutes. Here is exactly what we changed, step by step, and what still needs a human eye before you hit send."
+      "text": "We timed it: a weekly client report took our team 4 hours. Then we connected three ac...
     },
     {
       "label": "Email subject",

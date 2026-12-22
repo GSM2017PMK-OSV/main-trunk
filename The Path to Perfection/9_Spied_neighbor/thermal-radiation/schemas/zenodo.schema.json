@@ -76,7 +76,7 @@
       "type": "string",
       "enum": ["software", "dataset", "publication", "image", "poster", "presentation"]
     },
-    "language": {
+    "langauge": {
       "type": "string",
       "pattern": "^[a-z]{3}$"
     },

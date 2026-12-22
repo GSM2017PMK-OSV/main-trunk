@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "page-content.schema.json",
   "title": "Page copy",
-  "description": "A landing page as structured copy. Section types use the same vocabulary as the ship-it site builder: hero, proof_bar (proof-bar), benefits (features), how_it_works (steps), testimonials, pricing, faq, final_cta (cta). Aliases in parentheses are accepted and normalised. scripts/preview.py validates a copy file against this schema (a practical subset of JSON Schema) and renders it.",
+  "description": "A landing page as structured copy. Section types use the same vocabulary as the sh...
   "type": "object",
   "required": ["sections"],
   "properties": {
@@ -18,7 +18,7 @@
         "og_title": {"type": "string", "maxLength": 200},
         "og_description": {"type": "string", "maxLength": 500},
         "url": {"type": "string", "maxLength": 200, "description": "Shown in the search preview only."},
-        "draft_notice": {"type": "string", "maxLength": 200, "description": "Banner shown at the top of the preview, for example that the content is a fictional example."}
+        "draft_notice": {"type": "string", "maxLength": 200, "description": "Banner shown at the top...
       }
     },
     "theme": {
@@ -32,7 +32,7 @@
       "items": {
         "oneOf": [
           {"$ref": "#/$defs/hero"}, {"$ref": "#/$defs/proof_bar"}, {"$ref": "#/$defs/problem"}, {"$ref": "#/$defs/benefits"},
-          {"$ref": "#/$defs/how_it_works"}, {"$ref": "#/$defs/testimonials"}, {"$ref": "#/$defs/pricing"}, {"$ref": "#/$defs/faq"},
+          {"$ref": "#/$defs/how_it_works"}, {"$ref": "#/$defs/testimonials"}, {"$ref": "#/$defs/pric...
           {"$ref": "#/$defs/final_cta"}
         ]
       }
@@ -149,7 +149,7 @@
           "type": "array", "minItems": 1, "maxItems": 3,
           "items": {"type": "object", "required": ["name", "price"],
                     "properties": {"name": {"type": "string", "maxLength": 40}, "price": {"type": "string", "maxLength": 30},
-                                   "period": {"type": "string", "maxLength": 30}, "for_whom": {"type": "string", "maxLength": 160},
+                                   "period": {"type": "string", "maxLength": 30}, "for_whom": {"type...
                                    "features": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 120}},
                                    "recommended": {"type": "boolean"}, "cta": {"$ref": "#/$defs/cta"}}}
         }

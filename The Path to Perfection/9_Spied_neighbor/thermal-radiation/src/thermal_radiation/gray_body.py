@@ -1,6 +1,6 @@
 """Модель серого тела: ε(λ) — спектральная излучательная способность."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 

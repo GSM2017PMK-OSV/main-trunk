@@ -38,7 +38,7 @@ class Simulation:
             for step in range(n):
                 t = step * cfg.DT
                 balloon.step(cfg.DT)
-                target = balloon.capture_point()
+                target = balloon.captrue_point()
                 if hit_time is None and lasso.hits(target, t):
                     hit_time = t
                     break

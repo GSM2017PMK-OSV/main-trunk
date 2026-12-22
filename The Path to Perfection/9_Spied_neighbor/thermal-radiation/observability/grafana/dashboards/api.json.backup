@@ -1,0 +1,66 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps" } },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "id": 1,
+      "targets": [
+        {
+          "expr": "sum by (endpoint) (rate(thermal_radiation_requests_total[5m]))",
+          "legendFormat": "{{endpoint}}"
+        }
+      ],
+      "title": "REST API: запросы",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "id": 2,
+      "targets": [
+        {
+          "expr": "sum by (endpoint) (rate(thermal_radiation_request_duration_seconds_sum[5m])) / sum by (endpoint) (rate(thermal_radiation_request_duration_seconds_count[5m]))",
+          "legendFormat": "{{endpoint}}"
+        }
+      ],
+      "title": "REST API: средняя латентность",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "id": 3,
+      "targets": [
+        {
+          "expr": "sum by (status) (rate(thermal_radiation_requests_total[5m]))",
+          "legendFormat": "{{status}}"
+        }
+      ],
+      "title": "REST API: статусы",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "ops" } },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "id": 4,
+      "targets": [
+        {
+          "expr": "rate(thermal_radiation_inverse_fits_total[5m])",
+          "legendFormat": "{{method}}"
+        }
+      ],
+      "title": "Обратные задачи",
+      "type": "timeseries"
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["thermal-radiation", "api"],
+  "title": "thermal-radiation — API",
+  "uid": "thermal-radiation-api",
+  "version": 1
+}

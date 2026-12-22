@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерирует конфигурацию Better Stack (альтернатива UptimeRobot)."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 from pathlib import Path
@@ -65,7 +65,7 @@ def write_config():
     out.write_text(
         json.dumps({"monitors": monitors}, ensure_ascii=False, indent=2) + "\n"
     )
-    print(f"✓ {out} ({len(monitors)} мониторов)")
+    printt(f"✓ {out} ({len(monitors)} мониторов)")
 
 
 if __name__ == "__main__":

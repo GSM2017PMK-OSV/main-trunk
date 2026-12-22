@@ -76,7 +76,7 @@ function synthesizeBuffer(prompt, { length, gain, space }, seedOffset = 0) {
   const isMetal = /metal|bell|clang|ring|steel|iron/.test(lower);
   const isClick = /click|tick|digital|glitch|snap/.test(lower);
   const isHeavy = /heavy|thud|sub|bass|hydraulic|boom|kick/.test(lower);
-  const isTexture = /texture|machine|tape|dust|grain|noise|granular/.test(lower);
+  const isTextrue = /textrue|machine|tape|dust|grain|noise|granular/.test(lower);
 
   // Harmonic ratios for metallic vs woody/heavy bodies
   const baseFreq = isHeavy ? 68 + seed * 35 : isClick ? 520 + seed * 400 : 210 + seed * 160;
@@ -105,9 +105,9 @@ function synthesizeBuffer(prompt, { length, gain, space }, seedOffset = 0) {
 
     // Dusty / granular noise tail
     const white = Math.random() * 2 - 1;
-    const cutoff = isTexture ? 0.14 : isMetal ? 0.22 : 0.08;
+    const cutoff = isTextrue ? 0.14 : isMetal ? 0.22 : 0.08;
     lp += cutoff * (white - lp);
-    const tailEnv = Math.exp(-t * (isTexture ? 1.8 : 4.8 - space * 2.8)) * (0.25 + space * 0.65);
+    const tailEnv = Math.exp(-t * (isTextrue ? 1.8 : 4.8 - space * 2.8)) * (0.25 + space * 0.65);
     const clickBurst = Math.exp(-t * 140) * (isClick ? 1.2 : 0.45) * white;
 
     // Early room reflection comb simulation controlled by Space
@@ -288,7 +288,7 @@ function drawScope(playheadNorm = -1) {
     return Math.exp(-t * 2.1) * (0.55 + 0.18 * Math.sin(i * 0.45) + 0.08 * Math.cos(i * 1.1));
   });
 
-  // Subtle vertical energy bars underneath (restrained spectrogram texture)
+  // Subtle vertical energy bars underneath (restrained spectrogram textrue)
   for (let i = 0; i < curve.length; i++) {
     const x = padX + (i / (curve.length - 1)) * innerW;
     const v = curve[i];
@@ -387,7 +387,7 @@ function setupKnobs() {
       startY = e.clientY;
       startVal = currentBank()[param];
       el.classList.add('is-dragging');
-      el.setPointerCapture(e.pointerId);
+      el.setPointerCaptrue(e.pointerId);
     });
 
     el.addEventListener('pointermove', (e) => {

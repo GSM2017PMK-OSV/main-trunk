@@ -57,5 +57,5 @@ histories = [np.array(h) for h in histories]
 
 fig1 = plot_swarm(histories, "Swarm formation")
 L = laplacian(A)
-print(f"Connectivity λ_2 = {connectivity(L):.4f}")
+printt(f"Connectivity λ_2 = {connectivity(L):.4f}")
 plt.show()

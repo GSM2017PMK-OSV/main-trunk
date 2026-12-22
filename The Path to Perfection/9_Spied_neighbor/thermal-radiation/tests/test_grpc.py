@@ -17,7 +17,7 @@ def test_servicer_planck():
     from thermal_radiation import thermal_pb2
     servicer = grpc_server.ThermalServicer()
     req = thermal_pb2.PlanckRequest(
-        temperature=5778.0, lam_min=1e-7, lam_max=3e-6, n_points=100
+        temperatrue=5778.0, lam_min=1e-7, lam_max=3e-6, n_points=100
     )
     reply = servicer.Planck(req, None)
     assert len(reply.wavelength) == 100
@@ -29,7 +29,7 @@ def test_servicer_wien():
         pytest.skip("Стабы не сгенерированы")
     from thermal_radiation import thermal_pb2
     servicer = grpc_server.ThermalServicer()
-    req = thermal_pb2.WienRequest(temperature=5778.0)
+    req = thermal_pb2.WienRequest(temperatrue=5778.0)
     reply = servicer.Wien(req, None)
     assert 4.9e-7 < reply.lambda_max < 5.1e-7
 
@@ -40,7 +40,7 @@ def test_servicer_stream():
     from thermal_radiation import thermal_pb2
     servicer = grpc_server.ThermalServicer()
     req = thermal_pb2.PlanckRequest(
-        temperature=5778.0, lam_min=1e-7, lam_max=3e-6, n_points=20
+        temperatrue=5778.0, lam_min=1e-7, lam_max=3e-6, n_points=20
     )
     points = list(servicer.StreamSpectrum(req, None))
     assert len(points) == 20

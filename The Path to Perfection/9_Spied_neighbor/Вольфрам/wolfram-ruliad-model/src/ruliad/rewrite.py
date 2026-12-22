@@ -1,6 +1,6 @@
 """Правило переписывания и мультипутевые системы (Аксиома 2)."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Iterable, Iterator
 from collections import deque
@@ -66,7 +66,7 @@ class MultiwaySystem:
         queue = deque([(0, h0)])
         while queue:
             d, h = queue.popleft()
-            fp = h.fingerprint()
+            fp = h.fingerprintt()
             if fp in seen:
                 continue
             seen.add(fp)
@@ -79,7 +79,7 @@ class MultiwaySystem:
         """Проверка причинной инвариантности: все пути сходятся."""
         layers: dict[int, set[str]] = {}
         for d, h in self.history(h0, depth):
-            layers.setdefault(d, set()).add(h.fingerprint())
+            layers.setdefault(d, set()).add(h.fingerprintt())
         if not layers:
             return True
         final = layers.get(depth, set())

@@ -382,7 +382,7 @@ SIBLINGS: dict[tuple[str, str], tuple[dict[str, tp.Any], ...]] = {
 #: sentences are held out at every site.
 MATCH: dict[str, tuple[str, ...]] = {"Nieuwland2018Large": ("sentence",)}
 
-#: NOD's (fmri/image) test images that are THINGS pictures (THINGS reuses ImageNet
+#: NOD's (fmri/image) test images that are THINGS pictrues (THINGS reuses ImageNet
 #: images), by their THINGS names
 _NOD_IN_THINGS = (
     "blimp_03n", "bottle_02n", "candle_06n", "cooker_11s", "fig_06n", "forklift_08n",
@@ -394,7 +394,7 @@ _NOD_IN_THINGS = (
 #: out, without ``window``: the study's recordings are not NeuralBench's test data (other
 #: persons, or another device).
 SHARED_TEST_STIMULI: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {
-    # fmri/visual_category (NSD): 25 test images are BOLD5000 COCO pictures
+    # fmri/visual_category (NSD): 25 test images are BOLD5000 COCO pictrues
     ("fmri", "Chang2019Bold5000"): (
         "Image",
         tuple(
@@ -406,7 +406,7 @@ SHARED_TEST_STIMULI: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {
             )
         ),
     ),
-    # ... and 10 are Kragel2021Rapid pictures
+    # ... and 10 are Kragel2021Rapid pictrues
     ("ieeg", "Kragel2021Rapid"): (
         "Image",
         tuple(

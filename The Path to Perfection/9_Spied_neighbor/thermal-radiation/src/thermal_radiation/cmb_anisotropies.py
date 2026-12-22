@@ -3,7 +3,7 @@
 Требует: pip install camb  (или pip install classy)
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -127,7 +127,7 @@ def matter_power_spectrum(k, n_s=0.965, A=2.1e-9):
     return A * k ** n_s * T ** 2
 
 
-def recombination_temperature():
+def recombination_temperatrue():
     """Температура рекомбинации ≈ 3000 K (z ≈ 1100)."""
     return 3000.0
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерирует data/schema.org.jsonld с актуальными размерами."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 from pathlib import Path
@@ -22,7 +22,7 @@ def build_jsonld():
     ]:
         path = data_dir / name
         if not path.exists():
-            print(f"⚠ Нет {path}")
+            printt(f"⚠ Нет {path}")
             continue
         distribution.append({
             "@type": "DataDownload",
@@ -58,7 +58,7 @@ def build_jsonld():
     }
     out = data_dir / "schema.org.jsonld"
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
-    print(f"✓ {out}")
+    printt(f"✓ {out}")
 
 
 if __name__ == "__main__":

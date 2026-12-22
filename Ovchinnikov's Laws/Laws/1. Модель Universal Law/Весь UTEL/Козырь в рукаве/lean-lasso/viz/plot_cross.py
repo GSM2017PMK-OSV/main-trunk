@@ -29,7 +29,7 @@ def plot_cross(out_dir="output"):
     omegas = np.zeros(n)
     for i in range(n):
         c.step(cfg.DT)
-        traj[i] = c.capture_points()
+        traj[i] = c.captrue_points()
         omegas[i] = np.linalg.norm(c.omega)
 
     fig = plt.figure(figsize=(14, 5))

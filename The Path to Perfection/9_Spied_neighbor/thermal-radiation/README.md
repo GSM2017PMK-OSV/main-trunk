@@ -27,11 +27,11 @@ pip install -e .
 [![PyPI](https://img.shields.io/pypi/v/thermal-radiation.svg)](https://pypi.org/project/thermal-radiation/)
 [![Python](https://img.shields.io/pypi/pyversions/thermal-radiation.svg)](https://pypi.org/project/thermal-radiation/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/your-org/thermal-radiation/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/thermal-radiation/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-%E2%89%A585%25-brightgreen.svg)](https://github.com/your-org/thermal-radiation/actions/workflows/ci.yml)
+[![CI](https://github.com/your-org/thermal-radiation/actions/workflows/ci.yml/badge.svg)](https://gi...
+[![Coverage](https://img.shields.io/badge/coverage-%E2%89%A585%25-brightgreen.svg)](https://github.c...
 [![Docs](https://img.shields.io/badge/docs-Sphinx-blue.svg)](https://your-org.github.io/thermal-radiation/)
 [![Book](https://img.shields.io/badge/book-Jupyter%20Book-orange.svg)](https://your-org.github.io/thermal-radiation/book/)
-[![conda-forge](https://img.shields.io/conda/vn/conda-forge/thermal-radiation.svg)](https://anaconda.org/conda-forge/thermal-radiation)
+[![conda-forge](https://img.shields.io/conda/vn/conda-forge/thermal-radiation.svg)](https://anaconda...
 [![crates.io](https://img.shields.io/crates/v/thermal_radiation.svg)](https://crates.io/crates/thermal_radiation)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.REPLACE.svg)](https://doi.org/10.5281/zenodo.REPLACE)
 
@@ -41,9 +41,9 @@ pip install -e .
 абсолютно чёрного тела — от классических пределов до квантовой оптики,
 космологии и переноса излучения.
 
-- [thermal-radiation](https://github.com/your-org/thermal-radiation) — Тепловое излучение: Планк, Вин, Рэлей—Джинс, квантовый предел. Python, Rust, Julia, WASM, WebGPU.
-[![Version](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/your-org/thermal-radiation/main/shields/version.json)](https://github.com/your-org/thermal-radiation/releases)
-[![DOI](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/your-org/thermal-radiation/main/shields/doi.json)](https://doi.org/10.5281/zenodo.REPLACE)
+- [thermal-radiation](https://github.com/your-org/thermal-radiation) — Тепловое излучение: Планк, Ви...
+[![Version](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/your-org/thermal-r...
+[![DOI](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/your-org/thermal-radia...
 [![Croissant](https://img.shields.io/badge/croissant-valid-brightgreen.svg)](data/croissant.json)
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)

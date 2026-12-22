@@ -1,5 +1,5 @@
 """Potential V(X; A, L) and its gradient. Single source of all equations."""
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 from dataclasses import dataclass
 

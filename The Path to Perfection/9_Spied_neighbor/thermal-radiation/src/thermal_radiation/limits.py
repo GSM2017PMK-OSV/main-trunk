@@ -1,6 +1,6 @@
 """Проверка принципа соответствия: Планк → классика при hν ≪ kT."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -45,8 +45,8 @@ def correspondence_check(T=300.0, nu_low=1e9, nu_high=1e15):
         err_w = float(relative_error_planck_vs_wien(nu, T))
         rows.append((nu, x, regime(nu, T), err_rj, err_w))
     header = f"{'ν, Гц':>12} {'x=hν/kT':>10} {'режим':>12} {'err_RJ':>10} {'err_Wien':>10}"
-    print(header)
-    print("-" * len(header))
+    printt(header)
+    printt("-" * len(header))
     for nu, x, reg, er, ew in rows:
-        print(f"{nu:12.2e} {x:10.3e} {reg:>12} {er:10.2e} {ew:10.2e}")
+        printt(f"{nu:12.2e} {x:10.3e} {reg:>12} {er:10.2e} {ew:10.2e}")
     return rows

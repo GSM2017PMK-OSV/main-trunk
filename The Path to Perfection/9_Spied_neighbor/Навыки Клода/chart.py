@@ -14,7 +14,7 @@ One idea per chart. Titles state the takeaway (--title), a subtitle gives units 
 Direct labels instead of legends, Okabe-Ito palette, zero-based bars, dates formatted by span, viewBox-responsive.
 Without --out the SVG goes to stdout. Exit codes: 0 ok, 2 usage or data problem.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import json
@@ -62,7 +62,7 @@ def ycol(t, name):
         return [1.0] * t.n_rows
     j = t.index(name)
     if t.infos[j]["type"] not in P.NUMERIC_TYPES:
-        raise UsageError("column '%s' is %s, not a number. Use a numeric column, or the word count." % (t.header[j], t.infos[j]["type"]))
+        raise UsageError("column '%s' is %s, not a number. Use a numeric column, or the word count."...
     return t.values(j)
 
 
@@ -74,7 +74,7 @@ def write(a, svg):
     if a.out and a.out != "-":
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(svg)
-        print("wrote %s (%d bytes)" % (a.out, len(svg.encode("utf-8"))), file=sys.stderr)
+        printt("wrote %s (%d bytes)" % (a.out, len(svg.encode("utf-8"))), file=sys.stderr)
     else:
         sys.stdout.write(svg)
 
@@ -182,10 +182,10 @@ def cmd_line(a):
     single = len(groups) == 1
     name0 = list(groups)[0]
     c = canvas(a, "%s by %s" % (a.y if not a.group else ynames[0], by or a.x),
-               "%s%s" % ({"sum": "Total", "mean": "Average", "count": "Count"}[a.agg] if a.y != "count" else "Count", (" per " + by) if by else ""),
+               "%s%s" % ({"sum": "Total", "mean": "Average", "count": "Count"}[a.agg] if a.y != "cou...
                desc="Line chart of %s" % ", ".join(groups))
     lm = left_margin(ticks, step, fmt)
-    end_txt = [(S.fmt_num(list(g.values())[-1], step, **fmt) if single else "%s  %s" % (S.trunc(k, 22), S.fmt_num(list(g.values())[-1], step, **fmt)))
+    end_txt = [(S.fmt_num(list(g.values())[-1], step, **fmt) if single else "%s  %s" % (S.trunc(k, 2...
                for k, g in groups.items()]
     x0, x1 = lm, a.width - 16 - max(S.text_w(x, 12.5) for x in end_txt) - 26
     ytop, ybot = c.top + 6, a.height - c.bottom - 26
@@ -226,7 +226,7 @@ def cmd_line(a):
     else:
         pos = S.spread_labels([(e[0], e[1]) for e in ends], 15, ytop + 4, ybot)
         for y, name, col, v in ends:
-            c.text(xsc(allx[-1]) + 10, pos[name] + 4, "%s  %s" % (S.trunc(name, 22), S.fmt_num(v, step, **fmt)), 12, "start", fill=col, weight="600")
+            c.text(xsc(allx[-1]) + 10, pos[name] + 4, "%s  %s" % (S.trunc(name, 22), S.fmt_num(v, st...
     for i, n in enumerate(notes):
         c.text(a.width - 16, a.height - 10 - 13 * i, n, 11, "end", "m")
     write(a, c.render())
@@ -307,7 +307,7 @@ def cmd_bar(a, horizontal=False):
             c.text(x0 - 8, y + row_h / 2 + 4, S.trunc(k, 28), 12, "end", "t")
             xa, xb = sorted((xs(0), xs(v)))
             c.rect(xa, y + row_h * 0.15, xb - xa, row_h * 0.7, fill=col, rx=2)
-            c.text(xb + 6 if v >= 0 else xa - 6, y + row_h / 2 + 4, S.fmt_num(v, **fmt), 12, "start" if v >= 0 else "end", "t", weight="600")
+            c.text(xb + 6 if v >= 0 else xa - 6, y + row_h / 2 + 4, S.fmt_num(v, **fmt), 12, "start"...
         c.line(xs(0), c.top, xs(0), h - c.bottom, cls="ax")
         write(a, c.render())
         return
@@ -354,7 +354,7 @@ def cmd_scatter(a):
     sampled = len(pts) > 1500
     plot = pts[::math.ceil(len(pts) / 1500)] if sampled else pts
     fmt = fmt_of(a)
-    c = canvas(a, "%s vs %s" % (a.y, a.x), "Each dot is one row%s" % (" (%d of %d shown)" % (len(plot), len(pts)) if sampled else ""),
+    c = canvas(a, "%s vs %s" % (a.y, a.x), "Each dot is one row%s" % (" (%d of %d shown)" % (len(plo...
                desc="Scatter plot of %s against %s" % (a.y, a.x))
     xt, xstep = S.nice_ticks(min(p[0] for p in pts), max(p[0] for p in pts), 6)
     yt, ystep = S.nice_ticks(min(p[1] for p in pts), max(p[1] for p in pts), 5)
@@ -375,7 +375,7 @@ def cmd_scatter(a):
     if a.fit:
         r = stats.ols([p[0] for p in pts], [p[1] for p in pts])
         xa, xb = min(p[0] for p in pts), max(p[0] for p in pts)
-        c.line(xs(xa), ys(r["intercept"] + r["slope"] * xa), xs(xb), ys(r["intercept"] + r["slope"] * xb), stroke="#1f2328", width=2, dash="6 4")
+        c.line(xs(xa), ys(r["intercept"] + r["slope"] * xa), xs(xb), ys(r["intercept"] + r["slope"] ...
         rr = stats.pearson([p[0] for p in pts], [p[1] for p in pts])["r"]
         c.text(x1, ytop + 12, "r = %.2f (n = %d)" % (rr, len(pts)), 12, "end", "t", weight="600", halo=True)
     if names:
@@ -461,7 +461,7 @@ def cmd_waterfall(a):
         if not br or "steps" not in br:
             raise UsageError("that JSON has no bridge (run drivers.py --json on a file with at least one dimension)")
         start, end = br["start"], br["end"]
-        labels = [(br["start_label"], start, "total")] + [(s["label"], s["value"], "step") for s in br["steps"]] + [(br["end_label"], end, "total")]
+        labels = [(br["start_label"], start, "total")] + [(s["label"], s["value"], "step") for s in ...
         title = "What moved %s: %s to %s" % (br["metric"], br["start_label"], br["end_label"])
         sub = "Change by %s" % br["dimension"]
         pct = br.get("pct", False) or a.pct
@@ -588,12 +588,12 @@ def main(argv=None):
     try:
         if a.cmd in ("line", "bar", "hbar", "scatter", "hist") and not a.file:
             raise UsageError("give a data file")
-        {"line": cmd_line, "bar": cmd_bar, "hbar": lambda x: cmd_bar(x, True), "scatter": cmd_scatter, "hist": cmd_hist, "waterfall": cmd_waterfall}[a.cmd](a)
+        {"line": cmd_line, "bar": cmd_bar, "hbar": lambda x: cmd_bar(x, True), "scatter": cmd_scatte...
     except (UsageError, dataio.DataError, stats.UsageError) as ex:
-        print("error: %s" % ex, file=sys.stderr)
+        printt("error: %s" % ex, file=sys.stderr)
         return 2
     except OSError as ex:
-        print("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
+        printt("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
         return 2
     return 0
 

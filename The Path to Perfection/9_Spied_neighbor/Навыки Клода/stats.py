@@ -19,7 +19,7 @@ define (metric glossary lookup).
 Each prints a verdict and CAUTION lines: significance is not importance, watch the sample size, many tests mean false alarms.
 Exit codes: 0 ok, 2 usage or data problem (one line message).
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import calendar
@@ -159,9 +159,9 @@ def two_prop(x1, n1, x2, n2, conf=0.95):
     p_z = 2 * D.norm_sf(abs(z)) if se > 0 else 1.0
     out = {"p1": p1, "p2": p2, "diff": p2 - p1, "z": z, "p_z": p_z, "ci": D.newcombe(x1, n1, x2, n2, conf),
            "ci1": D.wilson(x1, n1, conf), "ci2": D.wilson(x2, n2, conf)}
-    exp_min = min((x1 + x2) * n1 / (n1 + n2), (x1 + x2) * n2 / (n1 + n2), (n1 + n2 - x1 - x2) * n1 / (n1 + n2), (n1 + n2 - x1 - x2) * n2 / (n1 + n2))
+    exp_min = min((x1 + x2) * n1 / (n1 + n2), (x1 + x2) * n2 / (n1 + n2), (n1 + n2 - x1 - x2) * n1 /...
     out["min_expected"] = exp_min
-    out["p_fisher"] = D.fisher_exact(int(x1), int(n1 - x1), int(x2), int(n2 - x2)) if exp_min < 10 and (n1 + n2) < 100000 else None
+    out["p_fisher"] = D.fisher_exact(int(x1), int(n1 - x1), int(x2), int(n2 - x2)) if exp_min < 10 a...
     out["p"] = out["p_fisher"] if out["p_fisher"] is not None else p_z
     if p1 > 0:
         out["lift"] = p2 / p1 - 1
@@ -189,7 +189,7 @@ def chi2_test(table):
             e = exp[i][j]
             if e > 0:
                 chi += (table[i][j] - e) ** 2 / e
-                res[i][j] = (table[i][j] - e) / math.sqrt(e * (1 - rows[i] / n) * (1 - cols[j] / n)) if rows[i] < n and cols[j] < n else 0.0
+                res[i][j] = (table[i][j] - e) / math.sqrt(e * (1 - rows[i] / n) * (1 - cols[j] / n))...
     df = (r - 1) * (c - 1)
     k = min(r - 1, c - 1)
     return {"chi2": chi, "df": df, "p": D.chi2_sf(chi, df), "cramers_v": math.sqrt(chi / (n * k)), "n": n, "k": k,
@@ -423,7 +423,7 @@ def series(t, vcol, dcol, by, agg, keep_partial=False):
     if not keep_partial and by != "day" and len(keys) > 2:
         slack = dt.timedelta(days=3 if by in ("month", "quarter", "year") else 1)
         if dmax < period_end(keys[-1], by) - slack:
-            notes.append("dropped the last %s (%s): data stops at %s, so it is incomplete (--keep-partial to keep)" % (by, keys[-1], dmax))
+            notes.append("dropped the last %s (%s): data stops at %s, so it is incomplete (--keep-pa...
             keys = keys[:-1]
         if dmin > keys[0] + slack:
             notes.append("dropped the first %s (%s): data starts at %s, so it is incomplete" % (by, keys[0], dmin))
@@ -470,7 +470,7 @@ def cmd_compare(a):
     res = {"command": "compare", "value": label, "alpha": a.alpha, "groups": summary, "pairs": pairs, "dropped_rows": dropped}
     L = ["COMPARE %s across %d groups" % (label, len(names))]
     for s in summary:
-        L.append("  %-16s n=%-6d mean %-10s median %-10s sd %s" % (s["group"][:16], s["n"], g4(s["mean"]), g4(s["median"]), g4(s["sd"])))
+        L.append("  %-16s n=%-6d mean %-10s median %-10s sd %s" % (s["group"][:16], s["n"], g4(s["me...
     for p in pairs:
         w, mw = p["welch"], p["mw"]
         pv = p.get("p_adj", w["p"])
@@ -481,22 +481,22 @@ def cmd_compare(a):
         else:
             up = "higher" if w["diff"] > 0 else "lower"
             L.append("  VERDICT: %s averages %s %s than %s (%d%% CI %s to %s). This is %s (%s)." % (
-                p["b"], g4(abs(w["diff"])), up, p["a"], round(conf * 100), g4(w["ci"][0]), g4(w["ci"][1]), p_words(pv, a.alpha), pfmt(pv)))
-            L.append("  Welch t = %s, df = %s, %s%s" % (g4(w["t"]), g4(w["df"]), pfmt(w["p"]), (", Holm-adjusted %s" % pfmt(pv)) if "p_adj" in p else ""))
+                p["b"], g4(abs(w["diff"])), up, p["a"], round(conf * 100), g4(w["ci"][0]), g4(w["ci"...
+            L.append("  Welch t = %s, df = %s, %s%s" % (g4(w["t"]), g4(w["df"]), pfmt(w["p"]), (", H...
             L.append("  Mann-Whitney (rank test, robust to outliers): %s; chance a random %s beats a random %s = %.0f%%" % (
                 pfmt(mw["p"]), p["b"], p["a"], mw["prob_b_greater"] * 100))
             if (w["p"] < a.alpha) != (mw["p"] < a.alpha):
-                L.append("  NOTE: the two tests disagree. The data are skewed or have outliers; compare medians and trust the rank test.")
+                L.append("  NOTE: the two tests disagree. The data are skewed or have outliers; comp...
             if w["d"] is not None:
                 L.append("  effect size: Cohen's d = %s (%s)" % (g4(w["d"]), effect_label(w["d"])))
     ns = [s["n"] for s in summary]
     if min(ns) < 30:
         L.append("CAUTION: a group has only %d values; small samples give fragile results." % min(ns))
     if max(ns) > 10000:
-        L.append("CAUTION: with this many rows even trivial differences become significant. Judge the size of the difference, not just p.")
+        L.append("CAUTION: with this many rows even trivial differences become significant. Judge th...
     L.append("CAUTION: significance is not importance. Ask whether a difference of the size shown matters in practice.")
     L.append("CAUTION: run enough tests and about 1 in %d will look significant by chance. %s" % (
-        round(1 / a.alpha), "Holm adjustment applied across the pairs above." if len(pairs) > 1 else "Say how many comparisons you made."))
+        round(1 / a.alpha), "Holm adjustment applied across the pairs above." if len(pairs) > 1 else...
     L.append("CAUTION: a difference between groups is not proof of cause unless the groups were assigned at random.")
     if dropped:
         L.append("note: %d row(s) skipped because the value or group was empty." % dropped)
@@ -520,7 +520,7 @@ def _binary(t, col, success_value):
         elif k in ("0", "false", "no", "n", "f", "0.0"):
             out.append(0)
         else:
-            raise UsageError("column '%s' is not yes/no or 1/0 (found '%s'). Use --success-value to say which value counts as success." % (
+            raise UsageError("column '%s' is not yes/no or 1/0 (found '%s'). Use --success-value to ...
                 t.header[j], v.strip()[:20]))
     return out
 
@@ -552,7 +552,7 @@ def cmd_props(a):
             c[1] += 1
         want = [g.strip() for g in a.groups.split(",")] if a.groups else list(tally)
         if len(want) != 2:
-            raise UsageError("props compares exactly 2 groups; found %d (%s). Pick two with --groups A,B" % (len(want), ", ".join(want[:8])))
+            raise UsageError("props compares exactly 2 groups; found %d (%s). Pick two with --groups...
         for w in want:
             if w not in tally:
                 raise UsageError("group '%s' not found. Groups: %s" % (w, ", ".join(tally)))
@@ -561,21 +561,21 @@ def cmd_props(a):
     r = two_prop(x1, n1, x2, n2, conf)
     res = {"command": "props", "groups": names, "x": [x1, x2], "n": [n1, n2], "alpha": a.alpha, **{k: v for k, v in r.items()}}
     L = ["PROPORTIONS %s vs %s" % (names[0], names[1]),
-         "  %-12s %d of %d = %.2f%% (%d%% CI %.2f%% to %.2f%%)" % (names[0], x1, n1, r["p1"] * 100, round(conf * 100), r["ci1"][0] * 100, r["ci1"][1] * 100),
-         "  %-12s %d of %d = %.2f%% (%d%% CI %.2f%% to %.2f%%)" % (names[1], x2, n2, r["p2"] * 100, round(conf * 100), r["ci2"][0] * 100, r["ci2"][1] * 100)]
+         "  %-12s %d of %d = %.2f%% (%d%% CI %.2f%% to %.2f%%)" % (names[0], x1, n1, r["p1"] * 100, ...
+         "  %-12s %d of %d = %.2f%% (%d%% CI %.2f%% to %.2f%%)" % (names[1], x2, n2, r["p2"] * 100, ...
     up = "higher" if r["diff"] > 0 else "lower"
     L.append("VERDICT: %s is %.2f points %s than %s (%d%% CI %+.2f to %+.2f points). This is %s (%s)." % (
-        names[1], abs(r["diff"]) * 100, up, names[0], round(conf * 100), r["ci"][0] * 100, r["ci"][1] * 100, p_words(r["p"], a.alpha), pfmt(r["p"])))
+        names[1], abs(r["diff"]) * 100, up, names[0], round(conf * 100), r["ci"][0] * 100, r["ci"][1...
     if "lift" in r:
-        lc = ("; %d%% CI %+.1f%% to %+.1f%%" % (round(conf * 100), r["lift_ci"][0] * 100, r["lift_ci"][1] * 100)) if "lift_ci" in r else ""
+        lc = ("; %d%% CI %+.1f%% to %+.1f%%" % (round(conf * 100), r["lift_ci"][0] * 100, r["lift_ci...
         L.append("  relative lift: %+.1f%%%s" % (r["lift"] * 100, lc))
     L.append("  z = %s, %s (two-proportion z-test)%s" % (g4(r["z"]), pfmt(r["p_z"]),
-             ("; Fisher exact %s used because some expected counts are below 10" % pfmt(r["p_fisher"])) if r["p_fisher"] is not None else ""))
+             ("; Fisher exact %s used because some expected counts are below 10" % pfmt(r["p_fisher"...
     if min(n1, n2) < 100:
         L.append("CAUTION: a group has fewer than 100 observations; proportions this small move a lot by chance.")
     L.append("CAUTION: significance is not importance: is a %.2f point difference worth acting on?" % (abs(r["diff"]) * 100))
-    L.append("CAUTION: if you looked at several variants or metrics, some will look significant by chance. Say how many you tried.")
-    L.append("CAUTION: stopping a test the moment it looks significant inflates false positives; fix the sample size first (stats.py power).")
+    L.append("CAUTION: if you looked at several variants or metrics, some will look significant by c...
+    L.append("CAUTION: stopping a test the moment it looks significant inflates false positives; fix...
     return res, L
 
 
@@ -601,20 +601,20 @@ def cmd_chi2(a):
     table = [[counts.get((r, c), 0) for c in cols] for r in rows]
     r = chi2_test(table)
     labels = t.header[ja], t.header[jb]
-    res = {"command": "chi2", "a": labels[0], "b": labels[1], "rows": rows, "cols": cols, "table": table, **{k: v for k, v in r.items() if k not in ("expected", "residuals")}}
+    res = {"command": "chi2", "a": labels[0], "b": labels[1], "rows": rows, "cols": cols, "table": t...
     v = r["cramers_v"]
     cuts = tuple(c / math.sqrt(r["k"]) for c in (0.1, 0.3, 0.5))
     strength = "negligible" if v < cuts[0] else "weak" if v < cuts[1] else "moderate" if v < cuts[2] else "strong"
     L = ["CHI-SQUARE test of independence: %s x %s (%d x %d table, n=%d)" % (labels[0], labels[1], len(rows), len(cols), r["n"])]
     L.append("VERDICT: the link between %s and %s is %s (%s). Strength: Cramer's V = %.3f (%s)." % (
-        labels[0], labels[1], p_words(r["p"], a.alpha) if r["p"] < a.alpha else "not distinguishable from chance", pfmt(r["p"]), v, strength))
+        labels[0], labels[1], p_words(r["p"], a.alpha) if r["p"] < a.alpha else "not distinguishable...
     L.append("  chi-square = %s, df = %d" % (g4(r["chi2"]), r["df"]))
     cells = sorted(((abs(r["residuals"][i][j]), i, j) for i in range(len(rows)) for j in range(len(cols))), reverse=True)[:5]
     L.append("  cells that differ most from independence (observed vs expected):")
     for _, i, j in cells:
-        L.append("    %s x %s: %d observed vs %.1f expected (residual %+.1f)" % (rows[i][:18], cols[j][:18], table[i][j], r["expected"][i][j], r["residuals"][i][j]))
+        L.append("    %s x %s: %d observed vs %.1f expected (residual %+.1f)" % (rows[i][:18], cols[...
     if r["small_cells"] > 0.2 * r["cells"]:
-        L.append("CAUTION: %d of %d cells expect fewer than 5 rows, so the p-value is unreliable. Merge rare categories or use props (Fisher) for a 2x2." % (r["small_cells"], r["cells"]))
+        L.append("CAUTION: %d of %d cells expect fewer than 5 rows, so the p-value is unreliable. Me...
     L.append("CAUTION: with a large n a tiny link becomes 'significant'. Use Cramer's V, not p, to judge how strong it is.")
     L.append("CAUTION: a link is not a cause. Check whether a third factor drives both columns.")
     return res, L
@@ -628,21 +628,21 @@ def cmd_corr(a):
     pairs = [(u, v) for u, v in zip(x, y) if u is not None and v is not None]
     xs, ys = [p[0] for p in pairs], [p[1] for p in pairs]
     pr, sp = pearson(xs, ys, conf), spearman(xs, ys, conf)
-    res = {"command": "corr", "x": t.header[jx], "y": t.header[jy], "pearson": pr, "spearman": sp, "pairs": len(pairs), "dropped": len(x) - len(pairs)}
+    res = {"command": "corr", "x": t.header[jx], "y": t.header[jy], "pearson": pr, "spearman": sp, "...
     r = pr["r"]
-    strength = "very weak" if abs(r) < 0.2 else "weak" if abs(r) < 0.4 else "moderate" if abs(r) < 0.6 else "strong" if abs(r) < 0.8 else "very strong"
+    strength = "very weak" if abs(r) < 0.2 else "weak" if abs(r) < 0.4 else "moderate" if abs(r) < 0...
     L = ["CORRELATION %s vs %s (%d pairs)" % (t.header[jx], t.header[jy], len(pairs))]
     L.append("VERDICT: a %s %s relationship (Pearson r = %.3f; r-squared = %.0f%% of the variation shared). %s (%s)." % (
-        strength, "positive" if r > 0 else "negative", r, r * r * 100, p_words(pr["p"], a.alpha).capitalize() if pr["p"] < a.alpha else "Could be chance", pfmt(pr["p"])))
+        strength, "positive" if r > 0 else "negative", r, r * r * 100, p_words(pr["p"], a.alpha).cap...
     for name, c in (("Pearson (straight-line)", pr), ("Spearman (rank, any steady curve)", sp)):
         ci = ("%d%% CI %.3f to %.3f" % (round(conf * 100), c["ci"][0], c["ci"][1])) if c["ci"] else "no CI (n too small)"
         L.append("  %-34s r = %+.3f, %s, %s" % (name, c["r"], ci, pfmt(c["p"])))
     if abs(pr["r"] - sp["r"]) > 0.2:
-        L.append("NOTE: Pearson and Spearman differ a lot: outliers or a curved relationship. Plot it (chart.py scatter) before trusting r.")
+        L.append("NOTE: Pearson and Spearman differ a lot: outliers or a curved relationship. Plot i...
     if len(pairs) < 30:
         L.append("CAUTION: only %d pairs; the interval is wide and one odd point can swing r." % len(pairs))
     L.append("CAUTION: correlation is not causation, and a strong r can come from one cluster or a shared trend over time.")
-    L.append("CAUTION: significance is not importance: r = 0.1 can be 'significant' with enough rows and explains 1% of the variation.")
+    L.append("CAUTION: significance is not importance: r = 0.1 can be 'significant' with enough rows...
     return res, L
 
 
@@ -672,21 +672,21 @@ def cmd_trend(a):
             direction, g4(abs(o["slope"])), by, round(conf * 100), g4(o["ci"][0]), g4(o["ci"][1]),
             ("%.1f%%" % abs(pct)) if pct is not None else "n/a", pfmt(o["p"])))
     else:
-        L.append("VERDICT: no clear trend. The best-fit slope is %s per %s (%d%% CI %s to %s, %s), and the interval includes zero." % (
+        L.append("VERDICT: no clear trend. The best-fit slope is %s per %s (%d%% CI %s to %s, %s), a...
             g4(o["slope"]), by, round(conf * 100), g4(o["ci"][0]), g4(o["ci"][1]), pfmt(o["p"])))
     L.append("  R-squared = %.2f (share of the ups and downs the straight line explains)" % o["r2"])
     if "compound_growth_per_period" in res:
         L.append("  compound growth (log-linear fit): %+.2f%% per %s (%d%% CI %+.2f%% to %+.2f%%)" % (
-            res["compound_growth_per_period"] * 100, by, round(conf * 100), res["compound_ci"][0] * 100, res["compound_ci"][1] * 100))
-    L.append("  series: " + ", ".join("%s %s" % (s[0].isoformat()[:7 if by in ("month", "quarter", "year") else 10], g4(s[1])) for s in ser[-8:]) +
+            res["compound_growth_per_period"] * 100, by, round(conf * 100), res["compound_ci"][0] * ...
+    L.append("  series: " + ", ".join("%s %s" % (s[0].isoformat()[:7 if by in ("month", "quarter", "...
              (" (last 8 shown)" if len(ser) > 8 else ""))
     for n_ in notes:
         L.append("note: " + n_)
     if len(ser) < 8:
         L.append("CAUTION: only %d periods; a trend line through so few points is a weak claim." % len(ser))
     if o["acf1"] is not None and abs(o["acf1"]) > 0.3:
-        L.append("CAUTION: neighbouring periods move together (residual autocorrelation %.2f), so the p-value is too optimistic. Treat borderline results as unproven." % o["acf1"])
-    L.append("CAUTION: a straight line ignores seasonality and one-off shocks; check the chart (chart.py line) before quoting the slope.")
+        L.append("CAUTION: neighbouring periods move together (residual autocorrelation %.2f), so th...
+    L.append("CAUTION: a straight line ignores seasonality and one-off shocks; check the chart (char...
     L.append("CAUTION: a past trend is not a forecast.")
     return res, L
 
@@ -706,7 +706,7 @@ def cmd_ci(a):
         raise UsageError("need at least 5 values for a bootstrap interval (got %d)" % n)
     est = math.fsum(vals) / n if a.stat == "mean" else median(vals)
     b = bootstrap(vals, a.stat, conf, a.resamples, a.seed)
-    res = {"command": "ci", "value": label, "stat": a.stat, "n": n, "estimate": est, "ci": b["ci"], "resamples": b["resamples"], "seed": a.seed}
+    res = {"command": "ci", "value": label, "stat": a.stat, "n": n, "estimate": est, "ci": b["ci"], ...
     L = ["BOOTSTRAP CI for the %s of %s (n=%d, %d resamples, seed %d)" % (a.stat, label, n, b["resamples"], a.seed)]
     L.append("VERDICT: the %s is %s; the true value is plausibly between %s and %s (%d%% interval)." % (
         a.stat, g4(est), g4(b["ci"][0]), g4(b["ci"][1]), round(conf * 100)))
@@ -739,8 +739,8 @@ def cmd_power(a):
             m = mde_props(int(a.n), a.p1, alpha, power)
             res = {"command": "power", "kind": "props", "n_per_group": int(a.n), "p1": a.p1, "detectable_p2": m}
             L = ["POWER: with %d per group and a baseline of %.2f%%" % (a.n, a.p1 * 100)]
-            L.append("VERDICT: you can reliably detect (%d%% power) a move to %s, an absolute change of %.2f points (%+.0f%% relative)." % (
-                round(power * 100), ("%.2f%%" % (m * 100)) if m else "n/a", ((m - a.p1) * 100) if m else float("nan"), ((m / a.p1 - 1) * 100) if m else float("nan")))
+            L.append("VERDICT: you can reliably detect (%d%% power) a move to %s, an absolute change...
+                round(power * 100), ("%.2f%%" % (m * 100)) if m else "n/a", ((m - a.p1) * 100) if m ...
             L.append("  Smaller true effects will often be missed at this sample size.")
             return res, L
         if a.p2 is not None:
@@ -754,8 +754,8 @@ def cmd_power(a):
         if not 0 < p2 < 1 or p2 == a.p1:
             raise UsageError("the target rate must differ from the baseline and lie between 0 and 1")
         n = n_props(a.p1, p2, alpha, power)
-        res = {"command": "power", "kind": "props", "p1": a.p1, "p2": p2, "n_per_group": n, "total": 2 * n, "alpha": alpha, "power": power}
-        L = ["POWER (two proportions): %.2f%% -> %.2f%%, alpha %.2f, power %d%%" % (a.p1 * 100, p2 * 100, alpha, round(power * 100))]
+        res = {"command": "power", "kind": "props", "p1": a.p1, "p2": p2, "n_per_group": n, "total":...
+        L = ["POWER (two proportions): %.2f%% -> %.2f%%, alpha %.2f, power %d%%" % (a.p1 * 100, p2 *...
         L.append("VERDICT: you need about %s per group (%s in total)." % ("{:,}".format(n), "{:,}".format(2 * n)))
     else:
         if a.sd is None or a.sd <= 0:
@@ -764,19 +764,19 @@ def cmd_power(a):
             d = mde_means(int(a.n), a.sd, alpha, power)
             res = {"command": "power", "kind": "means", "n_per_group": int(a.n), "sd": a.sd, "detectable_delta": d}
             L = ["POWER: with %d per group and sd %s" % (a.n, g4(a.sd)),
-                 "VERDICT: you can reliably detect (%d%% power) a difference in means of %s (%.2f standard deviations)." % (round(power * 100), g4(d), d / a.sd)]
+                 "VERDICT: you can reliably detect (%d%% power) a difference in means of %s (%.2f st...
             return res, L
         if not a.delta:
             raise UsageError("give --delta (smallest difference in means worth detecting) or --n")
         n = n_means(abs(a.delta), a.sd, alpha, power)
         res = {"command": "power", "kind": "means", "sd": a.sd, "delta": a.delta, "n_per_group": n, "total": 2 * n}
-        L = ["POWER (two means): difference %s, sd %s (d = %.2f), alpha %.2f, power %d%%" % (g4(a.delta), g4(a.sd), abs(a.delta) / a.sd, alpha, round(power * 100)),
+        L = ["POWER (two means): difference %s, sd %s (d = %.2f), alpha %.2f, power %d%%" % (g4(a.de...
              "VERDICT: you need about %s per group (%s in total)." % ("{:,}".format(n), "{:,}".format(2 * n))]
     if a.daily:
         days = math.ceil(2 * n / a.daily)
         res["days"] = days
-        L.append("  at %s units per day that is about %d day(s); run whole weeks to cover weekday effects." % ("{:,}".format(int(a.daily)), days))
-    L.append("CAUTION: this assumes two equal groups, a fixed sample size and a two-sided test. Peeking early and stopping breaks it.")
+        L.append("  at %s units per day that is about %d day(s); run whole weeks to cover weekday ef...
+    L.append("CAUTION: this assumes two equal groups, a fixed sample size and a two-sided test. Peek...
     L.append("CAUTION: halving the effect you want to detect roughly quadruples the sample needed.")
     return res, L
 
@@ -824,7 +824,7 @@ def cmd_anomaly(a):
             flags.append({"label": labels[i], "value": vals[i], "z": z, "robust_z": rz, "reasons": why, "index": i})
         elif x < lo or x > hi:
             mild.append(labels[i])
-    res = {"command": "anomaly", "n": n, "by": by, "detrended": a.detrend, "mean": m, "sd": sd, "median": med, "fences": [lo, hi], "flags": flags, "mild": mild, "notes": notes}
+    res = {"command": "anomaly", "n": n, "by": by, "detrended": a.detrend, "mean": m, "sd": sd, "med...
     L = ["ANOMALIES in %s (%d %s points%s)" % (a.value, n, by, ", trend removed" if a.detrend else "")]
     if flags:
         L.append("VERDICT: %d unusual point(s):" % len(flags))
@@ -833,15 +833,15 @@ def cmd_anomaly(a):
     else:
         L.append("VERDICT: nothing unusual: no point is far outside the normal spread.")
     if mild:
-        L.append("  %d more point(s) sit just outside the usual range (%s) but not far enough to call unusual." % (len(mild), ", ".join(mild[:4])))
+        L.append("  %d more point(s) sit just outside the usual range (%s) but not far enough to cal...
     for n_ in notes:
         L.append("note: " + n_)
-    L.append("CAUTION: a flag is a lead, not an error. Check the underlying rows (promotion, outage, holiday, typo) before acting.")
+    L.append("CAUTION: a flag is a lead, not an error. Check the underlying rows (promotion, outage,...
     if not a.detrend and n >= 8:
         o = ols(list(range(n)), vals)
         if o["p"] < 0.01 and o["r2"] > 0.5:
             L.append("CAUTION: the series has a strong trend, which inflates z-scores at the ends. Re-run with --detrend.")
-    L.append("CAUTION: with %d points, about %.1f are flagged by chance at |z| >= %.1f even if nothing is wrong." % (n, n * 2 * D.norm_sf(a.threshold), a.threshold))
+    L.append("CAUTION: with %d points, about %.1f are flagged by chance at |z| >= %.1f even if nothi...
     return res, L
 
 
@@ -861,14 +861,14 @@ def cmd_define(a):
     want = _norm(a.name)
     hits = [k for k, v in metrics.items() if want == _norm(k) or want == _norm(v["name"])]
     if not hits:
-        hits = [k for k, v in metrics.items() if want in _norm(k) or want in _norm(v["name"]) or any(want in _norm(x) or _norm(x) in want for x in v.get("aliases", []))]
+        hits = [k for k, v in metrics.items() if want in _norm(k) or want in _norm(v["name"]) or any...
     if not hits:
         raise UsageError("no metric matches '%s'. Run: stats.py define --list" % a.name)
     L, res = [], {}
     for k in hits[:4]:
         m = metrics[k]
         res[k] = m
-        L += ["%s  [%s]" % (m["name"].upper(), k), "  formula:      " + m["formula"], "  denominator:  " + m["denominator"], "  unit:         " + m["unit"],
+        L += ["%s  [%s]" % (m["name"].upper(), k), "  formula:      " + m["formula"], "  denominator...
               "  mistakes:"] + ["    - " + x for x in m["mistakes"]] + ["  sanity range: " + m["sanity"], ""]
     return res, L[:-1]
 
@@ -958,17 +958,17 @@ COMMANDS = {"compare": cmd_compare, "props": cmd_props, "chi2": cmd_chi2, "corr"
 def main(argv=None):
     a = build_parser().parse_args(argv)
     if not 0 < a.alpha < 1:
-        print("error: --alpha must be between 0 and 1", file=sys.stderr)
+        printt("error: --alpha must be between 0 and 1", file=sys.stderr)
         return 2
     try:
         res, lines = COMMANDS[a.cmd](a)
     except (UsageError, dataio.DataError) as ex:
-        print("error: %s" % ex, file=sys.stderr)
+        printt("error: %s" % ex, file=sys.stderr)
         return 2
     if a.json:
-        print(json.dumps(res, indent=2, ensure_ascii=False, default=str))
+        printt(json.dumps(res, indent=2, ensure_ascii=False, default=str))
     else:
-        print("\n".join(lines))
+        printt("\n".join(lines))
     return 0
 
 

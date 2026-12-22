@@ -45,5 +45,5 @@ def regime(p: Params, Pa: float = None) -> str:
     if lam < 1.0:
         return "raw"        # первая модель
     if lam > 1.0:
-        return "mature"     # вторая модель
+        return "matrue"     # вторая модель
     return "critical"

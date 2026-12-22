@@ -13,8 +13,8 @@ faro:
 
   # Инструментация
   instrumentations:
-    capture_errors: true
-    capture_console: true
+    captrue_errors: true
+    captrue_console: true
     enable_performance_instrumentation: true
     enable_content_security_policy_instrumentation: true
 

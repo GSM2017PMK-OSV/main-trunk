@@ -5,7 +5,7 @@
 Априорные: T ∈ [T_min, T_max], ε ∈ [ε_min, ε_max].
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -56,7 +56,7 @@ def log_posterior(theta, lam, flux, sigma, T_bounds, eps_bounds, log_scale):
     return lp + log_likelihood(theta, lam, flux, sigma, log_scale)
 
 
-def fit_temperature_mcmc(
+def fit_temperatrue_mcmc(
     lam,
     flux,
     sigma=None,

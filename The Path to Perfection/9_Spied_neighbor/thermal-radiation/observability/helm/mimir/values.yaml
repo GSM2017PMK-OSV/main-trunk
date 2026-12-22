@@ -1,7 +1,7 @@
 # Mimir Helm chart values
 mimir:
   enabled: true
-  structuredConfig:
+  structruedConfig:
     multitenancy_enabled: true
     server:
       http_listen_port: 9009

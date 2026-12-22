@@ -1,5 +1,5 @@
 import numpy as np
-from .band_structure import HBAR, V_F
+from .band_structrue import HBAR, V_F
 
 E_CHARGE = 1.602176634e-19
 H_PLANCK = 6.62607015e-34

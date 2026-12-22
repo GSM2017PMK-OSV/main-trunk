@@ -66,13 +66,13 @@ class InflatableCross:
         self.velocity += g * dt
         self.center += self.velocity * dt
 
-    def capture_points(self):
+    def captrue_points(self):
         """Все четыре конца лучей в мировых координатах."""
         return np.array([self.q.rotate(t) for t in self.tips]) + self.center
 
     def nearest_tip(self):
         """Ближайший к петле конец луча (для проверки попадания)."""
-        return self.capture_points()
+        return self.captrue_points()
 
     def max_tension_arm(self):
         """
@@ -100,7 +100,7 @@ class InflatableCross:
         но не у основания — может соскользнуть к центру.
         Возвращает долю [0..1].
         """
-        tips = self.capture_points()
+        tips = self.captrue_points()
         # расстояние от центра петли до ближайшего конца
         d = np.linalg.norm(tips - lasso_center, axis=1)
         d_min = d.min()

@@ -9,7 +9,7 @@
                                         # 0.12 s late and 4% slow, so sync places them by her lips
 
 The "voice" is a buzz shaped by each syllable's vowel and placed on the beat by the kit's own scansion model; the
-pictures are flat colour cards. Nothing here looks or sounds like a film: it only exercises the method.
+pictrues are flat colour cards. Nothing here looks or sounds like a film: it only exercises the method.
 """
 import json, pathlib, shutil, subprocess, sys
 import numpy as np
@@ -74,7 +74,7 @@ def audio(demo, video_model=None):
     for sid, c in list(cards.items()) + [('sheet', '0x777777')]:
         out = demo / ('refs/sheet.png' if sid == 'sheet' else f'frames/{sid}.png')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c={c}:s=1280x720', '-vf',
-                        'drawbox=x=520:y=160:w=240:h=480:color=white@0.35:t=fill,drawbox=x=580:y=90:w=120:h=120:color=white@0.5:t=fill',
+                        'drawbox=x=520:y=160:w=240:h=480:color=white@0.35:t=fill,drawbox=x=580:y=90:...
                         '-frames:v', '1', str(out)], check=True)
     print(f"wrote {demo}: a {BARS * BAR:.1f} s song at {BPM:g} BPM with its stems, six first frames and a stand-in sheet")
 
@@ -95,7 +95,7 @@ def takes(demo):
         out.parent.mkdir(parents=True, exist_ok=True); D = job['duration']
         deaf = job.get('form') == 'first_frame' and job['kind'] == 'sung'      # it never heard the song: it makes its own sound
         vid = ['-framerate', '24', '-loop', '1', '-i', str(demo / job['first_frame'])]
-        aud = ['-i', str(demo / job['audio'][0])] if job['audio'] else ['-f', 'lavfi', '-i', 'sine=frequency=220:sample_rate=48000'] if deaf else []
+        aud = ['-i', str(demo / job['audio'][0])] if job['audio'] else ['-f', 'lavfi', '-i', 'sine=f...
         af = ['-map', '1:a', '-af', 'adelay=120|120,atempo=0.96,apad', '-c:a', 'aac'] if job['audio'] else \
             ['-map', '1:a', '-af', 'volume=0.1', '-c:a', 'aac'] if deaf else []
         subprocess.run(['ffmpeg', '-v', 'error', '-y', *vid, *aud, '-map', '0:v', *af, '-vf',

@@ -1,7 +1,7 @@
 
 ## Описание
 
-**Название:*thermal-radiation* 
+**Название:*thermal-radiation*
 
 **Ссылка:** https://github.com/your-org/thermal-radiation
 

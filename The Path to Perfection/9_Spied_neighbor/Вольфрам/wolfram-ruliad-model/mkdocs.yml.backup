@@ -1,0 +1,24 @@
+site_name: Wolfram Ruliad Model
+site_description: Executable formalization of Wolfram's ruliad ideas
+repo_url: https://github.com/yourname/wolfram-ruliad-model
+
+theme:
+  name: material
+  palette:
+    primary: blue
+  features:
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - Home: README.md
+  - Аксиомы: docs/AXIOMS.md
+  - Модель: docs/MODEL.md
+  - Для AI: docs/FOR_AI.md
+  - Бенчмарк: docs/BENCHMARK.md
+  - Ноутбуки: docs/NOTEBOOKS.md
+  - Верификация: docs/VERIFICATION.md
+  - Web: docs/WEB.md
+  - GraphQL: docs/GRAPHQL.md
+  - Lean: docs/LEAN.md
+  - PyPI: docs/PYPI.md

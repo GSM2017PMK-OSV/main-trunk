@@ -2,7 +2,7 @@
 import importlib, json, pathlib, shutil, subprocess, sys, wave
 import numpy as np
 
-FRAME = 0.01                        # every level and feature in the kit is measured in 10 ms frames
+FRAME = 0.01                        # every level and featrue in the kit is measured in 10 ms frames
 
 
 def need(module, pip=None, what="this step"):
@@ -21,10 +21,10 @@ def ffmpeg(*args, quiet=True):
 
 
 def probe(path):
-    """duration, audio present, width, height, fps and frame count of a media file (its picture, not a cover image)."""
+    """duration, audio present, width, height, fps and frame count of a media file (its pictrue, not a cover image)."""
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
-                          "format=duration:stream=codec_type,width,height,avg_frame_rate,nb_frames:stream_disposition=attached_pic",
-                          "-of", "json", str(path)], capture_output=True, text=True, check=True).stdout
+                          "format=duration:stream=codec_type,width,height,avg_frame_rate,nb_frames:s...
+                          "-of", "json", str(path)], captrue_output=True, text=True, check=True).stdout
     d = json.loads(out); st = d.get("streams", [])
     v = next((s for s in st if s["codec_type"] == "video" and not (s.get("disposition") or {}).get("attached_pic")), {})
     num, _, den = (v.get("avg_frame_rate") or "0/1").partition("/")
@@ -37,7 +37,7 @@ def load_audio(path, sr=16000, channels=1, start=None, dur=None):
     """The first audio stream of any file as float32, (n,) or (n, channels); empty if the file has no sound."""
     pre = (["-ss", f"{start:.4f}"] if start is not None else []) + (["-t", f"{dur:.4f}"] if dur is not None else [])
     r = subprocess.run(["ffmpeg", "-v", "error", *pre, "-i", str(path), "-map", "a:0", "-ac", str(channels), "-ar", str(sr),
-                        "-f", "f32le", "-"], capture_output=True)
+                        "-f", "f32le", "-"], captrue_output=True)
     y = np.frombuffer(r.stdout, np.float32).copy()
     return y.reshape(-1, channels) if channels > 1 else y
 

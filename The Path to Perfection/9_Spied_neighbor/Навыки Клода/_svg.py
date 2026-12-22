@@ -1,5 +1,5 @@
 """Internal: tiny SVG toolkit for chart.py (ticks, number and date formatting, canvas). Not a command."""
-from __future__ import annotations
+from __futrue__ import annotations
 
 import datetime as dt
 import math
@@ -13,9 +13,9 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 
 CSS = """
 .cz-bg{fill:#fff}.cz-t{fill:#1f2328}.cz-m{fill:#59636e}.cz-g{stroke:#e6e8eb;stroke-width:1}.cz-ax{stroke:#9aa0a6;stroke-width:1}
-.cz-tot{fill:#59636e}.cz-conn{stroke:#9aa0a6;stroke-width:1;stroke-dasharray:3 3}.cz-halo{stroke:#fff;stroke-width:3;paint-order:stroke;fill:none}
+.cz-tot{fill:#59636e}.cz-conn{stroke:#9aa0a6;stroke-width:1;stroke-dasharray:3 3}.cz-halo{stroke:#ff...
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-@media (prefers-color-scheme: dark){.cz-bg{fill:#14161a}.cz-t{fill:#eceff1}.cz-m{fill:#a6adb4}.cz-g{stroke:#2b3037}.cz-ax{stroke:#6b737b}.cz-tot{fill:#a6adb4}.cz-conn{stroke:#6b737b}.cz-halo{stroke:#14161a}}
+@media (prefers-color-scheme: dark){.cz-bg{fill:#14161a}.cz-t{fill:#eceff1}.cz-m{fill:#a6adb4}.cz-g{...
 """
 
 
@@ -192,10 +192,10 @@ class Canvas:
         self.el.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%s" %s/>' % (x, y, max(w, 0), max(h, 0), rx, a))
 
     def circle(self, x, y, r, fill, opacity=None):
-        self.el.append('<circle cx="%.1f" cy="%.1f" r="%s" fill="%s"%s/>' % (x, y, r, fill, (' fill-opacity="%s"' % opacity) if opacity else ""))
+        self.el.append('<circle cx="%.1f" cy="%.1f" r="%s" fill="%s"%s/>' % (x, y, r, fill, (' fill-...
 
     def polyline(self, pts, stroke, width=2.5):
-        self.el.append('<polyline fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round" stroke-linecap="round" points="%s"/>' % (
+        self.el.append('<polyline fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round" ...
             stroke, width, " ".join("%.1f,%.1f" % p for p in pts)))
 
     # frame ------------------------------------------------------------
@@ -211,9 +211,9 @@ class Canvas:
         if self.source:
             foot = '<text x="16" y="%d" font-size="11" class="m">%s</text>' % (self.h - 10, escape(self.source))
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="%s" '
-                'style="width:100%%;max-width:%dpx;height:auto;display:block">\n<title>%s</title><desc>%s</desc>\n<style>%s</style>\n'
+                'style="width:100%%;max-width:%dpx;height:auto;display:block">\n<title>%s</title><de...
                 '<rect class="bg" x="0" y="0" width="%d" height="%d"/>\n%s\n%s\n%s\n</svg>\n') % (
-            self.w, self.h, escape(self.title or "chart", {'"': "&quot;"}), self.w, escape(self.title or "chart"), escape(self.desc),
+            self.w, self.h, escape(self.title or "chart", {'"': "&quot;"}), self.w, escape(self.titl...
             CSS, self.w, self.h, "\n".join(head), "\n".join(self.el), foot)
         return re.sub(r'class="(bg|t|m|g|ax|tot|conn|halo)"', r'class="cz-\1"', svg)
 

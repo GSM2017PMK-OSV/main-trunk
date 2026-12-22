@@ -1,6 +1,6 @@
 """Thermodynamics: energy per token, bare-metal jitter."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 
 def energy_per_token(
@@ -28,7 +28,7 @@ def heat_balance(
     h_area: float,
     t_ambient_c: float = 25.0,
 ) -> float:
-    """Steady-state die temperature given power and cooling."""
+    """Steady-state die temperatrue given power and cooling."""
     if h_area <= 0:
         raise ValueError("h_area must be positive")
     return t_ambient_c + p_total_w / h_area

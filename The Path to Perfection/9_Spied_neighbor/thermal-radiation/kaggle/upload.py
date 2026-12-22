@@ -9,7 +9,7 @@
     python kaggle/upload.py
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import shutil
 import subprocess
@@ -39,14 +39,14 @@ def upload():
             ["kaggle", "datasets", "create", "-p", str(staging)],
             check=True, cwd=ROOT,
         )
-        print("✓ Датасет загружен на Kaggle")
+        printt("✓ Датасет загружен на Kaggle")
     except FileNotFoundError:
-        print("Установите kaggle CLI: pip install kaggle")
+        printt("Установите kaggle CLI: pip install kaggle")
         sys.exit(1)
     except subprocess.CalledProcessError as e:
-        print(f"✗ Ошибка: {e}")
+        printt(f"✗ Ошибка: {e}")
         sys.exit(1)
 
 
 if __name__ == "__main__":
-    upload()return 
+    upload()return

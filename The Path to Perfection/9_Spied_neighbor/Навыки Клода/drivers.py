@@ -15,7 +15,7 @@ Periods: 2026-08, 2026-Q3, 2026-H1, 2026, 2026-W32, 2026-08-05, 2026-08-01..2026
 (latest complete month, or week for short files, versus the one before).
 Exit codes: 0 ok, 2 usage or data problem (one line message).
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import bisect
@@ -118,7 +118,7 @@ def parse_period(text):
             return Period("range", s, e, _label("range", s, e))
     except ValueError:
         pass
-    raise UsageError("cannot read period '%s'. Use 2026-08, 2026-Q3, 2026-H1, 2026, 2026-W32, 2026-08-05 or 2026-08-01..2026-08-31" % text)
+    raise UsageError("cannot read period '%s'. Use 2026-08, 2026-Q3, 2026-H1, 2026, 2026-W32, 2026-0...
 
 
 def auto_periods(dmin, dmax):
@@ -192,7 +192,7 @@ def analyze_dim(name, seg, ratio):
                          "status": "new" if v["A"][2] == 0 else ("lost" if v["B"][2] == 0 else "both")})
         total = sum(s["delta"] for s in segs)
         RA = RB = None
-    ref = max(abs(RA), abs(RB)) if ratio else max(abs(sum(v["A"][0] for v in seg.values())), abs(sum(v["B"][0] for v in seg.values())))
+    ref = max(abs(RA), abs(RB)) if ratio else max(abs(sum(v["A"][0] for v in seg.values())), abs(sum...
     negligible = abs(total) <= 0.001 * ref or abs(total) < 1e-12          # a near-zero total makes shares meaningless
     for s in segs:
         s["share"] = None if negligible else s["delta"] / total
@@ -225,7 +225,7 @@ class Data:
         if info["type"] not in ("date", "datetime"):
             raise UsageError("column '%s' is %s, not a date. Pick the date column with --date." % (t.header[j], info["type"]))
         if info["date_order"] in ("ambiguous", "mixed"):
-            raise UsageError("dates in '%s' are ambiguous (day/month order unknown). Ask which is right, then pass --date-order dmy or mdy."
+            raise UsageError("dates in '%s' are ambiguous (day/month order unknown). Ask which is ri...
                              % t.header[j])
         self.date_name = t.header[j]
         self.dates = [d.date() if isinstance(d, dt.datetime) else d for d in t.values(j)]
@@ -264,7 +264,7 @@ class Data:
         k = self.t.index(name)
         typ = self.t.infos[k]["type"]
         if typ not in P.NUMERIC_TYPES:
-            raise UsageError("column '%s' is %s, not a number, so it cannot be summed. Use --metric count to count rows." % (self.t.header[k], typ))
+            raise UsageError("column '%s' is %s, not a number, so it cannot be summed. Use --metric ...
         used.add(k)
         return [None if v is None else float(v) for v in self.t.values(k)]
 
@@ -366,7 +366,7 @@ def history_check(data, A, B, ratio, dmin):
         return {"status": "none", "text": "no history check: the comparison period is empty"}
     if len(past) < 5:
         return {"status": "insufficient", "past_changes": len(past), "change_pct": cur * 100,
-                "text": "HISTORY CHECK: only %d earlier comparable change(s) in the file (need 5+), so I cannot say whether %+.1f%% is unusual." % (
+                "text": "HISTORY CHECK: only %d earlier comparable change(s) in the file (need 5+), ...
                     len(past), cur * 100)}
     mean = math.fsum(past) / len(past)
     sd = math.sqrt(math.fsum((x - mean) ** 2 for x in past) / (len(past) - 1))
@@ -380,8 +380,8 @@ def history_check(data, A, B, ratio, dmin):
         verdict = "larger than a typical period but not extreme"
     else:
         verdict = "unusual: outside normal movement"
-    text = ("HISTORY CHECK: this change is %+.1f%%. Over %d earlier comparable periods the change averaged %+.1f%% (typical swing +/-%.1f%%). "
-            "z = %s; bigger than %.0f%% of past moves. Verdict: %s. (Ignores seasonality: for seasonal data compare with the same period last year.)" % (
+    text = ("HISTORY CHECK: this change is %+.1f%%. Over %d earlier comparable periods the change av...
+            "z = %s; bigger than %.0f%% of past moves. Verdict: %s. (Ignores seasonality: for season...
                 cur * 100, len(past), mean * 100, sd * 100, ("%.1f" % z) if z is not None else "n/a", bigger * 100, verdict))
     return {"status": "ok", "verdict": verdict, "z": z, "change_pct": cur * 100, "past_changes": len(past),
             "past_mean_pct": mean * 100, "past_sd_pct": sd * 100, "share_of_past_moves_smaller": bigger, "text": text}
@@ -450,7 +450,7 @@ def run(table, metric, ratio, date_col, A, B, dims=None, drill=1, today=None):
             t2, s2, _ = data.collect(A, B, (top["dimension"], seg_["label"]))
             rest = {n: v for n, v in s2.items() if n != top["dimension"]}
             r2 = rank_dims(data, rest, ratio)
-            out["drill"].append({"within": "%s = %s" % (top["dimension"], seg_["label"]), "delta": seg_["delta"], "share": seg_["share"],
+            out["drill"].append({"within": "%s = %s" % (top["dimension"], seg_["label"]), "delta": s...
                                  "rows": [t2["A"][2], t2["B"][2]], "dimensions": r2[:3]})
     else:
         out["bridge"] = None
@@ -522,7 +522,7 @@ def headline(out):
                 d2 = out["drill"][0]["dimensions"][0]
                 l2 = _lead_segment(d2, ch)
                 if l2 and l2["share"] is not None and abs(l2["share"]) >= 0.3:
-                    s += " Inside it, %s = %s holds %.0f%% of that segment's change." % (d2["dimension"], l2["label"], l2["share"] * 100)
+                    s += " Inside it, %s = %s holds %.0f%% of that segment's change." % (d2["dimensi...
         else:
             s += " No single segment explains it: the change is spread out."
     h = out["history"]
@@ -548,7 +548,7 @@ def render_text(out, top_dims=3, rows_per_dim=6):
     if not out["dimensions"]:
         a("No dimension to break the change down by.")
     for r in out["dimensions"][:top_dims]:
-        a("BY %s   (%d segments, concentration %.2f: 0 = spread evenly, 1 = one segment)" % (r["dimension"].upper(), r["segments_count"], r["concentration"]))
+        a("BY %s   (%d segments, concentration %.2f: 0 = spread evenly, 1 = one segment)" % (r["dime...
         head = "  %-22s %12s %12s %12s %8s" % ("segment", "A", "B", "change", "share")
         if out["kind"] == "ratio":
             head += " %10s %10s" % ("rate part", "mix part") if not pct else " %10s %10s" % ("rate (pts)", "mix (pts)")
@@ -557,12 +557,12 @@ def render_text(out, top_dims=3, rows_per_dim=6):
             fm = (lambda x: _num(x, pct)) if out["kind"] == "ratio" else _num
             va, vb = (s["rA"], s["rB"]) if out["kind"] == "ratio" else (s["A"], s["B"])
             line = "  %-22s %12s %12s %12s %8s" % (
-                (s["label"] + ("*" if s["status"] != "both" else ""))[:22], fm(va) if not (out["kind"] == "ratio" and s["denA"] == 0) else "-",
+                (s["label"] + ("*" if s["status"] != "both" else ""))[:22], fm(va) if not (out["kind...
                 fm(vb) if not (out["kind"] == "ratio" and s["denB"] == 0) else "-",
                 (("%s pts" % _pts(s["delta"])) if pct else _sg(s["delta"])),
                 _share(s["share"]) if s["share"] is not None else "n/a")
             if out["kind"] == "ratio":
-                line += " %10s %10s" % (_pts(s["rate"]) if pct else "%+.4g" % s["rate"], _pts(s["mix"]) if pct else "%+.4g" % s["mix"])
+                line += " %10s %10s" % (_pts(s["rate"]) if pct else "%+.4g" % s["rate"], _pts(s["mix...
             a(line)
         if r["segments_count"] > rows_per_dim:
             a("  ... %d more segment(s) in --json" % (r["segments_count"] - rows_per_dim))
@@ -574,13 +574,13 @@ def render_text(out, top_dims=3, rows_per_dim=6):
         if r["new"] or r["lost"]:
             a("  * new segments: %s   lost segments: %s" % (", ".join(r["new"]) or "none", ", ".join(r["lost"]) or "none"))
         if r["small_n"]:
-            a("  small sample: %s has fewer than %d rows in one period, so read its rate with care." % (", ".join(r["small_n"]), SMALL_N))
+            a("  small sample: %s has fewer than %d rows in one period, so read its rate with care."...
         a("")
     if len(out["dimensions"]) > top_dims:
-        a("Other dimensions, by concentration: " + ", ".join("%s (%.2f)" % (r["dimension"], r["concentration"]) for r in out["dimensions"][top_dims:]))
+        a("Other dimensions, by concentration: " + ", ".join("%s (%.2f)" % (r["dimension"], r["conce...
         a("")
     for dr in out["drill"]:
-        a("DRILL INTO %s (change %s, rows %d -> %d)" % (dr["within"], _num(dr["delta"], False) if out["kind"] == "additive" else ("%s pts" % _pts(dr["delta"]) if pct else "%+.4g" % dr["delta"]), dr["rows"][0], dr["rows"][1]))
+        a("DRILL INTO %s (change %s, rows %d -> %d)" % (dr["within"], _num(dr["delta"], False) if ou...
         if not dr["dimensions"]:
             a("  no further dimension to split by")
         for r in dr["dimensions"][:2]:
@@ -588,7 +588,7 @@ def render_text(out, top_dims=3, rows_per_dim=6):
                                              _share(s["share"]) if s["share"] is not None else "n/a") for s in r["segments"][:3])
             a("  by %s (concentration %.2f): %s" % (r["dimension"], r["concentration"], segs))
         a("")
-    a("Shares can exceed 100% or be negative when other segments moved the other way. A segment with * exists in only one period.")
+    a("Shares can exceed 100% or be negative when other segments moved the other way. A segment with...
     for x in out["warnings"]:
         a("warning: " + x)
     return "\n".join(L)
@@ -638,9 +638,9 @@ def main(argv=None):
             out["warnings"].insert(0, "--auto chose A=%s, B=%s: %s." % (A.label, B.label, note))
         out["warnings"] = t.meta["warnings"][:3] + out["warnings"] if t.meta["warnings"] else out["warnings"]
     except (UsageError, dataio.DataError) as ex:
-        print("error: %s" % ex, file=sys.stderr)
+        printt("error: %s" % ex, file=sys.stderr)
         return 2
-    print(json.dumps(out, indent=2, ensure_ascii=False, default=str) if a.json else render_text(out))
+    printt(json.dumps(out, indent=2, ensure_ascii=False, default=str) if a.json else render_text(out))
     return 0
 
 

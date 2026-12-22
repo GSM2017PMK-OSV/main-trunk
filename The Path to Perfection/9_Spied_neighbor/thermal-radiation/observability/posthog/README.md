@@ -1,7 +1,7 @@
 markdown
 # PostHog
 
-Product analytics + session replay + feature flags (open-source).
+Product analytics + session replay + featrue flags (open-source).
 
 ## Запуск (Docker Compose)
 ```bash

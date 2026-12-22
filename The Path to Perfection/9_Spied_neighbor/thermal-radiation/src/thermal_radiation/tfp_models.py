@@ -3,7 +3,7 @@
 Требует: pip install tensorflow tensorflow-probability
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -37,7 +37,7 @@ def planck_tf(lam, T):
     return (2.0 * h * c ** 2) / (lam ** 5 * tf.math.expm1(x))
 
 
-def bayesian_temperature_model(lam, flux, sigma=None):
+def bayesian_temperatrue_model(lam, flux, sigma=None):
     """Байесовская модель: flux ~ Normal(ε · B_λ(T), σ).
 
     Возвращает дистрибутив апостериорного распределения T

@@ -1,12 +1,12 @@
 {
-  "_meta": {"version": "1", "updated": "2026-09-29", "notes": "Heavy expanded grotesk, black and white, one cobalt accent, hard edges, 2px black borders and offset shadows. No dark variant: it is already maximum contrast."},
+  "_meta": {"version": "1", "updated": "2026-09-29", "notes": "Heavy expanded grotesk, black and whi...
   "name": "bold-contrast",
   "label": "Bold contrast",
   "best_for": "Founders, creators, launches, events and products with an opinion: loud, direct, impossible to skim past.",
   "mood": "Heavy grotesk, black and white, one cobalt accent, hard edges, offset shadows.",
   "fonts": {
-    "heading": {"family": "Archivo", "weights": [700, 800, 900], "fallback": "\"Helvetica Neue\", Arial, sans-serif", "google": "Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..700"},
-    "body": {"family": "Archivo", "weights": [400, 500, 700], "fallback": "\"Helvetica Neue\", Arial, sans-serif", "google": "Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..700"}
+    "heading": {"family": "Archivo", "weights": [700, 800, 900], "fallback": "\"Helvetica Neue\", Ar...
+    "body": {"family": "Archivo", "weights": [400, 500, 700], "fallback": "\"Helvetica Neue\", Arial...
   },
   "colors": {
     "bg": "#FFFFFF", "surface": "#F1F0EC", "text": "#0A0A0A", "muted": "#4A4A4A", "border": "#0A0A0A",

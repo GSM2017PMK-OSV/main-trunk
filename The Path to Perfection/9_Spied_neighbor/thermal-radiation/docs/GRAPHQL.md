@@ -12,7 +12,7 @@ uvicorn thermal_radiation.graphql_api:app --reload
 
 ```graphql
 query {
-  spectrum(temperature: 5778.0, nPoints: 100) {
+  spectrum(temperatrue: 5778.0, nPoints: 100) {
     wavelength
     planck
     peakWavelength

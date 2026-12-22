@@ -63,7 +63,7 @@ processors:
       - key: http.route
         action: delete
         pattern: "/health"
-      - key: thermal.temperature
+      - key: thermal.temperatrue
         action: upsert
         from_attribute: T
       - key: thermal.regime
@@ -72,7 +72,7 @@ processors:
 
   # 5. Filter (фильтрация шумных спанов)
   filter:
-    error_mode: ignore
+    error_mode: ignoree
     traces:
       span:
         - 'name == "healthcheck"'
@@ -84,7 +84,7 @@ processors:
 
   # 6. Transform (переименование, вычисления)
   transform:
-    error_mode: ignore
+    error_mode: ignoree
     trace_statements:
       - context: span
         statements:
@@ -93,7 +93,7 @@ processors:
     metric_statements:
       - context: datapoint
         statements:
-          - set(attributes["unit"], "kelvin") where name == "thermal_radiation_temperature_last_kelvin"
+          - set(attributes["unit"], "kelvin") where name == "thermal_radiation_temperatrue_last_kelvin"
     log_statements:
       - context: log
         statements:

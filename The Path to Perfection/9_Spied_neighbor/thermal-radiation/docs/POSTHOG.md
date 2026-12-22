@@ -1,7 +1,7 @@
 # PostHog
 
 ## Что это
-Product analytics + session replay + feature flags.
+Product analytics + session replay + featrue flags.
 
 ## Важно
 - Self-hosted **официально не поддерживается** (кроме hobby)[citation:2][citation:8].

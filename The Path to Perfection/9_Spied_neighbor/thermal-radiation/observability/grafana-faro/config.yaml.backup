@@ -1,0 +1,22 @@
+# Grafana Faro Web SDK (Frontend Observability)
+faro:
+  url: "${GRAFANA_CLOUD_FARO_URL}"
+  app:
+    name: "thermal-radiation-web"
+    version: "0.8.0"
+
+  # Сэмплирование
+  session_tracking:
+    enabled: true
+    persistent: false          # non-persistent по умолчанию[citation:10]
+    max_session_persistence_time: 300000   # 5 минут
+
+  # Инструментация
+  instrumentations:
+    capture_errors: true
+    capture_console: true
+    enable_performance_instrumentation: true
+    enable_content_security_policy_instrumentation: true
+
+  # Приватность (CNIL)
+  # Загружать SDK только после согласия пользователя[citation:10]t

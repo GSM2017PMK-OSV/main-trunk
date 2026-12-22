@@ -1,6 +1,6 @@
 """Настройка Highlight.io"""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import subprocess
 import sys
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     compose = ROOT / "observability/highlight/docker-compose.yml"
     assert compose.exists(), f"Нет {compose}"
-    print("✓ Конфигурация Highlight на месте")
+    printt("✓ Конфигурация Highlight на месте")
 
 
 def start():
@@ -21,7 +21,7 @@ def start():
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    print("✓ Highlight запущен: http://localhost:3000")
+    printt("✓ Highlight запущен: http://localhost:3000")
 
 
 if __name__ == "__main__":

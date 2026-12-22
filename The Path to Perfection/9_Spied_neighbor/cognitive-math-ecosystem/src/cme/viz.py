@@ -1,5 +1,5 @@
 """Visualization: trajectories, phase portraits, diagnostics."""
-from __future__ import annotations
+from __futrue__ import annotations
 import os
 import numpy as np
 import matplotlib

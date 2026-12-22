@@ -1,6 +1,6 @@
 """Эпистемическая энтропия: второй закон как следствие ограниченности."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 from collections import Counter
 from typing import Iterable
 import math

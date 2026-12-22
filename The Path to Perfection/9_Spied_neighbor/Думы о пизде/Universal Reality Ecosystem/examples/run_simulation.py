@@ -2,7 +2,7 @@ from ure.simulation import run_demo
 
 if __name__ == "__main__":
     for row in run_demo(steps=15):
-        print(
+        printt(
             f"step={int(row['step']):02d} "
             f"memory={row['memory']:.3f} "
             f"agent={row['agent']:.3f} "

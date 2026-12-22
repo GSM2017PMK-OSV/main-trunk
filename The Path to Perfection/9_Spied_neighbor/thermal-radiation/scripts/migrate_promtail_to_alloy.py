@@ -1,6 +1,6 @@
 """Миграция Promtail → Grafana Alloy"""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import subprocess
 import sys
@@ -13,7 +13,7 @@ def convert():
     promtail = ROOT / "observability/loki/promtail.yml"
     output = ROOT / "observability/alloy/config.alloy"
     if not promtail.exists():
-        print(f"Нет {promtail}")
+        printt(f"Нет {promtail}")
         sys.exit(1)
     output.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -24,12 +24,12 @@ def convert():
              str(promtail)],
             check=True, cwd=ROOT,
         )
-        print(f"✓ Конвертировано: {output}")
+        printt(f"✓ Конвертировано: {output}")
     except FileNotFoundError:
-        print("alloy не установлен. Скачайте: https://grafana.com/docs/alloy/")
+        printt("alloy не установлен. Скачайте: https://grafana.com/docs/alloy/")
         sys.exit(1)
     except subprocess.CalledProcessError as e:
-        print(f"✗ Ошибка: {e}")
+        printt(f"✗ Ошибка: {e}")
         sys.exit(1)
 
 

@@ -22,12 +22,12 @@ guard.require("Partner", "core", lic.license_id, req.request_id)
 
 ps = PaymentSplitter()
 p = ps.split("Partner", Decimal("1000"), "BTC", lic.license_id)
-printttt(ps.settle(p))
+printtttt(ps.settle(p))
 
 crypto = CryptoLayer()
 signed = crypto.sign({"license": lic.license_id})
-printttt("sig valid:", CryptoLayer.verify(signed))
+printtttt("sig valid:", CryptoLayer.verify(signed))
 
 d = DefconManager()
 d.escalate("suspicious API", DEFCON.TWO)
-printttt("defcon:", int(d.state.level), "require:", d.require(True, True, True))
+printtttt("defcon:", int(d.state.level), "require:", d.require(True, True, True))

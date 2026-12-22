@@ -2,7 +2,7 @@
 license: cc-by-4.0
 task_categories:
   - tabular-classification
-language:
+langauge:
   - en
 tags:
   - physics

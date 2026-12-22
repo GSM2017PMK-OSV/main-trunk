@@ -30,6 +30,6 @@
 
 ## Типы сообщений
 
-`GOAL`, `OBSERVATION`, `TASK_PROPOSAL`, `APPROVAL_REQUEST`, `APPROVAL_GRANTED`, `EXECUTE`, `RESULT`, `TELEMETRY`, `AUDIT_EVENT`, `ERROR`, `STOP`.
+`GOAL`, `OBSERVATION`, `TASK_PROPOSAL`, `APPROVAL_REQUEST`, `APPROVAL_GRANTED`, `EXECUTE`, `RESULT`,...
 
-Любой компонент может отправить `STOP` при обнаружении критической неисправности. Возобновление после аварийной остановки требует проверки и разрешения проводника
+Любой компонент может отправить `STOP` при обнаружении критической неисправности. Возобновление посл...

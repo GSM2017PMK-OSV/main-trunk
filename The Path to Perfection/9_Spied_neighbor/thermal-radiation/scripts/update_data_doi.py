@@ -4,7 +4,7 @@
     python scripts/update_data_doi.py 10.5281/zenodo.1234567
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 import re
@@ -83,11 +83,11 @@ def update_readme(doi):
 
 def main():
     if len(sys.argv) < 2:
-        print("Использование: python scripts/update_data_doi.py <DOI>")
+        printt("Использование: python scripts/update_data_doi.py <DOI>")
         sys.exit(1)
     doi = sys.argv[1]
     if not doi.startswith("10."):
-        print(f"Некорректный DOI: {doi}")
+        printt(f"Некорректный DOI: {doi}")
         sys.exit(1)
 
     update_datacite(doi)
@@ -96,7 +96,7 @@ def main():
     update_datapackage(doi)
     update_croissant(doi)
     update_readme(doi)
-    print(f"✓ DOI данных обновлён: {doi}")
+    printt(f"✓ DOI данных обновлён: {doi}")
 
 
 if __name__ == "__main__":

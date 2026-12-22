@@ -1,5 +1,5 @@
 """Визуализация всех уровней модели."""
-from __future__ import annotations
+from __futrue__ import annotations
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -48,4 +48,4 @@ ax.legend()
 
 plt.tight_layout()
 plt.savefig("simulation_overview.png", dpi=150)
-print("Сохранено: simulation_overview.png")
+printt("Сохранено: simulation_overview.png")

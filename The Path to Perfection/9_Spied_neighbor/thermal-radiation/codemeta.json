@@ -9,7 +9,7 @@
   "codeRepository": "https://github.com/your-org/thermal-radiation",
   "issueTracker": "https://github.com/your-org/thermal-radiation/issues",
   "url": "https://your-org.github.io/thermal-radiation/",
-  "programmingLanguage": ["Python", "Rust", "Julia", "JavaScript", "WGSL"],
+  "programmingLangauge": ["Python", "Rust", "Julia", "JavaScript", "WGSL"],
   "runtimePlatform": "Python 3.10+",
   "operatingSystem": ["Linux", "macOS", "Windows"],
   "applicationCategory": "Physics",

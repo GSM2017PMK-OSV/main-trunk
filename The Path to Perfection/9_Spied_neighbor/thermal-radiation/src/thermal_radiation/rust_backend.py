@@ -6,7 +6,7 @@
     pip install thermal-radiation-rs
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -63,7 +63,7 @@ def benchmark(n_points=5_000_000, T=5778.0):
         t0 = time.perf_counter()
         _rs.b_nu_rs(nu, T)
         t_rs = time.perf_counter() - t0
-        print(f"NumPy: {t_np:.4f} с")
-        print(f"Rust:  {t_rs:.4f} с  (ускорение ×{t_np / t_rs:.2f})")
+        printt(f"NumPy: {t_np:.4f} с")
+        printt(f"Rust:  {t_rs:.4f} с  (ускорение ×{t_np / t_rs:.2f})")
     else:
-        print("Rust не установлен. Соберите: cd rust && maturin develop --release")
+        printt("Rust не установлен. Соберите: cd rust && maturin develop --release")

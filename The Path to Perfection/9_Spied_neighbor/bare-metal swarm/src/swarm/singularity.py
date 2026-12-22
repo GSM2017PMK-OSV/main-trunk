@@ -1,6 +1,6 @@
 """AGI / Singularity contour: emergent capability tracking."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from dataclasses import dataclass, field
 import math

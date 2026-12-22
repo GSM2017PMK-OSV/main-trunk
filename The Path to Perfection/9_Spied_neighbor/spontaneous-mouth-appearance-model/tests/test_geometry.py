@@ -30,4 +30,4 @@ def test_evolve_level_set():
 def test_volume_estimate():
     grid = np.array([[[-1.0, 1.0], [-1.0, 1.0]], [[-1.0, 1.0], [-1.0, 1.0]]])
     vol = geometry.volume_estimate(grid, dx=1.0)
-    assert vol == 4.0 
+    assert vol == 4.0

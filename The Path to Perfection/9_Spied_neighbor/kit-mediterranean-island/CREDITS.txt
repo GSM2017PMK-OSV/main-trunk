@@ -14,11 +14,11 @@ cave-house-front.glb  Cave House Front by Polyfork (https://polyfork.dev/asset/c
 chimney-cap.glb  Chimney Cap by Polyfork (https://polyfork.dev/asset/chimney-cap-ca28d1), CC BY 4.0
 church-bell.glb  Church Bell by Polyfork (https://polyfork.dev/asset/church-bell-ccef99), CC BY 4.0
 cube-house-module.glb  Cube House Module by Polyfork (https://polyfork.dev/asset/cube-house-module-a9b8e8), CC BY 4.0
-delivery-mini-truck.glb  Three-Wheeled Delivery Mini Truck by Polyfork (https://polyfork.dev/asset/three-wheeled-delivery-mini-744094), CC BY 4.0
+delivery-mini-truck.glb  Three-Wheeled Delivery Mini Truck by Polyfork (https://polyfork.dev/asset/t...
 domed-chapel.glb  Blue-Domed Chapel by Polyfork (https://polyfork.dev/asset/blue-domed-chapel-297391), CC BY 4.0
 domed-church.glb  Domed Church by Polyfork (https://polyfork.dev/asset/domed-church-dcbe85), CC BY 4.0
 dovecote-tower.glb  Dovecote Tower by Polyfork (https://polyfork.dev/asset/dovecote-tower-db7d30), CC BY 4.0
-exterior-staircase-run.glb  Exterior Staircase Run by Polyfork (https://polyfork.dev/asset/exterior-staircase-run-4e34ea), CC BY 4.0
+exterior-staircase-run.glb  Exterior Staircase Run by Polyfork (https://polyfork.dev/asset/exterior-...
 fish-crate.glb  Fish Crate by Polyfork (https://polyfork.dev/asset/fish-crate-3c3f7b), CC BY 4.0
 flowering-agave.glb  Flowering Agave by Polyfork (https://polyfork.dev/asset/flowering-agave-84b67c), CC BY 4.0
 garden-wall-run.glb  Low Garden Wall Run by Polyfork (https://polyfork.dev/asset/low-garden-wall-run-a34d05), CC BY 4.0
@@ -34,7 +34,7 @@ melon-cart.glb  Melon Cart by Polyfork (https://polyfork.dev/asset/melon-cart-75
 mole-lighthouse.glb  Mole Lighthouse by Polyfork (https://polyfork.dev/asset/mole-lighthouse-c690b4), CC BY 4.0
 net-mending-fisherman.glb  Net-Mending Fisherman by Polyfork (https://polyfork.dev/asset/net-mending-fisherman-61e18f), CC BY 4.0
 octopus-drying-line.glb  Octopus Drying Line by Polyfork (https://polyfork.dev/asset/octopus-drying-line-750d63), CC BY 4.0
-older-woman-with-basket.glb  Older Woman with a Basket by Polyfork (https://polyfork.dev/asset/older-woman-with-a-f345d0), CC BY 4.0
+older-woman-with-basket.glb  Older Woman with a Basket by Polyfork (https://polyfork.dev/asset/older...
 olive-tree.glb  Olive Tree by Polyfork (https://polyfork.dev/asset/olive-tree-3cb4a4), CC BY 4.0
 pack-donkey.glb  Pack Donkey by Polyfork (https://polyfork.dev/asset/pack-donkey-c69029), CC BY 4.0
 painted-chair.glb  Painted Taverna Chair by Polyfork (https://polyfork.dev/asset/painted-taverna-chair-f4e97e), CC BY 4.0
@@ -46,7 +46,7 @@ prickly-pear.glb  Prickly Pear Cactus by Polyfork (https://polyfork.dev/asset/pr
 quay-edge-run.glb  Harbour Quay Edge Run by Polyfork (https://polyfork.dev/asset/harbour-quay-edge-run-95df75), CC BY 4.0
 rental-quad-bike.glb  Rental Quad Bike by Polyfork (https://polyfork.dev/asset/rental-quad-bike-b768ba), CC BY 4.0
 rental-scooter.glb  Rental Scooter by Polyfork (https://polyfork.dev/asset/rental-scooter-031ee2), CC BY 4.0
-rooftop-parapet-run.glb  Rooftop Terrace Parapet Run by Polyfork (https://polyfork.dev/asset/rooftop-terrace-parapet-run-0f173f), CC BY 4.0
+rooftop-parapet-run.glb  Rooftop Terrace Parapet Run by Polyfork (https://polyfork.dev/asset/rooftop...
 rooftop-water-tank.glb  Rooftop Water Tank by Polyfork (https://polyfork.dev/asset/rooftop-water-tank-5c6c16), CC BY 4.0
 saffron-net-heap.glb  Fishing Net Heap by Polyfork (https://polyfork.dev/asset/fishing-net-heap-d0ce10), CC BY 4.0
 shaded-bench.glb  Shaded Bench by Polyfork (https://polyfork.dev/asset/shaded-bench-1078c2), CC BY 4.0
@@ -57,8 +57,8 @@ stone-windmill.glb  Ridge Windmill by Polyfork (https://polyfork.dev/asset/ridge
 sun-hat-visitor.glb  Visitor with a Camera by Polyfork (https://polyfork.dev/asset/visitor-with-a-camera-95498d), CC BY 4.0
 taverna-table-set.glb  Taverna Table Set by Polyfork (https://polyfork.dev/asset/taverna-table-set-6b4bc1), CC BY 4.0
 taverna-waiter.glb  Taverna Waiter by Polyfork (https://polyfork.dev/asset/taverna-waiter-ead76a), CC BY 4.0
-terrace-retaining-wall-run.glb  Terrace Retaining Wall Run by Polyfork (https://polyfork.dev/asset/terrace-retaining-wall-run-cc5695), CC BY 4.0
-ticket-office-kiosk.glb  Harbour Ticket Office Kiosk by Polyfork (https://polyfork.dev/asset/harbour-ticket-office-kiosk-2825f8), CC BY 4.0
+terrace-retaining-wall-run.glb  Terrace Retaining Wall Run by Polyfork (https://polyfork.dev/asset/t...
+ticket-office-kiosk.glb  Harbour Ticket Office Kiosk by Polyfork (https://polyfork.dev/asset/harbour...
 tiered-bell-tower.glb  Tiered Bell Tower by Polyfork (https://polyfork.dev/asset/tiered-bell-tower-e1b706), CC BY 4.0
 village-shopfront.glb  Village Shopfront by Polyfork (https://polyfork.dev/asset/village-shopfront-d3088e), CC BY 4.0
 vine-pergola-run.glb  Vine Pergola Run by Polyfork (https://polyfork.dev/asset/vine-pergola-run-6e5929), CC BY 4.0

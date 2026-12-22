@@ -10,7 +10,7 @@
 3. При отсутствии — отправляет алерт (Slack/Telegram/лог).
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import json
@@ -90,14 +90,14 @@ def main():
     results = {}
     for name, doi in dois:
         if "REPLACE" in doi:
-            print(f"⚠ {name}: DOI не опубликован ({doi})")
+            printt(f"⚠ {name}: DOI не опубликован ({doi})")
             continue
         res = check_doi(doi)
         results[name] = res
         mark = "✓" if res["ok"] else "✗"
-        print(f"{mark} {name}: {doi} → {res['total']} записей")
+        printt(f"{mark} {name}: {doi} → {res['total']} записей")
         if res["error"]:
-            print(f"  ошибка: {res['error']}")
+            printt(f"  ошибка: {res['error']}")
 
     failed = [n for n, r in results.items() if not r["ok"]]
     if failed:
@@ -111,7 +111,7 @@ def main():
             send_telegram(args.telegram_token, args.telegram_chat, text)
         sys.exit(1)
 
-    print("\nВсе DOI проиндексированы.")
+    printt("\nВсе DOI проиндексированы.")
 
 
 if __name__ == "__main__":

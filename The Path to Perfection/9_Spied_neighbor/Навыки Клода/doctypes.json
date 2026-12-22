@@ -2,7 +2,7 @@
  "_meta": {
   "version": "1.0.0",
   "updated": "2026-09-29",
-  "notes": "14 document blueprints. Keys: aliases, purpose, reader, length_words [min,max], grade_max (reading-grade target), sections in reading order {name, aka (heading synonyms), purpose, good_looks_like, words [min,max], common_failure, optional}, write_order (start where the unknowns are, summary last), reader_questions (seed for the cold-reader test), checks (machine-checkable must-haves). A check passes when ANY of its tests passes, or, for 'none', when NONE of its regexes match. Test kinds: re (case-insensitive regex; n = distinct matches needed, total = total matches needed, date = the same paragraph must also hold a calendar date, in = blueprint section names to search, first = only the first N words), items (n list items, sub-headings or table rows inside the named sections), ol (n numbered-list items), dates (n calendar dates, optionally in named sections). If none of the named sections exist in the document, the whole document is searched. A check with 'when' (regex) only applies when the document matches it. sev is error, warn or info."
+  "notes": "14 document blueprints. Keys: aliases, purpose, reader, length_words [min,max], grade_ma...
  },
  "types": {
   "decision-doc": {
@@ -25,7 +25,7 @@
      "name": "Context",
      "aka": ["background", "situation", "why now", "problem"],
      "purpose": "Give only the background the decider needs to judge the options.",
-     "good_looks_like": "What changed, why the decision cannot wait, what happens if nothing is decided, one or two hard numbers.",
+     "good_looks_like": "What changed, why the decision cannot wait, what happens if nothing is deci...
      "words": [55, 250],
      "common_failure": "Project history the decider did not ask for, so the options start a page too late."
     },
@@ -94,7 +94,7 @@
      "label": "Names the date the decision is needed by",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:decid\\w*|decision|approv\\w*|sign[- ]?off|go/no-go|choose)\\b[^.\\n]{0,90}\\b(?:by|before|no later than|until|deadline|due)\\b", "date": true},
+      {"re": "\\b(?:decid\\w*|decision|approv\\w*|sign[- ]?off|go/no-go|choose)\\b[^.\\n]{0,90}\\b(?...
       {"re": "\\b(?:decision|approval|sign[- ]?off)\\s+(?:date|deadline|due)\\b", "date": true}
      ]
     },
@@ -103,7 +103,7 @@
      "label": "Names who makes the decision",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:decision[- ]?maker|decider|approver|decision owner|approved by|dri|owner|decides|will decide|for (?:approval|decision) (?:by|from)|sign[- ]?off from)\\b"}
+      {"re": "\\b(?:decision[- ]?maker|decider|approver|decision owner|approved by|dri|owner|decides...
      ]
     },
     {
@@ -128,7 +128,7 @@
      "label": "Says what happens if nothing is decided",
      "sev": "warn",
      "any": [
-      {"re": "\\b(?:do(?:ing)? nothing|status quo|no change|if we (?:wait|delay|do not|don't)|cost of (?:delay|waiting|inaction)|leave (?:it|things) as)\\b"}
+      {"re": "\\b(?:do(?:ing)? nothing|status quo|no change|if we (?:wait|delay|do not|don't)|cost o...
      ]
     }
    ]
@@ -136,7 +136,7 @@
   "proposal": {
    "name": "Proposal",
    "aliases": ["project-proposal", "pitch", "initiative-proposal", "improvement-proposal", "business-proposal"],
-   "purpose": "Persuade a specific approver to fund or allow a defined piece of work, by showing the problem is real and the plan is credible.",
+   "purpose": "Persuade a specific approver to fund or allow a defined piece of work, by showing the...
    "reader": "The approver or committee, plus anyone who must staff the work or live with its effects.",
    "length_words": [420, 1800],
    "grade_max": 12,
@@ -144,7 +144,7 @@
     {
      "name": "Summary",
      "aka": ["executive summary", "overview", "tl;dr", "the ask", "abstract"],
-     "purpose": "Give the whole case in miniature so a reader who stops here still knows the ask.",
+     "purpose": "Give the whole case in miniatrue so a reader who stops here still knows the ask.",
      "good_looks_like": "Problem, proposed work, cost and time, and the request, in five sentences or fewer.",
      "words": [55, 200],
      "common_failure": "Describes the topic instead of asking for something."
@@ -163,7 +163,7 @@
      "purpose": "Say what will be done and what will not, and how it answers the problem above.",
      "good_looks_like": "The work in plain words, the boundary of scope, and a direct link back to the problem.",
      "words": [105, 450],
-     "common_failure": "Features and tools listed with no link back to the problem."
+     "common_failure": "Featrues and tools listed with no link back to the problem."
     },
     {
      "name": "Plan and timeline",
@@ -230,7 +230,7 @@
      "label": "States what is being asked for",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:we|i) (?:ask|request|propose|recommend|seek|need)\\b|\\b(?:approval|approve|sign[- ]?off|funding|green[- ]?light)\\b"}
+      {"re": "\\b(?:we|i) (?:ask|request|propose|recommend|seek|need)\\b|\\b(?:approval|approve|sign...
      ]
     },
     {
@@ -340,7 +340,7 @@
      "label": "Opens with the ask or the one-line answer",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:we|i) (?:ask|request|propose|recommend|need|seek|want)\\b|\\b(?:approval|approve|decision|decide|recommend\\w*|please)\\b", "first": 60}
+      {"re": "\\b(?:we|i) (?:ask|request|propose|recommend|need|seek|want)\\b|\\b(?:approval|approve...
      ]
     },
     {
@@ -363,8 +363,8 @@
   },
   "prd": {
    "name": "Product requirements doc (PRD)",
-   "aliases": ["product-requirements", "product-requirements-doc", "requirements-doc", "product-spec", "feature-spec"],
-   "purpose": "Align product, design and engineering on what to build, for whom and how success is measured, without dictating the implementation.",
+   "aliases": ["product-requirements", "product-requirements-doc", "requirements-doc", "product-spec", "featrue-spec"],
+   "purpose": "Align product, design and engineering on what to build, for whom and how success is m...
    "reader": "Engineers, designers and QA who must build and test it, and stakeholders who must approve it.",
    "length_words": [700, 3000],
    "grade_max": 12,
@@ -373,7 +373,7 @@
      "name": "Overview",
      "aka": ["summary", "tl;dr", "background", "executive summary", "introduction"],
      "purpose": "Say in a paragraph what is being built, for whom and why now.",
-     "good_looks_like": "The feature, the user, the problem, the target date and the owner, in five lines.",
+     "good_looks_like": "The featrue, the user, the problem, the target date and the owner, in five lines.",
      "words": [55, 200],
      "common_failure": "A marketing pitch that never says what will ship."
     },
@@ -389,7 +389,7 @@
       "customer problem"
      ],
      "purpose": "Ground the work in a real user problem with evidence.",
-     "good_looks_like": "Named user groups, the job they are trying to do, what fails today, and evidence such as quotes or data with sources.",
+     "good_looks_like": "Named user groups, the job they are trying to do, what fails today, and evi...
      "words": [85, 350],
      "common_failure": "A solution described as a problem ('users need a dashboard')."
     },
@@ -411,7 +411,7 @@
     },
     {
      "name": "Requirements",
-     "aka": ["functional requirements", "user stories", "features", "scope", "requirements and priorities"],
+     "aka": ["functional requirements", "user stories", "featrues", "scope", "requirements and priorities"],
      "purpose": "List what the product must do, in priority order, testably.",
      "good_looks_like": "Numbered requirements grouped by priority (P0/P1/P2), each with acceptance criteria a tester can run.",
      "words": [175, 900],
@@ -492,7 +492,7 @@
      "label": "Says how each requirement is accepted or tested",
      "sev": "warn",
      "any": [
-      {"re": "\\bacceptance criteria\\b|\\bdefinition of done\\b|\\bgiven\\b[^.\\n]{0,80}\\bwhen\\b[^.\\n]{0,80}\\bthen\\b|\\bdone when\\b"}
+      {"re": "\\bacceptance criteria\\b|\\bdefinition of done\\b|\\bgiven\\b[^.\\n]{0,80}\\bwhen\\b[...
      ]
     },
     {
@@ -512,12 +512,12 @@
     "technical-design",
     "tech-spec",
     "technical-spec",
-    "architecture-doc",
+    "architectrue-doc",
     "design-spec",
     "eng-design",
     "engineering-design"
    ],
-   "purpose": "Propose a technical change, record why this design beat the alternatives, and collect review before code is written.",
+   "purpose": "Propose a technical change, record why this design beat the alternatives, and collect...
    "reader": "Engineers who must review, build on or operate the system, including someone who joins a year from now.",
    "length_words": [840, 4000],
    "grade_max": 13,
@@ -552,15 +552,15 @@
       "design",
       "detailed design",
       "proposal",
-      "architecture",
+      "architectrue",
       "solution",
       "implementation",
       "technical approach"
      ],
      "purpose": "Describe the design well enough that another engineer could build it.",
-     "good_looks_like": "Components and their interfaces, data model, key flows, one diagram, and the reasons for the non-obvious choices.",
+     "good_looks_like": "Components and their interfaces, data model, key flows, one diagram, and th...
      "words": [210, 1400],
-     "common_failure": "Code-level detail with no picture of the whole."
+     "common_failure": "Code-level detail with no pictrue of the whole."
     },
     {
      "name": "Alternatives considered",
@@ -606,9 +606,9 @@
     },
     {
      "name": "Open questions",
-     "aka": ["unresolved questions", "unknowns", "future work", "questions"],
+     "aka": ["unresolved questions", "unknowns", "futrue work", "questions"],
      "purpose": "Keep the undecided parts visible for review.",
-     "good_looks_like": "Each question with an owner and a date; future work separated from open questions.",
+     "good_looks_like": "Each question with an owner and a date; futrue work separated from open questions.",
      "words": [20, 200],
      "common_failure": "Hidden uncertainty; reviewers discover it late.",
      "optional": true
@@ -680,7 +680,7 @@
   "project-plan": {
    "name": "Project plan",
    "aliases": ["plan", "work-plan", "project-charter", "charter", "delivery-plan", "execution-plan"],
-   "purpose": "Show what will be delivered, by whom and by when, with the risks named, so a sponsor can approve it and the team can run it.",
+   "purpose": "Show what will be delivered, by whom and by when, with the risks named, so a sponsor ...
    "reader": "The sponsor who approves it, the team who executes it, and the stakeholders who depend on it.",
    "length_words": [420, 2000],
    "grade_max": 12,
@@ -705,7 +705,7 @@
       "out of scope"
      ],
      "purpose": "Draw the line around the work.",
-     "good_looks_like": "A short list of deliverables, a matching list of things explicitly out of scope, and the acceptance test for each deliverable.",
+     "good_looks_like": "A short list of deliverables, a matching list of things explicitly out of s...
      "words": [70, 350],
      "common_failure": "Activities listed instead of deliverables."
     },
@@ -737,7 +737,7 @@
      "name": "Risks and dependencies",
      "aka": ["risks", "dependencies", "assumptions", "risks and mitigations", "constraints"],
      "purpose": "Expose what could derail the dates.",
-     "good_looks_like": "The top five risks with likelihood, impact, an owner and a mitigation; dependencies on other teams named.",
+     "good_looks_like": "The top five risks with likelihood, impact, an owner and a mitigation; depe...
      "words": [70, 350],
      "common_failure": "Generic risks and no mitigation."
     },
@@ -840,7 +840,7 @@
     "blameless-review"
    ],
    "purpose": "Explain what happened, why, and what will change so it does not happen again, without assigning blame.",
-   "reader": "Engineers and leaders who were not there, and the future on-call person who meets the same failure.",
+   "reader": "Engineers and leaders who were not there, and the futrue on-call person who meets the same failure.",
    "length_words": [420, 2000],
    "grade_max": 12,
    "sections": [
@@ -935,7 +935,7 @@
      "label": "Impact is quantified (duration, users, orders, money)",
      "sev": "error",
      "any": [
-      {"re": "\\b\\d[\\d,.]*\\s?(?:%|minutes?|mins?|hours?|hrs?|days?|users?|customers?|accounts?|requests?|orders?|transactions?|errors?|incidents?)|[$€£]\\s?\\d", "in": ["Impact", "Summary"]}
+      {"re": "\\b\\d[\\d,.]*\\s?(?:%|minutes?|mins?|hours?|hrs?|days?|users?|customers?|accounts?|re...
      ]
     },
     {
@@ -959,15 +959,15 @@
      "label": "Gives time to detect or time to resolve",
      "sev": "warn",
      "any": [
-      {"re": "\\b(?:time to (?:detect|resolve|mitigate|recover)|ttd|ttr|mttr|mttd)\\b|\\b(?:detected|resolved|mitigated|restored|fixed)\\b[^.\\n]{0,80}\\d"}
+      {"re": "\\b(?:time to (?:detect|resolve|mitigate|recover)|ttd|ttr|mttr|mttd)\\b|\\b(?:detected...
      ]
     },
     {
      "id": "no-blame",
-     "label": "Avoids blame language (human error, careless)",
+     "label": "Avoids blame langauge (human error, careless)",
      "sev": "warn",
      "none": [
-      "\\b(?:human error|operator error|user error|careless\\w*|negligen\\w*|incompetent|should have known|failed to (?:notice|check|read))\\b"
+      "\\b(?:human error|operator error|user error|careless\\w*|negligen\\w*|incompetent|should have...
      ]
     }
    ]
@@ -975,7 +975,7 @@
   "strategy-memo": {
    "name": "Strategy memo",
    "aliases": ["strategy", "strategy-doc", "strategic-memo", "memo", "leadership-memo", "position-paper"],
-   "purpose": "Choose a direction under uncertainty: diagnose the situation, make the guiding choice, and commit to actions and trade-offs.",
+   "purpose": "Choose a direction under uncertainty: diagnose the situation, make the guiding choice...
    "reader": "Executives and team leads who must agree, fund and act on the direction.",
    "length_words": [560, 2500],
    "grade_max": 12,
@@ -1076,7 +1076,7 @@
      "label": "States the strategic choice in plain words",
      "sev": "error",
      "any": [
-      {"re": "\\bwe (?:will|should|recommend|choose|propose|are choosing)\\b|\\bour (?:strategy|bet|choice|approach|direction) is\\b|\\bthe (?:strategy|bet|choice) is\\b|\\brecommend\\w*"}
+      {"re": "\\bwe (?:will|should|recommend|choose|propose|are choosing)\\b|\\bour (?:strategy|bet|...
      ]
     },
     {
@@ -1084,7 +1084,7 @@
      "label": "Says what we will NOT do (the trade-off)",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:we will not|we won't|we are not|we're not|not doing|stop(?:ping)?|deprioriti[sz]\\w*|say no to|out of scope|instead of|at the expense of|trade[- ]?offs?|give up|sacrific\\w+)\\b"}
+      {"re": "\\b(?:we will not|we won't|we are not|we're not|not doing|stop(?:ping)?|deprioriti[sz]...
      ]
     },
     {
@@ -1228,7 +1228,7 @@
      "label": "Costs are given as figures (at least two)",
      "sev": "error",
      "any": [
-      {"re": "[$€£]\\s?\\d[\\d,.]*|\\b\\d[\\d,.]*\\s?(?:k|m|mm|bn|million|billion|thousand|eur|usd|gbp)\\b", "n": 2, "in": ["Costs"]}
+      {"re": "[$€£]\\s?\\d[\\d,.]*|\\b\\d[\\d,.]*\\s?(?:k|m|mm|bn|million|billion|thousand|eur|usd|g...
      ]
     },
     {
@@ -1260,7 +1260,7 @@
      "label": "States the time horizon of the numbers",
      "sev": "warn",
      "any": [
-      {"re": "\\b(?:\\d+[- ](?:year|month|quarter)s?|over (?:the )?(?:next )?\\d+ (?:years?|months?|quarters?)|fy\\s?\\d{2,4}|per (?:year|month|annum)|annual(?:ly)?)\\b"}
+      {"re": "\\b(?:\\d+[- ](?:year|month|quarter)s?|over (?:the )?(?:next )?\\d+ (?:years?|months?|...
      ]
     },
     {
@@ -1276,7 +1276,7 @@
      "label": "Says by when the decision is needed",
      "sev": "warn",
      "any": [
-      {"re": "\\b(?:decid\\w*|decision|approv\\w*|sign[- ]?off)\\b[^.\\n]{0,90}\\b(?:by|before|no later than|until|deadline|due)\\b", "date": true}
+      {"re": "\\b(?:decid\\w*|decision|approv\\w*|sign[- ]?off)\\b[^.\\n]{0,90}\\b(?:by|before|no la...
      ]
     }
    ]
@@ -1284,7 +1284,7 @@
   "meeting-brief": {
    "name": "Meeting brief",
    "aliases": ["meeting", "agenda", "meeting-agenda", "pre-read", "briefing", "briefing-note", "call-brief"],
-   "purpose": "Make a meeting worth holding: everyone knows the goal, the decisions needed, what to read first and who does what.",
+   "purpose": "Make a meeting worth holding: everyone knows the goal, the decisions needed, what to ...
    "reader": "Attendees who will skim it two minutes before the meeting starts.",
    "length_words": [105, 450],
    "grade_max": 10,
@@ -1377,7 +1377,7 @@
      "label": "States the outcome or the decision wanted",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:by the end|at the end of (?:this|the) meeting|outcomes?|decid\\w+|decision|goal|objective|purpose|agree on|leave with)\\b", "first": 80}
+      {"re": "\\b(?:by the end|at the end of (?:this|the) meeting|outcomes?|decid\\w+|decision|goal|...
      ]
     },
     {
@@ -1538,7 +1538,7 @@
      "label": "Says how to confirm the result",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:you should see|expected (?:result|output)|verify|confirm(?:ed)?|check that|you will see|success looks like|it worked|done when|should (?:show|display|read))\\b"}
+      {"re": "\\b(?:you should see|expected (?:result|output)|verify|confirm(?:ed)?|check that|you w...
      ]
     },
     {
@@ -1562,7 +1562,7 @@
      "label": "Lists what is needed before step 1",
      "sev": "warn",
      "any": [
-      {"re": "\\b(?:prerequisites?|before you (?:start|begin)|you(?:'ll| will) need|requirements?|access to|make sure you have)\\b"}
+      {"re": "\\b(?:prerequisites?|before you (?:start|begin)|you(?:'ll| will) need|requirements?|ac...
      ]
     }
    ]
@@ -1579,7 +1579,7 @@
     "rules",
     "governance-doc"
    ],
-   "purpose": "State binding rules clearly enough to follow and to enforce: what applies to whom, what is required, what happens otherwise.",
+   "purpose": "State binding rules clearly enough to follow and to enforce: what applies to whom, wh...
    "reader": "People who must comply, the manager who enforces it, and an auditor who tests it.",
    "length_words": [350, 2500],
    "grade_max": 12,
@@ -1588,7 +1588,7 @@
      "name": "Purpose",
      "aka": ["objective", "intent", "overview", "background", "summary", "policy statement"],
      "purpose": "Say what the policy protects or achieves in one short paragraph.",
-     "good_looks_like": "The risk or goal behind the rules, and the principle in a sentence.",
+     "good_looks_like": "The risk or goal behind the rules, and the printciple in a sentence.",
      "words": [20, 120],
      "common_failure": "A history of the company."
     },
@@ -1622,7 +1622,7 @@
       "policy",
       "requirements",
       "policy requirements",
-      "principles",
+      "printciples",
       "standards",
       "what is required",
       "the policy",
@@ -1725,15 +1725,15 @@
      "label": "Says when the policy is next reviewed",
      "sev": "warn",
      "any": [
-      {"re": "\\b(?:next review|review(?:ed)? (?:date|cycle|annually|every|yearly|quarterly|by)|annual review|reviewed (?:annually|yearly|quarterly))\\b"}
+      {"re": "\\b(?:next review|review(?:ed)? (?:date|cycle|annually|every|yearly|quarterly|by)|annu...
      ]
     },
     {
-     "id": "binding-language",
+     "id": "binding-langauge",
      "label": "Uses must / must not / shall for real requirements (at least three)",
      "sev": "warn",
      "any": [
-      {"re": "\\b(?:must not|must|shall not|shall|is required to|are required to|may not|is prohibited|are prohibited)\\b", "total": 3}
+      {"re": "\\b(?:must not|must|shall not|shall|is required to|are required to|may not|is prohibit...
      ]
     },
     {
@@ -1757,7 +1757,7 @@
      "label": "Avoids soft wording that cannot be enforced (try to, where possible)",
      "sev": "warn",
      "none": [
-      "\\b(?:try to|should attempt|where possible|as appropriate|when appropriate|if feasible|reasonable efforts?|best efforts?)\\b"
+      "\\b(?:try to|should attempt|where possible|as appropriate|when appropriate|if feasible|reason...
      ]
     }
    ]
@@ -1903,7 +1903,7 @@
      "label": "Explains the method and data source",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:method\\w*|data ?sets?|data (?:source|from)|sample|survey\\w*|interview\\w*|sourced from|we (?:analy[sz]ed|measured|surveyed|reviewed|compared|interviewed|collected))\\b"}
+      {"re": "\\b(?:method\\w*|data ?sets?|data (?:source|from)|sample|survey\\w*|interview\\w*|sour...
      ]
     },
     {
@@ -1919,7 +1919,7 @@
      "label": "Names limitations or caveats",
      "sev": "warn",
      "any": [
-      {"re": "\\b(?:limitations?|caveats?|bias\\w*|small sample|uncertain\\w*|margin of error|confidence interval|we could not|we were unable|does not (?:prove|show)|cannot be sure)\\b"}
+      {"re": "\\b(?:limitations?|caveats?|bias\\w*|small sample|uncertain\\w*|margin of error|confid...
      ]
     },
     {
@@ -1935,7 +1935,7 @@
      "label": "Gives the sample size or record count",
      "sev": "info",
      "any": [
-      {"re": "\\b(?:n\\s?=\\s?\\d+|\\d[\\d,]*\\s+(?:respondents|participants|customers|records|rows|responses|interviews|users|samples|cases|accounts|sites))\\b"}
+      {"re": "\\b(?:n\\s?=\\s?\\d+|\\d[\\d,]*\\s+(?:respondents|participants|customers|records|rows|...
      ]
     }
    ]
@@ -1954,7 +1954,7 @@
     "launch-brief",
     "release-plan"
    ],
-   "purpose": "Tell stakeholders in under two minutes where things stand, what changed, what is at risk and what you need from them.",
+   "purpose": "Tell stakeholders in under two minutes where things stand, what changed, what is at r...
    "reader": "Sponsors and dependent teams who skim many updates and act only on exceptions.",
    "length_words": [140, 600],
    "grade_max": 10,
@@ -2070,7 +2070,7 @@
      "label": "Opens with an overall status (green, amber, red, on track, at risk)",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:green|amber|yellow|red|on track|at risk|off track|blocked|delayed|complete|done|ahead|behind|slipp\\w+)\\b", "first": 120}
+      {"re": "\\b(?:green|amber|yellow|red|on track|at risk|off track|blocked|delayed|complete|done|...
      ]
     },
     {
@@ -2102,7 +2102,7 @@
      "label": "For a launch: says how to roll back",
      "sev": "info",
      "any": [
-      {"re": "\\b(?:rollback|roll back|revert|kill switch|feature flag)\\b"}
+      {"re": "\\b(?:rollback|roll back|revert|kill switch|featrue flag)\\b"}
      ],
      "when": "\\b(?:launch\\w*|roll ?out|go[- ]live|release)\\b"
     },

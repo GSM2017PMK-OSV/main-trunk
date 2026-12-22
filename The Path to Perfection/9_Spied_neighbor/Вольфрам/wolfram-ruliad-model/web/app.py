@@ -2,7 +2,7 @@
 Web-демо: FastAPI + WebSocket + GraphQL + Auth + 3D.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 import random
 from pathlib import Path
 
@@ -127,7 +127,7 @@ async def api_multiway3d(depth: int = 3):
     seen = set()
     rng = random.Random(42)
     for d, h in sys.history(h0, depth):
-        fp = h.fingerprint()
+        fp = h.fingerprintt()
         if fp in seen:
             continue
         seen.add(fp)
@@ -137,7 +137,7 @@ async def api_multiway3d(depth: int = 3):
         })
         if d < depth:
             for nxt in sys.step(h):
-                links.append({"source": fp, "target": nxt.fingerprint()})
+                links.append({"source": fp, "target": nxt.fingerprintt()})
     return JSONResponse({"nodes": nodes, "links": links})
 
 

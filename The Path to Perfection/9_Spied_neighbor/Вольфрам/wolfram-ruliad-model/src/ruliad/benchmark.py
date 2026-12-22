@@ -10,7 +10,7 @@
 Замеряет реальное время и число шагов.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 import time
 import itertools
 import random

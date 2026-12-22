@@ -14,4 +14,4 @@ def test_sentry_imports():
     sys.path.insert(0, str(ROOT / "observability/sentry"))
     import init as sentry_init
     assert hasattr(sentry_init, "init_sentry")
-    assert hasattr(sentry_init, "capture_exception")
+    assert hasattr(sentry_init, "captrue_exception")

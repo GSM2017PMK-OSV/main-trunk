@@ -174,7 +174,7 @@ inline std::size_t pack_base5_3in1_fast(const uint8_t* src, std::size_t len, uin
     return triples;
 }
 
-inline void print_line_52(const std::string& s) {
+inline void printt_line_52(const std::string& s) {
     if (s.size() <= 52u) {
         std::cout << s << '\n';
     } else {
@@ -182,12 +182,12 @@ inline void print_line_52(const std::string& s) {
     }
 }
 
-inline void print_bold_52(const std::string& s) {
+inline void printt_bold_52(const std::string& s) {
     const std::string clipped = (s.size() <= 52u) ? s : s.substr(0u, 52u);
     std::cout << "\033[1m" << clipped << "\033[0m\n";
 }
 
-inline void print_sep_52(char ch = '-') {
+inline void printt_sep_52(char ch = '-') {
     std::cout << std::string(52u, ch) << '\n';
 }
 
@@ -318,7 +318,7 @@ inline std::vector<StreamSample> build_five_streams() {
         std::size_t off = 0u;
         char rec[128];
         while (off < kStreamBytes) {
-            const int n_fmt = std::snprintf(
+            const int n_fmt = std::snprinttf(
                 rec, sizeof(rec),
                 "{\"ts\":%llu,\"sec\":%u,\"lock\":%u,\"status\":\"OK\"}\n",
                 static_cast<unsigned long long>(ts),
@@ -405,20 +405,20 @@ inline bool run_section2_compression_and_stack(int max_threads) {
     char line[96];
 
     // 2.1 Passport & Triad Selftest
-    print_sep_52('=');
-    print_line_52("2.1 TRIAD PASSPORT & SELFTEST");
-    print_sep_52('-');
-    zvd::short_suite::zvd_print_short_passport(std::cout);
+    printt_sep_52('=');
+    printt_line_52("2.1 TRIAD PASSPORT & SELFTEST");
+    printt_sep_52('-');
+    zvd::short_suite::zvd_printt_short_passport(std::cout);
     if (!zvd::short_suite::zvd_run_short_selftest(std::cout)) {
-        print_line_52("FAIL: zvd_run_short_selftest returned false");
+        printt_line_52("FAIL: zvd_run_short_selftest returned false");
         return false;
     }
 
     // 2.2 Compression & Throughput: Nested Codec (.zvd3) & Optic Stream (.zvdm)
-    print_sep_52('=');
-    std::snprintf(line, sizeof(line), "2.2 COMPRESSION & STREAM SPEED (1T / %dT)", mt);
-    print_line_52(line);
-    print_sep_52('-');
+    printt_sep_52('=');
+    std::snprinttf(line, sizeof(line), "2.2 COMPRESSION & STREAM SPEED (1T / %dT)", mt);
+    printt_line_52(line);
+    printt_sep_52('-');
 
     const auto streams = detail::build_five_streams();
 
@@ -441,30 +441,30 @@ inline bool run_section2_compression_and_stack(int max_threads) {
         (void)c_ratio1;
         (void)s_ratio1;
 
-        std::snprintf(line, sizeof(line), "[%s] ZVD3 %.2fx | ZVDM %.2fx",
+        std::snprinttf(line, sizeof(line), "[%s] ZVD3 %.2fx | ZVDM %.2fx",
                       st.name, c_ratio_mt, s_ratio_mt);
-        print_bold_52(line);
+        printt_bold_52(line);
 
-        std::snprintf(line, sizeof(line), " ZVD3 1T/%dT: %.0f / %.0f MiB/s (%s)",
+        std::snprinttf(line, sizeof(line), " ZVD3 1T/%dT: %.0f / %.0f MiB/s (%s)",
                       mt,
                       detail::calc_mib_s(st.data.size(), c1_ms),
                       detail::calc_mib_s(st.data.size(), c_mt_ms),
                       (c1_ok && c_mt_ok) ? "OK" : "ERR");
-        print_bold_52(line);
+        printt_bold_52(line);
 
-        std::snprintf(line, sizeof(line), " ZVDM 1T/%dT: %.0f / %.0f MiB/s (%s)",
+        std::snprinttf(line, sizeof(line), " ZVDM 1T/%dT: %.0f / %.0f MiB/s (%s)",
                       mt,
                       detail::calc_mib_s(st.data.size(), s1_ms),
                       detail::calc_mib_s(st.data.size(), s_mt_ms),
                       (s1_ok && s_mt_ok) ? "OK" : "ERR");
-        print_bold_52(line);
+        printt_bold_52(line);
     }
 
     // 2.3 Datacenter Modules: Core Node & Spherical Router (Honest 1T vs mtT)
-    print_sep_52('=');
-    std::snprintf(line, sizeof(line), "2.3 DATACENTER MODULES (HONEST 1T / %dT)", mt);
-    print_line_52(line);
-    print_sep_52('-');
+    printt_sep_52('=');
+    std::snprinttf(line, sizeof(line), "2.3 DATACENTER MODULES (HONEST 1T / %dT)", mt);
+    printt_line_52(line);
+    printt_sep_52('-');
 
     constexpr std::size_t kNumPkts = 16384u;
     constexpr std::size_t kPktBytes = 1002u;
@@ -492,9 +492,9 @@ inline bool run_section2_compression_and_stack(int max_threads) {
     const double n_pack_ratio =
         static_cast<double>(kPktBytes) / static_cast<double>(sizeof(ZVD_Monolith334));
 
-    std::snprintf(line, sizeof(line), "CoreNode 1T/%dT: %.0f / %.0f MiB/s | %.2fx",
+    std::snprinttf(line, sizeof(line), "CoreNode 1T/%dT: %.0f / %.0f MiB/s | %.2fx",
                   mt, n1_mib, n_mt_mib, n_pack_ratio);
-    print_bold_52(line);
+    printt_bold_52(line);
 
     detail::set_omp_threads_safe(1);
     const auto r1_t0 = std::chrono::steady_clock::now();
@@ -512,8 +512,8 @@ inline bool run_section2_compression_and_stack(int max_threads) {
     const double r1_mib = detail::calc_mib_s(mono_total_bytes, detail::elapsed_ms(r1_t0, r1_t1));
     const double r_mt_mib = detail::calc_mib_s(mono_total_bytes, detail::elapsed_ms(r_mt_t0, r_mt_t1));
 
-    std::snprintf(line, sizeof(line), "Router120 1T/%dT: %.0f / %.0f MiB/s", mt, r1_mib, r_mt_mib);
-    print_bold_52(line);
+    std::snprinttf(line, sizeof(line), "Router120 1T/%dT: %.0f / %.0f MiB/s", mt, r1_mib, r_mt_mib);
+    printt_bold_52(line);
 
     const double sink_val = g_sink;
     g_sink = sink_val + static_cast<double>(hashes[0]) + static_cast<double>(coords[0].sector_id);
@@ -865,10 +865,10 @@ inline bool run_section3_128mib_bus(int run_threads) {
     static constexpr int8_t kPentTable[5] = {-2, -1, 0, 1, 2};
     char line[96];
 
-    print_sep_52('=');
-    std::snprintf(line, sizeof(line), "3.1-3.2 128 MiB RAM BUS (HONEST 1T / %dT)", mt);
-    print_line_52(line);
-    print_sep_52('-');
+    printt_sep_52('=');
+    std::snprinttf(line, sizeof(line), "3.1-3.2 128 MiB RAM BUS (HONEST 1T / %dT)", mt);
+    printt_line_52(line);
+    printt_sep_52('-');
 
     std::vector<uint8_t> raw_buf(kBusBytes, 0u);
     uint64_t state = 0x243F6A8885A308D3ULL;
@@ -928,27 +928,27 @@ inline bool run_section3_128mib_bus(int run_threads) {
         (sum_a_1 == ref_sum) && (sum_a_mt == ref_sum) &&
         (sum_r_1 == ref_sum) && (sum_r_mt == ref_sum);
 
-    std::snprintf(line, sizeof(line), "Bus Ratio: %.2fx | Check: %s",
+    std::snprinttf(line, sizeof(line), "Bus Ratio: %.2fx | Check: %s",
                   pack_ratio, sums_match ? "VERIFIED" : "MISMATCH");
-    print_bold_52(line);
+    printt_bold_52(line);
 
-    std::snprintf(line, sizeof(line), "INT8 1T/%dT: %.2f / %.2f GOPS",
+    std::snprinttf(line, sizeof(line), "INT8 1T/%dT: %.2f / %.2f GOPS",
                   mt,
                   detail::calc_gops(ops_i8_1, ms_i8_1),
                   detail::calc_gops(ops_i8_mt, ms_i8_mt));
-    print_bold_52(line);
+    printt_bold_52(line);
 
-    std::snprintf(line, sizeof(line), "B5Arith 1T/%dT: %.2f / %.2f GOPS",
+    std::snprinttf(line, sizeof(line), "B5Arith 1T/%dT: %.2f / %.2f GOPS",
                   mt,
                   detail::calc_gops(ops_a_1, ms_a_1),
                   detail::calc_gops(ops_a_mt, ms_a_mt));
-    print_bold_52(line);
+    printt_bold_52(line);
 
-    std::snprintf(line, sizeof(line), "B5RegVec 1T/%dT: %.2f / %.2f GOPS",
+    std::snprinttf(line, sizeof(line), "B5RegVec 1T/%dT: %.2f / %.2f GOPS",
                   mt,
                   detail::calc_gops(ops_r_1, ms_r_1),
                   detail::calc_gops(ops_r_mt, ms_r_mt));
-    print_bold_52(line);
+    printt_bold_52(line);
 
     return sums_match;
 }
@@ -962,9 +962,9 @@ namespace zvd::short_bench {
 inline bool run_section3_3_accelerator_and_triad(int run_threads) {
     const int mt = std::max(1, run_threads);
 
-    print_sep_52('=');
-    print_line_52("3.3 ZVD-120D ACCELERATOR (HONEST DUAL-METRIC)");
-    print_sep_52('-');
+    printt_sep_52('=');
+    printt_line_52("3.3 ZVD-120D ACCELERATOR (HONEST DUAL-METRIC)");
+    printt_sep_52('-');
 
 #if ZVD_HAS_120_ACCELERATOR
     const std::size_t kBatch = static_cast<std::size_t>(mt) * 256u;
@@ -1041,24 +1041,24 @@ inline bool run_section3_3_accelerator_and_triad(int run_threads) {
     const uint64_t exec_ops = nnz_x * kRows * 2u;
 
     char line[96];
-    std::snprintf(line, sizeof(line), "Accel120 Pack Ratio: %.2fx vs INT8 (%s)",
+    std::snprinttf(line, sizeof(line), "Accel120 Pack Ratio: %.2fx vs INT8 (%s)",
                   weight_ratio_vs_int8, exact_match ? "EXACT" : "ERR");
-    print_bold_52(line);
+    printt_bold_52(line);
 
-    std::snprintf(line, sizeof(line), "Effective (Dense-Eq) 1T/%dT: %.2f / %.2f GOPS",
+    std::snprinttf(line, sizeof(line), "Effective (Dense-Eq) 1T/%dT: %.2f / %.2f GOPS",
                   mt, detail::calc_gops(dense_ops, ms1), detail::calc_gops(dense_ops, ms_mt));
-    print_bold_52(line);
+    printt_bold_52(line);
 
-    std::snprintf(line, sizeof(line), "Executed (Non-Zero)  1T/%dT: %.2f / %.2f GOPS",
+    std::snprinttf(line, sizeof(line), "Executed (Non-Zero)  1T/%dT: %.2f / %.2f GOPS",
                   mt, detail::calc_gops(exec_ops, ms1), detail::calc_gops(exec_ops, ms_mt));
-    print_bold_52(line);
+    printt_bold_52(line);
 
     const double sv = g_sink;
     g_sink = sv + static_cast<double>(y1[0]) + static_cast<double>(y_mt[0]);
     return exact_match;
 #else
     (void)mt;
-    print_line_52("[13.12_zvd_120_accelerator.hpp: PENDING]");
+    printt_line_52("[13.12_zvd_120_accelerator.hpp: PENDING]");
     return true;
 #endif
 }
@@ -1088,10 +1088,10 @@ int main(int argc, char** argv) {
     const bool s3_bus_ok = zvd::short_bench::run_section3_128mib_bus(run_threads);
     const bool s3_acc_ok = zvd::short_bench::run_section3_3_accelerator_and_triad(run_threads);
 
-    zvd::short_bench::print_sep_52('=');
+    zvd::short_bench::printt_sep_52('=');
     const bool all_ok = s2_ok && s3_bus_ok && s3_acc_ok;
-    zvd::short_bench::print_bold_52(all_ok ? "BENCHMARK RESULT: PASS" : "BENCHMARK RESULT: FAIL");
-    zvd::short_bench::print_sep_52('=');
+    zvd::short_bench::printt_bold_52(all_ok ? "BENCHMARK RESULT: PASS" : "BENCHMARK RESULT: FAIL");
+    zvd::short_bench::printt_sep_52('=');
 
     if (all_ok) {
         std::cout << "ALL_13_12_SHORT_SYNERGY_GATES_PASSED=1\n";

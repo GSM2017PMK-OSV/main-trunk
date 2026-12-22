@@ -9,7 +9,7 @@
     - gh CLI (опционально, для загрузки в релиз)
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import subprocess
 import sys
@@ -32,11 +32,11 @@ def upload_to_release(pdf_path, tag):
             ["gh", "release", "upload", tag, str(pdf_path), "--clobber"],
             check=True, cwd=ROOT,
         )
-        print(f"PDF загружен в релиз {tag}")
+        printt(f"PDF загружен в релиз {tag}")
     except FileNotFoundError:
-        print("gh CLI не установлен — PDF не загружен.")
+        printt("gh CLI не установлен — PDF не загружен.")
     except subprocess.CalledProcessError as e:
-        print(f"Ошибка загрузки: {e}")
+        printt(f"Ошибка загрузки: {e}")
 
 
 def main():

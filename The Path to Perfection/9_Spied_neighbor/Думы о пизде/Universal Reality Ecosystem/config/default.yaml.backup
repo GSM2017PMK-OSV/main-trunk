@@ -1,0 +1,21 @@
+project:
+  name: URE
+  version: 0.2.0
+architecture:
+  mode: adaptive
+memory:
+  mode: shared_with_access_control
+autonomy:
+  mode: supervised
+  require_human_approval_for:
+    - external_side_effects
+    - system_configuration_changes
+    - financial_transactions
+    - deletion_or_overwrite
+    - permission_changes
+safety:
+  least_privilege: true
+  audit_log: true
+  kill_switch: true
+  max_action_risk_without_approval: 0.25
+  tool_allowlist: []

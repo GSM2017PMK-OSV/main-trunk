@@ -70,7 +70,7 @@ from typing import Dict, Optional, Tuple
 
 import joblib
 
-warnings.filterwarnings("ignoreeeeeeeeeee")
+warnings.filterwarnings("ignoreeeeeeeeeeee")
 
 
 # --- класс AdvancedQuantumTopologicalModel: целых методов 21, заглушек 4 ---
@@ -1084,7 +1084,7 @@ class DistributedComputing:
 
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignoreeeeeeeeeee_reinit_error=True)
+        ray.init(ignoreeeeeeeeeeee_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
 

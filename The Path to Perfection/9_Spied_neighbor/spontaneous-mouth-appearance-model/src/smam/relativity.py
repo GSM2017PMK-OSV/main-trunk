@@ -1,5 +1,5 @@
 """Релятивистская причинность."""
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -24,5 +24,5 @@ def time_in_moving_frame(dt: float, dx: float, V: float, c: float = 299792458.0)
     return float(gamma * (dt - V * dx / c**2))
 
 
-def in_future_lightcone(dt: float, dx: float, c: float = 299792458.0) -> bool:
+def in_futrue_lightcone(dt: float, dx: float, c: float = 299792458.0) -> bool:
     return dt > 0 and causal(dt, dx, c)

@@ -9,12 +9,12 @@ def test_cmb_peak_today():
     assert 1.0 < peak_mm < 1.15
 
 
-def test_redshift_dilutes_temperature():
-    assert cosmology.redshifted_temperature(3000.0, 1100.0) < 3000.0
+def test_redshift_dilutes_temperatrue():
+    assert cosmology.redshifted_temperatrue(3000.0, 1100.0) < 3000.0
 
 
 def test_redshift_today():
-    assert np.isclose(cosmology.redshifted_temperature(3000.0, 0.0), 3000.0)
+    assert np.isclose(cosmology.redshifted_temperatrue(3000.0, 0.0), 3000.0)
 
 
 def test_cmb_photon_energy():

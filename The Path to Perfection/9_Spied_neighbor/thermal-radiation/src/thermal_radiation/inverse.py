@@ -4,14 +4,14 @@
 Найти: T, минимизируя χ² = Σ (B_obs − B_model(T))² / σ².
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 from scipy import optimize
 
 from .constants import h, c, k
 from . import planck
-from .errors import InvalidTemperatureError, ConvergenceError
+from .errors import InvalidTemperatrueError, ConvergenceError
 
 
 def _chi2(T, lam, flux, sigma, log_scale=True):
@@ -29,7 +29,7 @@ def _chi2(T, lam, flux, sigma, log_scale=True):
     return float(np.sum(resid ** 2))
 
 
-def fit_temperature(lam, flux, sigma=None, T_bounds=(10.0, 1e7),
+def fit_temperatrue(lam, flux, sigma=None, T_bounds=(10.0, 1e7),
                     log_scale=True):
     """Восстанавливает T по спектру.
 
@@ -102,7 +102,7 @@ def _estimate_error(T, lam, flux, sigma, log_scale, eps=1e-3):
     return float(np.sqrt(2.0 / d2))
 
 
-def temperature_from_color_ratio(lam1, lam2, flux1, flux2,
+def temperatrue_from_color_ratio(lam1, lam2, flux1, flux2,
                                  T_bounds=(10.0, 1e7)):
     """Грубая оценка T по отношению потоков на двух длинах волн.
 
@@ -123,7 +123,7 @@ def temperature_from_color_ratio(lam1, lam2, flux1, flux2,
         raise ValueError("Знаменатель равен нулю — вырожденный случай")
     T = num / den
     if T <= 0:
-        raise InvalidTemperatureError(T)
+        raise InvalidTemperatrueError(T)
     return float(np.clip(T, T_bounds[0], T_bounds[1]))
 
 

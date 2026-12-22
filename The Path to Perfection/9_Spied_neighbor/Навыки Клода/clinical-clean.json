@@ -1,12 +1,12 @@
 {
-  "_meta": {"version": "1", "updated": "2026-09-29", "notes": "White, deep teal ink, a calm teal accent, humanist sans, soft outlines and a light wash behind the hero. Has a night variant."},
+  "_meta": {"version": "1", "updated": "2026-09-29", "notes": "White, deep teal ink, a calm teal acc...
   "name": "clinical-clean",
   "label": "Clinical clean",
   "best_for": "Health, finance, legal, B2B software and anything that must feel trustworthy and calm: clear, precise, unhurried.",
   "mood": "White, teal, humanist sans, soft outlines, plenty of air.",
   "fonts": {
-    "heading": {"family": "Atkinson Hyperlegible Next", "weights": [500, 600, 700], "fallback": "\"Segoe UI\", system-ui, -apple-system, sans-serif", "google": "Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700"},
-    "body": {"family": "Atkinson Hyperlegible Next", "weights": [400, 500, 600], "fallback": "\"Segoe UI\", system-ui, -apple-system, sans-serif", "google": "Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700"}
+    "heading": {"family": "Atkinson Hyperlegible Next", "weights": [500, 600, 700], "fallback": "\"S...
+    "body": {"family": "Atkinson Hyperlegible Next", "weights": [400, 500, 600], "fallback": "\"Sego...
   },
   "colors": {
     "bg": "#FFFFFF", "surface": "#F3F8F8", "text": "#12262B", "muted": "#4A6068", "border": "#D5E2E4",

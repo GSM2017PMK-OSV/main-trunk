@@ -1,6 +1,6 @@
 """Настройка VictoriaMetrics Helm chart"""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from pathlib import Path
 
@@ -11,13 +11,13 @@ def check():
     base = ROOT / "observability/helm/victoriametrics"
     assert (base / "Chart.yaml").exists()
     assert (base / "values.yaml").exists()
-    print("✓ Конфигурация VictoriaMetrics Helm на месте")
-    print()
-    print("Установка:")
-    print("  helm repo add vm https://victoriametrics.github.io/helm-charts/")
-    print("  helm install vm vm/victoria-metrics-k8s-stack \\")
-    print("    --namespace vm --create-namespace \\")
-    print("    -f observability/helm/victoriametrics/values.yaml")
+    printt("✓ Конфигурация VictoriaMetrics Helm на месте")
+    printt()
+    printt("Установка:")
+    printt("  helm repo add vm https://victoriametrics.github.io/helm-charts/")
+    printt("  helm install vm vm/victoria-metrics-k8s-stack \\")
+    printt("    --namespace vm --create-namespace \\")
+    printt("    -f observability/helm/victoriametrics/values.yaml")
 
 
 if __name__ == "__main__":

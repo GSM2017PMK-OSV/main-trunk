@@ -1,12 +1,12 @@
 {
-  "_meta": {"version": "1", "updated": "2026-09-29", "notes": "Soft serif, cream, forest green, a clay second color used only for decoration. Large radii, pill buttons, warm shadows."},
+  "_meta": {"version": "1", "updated": "2026-09-29", "notes": "Soft serif, cream, forest green, a cl...
   "name": "warm-craft",
   "label": "Warm craft",
   "best_for": "Local businesses, food, wellness, studios and makers: friendly, handmade, welcoming.",
   "mood": "Soft rounded shapes, cream paper, forest green, clay accents, big friendly type.",
   "fonts": {
-    "heading": {"family": "Fraunces", "weights": [400, 500, 600, 700], "fallback": "\"Iowan Old Style\", Georgia, serif", "google": "Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100"},
-    "body": {"family": "Nunito", "weights": [400, 500, 600, 700], "fallback": "ui-rounded, \"Avenir Next\", \"Segoe UI\", system-ui, sans-serif", "google": "Nunito:ital,wght@0,400..700;1,400..600"}
+    "heading": {"family": "Fraunces", "weights": [400, 500, 600, 700], "fallback": "\"Iowan Old Styl...
+    "body": {"family": "Nunito", "weights": [400, 500, 600, 700], "fallback": "ui-rounded, \"Avenir ...
   },
   "colors": {
     "bg": "#F8F1E3", "surface": "#FFFAEF", "text": "#23301F", "muted": "#59614F", "border": "#E3D7BD",

@@ -1,6 +1,6 @@
 """Core swarm model: node, state, dynamics."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Optional
@@ -83,7 +83,7 @@ class Swarm:
             # Throughput with saturation (anti-monopoly)
             load = rng.uniform(0.5, 1.0)
             n.tokens_per_sec = self.cfg.tokens_per_sec_max / (1.0 + load)
-            # Temperature rises with load
+            # Temperatrue rises with load
             n.temp_c += 0.1 * load * rng.uniform(0.5, 1.5)
             n.temp_c -= 0.05 * (n.temp_c - 40.0)
             # Random errors

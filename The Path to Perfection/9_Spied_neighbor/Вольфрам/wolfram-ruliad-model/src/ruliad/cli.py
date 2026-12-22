@@ -1,6 +1,6 @@
 """CLI для модели рулиады."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 import argparse
 import sys
 
@@ -12,10 +12,10 @@ from .entropy import entropy_curve
 
 def cmd_benchmark(args):
     results = run_benchmark(sizes=args.sizes, seed=args.seed)
-    print(format_results(results))
-    print("\nСводка масштабирования:")
+    printt(format_results(results))
+    printt("\nСводка масштабирования:")
     for algo, info in scaling_summary(results).items():
-        print(f"  {algo}: рост шагов = {info['steps_growth']:.2f}x, "
+        printt(f"  {algo}: рост шагов = {info['steps_growth']:.2f}x, "
               f"рост времени = {info['time_growth_ms']:.2f}x")
 
 
@@ -23,12 +23,12 @@ def cmd_rule110(args):
     state = [0] * args.width
     state[args.width // 2] = 1
     result = is_irreducible(rule110_step, state, n=args.n)
-    print(f"n={result['n']}, рост={result['growth']}, "
+    printt(f"n={result['n']}, рост={result['growth']}, "
           f"отношение={result['ratio']:.3f}, "
           f"несводима={result['is_irreducible']}")
     cur = state
     for _ in range(min(args.steps, 20)):
-        print("".join("█" if x else "·" for x in cur))
+        printt("".join("█" if x else "·" for x in cur))
         cur = rule110_step(cur)
 
 
@@ -39,22 +39,22 @@ def cmd_entropy(args):
     for budget in args.budgets:
         o = Observer(budget=budget)
         curve = entropy_curve(seq, o, window=20)
-        print(f"budget={budget:>8}  S_eff(final)={curve[-1]:.3f}")
+        printt(f"budget={budget:>8}  S_eff(final)={curve[-1]:.3f}")
 
 
 def cmd_quantum(args):
     from .quantum import wolfram_skepticism_test
     results = wolfram_skepticism_test(n_values=args.sizes)
     for n, info in results.items():
-        print(f"n={n}: {info}")
+        printt(f"n={n}: {info}")
 
 
 def cmd_hypercomputation(args):
     from .hypercomputation import falsification_test, demo_undecidability
-    print("Критерий фальсификации:")
-    print(f"  {falsification_test()}")
-    print("\nДемонстрация неразрешимости:")
-    print(f"  {demo_undecidability()}")
+    printt("Критерий фальсификации:")
+    printt(f"  {falsification_test()}")
+    printt("\nДемонстрация неразрешимости:")
+    printt(f"  {demo_undecidability()}")
 
 
 def main(argv: list[str] | None = None):

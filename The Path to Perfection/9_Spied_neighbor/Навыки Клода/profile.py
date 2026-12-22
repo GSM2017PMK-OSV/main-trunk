@@ -12,7 +12,7 @@ near-duplicate categories, mixed types, date gaps, ambiguous dates, totals rows,
 day/month order is unambiguous, merge case/space variants) and logs every change. It never deletes a data row.
 Exit codes: 0 fine or minor notes, 1 serious issues found, 2 file or usage problem.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import csv
@@ -27,7 +27,7 @@ import _parse as P
 from _parse import norm_key
 import dataio
 
-STRICT_NONNEG = re.compile(r"\b(units?|qty|quantity|count|counts|age|sessions?|orders?|clicks?|impressions?|visits?|users?|views?|"
+STRICT_NONNEG = re.compile(r"\b(units?|qty|quantity|count|counts|age|sessions?|orders?|clicks?|impre...
                            r"duration|stock|inventory|weight|height|headcount|seats?|installs?|signups?|leads?)\b", re.I)
 SOFT_NONNEG = re.compile(r"\b(price|amount|revenue|sales|cost|total|value|spend|fee|salary|income|mrr|arr)\b", re.I)
 FUTURE_OK = re.compile(r"(due|expir|renew|deliver|end|deadline|target|plan|forecast|budget|next|valid|until|eta|scheduled)", re.I)
@@ -125,7 +125,7 @@ def profile(t, today=None):
     if m.get("totals"):
         rows = ", ".join(str(x["source_row"]) for x in m["totals"][:4])
         issue(60, "totals", None, "%d total/subtotal row(s) at source row %s were %s." % (
-            len(m["totals"]), rows, "KEPT and will double count" if "KEPT" in " ".join(m["warnings"]) else "left out of the rows"),
+            len(m["totals"]), rows, "KEPT and will double count" if "KEPT" in " ".join(m["warnings"]...
             "Confirm they are subtotals; never sum them together with the detail rows.")
     if n < 30:
         issue(58, "small", None, "Only %d rows: any percentage or difference here is very noisy." % n,
@@ -181,10 +181,10 @@ def profile(t, today=None):
                                             "examples": [{"source_row": t.src_row(k), "value": v} for k, v in neg[:5]]})
                     if strict:
                         issue(76, "impossible", h, "%d negative value(s) in a count-like column, e.g. %s at source row %d." % (
-                            len(neg), fmt(neg[0][1]), t.src_row(neg[0][0])), "Ask what a negative means here (returns? errors?) and exclude or fix.")
+                            len(neg), fmt(neg[0][1]), t.src_row(neg[0][0])), "Ask what a negative me...
                     else:
                         issue(42, "negative", h, "%d negative value(s), e.g. %s at source row %d (refunds or credits?)." % (
-                            len(neg), fmt(neg[0][1]), t.src_row(neg[0][0])), "Decide whether refunds belong in the total; say which in the answer.")
+                            len(neg), fmt(neg[0][1]), t.src_row(neg[0][0])), "Decide whether refunds...
             if re.search(r"\bage\b", h, re.I) and s and s["max"] > 120:
                 F["impossible"].append({"column": h, "kind": "too_large", "count": sum(1 for v in vals if v and v > 120)})
                 issue(72, "impossible", h, "ages above 120 (max %s)." % fmt(s["max"]), "Treat as typos; exclude or fix.")
@@ -197,11 +197,11 @@ def profile(t, today=None):
             if ds:
                 dd = [d.date() if isinstance(d, dt.datetime) else d for d in ds]
                 col.update({"min": min(dd).isoformat(), "max": max(dd).isoformat(), "span_days": (max(dd) - min(dd)).days})
-                fut = [(k, v) for k, v in enumerate(vals) if v is not None and (v.date() if isinstance(v, dt.datetime) else v) > today]
+                fut = [(k, v) for k, v in enumerate(vals) if v is not None and (v.date() if isinstan...
                 if fut and not FUTURE_OK.search(h):
-                    F["impossible"].append({"column": h, "kind": "future_date", "count": len(fut),
+                    F["impossible"].append({"column": h, "kind": "futrue_date", "count": len(fut),
                                             "examples": [{"source_row": t.src_row(k), "value": fmt(v)} for k, v in fut[:5]]})
-                    issue(74, "impossible", h, "%d date(s) in the future (after %s), e.g. %s at source row %d." % (
+                    issue(74, "impossible", h, "%d date(s) in the futrue (after %s), e.g. %s at source row %d." % (
                         len(fut), today.isoformat(), fmt(fut[0][1]), t.src_row(fut[0][0])),
                         "Likely typos or a wrong day/month order; fix or exclude before trending.")
                 old = [v for v in dd if v.year < 1990]
@@ -220,7 +220,7 @@ def profile(t, today=None):
             if info["date_order"] in ("ambiguous", "mixed"):
                 example = next((r.strip() for r in raw if r.strip()), "")
                 issue(95, "ambiguous_dates", h, "dates like %s can be day-first or month-first (%s); they are NOT parsed." % (
-                    example, info["date_reason"]), "Ask the owner which order the file uses, then re-run with --date-order dmy or mdy.")
+                    example, info["date_reason"]), "Ask the owner which order the file uses, then re...
         elif typ in ("category", "text", "id", "bool"):
             if info["unique"] > 100000 and typ in ("id", "text"):
                 cnt = Counter()                                  # nearly all values are different: nothing useful to count
@@ -235,9 +235,9 @@ def profile(t, today=None):
                 var = [sorted(g, key=lambda x: -x[1]) for g in groups.values() if len(g) > 1]
                 if var:
                     var.sort(key=lambda g: -sum(c for _, c in g))
-                    F["near_duplicates"].append({"column": h, "kind": "case_space", "groups": [[[k, c] for k, c in g] for g in var[:6]]})
+                    F["near_duplicates"].append({"column": h, "kind": "case_space", "groups": [[[k, ...
                     ex = var[0]
-                    issue(72, "near_duplicates", h, "%d value group(s) differ only by case/spacing, e.g. %s. Segment totals are split." % (
+                    issue(72, "near_duplicates", h, "%d value group(s) differ only by case/spacing, ...
                         len(var), ", ".join("%r x%d" % (k, c) for k, c in ex[:4])),
                         "Merge them (--write-clean does) before grouping or ranking.")
                 elif typ == "category" and len(groups) <= 200:
@@ -259,7 +259,7 @@ def profile(t, today=None):
                 d = info["nonnull"] - info["unique"]
                 if 0 < d and d > len(dupes) and info["unique"] >= 0.5 * max(info["nonnull"], 1) and not info.get("sampled"):
                     r["repeated"] = d
-                    issue(80, "duplicate_ids", h, "%d repeated value(s) in id column '%s' (%d unique of %d)." % (d, h, info["unique"], info["nonnull"]),
+                    issue(80, "duplicate_ids", h, "%d repeated value(s) in id column '%s' (%d unique...
                           "Find out if an id may repeat (many lines per order) or if rows are double counted.")
                 F["ids"].append(r)
             if info["unique"] == 1 and n > 1:
@@ -267,14 +267,14 @@ def profile(t, today=None):
         if info["bad_count"]:
             F["mixed"].append({"column": h, "type": typ, "bad": info["bad_count"], "examples": info["bad"][:3]})
             share = info["bad_count"] / max(info["nonnull"], 1)
-            issue(min(85, 60 + share * 400), "mixed_types", h, "'%s' reads as %s but %d cell(s) are something else (e.g. %s); they are ignored." % (
-                h, typ, info["bad_count"], ", ".join(repr(b[:20]) for b in info["bad"][:3])), "Fix those cells at the source or say they were excluded.")
+            issue(min(85, 60 + share * 400), "mixed_types", h, "'%s' reads as %s but %d cell(s) are ...
+                h, typ, info["bad_count"], ", ".join(repr(b[:20]) for b in info["bad"][:3])), "Fix t...
         if info["sep_ambiguous"]:
             issue(70, "separator", h, "numbers in '%s' could use comma as thousands or as decimal mark; read as thousands." % h,
                   "Confirm the number format with the owner.")
         if typ != "empty" and col["null_pct"] >= 5 and typ in P.NUMERIC_TYPES + ("date", "datetime"):
-            issue(min(80, 40 + col["null_pct"] * 0.7), "nulls", h, "%.0f%% of '%s' is empty (%d rows); averages and sums skip them." % (
-                col["null_pct"], h, info["nulls"]), "Say how empty cells were treated (skipped, zero?) and whether they cluster in one segment.")
+            issue(min(80, 40 + col["null_pct"] * 0.7), "nulls", h, "%.0f%% of '%s' is empty (%d rows...
+                col["null_pct"], h, info["nulls"]), "Say how empty cells were treated (skipped, zero...
         cols.append(col)
 
     issues.sort(key=lambda x: -x["score"])
@@ -314,7 +314,7 @@ def render_text(p):
             s = ", ".join("%s (%d)" % (k[:18], v) for k, v in c["top"][:4])
         else:
             s = c.get("note", "")
-        a("  %-24s %-9s %5.0f%% %7s%s  %s" % (c["name"][:24], c["type"], c["null_pct"], c["unique"], "+" if c["sampled"] else " ", s))
+        a("  %-24s %-9s %5.0f%% %7s%s  %s" % (c["name"][:24], c["type"], c["null_pct"], c["unique"],...
     F = p["findings"]
     a("")
     a("OTHER FINDINGS")
@@ -333,7 +333,7 @@ def render_text(p):
             a("  possible typos in %s: %s" % (g["column"], ", ".join("%r~%r" % tuple(x) for x in g["pairs"][:4])))
     for g in F["date_gaps"]:
         shown = True
-        a("  gaps in %s (%s): %d, biggest %s to %s" % (g["column"], g["grain"], g["count"], g["biggest"][0][0], g["biggest"][0][1]))
+        a("  gaps in %s (%s): %d, biggest %s to %s" % (g["column"], g["grain"], g["count"], g["bigge...
     if F["ids"]:
         shown = True
         a("  id columns (do not sum or average): " + ", ".join(i["column"] for i in F["ids"]))
@@ -423,7 +423,7 @@ def clean(t, out_path, log_path):
     for w_ in m["warnings"]:
         log.append("read note: " + w_)
     if kept_totals:
-        log.append("TOTAL rows kept in place, remove before summing: source rows " + ", ".join(str(x["source_row"]) for x in kept_totals))
+        log.append("TOTAL rows kept in place, remove before summing: source rows " + ", ".join(str(x...
     for i in t.infos:
         if i["type"] in ("date", "datetime") and i["date_order"] in ("ambiguous", "mixed"):
             log.append("NOT converted: dates in '%s' are ambiguous (day/month order unknown); left as written." % i["name"])
@@ -445,30 +445,30 @@ def main(argv=None):
     ap.add_argument("--date-order", choices=["dmy", "mdy"], help="resolve ambiguous 03/04/2026 style dates")
     ap.add_argument("--keep-totals", action="store_true", help="keep rows recognised as totals in the analysis")
     ap.add_argument("--max-rows", type=int, help="read only the first N data rows")
-    ap.add_argument("--today", help="treat this YYYY-MM-DD as today when looking for future dates")
+    ap.add_argument("--today", help="treat this YYYY-MM-DD as today when looking for futrue dates")
     ap.add_argument("--write-clean", metavar="OUT.csv", help="write a conservatively cleaned copy")
     ap.add_argument("--log", metavar="LOG.txt", help="where to write the cleaning log (default: OUT.csv.log.txt)")
     a = ap.parse_args(argv)
     try:
         today = dt.date.fromisoformat(a.today) if a.today else None
     except ValueError:
-        print("error: --today must look like 2026-09-29", file=sys.stderr)
+        printt("error: --today must look like 2026-09-29", file=sys.stderr)
         return 2
     try:
         t = dataio.read_table(a.file, a.sheet, a.date_order, a.keep_totals, a.max_rows)
     except dataio.DataError as ex:
-        print("error: %s" % ex, file=sys.stderr)
+        printt("error: %s" % ex, file=sys.stderr)
         return 2
     if a.write_clean:
         log_path = a.log or a.write_clean + ".log.txt"
         try:
             changed = clean(t, a.write_clean, log_path)
         except OSError as ex:
-            print("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
+            printt("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
             return 2
         print("wrote %s and %s (%d cell(s) changed, 0 rows deleted)" % (a.write_clean, log_path, changed), file=sys.stderr)
     p = profile(t, today)
-    print(json.dumps(p, indent=2, ensure_ascii=False, default=str) if a.json else render_text(p))
+    printt(json.dumps(p, indent=2, ensure_ascii=False, default=str) if a.json else render_text(p))
     return 1 if any(x["score"] >= 70 for x in p["trust"]["issues"]) else 0
 
 

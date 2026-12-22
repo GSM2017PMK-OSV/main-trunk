@@ -1,0 +1,61 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "thermal-radiation",
+  "name": "thermal-radiation",
+  "version": "0.8.0",
+  "description": "Thermal black-body radiation: Wien, Rayleigh-Jeans, Planck, quantum limit",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/your-org/thermal-radiation",
+  "issueTracker": "https://github.com/your-org/thermal-radiation/issues",
+  "url": "https://your-org.github.io/thermal-radiation/",
+  "programmingLanguage": ["Python", "Rust", "Julia", "JavaScript", "WGSL"],
+  "runtimePlatform": "Python 3.10+",
+  "operatingSystem": ["Linux", "macOS", "Windows"],
+  "applicationCategory": "Physics",
+  "keywords": [
+    "thermal radiation", "black-body", "Planck", "Wien",
+    "Rayleigh-Jeans", "Stefan-Boltzmann", "quantum limit",
+    "CMB", "radiative transfer", "astrophysics"
+  ],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "thermal-radiation contributors"
+    }
+  ],
+  "maintainer": [
+    {
+      "@type": "Person",
+      "name": "your-github-handle",
+      "url": "https://github.com/your-github-handle"
+    }
+  ],
+  "softwareRequirements": [
+    "numpy>=1.26",
+    "scipy>=1.11"
+  ],
+  "softwareSuggestions": [
+    "matplotlib>=3.8",
+    "plotly>=5.22",
+    "sympy>=1.12",
+    "astropy>=6.0",
+    "emcee>=3.1",
+    "xarray>=2024.1",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "grpcio>=1.62",
+    "strawberry-graphql>=0.230",
+    "camb>=1.5",
+    "jax>=0.4",
+    "juliacall>=0.9",
+    "streamlit>=1.35",
+    "gradio>=4.40",
+    "aiogram>=3.5"
+  ],
+  "developmentStatus": "active",
+  "readme": "https://github.com/your-org/thermal-radiation/blob/main/README.md",
+  "contIntegration": "https://github.com/your-org/thermal-radiation/actions",
+  "releaseNotes": "https://github.com/your-org/thermal-radiation/blob/main/docs/CHANGELOG.md",
+  "citation": "https://github.com/your-org/thermal-radiation/blob/main/CITATION.cff"
+}

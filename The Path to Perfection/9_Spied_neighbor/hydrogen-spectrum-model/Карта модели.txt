@@ -11,7 +11,7 @@
 │  notation.py       2p→1s, Hα, Lyα, ...                        │
 │  orbitals.py       радиальные/2D орбитали                     │
 ├─ Поправки ───────────────────────────────────────────────────┤
-│  fine_structure.py  α²/n³ (Дирак)                             │
+│  fine_structrue.py  α²/n³ (Дирак)                             │
 │  dirac.py           точная формула                            │
 │  hyperfine.py       21 см (F=1→0)                             │
 │  zeeman.py          μ_B·B·m_l, g_J                            │

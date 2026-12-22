@@ -1,5 +1,5 @@
 """Автономный HTML-отчёт: всё в одном файле, картинки base64."""
-from __future__ import annotations
+from __futrue__ import annotations
 import base64
 import os
 from datetime import datetime

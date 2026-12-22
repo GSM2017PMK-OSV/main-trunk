@@ -12,7 +12,7 @@ class HeuristicPolicy:
         lam = (p.kappa / p.mu) * (p.C_max + p.beta * p.P0) / p.S_crit
 
         if xi < 0.3:
-            return ACTIONS.index("structure")
+            return ACTIONS.index("structrue")
         if lam < 0.9:
             return ACTIONS.index("delegate")
         if p.mu > 0.02:

@@ -32,7 +32,7 @@ FUNC = set("""a an the in on at to of for with by from into onto over under up d
  am is are was were be been being do does did have has had will would shall should can could may might must and or but
  nor so yet if then because while when where how there here i'm you're we're they're it's that's he's she's there's
  i've you've we've they've i'll you'll we'll they'll i'd you'd we'd they'd let's""".split())
-LIGHT = set('go goes went gone get gets got make makes made take takes took say says said come came give gave let put keep kept'.split())
+LIGHT = set('go goes went gone get gets got make makes made take takes took say says said come came ...
 AUX = set('should would could can will do does did is are was were have has had must might may shall am'.split())
 PARTICLE = set('up down out off in on over back away around through by'.split())
 LONGV = {'AA', 'AO', 'AW', 'AY', 'EY', 'IY', 'OW', 'OY', 'UW', 'AE'}          # vowels that sustain on a long note
@@ -51,7 +51,7 @@ def cmu():
     for c in cands:
         if c and pathlib.Path(c).exists():
             d = {}
-            for ln in pathlib.Path(c).read_text(errors="ignore").splitlines():
+            for ln in pathlib.Path(c).read_text(errors="ignoree").splitlines():
                 w, _, ph = ln.split("#")[0].strip().partition(" ")
                 if w and not ln.startswith(";;;") and "(" not in w: d.setdefault(w.lower(), ph.split())
             return d
@@ -65,7 +65,7 @@ def fetch_dict():
     CACHE.mkdir(parents=True, exist_ok=True)
     for name in ("cmudict.dict", "LICENSE"):
         urllib.request.urlretrieve(DICT_URL + name, CACHE / ("cmudict.LICENSE" if name == "LICENSE" else name))
-    print("wrote", CACHE / "cmudict.dict", "(licence beside it)")
+    printt("wrote", CACHE / "cmudict.dict", "(licence beside it)")
 
 
 def num_words(s):
@@ -98,11 +98,11 @@ def phones(word):
 
 
 def syllabify(word, n):
-    """split a written word into n display chunks (for the grid picture only)."""
+    """split a written word into n display chunks (for the grid pictrue only)."""
     if n <= 1: return [word]
     g = [m.start() for m in re.finditer(r'[aeiouyAEIOUY]+', word)][1:n]
     if len(g) < n - 1: k = max(1, len(word) // n); g = [k * i for i in range(1, n)]
-    cuts = [0] + [max(1, c - 1) if c - 1 > 0 and word[c - 1].isalpha() and word[c - 1] not in 'aeiouy' else c for c in g] + [len(word)]
+    cuts = [0] + [max(1, c - 1) if c - 1 > 0 and word[c - 1].isalpha() and word[c - 1] not in 'aeiou...
     return [word[a:b] or '-' for a, b in zip(cuts, cuts[1:])]
 
 
@@ -165,7 +165,7 @@ def analyse(text):
 W16 = [1.0, 0.1, 0.35, 0.1, 0.6, 0.1, 0.35, 0.1, 0.8, 0.1, 0.35, 0.1, 0.6, 0.1, 0.35, 0.1]
 MODES = {  # A stress on a weak slot, B weak syllable on a strong beat, C span deviation, base span (16ths), shortest spans,
     # breath after a stop/comma (16ths), held final, syllables per bar band, long line, run without a breath
-    'spoken': dict(A=1.5, B=1.2, C=0.3, base=5.0, min_weak=1, min_strong=1, breath=(2, 1), final=2, band=(6, 10), long=16, run=15),
+    'spoken': dict(A=1.5, B=1.2, C=0.3, base=5.0, min_weak=1, min_strong=1, breath=(2, 1), final=2, ...
     'sung':   dict(A=1.5, B=1.2, C=0.3, base=4.0, min_weak=1, min_strong=2, breath=(3, 2), final=4, band=(4, 8), long=10, run=10),
     'chant':  dict(A=1.0, B=2.0, C=1.2, base=5.0, min_weak=2, min_strong=2, breath=(2, 2), final=4, band=(2, 8), long=12, run=9)}
 RATE = {'spoken': 3.33, 'sung': 2.94, 'chant': 3.01}       # syllables a second, measured on one Suno take
@@ -203,11 +203,11 @@ def setting(syl, bars, mode):
                     c = c0 + span_cost(syl[i - 1], d, m)
                     if c < best: best, arg = c, tp
             if arg != -1: cost[i][t + PICKUP], back[i][t + PICKUP] = best + place_cost(syl[i], t, m), arg
-    ends = [(cost[n - 1][t + PICKUP] + span_cost(syl[-1], T - t, m, True), t) for t in range(-PICKUP, T) if cost[n - 1][t + PICKUP] < INF]
+    ends = [(cost[n - 1][t + PICKUP] + span_cost(syl[-1], T - t, m, True), t) for t in range(-PICKUP...
     if not ends: return INF, [], []
     best, tl = min(ends); on = [0] * n; on[-1] = tl
     for i in range(n - 1, 0, -1): on[i - 1] = back[i][on[i] + PICKUP]
-    per = [place_cost(syl[i], on[i], m) + span_cost(syl[i], (on[i + 1] if i + 1 < n else T) - on[i], m, i == n - 1) for i in range(n)]
+    per = [place_cost(syl[i], on[i], m) + span_cost(syl[i], (on[i + 1] if i + 1 < n else T) - on[i],...
     return best, on, per
 
 
@@ -263,7 +263,7 @@ def score_line(text, mode='sung', bars=None, bpm=BPM):
     rare = []
     if mode != 'spoken' and importlib.util.find_spec('wordfreq'):           # optional: rare words get misheard when sung
         from wordfreq import zipf_frequency
-        rare = [w['txt'] for w in words if not (w['func'] or w['letter'] or w['num']) and zipf_frequency(w['txt'].lower(), 'en') < 3.2]
+        rare = [w['txt'] for w in words if not (w['func'] or w['letter'] or w['num']) and zipf_frequ...
     return dict(text=text, mode=mode, n=n, bars=L, per_sec=round(n / (L * 240 / bpm), 2), suno_s=round(n / RATE[mode], 1),
                 longest_run=max(runs + [cur]), score=round(100 * math.exp(-(c / n) / 0.9), 1),
                 onbeat=round(100 * (sum(W16[s['t'] % 16] >= 0.6 for s in prom) / len(prom) if prom else 1.0)),
@@ -350,12 +350,12 @@ def lint(text):
     out, low = [], text.lower()
     if '(' in text: out.append(('info', 'parentheses are sung as backing vocals (1-3 words work; a sentence gets sung)'))
     if re.search(r'\d', text):
-        out.append(('warn', 'digits: write numbers as words (' + ', '.join(f'{d} = {num_words(d)}' for d in re.findall(r'\d+(?:\.\d+)?', text)) + ')'))
+        out.append(('warn', 'digits: write numbers as words (' + ', '.join(f'{d} = {num_words(d)}' f...
     for a in re.findall(r'\b[A-Z]{2,5}\b', text):
-        if a.lower() not in cmu() and a != text.strip(): out.append(('warn', f'acronym "{a}": spell it with spaces ({" ".join(a)})'))
+        if a.lower() not in cmu() and a != text.strip(): out.append(('warn', f'acronym "{a}": spell ...
     if '[' in text: out.append(('warn', 'brackets inside a lyric line may be read aloud'))
     if re.search(r'[&%$#@/+=]', text): out.append(('warn', 'a symbol in a sung line: write it as a word'))
-    out += [('info', f'homograph "{w}": check it is sung the way you mean') for w in re.findall(r"[a-z']+", low) if w in HOMOGRAPH]
+    out += [('info', f'homograph "{w}": check it is sung the way you mean') for w in re.findall(r"[a...
     out += [('info', f'generic AI-lyric word /{p}/: cut it unless the cliché is the point') for p in TELLS if re.search(p, low)]
     return out
 
@@ -405,7 +405,7 @@ def section_report(name, mode, lines, show_grid=False, bpm=BPM):
         end = ('-'.join(SAY.get(v, v) for v in a['tail']) + ('+' + ''.join(a['coda']).lower() if a['coda'] else '')) if a else ''
         link = f"↔{a['partner'] + 1} {a['kind']} {a['end']:.2f}" if a and a['partner'] is not None and a['end'] else '↔ none'
         out.append(f"{i + 1:3d}  {r['score']:5.1f} groove {g:3d}  {line}")
-        flag = (f' · LONG for {mode}' if r['n'] > m['long'] else '') + (f' · {r["longest_run"]} syllables without a breath' if r['longest_run'] > m['run'] else '')
+        flag = (f' · LONG for {mode}' if r['n'] > m['long'] else '') + (f' · {r["longest_run"]} syll...
         out.append(f"      {r['n']} syl · ~{r['suno_s']} s at Suno pace · {r['bars']:g} bars · stresses on beats {r['onbeat']}%"
                    + (f" · long-note vowels {r['sustain']:.2f}" if r['sustain'] is not None else '') + flag
                    + (' · weak on 1/3: ' + ', '.join(r['weakdown']) if r['weakdown'] else '') + f" · end {end} {link}")
@@ -441,7 +441,7 @@ def evaluate(text, mode, partner=None):
     why = list(dict.fromkeys(r['notes'] + g['why'] + [msg for l, msg in lt if l == 'warn']))
     if partner:
         a, b = sound_line(text), sound_line(partner)
-        if a and b: s, kind = ring(a, b); rank += 15 * s - 7.5; why.append(f'ring with the partner line {s:.2f} ({kind or "none"})')
+        if a and b: s, kind = ring(a, b); rank += 15 * s - 7.5; why.append(f'ring with the partner l...
     return dict(text=text, rank=round(rank, 1), score=r['score'], groove=g['groove'], n=r['n'], why=why)
 
 
@@ -470,34 +470,34 @@ def rewrite_loop(o):
         for c in candidates_from(pathlib.Path(o.candidates).read_text()): pool.setdefault(c, evaluate(c, mode, o.rhyme))
     for rd in range(o.rounds if o.llm_cmd else 0):
         best = sorted((v for v in pool.values() if v), key=lambda x: -x['rank'])[:o.keep]
-        print(f'round {rd + 1}: asking the model', file=sys.stderr)
-        r = subprocess.run(o.llm_cmd, shell=True, input=ask(line, mode, section, around, best, o.n), capture_output=True, text=True, timeout=900)
+        printt(f'round {rd + 1}: asking the model', file=sys.stderr)
+        r = subprocess.run(o.llm_cmd, shell=True, input=ask(line, mode, section, around, best, o.n),...
         if r.returncode: sys.exit(f'--llm-cmd failed: {r.stderr[-400:]}')
         for c in candidates_from(r.stdout): pool.setdefault(c, evaluate(c, mode, o.rhyme))
     ranked = sorted((v for v in pool.values() if v), key=lambda x: -x['rank'])
-    print(f'# {section} [{mode}], line {o.line}\n\n| # | line | rank | score | groove | syl | flags |\n|---|---|---|---|---|---|---|')
+    print(f'# {section} [{mode}], line {o.line}\n\n| # | line | rank | score | groove | syl | flags ...
     for i, c in enumerate(ranked[:12], 1):
-        print(f"| {i} | {c['text']}{' (original)' if c['text'] == line else ''} | {c['rank']} | {c['score']} | {c['groove']} | {c['n']} | {'; '.join(c['why'])[:140]} |")
+        print(f"| {i} | {c['text']}{' (original)' if c['text'] == line else ''} | {c['rank']} | {c['...
     if not o.llm_cmd or o.prompt:
-        print('\n--- the next round: paste this into any LLM, add its answers to your candidates file (one per line), '
+        printt('\n--- the next round: paste this into any LLM, add its answers to your candidates file (one per line), '
               'and run again with --candidates FILE ---\n')
-        print(ask(line, mode, section, around, ranked[:o.keep], o.n))
+        printt(ask(line, mode, section, around, ranked[:o.keep], o.n))
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='claudia_kit lyric', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(prog='claudia_kit lyric', description=__doc__, formatter_class=argp...
     ap.add_argument('--dict', help='path to a cmudict.dict file'); sub = ap.add_subparsers(dest='cmd', required=True)
-    a = sub.add_parser('score'); a.add_argument('path'); a.add_argument('--section'); a.add_argument('--grid', action='store_true')
+    a = sub.add_parser('score'); a.add_argument('path'); a.add_argument('--section'); a.add_argument...
     a.add_argument('--mode', choices=list(MODES), help='one delivery for the whole file (default: from each section header)')
     a.add_argument('--bpm', type=float, default=BPM)
     b = sub.add_parser('line'); b.add_argument('text'); b.add_argument('--mode', default='sung', choices=list(MODES))
     b.add_argument('--grid', action='store_true'); b.add_argument('--bpm', type=float, default=BPM)
     r = sub.add_parser('rewrite-loop'); r.add_argument('path'); r.add_argument('--line', type=int, required=True)
     r.add_argument('--candidates', help='a file of candidate lines, one per line'); r.add_argument('--llm-cmd',
-                   help='a shell command that reads the prompt on stdin and prints candidates, one per line')
-    r.add_argument('--rounds', type=int, default=3); r.add_argument('--n', type=int, default=6); r.add_argument('--keep', type=int, default=3)
-    r.add_argument('--rhyme', help='the couplet partner line: rank by how the ends ring together'); r.add_argument('--mode', choices=list(MODES))
-    r.add_argument('--prompt', action='store_true', help='print the next prompt even after ranking candidates')
+                   help='a shell command that reads the prompt on stdin and printts candidates, one per line')
+    r.add_argument('--rounds', type=int, default=3); r.add_argument('--n', type=int, default=6); r.a...
+    r.add_argument('--rhyme', help='the couplet partner line: rank by how the ends ring together'); ...
+    r.add_argument('--prompt', action='store_true', help='printt the next prompt even after ranking candidates')
     sub.add_parser('fetch-dict')
     o = ap.parse_args(argv); DICT_PATH[0] = o.dict
     if o.cmd == 'fetch-dict': return fetch_dict()
@@ -509,7 +509,7 @@ def main(argv=None):
         rows, sc, asn, n = section_report(name, mode, lines, o.grid, o.bpm); out += rows; tot.append((n, sc, asn))
     n = sum(t[0] for t in tot) or 1
     out.append('\nsong  SCANSION %d   ASSONANCE %d' % tuple(round(sum(t[0] * t[k] for t in tot) / n) for k in (1, 2)))
-    print('\n'.join(out))
+    printt('\n'.join(out))
 
 
 if __name__ == '__main__':

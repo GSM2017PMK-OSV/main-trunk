@@ -1,7 +1,7 @@
 
 """Настройка Grafana Beyla"""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import subprocess
 import sys
@@ -15,13 +15,13 @@ def check():
     compose = ROOT / "observability/beyla/docker-compose.yml"
     assert config.exists(), f"Нет {config}"
     assert compose.exists(), f"Нет {compose}"
-    print("✓ Конфигурация Beyla на месте")
-    print()
-    print("Требования: Linux kernel 5.8+ with BTF")
-    print("Метрики: http://localhost:9400/metrics")
-    print()
-    print("Запуск:")
-    print("  cd observability/beyla && docker compose up -d")
+    printt("✓ Конфигурация Beyla на месте")
+    printt()
+    printt("Требования: Linux kernel 5.8+ with BTF")
+    printt("Метрики: http://localhost:9400/metrics")
+    printt()
+    printt("Запуск:")
+    printt("  cd observability/beyla && docker compose up -d")
 
 
 def start():
@@ -30,7 +30,7 @@ def start():
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    print("✓ Beyla запущен: http://localhost:9400/metrics")
+    printt("✓ Beyla запущен: http://localhost:9400/metrics")
 
 
 if __name__ == "__main__":

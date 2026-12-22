@@ -8,7 +8,7 @@ Key rules:
   * dates: ISO, D/M/Y, M/D/Y, "Aug 5, 2026", "5 Aug 2026", "2026-08"; DD/MM vs MM/DD is decided
     from evidence in the column (a day above 12) and otherwise reported as AMBIGUOUS, never guessed
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import datetime as dt
 import re
@@ -44,7 +44,7 @@ _SCI_RE = re.compile(r"^[-+]?\d+(?:\.\d+)?[eE][-+]?\d+$")
 _TIME = r"(?:[ T,]+(?P<h>\d{1,2}):(?P<mi>\d{2})(?::(?P<se>\d{2})(?:[.,]\d+)?)?\s*(?P<ap>[AaPp][Mm])?)?\s*(?:Z|[+-]\d{2}:?\d{2})?"
 _ISO_RE = re.compile(r"^(?P<y>\d{4})[-/.](?P<m>\d{1,2})[-/.](?P<d>\d{1,2})" + _TIME + r"$")
 _NUMDATE_RE = re.compile(r"^(?P<a>\d{1,2})(?P<sep>[/.\-])(?P<b>\d{1,2})(?P=sep)(?P<y>\d{4}|\d{2})" + _TIME + r"$")
-_DMONY_RE = re.compile(r"^(?P<d>\d{1,2})(?:st|nd|rd|th)?[ \-/.]+(?P<mon>[A-Za-z]{3,9})\.?[ \-/.,]+(?P<y>\d{4}|\d{2})" + _TIME + r"$")
+_DMONY_RE = re.compile(r"^(?P<d>\d{1,2})(?:st|nd|rd|th)?[ \-/.]+(?P<mon>[A-Za-z]{3,9})\.?[ \-/.,]+(?...
 _MONDY_RE = re.compile(r"^(?P<mon>[A-Za-z]{3,9})\.?\s+(?P<d>\d{1,2})(?:st|nd|rd|th)?,?\s+(?P<y>\d{4})" + _TIME + r"$")
 _YM_RE = re.compile(r"^(?P<y>\d{4})-(?P<m>0[1-9]|1[0-2])$")
 
@@ -327,7 +327,7 @@ def infer_column(name: str, values, date_order=None):
         amb_w = sum(cnt[k] for k, p in pgood.items() if res[k] is None and p["form"] == "num" and order in ("ambiguous", "mixed"))
         if ok_w + amb_w >= 0.9 * n:
             has_time = any(p["time"] is not None for p in pgood.values())
-            bad = [k for k in cnt if k not in pgood or (res[k] is None and not (pgood[k]["form"] == "num" and order in ("ambiguous", "mixed")))]
+            bad = [k for k in cnt if k not in pgood or (res[k] is None and not (pgood[k]["form"] == ...
             info.update(type="datetime" if has_time else "date", date_order=order, date_reason=reason,
                         bad=bad[:5], bad_count=sum(cnt[k] for k in bad))
             return info

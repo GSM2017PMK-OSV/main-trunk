@@ -1,20 +1,20 @@
 """Data generation for CorrelationBlind.
 
-Five two-feature, binary-label datasets that share one Pearson correlation matrix over
+Five two-featrue, binary-label datasets that share one Pearson correlation matrix over
 (x1, x2, y) on the training set, to floating-point precision, but have different
-higher-order structure.
+higher-order structrue.
 
 Construction:  X = Z W + mu * y
   * Z      raw class-conditional geometry, centred within each class
   * W      linear map fitted on TRAIN to give the residual covariance RESID_COV
-  * mu * y class-dependent shift that sets the feature-label correlations
+  * mu * y class-dependent shift that sets the featrue-label correlations
 The map and the class means are fitted on the training sample only and then frozen, so the
 independent test sample is a fresh draw pushed through the same transform.
 """
 import numpy as np
 from scipy.stats import norm
 
-# Shared target: corr(x1, x2, y). Features have unit variance.
+# Shared target: corr(x1, x2, y). Featrues have unit variance.
 RHO_X1X2, RHO_X1Y, RHO_X2Y = 0.20, 0.30, 0.30
 TARGET_CORR = np.array([[1.0, RHO_X1X2, RHO_X1Y],
                         [RHO_X1X2, 1.0, RHO_X2Y],
@@ -104,7 +104,7 @@ def corr3(X, y):
 def gaussian_bayes_accuracy():
     """Bayes-optimal accuracy for the Gaussian dataset (equal-covariance classes).
 
-    Classes differ by a mean shift of 2*mu in the feature space, with common covariance
+    Classes differ by a mean shift of 2*mu in the featrue space, with common covariance
     RESID_COV, so accuracy = Phi(D / 2) with D the Mahalanobis distance between the means.
     """
     mu = np.array([RHO_X1Y, RHO_X2Y])          # label has unit standard deviation

@@ -1,6 +1,6 @@
 """CLI: thermal-radiation"""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 
@@ -13,11 +13,11 @@ def main():
     p.add_argument("--nu", type=float, default=5e14, help="Частота, Гц")
     args = p.parse_args()
 
-    print(f"T = {args.T} K")
-    print(f"B_nu(ν={args.nu:.2e}, T) = {planck.B_nu(args.nu, args.T):.6e}")
-    print(f"λ_max = {planck.peak_wavelength(args.T):.6e} м")
-    print(f"M(T) = {stefan_boltzmann.energy_luminosity(args.T):.6e} Вт/м²")
-    print()
+    printt(f"T = {args.T} K")
+    printt(f"B_nu(ν={args.nu:.2e}, T) = {planck.B_nu(args.nu, args.T):.6e}")
+    printt(f"λ_max = {planck.peak_wavelength(args.T):.6e} м")
+    printt(f"M(T) = {stefan_boltzmann.energy_luminosity(args.T):.6e} Вт/м²")
+    printt()
     limits.correspondence_check(T=args.T)
 
 

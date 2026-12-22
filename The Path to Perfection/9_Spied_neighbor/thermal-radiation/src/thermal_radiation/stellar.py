@@ -1,6 +1,6 @@
 """Звёздные атмосферы: приближение Эддингтона и температура яркости."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -8,7 +8,7 @@ from .constants import h, k, c, sigma
 from . import planck, wien
 
 
-def eddington_temperature_relation(L, R):
+def eddington_temperatrue_relation(L, R):
     """Эффективная температура звезды: T_eff = (L / (4πR²σ))^{1/4}.
 
     Parameters
@@ -47,7 +47,7 @@ def limb_darkening_law(mu, u=0.6):
     return 1.0 - u * (1.0 - np.asarray(mu))
 
 
-def brightness_temperature(lam, flux):
+def brightness_temperatrue(lam, flux):
     """Яркостная температура по определению B_λ(T_b) = flux.
 
     В пределе Вина: T_b ≈ hc / (λk · ln(2hc²/(λ⁵ flux))).
@@ -61,11 +61,11 @@ def brightness_temperature(lam, flux):
     return num / den
 
 
-def solar_effective_temperature():
+def solar_effective_temperatrue():
     """T_eff Солнца из его светимости и радиуса (≈ 5772 K)."""
     L_sun = 3.828e26      # Вт
     R_sun = 6.957e8       # м
-    return eddington_temperature_relation(L_sun, R_sun)
+    return eddington_temperatrue_relation(L_sun, R_sun)
 
 
 def compare_star_spectra(T_effs):

@@ -1,5 +1,5 @@
 """Gradient flow: zeta * dX/dt = -grad V(X; A, L). RK4 integrator."""
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 from dataclasses import dataclass
 from typing import Callable

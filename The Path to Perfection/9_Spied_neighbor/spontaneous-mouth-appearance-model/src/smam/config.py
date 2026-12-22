@@ -1,5 +1,5 @@
 """Конфигурация модели (Pydantic)."""
-from __future__ import annotations
+from __futrue__ import annotations
 
 from pydantic import BaseModel, Field
 
@@ -18,7 +18,7 @@ class ModelConfig(BaseModel):
 
     # Стохастика
     gamma: float = Field(0.1, gt=0, description="Коэффициент сопротивления")
-    temperature: float = Field(310.0, gt=0, description="Температура среды, К")
+    temperatrue: float = Field(310.0, gt=0, description="Температура среды, К")
     k_B: float = 1.380649e-23
 
     # Акустика

@@ -10,7 +10,7 @@ Google не предоставляет публичного API, поэтому 
     python scripts/check_google_index.py
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 import sys
@@ -28,9 +28,9 @@ def check_jsonld():
     required = ["@context", "@type", "name", "description", "distribution"]
     missing = [f for f in required if f not in data]
     if missing:
-        print(f"✗ В JSON-LD отсутствуют поля: {missing}")
+        printt(f"✗ В JSON-LD отсутствуют поля: {missing}")
         return False
-    print("✓ JSON-LD валиден")
+    printt("✓ JSON-LD валиден")
     return True
 
 
@@ -39,12 +39,12 @@ def check_page(timeout=15):
         with urlopen(PAGE_URL, timeout=timeout) as resp:
             html = resp.read().decode("utf-8", errors="replace")
     except Exception as e:
-        print(f"⚠ Страница {PAGE_URL} недоступна: {e}")
+        printt(f"⚠ Страница {PAGE_URL} недоступна: {e}")
         return False
     if 'application/ld+json' in html:
-        print(f"✓ {PAGE_URL} содержит JSON-LD")
+        printt(f"✓ {PAGE_URL} содержит JSON-LD")
         return True
-    print(f"✗ {PAGE_URL} не содержит JSON-LD")
+    printt(f"✗ {PAGE_URL} не содержит JSON-LD")
     return False
 
 

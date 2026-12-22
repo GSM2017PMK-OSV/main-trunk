@@ -1,0 +1,285 @@
+schema_version: "1.0.0"
+name: thermal-radiation
+version: "0.8.0"
+license: MIT
+description: "Thermal black-body radiation: Wien, Rayleigh-Jeans, Planck, quantum limit"
+long_description: >
+  Воспроизводимая, тестируемая и расширяемая реализация теплового излучения
+  абсолютно чёрного тела — от классических пределов (Вин, Рэлей—Джинс)
+  до квантовой оптики, космологии и переноса излучения.
+
+domain:
+  - physics
+  - quantum_physics
+  - thermodynamics
+  - astrophysics
+  - cosmology
+
+language: Python
+python_requires: ">=3.10"
+
+repository: https://github.com/your-org/thermal-radiation
+homepage: https://your-org.github.io/thermal-radiation/
+documentation: https://your-org.github.io/thermal-radiation/
+
+keywords:
+  - thermal-radiation
+  - black-body
+  - planck
+  - wien
+  - rayleigh-jeans
+  - stefan-boltzmann
+  - quantum-limit
+  - cmb
+  - radiative-transfer
+  - astrophysics
+
+authors:
+  - name: thermal-radiation contributors
+
+maintainers:
+  - name: your-github-handle
+    url: https://github.com/your-github-handle
+
+citation:
+  cff: CITATION.cff
+  doi: "10.5281/zenodo.REPLACE"
+
+distribution:
+  pypi: https://pypi.org/project/thermal-radiation/
+  conda_forge: https://anaconda.org/conda-forge/thermal-radiation
+  crates_io: https://crates.io/crates/thermal_radiation
+  julia_registry: https://juliahub.com/ui/Packages/General/ThermalRadiation
+
+architecture:
+  layers:
+    - core-physics
+    - extensions
+    - data
+    - acceleration
+    - api
+    - visualization
+    - applications
+    - infrastructure
+  modules:
+    core_physics:
+      - constants
+      - planck
+      - wien
+      - rayleigh_jeans
+      - stefan_boltzmann
+      - gray_body
+      - limits
+      - integrals
+      - statistics
+      - symbolic
+    extensions:
+      - inverse
+      - fitting
+      - mcmc
+      - tfp_models
+      - cosmology
+      - cmb_likelihood
+      - cmb_anisotropies
+      - stellar
+      - gravitational
+      - coordinates
+      - quantum_optics
+      - lattice
+      - radiative_transfer
+      - stokes_transfer
+    data:
+      - datasets
+      - download
+      - astro
+      - xarray_utils
+    acceleration:
+      - jax_planck
+      - rust_backend
+      - rust/
+      - rust-wasm/
+      - rust-crate/
+      - julia_bridge
+      - julia/
+    api:
+      - api
+      - grpc_server
+      - graphql_api
+    visualization:
+      - plotting
+      - plot_spectra
+      - plot_limits
+      - plot_wien_shift
+      - plot_interactive
+      - web/
+      - web3d/
+      - webgpu/
+    applications:
+      - streamlit_app
+      - gradio_app
+      - telegram_bot
+      - jupyterlite_helper
+      - book/
+    infrastructure:
+      - errors
+      - cli
+      - benchmarks/
+      - docker
+      - ci
+      - docs
+
+physics:
+  formulas:
+    planck_nu: "B(ν,T) = (2hν³/c²) / (exp(hν/kT) − 1)"
+    planck_lambda: "B(λ,T) = (2hc²/λ⁵) / (exp(hc/(λkT)) − 1)"
+    energy_density: "u(ν,T) = (8πhν³/c³) / (exp(hν/kT) − 1)"
+    wien_limit: "B(ν,T) ≈ (2hν³/c²) · exp(−hν/(kT))"
+    wien_shift: "λ_max · T = b ≈ 2.897771955×10⁻³ м·К"
+    rayleigh_jeans: "B(ν,T) ≈ 2ν²kT/c²"
+    stefan_boltzmann: "M(T) = σT⁴, σ ≈ 5.670374419×10⁻⁸ Вт·м⁻²·К⁻⁴"
+    correspondence: "hν ≪ kT → RJ; hν ≫ kT → Вин"
+  constants:
+    h: 6.62607015e-34
+    k: 1.380649e-23
+    c: 299792458.0
+    sigma: 5.670374419e-8
+    b_wien: 2.897771955e-3
+    x_max: 4.965114231744276
+  limits_verified:
+    - "planck → rayleigh-jeans (x < 0.1, rtol ≤ 1e-4)"
+    - "planck → wien (x > 10, rtol ≤ 1e-6)"
+    - "symbolic: σ derivation, x_max, limits (SymPy)"
+
+quality:
+  tests:
+    framework: pytest
+    files: 35
+    approximate_count: 120
+  coverage_min: 0.85
+  markers: [network, slow]
+  symbolic_checks: true
+  numerical_checks: true
+  ci_workflows: 11
+  linting: [ruff, pre-commit]
+  typing: "type hints (Python 3.10+)"
+
+api:
+  rest:
+    framework: FastAPI
+    endpoints: 12
+    openapi: /docs
+  grpc:
+    framework: grpcio
+    streaming: true
+  graphql:
+    framework: Strawberry
+    playground: /graphql
+  cli: [thermal-radiation, thermal-fetch, thermal-api]
+
+applications:
+  - { name: streamlit, path: app/streamlit_app.py }
+  - { name: gradio, path: app/gradio_app.py }
+  - { name: pyodide, path: web/index.html }
+  - { name: telegram, path: src/thermal_radiation/telegram_bot.py }
+  - { name: jupyterlite, path: jupyterlite/ }
+  - { name: web3d, path: web3d/index.html }
+  - { name: webgpu, path: webgpu/index.html }
+
+acceleration:
+  numpy: { default: true }
+  jax: { optional: true, target: "gpu/tpu" }
+  rust: { optional: true, binding: pyo3 }
+  wasm: { optional: true, target: browser }
+  julia: { optional: true, binding: juliacall }
+  webgpu: { optional: true, shader: WGSL }
+
+data_sources:
+  - { name: COBE/FIRAS, url: "https://lambda.gsfc.nasa.gov/", license: "NASA public" }
+  - { name: ASTM G173 / E-490, url: "https://www.nrel.gov/", license: "NREL public" }
+
+ai_agents:
+  guidelines: docs/AI_AGENTS.md
+  checklist:
+    - pytest -v зелёные
+    - предельные случаи проверены
+    - размерности согласованы
+    - документация обновлена
+    - CHANGELOG дополнен
+  anti_patterns:
+    - хардкод констант вне constants.py
+    - смешивание единиц без преобразования
+    - np.exp(x) без защиты при x > 700
+    - интегрирование RJ до ∞ без предупреждения
+    - игнорирование expm1
+  metrics:
+    coverage_min: 0.85
+    planck_vs_rj_error_max: 1e-4
+    planck_vs_wien_error_max: 1e-6
+    pytest_time_max_s: 10
+    cmb_peak_mm_range: [1.0, 1.15]
+
+roadmap:
+  v0.1: "Планк, Вин, RJ, SB, пределы, тесты, визуализация"
+  v0.2: "Серое тело, интегралы, статистика, Docker, pre-commit"
+  v0.3: "Символьная физика, космология, JAX, Streamlit/Gradio"
+  v0.4: "Обратные задачи, фитинг, Astropy, Pyodide, релизы"
+  v0.5: "MCMC, звёзды, квантовая оптика, Telegram, Jupyter Book"
+  v0.6: "FastAPI, Rust (PyO3), CMB-likelihood, Web3D"
+  v0.7: "gRPC, WASM, Monte Carlo, Julia, JupyterLite"
+  v0.8: "WebGPU, CAMB, Stokes, GraphQL, conda-forge, TFP"
+  v0.9: "GraphQL subscriptions, OpenAPI clients, CLASS, E/B modes, plik_lite"
+
+limitations:
+  - "CAMB/CLASS опционально, требует установки"
+  - "TFP требует TensorFlow"
+  - "Julia требует juliacall + runtime"
+  - "Rust требует maturin + toolchain"
+  - "WebGPU только современные браузеры"
+  - "CMB-likelihood: только монополь"
+  - "Перенос: изотропное рассеяние, постоянные κ/σ"
+  - "Stokes: упрощённая модель (Рэлей)"
+  - "plik_lite не реализован (roadmap v0.9)"
+
+values:
+  - физическая корректность
+  - воспроизводимость
+  - открытость
+  - образовательность
+  - расширяемость
+  - AI-friendly
+
+metrics:
+  python_modules: 30
+  approx_lines_of_code: 8000
+  test_files: 35
+  documents: 26
+  applications: 7
+  api_surfaces: 3
+  acceleration_backends: 4
+  ci_workflows: 11
+  publication_platforms: 4
+
+links:
+  repo: https://github.com/your-org/thermal-radiation
+  docs: https://your-org.github.io/thermal-radiation/
+  pypi: https://pypi.org/project/thermal-radiation/
+  conda_forge: https://anaconda.org/conda-forge/thermal-radiation
+  crates_io: https://crates.io/crates/thermal_radiation
+  streamlit_demo: https://thermal-radiation.streamlit.app/
+  pyodide_demo: https://your-org.github.io/thermal-radiation/web/
+
+readiness:
+  physics: true
+  symbolic_checks: true
+  tests: true
+  docs: true
+  ci_cd: true
+  publication: true
+  applications: true
+  api: true
+  acceleration: true
+  ai_rules: true
+  plik_lite: false
+  eb_modes: false
+  graphql_subscriptions: false
+  openapi_clients: false

@@ -14,7 +14,7 @@ C_cap — насыщение (физический предел).
 При g > g_crit = r / C_cap система проходит фазовый переход:
 C(t) -> C_cap экспоненциально быстро (сингулярность).
 """
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 from dataclasses import dataclass, field
 from typing import Any

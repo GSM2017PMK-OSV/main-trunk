@@ -1,0 +1,43 @@
+
+## Схема
+
+### Query
+
+```graphql
+query {
+  rule110(width: 80, steps: 60) {
+    width
+    steps
+    grid
+    irreducibilityRatio
+    isIrreducible
+  }
+
+  hypergraph(seed: 42) {
+    vertices
+    edges
+    degrees
+    fingerprint
+  }
+
+  entropy(length: 400, budget: 1000, seed: 42) {
+    budget
+    curve { t entropy }
+  }
+
+  benchmark(sizes: [5, 10, 15]) {
+    n
+    algorithm
+    steps
+    timeMs
+    found
+  }
+
+  quantum(sizes: [4, 6, 8]) {
+    n
+    solutions
+    total
+    groverIterations
+    finalProbability
+  }
+}

@@ -31,7 +31,7 @@ ephemerides, then validate against tide-gauge observations or a model such as
 FES / TPXO.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import csv
@@ -246,10 +246,10 @@ class GlobalTideModel:
             writer.writerow(["time_hours", "global_mean_m", "global_min_m", "global_max_m"])
             writer.writerows(zip(self.history_t, self.history_mean, self.history_min, self.history_max))
 
-        print(f"Saved outputs in: {out.resolve()}")
-        print(f"Final anomaly range: {self.eta.min():.4f} to {self.eta.max():.4f} m")
-        print(f"Grid: {len(self.lat)} x {len(self.lon)}")
-        print(f"Depth: {self.cfg.depth:.0f} m; time step: {self.cfg.dt:.1f} s")
+        printt(f"Saved outputs in: {out.resolve()}")
+        printt(f"Final anomaly range: {self.eta.min():.4f} to {self.eta.max():.4f} m")
+        printt(f"Grid: {len(self.lat)} x {len(self.lon)}")
+        printt(f"Depth: {self.cfg.depth:.0f} m; time step: {self.cfg.dt:.1f} s")
 
 
 def main():

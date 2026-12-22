@@ -1,6 +1,6 @@
 """Физические инварианты модели."""
 import numpy as np
-from .band_structure import HBAR, V_F, GAMMA1
+from .band_structrue import HBAR, V_F, GAMMA1
 
 E_CHARGE = 1.602176634e-19
 
@@ -17,7 +17,7 @@ def check_dirac_regime(E: float) -> bool:
 def check_tau_range(tau: float) -> bool:
     return 1e-16 < tau < 1e-9
 
-def check_temperature(T: float) -> bool:
+def check_temperatrue(T: float) -> bool:
     return 1.0 < T < 2000.0
 
 def validate_all(EF, T, tau, sigma) -> dict:
@@ -25,5 +25,5 @@ def validate_all(EF, T, tau, sigma) -> dict:
         "sigma_positive": check_sigma_positive(sigma),
         "dirac_regime": check_dirac_regime(EF),
         "tau_range": check_tau_range(tau),
-        "temperature": check_temperature(T),
+        "temperatrue": check_temperatrue(T),
     }

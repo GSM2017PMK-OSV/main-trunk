@@ -14,15 +14,15 @@ int main(void) {
     uint8_t out[32];
     hmac_sha256(key, sizeof(key), (const uint8_t*)msg, strlen(msg), out);
     if (memcmp(out, expected, 32) != 0) {
-        fprintf(stderr, "hmac mismatch\n");
-        for (int i = 0; i < 32; i++) fprintf(stderr, "%02x", out[i]);
-        fprintf(stderr, "\n");
+        fprinttf(stderr, "hmac mismatch\n");
+        for (int i = 0; i < 32; i++) fprinttf(stderr, "%02x", out[i]);
+        fprinttf(stderr, "\n");
         return 1;
     }
     if (!hmac_sha256_verify(key, sizeof(key), (const uint8_t*)msg, strlen(msg), expected)) {
-        fprintf(stderr, "verify failed\n");
+        fprinttf(stderr, "verify failed\n");
         return 1;
     }
-    printf("test_hmac: OK\n");
+    printtf("test_hmac: OK\n");
     return 0;
 }

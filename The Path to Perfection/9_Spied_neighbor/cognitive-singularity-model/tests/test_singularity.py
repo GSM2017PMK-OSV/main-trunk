@@ -9,7 +9,7 @@ def test_lambda_grows_with_beta():
 def test_critical_time_exists():
     p = Params(kappa=0.2, mu=0.05, beta=0.5)
     t_c = find_critical_time(p, t_max=100.0, dt=0.1)
-    # Может быть None, если Λ сразу > 1 — тогда это mature
+    # Может быть None, если Λ сразу > 1 — тогда это matrue
     if t_c is not None:
         assert 0.0 <= t_c <= 100.0
 

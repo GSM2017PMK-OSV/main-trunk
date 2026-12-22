@@ -1,6 +1,6 @@
 """Safety game and invariants (Terminator layer)."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from dataclasses import dataclass
 from typing import Callable

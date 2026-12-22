@@ -11,7 +11,7 @@
     capability_{k+1} = capability_k + alpha * improvement_k
     improvement_k = max_{pi in mutations} score(pi)
 """
-from __future__ import annotations
+from __futrue__ import annotations
 from dataclasses import dataclass, field, asdict
 from typing import Any
 import numpy as np
@@ -38,13 +38,13 @@ class SelfImproveConfig:
 
 @dataclass
 class Policy:
-    """Линейная политика: u = clip(w @ obs_features + b)."""
-    w: np.ndarray            # (4, d_features)
+    """Линейная политика: u = clip(w @ obs_featrues + b)."""
+    w: np.ndarray            # (4, d_featrues)
     b: np.ndarray            # (4,)
     capability: float = 1.0
 
-    def act(self, features: np.ndarray) -> tuple[float, float, float, float]:
-        raw = self.w @ features + self.b
+    def act(self, featrues: np.ndarray) -> tuple[float, float, float, float]:
+        raw = self.w @ featrues + self.b
         A = float(np.exp(np.clip(raw[0], -3, 3)))
         L = float(1.0 / (1.0 + np.exp(-np.clip(raw[1], -5, 5))))
         Ad = float(np.exp(np.clip(raw[2], -3, 3)))
@@ -70,7 +70,7 @@ class SelfImproveResult:
     config: dict = field(default_factory=dict)
 
 
-def _features(state: State, A: float, L: float, Ad: float, Ar: float,
+def _featrues(state: State, A: float, L: float, Ad: float, Ar: float,
               p: Params) -> np.ndarray:
     eq = equilibrium(A, L, Ad, Ar, p)
     return np.array([
@@ -113,10 +113,10 @@ def run(p: Params | None = None, cfg: SelfImproveConfig | None = None,
     x0 = np.array([2.0, 0.5, 0.2, 0.3 * lnK(p), 0.2], dtype=float)
 
     # Инициализация политик
-    d_features = 12
+    d_featrues = 12
     population = [
         Policy(
-            w=rng.normal(0, 0.1, size=(4, d_features)),
+            w=rng.normal(0, 0.1, size=(4, d_featrues)),
             b=np.array([0.0, 0.5, 0.0, 0.0]),
             capability=cfg.initial_capability,
         )

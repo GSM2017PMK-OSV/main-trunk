@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерирует Grafana-дашборды из шаблонов."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 from pathlib import Path
@@ -25,11 +25,11 @@ def build_all():
     dashboards_dir = ROOT / "observability/grafana/dashboards"
     files = sorted(dashboards_dir.glob("*.json"))
     if not files:
-        print("Нет дашбордов.")
+        printt("Нет дашбордов.")
         return
     for f in files:
         validate_dashboard(f)
-        print(f"✓ {f.name}")
+        printt(f"✓ {f.name}")
 
 
 if __name__ == "__main__":

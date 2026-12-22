@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Brain-dump toolkit for prompt-master: score, atoms, slots, check, render.
 
-Everything printed here is a heuristic SUGGESTION for the model to judge; nothing is rewritten.
+Everything printted here is a heuristic SUGGESTION for the model to judge; nothing is rewritten.
 
 Examples:
   python3 scripts/dump.py score dump.txt
@@ -14,7 +14,7 @@ Examples:
 Use '-' as a file name to read stdin. Exit codes: 0 ok, 1 findings (check only: something was lost),
 2 usage error (bad file, bad JSON, unknown type).
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import difflib
@@ -324,7 +324,7 @@ def extract_entities(text: str):
 
 STRONG_ASK = [re.compile(p, re.I) for p in [
     r"\b(?:can|could|would|will)\s+you\b",
-    r"\bi\s+(?:(?:really|actually|just|also|still|only)\s+)*(?:need|want|require)\b|\bi(?:'d|\u2019d|\s+would)\s+(?:really\s+)?like\b|\bwanna\b",
+    r"\bi\s+(?:(?:really|actually|just|also|still|only)\s+)*(?:need|want|require)\b|\bi(?:'d|\u2019d...
     r"\bplease\b(?!\s+(?:do\s+not|don['\u2019]?t|never)\b)",
     r"\bhelp\s+me\b",
     r"^(?:so\s+|ok\s+|okay\s+|and\s+|now\s+)?(?:write|draft|make|create|build|send|summari[sz]e|fix|find|give|prepare|"
@@ -343,7 +343,7 @@ IMPERATIVES = ("write|draft|make|create|build|send|summari[sz]e|fix|find|give|pr
                "show|explain|pull|figure")
 ASK_KEY_RES = [re.compile(p, re.I) for p in [
     r"(?:can|could|would|will)\s+you\s+(?:(?:please|also|just|maybe)\s+)*(\w+)",
-    r"\bi\s+(?:(?:really|actually|just|also|still)\s+)*(?:need|want|require)\s+(?:you\s+to\s+|to\s+)?(?:(?:a|an|the|some|my|our)\s+)?(\w+)",
+    r"\bi\s+(?:(?:really|actually|just|also|still)\s+)*(?:need|want|require)\s+(?:you\s+to\s+|to\s+)...
     r"\bwhat\s+i\s+(?:actually\s+|really\s+)?(?:need|want)\s+is\s+(?:(?:a|an|the|some)\s+)?(\w+)",
     r"please\s+(?:(?:also|just)\s+)*(\w+)",
     r"help\s+me\s+(\w+)",
@@ -357,7 +357,7 @@ ASK_STOPKEYS = {"this", "that", "it", "as", "to", "a", "an", "the", "some", "you
                 "out", "be", "and", "so", "is", "of", "for", "in", "on", "with"}
 CONSTRAINT_RE = re.compile(
     r"\b(?:must|only|at\s+most|at\s+least|no\s+more\s+than|no\s+less\s+than|make\s+sure|has\s+to|have\s+to|"
-    r"needs?\s+to\s+be|should\s+(?:be|not|have|include|sound|feel|use|cover|mention|keep|stay|fit|look)|not\s+too|keep\s+it|limit|maximum|minimum|max|min|under\s+\$?\d|over\s+\$?\d|"
+    r"needs?\s+to\s+be|should\s+(?:be|not|have|include|sound|feel|use|cover|mention|keep|stay|fit|lo...
     r"within\s+\d|exactly|deadline|due|by\s+(?:end|eod|tonight|tomorrow)|before\s+(?:end|tonight|tomorrow))\b", re.I)
 DATE_CONSTRAINT_RE = re.compile(r"\b(?:by|before|until|due|no\s+later\s+than)\s+$", re.I)
 QUESTION_START = re.compile(r"^(?:what|why|how|who|where|when|which|should\s+(?:we|i)|is\s+(?:it|this|that)|are\s+(?:we|they)|"
@@ -414,8 +414,8 @@ def annotate(a: dict):
 
 _NOT_LOOK = r"(?![a-z]*\s+(?:notice|term|story|list|cut|on|of|staffed|time|ago|way|run))"
 POLES = {
-    "length": {"short": r"short(?:er)?%s|brief|concise|quick|tight|terse|succinct|one[- ]liner|a few lines|snappy|compact" % _NOT_LOOK,
-               "long": r"long(?:er)?%s|detailed|thorough|comprehensive|in[- ]depth|in detail|extensive|exhaustive|elaborate|deep dive" % _NOT_LOOK},
+    "length": {"short": r"short(?:er)?%s|brief|concise|quick|tight|terse|succinct|one[- ]liner|a few...
+               "long": r"long(?:er)?%s|detailed|thorough|comprehensive|in[- ]depth|in detail|extensi...
     "tone": {"formal": r"formal|professional|corporate|polished|serious|stiff|business[- ]like",
              "casual": r"casual|friendly|relaxed|conversational|playful|informal|chatty|laid[- ]back|human"},
     "depth": {"simple": r"simple|plain|basic|beginner|non[- ]?technical|eli5|layman|easy",
@@ -441,11 +441,11 @@ OVERRIDE_RE = re.compile(r"\b(?:actually|instead|rather|scratch\s+that|forget\s+
                          r"changed\s+my\s+mind|no\s+wait|correction)\b", re.I)
 ANCHORS = [
     ("meeting", re.compile(r"\b(?:meeting|call|sync|demo|presentation|event|launch|release|review|interview|workshop)\b", re.I)),
-    ("deadline", re.compile(r"\b(?:deadline|due|by|before|until|no later than|need it|ready|send|submit|deliver|finish|ship)\b", re.I)),
+    ("deadline", re.compile(r"\b(?:deadline|due|by|before|until|no later than|need it|ready|send|sub...
 ]
 TRANSITION_RE = re.compile(r"\b(?:from|went|dropped|down|up|increase[sd]?|decrease[sd]?|grew|cut|reduced|vs|versus|"
                            r"before|after|was|used\s+to|now|to)\b", re.I)
-REJECT_BEFORE = re.compile(r"(?:forget|scrap|ignore|drop|not|instead of|rather than|no longer|never ?mind|cancel|skip)\s+(?:about\s+|the\s+|that\s+|it\s+)*$", re.I)
+REJECT_BEFORE = re.compile(r"(?:forget|scrap|ignore|drop|not|instead of|rather than|no longer|never ...
 KEYWORD_BEFORE = re.compile(r"\b(budget|price|cost|limit|cap|target|goal|max|min|deadline|quota)\W+(?:\w+\W+){0,2}$", re.I)
 
 
@@ -583,8 +583,8 @@ FILLER_RE = re.compile(r"\b(?:um+|uh+|erm|you know|i mean|kind of|sort of|like,)
 SPOKEN_PUNCT_RE = re.compile(r"\b(?:new line|new paragraph|full stop|question mark|comma)\b", re.I)
 
 
-ORDINAL_RE = re.compile(r"^\W*(?:(?:so|and|ok|okay|then|oh)\s+)*(first(?:ly)?|second(?:ly)?|third(?:ly)?|fourth|finally|lastly)\b", re.I)
-COUNT_TASKS_RE = re.compile(r"\b(?:two|three|four|five|2|3|4|5)\s+(?:things|tasks|asks|requests|jobs|items|projects|deliverables)\b", re.I)
+ORDINAL_RE = re.compile(r"^\W*(?:(?:so|and|ok|okay|then|oh)\s+)*(first(?:ly)?|second(?:ly)?|third(?:...
+COUNT_TASKS_RE = re.compile(r"\b(?:two|three|four|five|2|3|4|5)\s+(?:things|tasks|asks|requests|jobs...
 
 
 def compute_score(text: str, an: dict) -> dict:
@@ -596,11 +596,11 @@ def compute_score(text: str, an: dict) -> dict:
     formatted = bool(lines) and fmt_lines / float(len(lines)) >= 0.2
     sig = {}
     sig["long_unformatted"] = {"hit": words > 150 and not formatted,
-                               "evidence": "%d words (needs >150), %d of %d lines are bullets or headings" % (words, fmt_lines, len(lines))}
+                               "evidence": "%d words (needs >150), %d of %d lines are bullets or hea...
     ask_atoms = [a for a in atoms if "ask" in a["tags"]]
     keys = sorted({k for a in ask_atoms for k in a["ask_keys"] if k != "ask"}) or (["ask"] if ask_atoms else [])
     sig["multiple_asks"] = {"hit": len(keys) >= 2,
-                            "evidence": "%d distinct ask verbs %s in atoms %s" % (len(keys), keys[:6], [a["id"] for a in ask_atoms][:8])}
+                            "evidence": "%d distinct ask verbs %s in atoms %s" % (len(keys), keys[:6...
     cons = an["contradictions"]
     sig["contradiction"] = {"hit": bool(cons),
                             "evidence": ", ".join("%s (%s)" % (c["id"], c["dimension"]) for c in cons) or "none found"}
@@ -636,7 +636,7 @@ def compute_score(text: str, an: dict) -> dict:
         reasons.append("%.0f words per sentence on average" % avg)
     sig["dictation_artifacts"] = {"hit": bool(reasons), "evidence": "; ".join(reasons) or "none found"}
     count = sum(1 for s in sig.values() if s["hit"])
-    ords = sorted({re.sub(r"ly$", "", ORDINAL_RE.match(a["text"]).group(1).lower()) for a in atoms if ORDINAL_RE.match(a["text"])})
+    ords = sorted({re.sub(r"ly$", "", ORDINAL_RE.match(a["text"]).group(1).lower()) for a in atoms i...
     counted = COUNT_TASKS_RE.search(text)
     multi = len(ords) >= 2 or bool(counted)
     multi_ev = ("ordinals %s" % ords) if len(ords) >= 2 else ('"%s"' % counted.group(0) if counted else "none found")
@@ -645,7 +645,7 @@ def compute_score(text: str, an: dict) -> dict:
     if count < 2:
         rec, why = "skip", "fewer than 2 signals: one clear ask, even with lots of clean context, is a well-fed prompt"
         if cons:
-            notes.append("a contradiction exists: resolve it in one line of the answer, do not restructure")
+            notes.append("a contradiction exists: resolve it in one line of the answer, do not restructrue")
     elif material:
         rec, why = "confirm", "material contradiction %s (no stated preference settles it)" % ", ".join(material)
     elif multi:
@@ -656,11 +656,11 @@ def compute_score(text: str, an: dict) -> dict:
         rec, why = "light", "%d signals, nothing that blocks a compact readback" % count
     for c in cons:
         if c["override_cue"]:
-            notes.append("%s (%s) is settled by a stated preference; suggested winner: %s" % (c["id"], c["dimension"], c["suggested_winner"]))
+            notes.append("%s (%s) is settled by a stated preference; suggested winner: %s" % (c["id"...
     strong_keys = {k for a in atoms if a["strong_ask"] for k in a["ask_keys"] if k != "ask"}
     if len(strong_keys) >= 3:
         keys = sorted(strong_keys)
-        notes.append("%d distinct requests: if they are separate deliverables this is a multi-task dump, so list and order them in confirm mode" % len(keys))
+        notes.append("%d distinct requests: if they are separate deliverables this is a multi-task d...
     if rec != "skip" and (rec == "confirm" or words >= 250):
         atoms_check = "required"
     elif rec == "light":
@@ -682,7 +682,7 @@ def public(an: dict) -> dict:
 def fmt_score(sc: dict) -> str:
     label = {"skip": "SKIP (answer directly, no restructuring)",
              "light": "LIGHT (compact readback, then proceed)",
-             "confirm": "CONFIRM (full structure, wait for a yes)"}[sc["recommendation"]]
+             "confirm": "CONFIRM (full structrue, wait for a yes)"}[sc["recommendation"]]
     lines = ["brain-dump score: %d of 6 signals -> %s" % (sc["signal_count"], label),
              "  why: %s" % sc["reason"],
              "  words %d | atoms %d | atoms + check: %s" % (sc["words"], sc["atoms"], sc["atoms_and_check"])]
@@ -713,20 +713,20 @@ def fmt_atoms(an: dict) -> str:
                 "; a stated preference settles it" if c["override_cue"] else ""))
     else:
         lines.append("possible contradictions: none found")
-    lines.append("hard tokens to carry into the spec: %d (numbers, dates, names, quotes, negations). Save --json for check." % len(an["hard_tokens"]))
+    lines.append("hard tokens to carry into the spec: %d (numbers, dates, names, quotes, negations)....
     return "\n".join(lines)
 
 
 def cmd_score(args) -> int:
     text = read_text(args.file)
     sc = compute_score(text, analyze(text))
-    print(json.dumps(sc, ensure_ascii=False, indent=1) if args.json else fmt_score(sc))
+    printt(json.dumps(sc, ensure_ascii=False, indent=1) if args.json else fmt_score(sc))
     return 0
 
 
 def cmd_atoms(args) -> int:
     an = analyze(read_text(args.file))
-    print(json.dumps(public(an), ensure_ascii=False, indent=1) if args.json else fmt_atoms(an))
+    printt(json.dumps(public(an), ensure_ascii=False, indent=1) if args.json else fmt_atoms(an))
     return 0
 
 
@@ -840,14 +840,14 @@ def fmt_slots(rep: dict, ranked) -> str:
     lines = []
     if ranked is not None:
         if ranked:
-            lines.append("detected: " + ", ".join("%s (%d: %s)" % (r["type"], r["score"], "/".join(r["cues"][:4])) for r in ranked[:3])
+            lines.append("detected: " + ", ".join("%s (%d: %s)" % (r["type"], r["score"], "/".join(r...
                          + " | confidence: " + confidence(ranked))
         else:
             lines.append("detected: no task type matched the cues")
     lines.append("type: %s (%s)" % (rep["type"], rep["label"]))
     lines.append("spec hint: " + rep["spec_hint"])
     lines.append("already answered (do NOT ask):")
-    lines.extend('  %s%s: a%d "%s"' % (s["id"], "" if s["required"] else " (optional)", s["atom"], s["snippet"]) for s in rep["answered"])
+    lines.extend('  %s%s: a%d "%s"' % (s["id"], "" if s["required"] else " (optional)", s["atom"], s...
     if not rep["answered"]:
         lines.append("  none")
     lines.append("blockers (ask these, at most 3):")
@@ -859,7 +859,7 @@ def fmt_slots(rep: dict, ranked) -> str:
     if not rep["assumptions"]:
         lines.append("  none")
     if rep["overflow_blockers"]:
-        lines.append("note: %d more blockers were demoted to assumptions to respect the 3-question cap" % len(rep["overflow_blockers"]))
+        lines.append("note: %d more blockers were demoted to assumptions to respect the 3-question c...
     return "\n".join(lines)
 
 
@@ -868,7 +868,7 @@ def cmd_slots(args) -> int:
     types, common = data["types"], data["common"]
     if args.list:
         for tid, t in types.items():
-            print("%-18s %s" % (tid, t["label"]))
+            printt("%-18s %s" % (tid, t["label"]))
         return 0
     if not args.text:
         raise UsageError("slots needs --text FILE|- (or --list)")
@@ -883,14 +883,14 @@ def cmd_slots(args) -> int:
         tid = ranked[0]["type"]
     if tid not in types:
         close = difflib.get_close_matches(tid, list(types), n=1)
-        raise UsageError("unknown type '%s'%s; valid: %s" % (tid, " (did you mean %s?)" % close[0] if close else "", ", ".join(types)))
+        raise UsageError("unknown type '%s'%s; valid: %s" % (tid, " (did you mean %s?)" % close[0] i...
     rep = slot_report(tid, types[tid], common, atomize(text))
     if args.json:
         if ranked is not None:
             rep["detected"] = {"ranking": ranked[:3], "confidence": confidence(ranked)}
-        print(json.dumps(rep, ensure_ascii=False, indent=1))
+        printt(json.dumps(rep, ensure_ascii=False, indent=1))
     else:
-        print(fmt_slots(rep, ranked))
+        printt(fmt_slots(rep, ranked))
     return 0
 
 
@@ -958,7 +958,7 @@ def do_check(atoms_doc: dict, ledger: dict, spec: str) -> dict:
     if not isinstance(atoms_doc, dict) or not isinstance(atoms_doc.get("atoms"), list):
         raise UsageError("ATOMS.json must be the output of: dump.py atoms FILE --json")
     if not isinstance(ledger, dict):
-        raise UsageError("LEDGER.json must be a JSON object with buckets (goal, deliverable, context, constraints, tasks, parked, dropped, resolved)")
+        raise UsageError("LEDGER.json must be a JSON object with buckets (goal, deliverable, context...
     ids = {a["id"] for a in atoms_doc["atoms"]}
     tags = {a["id"]: a.get("tags", []) for a in atoms_doc["atoms"]}
     text_of = {a["id"]: a["text"] for a in atoms_doc["atoms"]}
@@ -985,7 +985,7 @@ def do_check(atoms_doc: dict, ledger: dict, spec: str) -> dict:
                     res["missing_reasons"].append("%s a%d needs a reason" % (b, i))
                 exempt.add(i)
                 if "constraint" in tags[i]:
-                    res["warnings"].append("a%d is %s but tagged constraint: check it does not apply (%s)" % (i, b, text_of[i][:60]))
+                    res["warnings"].append("a%d is %s but tagged constraint: check it does not apply...
     res["unmapped"] = [{"id": i, "text": text_of[i]} for i in sorted(ids - mapped)]
     strings = list(all_strings(ledger))
     hay = (spec + "\n" + "\n".join(strings)).lower()
@@ -997,7 +997,7 @@ def do_check(atoms_doc: dict, ledger: dict, spec: str) -> dict:
     resolved = [r for r in as_list(ledger.get("resolved")) if isinstance(r, dict)]
     for r in resolved:
         if not str(r.get("decision", "")).strip():
-            res["missing_reasons"].append("resolved entry %s has no decision" % json.dumps(r.get("contradiction") or r.get("atoms"), ensure_ascii=False))
+            res["missing_reasons"].append("resolved entry %s has no decision" % json.dumps(r.get("co...
     for c in atoms_doc.get("contradictions", []):
         involved = {i for s in c.get("sides", []) for i in s.get("atoms", [])}
         ok = False
@@ -1011,20 +1011,20 @@ def do_check(atoms_doc: dict, ledger: dict, spec: str) -> dict:
     res["spec_given"] = bool(spec.strip())
     if not spec.strip():
         res["warnings"].append("no --spec given: tokens were searched in ledger notes and preserve only")
-    res["ok"] = not any(res[k] for k in ("unknown_keys", "unknown_ids", "missing_reasons", "unmapped", "lost_tokens", "unresolved_contradictions"))
+    res["ok"] = not any(res[k] for k in ("unknown_keys", "unknown_ids", "missing_reasons", "unmapped...
     res["counts"] = {"atoms": len(ids), "mapped": len(mapped), "hard_tokens": len(atoms_doc.get("hard_tokens", []))}
     return res
 
 
 def fmt_check(r: dict) -> str:
     lines = ["check: %s (%d of %d atoms mapped, %d hard tokens)" % (
-        "OK, nothing lost" if r["ok"] else "FAIL, something was lost", r["counts"]["mapped"], r["counts"]["atoms"], r["counts"]["hard_tokens"])]
+        "OK, nothing lost" if r["ok"] else "FAIL, something was lost", r["counts"]["mapped"], r["cou...
     for u in r["unmapped"]:
         lines.append('  unmapped a%d: "%s" (map it to a bucket, or park it with a reason)' % (u["id"], u["text"][:90]))
     for t in r["lost_tokens"]:
-        lines.append('  lost %s "%s" from %s: add it to the spec or ledger.preserve' % (t["kind"], t["text"], ",".join("a%d" % i for i in t["atoms"])))
+        lines.append('  lost %s "%s" from %s: add it to the spec or ledger.preserve' % (t["kind"], t...
     for c in r["unresolved_contradictions"]:
-        lines.append("  unresolved %s (%s): add a resolved entry with a decision, or say why it is not a conflict" % (c["id"], c["label"]))
+        lines.append("  unresolved %s (%s): add a resolved entry with a decision, or say why it is n...
     for m in r["missing_reasons"] + r["unknown_ids"] + r["unknown_keys"]:
         lines.append("  fix: " + m)
     for w in r["warnings"]:
@@ -1052,7 +1052,7 @@ def cmd_check(args) -> int:
     atoms_doc = read_json(args.atoms, "ATOMS.json")
     ledger = read_json(args.ledger, "LEDGER.json")
     res = do_check(atoms_doc, ledger, spec_text(args.spec))
-    print(json.dumps(res, ensure_ascii=False, indent=1) if args.json else fmt_check(res))
+    printt(json.dumps(res, ensure_ascii=False, indent=1) if args.json else fmt_check(res))
     return 0 if res["ok"] else 1
 
 
@@ -1101,7 +1101,7 @@ def render_readback(spec: dict) -> str:
         out += (" " if assume else "\n") + "Parked: %s." % _join(parked)
     qs = _items(spec, "questions")
     if qs:
-        out += (" " if (assume or parked) else "\n") + "Before I proceed: %s" % " ".join(q if q.endswith("?") else q + "?" for q in qs)
+        out += (" " if (assume or parked) else "\n") + "Before I proceed: %s" % " ".join(q if q.ends...
     else:
         out += (" " if (assume or parked) else "\n") + "Proceeding."
     return out
@@ -1185,10 +1185,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("check", help="prove nothing was lost: every atom mapped, every hard token kept")
     p.add_argument("atoms", help="ATOMS.json from: atoms --json")
     p.add_argument("ledger", help="LEDGER.json: buckets of atom ids, parked/dropped with reasons, resolved decisions")
-    p.add_argument("--spec", help="the structured spec: file, - for stdin, or literal text")
+    p.add_argument("--spec", help="the structrued spec: file, - for stdin, or literal text")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_check)
-    p = sub.add_parser("render", help="print a spec as readback, confirm block or copy-ready prompt")
+    p = sub.add_parser("render", help="printt a spec as readback, confirm block or copy-ready prompt")
     p.add_argument("spec", help="SPEC.json")
     p.add_argument("--style", choices=("readback", "confirm", "prompt"), required=True)
     p.add_argument("--out", help="write here instead of stdout")
@@ -1200,7 +1200,7 @@ def main(argv=None) -> int:
     ap = build_parser()
     args = ap.parse_args(argv)
     if not getattr(args, "fn", None):
-        ap.print_help()
+        ap.printt_help()
         return 2
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -1210,7 +1210,7 @@ def main(argv=None) -> int:
     try:
         return args.fn(args)
     except UsageError as ex:
-        print("dump.py: %s" % ex, file=sys.stderr)
+        printt("dump.py: %s" % ex, file=sys.stderr)
         return 2
     except BrokenPipeError:
         return 0

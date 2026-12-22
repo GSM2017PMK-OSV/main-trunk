@@ -1,6 +1,6 @@
 """Загрузка публичных данных: COBE/FIRAS, ASTM E-490, CMB."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import csv
 import io
@@ -119,9 +119,9 @@ def fetch_all():
                      ("astm_e490", download_astm_e490)]:
         try:
             results[name] = fn(save=True)
-            print(f"✓ {name}: загружено {len(results[name])} записей")
+            printt(f"✓ {name}: загружено {len(results[name])} записей")
         except DataNotFoundError as e:
-            print(f"✗ {name}: {e}")
+            printt(f"✗ {name}: {e}")
     return results
 
 

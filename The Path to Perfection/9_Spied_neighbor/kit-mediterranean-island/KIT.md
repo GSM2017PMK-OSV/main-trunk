@@ -1,7 +1,7 @@
 # Mediterranean Island Village
 
 **Building with this? Read `API.md` (one paragraph: the whole API of kit.mjs, stage.mjs and clips.mjs) and stop.**
-Three lines build the place: `import { buildKit } from './kit.mjs'; const place = await buildKit({ folder: './' }); scene.add(place.group);`. The rest of this file is reference.
+Three lines build the place: `import { buildKit } from './kit.mjs'; const place = await buildKit({ f...
 
 https://polyfork.dev/kit/mediterranean-island-village-4ac936
 
@@ -34,7 +34,7 @@ look.ground(place); await place.surround(); look.follow(player);` then `look.upd
 anim.locomotion(metresPerSecond)`. The page needs an import map for `three` and `three/addons/`.
 
 `LAYOUT.json` is the composition: 494 placements of 61 parts, the arrangement
-every picture of this kit was taken in. Each row is a part key, a position in
+every pictrue of this kit was taken in. Each row is a part key, a position in
 metres (`x`,`y`,`z`, Y up), rotations in degrees (`ry` about Y, and `rx`/`rz` where
 present, applied in XYZ order: an upright turn can be written rx = rz = 180 with ry),
 an optional scale `s`, and `params` — the knob values
@@ -70,18 +70,18 @@ scene.add(terrain(await (await fetch('./TERRAIN.json')).json()));
 The kit agrees on the knobs below. Knobs not listed here are local to one part, vary them freely.
 
 - **`whitewash`** (60 of 60 parts): 0 to 1. One value per scene, passed to every part that has it.
-- **`colorway`** (55 of 60 parts): 54 different option sets. Every part has this knob and its values are curated for that part, so a
+- **`colorway`** (55 of 60 parts): 54 different option sets. Every part has this knob and its values...
   value from one part is not valid on another. Each `.mjs` lists its own in the header.
 
-Snap positions to the 4m grid and rotate in 90 degree steps: tiles are whole 4m modules with flush edges, so copies butt seamlessly. The floor and ground tiles sit ON y=0 and their walkable top is at y=0.05 m (their own thickness), so stand what goes on them at y=0.05, and at y=0 where there is no tile. The scene editor at https://polyfork.dev/editor snaps to this automatically.
+Snap positions to the 4m grid and rotate in 90 degree steps: tiles are whole 4m modules with flush e...
 
-**Scale.** Everything snaps to the 4 m module shared with Coast and Boardwalk, Pirate Cove and Coral Reef: tiles 4 x 4 m on a 0.06 m slab, runs in 4 m bays with dead-flat square ends, storeys and terrace steps 3 m, doorways 2.0 m, the quay, mole top, slipway head and boathouse floor at exactly 1.2 m, boats on a waterline at y = 0, freestanding props on 0.5 m footprints flat on y = 0, real sizes (adult 1.8 m, donkey 1.2 m at the withers, caique 7 m).
+**Scale.** Everything snaps to the 4 m module shared with Coast and Boardwalk, Pirate Cove and Coral...
 
-**Palette.** `#5991c1`, `#4678a8`, `#2f5b91`, `#a26b43`, `#eceae3`, `#a7a5a1`, `#e2ded7`, `#99978f`, `#888782`, `#686764`, `#777672`, `#f8f6ef`, `#1e416d`, `#5a6b38`, `#34322d`, `#7a6345`, `#47582c`, `#4e4c4c`, `#734a2c`, `#b79461`, `#4e1a1e`
+**Palette.** `#5991c1`, `#4678a8`, `#2f5b91`, `#a26b43`, `#eceae3`, `#a7a5a1`, `#e2ded7`, `#99978f`,...
 
 ## Parts
 
-60 parts. `PARTS.json` beside this file lists each one on one line: file, size, knobs with their options and defaults, colour zones, rig nodes, lit zones. `grep '"<key>"' PARTS.json` rather than opening its `.mjs`.
+60 parts. `PARTS.json` beside this file lists each one on one line: file, size, knobs with their opt...
 
 Every part also has its own page with renders and live options:
 https://polyfork.dev/kit/mediterranean-island-village-4ac936

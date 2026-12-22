@@ -12,7 +12,7 @@ JAX автоматически выбирает бэкенд:
     pip install "jax[tpu]"
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 try:
     import jax

@@ -3,7 +3,7 @@
 Run: python assets/boot_animation.py
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import time
 import sys
@@ -33,12 +33,12 @@ BANNER = r"""
 
 def boot() -> None:
     for line in BANNER.splitlines():
-        print(line)
+        printt(line)
         time.sleep(0.02)
 
-    print("\n" + "=" * 70)
-    print("  Bare-Metal Swarm Organism — Serenity Boot")
-    print("=" * 70)
+    printt("\n" + "=" * 70)
+    printt("  Bare-Metal Swarm Organism — Serenity Boot")
+    printt("=" * 70)
 
     steps = [
         ("Initializing bare-metal loader", 0.5),
@@ -63,11 +63,11 @@ def boot() -> None:
         sys.stdout.write("\r  [ OK ] " + name + " " * 20 + "\n")
         sys.stdout.flush()
 
-    print("\n" + "─" * 70)
-    print("  Organism is serene.")
-    print("  Terminator: ON   Predator: ON   Whale: ON")
-    print("  Quorum: ⌊2N/3⌋+1   Safety: □I   Singularity: approaching")
-    print("─" * 70 + "\n")
+    printt("\n" + "─" * 70)
+    printt("  Organism is serene.")
+    printt("  Terminator: ON   Predator: ON   Whale: ON")
+    printt("  Quorum: ⌊2N/3⌋+1   Safety: □I   Singularity: approaching")
+    printt("─" * 70 + "\n")
 
 
 if __name__ == "__main__":

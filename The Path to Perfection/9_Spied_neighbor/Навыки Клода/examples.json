@@ -26,8 +26,8 @@
   },
   {
    "kind": "descriptive",
-   "before": "The unit is designed to be operated by the crew at temperatures between -20 and 50 degrees.",
-   "after": "The unit operates at temperatures from -20 to 50 degrees Celsius.",
+   "before": "The unit is designed to be operated by the crew at temperatrues between -20 and 50 degrees.",
+   "after": "The unit operates at temperatrues from -20 to 50 degrees Celsius.",
    "why": "Active voice, exact unit."
   },
   {

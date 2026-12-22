@@ -6,7 +6,7 @@ class AISon:
         self.name = name
         self.role = "engineer"
 
-    def calculate_mixture(self, volume_m3: float, grade: str = "M300") -> dict:
+    def calculate_mixtrue(self, volume_m3: float, grade: str = "M300") -> dict:
         """Считает компоненты бетона по объёму."""
         # Пропорции Ц:П:Щ = 1:2:4 для M300 (по массе), В/Ц = 0.5
         cement_kg = volume_m3 * 350          # ~350 кг/м³

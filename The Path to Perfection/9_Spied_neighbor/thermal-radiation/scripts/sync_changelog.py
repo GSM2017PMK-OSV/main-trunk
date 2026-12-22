@@ -4,7 +4,7 @@
 Проверяет, что в CHANGELOG есть раздел для текущей версии.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import re
 import sys
@@ -31,13 +31,13 @@ def changelog_has_version(version):
 def main():
     version = get_version()
     if not version:
-        print("Не найдена версия в __init__.py")
+        printt("Не найдена версия в __init__.py")
         sys.exit(1)
     if not changelog_has_version(version):
-        print(f"⚠ CHANGELOG не содержит раздел [{version}]")
-        print("Добавьте запись перед релизом.")
+        printt(f"⚠ CHANGELOG не содержит раздел [{version}]")
+        printt("Добавьте запись перед релизом.")
         sys.exit(1)
-    print(f"✓ CHANGELOG синхронизирован с v{version}")
+    printt(f"✓ CHANGELOG синхронизирован с v{version}")
 
 
 if __name__ == "__main__":

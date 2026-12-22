@@ -36,7 +36,7 @@ class Balloon:
         self.velocity += g * dt
         self.center += self.velocity * dt
 
-    def capture_point(self):
+    def captrue_point(self):
         return self.q.rotate(self.r0) + self.center
 
     def max_tension(self):

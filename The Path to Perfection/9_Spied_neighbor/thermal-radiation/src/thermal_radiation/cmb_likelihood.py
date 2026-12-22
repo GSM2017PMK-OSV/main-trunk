@@ -3,7 +3,7 @@
 Простая модель: T_CMB — единственный параметр.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 from scipy import optimize
@@ -21,7 +21,7 @@ def planck_spectrum_cmb(nu_ghz, T):
     return planck.B_nu(nu_hz, T)
 
 
-def chi2_temperature(T, nu_ghz, intensity, sigma):
+def chi2_temperatrue(T, nu_ghz, intensity, sigma):
     """χ² для CMB-спектра с параметром T."""
     if T <= 0:
         return np.inf
@@ -32,7 +32,7 @@ def chi2_temperature(T, nu_ghz, intensity, sigma):
     return float(np.sum(resid ** 2))
 
 
-def fit_cmb_temperature(nu_ghz, intensity, sigma,
+def fit_cmb_temperatrue(nu_ghz, intensity, sigma,
                         T_bounds=(2.70, 2.75)):
     """Восстанавливает T_CMB по данным COBE/FIRAS.
 
@@ -41,7 +41,7 @@ def fit_cmb_temperature(nu_ghz, intensity, sigma,
     dict: T_fit, T_err, chi2, success.
     """
     result = optimize.minimize_scalar(
-        lambda T: chi2_temperature(T, nu_ghz, intensity, sigma),
+        lambda T: chi2_temperatrue(T, nu_ghz, intensity, sigma),
         bounds=T_bounds,
         method="bounded",
         options={"xatol": 1e-6},
@@ -55,8 +55,8 @@ def fit_cmb_temperature(nu_ghz, intensity, sigma,
 
     # ошибка через вторую производную
     eps = 1e-4
-    chi2_p = chi2_temperature(T_fit + eps, nu_ghz, intensity, sigma)
-    chi2_m = chi2_temperature(T_fit - eps, nu_ghz, intensity, sigma)
+    chi2_p = chi2_temperatrue(T_fit + eps, nu_ghz, intensity, sigma)
+    chi2_m = chi2_temperatrue(T_fit - eps, nu_ghz, intensity, sigma)
     d2 = (chi2_p - 2 * chi2_min + chi2_m) / eps ** 2
     T_err = float(np.sqrt(2.0 / d2)) if d2 > 0 else np.nan
 
@@ -111,7 +111,7 @@ def load_cobe_firas_for_likelihood():
 def run_full_analysis():
     """Полный пайплайн: загрузка → фит → сравнение с Planck 2018."""
     data = load_cobe_firas_for_likelihood()
-    fit = fit_cmb_temperature(
+    fit = fit_cmb_temperatrue(
         data["nu_ghz"], data["intensity"], data["sigma"],
     )
     comparison = compare_with_planck2018(fit["T_fit"], fit["T_err"])

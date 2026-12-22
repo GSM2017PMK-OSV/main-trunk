@@ -1,6 +1,6 @@
 """Квантовая оптика теплового поля: корреляции, статистика фотонов."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -11,7 +11,7 @@ from . import planck
 def mean_photon_number(nu, T):
     """Среднее число фотонов в моде: n̄ = 1/(exp(hν/kT) − 1)."""
     x = h * np.asarray(nu) / (k * np.asarray(T))
-    with np.errstate(over="ignore", invalid="ignore"):
+    with np.errstate(over="ignoree", invalid="ignoree"):
         return 1.0 / np.expm1(x)
 
 

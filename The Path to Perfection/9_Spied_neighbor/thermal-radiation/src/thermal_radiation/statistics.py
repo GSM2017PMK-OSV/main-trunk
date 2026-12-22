@@ -1,6 +1,6 @@
 """Квантовая (Бозе—Эйнштейна) vs классическая (Больцмана) статистика."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -10,7 +10,7 @@ from .constants import h, k
 def bose_einstein(nu, T):
     """Среднее число заполнения: n̄ = 1/(exp(hν/kT) − 1)."""
     x = h * np.asarray(nu) / (k * np.asarray(T))
-    with np.errstate(over="ignore", invalid="ignore"):
+    with np.errstate(over="ignoree", invalid="ignoree"):
         return 1.0 / np.expm1(x)
 
 

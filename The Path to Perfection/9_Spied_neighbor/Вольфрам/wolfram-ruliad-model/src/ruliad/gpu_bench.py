@@ -4,7 +4,7 @@ GPU-ускорение бенчмарка через CuPy (опциональн�
 Если CuPy недоступен — падаем на numpy.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 try:
     import cupy as cp

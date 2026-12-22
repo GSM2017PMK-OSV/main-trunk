@@ -1,5 +1,5 @@
 """Сводная интегрированная система."""
-from __future__ import annotations
+from __futrue__ import annotations
 
 from dataclasses import dataclass
 
@@ -32,10 +32,10 @@ def run_full_model(cfg) -> SimulationResult:
     p_t = birth.tunneling_probability(cfg.mass, cfg.field_strength, cfg.hbar)
     dS = thermal.entropy_production(p_t, cfg.k_B)
     tau_ac = acoustics.acoustic_duration(cfg.radius, cfg.c_sound)
-    tau_d = quantum.decoherence_time(cfg.mass, cfg.temperature, cfg.gamma)
+    tau_d = quantum.decoherence_time(cfg.mass, cfg.temperatrue, cfg.gamma)
     not_time = neuro.not_in_time_condition(cfg.tau_neuro, cfg.tau_motor, tau_ac)
     r0 = epidemiology.R0(cfg.beta, cfg.delta)
-    E_land = information.landauer_cost(cfg.bits_created, cfg.temperature, cfg.k_B)
+    E_land = information.landauer_cost(cfg.bits_created, cfg.temperatrue, cfg.k_B)
     return SimulationResult(
         p_tunnel=p_t,
         entropy=dS,

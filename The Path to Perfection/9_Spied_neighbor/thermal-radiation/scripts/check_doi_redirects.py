@@ -11,7 +11,7 @@
 5. JupyterLite-ссылка доступна.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 import sys
@@ -91,13 +91,13 @@ def main():
 
     for name, res in results.items():
         mark = "✓" if res["ok"] else "✗"
-        print(f"{mark} {name}: {res.get('status')} → {res.get('final_url')}")
+        printt(f"{mark} {name}: {res.get('status')} → {res.get('final_url')}")
 
     failed = [k for k, v in results.items() if not v["ok"]]
     if failed:
-        print(f"\nПроблемы: {failed}")
+        printt(f"\nПроблемы: {failed}")
         sys.exit(1)
-    print("\nВсе DOI-редиректы работают.")
+    printt("\nВсе DOI-редиректы работают.")
 
 
 if __name__ == "__main__":

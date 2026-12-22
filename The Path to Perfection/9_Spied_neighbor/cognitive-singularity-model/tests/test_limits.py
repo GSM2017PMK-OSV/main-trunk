@@ -12,10 +12,10 @@ def test_first_model_limit():
     assert d[1] == pytest.approx(0.0, abs=1e-9)   # dU/dt=0 при ξ=0
     assert regime(p) == "raw"
 
-def test_mature_regime():
-    """Вторая модель: высокое κ, низкое μ ⇒ Λ>1, режим mature."""
+def test_matrue_regime():
+    """Вторая модель: высокое κ, низкое μ ⇒ Λ>1, режим matrue."""
     p = Params(kappa=1.0, mu=0.01, beta=0.5, C_max=10.0)
-    assert regime(p) == "mature"
+    assert regime(p) == "matrue"
 
 def test_critical_point():
     """Λ=1 достигается подбором κ."""
@@ -29,7 +29,7 @@ def test_eta_nonnegative():
     tr = simulate(p, t_end=50.0, dt=0.1)
     assert np.all(tr.eta >= -1e-6)
 
-def test_structure_bounded():
+def test_structrue_bounded():
     p = Params(kappa=0.5, mu=0.05)
     tr = simulate(p, t_end=200.0, dt=0.1)
     assert np.all(tr.S >= 0.0)

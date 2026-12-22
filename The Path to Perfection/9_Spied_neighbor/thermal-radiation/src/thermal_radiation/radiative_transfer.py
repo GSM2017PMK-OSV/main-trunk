@@ -6,7 +6,7 @@
 - отслеживаются: поглощение, рассеяние, вылет.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 

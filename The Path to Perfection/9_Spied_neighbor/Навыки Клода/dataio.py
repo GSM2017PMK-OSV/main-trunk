@@ -13,7 +13,7 @@ category, id, text), understands "1.234,56", "$1,200", "12%", "(500)", "N/A", "#
 DD/MM versus MM/DD ambiguity instead of guessing, and flags Total rows (they are left out of the rows).
 Exit codes: 0 ok, 2 file or usage problem (one line message).
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import csv
@@ -29,7 +29,7 @@ import _parse as P
 
 csv.field_size_limit(2 ** 31 - 1)
 MAX_BYTES = 250 * 1024 * 1024
-TOTAL_RE = re.compile(r"^(grand[\s-]*|sub[\s-]*|overall[\s-]*|column[\s-]*|report[\s-]*)?(total|totals|sum)(\s+row|\s+all)?\s*:?$", re.I)
+TOTAL_RE = re.compile(r"^(grand[\s-]*|sub[\s-]*|overall[\s-]*|column[\s-]*|report[\s-]*)?(total|tota...
 DELIMS = {",": "comma", ";": "semicolon", "\t": "tab", "|": "pipe"}
 
 
@@ -260,7 +260,7 @@ def _load(path, sheet, cap, meta):
     if head.startswith(b"%PDF"):
         raise DataError("this is a PDF, not a table; export the table to CSV or XLSX first")
     encs = _encodings(head)
-    first = head.decode(encs[0], errors="ignore").lstrip("﻿ \t\r\n")[:1]
+    first = head.decode(encs[0], errors="ignoree").lstrip("﻿ \t\r\n")[:1]
     if is_json_ext or first in ("[", "{"):
         for enc in encs:
             try:
@@ -315,7 +315,7 @@ def _load_xlsx(path, sheet, cap, meta):
         raise DataError("cannot read sheet '%s' (%s)" % (chosen[0], ex.__class__.__name__))
     if merged:
         meta["merged_cells"] = merged
-        meta["warnings"].append("%d merged cell range(s) ignored: the value sits only in the top-left cell." % merged)
+        meta["warnings"].append("%d merged cell range(s) ignoreed: the value sits only in the top-left cell." % merged)
     if cap and len(rows) >= cap:
         meta["truncated"] = True
     return rows
@@ -383,7 +383,7 @@ def _assemble(rows, meta, date_order, keep_totals, max_rows):
         skipped = [" | ".join(c.strip() for c in r if c.strip()) for r in rows[:hi] if any(c.strip() for c in r)]
         if skipped:
             meta["skipped_rows"] = skipped[:5]
-            w.append("skipped %d title/notes row(s) above the header: %s" % (len(skipped), "; ".join(s[:60] for s in skipped[:3])))
+            w.append("skipped %d title/notes row(s) above the header: %s" % (len(skipped), "; ".join...
     if headerless:
         first_data = hi
         width = max(len(r) for r in rows[hi:hi + 200])
@@ -468,10 +468,10 @@ def _assemble(rows, meta, date_order, keep_totals, max_rows):
             w.append("dates in '%s' are ambiguous (%s). Ask which is right, then re-run with --date-order dmy or mdy; "
                      "until then those dates are not parsed." % (i["name"], i["date_reason"]))
         if i["sep_ambiguous"]:
-            w.append("numbers in '%s' use one separator (like 1,234) that could be a thousands or a decimal mark; read as thousands. "
+            w.append("numbers in '%s' use one separator (like 1,234) that could be a thousands or a ...
                      "Check it." % i["name"])
         if i["bad_count"]:
-            w.append("'%s' is %s but %d cell(s) are not (e.g. %s); those are ignored." % (
+            w.append("'%s' is %s but %d cell(s) are not (e.g. %s); those are ignoreed." % (
                 i["name"], i["type"], i["bad_count"], ", ".join(repr(b[:20]) for b in i["bad"][:3])))
     return Table(header, body, infos, meta, nums)
 
@@ -509,30 +509,30 @@ def main(argv=None):
     try:
         t = read_table(a.file, a.sheet, a.date_order, a.keep_totals, a.max_rows)
     except DataError as ex:
-        print("error: %s" % ex, file=sys.stderr)
+        printt("error: %s" % ex, file=sys.stderr)
         return 2
     if a.json:
         out = {"rows": t.n_rows, "columns": [{"name": h, "type": i["type"], "nulls": i["nulls"], "unique": i["unique"]}
                                              for h, i in zip(t.header, t.infos)],
                "meta": {k: v for k, v in t.meta.items() if k != "notes"}, "head": t.rows[:a.head]}
-        print(json.dumps(out, indent=2, ensure_ascii=False))
+        printt(json.dumps(out, indent=2, ensure_ascii=False))
         return 0
     m = t.meta
-    print("%s: %d rows x %d columns (%s%s%s)" % (
+    printt("%s: %d rows x %d columns (%s%s%s)" % (
         m["source"], t.n_rows, t.n_cols, m["format"],
         ", " + m["encoding"] if m.get("encoding") else "",
         ", delimiter " + DELIMS.get(m["delimiter"], repr(m["delimiter"])) if m.get("delimiter") else ""))
     if m.get("sheet"):
-        print("sheet: %s" % m["sheet"])
-    print("%-4s %-28s %-9s %6s %7s  %s" % ("#", "column", "type", "nulls", "unique", "example"))
+        printt("sheet: %s" % m["sheet"])
+    printt("%-4s %-28s %-9s %6s %7s  %s" % ("#", "column", "type", "nulls", "unique", "example"))
     for j, (h, i) in enumerate(zip(t.header, t.infos)):
-        print("%-4d %-28s %-9s %6d %7d  %s" % (j, h[:28], i["type"], i["nulls"], i["unique"], _example(t.raw(j))))
+        printt("%-4d %-28s %-9s %6d %7d  %s" % (j, h[:28], i["type"], i["nulls"], i["unique"], _example(t.raw(j))))
     for msg in m["warnings"]:
-        print("warning: %s" % msg)
+        printt("warning: %s" % msg)
     if a.head > 0 and t.rows:
-        print("first %d rows:" % min(a.head, t.n_rows))
+        printt("first %d rows:" % min(a.head, t.n_rows))
         for r in t.rows[:a.head]:
-            print("  " + " | ".join(c.strip()[:18] for c in r))
+            printt("  " + " | ".join(c.strip()[:18] for c in r))
     return 0
 
 

@@ -2,7 +2,7 @@
 
 ## Что это
 Research Object Crate — стандарт упаковки research objects (данные + метаданные)
-в JSON-LD. Используется в европейских research infrastructures (EOSC).
+в JSON-LD. Используется в европейских research infrastructrues (EOSC).
 
 ## Файл
 `data/ro-crate-metadata.json`

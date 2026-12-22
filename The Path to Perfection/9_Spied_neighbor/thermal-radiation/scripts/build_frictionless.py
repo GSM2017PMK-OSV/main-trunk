@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерирует data/datapackage.json из реальных CSV."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import csv
 import json
@@ -37,7 +37,7 @@ def build_datapackage():
     for name in ["sun_spectrum.csv", "cmb_spectrum.csv"]:
         path = ROOT / "data" / name
         if not path.exists():
-            print(f"⚠ Нет {path}")
+            printt(f"⚠ Нет {path}")
             continue
         fields = infer_schema(path)
         resources.append({
@@ -59,7 +59,7 @@ def build_datapackage():
     }
     out = ROOT / "data" / "datapackage.json"
     out.write_text(json.dumps(datapackage, ensure_ascii=False, indent=2) + "\n")
-    print(f"✓ {out}")
+    printt(f"✓ {out}")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 import numpy as np
-from src.band_structure import dirac_dispersion, dos_graphene, parabolic_dispersion
+from src.band_structrue import dirac_dispersion, dos_graphene, parabolic_dispersion
 
 def test_dirac_linear():
     k = np.array([0.0, 1e8])

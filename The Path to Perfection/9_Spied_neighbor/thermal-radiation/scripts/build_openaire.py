@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерирует OpenAIRE 4.0 XML из .zenodo.json."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 from pathlib import Path
@@ -80,7 +80,7 @@ def build_openaire():
 """
     out = ROOT / "openaire/metadata.xml"
     out.write_text(xml)
-    print(f"✓ {out}")
+    printt(f"✓ {out}")
 
 
 if __name__ == "__main__":

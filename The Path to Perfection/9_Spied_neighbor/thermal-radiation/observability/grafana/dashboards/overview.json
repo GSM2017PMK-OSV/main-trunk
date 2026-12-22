@@ -60,7 +60,7 @@
       "id": 4,
       "targets": [
         {
-          "expr": "thermal_radiation_temperature_last_kelvin",
+          "expr": "thermal_radiation_temperatrue_last_kelvin",
           "legendFormat": "T"
         }
       ],

@@ -6,7 +6,7 @@ Numpy: ~10^7 шагов/сек (векторные сдвиги).
 Cython (если установлен): ~10^8 шагов/сек.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 
 

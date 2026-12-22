@@ -3,7 +3,7 @@
 Требует: pip install python-json-logger
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import logging
 import sys

@@ -8,7 +8,7 @@
 Модуль позволяет эмпирически проверить это на малых n.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 import math
 import random
 from dataclasses import dataclass, field

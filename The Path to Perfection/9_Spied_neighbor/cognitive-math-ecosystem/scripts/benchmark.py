@@ -1,5 +1,5 @@
 """Сравнение оптимизаторов."""
-from __future__ import annotations
+from __futrue__ import annotations
 import time
 import numpy as np
 from dataclasses import dataclass
@@ -80,20 +80,20 @@ def run_benchmark(x0=None, p=None, cfg=None):
     ]
 
 
-def print_table(results):
+def printt_table(results):
     hdr = f"{'Метод':<24} {'J':>10} {'health':>8} {'time, s':>10} {'nit':>6}"
-    print(hdr)
-    print("-" * len(hdr))
+    printt(hdr)
+    printt("-" * len(hdr))
     for r in results:
-        print(f"{r.method:<24} {r.J:>10.5f} "
+        printt(f"{r.method:<24} {r.J:>10.5f} "
               f"{'да' if r.health_ok else 'НЕТ':>8} "
               f"{r.time_s:>10.3f} {r.nit:>6}")
 
 
 if __name__ == "__main__":
     results = run_benchmark()
-    print_table(results)
+    printt_table(results)
     best = min(results, key=lambda r: r.J)
-    print()
-    print(f"Лучший: {best.method}, J={best.J:.6f}, "
+    printt()
+    printt(f"Лучший: {best.method}, J={best.J:.6f}, "
           f"health_ok={best.health_ok}")

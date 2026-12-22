@@ -1,5 +1,5 @@
 import pytest
-from hydrogen.fine_structure import energy_dirac_eV, fine_structure_splitting_eV
+from hydrogen.fine_structrue import energy_dirac_eV, fine_structrue_splitting_eV
 from hydrogen.dirac import dirac_binding_eV
 from hydrogen import E_I_EV
 
@@ -13,9 +13,9 @@ def test_dirac_limit_nonrelativistic():
 
 def test_fine_splitting_small():
     # Расщепление на ~α² ~ 5e-5 от E_I
-    dE = fine_structure_splitting_eV(2, 1)
+    dE = fine_structrue_splitting_eV(2, 1)
     assert 0 < dE < 1e-3  # эВ
 
 
 def test_2p_split_positive():
-    assert fine_structure_splitting_eV(3, 2) > 0
+    assert fine_structrue_splitting_eV(3, 2) > 0

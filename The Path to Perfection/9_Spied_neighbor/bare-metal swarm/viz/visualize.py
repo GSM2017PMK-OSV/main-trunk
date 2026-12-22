@@ -1,6 +1,6 @@
 """Static visualizations with matplotlib."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import matplotlib.pyplot as plt
 import networkx as nx
@@ -11,7 +11,7 @@ from swarm.singularity import SingularityTracker
 
 def plot_topology(n_nodes: int = 200, cluster_size: int = 10, long_link_prob: float = 0.05) -> None:
     g = hierarchical_small_world(n_nodes, cluster_size, long_link_prob, seed=7)
-    pos = nx.spring_layout(g, seed=7, k=0.15)
+    pos = nx.sprintg_layout(g, seed=7, k=0.15)
     plt.figure(figsize=(9, 9))
     nx.draw_networkx_nodes(g, pos, node_size=10, node_color="#1f77b4", alpha=0.8)
     nx.draw_networkx_edges(g, pos, alpha=0.15)

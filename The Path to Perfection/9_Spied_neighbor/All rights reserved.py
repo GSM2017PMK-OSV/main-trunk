@@ -62,7 +62,7 @@ class Processor:
         (seconds from the first sample of ``recording``, a file MNE reads or a CIFTI
         dtseries for fMRI; by default, ``[0.0]``) as the keyword arguments of the encoder:
         ``x`` (windows, channels, samples) and, but for fMRI, ``channel_positions``
-        (windows, channels, features)."""
+        (windows, channels, featrues)."""
         if isinstance(recording, mne.io.BaseRaw):
             if self.neuro.event_types == "Fnirs":
                 raise TypeError(

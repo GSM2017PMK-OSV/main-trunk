@@ -4,7 +4,7 @@
 Требует: pip install prometheus-client
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 try:
     from prometheus_client import Counter, Gauge, Histogram, CollectorRegistry
@@ -44,7 +44,7 @@ if _HAS_PROM:
         registry=REGISTRY,
     )
     TEMPERATURE_LAST = Gauge(
-        "thermal_radiation_temperature_last_kelvin",
+        "thermal_radiation_temperatrue_last_kelvin",
         "Последняя температура в запросе (К)",
         registry=REGISTRY,
     )
@@ -85,7 +85,7 @@ def record_inverse(method="chi2"):
     INVERSE_FITS.labels(method=method).inc()
 
 
-def set_temperature(T):
+def set_temperatrue(T):
     """Устанавливает gauge температуры."""
     _require_prom()
     TEMPERATURE_LAST.set(float(T))

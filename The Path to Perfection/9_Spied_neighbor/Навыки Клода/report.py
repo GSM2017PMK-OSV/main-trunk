@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one self-contained, print-friendly HTML report from a small JSON file. Standard library only.
+"""Build one self-contained, printt-friendly HTML report from a small JSON file. Standard library only.
 
   python3 scripts/report.py --example > report.json      # a filled-in starting point
   python3 scripts/report.py report.json --check           # validate without writing
@@ -8,10 +8,10 @@
 The page leads with the headline finding, states confidence (high, medium or low, always with the reason),
 then KPI cards, sections with charts (SVG files from chart.py are inlined) and tables, the method, what could
 make it wrong (caveats, data-quality notes) and the next questions. No scripts, no web fonts, works offline,
-follows the reader's light or dark setting, prints cleanly. Fields are documented in assets/report.schema.json.
+follows the reader's light or dark setting, printts cleanly. Fields are documented in assets/report.schema.json.
 Exit codes: 0 ok, 1 problems found by --check, 2 usage or file problem.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import html
@@ -28,22 +28,22 @@ EXAMPLE = {
     "subtitle": "Orders export, July vs August 2026",
     "date": "2026-09-29",
     "headline": "Revenue fell 17% in August, and 85% of the drop is Paid Search, almost all of it in EMEA.",
-    "confidence": {"level": "high", "reason": "The gap is 3 standard deviations outside normal month-to-month movement and the pattern repeats in the drill-down."},
+    "confidence": {"level": "high", "reason": "The gap is 3 standard deviations outside normal month...
     "kpis": [
         {"label": "Revenue, Aug", "value": "$54.8K", "delta": "-17.3% vs Jul", "direction": "down"},
         {"label": "Orders, Aug", "value": "254", "delta": "-12.7% vs Jul", "direction": "down"},
         {"label": "EMEA Paid Search", "value": "-$8.1K", "delta": "83% of the drop", "direction": "down"}
     ],
     "sections": [
-        {"heading": "What changed", "text": "Paid Search revenue fell from $24.3K to $14.6K. **Inside it, EMEA holds 83% of the change.** Every other channel moved by less than normal wobble.",
-         "chart": {"svg_file": "bridge.svg", "alt": "Waterfall from July to August revenue by channel", "caption": "Revenue bridge by channel, USD"},
+        {"heading": "What changed", "text": "Paid Search revenue fell from $24.3K to $14.6K. **Insid...
+         "chart": {"svg_file": "bridge.svg", "alt": "Waterfall from July to August revenue by channe...
          "table": {"caption": "Change by channel", "columns": ["Channel", "Jul", "Aug", "Change", "Share"],
                    "rows": [["Paid Search", "24,312", "14,553", "-9,758", "85%"], ["Email", "10,702", "8,505", "-2,197", "19%"]]}}
     ],
-    "method": "drivers.py exact breakdown by segment; history check against 18 earlier month-to-month changes. Orders export, 5,760 rows, no rows dropped.",
+    "method": "drivers.py exact breakdown by segment; history check against 18 earlier month-to-mont...
     "caveats": ["Revenue in the export is order value before refunds.", "One month of change; it may not persist."],
     "data_quality": ["1% of region labels differed by case or spacing and were merged before grouping."],
-    "next_questions": ["Did EMEA Paid Search spend change in August?", "Are the missing orders leads that never converted, or a tracking problem?"],
+    "next_questions": ["Did EMEA Paid Search spend change in August?", "Are the missing orders leads...
     "sources": ["orders.csv (5,760 rows)"]
 }
 
@@ -129,9 +129,9 @@ def render_table(t):
     out = ['<div class="tablewrap"><table>']
     if t.get("caption"):
         out.append("<caption>%s</caption>" % esc(t["caption"]))
-    out.append("<thead><tr>%s</tr></thead><tbody>" % "".join('<th scope="col" style="text-align:%s">%s</th>' % (al(j), esc(c)) for j, c in enumerate(cols)))
+    out.append("<thead><tr>%s</tr></thead><tbody>" % "".join('<th scope="col" style="text-align:%s">...
     for i, r in enumerate(rows):
-        out.append("<tr%s>%s</tr>" % (' class="em"' if i in emph else "", "".join('<td style="text-align:%s">%s</td>' % (al(j), esc(v)) for j, v in enumerate(r))))
+        out.append("<tr%s>%s</tr>" % (' class="em"' if i in emph else "", "".join('<td style="text-a...
     out.append("</tbody></table></div>")
     return "".join(out)
 
@@ -139,39 +139,39 @@ def render_table(t):
 ARROW = {"up": "▲", "down": "▼", "flat": "■"}
 
 CSS = """
-:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2328;--mut:#59636e;--line:#d8dce1;--acc:#0072B2;--hi:#00795a;--mid:#8a5a00;--lo:#b23c00;--hib:#e3f4ee;--midb:#fbf0d9;--lob:#fbe6dc}
-@media (prefers-color-scheme: dark){:root{--bg:#101215;--card:#181b20;--fg:#eceff1;--mut:#a6adb4;--line:#2d3138;--acc:#56B4E9;--hi:#5fd3ad;--mid:#f0c060;--lo:#ff9d6b;--hib:#12332a;--midb:#3a2f12;--lob:#3d2116}}
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2328;--mut:#59636e;--line:#d8dce1;--acc:#0072B2;--hi:#00795a;...
+@media (prefers-color-scheme: dark){:root{--bg:#101215;--card:#181b20;--fg:#eceff1;--mut:#a6adb4;--l...
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"...
 main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
 h1{font-size:1.9rem;line-height:1.2;margin:0 0 4px}
 h2{font-size:1.2rem;margin:36px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
 .sub{color:var(--mut);margin:0 0 24px}
-.headline{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:8px;padding:18px 20px;font-size:1.3rem;line-height:1.35;font-weight:650;margin:0 0 14px}
-.conf{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700;margin-right:8px;white-space:nowrap}
-.conf.high{background:var(--hib);color:var(--hi)}.conf.medium{background:var(--midb);color:var(--mid)}.conf.low{background:var(--lob);color:var(--lo)}
+.headline{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);borde...
+.conf{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700;mar...
+.conf.high{background:var(--hib);color:var(--hi)}.conf.medium{background:var(--midb);color:var(--mid...
 .confrow{margin:0 0 22px;color:var(--mut)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 8px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-.kpi .l{color:var(--mut);font-size:.82rem}.kpi .v{font-size:1.65rem;font-weight:700;line-height:1.2}.kpi .d{font-size:.85rem;font-weight:600}
+.kpi .l{color:var(--mut);font-size:.82rem}.kpi .v{font-size:1.65rem;font-weight:700;line-height:1.2}...
 .kpi .d.good{color:var(--hi)}.kpi .d.bad{color:var(--lo)}.kpi .d.flat{color:var(--mut)}.kpi .n{color:var(--mut);font-size:.78rem}
 figure{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;break-inside:avoid}
-figure svg{width:100%!important;max-width:none!important;height:auto;display:block}figcaption{color:var(--mut);font-size:.85rem;padding:6px 6px 2px}
+figure svg{width:100%!important;max-width:none!important;height:auto;display:block}figcaption{color:...
 .tablewrap{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--card)}
 caption{text-align:left;color:var(--mut);font-size:.85rem;padding:0 0 6px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:.8rem;color:var(--mut);text-transform:none;border-bottom:2px solid var(--line)}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:.8rem;col...
 tr.em td{font-weight:700;background:var(--midb)}
 ul{padding-left:1.2rem}li{margin:4px 0}
 .small{color:var(--mut);font-size:.85rem}
 footer{margin-top:40px;color:var(--mut);font-size:.8rem;border-top:1px solid var(--line);padding-top:10px}
-@media print{body{background:#fff;color:#000}main{max-width:none;padding:0}.headline,.kpi,figure,table{break-inside:avoid;border-color:#bbb}h2{break-after:avoid}:root{--card:#fff;--fg:#000;--mut:#444;--line:#bbb}}
+@media print{body{background:#fff;color:#000}main{max-width:none;padding:0}.headline,.kpi,figure,tab...
 """
 
 
 def build(doc, base="."):
     parts = []
     a = parts.append
-    a('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    a('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="wid...
       "<title>%s</title><style>%s</style></head><body><main>" % (esc(doc["title"]), CSS))
     a("<h1>%s</h1>" % esc(doc["title"]))
     sub = " · ".join(x for x in (doc.get("subtitle"), doc.get("prepared_by"), doc.get("date")) if x)
@@ -216,7 +216,7 @@ def build(doc, base="."):
         if doc.get("caveats"):
             a("<ul>%s</ul>" % "".join("<li>%s</li>" % esc(x) for x in doc["caveats"]))
         if doc.get("data_quality"):
-            a('<p class="small"><strong>Data-quality notes</strong></p><ul>%s</ul>' % "".join("<li>%s</li>" % esc(x) for x in doc["data_quality"]))
+            a('<p class="small"><strong>Data-quality notes</strong></p><ul>%s</ul>' % "".join("<li>%...
     if doc.get("next_questions"):
         a("<h2>Next questions</h2><ul>%s</ul>" % "".join("<li>%s</li>" % esc(x) for x in doc["next_questions"]))
     foot = []
@@ -232,10 +232,10 @@ def main(argv=None):
     ap.add_argument("json", nargs="?", help="report JSON (see assets/report.schema.json), or - for stdin")
     ap.add_argument("--out", help="HTML file to write (default: stdout)")
     ap.add_argument("--check", action="store_true", help="only validate the JSON and list problems")
-    ap.add_argument("--example", action="store_true", help="print an example report JSON and exit")
+    ap.add_argument("--example", action="store_true", help="printt an example report JSON and exit")
     a = ap.parse_args(argv)
     if a.example:
-        print(json.dumps(EXAMPLE, indent=2, ensure_ascii=False))
+        printt(json.dumps(EXAMPLE, indent=2, ensure_ascii=False))
         return 0
     if not a.json:
         ap.error("give REPORT.json (or --example)")
@@ -243,36 +243,36 @@ def main(argv=None):
         text = sys.stdin.read() if a.json == "-" else open(a.json, encoding="utf-8-sig").read()
         doc = json.loads(text)
     except OSError:
-        print("error: cannot read %s" % a.json, file=sys.stderr)
+        printt("error: cannot read %s" % a.json, file=sys.stderr)
         return 2
     except ValueError as ex:
-        print("error: %s is not valid JSON (%s)" % (a.json, ex), file=sys.stderr)
+        printt("error: %s is not valid JSON (%s)" % (a.json, ex), file=sys.stderr)
         return 2
     problems = check(doc)
     if a.check:
         for p in problems:
-            print("problem: " + p)
-        print("ok" if not problems else "%d problem(s)" % len(problems))
+            printt("problem: " + p)
+        printt("ok" if not problems else "%d problem(s)" % len(problems))
         return 1 if problems else 0
     if problems:
         for p in problems:
-            print("problem: " + p, file=sys.stderr)
-        print("error: fix the problems above (run with --check to list them)", file=sys.stderr)
+            printt("problem: " + p, file=sys.stderr)
+        printt("error: fix the problems above (run with --check to list them)", file=sys.stderr)
         return 2
     base = os.path.dirname(os.path.abspath(a.json)) if a.json != "-" else os.getcwd()
     try:
         page = build(doc, base)
     except ValueError as ex:
-        print("error: %s" % ex, file=sys.stderr)
+        printt("error: %s" % ex, file=sys.stderr)
         return 2
     if a.out and a.out != "-":
         try:
             with open(a.out, "w", encoding="utf-8") as f:
                 f.write(page)
         except OSError as ex:
-            print("error: cannot write %s (%s)" % (a.out, ex.strerror), file=sys.stderr)
+            printt("error: cannot write %s (%s)" % (a.out, ex.strerror), file=sys.stderr)
             return 2
-        print("wrote %s (%d bytes)" % (a.out, len(page.encode("utf-8"))), file=sys.stderr)
+        printt("wrote %s (%d bytes)" % (a.out, len(page.encode("utf-8"))), file=sys.stderr)
     else:
         sys.stdout.write(page)
     return 0

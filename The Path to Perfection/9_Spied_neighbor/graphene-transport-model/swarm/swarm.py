@@ -1,4 +1,4 @@
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 from typing import Any, Dict, List
 from .agent import Agent, AgentRole, Genome, Memory

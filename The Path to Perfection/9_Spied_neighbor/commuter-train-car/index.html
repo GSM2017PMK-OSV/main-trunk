@@ -83,7 +83,7 @@ const params = {
     default: 'sobu-yellow',
     options: ['sobu-yellow', 'yamanote-green', 'chuo-orange', 'keihin-sky-blue', 'keiyo-magenta'],
     label: 'Line colorway',
-    describe: 'Curated Tokyo commuter railway line livery: sobu-yellow (classic yellow band), yamanote-green (olive-green band), chuo-orange (terracotta-orange band), keihin-sky-blue (sky-blue band), or keiyo-magenta (rose-magenta band).',
+    describe: 'Curated Tokyo commuter railway line livery: sobu-yellow (classic yellow band), yamano...
   },
   car: {
     type: 'choice',
@@ -91,7 +91,7 @@ const params = {
     options: ['cab', 'middle'],
     label: 'Car type',
     affects: 'geometry',
-    describe: 'Sets the car configuration: cab builds a lead driving car with a slanted black-glass cab nose, recessed headlights, cab crew doors, and front cowcatcher skirt at +Z; middle builds a symmetrical intermediate car with flat couplable gangway ends on both +Z and -Z so cars chain cleanly at 20 m pitch.',
+    describe: 'Sets the car configuration: cab builds a lead driving car with a slanted black-glass ...
   },
   doors: {
     type: 'choice',
@@ -99,7 +99,7 @@ const params = {
     options: ['closed', 'right', 'left', 'both'],
     label: 'Passenger doors',
     affects: 'geometry',
-    describe: 'Sets the resting position of the four double pocket sliding passenger doors per side: closed shuts all doors flush with their center rubber seams; right or left slides all four double doors on that platform side 0.56 m into their wall pockets; both opens all eight double doorways revealing the walk-through cabin interior.',
+    describe: 'Sets the resting position of the four double pocket sliding passenger doors per side:...
   },
   pantograph: {
     type: 'choice',
@@ -107,7 +107,7 @@ const params = {
     options: ['raised', 'lowered', 'none'],
     label: 'Pantograph',
     affects: 'geometry',
-    describe: 'Controls the rear single-arm rooftop pantograph: raised deploys the articulated arms and collector pan to catenary height (~4.82 m), lowered folds the arms compactly flat onto the ceramic insulators (~4.02 m), and none omits the pantograph and fuse box for a clean trailer car roof.',
+    describe: 'Controls the rear single-arm rooftop pantograph: raised deploys the articulated arms ...
   },
   acUnits: {
     type: 'choice',
@@ -115,43 +115,43 @@ const params = {
     options: ['central', 'twin'],
     label: 'Roof air-con',
     affects: 'geometry',
-    describe: 'Selects the rooftop HVAC arrangement: central mounts one large chamfered AU726-style central air-con pod flanked by two small low-profile ventilator pods; twin replaces it with two distributed mid-sized air-con housings spaced symmetrically along the roof.',
+    describe: 'Selects the rooftop HVAC arrangement: central mounts one large chamfered AU726-style ...
   },
   body: {
     type: 'color',
     default: '#ece9e4',
     label: 'Stainless body',
-    describe: 'Main ribbed stainless-steel car body, sliding passenger doors, cab brow surround, interior cabin lining, and ceramic pantograph insulators.',
+    describe: 'Main ribbed stainless-steel car body, sliding passenger doors, cab brow surround, int...
   },
   band: {
     type: 'color',
     default: '#e7c24c',
     label: 'Line band',
-    describe: 'Flush commuter railway line colour band below the side windows, across the cab nose, along the upper roof cantrail, and on the interior bench seat cushions.',
+    describe: 'Flush commuter railway line colour band below the side windows, across the cab nose, ...
   },
   roof: {
     type: 'color',
     default: '#859497',
     label: 'Roof & skirt',
-    describe: 'Anti-slip coated roof crown, air-conditioning pods, ventilator housings, front cowcatcher skirt, interior cabin floor, and pantograph collector pan.',
+    describe: 'Anti-slip coated roof crown, air-conditioning pods, ventilator housings, front cowcat...
   },
   underbody: {
     type: 'color',
     default: '#7a7069',
     label: 'Bogies & underbody',
-    describe: 'Bolsterless bogie side frames, 1067 mm flanged steel wheels, axles, and hanging underfloor electrical equipment cabinets.',
+    describe: 'Bolsterless bogie side frames, 1067 mm flanged steel wheels, axles, and hanging under...
   },
   trim: {
     type: 'color',
     default: '#3d3a35',
     label: 'Dark trim',
-    describe: 'Black-glass cab surround, window rubber gaskets and mullions, door pocket trim and leading rubber edges, tightlock couplers, wipers, and gangway bellows.',
+    describe: 'Black-glass cab surround, window rubber gaskets and mullions, door pocket trim and le...
   },
   glass: {
     type: 'color',
     default: '#555f64',
     label: 'Window glass',
-    describe: 'Transparent slate-blue tinted cab windshield, passenger side windows, sliding door panes, and gangway end windows; glows warm interior light at night.',
+    describe: 'Transparent slate-blue tinted cab windshield, passenger side windows, sliding door pa...
   },
   headlight: {
     type: 'color',
@@ -163,7 +163,7 @@ const params = {
     type: 'color',
     default: '#9c4842',
     label: 'Tail lights',
-    describe: 'Dark crimson cab tail-light lenses paired beside the front headlights; glows red when operating as the rear car at night.',
+    describe: 'Dark crimson cab tail-light lenses paired beside the front headlights; glows red when...
   },
 };
 
@@ -542,11 +542,11 @@ function createAsset(input = {}) {
     if (isRearLeaf) {
 
       dRaw.quad(C.body, [xo, y1, z0], [xi, y1, z0], [xi, y0, z0], [xo, y0, z0], 0, 0, -1);
-      dRaw.addBox(C.trim, X_DOOR_OUT - X_DOOR_IN + 0.004, y1 - y0, leadW, side * ((X_DOOR_OUT + X_DOOR_IN) * 0.5), (y0 + y1) * 0.5, z1 + leadW * 0.5, 'K');
+      dRaw.addBox(C.trim, X_DOOR_OUT - X_DOOR_IN + 0.004, y1 - y0, leadW, side * ((X_DOOR_OUT + X_DO...
     } else {
 
       dRaw.quad(C.body, [xo, y0, z1], [xi, y0, z1], [xi, y1, z1], [xo, y1, z1], 0, 0, 1);
-      dRaw.addBox(C.trim, X_DOOR_OUT - X_DOOR_IN + 0.004, y1 - y0, leadW, side * ((X_DOOR_OUT + X_DOOR_IN) * 0.5), (y0 + y1) * 0.5, z0 - leadW * 0.5, 'F');
+      dRaw.addBox(C.trim, X_DOOR_OUT - X_DOOR_IN + 0.004, y1 - y0, leadW, side * ((X_DOOR_OUT + X_DO...
     }
 
     addThroughReveal(dRaw, side, wz0, wz1, yW0, yW1, X_DOOR_OUT, X_DOOR_IN, C.trim);
@@ -772,9 +772,9 @@ function createAsset(input = {}) {
     }
   }
 
-  raw.quad(C.roof, [-W_INNER, Y_SILL, Z_FRONT_IN], [W_INNER, Y_SILL, Z_FRONT_IN], [W_INNER, Y_SILL, Z_REAR_IN], [-W_INNER, Y_SILL, Z_REAR_IN], 0, 1, 0);
+  raw.quad(C.roof, [-W_INNER, Y_SILL, Z_FRONT_IN], [W_INNER, Y_SILL, Z_FRONT_IN], [W_INNER, Y_SILL, ...
 
-  raw.quad(C.body, [-W_INNER, Y_CEIL, Z_REAR_IN], [W_INNER, Y_CEIL, Z_REAR_IN], [W_INNER, Y_CEIL, Z_FRONT_IN], [-W_INNER, Y_CEIL, Z_FRONT_IN], 0, -1, 0);
+  raw.quad(C.body, [-W_INNER, Y_CEIL, Z_REAR_IN], [W_INNER, Y_CEIL, Z_REAR_IN], [W_INNER, Y_CEIL, Z_...
 
   if (isCab) {
 
@@ -786,7 +786,7 @@ function createAsset(input = {}) {
     raw.addBox(C.body, W_INNER * 2, Y_CEIL - pWinY1, 0.08, 0, (pWinY1 + Y_CEIL) * 0.5, zPart, 'LRT');
 
     for (const side of [1, -1]) {
-      raw.addBox(C.body, 0.34, pWinY1 - pWinY0, 0.08, side * (W_INNER - 0.17), (pWinY0 + pWinY1) * 0.5, zPart, 'TB' + (side > 0 ? 'R' : 'L'));
+      raw.addBox(C.body, 0.34, pWinY1 - pWinY0, 0.08, side * (W_INNER - 0.17), (pWinY0 + pWinY1) * 0...
     }
 
     raw.addBox(C.trim, 2.20, 0.72, 0.52, 0, Y_SILL + 0.36, 9.06, 'B');
@@ -837,7 +837,7 @@ function createAsset(input = {}) {
     const wxIn = 0.72, wxOut = 1.24;
     const wy0 = 2.02, wy1 = 2.86;
 
-    raw.quad(C.body, [-SILL_X, Y_FLOOR, zEnd], [SILL_X, Y_FLOOR, zEnd], [W_HALF, Y_SILL, zEnd], [-W_HALF, Y_SILL, zEnd], 0, 0, nz);
+    raw.quad(C.body, [-SILL_X, Y_FLOOR, zEnd], [SILL_X, Y_FLOOR, zEnd], [W_HALF, Y_SILL, zEnd], [-W_...
 
     for (const side of [1, -1]) {
       const a = Math.min(side * gx, side * wxIn), b = Math.max(side * gx, side * wxIn);
@@ -860,9 +860,9 @@ function createAsset(input = {}) {
     endQuad(raw, -W_HALF, W_HALF, gyTop, Y_WALL_TOP, zEnd, C.body);
     endQuad(raw, -W_INNER, W_INNER, gyTop, Y_CEIL, zIn, C.body, true);
 
-    raw.quad(C.body, [-W_HALF, Y_WALL_TOP, zEnd], [W_HALF, Y_WALL_TOP, zEnd], [1.405, Y_CANT, zEnd], [-1.405, Y_CANT, zEnd], 0, 0, nz);
+    raw.quad(C.body, [-W_HALF, Y_WALL_TOP, zEnd], [W_HALF, Y_WALL_TOP, zEnd], [1.405, Y_CANT, zEnd],...
     raw.quad(C.roof, [-1.405, Y_CANT, zEnd], [1.405, Y_CANT, zEnd], [1.12, Y_ROOF_SH, zEnd], [-1.12, Y_ROOF_SH, zEnd], 0, 0, nz);
-    raw.quad(C.roof, [-1.12, Y_ROOF_SH, zEnd], [1.12, Y_ROOF_SH, zEnd], [0.55, Y_ROOF_CR, zEnd], [-0.55, Y_ROOF_CR, zEnd], 0, 0, nz);
+    raw.quad(C.roof, [-1.12, Y_ROOF_SH, zEnd], [1.12, Y_ROOF_SH, zEnd], [0.55, Y_ROOF_CR, zEnd], [-0...
     raw.tri(C.roof, [-0.55, Y_ROOF_CR, zEnd], [0.55, Y_ROOF_CR, zEnd], [0, Y_ROOF_PK, zEnd], 0, 0, nz);
 
     const zBellows = zEnd + zSign * 0.20;
@@ -959,12 +959,12 @@ function createAsset(input = {}) {
       );
     }
 
-    raw.quad(C.body, [-X_NOSE, Y_WALL_TOP, zNose(Y_WALL_TOP)], [X_NOSE, Y_WALL_TOP, zNose(Y_WALL_TOP)], [1.24, Y_CANT, 9.45], [-1.24, Y_CANT, 9.45], 0, 0.55, 0.84);
-    raw.quad(C.roof, [-1.24, Y_CANT, 9.45], [1.24, Y_CANT, 9.45], [1.02, Y_ROOF_SH, 9.36], [-1.02, Y_ROOF_SH, 9.36], 0, 0.45, 0.89);
-    raw.quad(C.roof, [-1.02, Y_ROOF_SH, 9.36], [1.02, Y_ROOF_SH, 9.36], [0.55, Y_ROOF_CR, Z_ROOF_FRONT], [-0.55, Y_ROOF_CR, Z_ROOF_FRONT], 0, 0.65, 0.76);
-    raw.tri(C.roof, [-0.55, Y_ROOF_CR, Z_ROOF_FRONT], [0.55, Y_ROOF_CR, Z_ROOF_FRONT], [0, Y_ROOF_PK, Z_ROOF_FRONT], 0, 0.80, 0.60);
+    raw.quad(C.body, [-X_NOSE, Y_WALL_TOP, zNose(Y_WALL_TOP)], [X_NOSE, Y_WALL_TOP, zNose(Y_WALL_TOP...
+    raw.quad(C.roof, [-1.24, Y_CANT, 9.45], [1.24, Y_CANT, 9.45], [1.02, Y_ROOF_SH, 9.36], [-1.02, Y...
+    raw.quad(C.roof, [-1.02, Y_ROOF_SH, 9.36], [1.02, Y_ROOF_SH, 9.36], [0.55, Y_ROOF_CR, Z_ROOF_FRO...
+    raw.tri(C.roof, [-0.55, Y_ROOF_CR, Z_ROOF_FRONT], [0.55, Y_ROOF_CR, Z_ROOF_FRONT], [0, Y_ROOF_PK...
 
-    raw.quad(C.underbody, [-SILL_X, Y_FLOOR, Z_FRONT_SIDE], [SILL_X, Y_FLOOR, Z_FRONT_SIDE], [1.24, Y_FLOOR, zNose(Y_FLOOR)], [-1.24, Y_FLOOR, zNose(Y_FLOOR)], 0, -1, 0);
+    raw.quad(C.underbody, [-SILL_X, Y_FLOOR, Z_FRONT_SIDE], [SILL_X, Y_FLOOR, Z_FRONT_SIDE], [1.24, ...
 
     function cabQuad(targetRaw, x0, x1, y0, y1, dZ, col, inward = false) {
       targetRaw.quad(
@@ -986,7 +986,7 @@ function createAsset(input = {}) {
       raw.quad(col, [x1, y1, z10], [x1, y0, z00], [x1, y0, z01], [x1, y1, z11], -1, 0, 0);
     }
 
-    raw.quad(C.body, [-1.24, Y_FLOOR, zNose(Y_FLOOR)], [1.24, Y_FLOOR, zNose(Y_FLOOR)], [X_NOSE, Y_SILL, zNose(Y_SILL)], [-X_NOSE, Y_SILL, zNose(Y_SILL)], 0, -0.35, 0.94);
+    raw.quad(C.body, [-1.24, Y_FLOOR, zNose(Y_FLOOR)], [1.24, Y_FLOOR, zNose(Y_FLOOR)], [X_NOSE, Y_S...
 
     const lxIn = 0.62, lxOut = 1.14;
     const ly0 = 1.27, ly1 = 1.46;
@@ -1046,10 +1046,10 @@ function createAsset(input = {}) {
     cabQuad(gRaw, -gx, gx, gy0, gy1, dGlassOut, C.glass, false);
     cabQuad(gRaw, -gx, gx, gy0, gy1, dGlassIn, C.glass, true);
 
-    raw.quad(C.trim, [-W_INNER, Y_SILL, Z_FRONT_IN], [W_INNER, Y_SILL, Z_FRONT_IN], [W_INNER, gy0, Z_FRONT_IN], [-W_INNER, gy0, Z_FRONT_IN], 0, 0, -1);
-    raw.quad(C.trim, [-W_INNER, gy1, Z_FRONT_IN], [W_INNER, gy1, Z_FRONT_IN], [W_INNER, Y_CEIL, Z_FRONT_IN], [-W_INNER, Y_CEIL, Z_FRONT_IN], 0, 0, -1);
-    raw.quad(C.trim, [-W_INNER, gy0, Z_FRONT_IN], [-gx, gy0, Z_FRONT_IN], [-gx, gy1, Z_FRONT_IN], [-W_INNER, gy1, Z_FRONT_IN], 0, 0, -1);
-    raw.quad(C.trim, [gx, gy0, Z_FRONT_IN], [W_INNER, gy0, Z_FRONT_IN], [W_INNER, gy1, Z_FRONT_IN], [gx, gy1, Z_FRONT_IN], 0, 0, -1);
+    raw.quad(C.trim, [-W_INNER, Y_SILL, Z_FRONT_IN], [W_INNER, Y_SILL, Z_FRONT_IN], [W_INNER, gy0, Z...
+    raw.quad(C.trim, [-W_INNER, gy1, Z_FRONT_IN], [W_INNER, gy1, Z_FRONT_IN], [W_INNER, Y_CEIL, Z_FR...
+    raw.quad(C.trim, [-W_INNER, gy0, Z_FRONT_IN], [-gx, gy0, Z_FRONT_IN], [-gx, gy1, Z_FRONT_IN], [-...
+    raw.quad(C.trim, [gx, gy0, Z_FRONT_IN], [W_INNER, gy0, Z_FRONT_IN], [W_INNER, gy1, Z_FRONT_IN], ...
 
     for (const side of [1, -1]) {
       const zBase = zNose(2.04) - dMask + 0.015;
@@ -1141,7 +1141,7 @@ function createAsset(input = {}) {
     const yBase = 3.60;
     addBeveledPod(raw, width * 0.5, yBase, height, zCenter - length * 0.5, zCenter + length * 0.5, 0.06, 0.10, C.roof, C.roof);
     for (const side of [1, -1]) {
-      raw.addBox(C.trim, 0.028, 0.055, length * 0.60, side * (width * 0.5 - 0.02), yBase + height * 0.48, zCenter, side > 0 ? 'L' : 'R');
+      raw.addBox(C.trim, 0.028, 0.055, length * 0.60, side * (width * 0.5 - 0.02), yBase + height * ...
     }
   }
 

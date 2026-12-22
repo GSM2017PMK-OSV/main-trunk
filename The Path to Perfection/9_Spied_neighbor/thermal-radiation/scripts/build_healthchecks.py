@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерирует конфигурацию Healthchecks.io (cron-мониторинг)."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 from pathlib import Path
@@ -69,7 +69,7 @@ def write_config():
     out.write_text(
         json.dumps({"checks": checks}, ensure_ascii=False, indent=2) + "\n"
     )
-    print(f"✓ {out} ({len(checks)} проверок)")
+    printt(f"✓ {out} ({len(checks)} проверок)")
 
 
 if __name__ == "__main__":

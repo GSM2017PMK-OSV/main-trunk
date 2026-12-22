@@ -4,14 +4,14 @@
 Subcommands
   scan FILE|-                         accent score 0-100, hit list with fix hints, rhythm stats
   compare BEFORE AFTER                score change plus FACT GUARD (numbers, names, links kept? anything invented?)
-  fingerprint SAMPLES... [--out F]    measure how a person writes (measurements only, no sentences stored)
+  fingerprintt SAMPLES... [--out F]    measure how a person writes (measurements only, no sentences stored)
   match DRAFT --voice voice.json      concrete deltas between a draft and that voice
   example [--register R]              verified before/after pairs for a register
 
 Examples
   python3 scripts/tells.py scan draft.txt
   python3 scripts/tells.py compare before.txt after.txt
-  python3 scripts/tells.py fingerprint mail1.txt mail2.txt --out voice.json
+  python3 scripts/tells.py fingerprintt mail1.txt mail2.txt --out voice.json
   python3 scripts/tells.py match after.txt --voice voice.json
   python3 scripts/tells.py example --register email
 
@@ -19,7 +19,7 @@ The score counts style tells. It is NOT an AI detector: it says nothing about ho
 Exit codes: 0 ok, 1 findings (fact errors in compare, --fail-above in scan, --strict in match), 2 usage error.
 Use `-` as a file name to read stdin. Standard library only; no network.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import bisect
@@ -38,7 +38,7 @@ ASSETS = SKILL_DIR / "assets"
 
 
 class UserError(Exception):
-    """A mistake by the user: print one line, exit 2."""
+    """A mistake by the user: printt one line, exit 2."""
 
 
 # --------------------------------------------------------------------------- text plumbing
@@ -59,7 +59,7 @@ _BULLET_RE = re.compile(r"^\s*(?:[-*+\u2022\u25cf\u25aa\u2013]|\d{1,3}[.)])\s+\S
 _QUOTE_LINE_RE = re.compile(r"^\s*>")
 _TERM_RE = re.compile(r"[.!?\u2026]+[\"')\]]*(?=\s|$)")
 _PARA_RE = re.compile(r"\n[ \t]*\n\s*")
-_ABBR = {"mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "inc", "ltd", "approx", "dept", "cf", "al", "e.g", "i.e", "u.s", "u.k"}
+_ABBR = {"mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "inc", "ltd", "approx", "dept", "c...
 _SENT_OPEN = set(" \t\"'([*_#>-\u2022")
 _CONTRACTED_RE = re.compile(r"\b\w+n't\b|\b(?:i|you|we|they|he|she|it|that|there|what|who|let|here)'(?:m|re|ve|ll|d|s)\b")
 _EXPANDED_RE = re.compile(
@@ -317,7 +317,7 @@ class Lexicon:
                         self.anchors.setdefault(first, []).append((e, cat, re.compile(pat)))
                 else:
                     self.free_res.append((e, cat, re.compile(e["re"])))
-        self.structs = [(e, re.compile(e["re"], re.M)) for e in data["structures"]]
+        self.structs = [(e, re.compile(e["re"], re.M)) for e in data["structrues"]]
         self.punct = [(e, re.compile(e["re"])) for e in data["punctuation"]]
 
     def band(self, score):
@@ -342,7 +342,7 @@ def load_lexicon():
     return _LEX
 
 
-_PRI = {"openers_closers": 3, "phrases": 2, "words": 1, "structures": 1}
+_PRI = {"openers_closers": 3, "phrases": 2, "words": 1, "structrues": 1}
 
 
 def _resolve(hits):
@@ -413,7 +413,7 @@ def find_hits(doc, lex):
         if len(found) < ent.get("min", 1):
             continue
         for s, e in found[ent.get("free", 0):]:
-            st.append(Hit("structures", ent.get("label") or ent["id"].replace("_", " "), s, e, ent["sev"], ent))
+            st.append(Hit("structrues", ent.get("label") or ent["id"].replace("_", " "), s, e, ent["sev"], ent))
     hits += _resolve(st)
     return hits
 
@@ -422,7 +422,7 @@ def find_hits(doc, lex):
 
 CONTRIB_LABELS = {
     "words": "stock words", "phrases": "stock phrases", "openers_closers": "canned openers and closers",
-    "structures": "formulaic structures", "em_dash": "em dashes", "punctuation": "other punctuation habits",
+    "structrues": "formulaic structrues", "em_dash": "em dashes", "punctuation": "other punctuation habits",
     "rhythm": "rhythm and register",
 }
 
@@ -486,13 +486,13 @@ def analyze(text, formal=False):
     doc = Doc(text)
     n = doc.n_words
     if n == 0:
-        zero = {"hits_per100": 0.0, "em_dash_per100": 0.0, "semicolon_per100": 0.0, "ellipsis_per100": 0.0, "exclamation_per100": 0.0}
+        zero = {"hits_per100": 0.0, "em_dash_per100": 0.0, "semicolon_per100": 0.0, "ellipsis_per100...
         return {"doc": doc, "hits": [], "words": 0, "score": 0, "band": lex.band(0), "contributors": [], "densities": zero,
                 "rhythm": rhythm_measures(doc), "formal": bool(formal)}
     hits = find_hits(doc, lex)
     denom = float(max(n, lex.floor_words))
     per = 100.0 / denom
-    raw = {"words": 0.0, "phrases": 0.0, "openers_closers": 0.0, "structures": 0.0}
+    raw = {"words": 0.0, "phrases": 0.0, "openers_closers": 0.0, "structrues": 0.0}
     counters = {k: Counter() for k in raw}
     for h in hits:
         raw[h.cat] += lex.sev_points[h.sev] * lex.mult[h.cat] * per
@@ -598,13 +598,13 @@ def hit_dict(doc, h, with_why=True):
     a, b = max(0, h.start - 34), min(len(doc.raw), h.end + 34)
     snip = " ".join(doc.raw[a:b].split())
     d = {"line": doc.line_of(h.start), "col": doc.col_of(h.start), "category": h.cat, "label": h.label, "text": text,
-         "sev": h.sev, "fix": h.ent.get("fix", ""), "snippet": ("..." if a > 0 else "") + snip + ("..." if b < len(doc.raw) else "")}
+         "sev": h.sev, "fix": h.ent.get("fix", ""), "snippet": ("..." if a > 0 else "") + snip + ("....
     if with_why:
         d["why"] = h.ent.get("why", "")
     return d
 
 
-CAT_NAMES = {"words": "word", "phrases": "phrase", "openers_closers": "opener/closer", "structures": "structure", "punctuation": "punct"}
+CAT_NAMES = {"words": "word", "phrases": "phrase", "openers_closers": "opener/closer", "structures":...
 
 
 def scan_result(text, formal=False, limit=None):
@@ -619,11 +619,11 @@ def scan_result(text, formal=False, limit=None):
     out = {
         "words": r["words"], "sentences": len(sents), "paragraphs": len(paras),
         "score": r["score"], "band": r["band"], "formal_mode": r["formal"],
-        "contributors": [{"id": c["id"], "label": c["label"], "points": c["points"], "detail": c["detail"]} for c in r["contributors"]],
+        "contributors": [{"id": c["id"], "label": c["label"], "points": c["points"], "detail": c["de...
         "densities": r["densities"],
         "rhythm": {
-            "sentence_mean": _r2(rm["sentence_mean"]), "sentence_stdev": _r2(rm["sentence_stdev"]), "sentence_cv": _r2(rm["sentence_cv"]),
-            "sentence_cv_ok": load_lexicon().rhythm["sentence_cv"]["ok"], "paragraph_mean": _r2(rm["paragraph_mean"]), "paragraph_cv": _r2(rm["paragraph_cv"]),
+            "sentence_mean": _r2(rm["sentence_mean"]), "sentence_stdev": _r2(rm["sentence_stdev"]), ...
+            "sentence_cv_ok": load_lexicon().rhythm["sentence_cv"]["ok"], "paragraph_mean": _r2(rm["...
             "top_opener": rm["top_opener"][0], "top_opener_count": rm["top_opener"][1], "opener_run": rm["opener_run"],
             "contractions": rm["contractions"], "contraction_chances": rm["contraction_chances"],
             "contraction_rate": None if rm["contraction_rate"] is None else _r2(rm["contraction_rate"]),
@@ -637,7 +637,7 @@ def scan_result(text, formal=False, limit=None):
 def render_scan(res, name):
     L = ["humanizer scan: %s" % name,
          "Words %d  Sentences %d  Paragraphs %d" % (res["words"], res["sentences"], res["paragraphs"]),
-         "Accent score %d/100 (%s)%s" % (res["score"], res["band"], "  [formal mode: contractions and long sentences ignored]" if res["formal_mode"] else "")]
+         "Accent score %d/100 (%s)%s" % (res["score"], res["band"], "  [formal mode: contractions an...
     if res["words"] == 0:
         L.append("No text to scan.")
         return "\n".join(L)
@@ -650,7 +650,7 @@ def render_scan(res, name):
              % (d["hits_per100"], d["em_dash_per100"], d["semicolon_per100"], d["ellipsis_per100"], d["exclamation_per100"]))
     rm = res["rhythm"]
     if res["sentences"] >= 3:
-        cr = "n/a" if rm["contraction_rate"] is None else "%d of %d chances (%d%%)" % (rm["contractions"], rm["contraction_chances"], round(rm["contraction_rate"] * 100))
+        cr = "n/a" if rm["contraction_rate"] is None else "%d of %d chances (%d%%)" % (rm["contracti...
         L.append("Rhythm: sentences average %.1f words (stdev %.1f, CV %.2f; people are usually above %.2f); paragraph CV %.2f"
                  % (rm["sentence_mean"], rm["sentence_stdev"], rm["sentence_cv"], rm["sentence_cv_ok"], rm["paragraph_cv"]))
         L.append("        top opener '%s' x%d, longest same-opener run %d, contractions %s"
@@ -660,9 +660,9 @@ def render_scan(res, name):
     hits = res["hits"]
     if hits:
         more = res["hit_count"] - len(hits)
-        L.append("Hits (%d%s):" % (res["hit_count"], ", showing %d, worst first; --limit 0 for all" % len(hits) if more > 0 else ""))
+        L.append("Hits (%d%s):" % (res["hit_count"], ", showing %d, worst first; --limit 0 for all" ...
         for h in hits:
-            L.append("  %-8s %-13s \"%s\" (sev %d) -> %s" % ("L%d:%d" % (h["line"], h["col"]), CAT_NAMES.get(h["category"], h["category"]), h["text"], h["sev"], h["fix"]))
+            L.append("  %-8s %-13s \"%s\" (sev %d) -> %s" % ("L%d:%d" % (h["line"], h["col"]), CAT_N...
             L.append("         %s" % h["snippet"])
     else:
         L.append("No tells found.")
@@ -687,14 +687,14 @@ _UNITS = {
     "liter": "l", "liters": "l", "litre": "l", "litres": "l", "gb": "gb", "mb": "mb", "tb": "tb", "kb": "kb", "mph": "mph",
     "kph": "kph", "px": "px", "fps": "fps", "hz": "hz", "khz": "khz", "mhz": "mhz", "ghz": "ghz",
 }
-_CUR_SYM = {"$": "USD", "\u20ac": "EUR", "\u00a3": "GBP", "\u00a5": "JPY", "\u20b9": "INR", "US$": "USD", "C$": "CAD", "A$": "AUD"}
+_CUR_SYM = {"$": "USD", "\u20ac": "EUR", "\u00a3": "GBP", "\u00a5": "JPY", "\u20b9": "INR", "US$": "...
 _CUR_WORD = {"dollar": "USD", "dollars": "USD", "buck": "USD", "bucks": "USD", "euro": "EUR", "euros": "EUR"}
 _NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
-_MON = r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+_MON = r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:embe...
 _MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 _MAGP = r"(?:k|K|m|M|mm|b|B|bn|thousand|million|billion|trillion)"
 
-_R_URL = re.compile(r"\b(?:https?://|www\.)[^\s<>\"']+|\b(?:[a-z0-9-]{1,63}\.){1,5}(?:com|org|net|io|ai|dev|app|edu|gov|info|biz|xyz|ly|tv|sh|co|uk|eu|de|fr|nl|be|ca|au)\b(?:/[^\s<>\"']*)?", re.I)
+_R_URL = re.compile(r"\b(?:https?://|www\.)[^\s<>\"']+|\b(?:[a-z0-9-]{1,63}\.){1,5}(?:com|org|net|io...
 _R_HANDLE = re.compile(r"(?<![\w@.])@[A-Za-z0-9_]{2,30}(?![\w@])")
 _R_HASH = re.compile(r"(?<![\w#&])#[A-Za-z][A-Za-z0-9_]*")
 _R_QUOTE = re.compile(r'"([^"\n]{2,240}?)"')
@@ -707,7 +707,7 @@ _R_DMY = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(" + _MON + r")\.?
 _R_MY = re.compile(r"\b(" + _MON + r")\.?,?\s+(\d{4})\b", re.I)
 _R_MONEY_SYM = re.compile(r"(?<![\w$])(US\$|C\$|A\$|[$\u20ac\u00a3\u00a5\u20b9])\s?(" + _NUM + r")(?:\s?(" + _MAGP + r")\b)?")
 _R_MONEY_CODE = re.compile(r"\b(USD|EUR|GBP|CAD|AUD|CHF|JPY|INR)\s?(" + _NUM + r")(?:\s?(" + _MAGP + r")\b)?")
-_R_MONEY_WORD = re.compile(r"(?<![\w$.,])(" + _NUM + r")(?:\s?(" + _MAGP + r")\b)?\s?(dollars?|euros?|bucks?|USD|EUR|GBP|CAD|AUD|CHF|JPY|INR)\b", re.I)
+_R_MONEY_WORD = re.compile(r"(?<![\w$.,])(" + _NUM + r")(?:\s?(" + _MAGP + r")\b)?\s?(dollars?|euros...
 _R_PCT = re.compile(r"(?<![\w.,])(" + _NUM + r")\s?(?:%|percent\b|per\s?cent\b|pct\b)", re.I)
 _R_NUMTOK = re.compile(r"(?<![\w.,])(" + _NUM + r")(?!\d)")
 _R_ORD = re.compile(r"(?:st|nd|rd|th)(?![A-Za-z0-9])")
@@ -716,8 +716,8 @@ _R_MAG_SP = re.compile(r"\s(thousand|million|billion|trillion)(?![A-Za-z0-9])", 
 _R_TIMES = re.compile(r"x(?![A-Za-z0-9])")
 _R_UNIT = re.compile(r"[-\s]?(" + "|".join(sorted(_UNITS, key=len, reverse=True)) + r")(?![A-Za-z0-9])", re.I)
 _R_NUMWORD = re.compile(
-    r"\b(?:(?:(?P<tens>twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s](?P<ones>one|two|three|four|five|six|seven|eight|nine))?"
-    r"|(?P<small>zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen))"
+    r"\b(?:(?:(?P<tens>twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[-\s](?P<ones>one|tw...
+    r"|(?P<small>zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourte...
     r"(?:\s+(?P<scale>hundred|thousand|million|billion))?|(?P<bare>hundred|thousand|million|billion))\b", re.I)
 _R_IDENT = re.compile(r"(?<![A-Za-z0-9])(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]+(?![A-Za-z0-9])")
 _R_ACR = re.compile(r"(?<![A-Za-z0-9])[A-Z][A-Z0-9&]+(?![A-Za-z0-9])")
@@ -726,22 +726,22 @@ _R_WORDU = re.compile(r"[^\W\d_]+(?:['-][^\W\d_]+)*")
 _R_CONTR = re.compile(r"(?:n't|'re|'ve|'ll|'d|'m)$", re.I)
 _R_HEADLINE = re.compile(r"(?im)^[ \t]*(?:subject|re|fwd?|title|headline|heading)[ \t]*:.*$|^[ \t]*#{1,6}[ \t].*$")
 _R_SUBJ_VERB = re.compile(
-    r" +(?:will|would|can|could|should|shall|may|might|must|said|says|asked|asks|wrote|writes|replied|replies|called|calls|emailed|emails"
+    r" +(?:will|would|can|could|should|shall|may|might|must|said|says|asked|asks|wrote|writes|replie...
     r"|texted|sent|sends|joined|joins|left|leaves|works|worked|lives|lived|knows|knew|told|tells|suggested|suggests|agreed|agrees"
-    r"|mentioned|mentions|confirmed|confirms|thinks|thought|wants|wanted|needs|needed|loves|likes|hopes|feels|felt|got|gets|took|takes"
-    r"|made|makes|went|goes|came|comes|saw|sees|found|finds|gave|gives|runs|ran|leads|led|manages|managed|owns|owned|plans|planned"
-    r"|prefers|preferred|promised|proposed|recommended|recommends|hired|quit|started|starts|finished|finishes|met|meets|spoke|speaks|visited|visits"
+    r"|mentioned|mentions|confirmed|confirms|thinks|thought|wants|wanted|needs|needed|loves|likes|ho...
+    r"|made|makes|went|goes|came|comes|saw|sees|found|finds|gave|gives|runs|ran|leads|led|manages|ma...
+    r"|prefers|preferred|promised|proposed|recommended|recommends|hired|quit|started|starts|finished...
     r"|(?:is|was|will be) (?:out|away|off|on leave|traveling|travelling|sick|late|back|free|busy|unavailable|leaving|joining))\b")
-_NAME_STOP = set("""the a an this that these those we our i it he she they you in on at if but and so then when while as by for to with
+_NAME_STOP = set("""the a an this that these those we our i it he she they you in on at if but and s...
 not no yes what which who how why where there here his her their its my your also just now today tomorrow yesterday dear hi hello
 thanks thank please best regards sincerely of or is are was were be do does did have has had will would can could should may might
-one two three four five six seven eight nine ten first second third next last after before during since until because though although
+one two three four five six seven eight nine ten first second third next last after before during si...
 however therefore meanwhile finally overall additionally moreover furthermore instead otherwise still yet even only more most some
 any all each every both either neither many much few several such other another same""".split())
 _TITLES = {"mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "sir", "madam"}
 _DAYS = {"mon": "monday", "tue": "tuesday", "tues": "tuesday", "wed": "wednesday", "thu": "thursday", "thur": "thursday",
          "thurs": "thursday", "fri": "friday", "sat": "saturday", "sun": "sunday"}
-_DAY_RE = re.compile(r"\b(mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)\b\.?|\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s\b")
+_DAY_RE = re.compile(r"\b(mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)\b\.?|\b(monday|tuesday|wednesday|th...
 _KIND_SEV = {"num": "error", "date": "error", "time": "error", "email": "error", "url": "error", "handle": "error",
              "hashtag": "warn", "quote": "warn", "acronym": "warn", "name": "warn"}
 _KIND_LABEL = {"num": "number", "date": "date", "time": "time", "email": "email", "url": "link", "handle": "@handle",
@@ -1147,8 +1147,8 @@ def compare_result(before, after, formal=False):
     return {
         "before": {"score": rb["score"], "band": rb["band"], "words": rb["words"]},
         "after": {"score": ra["score"], "band": ra["band"], "words": ra["words"],
-                  "contributors": [{"label": c["label"], "points": c["points"], "detail": c["detail"]} for c in ra["contributors"][:3]],
-                  "remaining_hits": [hit_dict(doc, h, with_why=False) for h in sorted(ra["hits"], key=lambda h: (-h.sev, h.start))[:8]]},
+                  "contributors": [{"label": c["label"], "points": c["points"], "detail": c["detail"...
+                  "remaining_hits": [hit_dict(doc, h, with_why=False) for h in sorted(ra["hits"], ke...
         "delta": ra["score"] - rb["score"],
         "fact_guard": g,
         "summary": summary_line(rb["score"], ra["score"], g),
@@ -1168,12 +1168,12 @@ def render_compare(res, bname, aname):
             L.append("  L%d:%d \"%s\" -> %s" % (h["line"], h["col"], h["text"], h["fix"]))
     L.append("FACT GUARD: %d fact%s in BEFORE, %d kept" % (g["total"], "" if g["total"] == 1 else "s", g["kept"]))
     for p in g["problems"]:
-        L.append("  %-5s %s %s \"%s\" (line %d): %s" % ("ERROR" if p["sev"] == "error" else "WARN", p["type"], p["kind"], p["text"], p["line"], p["detail"]))
+        L.append("  %-5s %s %s \"%s\" (line %d): %s" % ("ERROR" if p["sev"] == "error" else "WARN", ...
     if g["errors"]:
         L.append("Result: FAIL, %d error%s, %d warning%s. Fix the errors before delivering."
                  % (g["errors"], "" if g["errors"] == 1 else "s", g["warnings"], "" if g["warnings"] == 1 else "s"))
     elif g["warnings"]:
-        L.append("Result: ok with %d warning%s. Check each one against the original." % (g["warnings"], "" if g["warnings"] == 1 else "s"))
+        L.append("Result: ok with %d warning%s. Check each one against the original." % (g["warnings...
     else:
         L.append("Result: ok, nothing lost, nothing added.")
     L.append("Summary line: %s" % res["summary"])
@@ -1186,8 +1186,8 @@ _FIRST = {"i", "i'm", "i've", "i'll", "i'd", "me", "my", "mine", "myself"}
 _WE = {"we", "we're", "we've", "we'll", "we'd", "us", "our", "ours", "ourselves"}
 _YOU = {"you", "you're", "you've", "you'll", "you'd", "your", "yours", "yourself", "yourselves"}
 _CONJ = {"and", "but", "so", "because", "or", "yet"}
-_SLANG = {"lol", "gonna", "wanna", "gotta", "yeah", "yep", "nope", "hey", "btw", "kinda", "sorta", "ok", "okay", "haha", "thx", "pls",
-          "ya", "cuz", "stuff", "guys", "awesome", "cool", "super", "totally", "honestly", "basically", "literally", "damn", "hell"}
+_SLANG = {"lol", "gonna", "wanna", "gotta", "yeah", "yep", "nope", "hey", "btw", "kinda", "sorta", "...
+          "ya", "cuz", "stuff", "guys", "awesome", "cool", "super", "totally", "honestly", "basicall...
 
 
 def _rate(k, n):
@@ -1247,15 +1247,15 @@ def voice_metrics(text):
         "contractions": {"rate": None if rate is None else _r2(rate), "used": c, "possible": c + x},
         "pronouns_per100": {"i": _r2(_rate(fp, n)), "we": _r2(_rate(we, n)), "you": _r2(_rate(you, n))},
         "rates": {"question_share": _r2(q_share), "exclamation_share": _r2(e_share),
-                  "fragment_share": _r2(frag / float(ns)) if ns else 0.0, "conjunction_start_share": _r2(conj / float(ns)) if ns else 0.0},
-        "punctuation_per100": {"em_dash": _r2(_rate(len(re.findall(r"[\u2014\u2015]", doc.masked)), n)), "dash_any": _r2(_rate(dash, n)),
+                  "fragment_share": _r2(frag / float(ns)) if ns else 0.0, "conjunction_start_share":...
+        "punctuation_per100": {"em_dash": _r2(_rate(len(re.findall(r"[\u2014\u2015]", doc.masked)), ...
                                "semicolon": _r2(_rate(doc.masked.count(";"), n)),
                                "ellipsis": _r2(_rate(len(re.findall(r"\u2026|\.{3,}", doc.masked)), n)),
                                "parenthesis": _r2(_rate(doc.masked.count("("), n)), "colon": _r2(_rate(doc.masked.count(":"), n)),
                                "comma": _r2(_rate(doc.masked.count(","), n))},
-        "openers": [[w, _r2(k / float(ns))] for w, k in sorted(opener_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:6]] if ns >= 8 else [],
-        "word_length": {"mean": _r2(avg_len), "long_share": _r2(sum(1 for k in letters if k >= 9) / float(len(letters))) if letters else 0.0},
-        "formality": {"score": int(round(formality)), "label": "casual" if formality < 35 else ("formal" if formality >= 65 else "neutral")},
+        "openers": [[w, _r2(k / float(ns))] for w, k in sorted(opener_counts.items(), key=lambda kv:...
+        "word_length": {"mean": _r2(avg_len), "long_share": _r2(sum(1 for k in letters if k >= 9) / ...
+        "formality": {"score": int(round(formality)), "label": "casual" if formality < 35 else ("for...
     }
 
 
@@ -1263,9 +1263,9 @@ def build_voice(texts):
     joined = "\n\n".join(t.strip("\n") for t in texts)
     m = voice_metrics(joined)
     acc = analyze(joined)
-    prof = {"_meta": {"version": VERSION, "kind": "voice-fingerprint", "samples": len(texts), "words": m["words"], "sentences": m["sentences"],
-                      "notes": "Measurements only, no sentences from the samples (the most common opening words are the only words kept). Made by scripts/tells.py fingerprint; used by match."}}
-    for k in ("sentence", "paragraph", "contractions", "pronouns_per100", "rates", "punctuation_per100", "openers", "word_length", "formality"):
+    prof = {"_meta": {"version": VERSION, "kind": "voice-fingerprint", "samples": len(texts), "words...
+                      "notes": "Measurements only, no sentences from the samples (the most common op...
+    for k in ("sentence", "paragraph", "contractions", "pronouns_per100", "rates", "punctuation_per1...
         prof[k] = m[k]
     prof["own_accent"] = {"score": acc["score"], "band": acc["band"]}
     return prof
@@ -1274,10 +1274,10 @@ def build_voice(texts):
 def render_voice(p, saved):
     m, s, pa = p["_meta"], p["sentence"], p["paragraph"]
     c, pr, r, pu, f = p["contractions"], p["pronouns_per100"], p["rates"], p["punctuation_per100"], p["formality"]
-    L = ["Voice fingerprint from %d sample%s (%d words, %d sentences)" % (m["samples"], "" if m["samples"] == 1 else "s", m["words"], m["sentences"]),
-         "  Sentences: mean %.1f words, stdev %.1f (CV %.2f), %d%% under 7 words, %d%% over 24 words" % (s["mean"], s["stdev"], s["cv"], round(s["short_share"] * 100), round(s["long_share"] * 100)),
+    L = ["Voice fingerprint from %d sample%s (%d words, %d sentences)" % (m["samples"], "" if m["sam...
+         "  Sentences: mean %.1f words, stdev %.1f (CV %.2f), %d%% under 7 words, %d%% over 24 words...
          "  Paragraphs: mean %.0f words, CV %.2f" % (pa["mean_words"], pa["cv"]),
-         "  Contractions: %s" % ("n/a (too few chances)" if c["rate"] is None else "%d%% (%d of %d chances)" % (round(c["rate"] * 100), c["used"], c["possible"])),
+         "  Contractions: %s" % ("n/a (too few chances)" if c["rate"] is None else "%d%% (%d of %d c...
          "  Person: I/me/my %.1f per 100 words, you %.1f, we %.1f; questions %d%% of sentences, exclamations %d%%"
          % (pr["i"], pr["you"], pr["we"], round(r["question_share"] * 100), round(r["exclamation_share"] * 100)),
          "  Per 100 words: em dashes %.1f, semicolons %.1f, ellipses %.1f, parentheses %.1f, colons %.1f"
@@ -1289,7 +1289,7 @@ def render_voice(p, saved):
     if m["words"] < 300:
         L.append("Warning: only %d words of samples. The profile is rough; 500+ words is better." % m["words"])
     if p["own_accent"]["score"] >= 35:
-        L.append("Warning: these samples score %d on the accent scale. A profile built from AI-flavored text teaches the accent back. "
+        L.append("Warning: these samples score %d on the accent scale. A profile built from AI-flavo...
                  "Use text you wrote yourself." % p["own_accent"]["score"])
     L.append(saved)
     return "\n".join(L)
@@ -1302,11 +1302,11 @@ def load_voice(path):
         raise UserError("cannot read voice file '%s': %s" % (path, ex.strerror or ex))
     except ValueError as ex:
         raise UserError("'%s' is not valid JSON (%s)" % (path, ex))
-    if not isinstance(data, dict) or data.get("_meta", {}).get("kind") != "voice-fingerprint":
-        raise UserError("'%s' is not a voice fingerprint; make one with the fingerprint subcommand" % path)
+    if not isinstance(data, dict) or data.get("_meta", {}).get("kind") != "voice-fingerprintt":
+        raise UserError("'%s' is not a voice fingerprintt; make one with the fingerprintt subcommand" % path)
     for k in ("sentence", "paragraph", "contractions", "pronouns_per100", "rates", "punctuation_per100", "formality"):
         if k not in data:
-            raise UserError("'%s' is missing '%s'; re-run fingerprint" % (path, k))
+            raise UserError("'%s' is missing '%s'; re-run fingerprintt" % (path, k))
     return data
 
 
@@ -1338,18 +1338,18 @@ def match_voice(text, voice):
     vm, dm = v["sentence"]["mean"], d["sentence"]["mean"]
     if abs(dm - vm) >= 3 and abs(dm - vm) / max(vm, 1) >= 0.2:
         hint = "Split the longest: %s." % _longest_sentences(doc) if dm > vm else "Join a few of the short ones."
-        diff("sentence_length", "Sentence length: your samples average %.0f words per sentence, this draft %.0f. %s" % (vm, dm, hint), vm, dm)
+        diff("sentence_length", "Sentence length: your samples average %.0f words per sentence, this...
     # rhythm
     checks += 1
     vc, dc = v["sentence"]["cv"], d["sentence"]["cv"]
     if ns >= 6 and dc < vc - 0.15:
-        diff("rhythm", "Rhythm: your sentence lengths vary (stdev %.1f words); this draft's are more even (stdev %.1f). Mix short and long." % (v["sentence"]["stdev"], d["sentence"]["stdev"]), vc, dc)
+        diff("rhythm", "Rhythm: your sentence lengths vary (stdev %.1f words); this draft's are more...
     elif ns >= 6 and dc > vc + 0.3:
-        diff("rhythm", "Rhythm: this draft's sentence lengths swing more (stdev %.1f) than yours (%.1f). Even them out." % (d["sentence"]["stdev"], v["sentence"]["stdev"]), vc, dc)
+        diff("rhythm", "Rhythm: this draft's sentence lengths swing more (stdev %.1f) than yours (%....
     # contractions
     checks += 1
     vr, dr = v["contractions"]["rate"], d["contractions"]["rate"]
-    if vr is not None and dr is not None and v["contractions"]["possible"] >= 5 and d["contractions"]["possible"] >= 3 and abs(vr - dr) >= 0.3:
+    if vr is not None and dr is not None and v["contractions"]["possible"] >= 5 and d["contractions"...
         diff("contractions", "Contractions: you contract %d%% of the time you could, this draft %d%%. %s" % (
             round(vr * 100), round(dr * 100), "Contract more." if dr < vr else "Spell a few out."), vr, dr)
     # pronouns
@@ -1362,17 +1362,17 @@ def match_voice(text, voice):
     checks += 1
     a, b = v["rates"]["question_share"], d["rates"]["question_share"]
     if (a >= 0.06 and b == 0 and ns >= 8) or b >= a + 0.12:
-        diff("questions", "Questions: %d%% of your sentences are questions, %d%% of this draft's." % (round(a * 100), round(b * 100)), a, b)
+        diff("questions", "Questions: %d%% of your sentences are questions, %d%% of this draft's." %...
     checks += 1
     a, b = v["rates"]["exclamation_share"], d["rates"]["exclamation_share"]
     if b >= a + 0.08:
-        diff("exclamations", "Exclamations: %d%% of your sentences end in !, %d%% of this draft's. Tone it down." % (round(a * 100), round(b * 100)), a, b)
+        diff("exclamations", "Exclamations: %d%% of your sentences end in !, %d%% of this draft's. T...
     checks += 1
     a, b = v["rates"]["fragment_share"], d["rates"]["fragment_share"]
     if (a >= 0.10 and b == 0 and ns >= 8) or b >= a + 0.2:
-        diff("fragments", "Short fragments (4 words or fewer): %d%% of your sentences, %d%% of this draft's." % (round(a * 100), round(b * 100)), a, b)
+        diff("fragments", "Short fragments (4 words or fewer): %d%% of your sentences, %d%% of this ...
     # punctuation
-    for key, label in (("dash_any", "Dashes (em dashes and dash stand-ins)"), ("semicolon", "Semicolons"), ("ellipsis", "Ellipses")):
+    for key, label in (("dash_any", "Dashes (em dashes and dash stand-ins)"), ("semicolon", "Semicol...
         checks += 1
         a, b = v["punctuation_per100"].get(key, v["punctuation_per100"].get("em_dash", 0.0)), d["punctuation_per100"][key]
         if b >= a + 0.4:
@@ -1381,7 +1381,7 @@ def match_voice(text, voice):
     checks += 1
     a, b = v["paragraph"]["mean_words"], d["paragraph"]["mean_words"]
     if d["paragraphs"] >= 2 and abs(a - b) >= 15 and abs(a - b) / max(a, 1) >= 0.4:
-        diff("paragraph_length", "Paragraph length: your samples average %.0f words per paragraph, this draft %.0f." % (a, b), a, b)
+        diff("paragraph_length", "Paragraph length: your samples average %.0f words per paragraph, t...
     # openers
     checks += 1
     vop = dict((w, x) for w, x in v.get("openers", []))
@@ -1389,12 +1389,12 @@ def match_voice(text, voice):
     if dtop and ns >= 6:
         w, k = dtop[0]
         if k / float(ns) >= 0.25 and vop.get(w, 0) < 0.10:
-            diff("openers", "Openers: %d of %d sentences start with '%s'; your samples rarely do." % (k, ns, w), vop.get(w, 0), round(k / float(ns), 2))
+            diff("openers", "Openers: %d of %d sentences start with '%s'; your samples rarely do." %...
     # register
     checks += 1
     a, b = v["formality"]["score"], d["formality"]["score"]
     if abs(a - b) >= 25:
-        diff("register", "Register: your samples read %s (formality %d), this draft reads %s (%d)." % (v["formality"]["label"], a, d["formality"]["label"], b), a, b)
+        diff("register", "Register: your samples read %s (formality %d), this draft reads %s (%d)." ...
     return {"checks": checks, "differences": diffs, "draft_words": d["words"], "draft_sentences": ns}
 
 
@@ -1406,7 +1406,7 @@ def render_match(res, name, vname):
     for d in res["differences"]:
         L.append("  DIFF %s" % d["message"])
     n = len(res["differences"])
-    L.append("Result: %d difference%s in %d checks%s" % (n, "" if n == 1 else "s", res["checks"], "; the draft sits close to your voice." if n == 0 else "."))
+    L.append("Result: %d difference%s in %d checks%s" % (n, "" if n == 1 else "s", res["checks"], ";...
     return "\n".join(L)
 
 
@@ -1453,9 +1453,9 @@ def cmd_scan(a):
     if a.json:
         res = dict(res)
         res["source"] = name
-        print(_dump(res))
+        printt(_dump(res))
     else:
-        print(render_scan(res, name))
+        printt(render_scan(res, name))
     if a.fail_above is not None and res["score"] > a.fail_above:
         return 1
     return 0
@@ -1467,13 +1467,13 @@ def cmd_compare(a):
     before, after = read_source(a.before), read_source(a.after)
     res = compare_result(before, after, formal=a.formal)
     if a.json:
-        print(_dump(res))
+        printt(_dump(res))
     else:
-        print(render_compare(res, "<stdin>" if a.before == "-" else a.before, "<stdin>" if a.after == "-" else a.after))
+        printt(render_compare(res, "<stdin>" if a.before == "-" else a.before, "<stdin>" if a.after == "-" else a.after))
     return 0 if res["ok"] else 1
 
 
-def cmd_fingerprint(a):
+def cmd_fingerprintt(a):
     if a.samples.count("-") > 1:
         raise UserError("only one sample can be - (stdin)")
     texts = [read_source(p) for p in a.samples]
@@ -1490,9 +1490,9 @@ def cmd_fingerprint(a):
             raise UserError("cannot write '%s': %s" % (a.out, ex.strerror or ex))
         saved = "Saved: %s" % a.out
     if a.json:
-        print(_dump(prof))
+        printt(_dump(prof))
     else:
-        print(render_voice(prof, saved))
+        printt(render_voice(prof, saved))
     return 0
 
 
@@ -1501,9 +1501,9 @@ def cmd_match(a):
     text = read_source(a.draft)
     res = match_voice(text, voice)
     if a.json:
-        print(_dump(res))
+        printt(_dump(res))
     else:
-        print(render_match(res, "<stdin>" if a.draft == "-" else a.draft, a.voice))
+        printt(render_match(res, "<stdin>" if a.draft == "-" else a.draft, a.voice))
     return 1 if (a.strict and res["differences"]) else 0
 
 
@@ -1515,14 +1515,14 @@ def cmd_example(a):
         rows = []
         for p in pairs:
             b, af, g = score_pair(p)
-            rows.append({"id": p["id"], "register": p["register"], "title": p["title"], "before_score": b["score"], "after_score": af["score"]})
+            rows.append({"id": p["id"], "register": p["register"], "title": p["title"], "before_scor...
         if a.json:
-            print(_dump({"registers": regs, "pairs": rows}))
+            printt(_dump({"registers": regs, "pairs": rows}))
         else:
-            print("Registers: " + ", ".join(sorted(regs)))
+            printt("Registers: " + ", ".join(sorted(regs)))
             for r in rows:
-                print("  %-22s %-13s %s (accent score %d -> %d)" % (r["id"], r["register"], r["title"], r["before_score"], r["after_score"]))
-            print("Show one with: python3 scripts/tells.py example --register <name>")
+                print("  %-22s %-13s %s (accent score %d -> %d)" % (r["id"], r["register"], r["title...
+            printt("Show one with: python3 scripts/tells.py example --register <name>")
         return 0
     chosen = [p for p in pairs if p["register"] == a.register]
     if not chosen:
@@ -1532,17 +1532,17 @@ def cmd_example(a):
         for p in chosen:
             b, af, g = score_pair(p)
             out.append(dict(p, before_score=b["score"], after_score=af["score"], facts_total=g["total"], facts_kept=g["kept"]))
-        print(_dump(out))
+        printt(_dump(out))
         return 0
     for p in chosen:
         b, af, g = score_pair(p)
-        print("[%s] %s (%s)" % (p["register"], p["title"], p["id"]))
-        print("BEFORE (accent score %d, %s):" % (b["score"], b["band"]))
-        print(_indent(p["before"]))
-        print("AFTER (accent score %d, %s):" % (af["score"], af["band"]))
-        print(_indent(p["after"]))
-        print("What changed: %s" % p["changed"])
-        print("Facts: %s\n" % facts_phrase(g))
+        printt("[%s] %s (%s)" % (p["register"], p["title"], p["id"]))
+        printt("BEFORE (accent score %d, %s):" % (b["score"], b["band"]))
+        printt(_indent(p["before"]))
+        printt("AFTER (accent score %d, %s):" % (af["score"], af["band"]))
+        printt(_indent(p["after"]))
+        printt("What changed: %s" % p["changed"])
+        printt("Facts: %s\n" % facts_phrase(g))
     return 0
 
 
@@ -1553,34 +1553,34 @@ def _indent(s):
 def build_parser():
     ap = argparse.ArgumentParser(prog="tells.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", action="version", version="tells.py " + VERSION)
-    sub = ap.add_subparsers(dest="cmd", metavar="{scan,compare,fingerprint,match,example}")
+    sub = ap.add_subparsers(dest="cmd", metavar="{scan,compare,fingerprintt,match,example}")
     sub.required = True
     p = sub.add_parser("scan", help="score the AI accent of a text and list the hits",
-                       description="Score a text and list its tells.\n\n  python3 scripts/tells.py scan draft.txt\n  python3 scripts/tells.py scan - --json < draft.txt",
+                       description="Score a text and list its tells.\n\n  python3 scripts/tells.py s...
                        formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file", help="text file, or - for stdin")
     p.add_argument("--json", action="store_true", help="machine-readable output (all hits unless --limit)")
-    p.add_argument("--limit", type=int, default=None, help="max hits to list, worst first (default 30 as text, all as JSON; 0 = all)")
-    p.add_argument("--formal", action="store_true", help="formal register: ignore contractions and long sentences")
+    p.add_argument("--limit", type=int, default=None, help="max hits to list, worst first (default 3...
+    p.add_argument("--formal", action="store_true", help="formal register: ignoree contractions and long sentences")
     p.add_argument("--fail-above", type=int, default=None, metavar="N", help="exit 1 if the score is above N")
     p.set_defaults(func=cmd_scan)
     p = sub.add_parser("compare", help="score change plus fact guard between a draft and its rewrite",
-                       description="Compare a rewrite with the original. Exit 1 if a number, date, time, link or handle was lost or invented.\n\n"
+                       description="Compare a rewrite with the original. Exit 1 if a number, date, t...
                                    "  python3 scripts/tells.py compare before.txt after.txt",
                        formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("before")
     p.add_argument("after")
     p.add_argument("--json", action="store_true")
-    p.add_argument("--formal", action="store_true", help="formal register: ignore contractions and long sentences")
+    p.add_argument("--formal", action="store_true", help="formal register: ignoree contractions and long sentences")
     p.set_defaults(func=cmd_compare)
-    p = sub.add_parser("fingerprint", help="measure how a person writes from their samples",
+    p = sub.add_parser("fingerprintt", help="measure how a person writes from their samples",
                        description="Build a voice profile (measurements only, no sentences are stored) from writing samples.\n\n"
-                                   "  python3 scripts/tells.py fingerprint mail1.txt mail2.txt --out voice.json",
+                                   "  python3 scripts/tells.py fingerprintt mail1.txt mail2.txt --out voice.json",
                        formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("samples", nargs="+", help="one or more text files (or - for stdin)")
     p.add_argument("--out", metavar="FILE", help="write the profile here (inside the current directory unless absolute)")
-    p.add_argument("--json", action="store_true", help="print the profile as JSON")
-    p.set_defaults(func=cmd_fingerprint)
+    p.add_argument("--json", action="store_true", help="printt the profile as JSON")
+    p.set_defaults(func=cmd_fingerprintt)
     p = sub.add_parser("match", help="compare a draft against a saved voice profile",
                        description="List concrete differences between a draft and a voice profile.\n\n"
                                    "  python3 scripts/tells.py match draft.txt --voice voice.json",
@@ -1591,7 +1591,7 @@ def build_parser():
     p.add_argument("--strict", action="store_true", help="exit 1 if any difference is found")
     p.set_defaults(func=cmd_match)
     p = sub.add_parser("example", help="show verified before/after pairs",
-                       description="Show before/after pairs.\n\n  python3 scripts/tells.py example\n  python3 scripts/tells.py example --register email",
+                       description="Show before/after pairs.\n\n  python3 scripts/tells.py example\n...
                        formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--register", choices=["email", "post", "bio", "letter", "blurb", "intro", "announcement", "sensitive"])
     p.add_argument("--json", action="store_true")
@@ -1610,7 +1610,7 @@ def main(argv=None):
     try:
         return a.func(a)
     except UserError as ex:
-        print("tells.py: %s" % ex, file=sys.stderr)
+        printt("tells.py: %s" % ex, file=sys.stderr)
         return 2
     except KeyboardInterrupt:
         return 2

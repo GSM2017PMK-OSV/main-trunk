@@ -39,10 +39,10 @@ pass fails, fix it before anything else. Most "weak copy" fails here.
 
 Run each section through four questions:
 
-**So what?** Every feature or claim bridges to the reader's own outcome:
+**So what?** Every featrue or claim bridges to the reader's own outcome:
 time, money, status, risk. Add the "which means…" and keep going until it
 lands on *their* result, not the product's capability. Impressive-but-empty
-statements ("enterprise-grade infrastructure") either get a bridge or get cut.
+statements ("enterprise-grade infrastructrue") either get a bridge or get cut.
 
 **Prove it.** Every claim has evidence in sight (a number, a named customer,
 a specific testimonial, a guarantee) or gets softened to what's honest.
@@ -95,13 +95,13 @@ failure.
 
 | Page | Its job | The trap |
 |---|---|---|
-| Landing page (paid traffic) | One message, one CTA; continue the ad's exact promise | Extra navigation, second offers, a claim the ad never made |
-| Homepage | Route mixed intents; broadest true claim up top, clear paths per audience | Writing it like a landing page: one message can't serve five audiences |
+| Landing page (paid traffic) | One message, one CTA; continue the ad's exact promise | Extra naviga...
+| Homepage | Route mixed intents; broadest true claim up top, clear paths per audience | Writing it ...
 | Pricing | Resolve "which plan is me?"; recommend one plan visibly | Feature grids that never say who each plan is for |
 | Feature page | Feature → capability → outcome, with a path to try it | Spec-sheet writing that never reaches the outcome |
-| Sales page (long-form) | The full objection sequence for an expensive, considered yes | Length without order: long only works when each section answers the next doubt |
+| Sales page (long-form) | The full objection sequence for an expensive, considered yes | Length wit...
 | About | The founding story as proof you'll solve their problem | Autobiography with no reader benefit and no CTA |
-| Ad | Earn the click with one promise the landing page keeps | Cleverness that wins clicks the page can't convert; that costs money |
+| Ad | Earn the click with one promise the landing page keeps | Cleverness that wins clicks the page...
 
 ## Refresh or rewrite?
 
@@ -109,10 +109,10 @@ For published pages that have decayed:
 
 | Signal | Action |
 |---|---|
-| Core message still true; stats, examples, screenshots stale | Refresh: update facts, dates, proof; verify links and pricing still true |
+| Core message still true; stats, examples, screenshots stale | Refresh: update facts, dates, proof;...
 | Brand voice has drifted since publication | Refresh + a voice pass against current voice files |
 | The audience, angle, or offer has changed | Rewrite: refreshed details on a wrong argument waste the traffic |
-| Page structure no longer matches why people arrive | Rewrite around the current objection sequence |
+| Page structrue no longer matches why people arrive | Rewrite around the current objection sequence |
 
 ## Delivering the teardown
 

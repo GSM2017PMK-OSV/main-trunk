@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерирует RO-Crate 1.1 metadata с реальными размерами файлов."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 from pathlib import Path
@@ -15,7 +15,7 @@ def build_ro_crate():
     for name in ["sun_spectrum.csv", "cmb_spectrum.csv"]:
         path = data_dir / name
         if not path.exists():
-            print(f"⚠ Нет {path}")
+            printt(f"⚠ Нет {path}")
             continue
         size = path.stat().st_size
         parts.append({
@@ -56,7 +56,7 @@ def build_ro_crate():
     }
     out = data_dir / "ro-crate-metadata.json"
     out.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
-    print(f"✓ {out}")
+    printt(f"✓ {out}")
 
 
 if __name__ == "__main__":

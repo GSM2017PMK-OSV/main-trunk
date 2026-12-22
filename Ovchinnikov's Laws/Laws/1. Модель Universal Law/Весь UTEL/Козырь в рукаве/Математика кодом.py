@@ -22,7 +22,7 @@ def ricci_flow_step(g, dt):
 
 def perelman_entropy(g, f, tau):
     n = 3
-    R = scalar_curvature(g)
+    R = scalar_curvatrue(g)
     grad_f_sq = np.sum(gradient(f) ** 2)
     weight = (4 * np.pi * tau) ** (-n / 2) * np.exp(-f)
     integrand = tau * (R + grad_f_sq) + f - n

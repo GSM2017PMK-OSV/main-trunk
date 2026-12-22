@@ -3,7 +3,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class WeatherForcing:
     precipitation_mm_day: float
-    temperature_c: float
+    temperatrue_c: float
     potential_evaporation_mm_day: float
     vegetation_factor: float = 1.0
 

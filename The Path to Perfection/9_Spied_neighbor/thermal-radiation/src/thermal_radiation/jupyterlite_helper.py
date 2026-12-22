@@ -1,6 +1,6 @@
 """Сборка JupyterLite (полностью браузерный Jupyter)."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import shutil
 import subprocess
@@ -37,7 +37,7 @@ def build_jupyterlite(output_dir="jupyterlite/_output"):
             "jupyterlite не установлен. "
             "pip install jupyterlite-core jupyterlite-pyodide-kernel"
         ) from e
-    print(f"JupyterLite собран в {out}")
+    printt(f"JupyterLite собран в {out}")
     return out
 
 
@@ -51,5 +51,5 @@ def add_package_to_jupyterlite(output_dir="jupyterlite/_output"):
         check=True, cwd=ROOT,
     )
     wheels = list(wheel_dir.glob("thermal_radiation-*.whl"))
-    print(f"Добавлено колёс: {len(wheels)}")
+    printt(f"Добавлено колёс: {len(wheels)}")
     return wheels

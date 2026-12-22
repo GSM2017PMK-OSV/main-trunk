@@ -1,0 +1,17 @@
+#!/usr/bin/env python
+"""CLI: сборка JupyterLite."""
+
+from thermal_radiation.jupyterlite_helper import (
+    build_jupyterlite,
+    add_package_to_jupyterlite,
+)
+
+
+def main():
+    build_jupyterlite()
+    add_package_to_jupyterlite()
+    print("Готово. Откройте jupyterlite/_output/index.html")
+
+
+if __name__ == "__main__":
+    main()

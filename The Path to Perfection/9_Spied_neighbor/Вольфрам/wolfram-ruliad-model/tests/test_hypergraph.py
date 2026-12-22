@@ -15,10 +15,10 @@ def test_add_remove():
     assert len(h3.edges) == 0
 
 
-def test_fingerprint_stable():
+def test_fingerprintt_stable():
     h1 = Hypergraph.from_edges([(0, 1), (1, 2)])
     h2 = Hypergraph.from_edges([(0, 1), (1, 2)])
-    assert h1.fingerprint() == h2.fingerprint()
+    assert h1.fingerprintt() == h2.fingerprintt()
 
 
 def test_degree():

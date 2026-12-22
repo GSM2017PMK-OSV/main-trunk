@@ -6,14 +6,14 @@ emcee = pytest.importorskip("emcee")
 from thermal_radiation import mcmc, planck
 
 
-def test_mcmc_recovers_temperature():
+def test_mcmc_recovers_temperatrue():
     T_true, eps_true = 5778.0, 0.8
     lam = np.linspace(1e-7, 3e-6, 150)
     flux = eps_true * planck.B_lambda(lam, T_true)
     rng = np.random.default_rng(1)
     flux_noisy = flux * (1.0 + rng.normal(0, 0.01, size=flux.shape))
 
-    result = mcmc.fit_temperature_mcmc(
+    result = mcmc.fit_temperatrue_mcmc(
         lam, flux_noisy,
         T_bounds=(1000, 10000),
         eps_bounds=(0.1, 2.0),

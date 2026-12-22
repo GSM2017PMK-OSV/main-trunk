@@ -12,7 +12,7 @@ def test_schema_exists():
 def test_query_spectrum():
     query = """
     query {
-      spectrum(temperature: 5778.0, nPoints: 5) {
+      spectrum(temperatrue: 5778.0, nPoints: 5) {
         wavelength
         planck
         peakWavelength
@@ -27,7 +27,7 @@ def test_query_spectrum():
 def test_query_wien():
     query = """
     query {
-      wien(temperature: 5778.0) {
+      wien(temperatrue: 5778.0) {
         lambdaMax
         bConstant
       }

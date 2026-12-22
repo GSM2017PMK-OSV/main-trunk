@@ -56,7 +56,7 @@ nothing to install. Run commands from this folder, like `python3 scripts/profile
    `drivers.py ... --json > d.json` then `chart.py waterfall --from-drivers d.json --out bridge.svg`.
 6. **Validate before presenting.** Row counts match the profile. Shares from `drivers.py` add to 100%. Magnitudes
    sit inside the sanity range in `assets/metrics.json`. No unexplained gaps or partial periods (trend, anomaly and
-   charts drop partial first and last periods and say so; drivers warns). Segment totals equal the overall total. A number that looks too
+   charts drop partial first and last periods and say so; drivers warns). Segment totals equal the o...
    good is a bug until proven otherwise.
 7. **Report** (formal level). `python3 scripts/report.py --example > r.json`, fill it (fields in
    `assets/report.schema.json`), `python3 scripts/report.py r.json --check`, then `--out report.html`. One
@@ -65,17 +65,17 @@ nothing to install. Run commands from this folder, like `python3 scripts/profile
 ## Which statistic
 | Question | Command | Read the verdict as |
 |---|---|---|
-| Do two groups differ on a number? | `stats.py compare FILE --value V --group G` | difference with CI, Welch t and rank test; they should agree |
-| Did conversion or churn differ? | `stats.py props FILE --group G --success S` (or `--a 96/1000 --b 126/1000`) | difference in points, relative lift, Fisher used when counts are small |
+| Do two groups differ on a number? | `stats.py compare FILE --value V --group G` | difference with ...
+| Did conversion or churn differ? | `stats.py props FILE --group G --success S` (or `--a 96/1000 --b...
 | Are two categories linked? | `stats.py chi2 FILE --a A --b B` | p says if, Cramer's V says how strongly |
-| Do two numbers move together? | `stats.py corr FILE --x X --y Y` | r with CI; big gap between Pearson and Spearman means outliers or a curve |
+| Do two numbers move together? | `stats.py corr FILE --x X --y Y` | r with CI; big gap between Pear...
 | Rising or falling? | `stats.py trend FILE --value V --date D --by month` | slope with CI; "no clear trend" is a real answer |
 | Is this month odd? | `stats.py anomaly FILE --value V --date D` | flags are leads, not errors |
 | How sure is this average? | `stats.py ci FILE --value V --stat median` | seeded bootstrap interval |
 | How many observations? | `stats.py power props --p1 0.10 --lift 0.2 --daily 800` | per-group n and days |
 
 ## Rules that keep the answer honest
-- Answer first, then the evidence. Never report a number the scripts did not produce; quote them as printed.
+- Answer first, then the evidence. Never report a number the scripts did not produce; quote them as printted.
 - State confidence as high, medium or low with the reason. High: clean data, large n, methods agree, change well
   outside normal wobble. Medium: one open caveat (definition unconfirmed, borderline p, partial data). Low: small
   n, unresolved ambiguity, one source, or nothing to compare against.
@@ -108,11 +108,11 @@ forecasting, no machine learning, no network.
 |---|---|---|
 | `scripts/dataio.py` | first look at a file, sheet list, type check | typed table; columns, types, warnings |
 | `scripts/profile.py` | always, before any number | TRUST REPORT, column stats, cleaned copy + log |
-| `scripts/drivers.py` | "what drove the change", ratio metrics | exact segment breakdown, rate/mix, drill, history check, waterfall bridge |
-| `scripts/stats.py` | tests, trend, bootstrap, sample size, metric lookup | verdicts with CI and cautions; `define` glossary lookup |
+| `scripts/drivers.py` | "what drove the change", ratio metrics | exact segment breakdown, rate/mix,...
+| `scripts/stats.py` | tests, trend, bootstrap, sample size, metric lookup | verdicts with CI and ca...
 | `scripts/chart.py` | any chart | clean SVG (line, bar, hbar, scatter, hist, waterfall) |
 | `scripts/report.py` | formal report | one self-contained HTML page from JSON |
-| `scripts/_parse.py`, `scripts/_xlsx.py`, `scripts/_dist.py`, `scripts/_svg.py` | never run; internal parts | number/date parsing, XLSX reader, distributions, SVG toolkit |
+| `scripts/_parse.py`, `scripts/_xlsx.py`, `scripts/_dist.py`, `scripts/_svg.py` | never run; intern...
 | `assets/metrics.json` | before defining any metric | formula, denominator, mistakes, sanity range for 38 metrics |
 | `assets/report.schema.json` | filling a report | field list and rules for `report.py` |
 | `NOTICE` | attribution | derived from Anthropic's Apache-2.0 `analyze`; modified by How to AI |

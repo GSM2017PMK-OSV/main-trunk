@@ -23,4 +23,4 @@
 
 - DOI — постоянный идентификатор (Zenodo/DataCite).
 - Binder и Colab поддерживают DOI-ссылки через редирект.
-- JupyterLite — статический сайт, ссылка на GitHub Pages. 
+- JupyterLite — статический сайт, ссылка на GitHub Pages.

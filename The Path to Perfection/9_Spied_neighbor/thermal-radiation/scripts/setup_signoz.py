@@ -1,6 +1,6 @@
 """Настройка SigNoz: печатает инструкцию и проверяет конфигурацию."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import subprocess
 import sys
@@ -14,7 +14,7 @@ def check():
     assert compose.exists(), f"Нет {compose}"
     collector = ROOT / "observability/signoz/otel-collector.yml"
     assert collector.exists(), f"Нет {collector}"
-    print("✓ Конфигурация SigNoz на месте")
+    printt("✓ Конфигурация SigNoz на месте")
     return True
 
 
@@ -24,9 +24,9 @@ def start():
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    print("✓ SigNoz запущен")
-    print("  UI: http://localhost:3301")
-    print("  OTLP: http://localhost:4317")
+    printt("✓ SigNoz запущен")
+    printt("  UI: http://localhost:3301")
+    printt("  OTLP: http://localhost:4317")
 
 
 def stop():
@@ -35,7 +35,7 @@ def stop():
         ["docker", "compose", "-f", str(compose), "down"],
         check=True, cwd=ROOT,
     )
-    print("✓ SigNoz остановлен")
+    printt("✓ SigNoz остановлен")
 
 
 def main():

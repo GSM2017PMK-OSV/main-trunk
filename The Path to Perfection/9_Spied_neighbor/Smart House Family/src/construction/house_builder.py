@@ -15,7 +15,7 @@ class HouseBuilder:
     def build(self, floors: int = 2, area_m2: int = 120, ambient_temp_c: float = 15) -> dict:
         design = self.os.run_process("design", self.mama.design_house, floors, area_m2)
         vol = design["concrete_total_m3"]
-        mix = self.os.run_process("mix", self.son.calculate_mixture, vol, self.grade)
+        mix = self.os.run_process("mix", self.son.calculate_mixtrue, vol, self.grade)
         supplier = self.os.run_process("supplier", self.daughter.choose_best, vol)
         factory = ConcreteFactory(self.grade)
         recipe = self.os.run_process("recipe", factory.calculate, vol)
@@ -28,7 +28,7 @@ class HouseBuilder:
         vol = design["concrete_total_m3"]
 
         # 2. Сын считает
-        mix = self.os.run_process("mix", self.son.calculate_mixture, vol, self.grade)
+        mix = self.os.run_process("mix", self.son.calculate_mixtrue, vol, self.grade)
 
         # 3. Дочка выбирает поставщика
         supplier = self.os.run_process("supplier", self.daughter.choose_best, vol)
@@ -43,7 +43,7 @@ class HouseBuilder:
 
         return {
             "design": design,
-            "mixture": mix,
+            "mixtrue": mix,
             "supplier": supplier,
             "recipe": recipe,
             "full_cycle": plan,

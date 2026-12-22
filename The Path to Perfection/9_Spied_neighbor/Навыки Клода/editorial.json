@@ -1,12 +1,12 @@
 {
-  "_meta": {"version": "1", "updated": "2026-09-29", "notes": "Serif, warm paper, ink, one terracotta accent. Hairline rules and a masthead double rule instead of boxes and shadows. Has a night variant."},
+  "_meta": {"version": "1", "updated": "2026-09-29", "notes": "Serif, warm paper, ink, one terracott...
   "name": "editorial",
   "label": "Editorial",
   "best_for": "Consultants, writers, coaches, newsletters and publications: calm authority for people who read.",
   "mood": "Serif headings, warm paper, ink, one terracotta accent, hairline rules.",
   "fonts": {
-    "heading": {"family": "Newsreader", "weights": [400, 500, 600], "fallback": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif", "google": "Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500"},
-    "body": {"family": "Newsreader", "weights": [400, 500, 600], "fallback": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif", "google": "Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500"}
+    "heading": {"family": "Newsreader", "weights": [400, 500, 600], "fallback": "\"Iowan Old Style\"...
+    "body": {"family": "Newsreader", "weights": [400, 500, 600], "fallback": "\"Iowan Old Style\", \...
   },
   "colors": {
     "bg": "#F5EFE4", "surface": "#FBF7EE", "text": "#1E1A16", "muted": "#5C5348", "border": "#D9CFBE",

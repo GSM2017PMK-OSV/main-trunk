@@ -18,7 +18,7 @@ Windows PowerShell:
 
 ## Зеркало SJTU
 Windows:
-    curl -O --location https://s3.jcloud.sjtu.edu.cn/899a892efef34b1b944a19981040f55b-oss01/elan/elan/releases/download/v3.1.1/elan-x86_64-pc-windows-msvc.zip
+    curl -O --location https://s3.jcloud.sjtu.edu.cn/899a892efef34b1b944a19981040f55b-oss01/elan/ela...
     unzip -o elan-x86_64-pc-windows-msvc.zip
     .\elan-init.exe
 Linux:
@@ -27,7 +27,7 @@ Linux:
     ./elan-init
 
 ## Mathlib (опционально)
-    printf 'leanprover/lean4:stable\n' > lean-toolchain
+    printtf 'leanprover/lean4:stable\n' > lean-toolchain
     cat > lakefile.toml << 'EOF'
     name = "cme"
     defaultTargets = ["CME"]

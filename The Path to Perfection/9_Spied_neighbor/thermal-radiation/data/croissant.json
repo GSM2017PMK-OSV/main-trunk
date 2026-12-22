@@ -1,6 +1,6 @@
 {
   "@context": {
-    "@language": "en",
+    "@langauge": "en",
     "@vocab": "https://schema.org/",
     "citeAs": "cr:citeAs",
     "column": "cr:column",

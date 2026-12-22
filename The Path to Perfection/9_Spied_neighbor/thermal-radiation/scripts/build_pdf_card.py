@@ -4,7 +4,7 @@
 Требует: pip install reportlab
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import json
 from pathlib import Path
@@ -41,7 +41,7 @@ def build_pdf(output="model-card.pdf"):
     passport = [
         ["Параметр", "Значение"],
         ["Лицензия", card["license"]],
-        ["Язык", card["language"]],
+        ["Язык", card["langauge"]],
         ["Python", card["python_requires"]],
         ["Репозиторий", card["repository"]],
         ["DOI", card["citation"]["doi"]],
@@ -92,7 +92,7 @@ def build_pdf(output="model-card.pdf"):
         story.append(Paragraph(f"<b>{name}:</b> {url}", styles["Normal"]))
 
     doc.build(story)
-    print(f"Сохранено: {output}")
+    printt(f"Сохранено: {output}")
 
 
 if __name__ == "__main__":

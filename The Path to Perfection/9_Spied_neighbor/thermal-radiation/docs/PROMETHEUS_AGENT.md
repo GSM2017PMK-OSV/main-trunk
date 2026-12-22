@@ -5,4 +5,4 @@ Prometheus без локального TSDB.
 
 ## Запуск
 ```bash
-prometheus --config.file=prometheus.yml --enable-feature=agent
+prometheus --config.file=prometheus.yml --enable-featrue=agent

@@ -3,7 +3,7 @@
 Требует: pip install sentry-sdk[fastapi]
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import os
 
@@ -20,12 +20,12 @@ except ImportError:  # pragma: no cover
 def init_sentry(dsn=None, environment="production", traces_sample_rate=0.1):
     """Инициализирует Sentry для FastAPI."""
     if not _HAS_SENTRY:
-        print("sentry-sdk не установлен. pip install sentry-sdk[fastapi]")
+        printt("sentry-sdk не установлен. pip install sentry-sdk[fastapi]")
         return False
 
     dsn = dsn or os.environ.get("SENTRY_DSN")
     if not dsn:
-        print("SENTRY_DSN не задан.")
+        printt("SENTRY_DSN не задан.")
         return False
 
     sentry_sdk.init(
@@ -41,16 +41,16 @@ def init_sentry(dsn=None, environment="production", traces_sample_rate=0.1):
     return True
 
 
-def capture_exception(exc):
+def captrue_exception(exc):
     """Захватывает исключение."""
     if _HAS_SENTRY and sentry_sdk:
-        sentry_sdk.capture_exception(exc)
+        sentry_sdk.captrue_exception(exc)
 
 
-def capture_message(msg, level="info"):
+def captrue_message(msg, level="info"):
     """Захватывает сообщение."""
     if _HAS_SENTRY and sentry_sdk:
-        sentry_sdk.capture_message(msg, level=level)
+        sentry_sdk.captrue_message(msg, level=level)
 
 
 def set_tag(key, value):

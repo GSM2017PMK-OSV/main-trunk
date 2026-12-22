@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-export.py: turn a Markdown draft into a Word (.docx) or a print-ready HTML file. Standard library only.
+export.py: turn a Markdown draft into a Word (.docx) or a printt-ready HTML file. Standard library only.
 
   python3 scripts/export.py draft.md --to docx
   python3 scripts/export.py draft.md --to docx --title "Q4 plan" --author "Ruben Hassid" --theme formal --out plan.docx
@@ -17,7 +17,7 @@ Themes: clean (Calibri, blue accents) or formal (Times, black, centered title). 
 Output goes to --out; without it, next to the input file if that is inside the current directory tree, else here.
 Exit codes: 0 ok, 1 nothing to export (empty input), 2 usage or file error.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import html
@@ -256,7 +256,7 @@ def parse_blocks(lines, depth=0):
                 else:
                     break
                 j += 1
-            blocks.append(("quote", parse_blocks(inner, depth + 1) if depth < MAX_DEPTH else [("p", parse_inline(" ".join(inner)))]))
+            blocks.append(("quote", parse_blocks(inner, depth + 1) if depth < MAX_DEPTH else [("p", ...
             i = j
             continue
         if LIST_RE.match(line) or LIST_EMPTY_RE.match(line):
@@ -811,7 +811,7 @@ class Docx(object):
         x = ['<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="%d" w:type="dxa"/><w:tblBorders>%s</w:tblBorders>'
              '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/>'
              '<w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar>'
-             '<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>'
+             '<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0...
              '</w:tblPr>' % (sum(widths), borders)]
         x.append("<w:tblGrid>%s</w:tblGrid>" % "".join('<w:gridCol w:w="%d"/>' % w for w in widths))
 
@@ -820,12 +820,12 @@ class Docx(object):
             jc = '<w:jc w:val="%s"/>' % al if al != "left" else ""
             shd = '<w:shd w:val="clear" w:color="auto" w:fill="%s"/>' % t["th_fill"] if head else ""
             base = "b" if head else ""
-            return ('<w:tc><w:tcPr><w:tcW w:w="%d" w:type="dxa"/>%s</w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/>%s</w:pPr>%s</w:p></w:tc>'
+            return ('<w:tc><w:tcPr><w:tcW w:w="%d" w:type="dxa"/>%s</w:tcPr><w:p><w:pPr><w:pStyle w:...
                     % (widths[k], shd, jc, self.runs(runs, base)))
 
-        x.append('<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>%s</w:tr>' % "".join(cell(header[k], k, True) for k in range(len(header))))
+        x.append('<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>%s</w:tr>' % "".join(cell(heade...
         for r in rows:
-            x.append('<w:tr><w:trPr><w:cantSplit/></w:trPr>%s</w:tr>' % "".join(cell(r[k] if k < len(r) else [], k, False) for k in range(len(header))))
+            x.append('<w:tr><w:trPr><w:cantSplit/></w:trPr>%s</w:tr>' % "".join(cell(r[k] if k < len...
         x.append("</w:tbl>")
         self.body.append("".join(x))
         self.body.append('<w:p><w:pPr><w:spacing w:before="0" w:after="60" w:line="120" w:lineRule="exact"/></w:pPr></w:p>')
@@ -844,12 +844,12 @@ class Docx(object):
             rest = blocks[1:] if blocks and blocks[0][0] == "p" else blocks
             if it["task"] is not None:
                 glyph = "\u2612" if it["task"] else "\u2610"
-                g = ('<w:r><w:rPr><w:rFonts w:ascii="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:cs="Segoe UI Symbol"/></w:rPr>'
+                g = ('<w:r><w:rPr><w:rFonts w:ascii="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol" w:ea...
                      '<w:t xml:space="preserve">%s </w:t></w:r>' % glyph)
                 ppr = '<w:pStyle w:val="ListParagraph"/><w:ind w:left="%d" w:hanging="360"/>' % (720 + 720 * lvl)
                 self.body.append("<w:p><w:pPr>%s</w:pPr>%s%s</w:p>" % (ppr, g, self.runs(first)))
             else:
-                ppr = '<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="%d"/><w:numId w:val="%d"/></w:numPr>' % (lvl, num_id)
+                ppr = '<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="%d"/><w:numId w:val=...
                 self.body.append("<w:p><w:pPr>%s</w:pPr>%s</w:p>" % (ppr, self.runs(first)))
             for b in rest:
                 if b[0] == "list":
@@ -890,9 +890,9 @@ class Docx(object):
         if not self.body:
             self.body.append("<w:p/>")
         sect = ('<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="%d" w:h="%d"/>'
-                '<w:pgMar w:top="%d" w:right="%d" w:bottom="%d" w:left="%d" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>'
+                '<w:pgMar w:top="%d" w:right="%d" w:bottom="%d" w:left="%d" w:header="720" w:footer=...
                 % (self.pw, self.ph, t["margin"], t["margin"], t["margin"], t["margin"]))
-        return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="%s" xmlns:r="%s"><w:body>%s%s%s</w:body></w:document>'
+        return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="%s" x...
                 % (NS_W, NS_R, "".join(head), "".join(self.body), sect))
 
     def styles_xml(self):
@@ -911,47 +911,47 @@ class Docx(object):
         heads = []
         space = [(360, 120), (280, 100), (200, 80), (160, 60)]
         for k in range(4):
-            rpr = fonts(f) + "<w:b/><w:bCs/>" + (h_caps if k == 0 else "") + '<w:color w:val="%s"/><w:sz w:val="%d"/><w:szCs w:val="%d"/>' % (t["head"], t["h"][k], t["h"][k])
+            rpr = fonts(f) + "<w:b/><w:bCs/>" + (h_caps if k == 0 else "") + '<w:color w:val="%s"/><...
             heads.append(pstyle("Heading%d" % (k + 1), "heading %d" % (k + 1), nxt="Normal", prio=9,
-                                ppr='<w:keepNext/><w:keepLines/><w:spacing w:before="%d" w:after="%d"/><w:outlineLvl w:val="%d"/>' % (space[k][0], space[k][1], k),
+                                ppr='<w:keepNext/><w:keepLines/><w:spacing w:before="%d" w:after="%d...
                                 rpr=rpr))
         title_ppr = '<w:keepNext/><w:spacing w:before="0" w:after="80"/><w:jc w:val="%s"/>' % t["title_align"]
         if self.theme == "clean":
-            title_ppr = '<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="%s"/></w:pBdr><w:spacing w:before="0" w:after="120"/><w:jc w:val="left"/>' % t["accent"]
+            title_ppr = '<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color=...
         x = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="%s">' % NS_W,
-             '<w:docDefaults><w:rPrDefault><w:rPr>%s<w:color w:val="%s"/><w:sz w:val="%d"/><w:szCs w:val="%d"/><w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA"/></w:rPr></w:rPrDefault>'
+             '<w:docDefaults><w:rPrDefault><w:rPr>%s<w:color w:val="%s"/><w:sz w:val="%d"/><w:szCs w...
              '<w:pPrDefault><w:pPr><w:spacing w:after="%d" w:line="%d" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
              % (fonts(f), t["color"], t["size"], t["size"], t["after"], t["line"]),
              '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>',
-             '<w:style w:type="character" w:default="1" w:styleId="DefaultParagraphFont"><w:name w:val="Default Paragraph Font"/><w:uiPriority w:val="1"/><w:semiHidden/><w:unhideWhenUsed/></w:style>',
-             '<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:uiPriority w:val="99"/><w:semiHidden/><w:unhideWhenUsed/>'
-             '<w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>',
-             '<w:style w:type="numbering" w:default="1" w:styleId="NoList"><w:name w:val="No List"/><w:uiPriority w:val="99"/><w:semiHidden/><w:unhideWhenUsed/></w:style>',
+             '<w:style w:type="character" w:default="1" w:styleId="DefaultParagraphFont"><w:name w:v...
+             '<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Ta...
+             '<w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w...
+             '<w:style w:type="numbering" w:default="1" w:styleId="NoList"><w:name w:val="No List"/>...
              pstyle("Title", "Title", nxt="Normal", prio=10, ppr=title_ppr,
-                    rpr=fonts(f) + '<w:b/><w:bCs/><w:color w:val="%s"/><w:sz w:val="%d"/><w:szCs w:val="%d"/>' % (t["head"], t["title_size"], t["title_size"])),
+                    rpr=fonts(f) + '<w:b/><w:bCs/><w:color w:val="%s"/><w:sz w:val="%d"/><w:szCs w:v...
              pstyle("Subtitle", "Subtitle", nxt="Normal", prio=11,
                     ppr='<w:spacing w:before="0" w:after="280"/><w:jc w:val="%s"/>' % t["title_align"],
-                    rpr='<w:color w:val="%s"/><w:sz w:val="%d"/><w:szCs w:val="%d"/>' % (t["muted"], t["size"] + 2, t["size"] + 2))]
+                    rpr='<w:color w:val="%s"/><w:sz w:val="%d"/><w:szCs w:val="%d"/>' % (t["muted"],...
         x += heads
         x += [pstyle("Quote", "Quote", nxt="Normal", prio=29,
-                     ppr='<w:pBdr><w:left w:val="single" w:sz="18" w:space="10" w:color="%s"/></w:pBdr><w:spacing w:before="120" w:after="120"/><w:ind w:left="540" w:right="360"/>' % t["bar"],
+                     ppr='<w:pBdr><w:left w:val="single" w:sz="18" w:space="10" w:color="%s"/></w:pB...
                      rpr='<w:i/><w:iCs/><w:color w:val="%s"/>' % t["muted"]),
               pstyle("CodeBlock", "Code Block", prio=30,
-                     ppr='<w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="%s"/><w:left w:val="single" w:sz="4" w:space="6" w:color="%s"/><w:bottom w:val="single" w:sz="4" w:space="4" w:color="%s"/><w:right w:val="single" w:sz="4" w:space="6" w:color="%s"/></w:pBdr>'
-                         '<w:shd w:val="clear" w:color="auto" w:fill="%s"/><w:spacing w:before="120" w:after="160" w:line="240" w:lineRule="auto"/><w:ind w:left="140" w:right="140"/>' % (t["border"], t["border"], t["border"], t["border"], t["code_fill"]),
+                     ppr='<w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="%s"/><w:left w...
+                         '<w:shd w:val="clear" w:color="auto" w:fill="%s"/><w:spacing w:before="120"...
                      rpr=fonts(mono) + '<w:sz w:val="19"/><w:szCs w:val="19"/>'),
-              pstyle("ListParagraph", "List Paragraph", prio=34, ppr='<w:spacing w:after="60"/><w:ind w:left="720"/><w:contextualSpacing/>'),
-              pstyle("TableText", "Table Text", prio=35, q=False, ppr='<w:spacing w:before="0" w:after="0" w:line="252" w:lineRule="auto"/>',
+              pstyle("ListParagraph", "List Paragraph", prio=34, ppr='<w:spacing w:after="60"/><w:in...
+              pstyle("TableText", "Table Text", prio=35, q=False, ppr='<w:spacing w:before="0" w:aft...
                      rpr='<w:sz w:val="%d"/><w:szCs w:val="%d"/>' % (t["size"] - 2, t["size"] - 2)),
               pstyle("Footer", "footer", prio=99, q=False,
-                     ppr='<w:tabs><w:tab w:val="center" w:pos="4680"/><w:tab w:val="right" w:pos="9360"/></w:tabs><w:spacing w:after="0"/><w:jc w:val="center"/>',
+                     ppr='<w:tabs><w:tab w:val="center" w:pos="4680"/><w:tab w:val="right" w:pos="93...
                      rpr='<w:color w:val="7F7F7F"/><w:sz w:val="18"/><w:szCs w:val="18"/>'),
-              '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:basedOn w:val="DefaultParagraphFont"/><w:uiPriority w:val="99"/><w:unhideWhenUsed/><w:rPr><w:color w:val="0563C1"/><w:u w:val="single"/></w:rPr></w:style>',
-              '<w:style w:type="character" w:customStyle="1" w:styleId="CodeChar"><w:name w:val="Code Char"/><w:basedOn w:val="DefaultParagraphFont"/><w:uiPriority w:val="30"/><w:rPr>%s<w:sz w:val="%d"/><w:szCs w:val="%d"/><w:shd w:val="clear" w:color="auto" w:fill="%s"/></w:rPr></w:style>'
+              '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:based...
+              '<w:style w:type="character" w:customStyle="1" w:styleId="CodeChar"><w:name w:val="Cod...
               % (fonts(mono), t["size"] - 2, t["size"] - 2, t["code_fill"]),
-              '<w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/><w:basedOn w:val="TableNormal"/><w:uiPriority w:val="39"/>'
+              '<w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/><w:basedOn ...
               '<w:tblPr><w:tblBorders>%s</w:tblBorders></w:tblPr></w:style>'
-              % "".join('<w:%s w:val="single" w:sz="4" w:space="0" w:color="%s"/>' % (s, t["border"]) for s in ("top", "left", "bottom", "right", "insideH", "insideV")),
+              % "".join('<w:%s w:val="single" w:sz="4" w:space="0" w:color="%s"/>' % (s, t["border"]...
               "</w:styles>"]
         return "".join(x)
 
@@ -964,17 +964,17 @@ class Docx(object):
             for lv in range(9):
                 left = 720 * (lv + 1)
                 if kind == "bullet":
-                    out.append('<w:lvl w:ilvl="%d"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="%s"/><w:lvlJc w:val="left"/>'
-                               '<w:pPr><w:ind w:left="%d" w:hanging="360"/></w:pPr><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:hint="default"/></w:rPr></w:lvl>'
+                    out.append('<w:lvl w:ilvl="%d"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:...
+                               '<w:pPr><w:ind w:left="%d" w:hanging="360"/></w:pPr><w:rPr><w:rFonts ...
                                % (lv, bullets[lv % 3], left))
                 else:
-                    out.append('<w:lvl w:ilvl="%d"><w:start w:val="%d"/><w:numFmt w:val="%s"/><w:lvlText w:val="%%%d."/><w:lvlJc w:val="left"/>'
+                    out.append('<w:lvl w:ilvl="%d"><w:start w:val="%d"/><w:numFmt w:val="%s"/><w:lvl...
                                '<w:pPr><w:ind w:left="%d" w:hanging="360"/></w:pPr></w:lvl>'
                                % (lv, first_val if lv == first_lvl else 1, fmts[lv % 3], lv + 1, left))
             return "".join(out)
 
         # one abstract definition per ordered list, so every list restarts in every consumer
-        abstracts = ['<w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/>%s</w:abstractNum>' % levels("bullet")]
+        abstracts = ['<w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/...
         nums = ['<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>']
         for k, (start, lvl) in enumerate(self.ordered):
             abstracts.append('<w:abstractNum w:abstractNumId="%d"><w:multiLevelType w:val="hybridMultilevel"/>%s</w:abstractNum>'
@@ -984,13 +984,13 @@ class Docx(object):
                 % (NS_W, "".join(abstracts), "".join(nums)))
 
     def footer_xml(self):
-        return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:ftr xmlns:w="%s" xmlns:r="%s"><w:p><w:pPr><w:pStyle w:val="Footer"/><w:jc w:val="center"/></w:pPr>'
-                '<w:r><w:t xml:space="preserve">Page </w:t></w:r><w:fldSimple w:instr=" PAGE "><w:r><w:t>1</w:t></w:r></w:fldSimple>'
-                '<w:r><w:t xml:space="preserve"> of </w:t></w:r><w:fldSimple w:instr=" NUMPAGES "><w:r><w:t>1</w:t></w:r></w:fldSimple></w:p></w:ftr>' % (NS_W, NS_R))
+        return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:ftr xmlns:w="%s" xmlns:...
+                '<w:r><w:t xml:space="preserve">Page </w:t></w:r><w:fldSimple w:instr=" PAGE "><w:r>...
+                '<w:r><w:t xml:space="preserve"> of </w:t></w:r><w:fldSimple w:instr=" NUMPAGES "><w...
 
     def rels_xml(self):
         base = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
-        x = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">',
+        x = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://...
              '<Relationship Id="rIdStyles" Type="%sstyles" Target="styles.xml"/>' % base,
              '<Relationship Id="rIdNumbering" Type="%snumbering" Target="numbering.xml"/>' % base,
              '<Relationship Id="rIdSettings" Type="%ssettings" Target="settings.xml"/>' % base,
@@ -1004,30 +1004,30 @@ class Docx(object):
 def build_docx(doc, theme, page):
     d = Docx(theme, page)
     document = d.document_xml(doc)
-    ct = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    ct = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.ope...
           '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
           '<Default Extension="xml" ContentType="application/xml"/>'
-          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
-          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
-          '<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>'
-          '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>'
-          '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>'
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-offic...
+          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officed...
+          '<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-offi...
+          '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-offic...
+          '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-office...
           '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
-          '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>')
-    rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
-            '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
-            '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>')
-    core = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
-            'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+          '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-office...
+    rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://s...
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/rel...
+            '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationsh...
+            '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/rel...
+    core = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="h...
+            'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" x...
             '<dc:title>%s</dc:title><dc:creator>%s</dc:creator></cp:coreProperties>' % (xesc(doc["title"]), xesc(doc["author"])))
-    app = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
+    app = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schem...
            '<Application>How to AI doc export</Application></Properties>')
-    settings = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:settings xmlns:w="%s"><w:zoom w:percent="100"/><w:defaultTabStop w:val="720"/>'
-                '<w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>' % NS_W)
+    settings = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:settings xmlns:w="%s"><...
+                '<w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microso...
     parts = [("[Content_Types].xml", ct), ("_rels/.rels", rels), ("docProps/core.xml", core), ("docProps/app.xml", app),
              ("word/document.xml", document), ("word/styles.xml", d.styles_xml()), ("word/numbering.xml", d.numbering_xml()),
-             ("word/settings.xml", settings), ("word/footer1.xml", d.footer_xml()), ("word/_rels/document.xml.rels", d.rels_xml())]
+             ("word/settings.xml", settings), ("word/footer1.xml", d.footer_xml()), ("word/_rels/doc...
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
         for name, data in parts:
@@ -1041,23 +1041,23 @@ def build_docx(doc, theme, page):
 # ------------------------------------------------------------------ HTML
 
 HTML_CSS = """
-:root { --fg: #%(color)s; --head: #%(head)s; --accent: #%(accent)s; --muted: #%(muted)s; --line: #%(border)s; --code: #%(code_fill)s; --th: #%(th_fill)s; --bar: #%(bar)s; }
-@page { size: %(page)s; margin: 0.9in 1in; @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 9pt %(font_css)s; color: #7f7f7f; } }
+:root { --fg: #%(color)s; --head: #%(head)s; --accent: #%(accent)s; --muted: #%(muted)s; --line: #%(...
+@page { size: %(page)s; margin: 0.9in 1in; @bottom-center { content: "Page " counter(page) " of " co...
 * { box-sizing: border-box; }
 html { background: #fff; }
-body { margin: 0; color: var(--fg); background: #fff; font: %(size)spt/1.5 %(font_css)s; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--fg); background: #fff; font: %(size)spt/1.5 %(font_css)s; -webkit-pri...
 main, header { display: block; }
 .page { max-width: 46rem; margin: 2.5rem auto; padding: 0 1.25rem; }
-.doc-title { font-size: %(title)spt; line-height: 1.15; margin: 0 0 .2em; color: var(--head); text-align: %(title_align)s; %(title_rule)s }
+.doc-title { font-size: %(title)spt; line-height: 1.15; margin: 0 0 .2em; color: var(--head); text-a...
 .byline { margin: 0 0 1.8em; color: var(--muted); text-align: %(title_align)s; }
 h1, h2, h3, h4, h5, h6 { color: var(--head); line-height: 1.25; margin: 1.5em 0 .5em; break-after: avoid; }
-h1 { font-size: %(h1)spt; %(h1_caps)s } h2 { font-size: %(h2)spt; } h3 { font-size: %(h3)spt; } h4, h5, h6 { font-size: %(h4)spt; }
+h1 { font-size: %(h1)spt; %(h1_caps)s } h2 { font-size: %(h2)spt; } h3 { font-size: %(h3)spt; } h4, ...
 p, ul, ol, pre, table, blockquote { margin: 0 0 .9em; }
 ul, ol { padding-left: 1.6em; } li { margin: .2em 0; } li > p { margin: .3em 0; } li > ul, li > ol { margin: .2em 0; }
 li.task { list-style: none; margin-left: -1.4em; } li.task .box { display: inline-block; width: 1.4em; }
 a { color: #0563c1; }
 code { font-family: %(mono_css)s; font-size: .9em; background: var(--code); padding: .05em .3em; border-radius: 3px; }
-pre { background: var(--code); border: 1px solid var(--line); padding: .7em .9em; overflow-x: auto; white-space: pre-wrap; break-inside: avoid; }
+pre { background: var(--code); border: 1px solid var(--line); padding: .7em .9em; overflow-x: auto; ...
 pre code { background: none; padding: 0; font-size: .85em; }
 blockquote { border-left: 4px solid var(--bar); padding: .1em 1em; color: var(--muted); font-style: italic; }
 blockquote > :last-child { margin-bottom: 0; }
@@ -1066,7 +1066,7 @@ th, td { border: 1px solid var(--line); padding: .35em .6em; vertical-align: top
 th { background: var(--th); color: #%(th_color)s; } thead { display: table-header-group; } tr { break-inside: avoid; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 1.5em 0; }
 del { color: var(--muted); }
-@media print { .page { max-width: none; margin: 0; padding: 0; } a { color: inherit; text-decoration: none; } a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: var(--muted); word-break: break-all; } a.raw::after { content: none !important; } }
+@media print { .page { max-width: none; margin: 0; padding: 0; } a { color: inherit; text-decoration...
 """
 
 
@@ -1148,7 +1148,7 @@ def html_blocks(blocks, out, seen):
 def build_html(doc, theme, page):
     t = THEMES[theme]
     serif = theme == "formal"
-    font_css = '"Times New Roman", Times, Georgia, serif' if serif else 'Calibri, "Segoe UI", -apple-system, Helvetica, Arial, sans-serif'
+    font_css = '"Times New Roman", Times, Georgia, serif' if serif else 'Calibri, "Segoe UI", -apple...
     mono_css = '"Courier New", Courier, monospace' if serif else 'Consolas, "SF Mono", Menlo, monospace'
     css = HTML_CSS % {
         "color": t["color"], "head": t["head"], "accent": t["accent"], "muted": t["muted"], "border": t["border"],
@@ -1163,9 +1163,9 @@ def build_html(doc, theme, page):
     html_blocks(doc["blocks"], body, {})
     sub = " \u00b7 ".join(x for x in (doc["author"], doc["date"]) if x)
     head = '<header><h1 class="doc-title">%s</h1>%s</header>' % (html.escape(doc["title"], quote=False),
-                                                                '<p class="byline">%s</p>' % html.escape(sub, quote=False) if sub else "")
-    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<meta name="generator" content="doc-coauthoring export.py">\n%s<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n<div class="page">\n%s\n<main>\n%s\n</main>\n</div>\n</body>\n</html>\n'
+                                                                '<p class="byline">%s</p>' % html.es...
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport...
+            '<meta name="generator" content="doc-coauthoring export.py">\n%s<title>%s</title>\n<styl...
             % ('<meta name="author" content="%s">\n' % html.escape(doc["author"], quote=True) if doc["author"] else "",
                html.escape(doc["title"], quote=False), css, head, "\n".join(body))).encode("utf-8")
 
@@ -1182,7 +1182,7 @@ def leftover_warning(text):
     holes = len(PLACEHOLDER_RE.findall(body))
     if notes or holes:
         WARNINGS.append("%d author note%s [[...]] and %d placeholder%s (TBD, TODO, [To be written]) are still in the text; "
-                        "run scripts/doc_check.py check first" % (notes, "" if notes == 1 else "s", holes, "" if holes == 1 else "s"))
+                        "run scripts/doc_check.py check first" % (notes, "" if notes == 1 else "s", ...
 
 
 def build_parser():
@@ -1194,7 +1194,7 @@ def build_parser():
     ap.add_argument("--theme", choices=sorted(THEMES), default="clean", help="clean (default) or formal")
     ap.add_argument("--page", choices=sorted(PAGES), default="letter", help="page size: letter (default) or a4")
     ap.add_argument("--out", help="output path (default: next to the input, or ./document.<ext> for stdin)")
-    ap.add_argument("--json", action="store_true", help="print a JSON summary instead of one status line")
+    ap.add_argument("--json", action="store_true", help="printt a JSON summary instead of one status line")
     return ap
 
 
@@ -1237,9 +1237,9 @@ def main(argv=None):
         sys.stderr.write("export: warning: %s\n" % w)
     if args.json:
         print(json.dumps({"out": str(out), "format": args.to, "bytes": len(data), "title": doc["title"], "author": doc["author"],
-                          "theme": args.theme, "page": args.page, "blocks": count_blocks(doc["blocks"]), "warnings": seen}, indent=2, ensure_ascii=False))
+                          "theme": args.theme, "page": args.page, "blocks": count_blocks(doc["blocks...
     else:
-        print("export: wrote %s (%s, %d KB, %d blocks)" % (show_path(out), args.to, (len(data) + 1023) // 1024, count_blocks(doc["blocks"])))
+        print("export: wrote %s (%s, %d KB, %d blocks)" % (show_path(out), args.to, (len(data) + 102...
     return 0
 
 

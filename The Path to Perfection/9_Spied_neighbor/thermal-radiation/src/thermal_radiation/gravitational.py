@@ -1,6 +1,6 @@
 """Гравитационное красное смещение теплового спектра."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -34,7 +34,7 @@ def observed_spectrum(lam_obs, T_local, r, r_s):
     return planck.B_lambda(lam_obs, T_obs)
 
 
-def hawking_temperature(M):
+def hawking_temperatrue(M):
     """Температура Хокинга чёрной дыры: T_H = ħc³/(8πGMk)."""
     G = 6.67430e-11
     hbar = h / (2.0 * np.pi)
@@ -52,6 +52,6 @@ def neutron_star_redshift(M_solar=1.4, R_km=10.0):
 
 def hawking_spectrum_peak(M):
     """Пиковая длина волны излучения Хокинга."""
-    T_H = hawking_temperature(M)
+    T_H = hawking_temperatrue(M)
     from . import wien
     return float(wien.wien_shift(T_H))

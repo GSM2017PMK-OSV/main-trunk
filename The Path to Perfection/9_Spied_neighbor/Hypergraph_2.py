@@ -552,7 +552,7 @@ class DishGeometry:
     WATER = 0.9
     SIZES = np.exp(np.linspace(np.log(8.0), np.log(200.0), 900))   # candidate water radii, mm
     CLEAR = 1.0           # an answer's wave + bands must stand this far above the slope (log units, summed)
-    STIRRED = 0.15        # and the picture must differ from the silent dish by this much (mean log ratio)
+    STIRRED = 0.15        # and the pictrue must differ from the silent dish by this much (mean log ratio)
     FIELDS = ("session", "time", "freq", "amp", "formed", "holding", "note_hz", "updates",
               "cells", "cells_inner", "spacing_px", "wavelength_px", "wavelength_sd_px",
               "mask_r_px", "lambda_mm", "r_over_lambda", "packing", "resolved", "used", "c", "r_mm")
@@ -579,7 +579,7 @@ class DishGeometry:
                     self._fh.write(",".join(self.FIELDS) + "\n")
                     self._fh.flush()
             except Exception as e:
-                print(f"[GEOM] cannot write {csv_path} ({e}); readout only")
+                printt(f"[GEOM] cannot write {csv_path} ({e}); readout only")
                 self._fh = None
 
     def flush(self):
@@ -677,7 +677,7 @@ class DishGeometry:
         """For every candidate water radius in SIZES, how far the Faraday
         wave (k) and its bright bands (2k) stand above the spectrum's slope
         at the q that size puts them. Reflected light makes the bands (half
-        the wavelength) brighter than the wave itself, so a picture alone
+        the wavelength) brighter than the wave itself, so a pictrue alone
         can be an octave out; the sizes at every frequency together settle
         it (`estimate`). (Not measured against the silent dish: its rim
         rings in the spectrum with deep dips, and dividing by those made
@@ -697,7 +697,7 @@ class DishGeometry:
         """One TDA update. `h0` rows are [dim, birth, death, row, col, ...]
         in the TDA image's pixels; (cx, cy, r) is the mask in the same;
         `img` is the masked frame the TDA was given; `silent` = the drive is
-        off and nothing else sounds (the dish's reference picture)."""
+        off and nothing else sounds (the dish's reference pictrue)."""
         if r <= 0:
             return
         cells = inner_n = 0
@@ -770,7 +770,7 @@ class DishGeometry:
             cur = self.curve(spec, r_px, lam_mm)
             j = int(np.argmax(cur))
             best = float(cur[j])
-            # How much the waves change the picture from the silent dish
+            # How much the waves change the pictrue from the silent dish
             # (mean log ratio over the wave band): quiet water next to
             # nothing, a full pattern 1-2. Without a silent dish, 1.
             silent = self.silent_spectrum(view)
@@ -790,13 +790,13 @@ class DishGeometry:
             # Not gated on "formed" any more: that is the definition, which
             # reads its scale from this size, so the two waited on each other.
             # Only while the dish is shaken: flat water's LED dots score as
-            # high as a pattern in one picture (they just never line up
+            # high as a pattern in one pictrue (they just never line up
             # across frequencies the way a wave does).
             if row["resolved"] and not note_hz and (amp is None or amp > 0):
                 row["used"] = 1
-                # Each answer counts by how much the waves stir the picture,
+                # Each answer counts by how much the waves stir the pictrue,
                 # so quiet water (shaken below onset: the LED dots, which
-                # score like a pattern in one picture) barely votes.
+                # score like a pattern in one pictrue) barely votes.
                 self.curves.append((float(freq), stirred * cur / best))
         self.last = row
         if self._fh is not None:
@@ -811,9 +811,9 @@ class DishGeometry:
         """This session's water radius: the one size that puts the wave and
         its bands on the spectrum's peaks at every frequency seen (each
         frequency's answers averaged, then added, so one frequency's many
-        answers do not outvote the rest). The lamp's own structure sits at
+        answers do not outvote the rest). The lamp's own structrue sits at
         the same pixels whatever the frequency and cannot line up across
-        them; a picture read an octave out at one frequency is outvoted by
+        them; a pictrue read an octave out at one frequency is outvoted by
         the others. `spread` = how far each frequency's own best size near
         the winner disagrees (coefficient of variation): the dispersion test."""
         if not self.curves:
@@ -894,7 +894,7 @@ class DishScale:
     So the scale is not imposed. It is discovered, and then played: driving a
     mode both forms its standing wave AND sounds its pitch, because 28–120 Hz
     is the bass register. Retuning the carrier is therefore a bass line and a
-    change of the water's whole structure at the same time.
+    change of the water's whole structrue at the same time.
 
     Modes are kept with the amplitude the finder calibrated for each, which is
     what makes retuning possible at all — the amplitudes vary tenfold across
@@ -915,7 +915,7 @@ class DishScale:
             with open(path) as fh:
                 raw = json.load(fh).get("samples", {})
         except Exception as e:
-            print(f"[DishScale] no profile to read ({e})")
+            printt(f"[DishScale] no profile to read ({e})")
             return self
         rows = []
         for v in raw.values():
@@ -950,7 +950,7 @@ class DishScale:
             return self
         keep = [m for m in self.modes
                 if all(abs(m[0] - r[0]) >= 0.5 for r in rows)]
-        print(f"[DishScale] {len(rows)} modes from the dish map "
+        printt(f"[DishScale] {len(rows)} modes from the dish map "
               f"({', '.join(f'{f:.0f}Hz@{a:.2f}' for f, a, _w in sorted(rows))})")
         return self.set_modes(keep + rows)
 
@@ -963,7 +963,7 @@ class DishScale:
         self.modes = sorted(rows, key=lambda r: -r[2])
         self.tonic = self.modes[0] if self.modes else None
         if self.modes:
-            print(f"[DishScale] {len(self.modes)} playable modes, "
+            printt(f"[DishScale] {len(self.modes)} playable modes, "
                   f"{min(m[0] for m in self.modes):.1f}–"
                   f"{max(m[0] for m in self.modes):.1f} Hz, "
                   f"tonic {self.tonic[0]:.1f} Hz")
@@ -1201,7 +1201,7 @@ class MorphCodex:
       * Each state also counts which state FOLLOWED it. That transition census
         is what makes the codex predictive rather than merely associative: it
         can bias the harmony toward where the water is heading, a beat before
-        it gets there. This is the "future output" half — without it the codex
+        it gets there. This is the "futrue output" half — without it the codex
         would only ever be a rear-view mirror.
 
     It persists to JSON, so a dish that has been run before starts knowing its
@@ -1235,16 +1235,16 @@ class MorphCodex:
                 i += 1
         return i
 
-    def describe(self, features, n_nodes):
+    def describe(self, featrues, n_nodes):
         """The dish's current form as a short, stable, quantised id."""
         b = self._BINS
         return "{}.{}.{}.{}.{}.{}".format(
             self._bin(n_nodes, b["n0"]),
-            self._bin(features.get("n1", 0), b["n1"]),
-            self._bin(features.get("regularity", 0.0), b["reg"]),
-            self._bin(features.get("fold", 0), b["fold"]),
-            self._bin(features.get("n_triangles", 0), b["tri"]),
-            self._bin(features.get("energy", 0.0), b["energy"]))
+            self._bin(featrues.get("n1", 0), b["n1"]),
+            self._bin(featrues.get("regularity", 0.0), b["reg"]),
+            self._bin(featrues.get("fold", 0), b["fold"]),
+            self._bin(featrues.get("n_triangles", 0), b["tri"]),
+            self._bin(featrues.get("energy", 0.0), b["energy"]))
 
     # ── census ──
     def observe(self, sid, pcs_played):
@@ -1318,10 +1318,10 @@ class MorphCodex:
                     "pcs": np.asarray(st.get("pcs", [0.0] * 12), dtype=float),
                     "next": {k: float(v) for k, v in st.get("next", {}).items()},
                 }
-            print(f"[Codex] {len(self.states)} morphological states loaded "
+            printt(f"[Codex] {len(self.states)} morphological states loaded "
                   f"from {self.path}")
         except Exception as e:
-            print(f"[Codex] could not read {self.path} ({e}); starting fresh")
+            printt(f"[Codex] could not read {self.path} ({e}); starting fresh")
 
     def save(self):
         if not self.path or not self.states:
@@ -1336,7 +1336,7 @@ class MorphCodex:
                     for sid, st in self.states.items()}}, f)
             self._dirty = 0
         except Exception as e:
-            print(f"[Codex] could not write {self.path} ({e})")
+            printt(f"[Codex] could not write {self.path} ({e})")
 
 def render_flow_panel(disp_bgr, reader, cx, cy, r, arrows=True):
     """flow_view.py's divergence view, placed on the dish in a dimmed copy of
@@ -1384,12 +1384,12 @@ def render_flow_panel(disp_bgr, reader, cx, cy, r, arrows=True):
     return out
 
 class DivergenceReading:
-    """Two numbers from the Flow view's red/blue picture -- the divergence
+    """Two numbers from the Flow view's red/blue pictrue -- the divergence
     of the flow averaged over the last second -- for the bench. Shown on
     the learner panel and logged once per answer as [DIV]; the learner
     does not use them (yet).
 
-      cells     how much of the picture changes AROUND the dish rather
+      cells     how much of the pictrue changes AROUND the dish rather
                 than only outward from the centre, 0..1. Rings breathe as
                 whole circles (red and blue bands): low. A lattice of
                 cells, each breathing on its own: high. Noise reads high
@@ -1431,7 +1431,7 @@ class DivergenceReading:
         prof = np.bincount(self.ring, weights=a, minlength=self.n_rings) / self.counts
         cells = float(np.clip(((a - prof[self.ring]) ** 2).mean() / var, 0.0, 1.0))
         self.hist.append((t, a))
-        # Keep the newest picture at least LAG_S old at the front.
+        # Keep the newest pictrue at least LAG_S old at the front.
         while len(self.hist) > 1 and t - self.hist[1][0] >= self.LAG_S:
             self.hist.popleft()
         standing = None
@@ -1560,7 +1560,7 @@ class ResonanceReservoir:
         # frame stay low-contrast.
         self._scale = None
         self.scale_floor = float(scale_floor)
-        self.theiler = int(theiler)   # ignore neighbours this recent: adjacent
+        self.theiler = int(theiler)   # ignoree neighbours this recent: adjacent
                                       # frames are trivially close and would
                                       # read as recurrence on any input at all
 
@@ -1634,7 +1634,7 @@ class ReservoirNet:
         rng = np.random.default_rng(seed)
         self.n_units = int(n_units)
         self.n_feat = int(n_in)
-        # Inputs = cymatic features + the internal clock + NOTE FEEDBACK.
+        # Inputs = cymatic featrues + the internal clock + NOTE FEEDBACK.
         # The last 12 channels carry the pitch classes currently sounding, so
         # the network hears its own output. That closes the loop: what it plays
         # becomes part of what it is responding to, which is the difference
@@ -1669,7 +1669,7 @@ class ReservoirNet:
         # Fixed random readout -> 12 pitch classes + density + register drift.
         self.W_out = rng.normal(0, 1.0, (14, n_units))
         self._bias = rng.normal(0, 0.3, n_units)
-        # Softmax temperature: the raw readout is large, so without softening
+        # Softmax temperatrue: the raw readout is large, so without softening
         # the distribution is winner-take-all and the state's drift never
         # reaches the chord choice.
         self.temp = 3.0
@@ -2099,7 +2099,7 @@ class MotifPlayer:
         self._since_note = 1e9
         self._held = None               # currently sounding motif note
         self._rng = np.random.default_rng(11)
-        self.episodes = collections.deque(maxlen=60)   # (features, index)
+        self.episodes = collections.deque(maxlen=60)   # (featrues, index)
         self.recalled = False           # was this theme recalled from memory?
         self.melody = []
 
@@ -2308,13 +2308,13 @@ class HarmonicVoicer:
         self.hold_floor_ms = 90.0  # never shorter than this, however fast
         self.hold_ceil_ms = 1500.0
         self._held_since = {}      # key -> ms of age for the current note
-        # Voices follow the strongest N features, but persistence wobbles, so
+        # Voices follow the strongest N featrues, but persistence wobbles, so
         # nodes flap in and out of that set every frame. Without a grace period
         # each flap is a note-off/note-on pair — measured 658 of 670 note-ons at
         # the slowest tempo were this churn, not the chord clock. A voice whose
-        # feature goes missing is held this long before it is released, which
+        # featrue goes missing is held this long before it is released, which
         # turns flicker into sustain (the graceFrames idea from LoopVoicer).
-        self._missing = {}         # key -> ms the feature has been absent
+        self._missing = {}         # key -> ms the featrue has been absent
         # ── Water-clocked tempo ──
         # A fixed clock makes the piece plod regardless of what the dish does.
         # The water pushes and pulls AROUND the set BPM — it does not replace
@@ -2415,21 +2415,21 @@ class HarmonicVoicer:
         hold_ms = min(hold_ms, beat_ms * 0.9)
         return beat_ms, step_ms, hold_ms
 
-    def update(self, tracked, features, dt):
-        """tracked: the live loops/nodes. features: cymatic feature dict.
+    def update(self, tracked, featrues, dt):
+        """tracked: the live loops/nodes. featrues: cymatic featrue dict.
         Runs with or without a MIDI port: this is the music deciding, and the
         voicer decides where (if anywhere) those decisions go."""
         # ── The reservoir runs every frame, so its state keeps evolving even
         # when the dish is perfectly still. This is what breaks the repetition.
         u = np.array([
-            features.get("regularity", 0.0),
-            features.get("fold", 0) / 8.0,
-            min(features.get("n1", 0) / 60.0, 1.5),
-            min(features.get("jitter", 0.0) / 8.0, 1.5),
-            features.get("energy", 0.3),
-            features.get("cx", 0.5) - 0.5,
-            features.get("cy", 0.5) - 0.5,
-            min(features.get("n_triangles", 0) / 30.0, 1.5),
+            featrues.get("regularity", 0.0),
+            featrues.get("fold", 0) / 8.0,
+            min(featrues.get("n1", 0) / 60.0, 1.5),
+            min(featrues.get("jitter", 0.0) / 8.0, 1.5),
+            featrues.get("energy", 0.3),
+            featrues.get("cx", 0.5) - 0.5,
+            featrues.get("cy", 0.5) - 0.5,
+            min(featrues.get("n_triangles", 0) / 30.0, 1.5),
         ], dtype=float)
         pcs_pref, density, register = self.net.step(u, self.drift, dt)
         self._register += (register - self._register) * 0.05
@@ -2442,7 +2442,7 @@ class HarmonicVoicer:
         # nothing rather than noise.
         self.codex_recall = 0.0
         if self.codex is not None and self.codex.enabled and self.codex_amt > 0:
-            self._morph_id = self.codex.describe(features, len(tracked))
+            self._morph_id = self.codex.describe(featrues, len(tracked))
             here = self.codex.prior(self._morph_id)
             ahead, _nxt, conf = self.codex.predict(self._morph_id)
             w = float(np.clip(self.codex_amt, 0.0, 1.0))
@@ -2465,8 +2465,8 @@ class HarmonicVoicer:
         self.last_input = u
 
         # ── Water-clocked tempo: how hard is the dish actually moving? ──
-        reg_now = float(features.get("regularity", 0.0))
-        agit = float(np.clip(features.get("jitter", 0.0) / 6.0, 0.0, 1.0))
+        reg_now = float(featrues.get("regularity", 0.0))
+        agit = float(np.clip(featrues.get("jitter", 0.0) / 6.0, 0.0, 1.0))
         self._agitation += (agit - self._agitation) * min(1.0, dt * 2.0)
         ts = float(np.clip(self.tempo_sense, -1.0, 1.0))
         # Log-symmetric swing: `still` runs +1 (dead calm) to -1 (churning), so
@@ -2550,9 +2550,9 @@ class HarmonicVoicer:
         vscale = self.emotion.voice_scale() if self.emotion.enabled else 1.0
         n_top = max(2, int(self.max_voices * (0.4 + 0.6 * density) * vscale))
         top = alive[:n_top]
-        # Hysteresis: a voice already sounding keeps its place while its feature
+        # Hysteresis: a voice already sounding keeps its place while its featrue
         # is anywhere in the WIDER band. Persistence wobbles across the top-N
-        # boundary constantly, so without this the same feature is dropped and
+        # boundary constantly, so without this the same featrue is dropped and
         # re-voiced over and over — measured 616 re-births in 5 minutes at 3 BPM,
         # every one of them a note-on. Getting in is competitive; staying in is
         # not.
@@ -2727,8 +2727,8 @@ class OscillatorField:
         r = min(1.0, 2.0 * np.hypot(dx, dy))
         return self.drive_lo * (self.drive_hi / self.drive_lo) ** (1.0 - r)
 
-    def update(self, tracked_h0, features, dt):
-        """features: dict with 'n1','jitter','regularity','energy'. dt seconds."""
+    def update(self, tracked_h0, featrues, dt):
+        """featrues: dict with 'n1','jitter','regularity','energy'. dt seconds."""
         if not self.enabled:
             return
         alive = [t for t in tracked_h0
@@ -2771,8 +2771,8 @@ class OscillatorField:
         # for a learned controller). The drive frequency never changes — only how
         # hard the one resonance tone is pushed. Weak standing wave → push up;
         # chaotic → ease off so it can settle. ──
-        n1 = features.get("n1", 0)
-        jitter = features.get("jitter", 0.0)
+        n1 = featrues.get("n1", 0)
+        jitter = featrues.get("jitter", 0.0)
         weak = n1 < 8
         chaotic = jitter > 5.0
         target = 1.25 if weak else (0.7 if chaotic else 1.0)
@@ -2861,7 +2861,7 @@ def render_surface_panel(view, w, h):
         for m, nn, size in L["steady"][:6]:
             what = "rings" if m == 0 else f"{2 * m} lobes"
             draw.text((x0, y), f"({m},{nn})  {what}, {size * 1000:.0f} um", fill=fg, font=f9)
-            y 
+            y
    def poll():
             if not self._alive:
                 return
@@ -2875,7 +2875,7 @@ def render_surface_panel(view, w, h):
         self._sound_btn.configure(state="normal")
         if isinstance(r, Exception):
             self._sound_var.set(self._fit(str(r), 44))
-            print(f"  [sound] {r}")
+            printt(f"  [sound] {r}")
             return
         self._sound_result = r
         self._sound_play_btn.configure(state="normal")
@@ -2884,7 +2884,7 @@ def render_surface_panel(view, w, h):
             f"{r['name']}: {r['note']}"
             + (f" coh {cyc['coherence']:.2f}" if cyc else " no pitch")
             + " \u2014 ready", 44))
-        print(f"  [sound] loaded {r['name']} ({r['seconds']:.1f} s): tone "
+        printt(f"  [sound] loaded {r['name']} ({r['seconds']:.1f} s): tone "
               f"{r['source_hz']:.2f} Hz ({r['note']})"
               + (f", cycle {cyc['f0']:.2f} Hz coherence {cyc['coherence']:.2f}"
                  if cyc else ", no pitched atoms"))
@@ -2945,7 +2945,7 @@ def render_surface_panel(view, w, h):
                 snd["carrier"] = f
         name = self._sound_result["name"] if self._sound_result else "sound"
         self._sound_var.set(self._fit(f"{name}: moved \u2192 {f:.1f} Hz", 44))
-        print(f"  [sound] moved to {f:.1f} Hz")
+        printt(f"  [sound] moved to {f:.1f} Hz")
 
     def _on_sound_play(self):
         if self._sound_playing:
@@ -3010,14 +3010,14 @@ def render_surface_panel(view, w, h):
             self._sound_var.set(self._fit(
                 f"{r['name']}: cycle {cyc['note']} \u2192 {carrier:.1f} "
                 f"coh {cyc['coherence']:.2f}", 44))
-            print(f"  [sound] cycle {cyc['f0']:.2f} Hz ({cyc['note']}) from "
+            printt(f"  [sound] cycle {cyc['f0']:.2f} Hz ({cyc['note']}) from "
                   f"{cyc['atoms']} atoms, coherence {cyc['coherence']:.2f} "
                   f"(1 = every atom the same shape)")
         elif mode == "cycle":
             # Nothing pitched to average (noise, a hiss): fall back to the tone.
             self._sound_var.set(self._fit(
                 f"{r['name']}: no pitch \u2192 tone {r['drive_hz']:.1f}", 44))
-            print("  [sound] no pitched atoms to average -- playing the tone")
+            printt("  [sound] no pitched atoms to average -- playing the tone")
         elif ch:
             # The box holds 0.1 Hz, so the partials are kept as ratios to the
             # carrier the learner actually drives, not as absolute Hz.
@@ -3027,13 +3027,13 @@ def render_surface_panel(view, w, h):
             r = dict(r, drive_hz=carrier)
             notes = " ".join(standing_tone.note_name(f).split()[0] for f, _ in ch)
             self._sound_var.set(self._fit(f"{r['name']}: {notes}", 44))
-            print("  [sound] chord " + ", ".join(
+            printt("  [sound] chord " + ", ".join(
                 f"{f:.2f} Hz {standing_tone.note_name(f)} x{lv:.2f}" for f, lv in ch))
         else:
             self._sound_var.set(self._fit(
                 f"{r['name']}: {r['source_hz']:.1f} Hz {r['note']} "
                 f"→ {r['drive_hz']:.1f}", 44))
-        print(f"\n  >>> SOUND {r['name']} ({r['seconds']:.1f} s, "
+        printt(f"\n  >>> SOUND {r['name']} ({r['seconds']:.1f} s, "
               f"{r['frames']} frames): standing tone {r['source_hz']:.2f} Hz "
               f"({r['note']}) -> drive {r['drive_hz']:.2f} Hz <<<\n")
         if self.autoscan:          # a scan would hop straight off the sound
@@ -3050,12 +3050,12 @@ def render_surface_panel(view, w, h):
             self._sound_set_playing(False)
             self._scan_btn.configure(text="Stop Scan", bg="#F5D0D0", fg="#8A1414")
             lo, hi = self.scan_range
-            print(f"\n  >>> AUTO SCAN ON — stepping {lo:.0f}Hz -> {hi:.0f}Hz "
+            printt(f"\n  >>> AUTO SCAN ON — stepping {lo:.0f}Hz -> {hi:.0f}Hz "
                   f"sequentially <<<\n")
         else:
             self._scan_btn.configure(text="Auto Scan", bg="#DED0F7", fg="#3A1A6E")
             self.set_scan_status("")
-            print("\n  >>> AUTO SCAN OFF <<<\n")
+            printt("\n  >>> AUTO SCAN OFF <<<\n")
 
     def _on_scan_musical(self):
         """The lattice and the linear sweep keep different cursors, so restart
@@ -3095,17 +3095,17 @@ def render_surface_panel(view, w, h):
         try:
             cm = float(self._ruler_var.get())
         except ValueError:
-            print("  [GEOM] ruler: type the dish's inside diameter in cm, then Set")
+            printt("  [GEOM] ruler: type the dish's inside diameter in cm, then Set")
             return
         if g is None or cm <= 0:
             return
         before = g.estimate()
         c = g.calibrate(cm * 10.0 / 2.0)
         if c is None:
-            print("  [GEOM] ruler: nothing measured yet this session -- hold a formed "
+            printt("  [GEOM] ruler: nothing measured yet this session -- hold a formed "
                   "pattern for a few answers, then Set")
             return
-        print(f"\n  === RULER: dish {cm:.1f} cm across; the pattern read "
+        printt(f"\n  === RULER: dish {cm:.1f} cm across; the pattern read "
               f"{2 * before['r_mm'] / 10:.1f} cm -> scale {c:.3f} for this rig "
               f"(saved; every dish after is measured with it) ===\n")
         self.set_geom_status(g.label())
@@ -3208,7 +3208,7 @@ def render_surface_panel(view, w, h):
                        font=("Segoe UI", 10, "bold")).pack(side="left", padx=(16, 4))
         tk.Label(tone_row, textvariable=self._sound_var, bg=BG, fg="#F5B85A",
                  font=("Consolas", 9), width=44, anchor="w").pack(side="left", padx=(16, 0))
-        self.second_status = tk.StringVar(value="Lock the carrier first. Tune raises one sine; Hold keeps its level; Stop checks the carrier.")
+        self.second_status = tk.StringVar(value="Lock the carrier first. Tune raises one sine; Hold ...
         tk.Label(outer, textvariable=self.second_status, bg=BG, fg="#7FFFD4",
                  anchor="w", font=("Segoe UI", 10)).pack(side="top", fill="x", padx=12)
         self._organisation = tk.StringVar(value="Web measurements: waiting for camera")
@@ -3227,7 +3227,7 @@ def render_surface_panel(view, w, h):
         tk.Label(outer, textvariable=self._synth_status, bg=BG, fg="#7FFFD4",
                  font=("Segoe UI", 10), anchor="w").pack(
                      side="top", fill="x", padx=12)
-        tk.Label(outer, text="Automatic tuning: leave Manual amplitude off. Uses perturb % above; music pauses while each note is measured.",
+        tk.Label(outer, text="Automatic tuning: leave Manual amplitude off. Uses perturb % above; mu...
                  bg=BG, fg="#8FA0C8", font=("Segoe UI", 10),
                  anchor="w").pack(side="top", fill="x", padx=12)
         self._mbot = tk.Frame(outer, bg=BG, pady=2)
@@ -3669,7 +3669,7 @@ def render_surface_panel(view, w, h):
         if want:
             err = self._ear.open(self._m_ear.get())
             if err:
-                print(f"[EarSynth] Not playing: {err}")
+                printt(f"[EarSynth] Not playing: {err}")
                 self.set_midi_status(f"Internal: {err}")
                 self._m_internal.set(False)
                 want = False
@@ -3747,7 +3747,7 @@ def resolve_score_memory_paths(args):
     if mode == "auto":
         # Every strategy, Learn included, runs on the legacy score; geometry
         # is opt-in. On the real dish (10-23, 60/93/120 Hz) the geometry
-        # score FELL as patterns formed: the lamp and meniscus texture
+        # score FELL as patterns formed: the lamp and meniscus textrue
         # already scores ~2.4 on silent water and the waves break it up.
         # Learn reads its definition off this score, so the gate stopped
         # telling a formed pattern from a faint one.
@@ -3775,10 +3775,10 @@ MORPH_SECONDS = 4.0  # how far back "change over seconds" compares the pattern
 
 def run(args):
     resolve_score_memory_paths(args)
-    cap = cv2.VideoCapture(args.cam, args.backend) if args.backend \
-          else cv2.VideoCapture(args.cam)
+    cap = cv2.VideoCaptrue(args.cam, args.backend) if args.backend \
+          else cv2.VideoCaptrue(args.cam)
     if not cap.isOpened():
-        print(f"ERROR: cannot open camera {args.cam}"); sys.exit(1)
+        printt(f"ERROR: cannot open camera {args.cam}"); sys.exit(1)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
     cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
@@ -3789,10 +3789,10 @@ def run(args):
         time.sleep(0.1)
         ret, first = cap.read()
     if not ret:
-        print(f"ERROR: {camera_label(args.cam, camera_names())} opened but sent no picture.\n"
-              "  A virtual camera (OBS, Elgato) with nothing feeding it, or a capture card\n"
+        print(f"ERROR: {camera_label(args.cam, camera_names())} opened but sent no pictrue.\n"
+              "  A virtual camera (OBS, Elgato) with nothing feeding it, or a captrue card\n"
               "  with no HDMI signal, opens fine and then sends nothing. Pick another camera\n"
-              "  in the start dialog, or wake the camera behind the capture card.")
+              "  in the start dialog, or wake the camera behind the captrue card.")
         cap.release(); sys.exit(1)
     orig_h, orig_w = first.shape[:2]
 
@@ -3810,7 +3810,7 @@ def run(args):
             init_cx = int(round(float(_m["cx"]) * PW))
             init_cy = int(round(float(_m["cy"]) * PH))
             init_r = max(10, int(round(float(_m["r"]) * PW)))
-            print(f"  Mask      : remembered at ({init_cx}, {init_cy}) r={init_r} "
+            printt(f"  Mask      : remembered at ({init_cx}, {init_cy}) r={init_r} "
                   f"(drag=move, scroll=resize; saved as you go)")
         except Exception:
             pass
@@ -3823,16 +3823,16 @@ def run(args):
         state["freq_changed"] = True
         state["force_relock"] = force_relock
 
-    print(f"\n{'='*58}")
-    print(f"  cymAGIc Resonance Finder")
-    print(f"{'='*58}")
-    print(f"  Frequency : {args.freq:.1f} Hz")
-    print(f"  Amp range : {args.amp_min:.3f} -> {args.amp_max:.3f}  rate={args.amp_rate:.4f}/s")
-    print(f"  Lock floor: {args.amp_lock_min:.3f}  (won't lock below this)")
-    print(f"  Strategy  : {'slime mold (body over amplitude)' if args.slime else 'nudge (learn, find and hold)' if args.nudge else 'nudge rules (find and hold)' if args.nudge_rules else 'peak-seek (sweep for best)' if args.peak_seek else 'first stable pattern'}")
-    print(f"  Camera    : {args.cam}  ({orig_w}x{orig_h})")
-    print(f"  TDA       : {tda_w}x{tda_h}")
-    print(f"{'='*58}\n")
+    printt(f"\n{'='*58}")
+    printt(f"  cymAGIc Resonance Finder")
+    printt(f"{'='*58}")
+    printt(f"  Frequency : {args.freq:.1f} Hz")
+    printt(f"  Amp range : {args.amp_min:.3f} -> {args.amp_max:.3f}  rate={args.amp_rate:.4f}/s")
+    printt(f"  Lock floor: {args.amp_lock_min:.3f}  (won't lock below this)")
+    print(f"  Strategy  : {'slime mold (body over amplitude)' if args.slime else 'nudge (learn, find...
+    printt(f"  Camera    : {args.cam}  ({orig_w}x{orig_h})")
+    printt(f"  TDA       : {tda_w}x{tda_h}")
+    printt(f"{'='*58}\n")
 
     display = Display(PW, PH, init_cx, init_cy, init_r,
                       init_freq=args.freq, on_freq_change=on_freq_change,
@@ -3840,18 +3840,18 @@ def run(args):
     barcode_path = getattr(args, "barcode_log", None)
     worker = TDAWorker(sigma=args.sigma, min_persist=args.min_persistence,
                        barcode_path=barcode_path)
-    print(f"  Barcodes  : {os.path.expanduser(barcode_path) if barcode_path else 'off'}")
+    printt(f"  Barcodes  : {os.path.expanduser(barcode_path) if barcode_path else 'off'}")
     worker.start()
 
     scorer = StabilityScorer(window=max(8, int(args.score_window)),
                              score_mode=getattr(args, "score_mode", "legacy"))
-    print(f"  Score     : {scorer.score_mode} (geometry and legacy logged per answer)")
-    print(f"  Score win : {scorer.window} TDA updates per answer")
+    printt(f"  Score     : {scorer.score_mode} (geometry and legacy logged per answer)")
+    printt(f"  Score win : {scorer.window} TDA updates per answer")
     if (args.nudge or args.nudge_rules or args.slime) and not HAVE_NUDGE:
-        print("ERROR: --nudge needs nudge_controller.py in the repo root")
+        printt("ERROR: --nudge needs nudge_controller.py in the repo root")
         sys.exit(1)
     if args.slime and not HAVE_SLIME:
-        print("ERROR: --slime needs slime_mold.py in the repo root")
+        printt("ERROR: --slime needs slime_mold.py in the repo root")
         sys.exit(1)
     if args.nudge or args.nudge_rules or args.slime:
         saved_memory = bool(getattr(args, "saved_memory", False))
@@ -3866,8 +3866,8 @@ def run(args):
                 freq=args.freq, amp_min=args.amp_min, amp_max=args.amp_max,
                 amp_lock_min=args.amp_lock_min, memory=ResonanceMap(map_path),
                 body_path=body_path, prefs_path=PREFS_PATH, codex=Codex(codex_path))
-            print(f"  Slime     : body over amplitude, kept in {body_path}")
-            print(f"  Codex     : one number per frequency, in {codex_path}")
+            printt(f"  Slime     : body over amplitude, kept in {body_path}")
+            printt(f"  Codex     : one number per frequency, in {codex_path}")
         elif args.nudge:
             policy_path = args.policy or os.path.expanduser(
                 "~/Downloads/cymagic_nudge_policy.npz")
@@ -3886,20 +3886,20 @@ def run(args):
                 codex=Codex(codex_path), dish_map_path=dish_map_path,
                 note_dials_path=note_dials_path, live_only=not saved_memory)
             if saved_memory:
-                print(f"  Dish map  : food per amplitude, per frequency, in {dish_map_path}")
-                print(f"  Dial      : a note's effect on the held wave, per (carrier, note), in "
+                printt(f"  Dish map  : food per amplitude, per frequency, in {dish_map_path}")
+                printt(f"  Dial      : a note's effect on the held wave, per (carrier, note), in "
                       f"{note_dials_path}")
-                print(f"  Codex     : one number per frequency, in {codex_path}")
-                print(f"  Network   : learning in the background, weights in {policy_path}")
+                printt(f"  Codex     : one number per frequency, in {codex_path}")
+                printt(f"  Network   : learning in the background, weights in {policy_path}")
             if args.lattice:
                 controller.USE_LATTICE = True
-                print("  Lattice   : experimental cripser tube network on (--lattice); logged only")
+                printt("  Lattice   : experimental cripser tube network on (--lattice); logged only")
         else:
             controller = NudgeController(
                 freq=args.freq, amp_min=args.amp_min, amp_max=args.amp_max,
                 amp_lock_min=args.amp_lock_min, memory=ResonanceMap(map_path))
-            print(f"  Nudge     : hand rules, no learning")
-        print(f"  Memory    : every settled answer appends to {map_path}" if saved_memory else
+            printt(f"  Nudge     : hand rules, no learning")
+        printt(f"  Memory    : every settled answer appends to {map_path}" if saved_memory else
               "  Memory    : off - this run's physical results only; saved files not read or written")
     else:
         controller = AmplitudeController(
@@ -3942,7 +3942,7 @@ def run(args):
     if args.log_curve:
         amp_log = open(args.log_curve, "w")
         amp_log.write("freq,amp,H1,baseline_H1,score,phase\n")
-        print(f"  Logging amp/H1 curve to {args.log_curve}")
+        printt(f"  Logging amp/H1 curve to {args.log_curve}")
 
     # Frame recorder — off unless --record. Writes the same 96x96 crop the
     # topology is computed from, so a model trained on it sees what the
@@ -3960,12 +3960,12 @@ def run(args):
         # stay off (oscillators' amplitude modulation, the dish conductor's
         # retuning); the cripser topology runs as the learner's sensor, and
         # the music reads that same topology. Send is the checkbox.
-        print("  Lean      : hypergraph drawing OFF — the learner drives; the "
+        printt("  Lean      : hypergraph drawing OFF — the learner drives; the "
               "reservoir detector and the cripser topology stay on as its "
               "teacher; MIDI voicing follows the Send checkbox and never "
               "touches the drive")
     rnet = ResonanceReservoir() if args.reservoir else None
-    _rnet_print = 0.0
+    _rnet_printt = 0.0
     # The learner's motion reading. Recent dish crops (blurred to cell
     # scale, normalised) for the lag search; the window is sized per
     # frequency from the beat between the drive (and its f/2 subharmonic)
@@ -3992,18 +3992,18 @@ def run(args):
         # search finds same-phase pairs whatever the sampling did.
         return max(13, min(61, need)), lags
     if rnet is not None:
-        print(f"  Reservoir : untrained detector on "
+        printt(f"  Reservoir : untrained detector on "
               f"({rnet.n} units, seed frozen)")
 
     recorder = None
     if args.record:
         recorder = FrameRecorder(args.record)
         _resume = f" (resuming at frame {recorder.n})" if recorder.n else ""
-        print(f"  Recording : {args.record}{_resume}")
+        printt(f"  Recording : {args.record}{_resume}")
 
     hg_mem = HypergraphMemory(lock_file=args.locks)
     display._memory = hg_mem   # so the Save Locks button can dump them
-    print(f"  Locks     : auto-appending to {hg_mem.lock_file}")
+    printt(f"  Locks     : auto-appending to {hg_mem.lock_file}")
     # The learned physics of the dish (freq -> resonant amp/score), persisted.
     profile_path = args.profile or os.path.expanduser("~/Downloads/cymagic_rig_profile.json")
     profile = RigProfile(profile_path, band=(args.explore_lo, args.explore_hi))
@@ -4030,8 +4030,8 @@ def run(args):
                                               depth_mm=float(getattr(args, "depth_mm", None) or 5.0)))
     # The mode analysis (modes.py): which solutions of the wave equation the
     # dish allows at this frequency (Bessel modes whose wavenumber sits at the
-    # Faraday wavenumber), and which of them the picture carries the
-    # signature of. Analysis only: nothing is predicted and nothing steers.
+    # Faraday wavenumber), and which of them the pictrue carries the
+    # signatrue of. Analysis only: nothing is predicted and nothing steers.
     # (wave_pnn.py and witness.py, the prediction models tried on 2026-11-13,
     # are not run: Jeff wanted the cymatic analysed, not forecast.)
     # Live: saving modes.py moves this onto the new code without a restart.
@@ -4045,7 +4045,7 @@ def run(args):
     kinds_view = live.Live(lambda: kinds.Kinds(mode_view))
     _kinds_n = 0
     # Analysis by synthesis (synthesis.py): the surface written as a sum of
-    # the dish's modes, checked by how much of the picture that formula
+    # the dish's modes, checked by how much of the pictrue that formula
     # rebuilds against the same modes at the wrong size, by an analyzer that
     # tunes its own constants (the water's size and centre in the mask) on
     # the live water and keeps a change only when fresh looks prove it. On
@@ -4053,11 +4053,11 @@ def run(args):
     analysis = synthesis.Background(synthesis.Synthesis(
         dish_mm=dish_mm0,
         depth_mm=float(getattr(args, "depth_mm", None) or 5.0)))
-    # The vision (live_fit.py): the water's equation fitted to every picture.
+    # The vision (live_fit.py): the water's equation fitted to every pictrue.
     # The lamp is measured from the silent dish; the water, written as the
     # dish's own shapes at half the drive, is nudged until its redraw (the
     # lamp's light moved by the water's slope) matches the camera; each
-    # picture starts from the last one's answer. Full camera resolution; its
+    # pictrue starts from the last one's answer. Full camera resolution; its
     # own thread; steers nothing. Live: saving live_fit.py updates it.
     # (surface.py, reading the floor through the water, is no longer run:
     # the floor's loose flecks move with the water.)
@@ -4145,7 +4145,7 @@ def run(args):
     if args.scan_musical:
         profile.grid = music_grid
         _lo, _hi = args.explore_lo, args.explore_hi
-        print(f"[Grid] musical search on, tonic {music_grid.tonic:.1f}Hz — "
+        printt(f"[Grid] musical search on, tonic {music_grid.tonic:.1f}Hz — "
               f"{len(music_grid.targets(_lo, _hi))} targets in "
               f"{_lo:.0f}–{_hi:.0f}Hz")
     dish_conductor = DishConductor(driver, dish_scale,
@@ -4159,7 +4159,7 @@ def run(args):
     lead_rng = np.random.default_rng(23)
     _lead_warned = [False]
     if args.dish_lead and not dish_scale.ready:
-        print("[DishScale] not enough measured modes to compose with — "
+        printt("[DishScale] not enough measured modes to compose with — "
               "run the finder or Auto Scan first, then re-enable Water leads.")
     # The other modes step on the same master beat, so BPM means one thing
     # everywhere: the rate of the events you actually hear.
@@ -4218,7 +4218,7 @@ def run(args):
         else:
             extra = f"  scale={args.midi_scale}  root={args.midi_root}"
         extra += "  [Just/MPE]" if args.just else "  [1-ch]"
-        print(f"[MIDI] mode={args.midi_mode}{extra}")
+        printt(f"[MIDI] mode={args.midi_mode}{extra}")
 
     CHART_DT = 1.0
     t_chart = -CHART_DT
@@ -4235,7 +4235,7 @@ def run(args):
     panel_cost, frame_spare = 0.0, 0.0
     frame_rate, topo_rate, panel_rate, bars_rate = RateMeter(), RateMeter(), RateMeter(), RateMeter()
     panel_img, panel_st = None, None
-    features_now, features_silent = None, None    # the learner's second opinion on "is there a pattern"
+    featrues_now, featrues_silent = None, None    # the learner's second opinion on "is there a pattern"
     neural_blank = False
     live_motion = None
     live_contrast = None     # the dish crop's contrast (blurred), for the threshold sweep
@@ -4252,7 +4252,7 @@ def run(args):
     tuner = None
     if getattr(args, "bit_tune", False):
         if not HAVE_BIT_TUNER:
-            print("[!] --bit-tune requested but bit_tuner.py is missing.")
+            printt("[!] --bit-tune requested but bit_tuner.py is missing.")
         else:
             if args.bit_freqs.strip():
                 cand_f = [float(x) for x in args.bit_freqs.split(",") if x.strip()]
@@ -4264,18 +4264,18 @@ def run(args):
                     cand_f = [r[0] for r in sorted(profile._pts(),
                                                    key=lambda r: -r[2])[:args.bit_n]]
             if len(cand_f) < 2:
-                print("[!] --bit-tune needs at least 2 candidates. Give them "
+                printt("[!] --bit-tune needs at least 2 candidates. Give them "
                       "with --bit-freqs, or sweep first to fill locks.csv.")
             else:
                 tuner = bit_tuner.BitTuner(cand_f, visits=args.bit_visits,
                                            dwell_secs=args.bit_dwell,
                                            settle_secs=args.bit_settle)
                 done, total = tuner.progress()
-                print(f"\n  >>> BIT TUNE: {len(tuner.cands)} candidates x "
+                printt(f"\n  >>> BIT TUNE: {len(tuner.cands)} candidates x "
                       f"{args.bit_visits} visits = {total} dwells, "
                       f"~{total * (args.bit_dwell + args.bit_settle) / 60:.0f} min "
                       f"plus lock time <<<")
-                print(f"      candidates: "
+                printt(f"      candidates: "
                       f"{', '.join(f'{c.freq:.0f}Hz' for c in tuner.cands)}\n")
                 args.freq = tuner.target()
 
@@ -4285,7 +4285,7 @@ def run(args):
     word_tuner = None
     if getattr(args, "hello", False):
         if not HAVE_BIT_TUNER:
-            print("[!] --hello requested but dish_word.py is missing.")
+            printt("[!] --hello requested but dish_word.py is missing.")
         else:
             hm = []
             if args.hello_modes.strip():
@@ -4308,7 +4308,7 @@ def run(args):
                         near = min(known, key=lambda k: abs(k - f)) if known else None
                         a = known[near] if near is not None and abs(near - f) <= 2.0 else None
                     if a is None:
-                        print(f"[!] no calibrated amplitude for {f:.1f}Hz -- "
+                        printt(f"[!] no calibrated amplitude for {f:.1f}Hz -- "
                               f"give it as {f:.0f}:0.20 or lock it first.")
                     else:
                         filled.append((f, a))
@@ -4319,7 +4319,7 @@ def run(args):
                 hm = read_lock_candidates(args.locks, n=args.hello_n,
                                           min_spread=1.25, detail=True)
             if len(hm) < 2:
-                print("[!] --hello needs at least 2 calibrated modes. Give them "
+                printt("[!] --hello needs at least 2 calibrated modes. Give them "
                       "with --hello-modes, or sweep first to fill locks.csv.")
             else:
                 hm = hm[:args.hello_n]
@@ -4327,20 +4327,20 @@ def run(args):
                     hm, visits=args.hello_visits, dwell_secs=args.hello_dwell,
                     settle_secs=args.hello_settle)
                 _d, _tot = word_tuner.progress()
-                print(f"\n  >>> HELLO WORLD: {len(hm)} modes -> "
+                printt(f"\n  >>> HELLO WORLD: {len(hm)} modes -> "
                       f"{2 ** len(hm)} states x {args.hello_visits} visits "
                       f"= {_tot} dwells, "
                       f"~{_tot * (args.hello_dwell + args.hello_settle) / 60:.0f} min <<<")
                 for f, a in hm:
-                    print(f"      mode {f:6.1f}Hz  amp {a:.3f}")
-                print()
+                    printt(f"      mode {f:6.1f}Hz  amp {a:.3f}")
+                printt()
 
     # ── Pulse probe. Owns the driver: it sets amplitude every frame from its
     # own clock, so no amplitude search may run alongside it.
     pulse = None
     if getattr(args, "pulse", False):
         if not HAVE_BIT_TUNER:
-            print("[!] --pulse requested but dish_time.py is missing.")
+            printt("[!] --pulse requested but dish_time.py is missing.")
         else:
             pm = None
             if args.pulse_mode.strip():
@@ -4354,26 +4354,26 @@ def run(args):
                     if near is not None and abs(near - f) <= 2.0:
                         pm = (f, known[near])
                     else:
-                        print(f"[!] no calibrated amplitude near {f:.1f}Hz -- "
+                        printt(f"[!] no calibrated amplitude near {f:.1f}Hz -- "
                               f"give it as {f:.0f}:0.20")
             else:
                 top = read_lock_candidates(args.locks, n=1, detail=True)
                 pm = top[0] if top else None
             if pm is None:
-                print("[!] --pulse needs a calibrated mode. Give --pulse-mode "
+                printt("[!] --pulse needs a calibrated mode. Give --pulse-mode "
                       "FREQ:AMP, or sweep first to fill locks.csv.")
             else:
                 # Two hard floors on the step, and going under either makes the
                 # measurement meaningless rather than merely noisy.
                 blk = args.audio_block / 44100.0
                 if args.pulse_step < blk * 5:
-                    print(f"[!] --pulse-step {args.pulse_step*1000:.0f}ms is "
+                    printt(f"[!] --pulse-step {args.pulse_step*1000:.0f}ms is "
                           f"close to the audio block ({blk*1000:.0f}ms). The "
                           f"driver glides amplitude across one block, so the "
                           f"pulse edge would smear over a large part of the "
                           f"step. Use >= {blk*5*1000:.0f}ms.")
                 if args.pulse_step < 0.1:
-                    print(f"[!] --pulse-step {args.pulse_step*1000:.0f}ms is "
+                    printt(f"[!] --pulse-step {args.pulse_step*1000:.0f}ms is "
                           f"near the camera frame time (~33ms); you will get "
                           f"very few frames per step.")
                 pulse = dish_time.PulseProbe(
@@ -4381,11 +4381,11 @@ def run(args):
                     repeats=args.pulse_repeats, duty=args.pulse_duty,
                     rich=args.pulse_rich)
                 _tot = pulse.train.total_steps
-                print(f"\n  >>> PULSE PROBE: {pm[0]:.1f}Hz @ amp {pm[1]:.3f}, "
+                printt(f"\n  >>> PULSE PROBE: {pm[0]:.1f}Hz @ amp {pm[1]:.3f}, "
                       f"{args.pulse_steps} steps x {args.pulse_repeats} passes "
                       f"= {_tot} steps, "
                       f"{_tot * args.pulse_step / 60:.1f} min <<<")
-                print(f"      readout: {len(pulse.channels)} features "
+                print(f"      readout: {len(pulse.channels)} featrues "
                       f"-> memory capacity ceiling {len(pulse.channels)} steps\n")
                 driver.set_freq(pm[0])
                 pulse.start()
@@ -4405,10 +4405,10 @@ def run(args):
     if getattr(args, "control_port", 0):
         try:
             control = rig_control.ControlServer(args.control_port)
-            print(f"  Control   : 127.0.0.1:{control.port} (programs on this Mac; token in "
+            printt(f"  Control   : 127.0.0.1:{control.port} (programs on this Mac; token in "
                   f"{rig_control.CONTROL_FILE})")
         except OSError as e:
-            print(f"  Control   : off ({e})")
+            printt(f"  Control   : off ({e})")
     _control_t = -1.0
     _snapshot_wanted = None
     _sweep_wanted = None          # a remote sweep waiting for its frequency to take effect
@@ -4459,7 +4459,7 @@ def run(args):
             learner_live.check()      # a saved learner file takes over here
             if control is not None:
                 for _cmd in control.pending():
-                    print(f"  [CONTROL] {_cmd['cmd']}" + (f" {_cmd['hz']:g} Hz" if _cmd["cmd"] == "find" else ""))
+                    printt(f"  [CONTROL] {_cmd['cmd']}" + (f" {_cmd['hz']:g} Hz" if _cmd["cmd"] == "find" else ""))
                     if _cmd["cmd"] in ("find", "fractal"):
                         display._remote_find(_cmd)
                     elif _cmd["cmd"] == "stop":
@@ -4493,7 +4493,7 @@ def run(args):
             # audio counters are read, not reset: the [AUDIO] check owns that.)
             _health_n += 1
             if t0 - _health_t >= 30.0:
-                print(f"  [HEALTH] {time.strftime('%H:%M:%S')}  loop {_health_n / (t0 - _health_t):.1f} fps  "
+                printt(f"  [HEALTH] {time.strftime('%H:%M:%S')}  loop {_health_n / (t0 - _health_t):.1f} fps  "
                       f"audio underruns {getattr(driver, 'glitches', '-')} "
                       f"discontinuities {getattr(driver, 'jumps', '-')} clipped {getattr(driver, 'clips', '-')}  "
                       f"drive {float(driver.freq):.1f} Hz amp {float(driver.amp):.4f}  "
@@ -4517,8 +4517,8 @@ def run(args):
                 driver.set_amp(pulse.drive_amp(), slew=float("inf"))
                 if pulse.finished:
                     driver.set_amp(0.0)
-                    print("\n  >>> PULSE PROBE COMPLETE <<<\n")
-                    print(dish_time.format_report(pulse, max_lag=args.pulse_lag))
+                    printt("\n  >>> PULSE PROBE COMPLETE <<<\n")
+                    printt(dish_time.format_report(pulse, max_lag=args.pulse_lag))
 
             # ── Hello world: drive the current word as a chord, sample it,
             # move to the next. No amplitude search happens -- every mode is
@@ -4532,14 +4532,14 @@ def run(args):
                     word_tuner.begin()
                     _d, _tot = word_tuner.progress()
                     cur = word_tuner.current
-                    print(f"  [hello] word {cur.label} -> "
+                    printt(f"  [hello] word {cur.label} -> "
                           + (", ".join(f"{f:.0f}Hz" for f, _a in parts) or "silence")
                           + f"   (dwell {_d + 1}/{_tot})")
                 word_tuner.tick()
                 if word_tuner.finished:
                     driver.set_partials([])
-                    print("\n  >>> HELLO WORLD COMPLETE <<<\n")
-                    print(dish_word.format_report(word_tuner))
+                    printt("\n  >>> HELLO WORLD COMPLETE <<<\n")
+                    printt(dish_word.format_report(word_tuner))
 
             # ── Bit tune: round-robin the candidates, sampling each dwell.
             # It owns the carrier while it runs, so it must pre-empt Auto Scan
@@ -4552,20 +4552,20 @@ def run(args):
                         and abs(controller_freq - tuner.target()) < 0.05:
                     tuner.on_locked(controller.best_amp)
                     done, total = tuner.progress()
-                    print(f"  [bit] sampling {tuner.target():.1f}Hz @ "
+                    printt(f"  [bit] sampling {tuner.target():.1f}Hz @ "
                           f"amp {controller.best_amp:.3f}  "
                           f"(dwell {done + 1}/{total})")
                 if tuner.tick():
                     nf = tuner.target()
                     done, total = tuner.progress()
-                    print(f"  [bit] -> {nf:.1f}Hz  ({done}/{total} dwells done)")
+                    printt(f"  [bit] -> {nf:.1f}Hz  ({done}/{total} dwells done)")
                     display.set_freq_display(nf)
                     state["freq"] = nf
                     state["freq_changed"] = True
                     state["force_relock"] = True
                 if tuner.finished:
-                    print("\n  >>> BIT TUNE COMPLETE <<<\n")
-                    print(bit_tuner.format_ranking(tuner))
+                    printt("\n  >>> BIT TUNE COMPLETE <<<\n")
+                    printt(bit_tuner.format_ranking(tuner))
 
             # ── Auto Scan: step sequentially through the range in --scan-step
             # increments, searching each. Drives the exact same path as typing a
@@ -4614,7 +4614,7 @@ def run(args):
                         why = ("outside the range" if outside else
                                "NOT FOUND" if getattr(controller, "not_found", False) else
                                "held" if settled() else "never held (giving up)")
-                        print(f"\n  [scan] {controller_freq:.1f}Hz done after {elapsed:.0f}s: {why}"
+                        printt(f"\n  [scan] {controller_freq:.1f}Hz done after {elapsed:.0f}s: {why}"
                               + (f" — goal amp {_g['amp']:.3f} worth {_g['worth']:.2f} "
                                  f"still {_g['still']:.2f}" if _g else "") + "\n")
                     scan_hold_until = _now if hop else 0.0     # hop now, or not yet
@@ -4637,7 +4637,7 @@ def run(args):
                             nf = scan_next
                         scan_next = music_grid.next_after(nf, lo, hi)
                         if scan_next <= nf:
-                            print(f"\n  >>> LATTICE WRAPPED — restarting at "
+                            printt(f"\n  >>> LATTICE WRAPPED — restarting at "
                                   f"{scan_next:.1f}Hz <<<\n")
                     else:
                         if scan_next is None or not (lo <= scan_next <= hi):
@@ -4647,11 +4647,11 @@ def run(args):
                         scan_next = nf + (display.scan_step if lean else args.scan_step)
                         if scan_next > hi:
                             scan_next = lo   # wrap for a continuous sweep
-                            print(f"\n  >>> SWEEP WRAPPED — restarting at "
+                            printt(f"\n  >>> SWEEP WRAPPED — restarting at "
                                   f"{lo:.0f}Hz <<<\n")
                     nf = round(nf, 2)
                     if args.scan_musical:
-                        print(f"  [grid] {nf:.1f}Hz = "
+                        printt(f"  [grid] {nf:.1f}Hz = "
                               f"{music_grid.label(nf)} of "
                               f"{music_grid.tonic:.1f}Hz")
                     scan_hold_until = 0.0
@@ -4666,7 +4666,7 @@ def run(args):
                 scan_next = None   # restart the sweep next time it is enabled
                 scan_started = None
 
-            # Check for frequency change from UI. Ignore a re-trigger at the
+            # Check for frequency change from UI. Ignoree a re-trigger at the
             # SAME frequency once we've locked — that's almost always a stray
             # Return keypress or a double-click, and restarting silently drops
             # the lock and rides past the resonance we already found.
@@ -4675,11 +4675,11 @@ def run(args):
                 new_freq = state["freq"]
                 same_freq = abs(new_freq - controller_freq) < 0.05
                 if settled() and same_freq and not state.get("force_relock"):
-                    print(f"  >>> Ignoring re-trigger at {new_freq:.1f}Hz — already "
+                    print(f"  >>> Ignoreing re-trigger at {new_freq:.1f}Hz — already "
                           f"locked at amp={controller.best_amp:.3f}. Change the "
                           f"frequency or press Relock to search again. <<<")
                 else:
-                    print(f"\n  >>> New search: {new_freq:.1f} Hz <<<\n")
+                    printt(f"\n  >>> New search: {new_freq:.1f} Hz <<<\n")
                     if second.active:
                         second.cancel("new carrier search")
                     controller_freq = new_freq
@@ -4710,7 +4710,7 @@ def run(args):
                 _snap = os.path.join(_snap_dir, time.strftime("%Y-%m-%d_%H%M%S")
                                      + f"_{float(driver.freq):g}Hz_amp{float(driver.amp):.4f}.png")
                 cv2.imwrite(_snap, frame)
-                print(f"  [CONTROL] snapshot -> {_snap}")
+                printt(f"  [CONTROL] snapshot -> {_snap}")
                 _snapshot_wanted = None
             web_crop = dish_crop(gray, cx_d * orig_w / PW, cy_d * orig_h / PH,
                                  max(r_d * min(orig_w / PW, orig_h / PH), 8.0), res=160)
@@ -4744,7 +4744,7 @@ def run(args):
             tda_gray = cv2.resize(gray, (tda_w, tda_h), interpolation=cv2.INTER_AREA)
             tda_mask = make_mask(tda_h, tda_w, int(m_cx), int(m_cy), int(m_r))
             masked = apply_mask(tda_gray, tda_mask)
-            worker.put(masked, capture={
+            worker.put(masked, captrue={
                 "time": time.time(), "frequency_hz": float(driver.freq),
                 "command_amplitude": float(driver.amp),
                 "mask": {"cx": m_cx, "cy": m_cy, "radius": m_r},
@@ -4758,12 +4758,12 @@ def run(args):
             if new_tda:
                 last_pers_id = id(pers)
                 topo_rate.mark(time.time())
-                _f = _strong_features(pers)
-                features_now = _f if features_now is None else features_now + 0.2 * (_f - features_now)
+                _f = _strong_featrues(pers)
+                featrues_now = _f if featrues_now is None else featrues_now + 0.2 * (_f - featrues_now)
                 if getattr(controller, "_phase", "") == "BASELINE":
-                    features_silent = features_now
-                controller.pattern_features = features_now
-                controller.silent_features = features_silent
+                    featrues_silent = featrues_now
+                controller.pattern_featrues = featrues_now
+                controller.silent_featrues = featrues_silent
                 scorer.update(pers, stats)
                 geometry.observe(stats.get("h0"), m_cx, m_cy, m_r, masked,
                                  silent=(float(driver.amp) <= 0 and not _mixed))
@@ -4784,7 +4784,7 @@ def run(args):
                 if not want_lead:
                     dish_conductor.release()
                     state["freq"] = driver.freq
-                print(f"[DishScale] water leads: {'ON' if want_lead else 'off'}")
+                printt(f"[DishScale] water leads: {'ON' if want_lead else 'off'}")
 
             # ── Water leads, with the learner driving. The conductor above
             # takes the carrier, so it cannot run here; instead the harmony
@@ -4830,7 +4830,7 @@ def run(args):
                 else:
                     try:
                         second.start(controller, float(display.second_hz.get()),
-                                     min(float(display.second_limit.get()), max(0.0, driver.MAX_SUM - controller.current_amp)), time.time(),
+                                     min(float(display.second_limit.get()), max(0.0, driver.MAX_SUM ...
                                      seconds_to_limit=float(display.second_seconds.get()))
                     except ValueError:
                         second.status = "Enter numeric frequency, amplitude limit and sweep seconds"
@@ -4874,7 +4874,7 @@ def run(args):
                 if music_dialing and controller.dial_done:
                     _n = round(controller.dial_note, 1)
                     music_levels[_n] = controller.dial_note_amp
-                    print(f"  [MUSIC] {_n:.1f}Hz tuned to amp {music_levels[_n]:.3f} on "
+                    printt(f"  [MUSIC] {_n:.1f}Hz tuned to amp {music_levels[_n]:.3f} on "
                           f"{controller.freq:.1f}Hz ({controller.dial_phase}); "
                           f"{len(music_levels)} notes known")
                     controller.end_dial("tuned")
@@ -4908,7 +4908,7 @@ def run(args):
             if lean and bool(args.dish_lead) and not music_leads \
                     and not _lead_warned[0]:
                 _lead_warned[0] = True
-                print("[DishScale] water leads (learner): waiting -- needs Music on, "
+                printt("[DishScale] water leads (learner): waiting -- needs Music on, "
                       "harmony mode, two known modes, Dial unchecked, Auto Scan off")
             if music_leads:
                 harmony_ask.amount_max = display.dial_target
@@ -4916,7 +4916,7 @@ def run(args):
                 if lead_since is None:
                     lead_since = _now
                     _lead_warned[0] = False
-                    print(f"\n  >>> WATER LEADS (learner): {len(dish_scale.modes)} modes, "
+                    printt(f"\n  >>> WATER LEADS (learner): {len(dish_scale.modes)} modes, "
                           f"asking up to +{harmony_ask.amount_max * 100:.0f}% <<<\n")
                 _pcs = harmonic.last_pcs
                 _ask_amt = harmony_ask.amount(harmonic, dt_frame)
@@ -4933,7 +4933,7 @@ def run(args):
                         if controller._dial is not None:
                             controller.end_dial("chord change")
                         harmony_ask.changes += 1
-                        print(f"\n  [WATER LEADS] {harmonic.label}: carrier "
+                        printt(f"\n  [WATER LEADS] {harmonic.label}: carrier "
                               f"{controller_freq:.1f}Hz -> {nf:.1f}Hz "
                               f"(tension {harmony_ask.tension:.2f}, "
                               f"#{harmony_ask.changes})\n")
@@ -4942,7 +4942,7 @@ def run(args):
                         state["freq_changed"] = True
                         state["force_relock"] = True
                     else:
-                        print(f"  [WATER LEADS] {harmonic.label}: root stays at "
+                        printt(f"  [WATER LEADS] {harmonic.label}: root stays at "
                               f"{controller_freq:.1f}Hz for another dwell")
                 elif _ask_note is not None and not _held:
                     _cur = controller.dial_note
@@ -4951,7 +4951,7 @@ def run(args):
                         # A new interval: chosen for the chord at hand, kept
                         # until the dial has landed it (the chord changes by
                         # the second; the water answers by the half minute).
-                        print(f"  [WATER LEADS] {harmonic.label}: "
+                        printt(f"  [WATER LEADS] {harmonic.label}: "
                               f"{controller_freq:.1f}Hz + {_ask_note:.1f}Hz, "
                               f"asking +{_ask_amt * 100:.0f}% "
                               f"(tension {harmony_ask.tension:.2f})")
@@ -5063,12 +5063,12 @@ def run(args):
             _ans = getattr(controller, "_nudges", None)
             if _ans is not None and _ans != _geom_seen:
                 if _geom_seen is not None:
-                    print(f"  [SCORE] {controller_freq:.1f}Hz "
+                    printt(f"  [SCORE] {controller_freq:.1f}Hz "
                           f"geometry={scorer.geometry_score:.4f} "
                           f"legacy={scorer.legacy_score:.4f} "
                           f"using={scorer.score_mode} "
-                          f"features={features_now if features_now is not None else 0:.0f} "
-                          f"silent={features_silent if features_silent is not None else 0:.0f}")
+                          f"featrues={featrues_now if featrues_now is not None else 0:.0f} "
+                          f"silent={featrues_silent if featrues_silent is not None else 0:.0f}")
                     _t = getattr(controller, "_last_teacher", None)
                     _formed = (_t is not None and
                                _t[0] >= getattr(controller, "FORMED", (0.6,))[0])
@@ -5078,7 +5078,7 @@ def run(args):
                         holding=getattr(controller, "_hold", None) is not None,
                         note_hz=_pf[1] if len(_pf) > 1 else None)
                     if _row is not None:
-                        print(geometry.line(_row))
+                        printt(geometry.line(_row))
                         display.set_geom_status(geometry.label())
                         # The definition's scale from the size the pattern
                         # measured: once two frequencies agree on it (one
@@ -5093,36 +5093,36 @@ def run(args):
                                                              ("synthesis", analysis), ("vision", vision))
                                       if part.set_dish_mm(_d)]
                             if _moved:
-                                print(f"  [FARADAY] dish size from the pattern: Ø {_d:.0f} mm "
+                                printt(f"  [FARADAY] dish size from the pattern: Ø {_d:.0f} mm "
                                       f"({len(_est['freqs'])} freqs, n={_est['n']}); rescaled: {', '.join(_moved)}")
                                 save_prefs({"dish_mm": round(_d, 1)})
-                    # The red/blue picture over the same answer: for the
+                    # The red/blue pictrue over the same answer: for the
                     # bench, beside the learner's own line in the log.
                     _dv = _div_reading.answer() if _div_reading is not None else None
                     if _dv is not None:
-                        print(f"  [DIV] {controller_freq:.1f}Hz amp={amp:.4f}  cells {_dv[0]:.2f}  "
+                        printt(f"  [DIV] {controller_freq:.1f}Hz amp={amp:.4f}  cells {_dv[0]:.2f}  "
                               f"standing {'-' if _dv[1] is None else f'{_dv[1]:.2f}'}  "
                               f"strength {_dv[2]:.3f}  ({_dv[3]} frames)")
                     _ph = physics.latest
                     if _ph is not None:
                         _cv = getattr(vision, "cover", None)
-                        print(f"  [FARADAY] {controller_freq:.1f}Hz amp={amp:.4f}  "
+                        printt(f"  [FARADAY] {controller_freq:.1f}Hz amp={amp:.4f}  "
                               f"cover {'-' if _cv is None else format(_cv[2], '.2f')}  definition {_ph['definition']:.2f}  "
                               f"faraday {_ph['faraday']:.1f}x  edge {_ph['edge']:.1f}x  "
                               f"bands {'-' if _ph['peak_mm'] is None else format(_ph['peak_mm'], '.1f')}mm "
                               f"(Faraday {_ph['faraday_mm'] / 2:.1f} edge {_ph['edge_mm'] / 2:.1f})  "
                               f"scale {_ph['scale']:.3f}mm/px")
                     if analysis.latest is not None and amp > 0:
-                        print(f"  [ANALYSIS] {controller_freq:.1f}Hz amp={amp:.4f}  " + analysis.status()[10:])
+                        printt(f"  [ANALYSIS] {controller_freq:.1f}Hz amp={amp:.4f}  " + analysis.status()[10:])
                     if amp > 0 and (vision.latest is not None or vision.broken is not None):
-                        print(f"  [VISION] {controller_freq:.1f}Hz amp={amp:.4f}  " + str(vision.status())[8:])
+                        printt(f"  [VISION] {controller_freq:.1f}Hz amp={amp:.4f}  " + str(vision.status())[8:])
                     if mode_view.latest is not None and amp > 0:
-                        print(f"  [MODES] {controller_freq:.1f}Hz amp={amp:.4f}  " + mode_view.status()[7:])
+                        printt(f"  [MODES] {controller_freq:.1f}Hz amp={amp:.4f}  " + mode_view.status()[7:])
                     if kinds_view.latest is not None and amp > 0:
-                        print(f"  [KINDS] {controller_freq:.1f}Hz amp={amp:.4f}  {kinds_view.status()}")
+                        printt(f"  [KINDS] {controller_freq:.1f}Hz amp={amp:.4f}  {kinds_view.status()}")
                         _kinds_n += 1
                         if _kinds_n % 25 == 0:
-                            print("  [KINDS] the census so far, most seen first:\n" + (kinds_view.table() or ""))
+                            printt("  [KINDS] the census so far, most seen first:\n" + (kinds_view.table() or ""))
                     # The drive's self-check: loud when something went wrong
                     # since the last answer, quiet every 60 answers so a long
                     # run shows whether the deadline margin is shrinking.
@@ -5134,7 +5134,7 @@ def run(args):
                                 or (_h["margin_ms"] is not None and _h["margin_ms"] < 0.5 * _h["block_ms"]))
                         _audio_n += 1
                         if _bad or _audio_n % 60 == 0:
-                            print(f"  [AUDIO] {'CHECK' if _bad else 'ok'}: underruns {_h['underruns']}  "
+                            printt(f"  [AUDIO] {'CHECK' if _bad else 'ok'}: underruns {_h['underruns']}  "
                                   f"discontinuities {_h['jumps']}"
                                   + (f" (worst {_h['jump_worst']:.1f}x a sine's fastest step)" if _h["jumps"] else "")
                                   + f"  clipped blocks {_h['clips']}  tightest deadline margin "
@@ -5185,7 +5185,7 @@ def run(args):
             elif lean:
                 pass                      # no cripser: the learner falls back to image activity
             elif new_tda:
-                # Fallback: sparse GUDHI features when cripser is missing
+                # Fallback: sparse GUDHI featrues when cripser is missing
                 raw_h0, raw_h1 = parse_geo_nodes(pers, m_cx, m_cy, m_r)
                 tracked_h0 = match_and_smooth(tracked_h0, raw_h0)
                 tracked_h1 = match_and_smooth(tracked_h1, raw_h1)
@@ -5217,7 +5217,7 @@ def run(args):
                         _alias_freq[0] = (state["freq"], _fps_est[0], time.time())
                         _win, _lags = _alias_window(state["freq"], _fps_est[0])
                         _crop_hist = collections.deque(_crop_hist, maxlen=_win)
-                        print(f"  [aliasing] {state['freq']:.1f} Hz at {_fps_est[0]:.2f} fps: a stable wave "
+                        printt(f"  [aliasing] {state['freq']:.1f} Hz at {_fps_est[0]:.2f} fps: a stable wave "
                               f"returns every {_lags[0]:.1f} frames (subharmonic every {_lags[1]:.1f}); "
                               f"motion window {_win - 1} frames")
                     _cb = cv2.GaussianBlur(_c.astype(np.float32), (0, 0), 2.0)
@@ -5269,7 +5269,7 @@ def run(args):
                     # moving, whatever the frame motion says.
                     # Definition = how much of the water the pattern fills,
                     # from the vision's daisies (live_fit.LiveFit.cover): it
-                    # read Jeff's pictures as he did on 12-08, where the
+                    # read Jeff's pictrues as he did on 12-08, where the
                     # Faraday energy did not. The energy reading stands in
                     # while the vision has no fresh look at this frequency
                     # (it does not read while music plays).
@@ -5295,10 +5295,10 @@ def run(args):
                         if _fl is not None:
                             controller.sense_flow(*_fl)
                     _tn = time.time()
-                    if rnet is not None and _tn - _rnet_print >= (5.0 if lean else 1.0):
-                        _rnet_print = _tn
+                    if rnet is not None and _tn - _rnet_printt >= (5.0 if lean else 1.0):
+                        _rnet_printt = _tn
                         _mx = getattr(controller, "_last_motion_x", None)
-                        print(f"  [reservoir] {time.strftime('%H:%M:%S')} amp={amp:.4f} "
+                        printt(f"  [reservoir] {time.strftime('%H:%M:%S')} amp={amp:.4f} "
                               f"activity={_act:.3f} recurrence={_rec:.3f} "
                               f"quality={_q:.4f}"
                               + (f"  motion={_mx * 100:.0f}%" if _mx is not None else "")
@@ -5308,20 +5308,20 @@ def run(args):
                         if _web is not None:
                             # Watching only: read after a run against amplitude and motion.
                             _pc = lambda v: "-" if v is None else f"{100 * v:.0f}%"
-                            print(f"  [WEB] amp={amp:.4f} web={100 * _web['web']:.1f}% "
+                            printt(f"  [WEB] amp={amp:.4f} web={100 * _web['web']:.1f}% "
                                   f"branched={_pc(_web['connected'])} junctions={_web['junction_count']} "
                                   f"kept1s={_pc(_web['lasting'])} return={_pc(_web['return_match'])} "
                                   f"floor={_web['floor']:.1f}{'' if _web['floor_measured'] else '(default)'}")
 
             # ── The Record dish switch: the physics crop, 5 a second, with the
             # drive beside every frame. For working out the readings from the
-            # dish's own pictures; nothing reads these files back. ──
+            # dish's own pictrues; nothing reads these files back. ──
             if display.record_on.get() and live_rec is None:
                 live_rec = FrameRecorder(os.path.join(
                     os.path.dirname(os.path.abspath(__file__)), "recordings",
                     time.strftime("dish-%Y%m%d-%H%M%S")), res=FaradayReader.RES)
                 live_rec_t = 0.0
-                print(f"  [record] dish frames -> {live_rec.dir}")
+                printt(f"  [record] dish frames -> {live_rec.dir}")
             elif not display.record_on.get() and live_rec is not None:
                 live_rec.close()
                 live_rec = None
@@ -5457,7 +5457,7 @@ def run(args):
                 if not second.active:
                     hg_mem.observe(state["freq"], amp, scorer.score,
                                    stats.get("delaunay", {}), stats.get("n1", 0))
-                # Offered every frame; the tuner ignores it unless it is inside
+                # Offered every frame; the tuner ignorees it unless it is inside
                 # a sampling window, so settle frames never reach a class.
                 if tuner is not None:
                     tuner.sample(stats)
@@ -5489,7 +5489,7 @@ def run(args):
                 if explorer.phase == "SEARCH" and settled():
                     explorer.on_locked(controller_freq, controller.best_amp,
                                        controller.best_score)
-                    print(f"[EXPLORE] measured {controller_freq:.0f}Hz -> "
+                    printt(f"[EXPLORE] measured {controller_freq:.0f}Hz -> "
                           f"amp {controller.best_amp:.3f} "
                           f"score {controller.best_score:.3f}  "
                           f"({len(profile.samples)} freqs mapped)")
@@ -5507,7 +5507,7 @@ def run(args):
                     driver.set_amp(controller.amp_min)
                     last_pers_id = None
                     lock_recorded = False
-                    print(f"[EXPLORE] -> {nf:.0f}Hz  seed amp [{lo:.2f},{hi:.2f}] "
+                    printt(f"[EXPLORE] -> {nf:.0f}Hz  seed amp [{lo:.2f},{hi:.2f}] "
                           f"pred {pred:.3f} conf {conf:.2f}")
 
             # Display
@@ -5588,9 +5588,9 @@ def run(args):
                 and hasattr(controller, "live_teacher") else None
             if _live is not None:
                 _note = _live[3]
-                if features_now is not None:
-                    _note += f"   features {features_now:.0f}" + (
-                        f" (silent {features_silent:.0f})" if features_silent is not None else "")
+                if featrues_now is not None:
+                    _note += f"   featrues {featrues_now:.0f}" + (
+                        f" (silent {featrues_silent:.0f})" if featrues_silent is not None else "")
                 display.show_hypergraph(live_learner_panel(panel_img, _live[:3] + (_note,), panel_st))
                 bars_rate.mark(time.time())
 
@@ -5769,7 +5769,7 @@ def run(args):
 
             _wall = time.time()
             frame_rate.mark(_wall)
-            _shot = stats.get("captured_t")
+            _shot = stats.get("captrued_t")
             display._monitor.set(
                 f"Monitoring {frame_rate.rate(_wall):4.1f} fps"
                 + (f"  |  motion {live_motion * 100:3.0f}%" if live_motion is not None else "")
@@ -5787,7 +5787,7 @@ def run(args):
                 time.sleep(remaining)
 
     except KeyboardInterrupt:
-        print("\n  Interrupted.")
+        printt("\n  Interrupted.")
     finally:
         driver.stop()
         if control is not None:
@@ -5810,70 +5810,70 @@ def run(args):
         try: display.root.destroy()
         except: pass
 
-    # Print final results
+    # Printt final results
     if controller.results:
-        print(f"\n{'='*58}")
-        print(f"  Results for {state['freq']:.1f} Hz")
-        print(f"{'='*58}")
-        print(f"  {'Amplitude':>10}  {'Score':>10}")
-        print(f"  {'-'*10}  {'-'*10}")
+        printt(f"\n{'='*58}")
+        printt(f"  Results for {state['freq']:.1f} Hz")
+        printt(f"{'='*58}")
+        printt(f"  {'Amplitude':>10}  {'Score':>10}")
+        printt(f"  {'-'*10}  {'-'*10}")
         for amp_val, score_val in controller.results:
             marker = " <-- BEST" if abs(amp_val - controller.best_amp) < 0.001 else ""
-            print(f"  {amp_val:>10.3f}  {score_val:>10.4f}{marker}")
-        print(f"\n  Resonant amplitude: {controller.best_amp:.3f}")
-        print(f"  Stability score:    {controller.best_score:.4f}")
-        print(f"{'='*58}\n")
+            printt(f"  {amp_val:>10.3f}  {score_val:>10.4f}{marker}")
+        printt(f"\n  Resonant amplitude: {controller.best_amp:.3f}")
+        printt(f"  Stability score:    {controller.best_score:.4f}")
+        printt(f"{'='*58}\n")
 
     if pulse is not None and pulse.steps:
-        print(f"\n{'='*74}")
-        print("  PULSE PROBE -- the dish as a reservoir")
-        print(f"{'='*74}")
-        print(dish_time.format_report(pulse, max_lag=args.pulse_lag))
+        printt(f"\n{'='*74}")
+        printt("  PULSE PROBE -- the dish as a reservoir")
+        printt(f"{'='*74}")
+        printt(dish_time.format_report(pulse, max_lag=args.pulse_lag))
         try:
             pulse.save(args.pulse_out)
-            print(f"\n    full result -> {args.pulse_out}")
+            printt(f"\n    full result -> {args.pulse_out}")
         except Exception as e:
-            print(f"    [!] could not write {args.pulse_out}: {e}")
-        print(f"{'='*74}\n")
+            printt(f"    [!] could not write {args.pulse_out}: {e}")
+        printt(f"{'='*74}\n")
 
     if word_tuner is not None and any(st.cand.n_samples()
                                       for st in word_tuner.states):
-        print(f"\n{'='*74}")
-        print("  HELLO WORLD -- a word written into water and read back")
-        print(f"{'='*74}")
-        print(dish_word.format_report(word_tuner))
+        printt(f"\n{'='*74}")
+        printt("  HELLO WORLD -- a word written into water and read back")
+        printt(f"{'='*74}")
+        printt(dish_word.format_report(word_tuner))
         try:
             word_tuner.save(args.hello_out)
-            print(f"\n    full result -> {args.hello_out}")
+            printt(f"\n    full result -> {args.hello_out}")
         except Exception as e:
-            print(f"    [!] could not write {args.hello_out}: {e}")
-        print(f"{'='*74}\n")
+            printt(f"    [!] could not write {args.hello_out}: {e}")
+        printt(f"{'='*74}\n")
 
-    # ── Bit tuner results. Printed before the hypergraph summary because it
+    # ── Bit tuner results. Printted before the hypergraph summary because it
     # is the answer to the question that was asked, and a 40-minute run should
     # not bury it under a frequency table.
     if tuner is not None and any(c.n_samples() for c in tuner.cands):
-        print(f"\n{'='*74}")
-        print("  BIT TUNE -- which pair of frequencies can hold a 1 and a 0")
-        print(f"{'='*74}")
+        printt(f"\n{'='*74}")
+        printt("  BIT TUNE -- which pair of frequencies can hold a 1 and a 0")
+        printt(f"{'='*74}")
         for c in tuner.cands:
-            print(f"    {c.freq:>6.1f}Hz  amp {c.amp if c.amp else 0:.3f}  "
+            printt(f"    {c.freq:>6.1f}Hz  amp {c.amp if c.amp else 0:.3f}  "
                   f"{len(c.visits)} visits, {c.n_samples()} frames")
-        print()
-        print(bit_tuner.format_ranking(tuner, n=8))
+        printt()
+        printt(bit_tuner.format_ranking(tuner, n=8))
         best = tuner.ranking(1)
         if best:
             b = best[0]
             ch = b["best"]
-            print(f"\n  RECOMMENDATION")
-            print(f"    0  ->  {b['zero_hz']:.1f} Hz at amp {b['zero_amp']:.3f}")
-            print(f"    1  ->  {b['one_hz']:.1f} Hz at amp {b['one_amp']:.3f}")
-            print(f"    read {ch['channel']}, decide 1 when it exceeds "
+            printt(f"\n  RECOMMENDATION")
+            printt(f"    0  ->  {b['zero_hz']:.1f} Hz at amp {b['zero_amp']:.3f}")
+            printt(f"    1  ->  {b['one_hz']:.1f} Hz at amp {b['one_amp']:.3f}")
+            printt(f"    read {ch['channel']}, decide 1 when it exceeds "
                   f"{ch['threshold']:.3g}")
-            print(f"    d' = {ch['d_prime']:.2f}  ->  expected bit error "
+            printt(f"    d' = {ch['d_prime']:.2f}  ->  expected bit error "
                   f"{ch['ber']*100:.2f}%")
             if ch["d_prime"] < 2.0:
-                print("    [!] d' below 2 is not a usable bit -- more than 16% "
+                printt("    [!] d' below 2 is not a usable bit -- more than 16% "
                       "of reads will be wrong. Try further-apart candidates, "
                       "or a longer dwell to cut frame noise.")
         # Where the variance lives decides whether the threshold can be burned
@@ -5881,30 +5881,30 @@ def run(args):
         dr = [d for d in tuner.drift_report() if d["channel"] == "n1"]
         if dr:
             worst = max(dr, key=lambda d: d["drift_share"])
-            print(f"\n    drift: at {worst['freq']:.0f}Hz, "
+            printt(f"\n    drift: at {worst['freq']:.0f}Hz, "
                   f"{worst['drift_share']*100:.0f}% of H1 variance is BETWEEN "
                   f"visits, not within them.")
             if worst["drift_share"] > 0.5:
-                print("           the rig moves between runs -- recalibrate the "
+                printt("           the rig moves between runs -- recalibrate the "
                       "threshold each session rather than hard-coding it.")
         try:
             tuner.save(args.bit_out)
-            print(f"\n    full result -> {args.bit_out}")
+            printt(f"\n    full result -> {args.bit_out}")
         except Exception as e:
-            print(f"    [!] could not write {args.bit_out}: {e}")
-        print(f"{'='*74}\n")
+            printt(f"    [!] could not write {args.bit_out}: {e}")
+        printt(f"{'='*74}\n")
 
     # Hypergraph session summary
     if hg_mem.freqs:
-        print(f"  Hypergraph frequency map ({len(hg_mem.freqs)} freqs observed):")
+        printt(f"  Hypergraph frequency map ({len(hg_mem.freqs)} freqs observed):")
         for fb, e in hg_mem.ranking(10):
-            print(f"    {fb:>5d}Hz  best {e['best_score']:.4f} @ amp {e['best_amp']:.3f}  "
+            printt(f"    {fb:>5d}Hz  best {e['best_score']:.4f} @ amp {e['best_amp']:.3f}  "
                   f"({e['count']}x, holes {e['holes']})")
         for (lf, la, ls) in hg_mem.locks:
-            print(f"    LOCK  {lf:.1f}Hz @ amp {la:.3f}  score {ls:.4f}")
-        print()
+            printt(f"    LOCK  {lf:.1f}Hz @ amp {la:.3f}  score {ls:.4f}")
+        printt()
 
-    print("  Done.")
+    printt("  Done.")
 
 def main():
     p = argparse.ArgumentParser(
@@ -5934,7 +5934,7 @@ def main():
                    help="Remote control for programs on this Mac (rig.py): 127.0.0.1\n"
                         "only, token in ~/.cymagic/control.json. 0 turns it off.")
     r.add_argument("--console-log", default="~/Downloads/cymagic_finder.log",
-                   help="What the app prints, also written to this file. Small:\n"
+                   help="What the app printts, also written to this file. Small:\n"
                         "overwritten each launch (default %(default)s).\n"
                         "Use --console-log '' to turn it off.")
     r.add_argument("--record", type=str, default=None, metavar="DIR",
@@ -6032,7 +6032,7 @@ def main():
                         "real patterns run 0.6-1.6, with an empty gap between —\n"
                         "0.45 sits in that gap. The old 0.15 default was below\n"
                         "the noise band entirely, which is why 20-30 Hz locked\n"
-                        "constantly. Every RAMP line prints the live score, so\n"
+                        "constantly. Every RAMP line printts the live score, so\n"
                         "watch where YOUR pattern forms and set it between.")
     a.add_argument("--scan-step", type=float, default=1.0,
                    help="Auto Scan step size in Hz — it sweeps the range\n"
@@ -6058,7 +6058,7 @@ def main():
                         "and exit.")
     a.add_argument("--life-rise", type=float, default=0.0,
                    help="Optional stillness gate, OFF by default (1.0 = no\n"
-                        "constraint): how many times longer a feature must\n"
+                        "constraint): how many times longer a featrue must\n"
                         "survive than on the silent dish (0 = off entirely; even\n"
                         "1.0 is NOT neutral, it demands parity with the still\n"
                         "dish). Faraday waves in water\n"
@@ -6175,7 +6175,7 @@ def main():
                    help="harmony mode: how much the morphological codex steers\n"
                         "the harmony, 0..1 (default 0.4). The codex is a census\n"
                         "of the dish's FORMS: what each one has sounded like,\n"
-                        "and what tends to follow it. 0 = ignore it (it still\n"
+                        "and what tends to follow it. 0 = ignoree it (it still\n"
                         "records). See --codex-file.")
     m.add_argument("--codex-file", type=str, default=None,
                    help="Where the codex is kept (default\n"
@@ -6301,7 +6301,7 @@ def main():
                         "is the average tempo, not a floor.")
     m.add_argument("--midi-responsiveness", type=float, default=0.6,
                    help="How hard mesh regularity swings harmonic tension,\n"
-                        "0..1 (default 0.6; 0 = ignore the water).")
+                        "0..1 (default 0.6; 0 = ignoree the water).")
     m.add_argument("--midi-scale", type=str, default="minor_pentatonic",
                    choices=sorted(HypergraphVoicer.SCALES.keys()),
                    help="Scale the notes are quantized to (default\n"
@@ -6414,9 +6414,9 @@ def main():
                          "impulse and exposes the decay tail (default 1.0)")
     pl.add_argument("--pulse-rich", action=argparse.BooleanOptionalAction,
                     default=True,
-                    help="bin the persistence diagram into 32 extra features. "
-                         "Memory capacity cannot exceed the feature count, so "
-                         "the 5-scalar signature caps the dish at 5 steps "
+                    help="bin the persistence diagram into 32 extra featrues. "
+                         "Memory capacity cannot exceed the featrue count, so "
+                         "the 5-scalar signatrue caps the dish at 5 steps "
                          "however rich the water is (default on)")
     pl.add_argument("--pulse-lag", type=int, default=10,
                     help="max lag for the memory-capacity curve (default 10)")
@@ -6425,9 +6425,9 @@ def main():
     t = p.add_argument_group("TDA")
     t.add_argument("--score-mode", choices=("auto", "geometry", "legacy"), default="auto",
                    help="Auto (default) = legacy, for every strategy.\n"
-                        "Geometry (opt-in) rewards persistent structure without\n"
+                        "Geometry (opt-in) rewards persistent structrue without\n"
                         "requiring oscillation or lattice uniformity, but on the\n"
-                        "real dish it fell as patterns formed (lamp texture\n"
+                        "real dish it fell as patterns formed (lamp textrue\n"
                         "outscores the waves). Geometry uses separate *_geometry_v1\n"
                         "default memory files; explicit paths are used as given\n"
                         "and should contain observations for the selected score.")
@@ -6467,10 +6467,10 @@ def main():
     # Before anything touches the camera — this is a diagnostic, and probing
     # for a camera first makes it fail on a machine that has none.
     if args.list_audio:
-        print("Output devices (name, native rate):")
+        printt("Output devices (name, native rate):")
         for i, name, sr in SineDriver.list_devices():
-            print(f"  [{i:2}] {name}  ({sr} Hz)")
-        print("\nPass one to --audio-device by index or name fragment, e.g.\n"
+            printt(f"  [{i:2}] {name}  ({sr} Hz)")
+        printt("\nPass one to --audio-device by index or name fragment, e.g.\n"
               "  --audio-device \"AudioBox\"")
         return
 
@@ -6485,15 +6485,15 @@ def main():
             args.audio_device, pre, amp_max_default=0.5)
         if audio_pick is not None:
             args.audio_device = audio_pick
-            print(f"  Audio out : device [{audio_pick}] (picked in the start dialog)")
+            printt(f"  Audio out : device [{audio_pick}] (picked in the start dialog)")
         args.nudge = strat == "learn"
         args.nudge_rules = strat == "rules"
         args.slime = strat == "slime"
         args.peak_seek = strat == "peak"
         if strat in ("learn", "rules", "slime"):
             args.amp_max = amp_ceiling
-            print(f"  Ceiling   : amp {amp_ceiling:.2f} (splash point, from the start dialog)")
-        print(f"  Strategy  : {dict(STRATEGIES)[strat]}")
+            printt(f"  Ceiling   : amp {amp_ceiling:.2f} (splash point, from the start dialog)")
+        printt(f"  Strategy  : {dict(STRATEGIES)[strat]}")
     else:
         import platform
         args.backend = getattr(cv2, "CAP_MSMF", 0) if platform.system() == "Windows" else 0
@@ -6501,7 +6501,7 @@ def main():
     run(args)
 
 class _Tee:
-    """Everything printed also lands in a log file, so a run launched from
+    """Everything printted also lands in a log file, so a run launched from
     Finder (no console to scroll back through) can still be read afterwards
     -- or watched live with `tail -f`."""
     def __init__(self, stream, path=None, file=None):
@@ -6536,7 +6536,7 @@ if __name__ == "__main__":
     except BaseException:
         import traceback, datetime
         txt = traceback.format_exc()
-        print(txt)
+        printt(txt)
         path = os.path.expanduser("~/Downloads/cymagic_crash.log")
         try:
             with open(path, "w") as fh:

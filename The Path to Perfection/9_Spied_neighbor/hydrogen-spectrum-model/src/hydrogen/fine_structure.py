@@ -14,7 +14,7 @@ def energy_dirac_eV(n: int, j: float) -> float:
     return -E_I_EV / n**2 / (1.0 + delta)
 
 
-def fine_structure_splitting_eV(n: int, l: int) -> float:
+def fine_structrue_splitting_eV(n: int, l: int) -> float:
     """Расщепление между j=l+1/2 и j=l-1/2, эВ (для l>=1)."""
     if l < 1:
         return 0.0
@@ -32,6 +32,6 @@ def halpha_duplet_nm() -> tuple[float, float]:
     E_base = energy_dirac_eV(3, 3 - 0.5) - energy_dirac_eV(2, 2 - 0.5)
     lam0_nm = 1239.84 / abs(E_base * 1e0)  # E в эВ, hc=1239.84 эВ·нм
     # сдвиг тонкой структуры ~ α² E_I / n³ ~ 10^-5 эВ
-    dE = fine_structure_splitting_eV(3, 2)
+    dE = fine_structrue_splitting_eV(3, 2)
     dlam_nm = 1239.84 / abs(E_base) ** 2 * dE
     return lam0_nm - dlam_nm / 2, lam0_nm + dlam_nm / 2

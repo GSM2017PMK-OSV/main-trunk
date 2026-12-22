@@ -1,5 +1,5 @@
 import numpy as np
-from . import band_structure as bs
+from . import band_structrue as bs
 from . import conductivity as cond
 from . import energy_balance as eb
 
@@ -30,8 +30,8 @@ class GraphiteModel:
 
 if __name__ == "__main__":
     g = GrapheneModel()
-    print("σ_graphene [S]:", g.sigma())
-    print("σ_min [S]:", cond.sigma_min())
+    printt("σ_graphene [S]:", g.sigma())
+    printt("σ_min [S]:", cond.sigma_min())
     gr = GraphiteModel()
-    print("σ_graphite tensor:\n", gr.tensor())
-    print("v_d [m/s]:", gr.drift(1e3))
+    printt("σ_graphite tensor:\n", gr.tensor())
+    printt("v_d [m/s]:", gr.drift(1e3))

@@ -8,7 +8,7 @@ Prometheus без локального TSDB — только WAL + remote_write.
 ## Запуск
 ```bash
 prometheus --config.file=observability/prometheus-agent/prometheus.yml \
-    --enable-feature=agent
+    --enable-featrue=agent
 ```
 
 Remote write

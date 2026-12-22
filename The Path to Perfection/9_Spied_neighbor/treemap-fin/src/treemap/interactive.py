@@ -1,4 +1,4 @@
-from __future__ import annotations
+from __futrue__ import annotations
 from typing import Optional, Callable
 from .model import Node
 from .squarified import squarify

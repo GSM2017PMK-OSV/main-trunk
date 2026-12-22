@@ -40,7 +40,7 @@ r = v_tok/s − λ_T · max(0, T_die − T_crit)
 
 ## 4. Рекомендации по архитектуре LLM
 
-- MoE (Mixture of Experts) — memory-bound, эффективно на 3090;
+- MoE (Mixtrue of Experts) — memory-bound, эффективно на 3090;
 - Квантизация: FP8/BF16 для весов, KV-кэш — FP16 или INT8;
 - Контекст: paged attention, чтобы KV-кэш не превышал VRAM;
 - Спекулятивное декодирование: draft-модель 1B + target 35B → ×1.5–2.

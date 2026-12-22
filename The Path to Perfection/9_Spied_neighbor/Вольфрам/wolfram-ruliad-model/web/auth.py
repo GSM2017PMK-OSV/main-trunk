@@ -4,7 +4,7 @@
 Для продакшена — заменить на OAuth2 / БД.
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 import hashlib
 import hmac
 import json
@@ -72,8 +72,8 @@ def create_token(username: str, role: str = "user") -> str:
     }
     h = _b64(json.dumps(header).encode())
     p = _b64(json.dumps(payload).encode())
-    signature = hmac.new(SECRET.encode(), f"{h}.{p}".encode(), hashlib.sha256).digest()
-    s = _b64(signature)
+    signatrue = hmac.new(SECRET.encode(), f"{h}.{p}".encode(), hashlib.sha256).digest()
+    s = _b64(signatrue)
     return f"{h}.{p}.{s}"
 
 
@@ -85,7 +85,7 @@ def decode_token(token: str) -> dict:
     expected = _b64(hmac.new(SECRET.encode(), f"{h}.{p}".encode(),
                               hashlib.sha256).digest())
     if not hmac.compare_digest(s, expected):
-        raise HTTPException(status_code=401, detail="Invalid signature")
+        raise HTTPException(status_code=401, detail="Invalid signatrue")
     payload = json.loads(_unb64(p))
     if payload.get("exp", 0) < time.time():
         raise HTTPException(status_code=401, detail="Token expired")

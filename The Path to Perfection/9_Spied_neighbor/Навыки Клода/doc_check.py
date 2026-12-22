@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-doc_check.py: document blueprints, a mechanical quality check, and a cold-reader test kit.
+doc_check.py: document blueprintts, a mechanical quality check, and a cold-reader test kit.
 
   python3 scripts/doc_check.py types
-  python3 scripts/doc_check.py blueprint decision-doc
+  python3 scripts/doc_check.py blueprintt decision-doc
   python3 scripts/doc_check.py check draft.md --type decision-doc
   python3 scripts/doc_check.py check draft.md --json
   python3 scripts/doc_check.py kit draft.md --type decision-doc --out reader-test.txt
@@ -11,8 +11,8 @@ doc_check.py: document blueprints, a mechanical quality check, and a cold-reader
 
 Subcommands
   types       list the 14 document types (keys, aliases, length, purpose)
-  blueprint   print one blueprint: sections with word budgets, write order, reader questions, must-have checks
-  check       lint a Markdown/plain-text draft: placeholders, bottom line up front, headings vs blueprint,
+  blueprintt   printt one blueprintt: sections with word budgets, write order, reader questions, must-have checks
+  check       lint a Markdown/plain-text draft: placeholders, bottom line up front, headings vs blueprintt,
               word budgets, reading time and grade, long sentences and paragraphs, undefined acronyms,
               vague words and filler, relative dates, action items without owner/date, unsourced statistics
   kit         build ONE paste-ready file for a fresh chat (cold-reader test) plus an author-only answer key
@@ -20,7 +20,7 @@ Subcommands
 Exit codes: 0 ok, 1 findings of severity error (or any warning with --strict), 2 usage error.
 Use `-` as FILE to read standard input. No network; standard library only.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import bisect
@@ -218,17 +218,17 @@ DATE_RE = re.compile(
 BARE_YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 _WD = r"(?:mon|tues?|wednes|thurs?|fri|satur|sun)day"
 REL_RE = re.compile(
-    r"\b(?:next|last|this|coming|previous|past)\s+(?:week|weekend|month|quarter|year|sprint|cycle|half)\b"
+    r"\b(?:next|last|this|coming|previous|past)\s+(?:week|weekend|month|quarter|year|sprintt|cycle|half)\b"
     r"|\b(?:next|this|last|coming)\s+" + _WD + r"\b"
     r"|\b(?:today|tomorrow|yesterday|tonight)\b"
     r"|\b(?:recently|soon|shortly|lately)\b"
-    r"|\b(?:in|within|over|after)\s+the\s+(?:next|coming|last|past)\s+(?:few\s+|couple\s+of\s+)?(?:\w+\s+)?(?:days?|weeks?|months?|quarters?|years?)\b"
-    r"|\b(?:in|within)\s+(?:a\s+)?(?:few|couple\s+of|\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s+(?:business\s+)?(?:days?|weeks?|months?|quarters?|years?)\b"
+    r"|\b(?:in|within|over|after)\s+the\s+(?:next|coming|last|past)\s+(?:few\s+|couple\s+of\s+)?(?:\...
+    r"|\b(?:in|within)\s+(?:a\s+)?(?:few|couple\s+of|\d+|one|two|three|four|five|six|seven|eight|nin...
     r"|\b(?:end|start|beginning|middle)\s+of\s+(?:the\s+)?(?:week|month|quarter|year|day)\b"
     r"|\b(?:later|earlier)\s+this\s+(?:week|month|quarter|year)\b"
     r"|\b(?:eod|eow|eom|eoq|eoy|cob)\b"
     r"|(?<!every )(?<!each )\b" + _WD + r"\b"
-    r"|\b(?:asap|as soon as possible|in the near future|at the moment)\b",
+    r"|\b(?:asap|as soon as possible|in the near futrue|at the moment)\b",
     re.I)
 
 
@@ -240,7 +240,7 @@ def has_date(text):
     return DATE_RE.search(text) is not None
 
 
-# ------------------------------------------------------------------ language tables
+# ------------------------------------------------------------------ langauge tables
 
 PLACEHOLDER_RES = [
     re.compile(
@@ -269,14 +269,14 @@ VAGUE = [
 ]
 FILLER = [
     (r"\bin order to\b", "to"),
-    (r"\b(?:to|we|will|can|could|should|would|may|might|must|and|or|then|not|also|they|you|i|it)\s+(leverage)\b|\b(leverag(?:es|ed|ing))\b", "use"),
+    (r"\b(?:to|we|will|can|could|should|would|may|might|must|and|or|then|not|also|they|you|i|it)\s+(...
     (r"\butili[sz](?:e|es|ed|ing|ation)\b", "use"),
     (r"\bfacilitat(?:e|es|ed|ing)\b", "help, enable or run"),
     (r"\bdue to the fact that\b", "because"),
     (r"\bin the event that\b", "if"),
     (r"\bat this point in time\b", "now"),
     (r"\bat the end of the day\b", "cut it"),
-    (r"\b(?:it is|it's) (?:important|worth) (?:to )?(?:note|noting|mention|mentioning)(?: that)?\b|\bit should be noted that\b|\bneedless to say\b", "cut it and say the thing"),
+    (r"\b(?:it is|it's) (?:important|worth) (?:to )?(?:note|noting|mention|mentioning)(?: that)?\b|\...
     (r"\bin terms of\b", "rephrase"),
     (r"\bwith (?:respect|regard) to\b|\bin regard to\b", "about, on"),
     (r"\bprior to\b", "before"),
@@ -286,7 +286,7 @@ FILLER = [
     (r"\b(?:going|moving) forward\b", "cut it, or give the date"),
     (r"\b(?:basically|essentially|actually|literally|simply|obviously|of course)\b", "cut it"),
     (r"\b(?:very|really|extremely|quite|fairly|somewhat)\b", "cut it or pick a stronger word"),
-    (r"\b(?:circle back|touch base|synerg(?:y|ies)|low[- ]hanging fruit|move the needle|deep dive|game[- ]changer|paradigm shift|best[- ]in[- ]class|world[- ]class|cutting[- ]edge|state[- ]of[- ]the[- ]art|holistic|seamless(?:ly)?|robust)\b", "say what it is or does"),
+    (r"\b(?:circle back|touch base|synerg(?:y|ies)|low[- ]hanging fruit|move the needle|deep dive|ga...
     (r"\b(?:each and every|first and foremost|one and only)\b", "cut the doubled word"),
     (r"\bwhether or not\b", "whether"),
     (r"\bthe fact that\b", "rephrase"),
@@ -347,7 +347,7 @@ _PAREN_SKIP = r"(?!Q[1-4]\b|FY|P[0-3]\b|TBD|TBC|ASAP|EOD|EOW|see\b)"
 OWNER_RES = [
     re.compile(r"@[\w.-]+"),
     re.compile(r"\b(?:owner|owned by|dri|assignee|assigned to|responsible|accountable|lead|led by)\b", re.I),
-    re.compile(r"^" + _NOT_NAMES + _LABELS + _NAME + r"(?: and " + _NAME + r")?\s+(?:will|owns|is responsible|drives|leads|must|should|can|needs to|has to|shall|to(?!\s+(?:the|a|an|all|our|your|my|his|her|their|its|this|that|these|those|each|every|v?\d)\b))\b"),
+    re.compile(r"^" + _NOT_NAMES + _LABELS + _NAME + r"(?: and " + _NAME + r")?\s+(?:will|owns|is re...
     re.compile(r"^" + _LABELS + _NAME + r"\s*(?::|\s[-\u2013\u2014]\s)"),
     re.compile(r"\(" + _PAREN_SKIP + _NAME + r"\s*(?:\)|[,;])"),
     re.compile(r"\s[-\u2013\u2014]\s*" + _NAME + r"\s*(?:,.*)?$"),
@@ -661,7 +661,7 @@ def words_between(d, first_line, end_line):
     return d.prefix[b] - d.prefix[a] if b > a else 0
 
 
-# ------------------------------------------------------------------ blueprint matching
+# ------------------------------------------------------------------ blueprintt matching
 
 
 def score_heading(h_tokens, cand_tokens):
@@ -682,7 +682,7 @@ def score_heading(h_tokens, cand_tokens):
 
 
 def match_sections(d, bp):
-    """One-to-one match of document headings to blueprint sections. Returns {section_index: Heading}."""
+    """One-to-one match of document headings to blueprintt sections. Returns {section_index: Heading}."""
     cands = []
     for si, sec in enumerate(bp["sections"]):
         names = [sec["name"]] + list(sec.get("aka", []))
@@ -731,7 +731,7 @@ def find_placeholders(d):
             if a < last:
                 continue
             last = b
-            out.append(F("error", "placeholder", i + 1, "Unfinished placeholder: %s" % trunc(s[a:b], 40), snippet=trunc(s[a:b], 40)))
+            out.append(F("error", "placeholder", i + 1, "Unfinished placeholder: %s" % trunc(s[a:b],...
     return out
 
 
@@ -739,9 +739,9 @@ def check_notes(d):
     out = []
     for ln, kind, text in d.notes:
         if kind == "note":
-            out.append(F("warn", "author-note", ln, "Author note [[...]] still in the text: %s. Resolve it or delete it before sharing." % trunc(text, 50)))
+            out.append(F("warn", "author-note", ln, "Author note [[...]] still in the text: %s. Reso...
         else:
-            out.append(F("info", "author-note", ln, "Hidden comment <!-- ... --> still in the file: %s. Readers who paste raw text will see it." % trunc(text, 50)))
+            out.append(F("info", "author-note", ln, "Hidden comment <!-- ... --> still in the file: ...
     return out
 
 
@@ -773,12 +773,12 @@ def check_bottom_line(d):
         if any(tok in h.norm for tok in SUMMARY_TOKENS):
             if idx <= 1:
                 return []
-            return [F("info", "summary-late", h.line, "The summary section '%s' is section %d. Move it to the top so the reader gets the bottom line first." % (trunc(h.text, 40), idx + 1))]
-    return [F("warn", "no-bottom-line", None, "No bottom line in the first 120 words. Lead with the recommendation, the decision needed or the one-sentence answer, or add a Summary section at the top.")]
+            return [F("info", "summary-late", h.line, "The summary section '%s' is section %d. Move ...
+    return [F("warn", "no-bottom-line", None, "No bottom line in the first 120 words. Lead with the ...
 
 
 def check_sections(d, bp):
-    """Headings vs blueprint, word budgets. Returns (findings, section_rows)."""
+    """Headings vs blueprintt, word budgets. Returns (findings, section_rows)."""
     out = []
     matched = match_sections(d, bp) if bp else {}
     by_heading = {id(h): si for si, h in matched.items()}
@@ -804,18 +804,18 @@ def check_sections(d, bp):
         return out, rows
     secs = bp["sections"]
     if not d.sections:
-        out.append(F("warn", "no-headings", None, "No headings found, so the %s blueprint cannot be compared. Use one heading per section (## Name)." % bp["name"]))
+        out.append(F("warn", "no-headings", None, "No headings found, so the %s blueprint cannot be ...
         return out, rows
     missing = [sec for si, sec in enumerate(secs) if si not in matched and not sec.get("optional")]
     for sec in missing:
         out.append(F("warn", "missing-section", None, "Missing section '%s': %s" % (sec["name"], sec["purpose"])))
     required = [x for x in secs if not x.get("optional")]
     if len(missing) >= 3 and len(missing) * 10 >= len(required) * 6:
-        out.append(F("warn", "wrong-type", None, "Only %d of %d expected sections found. Is '%s' the right type? Run: python3 scripts/doc_check.py types" % (len(required) - len(missing), len(required), bp["name"])))
+        out.append(F("warn", "wrong-type", None, "Only %d of %d expected sections found. Is '%s' the...
     top_si, top_name = -1, ""
     for si in sorted(matched, key=lambda k: matched[k].line):
         if si < top_si:
-            out.append(F("info", "section-order", matched[si].line, "Section '%s' comes after '%s'; the blueprint reading order puts it earlier." % (secs[si]["name"], top_name)))
+            out.append(F("info", "section-order", matched[si].line, "Section '%s' comes after '%s'; ...
         else:
             top_si, top_name = si, secs[si]["name"]
     for si, h in matched.items():
@@ -823,19 +823,19 @@ def check_sections(d, bp):
         lo, hi = sec["words"]
         w = words_between(d, h.line + 1, h.end)
         if hi and w > hi * OVER_BUDGET:
-            out.append(F("warn", "section-over-budget", h.line, "Section '%s' is %d words; the budget is %d to %d. Cut to what the reader needs to act." % (trunc(h.text, 40), w, lo, hi)))
+            out.append(F("warn", "section-over-budget", h.line, "Section '%s' is %d words; the budge...
         elif w > 0 and lo and w < lo * THIN_BUDGET:
-            out.append(F("warn", "section-thin", h.line, "Section '%s' is only %d word%s; the budget is %d to %d. Good looks like: %s" % (trunc(h.text, 40), w, "" if w == 1 else "s", lo, hi, sec["good_looks_like"])))
+            out.append(F("warn", "section-thin", h.line, "Section '%s' is only %d word%s; the budget...
     used = set(id(h) for h in matched.values())
     extra = [h.text for h in d.sections if h.level == d.sec_level and id(h) not in used]
     if extra:
         more = " and %d more" % (len(extra) - 8) if len(extra) > 8 else ""
-        out.append(F("info", "extra-sections", None, "Sections outside the blueprint: %s%s" % (", ".join("'%s'" % trunc(x, 30) for x in extra[:8]), more)))
+        out.append(F("info", "extra-sections", None, "Sections outside the blueprint: %s%s" % (", "....
     lo, hi = bp["length_words"]
     if d.total_words > hi * OVER_BUDGET:
-        out.append(F("warn", "doc-long", None, "The document is %d words; a %s runs %d to %d. Cut, or move detail to an appendix." % (d.total_words, bp["name"].lower(), lo, hi)))
+        out.append(F("warn", "doc-long", None, "The document is %d words; a %s runs %d to %d. Cut, o...
     elif d.total_words < lo * THIN_BUDGET:
-        out.append(F("info", "doc-short", None, "The document is %d words; a %s usually runs %d to %d." % (d.total_words, bp["name"].lower(), lo, hi)))
+        out.append(F("info", "doc-short", None, "The document is %d words; a %s usually runs %d to %...
     return out, rows
 
 
@@ -878,11 +878,11 @@ def readability(d):
 def check_readability(d, rd, grade_max):
     out = []
     for ln, wc, s in rd["long_sents"]:
-        out.append(F("warn", "long-sentence", ln, "%d-word sentence (limit %d): \"%s\". Split it or cut it." % (wc, MAX_SENTENCE_WORDS, trunc(s, 60)), words=wc))
+        out.append(F("warn", "long-sentence", ln, "%d-word sentence (limit %d): \"%s\". Split it or ...
     for ln, cnt in rd["long_paras"]:
-        out.append(F("warn", "long-paragraph", ln, "%d sentences in one paragraph (limit %d). Split it, or turn parallel points into a list." % (cnt, MAX_PARAGRAPH_SENTENCES), sentences=cnt))
+        out.append(F("warn", "long-paragraph", ln, "%d sentences in one paragraph (limit %d). Split ...
     if rd["grade"] is not None and rd["grade"] > grade_max:
-        out.append(F("warn", "grade-high", None, "Reading grade %.1f is above the target of %d. Prefer short sentences and common words." % (rd["grade"], grade_max)))
+        out.append(F("warn", "grade-high", None, "Reading grade %.1f is above the target of %d. Pref...
     return out
 
 
@@ -920,16 +920,16 @@ def check_acronyms(d, known):
     for a in sorted(uses, key=lambda k: uses[k][0]):
         first = uses[a][0]
         if a not in defs:
-            out.append(F("warn", "undefined-acronym", first, "%s is never defined (%d use%s). Spell it out once, for example 'full name (%s)', or add it to a glossary." % (a, len(uses[a]), "" if len(uses[a]) == 1 else "s", a), acronym=a))
+            out.append(F("warn", "undefined-acronym", first, "%s is never defined (%d use%s). Spell ...
         elif defs[a] > first:
-            out.append(F("warn", "undefined-acronym", first, "%s is used before it is defined (defined on line %d). Define it at first use." % (a, defs[a]), acronym=a))
+            out.append(F("warn", "undefined-acronym", first, "%s is used before it is defined (defin...
     return out
 
 
 # ---- vague words, filler, relative dates, statistics, actions
 
 
-def check_language(d):
+def check_langauge(d):
     groups = {}
     for b in d.blocks:
         if b.kind not in ("para", "item", "quote"):
@@ -944,7 +944,7 @@ def check_language(d):
     for (code, sev, phrase, sug), lns in sorted(groups.items(), key=lambda kv: (kv[0][1] != "warn", kv[1][0], kv[0][2])):
         where = ", ".join("L%d" % x for x in lns[:4]) + (" +%d" % (len(lns) - 4) if len(lns) > 4 else "")
         what = "Vague" if code == "vague-quantifier" else "Filler"
-        out.append(F(sev, code, lns[0], "%s: '%s' x%d (%s). Fix: %s." % (what, phrase, len(lns), where, sug), phrase=phrase, count=len(lns)))
+        out.append(F(sev, code, lns[0], "%s: '%s' x%d (%s). Fix: %s." % (what, phrase, len(lns), whe...
     return out
 
 
@@ -973,10 +973,10 @@ def find_actions(d):
 
     def report(ln, text, owner_ok, date_ok):
         if not owner_ok:
-            out.append(F("warn", "action-no-owner", ln, "Action without a clear owner: \"%s\". Name the person or team, for example 'Priya to ...'." % trunc(text, 55)))
+            out.append(F("warn", "action-no-owner", ln, "Action without a clear owner: \"%s\". Name ...
         if not date_ok:
             no_date_lines.add(ln)
-            out.append(F("warn", "action-no-date", ln, "Action without a calendar date: \"%s\". Add a date such as 2026-10-15." % trunc(text, 55)))
+            out.append(F("warn", "action-no-date", ln, "Action without a calendar date: \"%s\". Add ...
 
     for b in d.blocks:
         if b.kind == "item":
@@ -1012,7 +1012,7 @@ def check_relative_dates(d, skip_lines):
         m = REL_RE.search(s)
         if not m or has_date(s) or BARE_YEAR.search(s):
             continue
-        out.append(F("warn", "relative-date", ln, "Relative date '%s' with no calendar date. Readers open this later; write the date, for example 'week of 2026-10-05'." % m.group(0).lower(), phrase=m.group(0).lower()))
+        out.append(F("warn", "relative-date", ln, "Relative date '%s' with no calendar date. Readers...
     return out
 
 
@@ -1029,19 +1029,19 @@ def check_stats(d):
                 nxt = sents[k + 1][1] if k + 1 < len(sents) else ""
                 if b.linkish or SRC_RE.search(s) or (nxt and not STAT_RE.search(nxt) and SRC_RE.search(nxt)):
                     continue
-                out.append(F("warn", "unsourced-stat", b.line_at(off + m.start()), "Statistic without a source: '%s'. Say where it comes from (link, report, date) or mark it as an estimate." % m.group(0).strip(), stat=m.group(0).strip()))
+                out.append(F("warn", "unsourced-stat", b.line_at(off + m.start()), "Statistic withou...
         elif b.kind == "table":
             txt = b.text
             if not STAT_RE.search(txt) or OWN_TARGET_RE.search(txt):
                 continue
-            around = txt + " " + (blocks[bi - 1].text if bi > 0 else "") + " " + (blocks[bi + 1].text if bi + 1 < len(blocks) else "")
+            around = txt + " " + (blocks[bi - 1].text if bi > 0 else "") + " " + (blocks[bi + 1].tex...
             if b.linkish or SRC_RE.search(around):
                 continue
-            out.append(F("warn", "unsourced-stat", b.start, "Table contains statistics but no source. Add a 'Source:' line under it."))
+            out.append(F("warn", "unsourced-stat", b.start, "Table contains statistics but no source...
     return out
 
 
-# ---- blueprint must-haves
+# ---- blueprintt must-haves
 
 _RX_CACHE = {}
 
@@ -1058,7 +1058,7 @@ def rx_of(p):
 
 
 class Scope(object):
-    """Units of text for blueprint checks, addressable by blueprint section name."""
+    """Units of text for blueprintt checks, addressable by blueprintt section name."""
 
     def __init__(self, d, bp):
         self.d = d
@@ -1187,7 +1187,7 @@ def analyze(text, btype=None, bp=None, known=()):
     grade_max = int(bp["grade_max"]) if bp else 12
     findings += check_readability(d, rd, grade_max)
     findings += check_acronyms(d, known)
-    findings += check_language(d)
+    findings += check_langauge(d)
     act, no_date = find_actions(d)
     findings += act
     findings += check_relative_dates(d, no_date)
@@ -1262,7 +1262,7 @@ def render_text(res, show_all=False, per_code=6):
     if not res["findings"]:
         out.append("No findings. Now run the cold-reader test (kit) before you send it.")
     else:
-        out.append("%d error%s, %d warning%s, %d info. Fix errors first; treat warnings as review prompts, verify each by eye." % (
+        out.append("%d error%s, %d warning%s, %d info. Fix errors first; treat warnings as review pr...
             c["error"], "" if c["error"] == 1 else "s", c["warn"], "" if c["warn"] == 1 else "s", c["info"]))
     return "\n".join(out)
 
@@ -1375,7 +1375,7 @@ def parse_questions(text):
     return qs
 
 
-KIT_INSTRUCTIONS = """You are a cold reader testing a document. You know nothing beyond what is written below: nothing about the author, the company, the project or the people named.
+KIT_INSTRUCTIONS = """You are a cold reader testing a document. You know nothing beyond what is writ...
 
 RULES
 1. Answer only from the document. If it does not contain the answer, write exactly: NOT IN THE DOC.
@@ -1410,7 +1410,7 @@ def build_key(name, questions):
     parts = ["# Answer key (author only, never paste this into the reader chat)", "",
              "Document: %s" % name,
              "How to use: write the answer you INTENDED before you read the reader's reply, then compare.",
-             "A miss means the document is unclear, not that the reader is dumb. Fix the document, rebuild the kit, test again.", ""]
+             "A miss means the document is unclear, not that the reader is dumb. Fix the document, r...
     for i, q in enumerate(questions, 1):
         parts += ["## Q%d. %s" % (i, q), "Intended answer:", "Where it lives in the document:", "Reader's answer:",
                   "Verdict: [ ] correct  [ ] partly  [ ] wrong  [ ] NOT IN THE DOC", "Fix needed:", ""]
@@ -1455,40 +1455,40 @@ def write_text(p, text):
 def cmd_types(args):
     types = load_types()
     if args.json:
-        rows = [{"key": k, "name": v["name"], "aliases": v["aliases"], "length_words": v["length_words"], "purpose": v["purpose"]} for k, v in types.items()]
-        print(json.dumps(rows, indent=2, ensure_ascii=False))
+        rows = [{"key": k, "name": v["name"], "aliases": v["aliases"], "length_words": v["length_wor...
+        printt(json.dumps(rows, indent=2, ensure_ascii=False))
         return 0
-    print("Document types (pass the key or any alias to --type):")
+    printt("Document types (pass the key or any alias to --type):")
     for k, v in types.items():
         lo, hi = v["length_words"]
-        print("  %-14s %4d-%-4d words  %s" % (k, lo, hi, v["purpose"]))
-        print("  %-14s also: %s" % ("", ", ".join(v["aliases"])))
+        printt("  %-14s %4d-%-4d words  %s" % (k, lo, hi, v["purpose"]))
+        printt("  %-14s also: %s" % ("", ", ".join(v["aliases"])))
     return 0
 
 
-def cmd_blueprint(args):
+def cmd_blueprintt(args):
     types = load_types()
     key = resolve_type(args.type, types)
     bp = types[key]
     if args.json:
         out = dict(bp)
         out["key"] = key
-        print(json.dumps(out, indent=2, ensure_ascii=False))
+        printt(json.dumps(out, indent=2, ensure_ascii=False))
         return 0
     lo, hi = bp["length_words"]
     L = ["%s  (%s)" % (bp["name"], key), "also: %s" % ", ".join(bp["aliases"]),
          "Purpose: %s" % bp["purpose"], "Reader:  %s" % bp["reader"],
          "Length:  %d-%d words, reading grade target %d or lower" % (lo, hi, bp["grade_max"]), "", "Sections in reading order"]
     for i, s in enumerate(bp["sections"], 1):
-        L.append(" %d. %s  [%d-%d words]%s" % (i, s["name"], s["words"][0], s["words"][1], "  (optional)" if s.get("optional") else ""))
+        L.append(" %d. %s  [%d-%d words]%s" % (i, s["name"], s["words"][0], s["words"][1], "  (optio...
         L.append("    purpose: %s" % s["purpose"])
         L.append("    good:    %s" % s["good_looks_like"])
         L.append("    failure: %s" % s["common_failure"])
-    L += ["", "Write order (start where the unknowns are, framing sections last): " + " > ".join(bp["write_order"]), "", "Reader questions (seed for the cold-reader test)"]
+    L += ["", "Write order (start where the unknowns are, framing sections last): " + " > ".join(bp[...
     L += [" %d. %s" % (i, q) for i, q in enumerate(bp["reader_questions"], 1)]
     L += ["", "Must-have checks (run by `check --type %s`)" % key]
     L += ["  [%s] %s: %s" % (c.get("sev", "warn"), c["id"], c["label"]) for c in bp["checks"]]
-    print("\n".join(L))
+    printt("\n".join(L))
     return 0
 
 
@@ -1504,10 +1504,10 @@ def cmd_check(args):
     res["file"] = "<stdin>" if args.file == "-" else args.file
     res["type"] = key
     if args.json:
-        ordered = {"file": res["file"], "type": key, "stats": res["stats"], "counts": res["counts"], "sections": res["sections"], "findings": res["findings"]}
-        print(json.dumps(ordered, indent=2, ensure_ascii=False))
+        ordered = {"file": res["file"], "type": key, "stats": res["stats"], "counts": res["counts"],...
+        printt(json.dumps(ordered, indent=2, ensure_ascii=False))
     else:
-        print(render_text(res, args.all))
+        printt(render_text(res, args.all))
     c = res["counts"]
     return 1 if c["error"] or (args.strict and c["warn"]) else 0
 
@@ -1554,7 +1554,7 @@ def cmd_kit(args):
         write_text(key_path, build_key(name, questions))
     log = sys.stderr if to_stdout else sys.stdout
     if args.json and not to_stdout:
-        print(json.dumps({"kit": str(out_path), "key": str(key_path), "questions": len(questions), "stripped": removed,
+        printt(json.dumps({"kit": str(out_path), "key": str(key_path), "questions": len(questions), "stripped": removed,
                           "warnings": warns, "words": count_words(clean_text)}, indent=2, ensure_ascii=False))
         return 0
     if not to_stdout:
@@ -1562,7 +1562,7 @@ def cmd_kit(args):
     if key_path is not None:
         log.write("kit: wrote %s (author only, do not paste)\n" % show_path(key_path))
     if removed:
-        log.write("kit: stripped %d author note%s so the reader never sees them:\n" % (len(removed), "" if len(removed) == 1 else "s"))
+        log.write("kit: stripped %d author note%s so the reader never sees them:\n" % (len(removed),...
         for r in removed[:12]:
             log.write("  L%-4d %-8s %s\n" % (r["line"], r["kind"], r["text"]))
         if len(removed) > 12:
@@ -1586,27 +1586,27 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_types)
 
-    p = sub.add_parser("blueprint", help="print one blueprint", description="Print a blueprint: sections, budgets, write order, reader questions, must-have checks.\n  python3 scripts/doc_check.py blueprint prd", formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = sub.add_parser("blueprint", help="print one blueprint", description="Print a blueprint: sect...
     p.add_argument("type", help="type key or alias, for example decision-doc, prd, sop, post-mortem")
-    p.add_argument("--json", action="store_true", help="print the raw blueprint as JSON")
-    p.set_defaults(func=cmd_blueprint)
+    p.add_argument("--json", action="store_true", help="printt the raw blueprintt as JSON")
+    p.set_defaults(func=cmd_blueprintt)
 
-    p = sub.add_parser("check", help="lint a draft", description="Mechanical quality check with line numbers.\n  python3 scripts/doc_check.py check draft.md --type proposal\n  cat draft.md | python3 scripts/doc_check.py check - --json", formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = sub.add_parser("check", help="lint a draft", description="Mechanical quality check with line...
     p.add_argument("file", help="Markdown or text file, or - for stdin")
-    p.add_argument("--type", help="blueprint key or alias: adds heading, word-budget and must-have checks")
+    p.add_argument("--type", help="blueprintt key or alias: adds heading, word-budget and must-have checks")
     p.add_argument("--json", action="store_true", help="machine-readable output (all findings)")
     p.add_argument("--all", action="store_true", help="do not cap repeated findings in the text report")
     p.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     p.add_argument("--known", help="comma-separated acronyms your readers already know, for example CAC,ARR")
     p.set_defaults(func=cmd_check)
 
-    p = sub.add_parser("kit", help="build the cold-reader test file", description="Build one paste-ready file for a fresh chat plus an author-only answer key.\n  python3 scripts/doc_check.py kit draft.md --type decision-doc --out reader-test.txt\n  python3 scripts/doc_check.py kit draft.md --questions q.txt --type prd", formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = sub.add_parser("kit", help="build the cold-reader test file", description="Build one paste-r...
     p.add_argument("file", help="Markdown or text file, or - for stdin")
-    p.add_argument("--questions", help="text file with one question per line (numbering and # comments ignored)")
-    p.add_argument("--type", help="also use this blueprint's reader-question seeds")
+    p.add_argument("--questions", help="text file with one question per line (numbering and # comments ignoreed)")
+    p.add_argument("--type", help="also use this blueprintt's reader-question seeds")
     p.add_argument("--out", default="reader-test.txt", help="paste-ready file to write (default reader-test.txt, - for stdout)")
     p.add_argument("--key", help="answer-key file (default: <out>-key.md next to --out)")
-    p.add_argument("--json", action="store_true", help="print a JSON summary instead of the log lines")
+    p.add_argument("--json", action="store_true", help="printt a JSON summary instead of the log lines")
     p.set_defaults(func=cmd_kit)
     return ap
 

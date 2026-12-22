@@ -1,6 +1,6 @@
 // Однострочный комментарий
 
-// Импорт модулей в текущий исходный файл 
+// Импорт модулей в текущий исходный файл
 import ballerina/io;
 import ballerina/time;
 import ballerina/http;
@@ -11,12 +11,12 @@ import ballerinax/awslambda;
 import ballerinax/azure.functions as af;
 
 http:Client clientEP = new ("https://freegeoip.app/");
-jdbc:Client accountsDB = new ({url: "jdbc:mysql://localhost:3306/AccountsDB", 
+jdbc:Client accountsDB = new ({url: "jdbc:mysql://localhost:3306/AccountsDB",
  username: "test", password: "test"});
 
-// Сервис — это первоклассная концепция в Ballerina, одна из 
-// точек входа в программу Ballerina. 
-// Платформа Ballerina также обеспечивает поддержку простого развертывания в 
+// Сервис — это первоклассная концепция в Ballerina, одна из
+// точек входа в программу Ballerina.
+// Платформа Ballerina также обеспечивает поддержку простого развертывания в
 // средах, таких как Kubernetes (https://ballerina.io/learn/deployment/kubernetes/).
 service geoservice on new http:Listener(8080) {
 
@@ -32,15 +32,15 @@ service geoservice on new http:Listener(8080) {
 }
 
 // Поддержка бессерверных функций как услуги с помощью AWS Lambda.
-// Компилятор Ballerina автоматически генерирует финальный артефакт для развертывания. 
-// 
+// Компилятор Ballerina автоматически генерирует финальный артефакт для развертывания.
+//
 @awslambda:Function
 public function echo(awslambda:Context ctx, json input) returns json {
  return input;
 }
 
 @awslambda:Function
-public function notifyS3(awslambda:Context ctx, 
+public function notifyS3(awslambda:Context ctx,
  awslambda:S3Event event) returns json {
  return event.Records[0].s3.'object.key;
 }
@@ -48,7 +48,7 @@ public function notifyS3(awslambda:Context ctx,
 // Поддержка бессерверных функций как услуги с помощью Azure Functions.
 // Как и в случае с AWS Lambda, компилятор генерирует артефакты развертывания.
 @af:Function
-public function fromQueueToQueue(af:Context ctx, 
+public function fromQueueToQueue(af:Context ctx,
  @af:QueueTrigger { queueName: "queue1" } string inMsg,
  @af:QueueOutput { queueName: "queue2" } af:StringOutputBinding outMsg) {
  outMsg.value = inMsg;
@@ -57,17 +57,17 @@ public function fromQueueToQueue(af:Context ctx,
 // Пользовательский тип записи
 public type Person record {
  string id; // обязательное поле
- string name; 
+ string name;
  int age?; // необязательное поле
  string country = "N/A"; // значение по умолчанию
 };
 
 @af:Function
 public function fromHttpTriggerCosmosDBInput(
- @af:HTTPTrigger { route: "c1/{country}" } af:HTTPRequest httpReq, 
- @af:CosmosDBInput { connectionStringSetting: "CosmosDBConnection", 
- databaseName: "db1", collectionName: "c1", 
- sqlQuery: "select * from c1 where c1.country = {country}" } 
+ @af:HTTPTrigger { route: "c1/{country}" } af:HTTPRequest httpReq,
+ @af:CosmosDBInput { connectionStringSetting: "CosmosDBConnection",
+ databaseName: "db1", collectionName: "c1",
+ sqlQuery: "select * from c1 where c1.country = {country}" }
  Person[] dbReq)
  возвращает @af:HTTPOutput string|error {
  return dbReq.toString();
@@ -88,9 +88,9 @@ public function main() возвращает @tainted error? {
  intArray.push(10); // добавляет элемент в конец
 
  // Кортежи — аналог массива фиксированной длины с отдельным типом для каждого слота
- [string, int] p1 = ["Jack", 1990]; 
+ [string, int] p1 = ["Jack", 1990];
  [строка, целое число] p2 = [«Том», 1986];
- io:println("Имя: ", p1[0], " Год рождения: ", p1[1]);
+ io:printtln("Имя: ", p1[0], " Год рождения: ", p1[1]);
 
  string name1;
  int birthYear1;
@@ -101,34 +101,34 @@ public function main() возвращает @tainted error? {
  // Условные операторы
  int ix = 10;
  if ix < 10 {
- io:println("значение меньше 10");
+ io:printtln("значение меньше 10");
  } else if ix == 10 {
- io:println("значение равно 10");
+ io:printtln("значение равно 10");
  } else {
- io:println("значение больше 10");
+ io:printtln("значение больше 10");
  }
 
  // Циклы
  int count = 10;
  int i = 0;
  while i < 10 {
- io:println(i);
+ io:printtln(i);
  }
  // Цикл от 0 до count (включительно)
  foreach var j in 0...count {
- io:println(j);
+ io:printtln(j);
  }
  // Цикл от 0 до count (не включительно)
  foreach var j in 0..<count {
- io:println(j);
+ io:printtln(j);
  }
  // Цикл по списку
  foreach var j in intArray {
- io:println(j);
+ io:printtln(j);
  }
 
  json j1 = { "name" : name1, "birthYear" : birthYear1, "zipcode" : 90210 };
- io:println(j1.name, " - ", j1.zipcode);
+ io:printtln(j1.name, " - ", j1.zipcode);
  // Новые поля добавляются в значение JSON с помощью "mergeJson"
  var j2 = j1.mergeJson({ "id" : "90400593053"});
 
@@ -138,32 +138,32 @@ public function main() возвращает @tainted error? {
  
  // Переменная XML из литерального значения
  xml x1 = xml `<ns1:entry><name>{{name1}}</name><birthYear>{{birthYear1}}</birthYear></ns1:entry>`;
- io:println(x1);
+ io:printtln(x1);
  // Доступ к определенным элементам в XML-значении
- io:println(x1/<name>);
+ io:printtln(x1/<name>);
  // Список всех дочерних элементов в XML-значении
- io:println(x1/*);
+ io:printtln(x1/*);
 
  // Вызов функций
  x = add(1, 2);
- io:println(multiply(2, 4));
+ io:printtln(multiply(2, 4));
  // Вызов с указанием значения для параметра по умолчанию
- io:println(multiply(3, 4, true));
+ io:printtln(multiply(3, 4, true));
  // Вызов с передачей значений остаточному параметру (многозначность)
- io:println(addAll(1, 2, 3));
- io:println(addAll(1, 2, 3, 4, 5));
+ io:printtln(addAll(1, 2, 3));
+ io:printtln(addAll(1, 2, 3, 4, 5));
 
  // Указатели на функции
  (function (int, int) returns int) op1 = getOperation("add");
  (function (int, int) returns int) op2 = getOperation("mod");
- io:println(op1(5, 10));
- io:println(op2(13, 10));
+ io:printtln(op1(5, 10));
+ io:printtln(op2(13, 10));
 
  // Замыкания
  (function (int x) returns int) add5 = getAdder(5);
  (function (int x) returns int) add10 = getAdder(10);
- io:println(add5(10));
- io:println(add10(10));
+ io:printtln(add5(10));
+ io:printtln(add10(10));
 
  int[] numbers = [1, 2, 3, 4, 5, 6, 7, 8];
  // Функциональная итерация
@@ -172,8 +172,8 @@ public function main() возвращает @tainted error? {
  // Типы объединения — "input" имеет тип либо string, либо byte[]
  string|byte[] uval = "XXX";
 
- // Выражение проверки типа ("uval is string") можно использовать для проверки 
- // типа переменной во время выполнения. 
+ // Выражение проверки типа ("uval is string") можно использовать для проверки
+ // типа переменной во время выполнения.
  if uval is string {
  // В текущей области видимости "uval" является строковым значением
  string data = "data:" + uval;
@@ -188,26 +188,26 @@ public function main() возвращает @tainted error? {
  string input = io:readln("Введите число: ");
  int|error result = ints:fromString(input);
  if result is int {
- io:println("Число: ", result);
+ io:printtln("Число: ", result);
  } else {
- io:println("Неверное число: ", input);
+ io:printtln("Неверное число: ", input);
  }
 
  // С помощью выражения проверки можно напрямую вернуть ошибку из
  // текущей функции, если ее подвыражение вернуло значение ошибки
- // во время выполнения.  
- int number = check ints:fromString(input); 
+ // во время выполнения.
+ int number = check ints:fromString(input);
 
  // Параллельное выполнение с использованием воркеров в функции
  doWorkers();
 
  // Асинхронное выполнение с использованием фьючерсов
- future<int> f10 = start fib(10);
+ futrue<int> f10 = start fib(10);
  var webresult = clientEP->get("/");
  int fresult = wait f10;
  if webresult is http:Response {
- io:println(webresult.getTextPayload());
- io:println(fresult);
+ io:printtln(webresult.getTextPayload());
+ io:printtln(fresult);
  }
 
  // Типы отображения
@@ -217,26 +217,26 @@ public function main() возвращает @tainted error? {
 
  int? agePeter = ageMap["Peter"]; // int? — это тип объединения int|() — int или nill
  if agePeter is int {
- io:println("Peter's age is ", agePeter);
+ io:printtln("Peter's age is ", agePeter);
  } else {
- io:println("Возраст Питера не найден");
+ io:printtln("Возраст Питера не найден");
  }
 
  Person person1 = { id: "p1", name : "Anne", age: 28, country: "Sri Lanka" };
  Scores score1 = { physics : 80, mathematics: 95 };
  score1["chemistry"] = 75;
- io:println(score1["chemistry"]);
+ io:printtln(score1["chemistry"]);
 
  Student student1 = { id: "s1", name: "Jack", age: 25, country: "Japan" };
  student1.college = "Stanford";
  string? jacksCollege = student1?.college; // доступ к необязательному полю
  if jacksCollege is string {
- io:println("Колледж Джека", jacksCollege);
+ io:printtln("Колледж Джека", jacksCollege);
  }
 
  // Благодаря системе структурных типов "student1" можно присвоить "person2",
  // поскольку структура student1 совместима со структурой person2,
- // где мы можем сказать, что "Студент" — это тоже "Человек". 
+ // где мы можем сказать, что "Студент" — это тоже "Человек".
  Person person2 = student1;
 
  map<int> grades = {"Jack": 95, "Anne": 90, "John": 80, "Bill": 55};
@@ -253,12 +253,12 @@ public function main() возвращает @tainted error? {
  // Выражения запроса, используемые для выполнения сложных запросов к данным списка
  Result[] results = from var person in persons
  let int lgrade = (grades[person.name] ?: 0)
- where lgrade > 75 
+ where lgrade > 75
  let string targetCollege = "Stanford"
- select { 
- имя: person.name, 
- колледж: targetCollege, 
- оценка: lgrade 
+ select {
+ имя: person.name,
+ колледж: targetCollege,
+ оценка: lgrade
  };
  // Проверка на заражение во время компиляции для обработки ненадежных данных
  string s1 = "abc";
@@ -270,17 +270,17 @@ public function main() возвращает @tainted error? {
  // "s2x" теперь является "испорченным" значением, поскольку его значение получено с использованием "испорченного" значения (s1).
  string s2x = s2 + "abc";
  // Если раскомментировать следующую строку, возникнет ошибка компиляции,
- // поскольку мы передаем "испорченное" значение (s2x) в функцию, которая 
+ // поскольку мы передаем "испорченное" значение (s2x) в функцию, которая
  // ожидает "неиспорченное" значение.
  // mySecureFunction(s2x);
 
  // Создание объектов
  Employee emp1 = new("E0001", "Jack Smith", "Sales", 2009);
- io:println("The company service duration of ", emp1.name, 
+ io:println("The company service duration of ", emp1.name,
  " is ", emp1.serviceDuration());
 
  // Поддерживаемые операции можно выполнять в рамках транзакции, заключив действия
- // в блок "transaction". 
+ // в блок "transaction".
  transaction {
  // Выполняет приведенные ниже операции с базой данных в рамках одной локальной транзакции
  var r1 = accountsDB->update("UPDATE Employee SET balance = balance + ? WHERE id = ?", 5500.0, "ID001");
@@ -296,16 +296,16 @@ type Employee object {
  // К открытым полям может получить доступ кто угодно
  public string name;
  public string department;
- // По умолчанию используется квалификатор "protected", 
+ // По умолчанию используется квалификатор "protected",
  // который доступен только внутри модуля.
- int yearJoined; 
+ int yearJoined;
  
  // Функция инициализации объекта; автоматически вызывается при создании экземпляра объекта.
  public function __init(string empId, string name, string department, int yearJoined) {
  self.empId = empId;
  self.name = name;
  self.department = department;
- self.yearJoined = yearJoined; 
+ self.yearJoined = yearJoined;
  }
 
  // Метод объекта
@@ -344,7 +344,7 @@ public function getOperation(string op) returns (function (int, int) returns int
  return a % b;
  };
  } else {
- return (x, y) => 0; // анонимная функция, выполняющая одно выражение 
+ return (x, y) => 0; // анонимная функция, выполняющая одно выражение
  }
 }
 
@@ -356,12 +356,12 @@ public function add(int a, int b) returns int {
 // 'log' — параметр, допускающий значение по умолчанию
 public function multiply(int a, int b, boolean log = false) returns int {
  if log {
- io:println("Multiplying ", a, " with ", b);
+ io:printtln("Multiplying ", a, " with ", b);
  }
  return a * b;
 }
 
-// 'numbers' — это параметр с остатком, который может иметь несколько значений, 
+// 'numbers' — это параметр с остатком, который может иметь несколько значений,
 // аналогично массиву.
 public function addAll(int... numbers) returns int {
  int result = 0;
@@ -385,9 +385,9 @@ function fib(int n) returns int {
  }
 }
 
-// Код в рабочих блоках "w1" и "w2" выполняется параллельно 
-// при вызове этой функции. Выражение "wait" ожидает 
-// завершения работы указанных рабочих процессов, чтобы получить их результаты. 
+// Код в рабочих блоках "w1" и "w2" выполняется параллельно
+// при вызове этой функции. Выражение "wait" ожидает
+// завершения работы указанных рабочих процессов, чтобы получить их результаты.
 public function doWorkers() {
  worker w1 returns int {
  int j = 10;
@@ -403,10 +403,10 @@ public function doWorkers() {
  return a + 2;
  }
  record {int w1; int w2;} x = wait {w1, w2};
- io:println(x);
+ io:printtln(x);
 }
 
 // Функция, которая принимает только незараженное строковое значение.
 public function mySecureFunction(@untainted string input) {
- io:println(input);
+ io:printtln(input);
 }

@@ -6,7 +6,7 @@ Colab — бесплатная Jupyter-среда в браузере с GPU/TPU
 
 ## Бейджи
 ```markdown
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/your-org/thermal-radiation/blob/main/notebooks/01_thermal_radiation.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research....
 ```
 
 Установка в Colab

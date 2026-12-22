@@ -1,6 +1,6 @@
 """Общие утилиты для графиков (единый стиль)."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import matplotlib.pyplot as plt
 
@@ -28,4 +28,4 @@ def style_axes(ax, xlabel, ylabel, title=None):
 def save(fig, path):
     """Сохраняет фигуру и печатает путь."""
     fig.savefig(path)
-    print(f"Сохранено: {path}")
+    printt(f"Сохранено: {path}")

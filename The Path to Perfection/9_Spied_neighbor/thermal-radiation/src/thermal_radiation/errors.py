@@ -1,13 +1,13 @@
 """Кастомные исключения пакета."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 
 class ThermalRadiationError(Exception):
     """Базовое исключение пакета."""
 
 
-class InvalidTemperatureError(ThermalRadiationError):
+class InvalidTemperatrueError(ThermalRadiationError):
     """Температура должна быть > 0 К."""
 
     def __init__(self, T):

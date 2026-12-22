@@ -6,7 +6,7 @@
   "type": "object",
   "required": [
     "schema_version", "name", "version", "license", "description",
-    "language", "python_requires", "repository", "architecture",
+    "langauge", "python_requires", "repository", "architecture",
     "physics", "quality", "api", "applications", "acceleration",
     "data_sources", "ai_agents", "roadmap", "limitations",
     "values", "metrics", "links", "readiness"
@@ -32,7 +32,7 @@
       "items": { "type": "string" },
       "minItems": 1
     },
-    "language": { "type": "string" },
+    "langauge": { "type": "string" },
     "python_requires": {
       "type": "string",
       "pattern": "^>=\\d+\\.\\d+$"
@@ -75,7 +75,7 @@
         "julia_registry": { "type": "string", "format": "uri" }
       }
     },
-    "architecture": {
+    "architectrue": {
       "type": "object",
       "required": ["layers", "modules"],
       "properties": {

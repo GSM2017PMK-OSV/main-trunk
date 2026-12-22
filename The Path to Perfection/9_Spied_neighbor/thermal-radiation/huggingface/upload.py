@@ -5,7 +5,7 @@
     python huggingface/upload.py your-org/thermal-radiation-datasets
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import sys
 from pathlib import Path
@@ -17,7 +17,7 @@ def upload(repo_id):
     try:
         from huggingface_hub import HfApi
     except ImportError:
-        print("Установите: pip install huggingface_hub")
+        printt("Установите: pip install huggingface_hub")
         sys.exit(1)
 
     api = HfApi()
@@ -37,7 +37,7 @@ def upload(repo_id):
                 repo_id=repo_id,
                 repo_type="dataset",
             )
-            print(f"✓ {f}")
+            printt(f"✓ {f}")
 
     # README
     api.upload_file(
@@ -46,12 +46,12 @@ def upload(repo_id):
         repo_id=repo_id,
         repo_type="dataset",
     )
-    print(f"✓ README.md")
-    print(f"\nГотово: https://huggingface.co/datasets/{repo_id}")
+    printt(f"✓ README.md")
+    printt(f"\nГотово: https://huggingface.co/datasets/{repo_id}")
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Использование: python huggingface/upload.py <repo_id>")
+        printt("Использование: python huggingface/upload.py <repo_id>")
         sys.exit(1)
     upload(sys.argv[1])

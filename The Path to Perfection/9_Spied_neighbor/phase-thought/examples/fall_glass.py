@@ -12,13 +12,13 @@ def main():
     result = train_field(n=64, n_steps=500, K=0.0, noise=0.05,
                          omega_mean=0.0, omega_std=1.0, seed=42)
 
-    print(f"R(end) = {result['final_order']:.3f}")
-    print(f"Коллапс: {result['field'].is_collapsed()}")
-    print("Стакан разбился: смысл потерян (R → 0)")
+    printt(f"R(end) = {result['final_order']:.3f}")
+    printt(f"Коллапс: {result['field'].is_collapsed()}")
+    printt("Стакан разбился: смысл потерян (R → 0)")
 
     fig = plot_synchronization(result)
     fig.savefig("fall_glass.png", dpi=120)
-    print("Сохранено: fall_glass.png")
+    printt("Сохранено: fall_glass.png")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Визуализация: окружность, порядок R(t), синхронизация."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 import matplotlib.pyplot as plt
 from .field import PhaseField

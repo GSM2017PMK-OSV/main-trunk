@@ -1,6 +1,6 @@
 """Fitness, eviction, auction."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -8,7 +8,7 @@ from .model import Node, SwarmConfig
 
 
 def fitness(node: Node, cfg: SwarmConfig) -> float:
-    """Node fitness: throughput - temperature - errors + reputation."""
+    """Node fitness: throughput - temperatrue - errors + reputation."""
     return (
         cfg.alpha * node.tokens_per_sec
         - cfg.beta * max(0.0, node.temp_c - cfg.temp_crit_c)

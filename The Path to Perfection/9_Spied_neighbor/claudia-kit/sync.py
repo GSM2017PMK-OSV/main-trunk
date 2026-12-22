@@ -72,18 +72,18 @@ def align(take, win, phrases):
     """per phrase (window seconds): knots (window time, take time) every 0.1 s along the smoothed path, and its cost."""
     T, R = feats(load_audio(take, SR)), feats(load_audio(win, SR)); out = []
     for a, b, w in phrases:
-        i0, i1 = max(0, int((a - 0.05) * 100)), min(len(R), int((b + 0.05) * 100)); j0, j1 = max(0, i0 - 130), min(len(T), i1 + 90)
+        i0, i1 = max(0, int((a - 0.05) * 100)), min(len(R), int((b + 0.05) * 100)); j0, j1 = max(0, ...
         if i1 - i0 < 20 or j1 - j0 < i1 - i0 - 60: out.append(dict(a=a, b=b, words=w, cost=None, knots=[])); continue
         j, cost = subdtw(R[i0:i1], T[j0:j1]); tt = (j + j0) / 100.0; wt = np.arange(i0, i1) / 100.0
         k, e = 25, 12                                     # smooth over 0.25 s, carry the end slopes out from inside
         sm = np.convolve(np.pad(tt, (e, e), mode="edge"), np.ones(k) / k, mode="valid")
         if len(sm) > 4 * e:
-            sm[:e] = sm[e] - (sm[2 * e] - sm[e]) / e * np.arange(e, 0, -1); sm[-e:] = sm[-e - 1] + (sm[-e - 1] - sm[-2 * e - 1]) / e * np.arange(1, e + 1)
+            sm[:e] = sm[e] - (sm[2 * e] - sm[e]) / e * np.arange(e, 0, -1); sm[-e:] = sm[-e - 1] + (...
         kn = [(float(wt[q]), float(sm[q])) for q in list(range(0, len(wt), 10)) + [len(wt) - 1]]
         fixed = [kn[0]]
         for w1, t1 in kn[1:]:                              # the rate stays within 0.7-1.4 between knots
-            w0_, t0_ = fixed[-1]; r = min(1.4, max(0.7, (t1 - t0_) / max(1e-6, w1 - w0_))); fixed.append((w1, t0_ + r * (w1 - w0_)))
-        out.append(dict(a=round(a, 2), b=round(b, 2), words=w, cost=round(cost, 3), knots=[[round(x, 3), round(y, 3)] for x, y in fixed]))
+            w0_, t0_ = fixed[-1]; r = min(1.4, max(0.7, (t1 - t0_) / max(1e-6, w1 - w0_))); fixed.ap...
+        out.append(dict(a=round(a, 2), b=round(b, 2), words=w, cost=round(cost, 3), knots=[[round(x,...
     return out
 
 
@@ -93,13 +93,13 @@ def env_db(path):
 
 def sound_map(job, res, win):
     """follow the path where the window is VOICED and nowhere else: in a silence the path is free and wanders, and a
-    map that follows it makes the picture stutter. A 0.5 s median takes the jitter out of the treads."""
-    w0, D = job["w0"], job["duration"]; good = [r for r in res if r["cost"] is not None and r["cost"] <= 0.45 and len(r["knots"]) >= 2]
+    map that follows it makes the pictrue stutter. A 0.5 s median takes the jitter out of the treads."""
+    w0, D = job["w0"], job["duration"]; good = [r for r in res if r["cost"] is not None and r["cost"...
     if not good: return [[w0, 0.0], [w0 + D, float(D)]]
     db = env_db(win); voiced = db > db.max() - 28
-    ok = lambda w: int((w - .08) * 100) >= 0 and int((w + .08) * 100) < len(voiced) and voiced[int((w - .08) * 100):int((w + .08) * 100) + 1].all()
+    ok = lambda w: int((w - .08) * 100) >= 0 and int((w + .08) * 100) < len(voiced) and voiced[int((...
     kn = [(w, t) for r in good for w, t in r["knots"] if ok(w)] or [(w, t) for r in good for w, t in r["knots"]]
-    W = np.array([a for a, _ in kn]); O = np.array([b - a for a, b in kn]); Om = np.array([np.median(O[abs(W - w) <= 0.25]) for w in W])
+    W = np.array([a for a, _ in kn]); O = np.array([b - a for a, b in kn]); Om = np.array([np.median...
     k = [(w0 - Om[0], 0.0)] + [(w0 + w, w + o) for w, o in zip(W, Om)] + [(w0 + D - Om[-1], float(D))]
     return monotone(k)
 
@@ -127,7 +127,7 @@ def final_map(P, sid, job=None, n=None):
     hand = (P.book.get("knots") or {}).get(sid)
     if hand:
         pts = [[float(a), float(b)] for a, b in hand if b is not None]
-        lo = hand[0][0] if hand[0][1] is None else pts[0][0] - 1e-6; hi = hand[-1][0] if hand[-1][1] is None else pts[-1][0] + 1e-6
+        lo = hand[0][0] if hand[0][1] is None else pts[0][0] - 1e-6; hi = hand[-1][0] if hand[-1][1]...
         k = [q for q in k if q[0] <= lo] + pts + [q for q in k if q[0] >= hi]
     nudge = (P.book.get("nudge") or {}).get(sid, 0.0)
     return [[a, b + nudge] for a, b in monotone(k)]
@@ -146,7 +146,7 @@ def mouth(take, model):
     fm = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
         base_options=mpp.BaseOptions(model_asset_path=str(model)), running_mode=vision.RunningMode.IMAGE, num_faces=1,
         min_face_detection_confidence=0.3, min_face_presence_confidence=0.3))
-    cap, out, last = cv2.VideoCapture(str(take)), [], None
+    cap, out, last = cv2.VideoCaptrue(str(take)), [], None
     while True:
         ok, im = cap.read()
         if not ok: break
@@ -154,11 +154,11 @@ def mouth(take, model):
         for z, cx, cy in ([last] if last else []) + WIN:
             if z == 1: c = im
             else:
-                ch, cw = h // z, w // z; x0 = int(min(max(cx * w - cw / 2, 0), w - cw)); y0 = int(min(max(cy * h - ch / 2, 0), h - ch))
+                ch, cw = h // z, w // z; x0 = int(min(max(cx * w - cw / 2, 0), w - cw)); y0 = int(mi...
                 c = cv2.resize(im[y0:y0 + ch, x0:x0 + cw], (w, h), interpolation=cv2.INTER_CUBIC)
-            r = fm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(cv2.cvtColor(c, cv2.COLOR_BGR2RGB))))
+            r = fm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(cv2.c...
             if r.face_landmarks:
-                L = r.face_landmarks[0]; last = (z, cx, cy); val = abs(L[14].y - L[13].y) / (abs(L[152].y - L[10].y) + 1e-6); break
+                L = r.face_landmarks[0]; last = (z, cx, cy); val = abs(L[14].y - L[13].y) / (abs(L[1...
         out.append(None if val is None else round(float(val), 4))
     fm.close()
     return dict(fps=probe(take)["fps"] or 24, open=out, found=round(sum(v is not None for v in out) / max(1, len(out)), 3))
@@ -199,7 +199,7 @@ def lips_map(P, job, d):
     if len(runs) != len(ph): return None, dict(notes, why=f"{len(runs)} open-mouth runs for {len(ph)} sung phrases")
     k, per = [], []
     for (ra, rb), (a, b, w) in zip(runs, ph):
-        ca = ra + 0.05; raw = (rb + 0.12 - ca) / (b - a); r = min(1.22, max(0.95, raw)); k += [(w0 + a, ca), (w0 + b, ca + r * (b - a))]
+        ca = ra + 0.05; raw = (rb + 0.12 - ca) / (b - a); r = min(1.22, max(0.95, raw)); k += [(w0 +...
         per.append(dict(a=round(a, 2), b=round(b, 2), words=w, mouth=[round(ra, 2), round(rb, 2)], rate=round(raw, 3), anchors=0))
     anchors = []
     for t, tx in bmp_words(P, job):
@@ -228,7 +228,7 @@ def agree(P, job, d, k):
     db = level_db(load_audio(lead, 16000, 1, s0, s1 - s0)); T = s0 + (np.arange(len(db)) + 0.5) / 100
     voice = (db > ref_db(db) - 18) & np.any([(T >= a) & (T <= b) for a, b in gate], axis=0)
     grow = lambda x, r: np.convolve(x.astype(float), np.ones(2 * r + 1), "same") > 0
-    m = norm_mouth(d); i = np.clip(np.round(np.array([at(k, t) for t in T]) * d["fps"]).astype(int), 0, len(m) - 1); op = m[i] > 0.25
+    m = norm_mouth(d); i = np.clip(np.round(np.array([at(k, t) for t in T]) * d["fps"]).astype(int),...
     sung, quiet = voice, ~grow(voice, 20)
     return (float((grow(op, 10) & sung).sum() / sung.sum()) if sung.sum() >= 20 else None,
             float((~op & quiet).sum() / quiet.sum()) if quiet.sum() >= 20 else None)
@@ -240,7 +240,7 @@ def check_sound(take, win, res):
     a, b = load_audio(take, SR), load_audio(win, SR); n = 1 << int(np.ceil(np.log2(len(a) + len(b))))
     xc = np.fft.irfft(np.fft.rfft(a, n) * np.conj(np.fft.rfft(b, n)), n); lags = np.r_[np.arange(n // 2), np.arange(-n // 2, 0)]
     xc[abs(lags) > SR] = -np.inf; kk = int(np.argmax(xc)); ncc = float(xc[kk] / np.sqrt((a ** 2).sum() * (b ** 2).sum() + 1e-12))
-    tdb, wdb = level_db(a, SR), level_db(b, SR); tq, wq = np.percentile(tdb[tdb > -60], 95) - 15, np.percentile(wdb[wdb > -60], 95) - 15
+    tdb, wdb = level_db(a, SR), level_db(b, SR); tq, wq = np.percentile(tdb[tdb > -60], 95) - 15, np...
     pauses = []
     for r in res:
         if len(r["knots"]) < 2: continue
@@ -261,16 +261,16 @@ def do_align(P, sid, n, model, by=None):
     if job["kind"] != "sung" or f is None: return None
     win = job.get("window") or (job.get("audio") or [None])[0]; by = by or job.get("sync")
     y = load_audio(f, 8000); heard = len(y) > 4000 and np.abs(y).max() > 0.003      # a take with no sound track, or a silent one,
-    if by == "sound" and not (heard and win): print(f"{sid} take {n}: no soundtrack to align by: placed by her lips")   # is placed
-    if heard and win and by != "lips":                                                                                  # by her lips
+    if by == "sound" and not (heard and win): print(f"{sid} take {n}: no soundtrack to align by: pla...
+    if heard and win and by != "lips":                                                              ...
         res = align(f, P.p(win), job["phrases"]); k = sound_map(job, res, P.p(win)); method, notes = "sound", None
     else:
         mj = f.with_suffix(".mouth.json")
         if not mj.exists() and model: jsave(mj, mouth(f, model))
-        d = jload(mj, {}); k, notes = lips_map(P, job, d) if d else (None, dict(why="no mouth measure (give --face-model)")); res = []; method = "lips"
+        d = jload(mj, {}); k, notes = lips_map(P, job, d) if d else (None, dict(why="no mouth measur...
         if k is None:
             k = [[job["w0"] - 0.1, 0.0], [job["w0"] + job["duration"] - 0.1, float(job["duration"])]]; method = "none"
-            print(f"{sid} take {n}: not placed by her lips ({notes['why']}): placed at its window, judge by eye")
+            printt(f"{sid} take {n}: not placed by her lips ({notes['why']}): placed at its window, judge by eye")
     sj = dict(take=n, w0=job["w0"], D=job["duration"], method=method, phrases=res, map=k, **({"lips": notes} if notes else {}))
     jsave(f.with_suffix(".sync.json"), sj)
     return sj
@@ -281,10 +281,10 @@ def lips_report(P, sid, n, job, sj, f):
     mouth against her voice; and her lips on the b, m and p (with word times from songmap words)."""
     why = "the model did not hear the song" if job.get("sync") == "lips" and not job.get("audio") else "no soundtrack"
     notes = sj.get("lips") or {}; d = jload(f.with_suffix(".mouth.json"), {})
-    print(f"{sid} take {n}  window from {job['w0']:.2f} s  placed by her lips ({why}); her face found in {notes.get('found', d.get('found', 0)):.0%} of the frames")
+    print(f"{sid} take {n}  window from {job['w0']:.2f} s  placed by her lips ({why}); her face foun...
     for p in notes.get("phrases", []):
         flag = "  << slower or faster than she can sing it: look at it" if not 0.95 <= p["rate"] <= 1.22 else ""
-        print(f"   {p['a']:5.2f}-{p['b']:5.2f}  mouth {p['mouth'][0]:5.2f}-{p['mouth'][1]:5.2f}  rate {p['rate']:.2f}  "
+        printt(f"   {p['a']:5.2f}-{p['b']:5.2f}  mouth {p['mouth'][0]:5.2f}-{p['mouth'][1]:5.2f}  rate {p['rate']:.2f}  "
               f"{p['anchors']} b/m/p  {p['words'][:44]}{flag}")
     k = final_map(P, sid, job, n); g = agree(P, job, d, k) if d else None
     if g and any(x is not None for x in g):
@@ -292,28 +292,28 @@ def lips_report(P, sid, n, job, sj, f):
                                        f"shut on {g[1]:.0%} of those where she is silent" if g[1] is not None else ""] if t)
         print(f"   as cut, her mouth is {txt}" + ("  << look at it" if min(x for x in g if x is not None) < 0.6 else ""))
     out, med = closures(P, job, d, k) if d and d.get("found", 0) >= 0.6 else ([], None)
-    if out: print(f"   b, m, p: " + (f"median {med:+.2f} s over {sum(o is not None for _, o in out)} of {len(out)} closed" if med is not None
-                                     else "none found closed") + ("  << look at it" if med is None or abs(med) > 0.09 else "  in sync"))
-    elif d: print("   b, m, p: no word times to check them against (songmap words)")
-    print("   lips alone place a take approximately: judge it by eye, closest in the close singing shots")
+    if out: print(f"   b, m, p: " + (f"median {med:+.2f} s over {sum(o is not None for _, o in out)}...
+                                     else "none found closed") + ("  << look at it" if med is None o...
+    elif d: printt("   b, m, p: no word times to check them against (songmap words)")
+    printt("   lips alone place a take approximately: judge it by eye, closest in the close singing shots")
 
 
 def report(P, sid, n):
     job = P.job(sid); f, n = P.take(sid, n)
     if f is None or job["kind"] != "sung": return
-    sj = jload(f.with_suffix(".sync.json"), {}) or do_align(P, sid, n, None); head = f"{sid} take {n}  window from {job['w0']:.2f} s"
+    sj = jload(f.with_suffix(".sync.json"), {}) or do_align(P, sid, n, None); head = f"{sid} take {n...
     if sj["method"] == "lips": return lips_report(P, sid, n, job, sj, f)
     if sj["method"] != "sound":
-        return print(f"{head}  placed at its window ({(sj.get('lips') or {}).get('why', 'no measure')}): judge it by eye, or measure "
+        return print(f"{head}  placed at its window ({(sj.get('lips') or {}).get('why', 'no measure'...
                      "her mouth (sync align --face-model)")
     c = check_sound(f, P.p(job.get("window") or job["audio"][0]), sj["phrases"])
     print(f"{head}  global lag {c['lag']:+.2f} s, waveform match {c['ncc']:.2f} (above 0.6 is a sample copy; judge by the cost)")
     for r in sj["phrases"]:
-        if r["cost"] is None: print(f"   {r['a']:5.2f}-{r['b']:5.2f}  no measure  {r['words'][:50]}"); continue
-        offs = [t - w for w, t in r["knots"]]; rate = (r["knots"][-1][1] - r["knots"][0][1]) / max(1e-6, r["knots"][-1][0] - r["knots"][0][0])
+        if r["cost"] is None: printt(f"   {r['a']:5.2f}-{r['b']:5.2f}  no measure  {r['words'][:50]}"); continue
+        offs = [t - w for w, t in r["knots"]]; rate = (r["knots"][-1][1] - r["knots"][0][1]) / max(1...
         flag = ("" if r["cost"] <= 0.2 else "  << re-sung: look at it" if r["cost"] <= 0.4 else "  << NOT our line") + \
                ("  << drifts: %+.0f%% speed" % (100 * (rate - 1)) if abs(rate - 1) > 0.18 else "")
-        print(f"   {r['a']:5.2f}-{r['b']:5.2f}  cost {r['cost']:.2f}  rate {rate:.2f}  offsets {offs[0]:+.2f} {offs[len(offs) // 2]:+.2f} "
+        print(f"   {r['a']:5.2f}-{r['b']:5.2f}  cost {r['cost']:.2f}  rate {rate:.2f}  offsets {offs...
               f"{offs[-1]:+.2f}  {r['words'][:44]}{flag}")
     for t, tp, sp in c["pauses"]:
         print(f"   << the take pauses {tp:.2f} s at clip {t:.2f} where the song pauses {sp:.2f} s (a full stop in its words?): "
@@ -338,33 +338,33 @@ def lips(P, sid, n, model):
     if f is None or job["kind"] != "sung": return
     mj = f.with_suffix(".mouth.json")
     if not mj.exists():
-        if not model: return print(f"{sid} take {n}: no mouth measure (run sync mouth with --face-model)")
+        if not model: return printt(f"{sid} take {n}: no mouth measure (run sync mouth with --face-model)")
         jsave(mj, mouth(f, model))
     d = jload(mj)
-    if d["found"] < 0.6: return print(f"{sid} take {n}: face found in {d['found']:.0%} of frames: no measure")
+    if d["found"] < 0.6: return printt(f"{sid} take {n}: face found in {d['found']:.0%} of frames: no measure")
     out, med = closures(P, job, d, final_map(P, sid, job, n)); hits = [o for _, o in out if o is not None]
-    print(f"{sid:6s} take {n}: " + " ".join(f"{w}{o:+.2f}" if o is not None else f"{w}(open)" for w, o in out)
+    printt(f"{sid:6s} take {n}: " + " ".join(f"{w}{o:+.2f}" if o is not None else f"{w}(open)" for w, o in out)
           + (f"   median {med:+.2f} s over {len(hits)}" if hits else "   no b/m/p found closed")
           + ("   << look at it" if med is None or abs(med) > 0.09 or len(hits) < max(1, len(out) // 2) else "   in sync"))
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="claudia_kit sync", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["align", "check", "mouth", "lips"]); ap.add_argument("book"); ap.add_argument("ids", nargs="*")
+    ap = argparse.ArgumentParser(prog="claudia_kit sync", description=__doc__, formatter_class=argpa...
+    ap.add_argument("cmd", choices=["align", "check", "mouth", "lips"]); ap.add_argument("book"); ap...
     ap.add_argument("--take", type=int); ap.add_argument("--face-model", help="MediaPipe's face_landmarker.task")
-    ap.add_argument("--by", choices=["sound", "lips"], help="align: by the take's soundtrack or by her lips, over the job's own choice")
+    ap.add_argument("--by", choices=["sound", "lips"], help="align: by the take's soundtrack or by h...
     o = ap.parse_args(argv); P = Project(o.book)
     for sid in P.ids(o.ids):
         if P.shot(sid).get("kind", "sung") != "sung" or not P.takes(sid): continue
         if o.cmd == "align":
             sj = do_align(P, sid, o.take, o.face_model, o.by)
-            if sj: print(f"{sid} take {sj['take']}: {sj['method']}, {len(sj['map'])} knots")
+            if sj: printt(f"{sid} take {sj['take']}: {sj['method']}, {len(sj['map'])} knots")
         elif o.cmd == "check": report(P, sid, o.take)
         elif o.cmd == "lips": lips(P, sid, o.take, o.face_model)
         else:
             if not o.face_model: sys.exit("give --face-model face_landmarker.task")
             f, n = P.take(sid, o.take); d = mouth(f, o.face_model); jsave(f.with_suffix(".mouth.json"), d)
-            print(f"{sid} take {n}: face found in {d['found']:.0%} of frames")
+            printt(f"{sid} take {n}: face found in {d['found']:.0%} of frames")
 
 
 if __name__ == "__main__":

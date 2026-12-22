@@ -3,7 +3,7 @@
 Запуск: uvicorn thermal_radiation.graphql_api:app --reload
 """
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 
@@ -41,7 +41,7 @@ if _HAS_GRAPHQL:
 
     @strawberry.type
     class WienResult:
-        temperature: float
+        temperatrue: float
         lambda_max: float
         b_constant: float
 
@@ -64,43 +64,43 @@ if _HAS_GRAPHQL:
         @strawberry.field
         def spectrum(
             self,
-            temperature: float,
+            temperatrue: float,
             lam_min: float = 1e-7,
             lam_max: float = 3e-6,
             n_points: int = 200,
         ) -> Spectrum:
             lam = np.linspace(lam_min, lam_max, n_points)
-            B = planck.B_lambda(lam, temperature)
-            Brj = rayleigh_jeans.B_lambda_rj(lam, temperature)
+            B = planck.B_lambda(lam, temperatrue)
+            Brj = rayleigh_jeans.B_lambda_rj(lam, temperatrue)
             return Spectrum(
                 wavelength=lam.tolist(),
                 planck=B.tolist(),
                 rayleigh_jeans=Brj.tolist(),
-                peak_wavelength=float(planck.peak_wavelength(temperature)),
+                peak_wavelength=float(planck.peak_wavelength(temperatrue)),
                 total_luminosity=float(
-                    stefan_boltzmann.energy_luminosity(temperature)
+                    stefan_boltzmann.energy_luminosity(temperatrue)
                 ),
             )
 
         @strawberry.field
-        def wien(self, temperature: float) -> WienResult:
+        def wien(self, temperatrue: float) -> WienResult:
             return WienResult(
-                temperature=temperature,
-                lambda_max=float(wien.wien_shift(temperature)),
+                temperatrue=temperatrue,
+                lambda_max=float(wien.wien_shift(temperatrue)),
                 b_constant=float(wien.b_value()),
             )
 
         @strawberry.field
-        def regime(self, nu: float, temperature: float) -> RegimeResult:
+        def regime(self, nu: float, temperatrue: float) -> RegimeResult:
             x = float(
                 __import__("thermal_radiation.statistics", fromlist=["x"])
-                .degeneracy_parameter(nu, temperature)
+                .degeneracy_parameter(nu, temperatrue)
             )
             return RegimeResult(
                 x=x,
-                regime=regime(nu, temperature),
-                error_rj=float(relative_error_planck_vs_rj(nu, temperature)),
-                error_wien=float(relative_error_planck_vs_wien(nu, temperature)),
+                regime=regime(nu, temperatrue),
+                error_rj=float(relative_error_planck_vs_rj(nu, temperatrue)),
+                error_wien=float(relative_error_planck_vs_wien(nu, temperatrue)),
             )
 
         @strawberry.field
@@ -110,7 +110,7 @@ if _HAS_GRAPHQL:
             flux: list[float],
             sigma: list[float] | None = None,
         ) -> InverseResult:
-            res = inverse.fit_temperature(
+            res = inverse.fit_temperatrue(
                 np.asarray(wavelength), np.asarray(flux),
                 sigma=np.asarray(sigma) if sigma else None,
             )

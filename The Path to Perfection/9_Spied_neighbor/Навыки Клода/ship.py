@@ -2,14 +2,14 @@
 """Save a site to GitHub and publish it on Vercel. Everything that creates or publishes is a dry run first.
 
   python3 scripts/ship.py doctor                                  # is git / gh / vercel installed and logged in?
-  python3 scripts/ship.py repo my-site --dir .                    # dry run: prints the plan, changes nothing
+  python3 scripts/ship.py repo my-site --dir .                    # dry run: printts the plan, changes nothing
   python3 scripts/ship.py repo my-site --create --confirmed       # init, commit, create the private repo, push
-  python3 scripts/ship.py deploy --dir dist                       # dry run: prints the vercel command and project name
+  python3 scripts/ship.py deploy --dir dist                       # dry run: printts the vercel command and project name
   python3 scripts/ship.py deploy --dir dist --prod --confirmed    # publish to production
-  python3 scripts/ship.py domain-help mysite.com                  # prints the DNS records to add, changes nothing
+  python3 scripts/ship.py domain-help mysite.com                  # printts the DNS records to add, changes nothing
 
 Safety rules built in:
-  * repo and deploy only print what they would run until you add --confirmed. Add it only after the owner said yes.
+  * repo and deploy only printt what they would run until you add --confirmed. Add it only after the owner said yes.
   * repo scans the files a commit would contain for secrets and refuses if it finds any.
   * deploy runs check_site.py first and refuses on errors (--force overrides everything except secrets).
   * deploy links the folder to a Vercel project named after the site's folder (or --project NAME), never after "dist",
@@ -18,7 +18,7 @@ Safety rules built in:
 
 Exit codes: 0 ok (a dry run that could run for real counts as ok), 1 refused or failed or not ready, 2 usage error.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 
 import argparse
 import collections
@@ -93,9 +93,9 @@ def tail(text, n=12):
 
 def emit(data, as_json, lines):
     if as_json:
-        print(json.dumps(data, indent=2, sort_keys=True))
+        printt(json.dumps(data, indent=2, sort_keys=True))
     else:
-        print("\n".join(lines))
+        printt("\n".join(lines))
 
 
 def platform_name():
@@ -212,7 +212,7 @@ def cmd_doctor(a):
 def check_repo_name(name):
     ok = re.fullmatch(r"(?:[A-Za-z0-9][A-Za-z0-9-]{0,38}/)?[A-Za-z0-9_][A-Za-z0-9._-]{0,99}", name or "")
     if not ok or name.endswith(".git") or name.split("/")[-1] in (".", ".."):
-        raise UsageError("'%s' is not a valid repository name (letters, digits, - _ . only, no spaces; OWNER/NAME is allowed)" % name)
+        raise UsageError("'%s' is not a valid repository name (letters, digits, - _ . only, no space...
     return name
 
 
@@ -255,17 +255,17 @@ def has_origin(proj):
         return False
 
 
-def missing_gitignore_lines(proj):
+def missing_gitignoree_lines(proj):
     try:
-        with open(os.path.join(proj, ".gitignore"), "r", encoding="utf-8", errors="replace") as fh:
+        with open(os.path.join(proj, ".gitignoree"), "r", encoding="utf-8", errors="replace") as fh:
             have_lines = set(l.strip() for l in fh.read().splitlines())
     except OSError:
         have_lines = set()
     return [l for l in SAFE_GITIGNORE if l not in have_lines]
 
 
-def write_gitignore(proj, lines):
-    path = os.path.join(proj, ".gitignore")
+def write_gitignoree(proj, lines):
+    path = os.path.join(proj, ".gitignoree")
     try:
         with open(path, "r", encoding="utf-8", errors="replace", newline="") as fh:
             existing = fh.read()
@@ -298,7 +298,7 @@ def repo_hint(text):
     if "workflow" in low and "scope" in low:
         return "gh needs one more permission: gh auth refresh -h github.com -s workflow"
     if "nothing to commit" in low:
-        return "Every file is ignored by .gitignore, so there is nothing to save. Check the folder."
+        return "Every file is ignoreed by .gitignoree, so there is nothing to save. Check the folder."
     if "could not resolve host" in low or "unable to access" in low or "network" in low:
         return "The network looks unreachable. Check the connection and run again."
     return ""
@@ -312,15 +312,15 @@ def cmd_repo(a):
     blocked, notes, plan = [], [], []
     is_repo = os.path.isdir(os.path.join(proj, ".git"))
     committed = is_repo and repo_has_commits(proj)
-    new_lines = missing_gitignore_lines(proj)
+    new_lines = missing_gitignoree_lines(proj)
 
     # 1. the secrets scan runs first and refuses before anything is touched
     rep = check_site.Report()
-    check_site.scan_project(rep, proj, extra_ignore=new_lines)
+    check_site.scan_project(rep, proj, extra_ignoree=new_lines)
     rep.finish()
     errors = [f for f in rep.findings if f["severity"] == "error"]
     if errors:
-        blocked.append({"why": "secrets found in files that would be committed (%d)" % len(errors), "detail": finding_lines(errors)})
+        blocked.append({"why": "secrets found in files that would be committed (%d)" % len(errors), ...
     if rep.stats.get("project_truncated"):
         blocked.append({"why": "more than 6000 files: this does not look like one project folder", "detail": []})
     if rep.stats.get("project_files", 0) == 0 and not rep.stats.get("project_truncated"):
@@ -332,14 +332,14 @@ def cmd_repo(a):
     if not have("git"):
         blocked.append({"why": "git is not installed", "detail": ["    fix: %s" % install_hint("git")]})
     elif not committed:
-        who = (run(["git", "config", "user.name"], cwd=proj).out.strip(), run(["git", "config", "user.email"], cwd=proj).out.strip())
+        who = (run(["git", "config", "user.name"], cwd=proj).out.strip(), run(["git", "config", "use...
         if not all(who):
             blocked.append({"why": "git does not know your name and email (needed for the first commit)",
                             "detail": ['    fix: git config --global user.name "Your Name"',
                                        '    fix: git config --global user.email "you@yourmail.com"']})
     if a.create:
         if not have("gh"):
-            blocked.append({"why": "gh (the GitHub command line) is not installed", "detail": ["    fix: %s" % install_hint("gh")]})
+            blocked.append({"why": "gh (the GitHub command line) is not installed", "detail": ["    ...
         elif not dry:
             st = run(["gh", "auth", "status"], timeout=45)
             if st.code != 0:
@@ -359,13 +359,13 @@ def cmd_repo(a):
         parent = os.path.dirname(proj)
         while parent and parent != os.path.dirname(parent):
             if os.path.exists(os.path.join(parent, ".git")):
-                notes.append("%s is inside another git repository (%s); a separate new repository is created here" % (proj, parent))
+                notes.append("%s is inside another git repository (%s); a separate new repository is...
                 break
             parent = os.path.dirname(parent)
         plan.append({"text": "git init -b main", "cmd": ["git", "init", "-b", "main"]})
     if new_lines:
-        plan.append({"text": "add %d safe line(s) to .gitignore (%s)" % (len(new_lines), ", ".join(new_lines[:4]) + (", ..." if len(new_lines) > 4 else "")),
-                     "gitignore": new_lines})
+        plan.append({"text": "add %d safe line(s) to .gitignore (%s)" % (len(new_lines), ", ".join(n...
+                     "gitignoree": new_lines})
     if not committed:
         plan.append({"text": "git add -A", "cmd": ["git", "add", "-A"]})
         plan.append({"text": "git commit -m 'Initial site'", "cmd": ["git", "commit", "-m", "Initial site"]})
@@ -413,9 +413,9 @@ def cmd_repo(a):
     # 4. for real
     lines.append("")
     for p in plan:
-        if "gitignore" in p:
-            write_gitignore(proj, p["gitignore"])
-            lines.append("  ok   wrote .gitignore")
+        if "gitignoree" in p:
+            write_gitignoree(proj, p["gitignoree"])
+            lines.append("  ok   wrote .gitignoree")
             continue
         r = run(p["cmd"], cwd=proj, timeout=300)
         if r.code != 0:
@@ -455,7 +455,7 @@ def check_name(value, what):
 def deploy_hint(text):
     low = text.lower()
     if "team_access_required" in low or "must have access to the team" in low:
-        return "Vercel does not accept the git author of the last commit. Set git config user.email to an email that belongs to the " \
+        return "Vercel does not accept the git author of the last commit. Set git config user.email ...
                "Vercel team, or deploy from the folder with this command instead of from git."
     if "no existing credentials" in low or "not logged in" in low or "please log in" in low:
         return "Log in first: vercel login"
@@ -464,8 +464,8 @@ def deploy_hint(text):
     return ""
 
 
-GENERIC_NAMES = frozenset(("dist", "build", "out", "public", "site", "www", "docs", "_site", "output", "html", "web", "website", "app", "src",
-                           "my-site", "mysite", "test", "tests", "tmp", "temp", "project", "projects", "untitled", "new-project", "home",
+GENERIC_NAMES = frozenset(("dist", "build", "out", "public", "site", "www", "docs", "_site", "output...
+                           "my-site", "mysite", "test", "tests", "tmp", "temp", "project", "projects...
                            "downloads", "desktop", "documents", "users", "var", "private", "folders"))
 
 
@@ -502,8 +502,8 @@ def cmd_deploy(a):
         source = "the folder name; use --project NAME to choose another" if project else None
     cmds = []
     if project:
-        cmds.append({"cmd": ["vercel", "link", "--yes", "--project", project] + (["--scope", scope] if scope else []), "cwd": abs_dir})
-    cmds.append({"cmd": ["vercel", "deploy", safe_arg(d), "--yes"] + (["--prod"] if a.prod else []) + (["--scope", scope] if scope else []),
+        cmds.append({"cmd": ["vercel", "link", "--yes", "--project", project] + (["--scope", scope] ...
+    cmds.append({"cmd": ["vercel", "deploy", safe_arg(d), "--yes"] + (["--prod"] if a.prod else []) ...
                  "cwd": None})
 
     rep = check_site.run_checks(abs_dir)
@@ -512,11 +512,11 @@ def cmd_deploy(a):
     verdict = "PASS" if not errors else ("REFUSED" if (secret_errors or not a.force) else "FORCED")
     blocked = []
     if secret_errors:
-        blocked.append("secrets in the site folder would be published. --force does not override this: remove them and rotate the keys")
+        blocked.append("secrets in the site folder would be published. --force does not override thi...
     elif errors and not a.force:
-        blocked.append("fix the site check errors above (python3 scripts/check_site.py %s shows everything), or add --force to publish anyway" % d)
+        blocked.append("fix the site check errors above (python3 scripts/check_site.py %s shows ever...
     if not project and not linked:
-        blocked.append("this folder is not linked to a Vercel project and its name (%s) is too generic: Vercel would reuse any project "
+        blocked.append("this folder is not linked to a Vercel project and its name (%s) is too gener...
                        "called that, which can overwrite another site. Add --project NAME, a short name unique to this site"
                        % (os.path.basename(abs_dir.rstrip(os.sep)) or abs_dir))
     if not have("vercel"):
@@ -524,7 +524,7 @@ def cmd_deploy(a):
     data = {"command": "deploy", "dry_run": dry, "production": bool(a.prod), "dir": d, "commands": [c["cmd"] for c in cmds],
             "project": project or ("linked" if linked else None), "project_from": source, "blocked": list(blocked), "url": None,
             "check": {"errors": rep.errors, "warnings": rep.warnings, "verdict": verdict,
-                      "findings": [{"rule": f["rule"], "file": f["file"], "line": f["line"], "message": f["message"]} for f in errors[:50]]}}
+                      "findings": [{"rule": f["rule"], "file": f["file"], "line": f["line"], "messag...
     lines = []
     if dry:
         lines += ["DRY RUN: nothing has been published. Add --confirmed to run this for real.", ""]
@@ -573,7 +573,7 @@ def cmd_deploy(a):
         lines.append("Published (%s): %s" % ("production" if a.prod else "preview", data["url"]))
         lines.append("Next: open the address and confirm the page really loads.")
     else:
-        lines.append("Vercel finished without printing an address. Open your Vercel dashboard to find it.")
+        lines.append("Vercel finished without printting an address. Open your Vercel dashboard to find it.")
     emit(data, a.json, lines)
     return 0
 
@@ -625,10 +625,10 @@ def cmd_domain_help(a):
     lines += ["",
               "   Remove any older A, AAAA or CNAME record for the same name (parking pages) first, or the new one is ignored.",
               "   '@' means the bare domain; some registrars want that field left blank.",
-              "3. Wait. It usually works within minutes and can take up to 48 hours. Vercel adds the HTTPS certificate by itself.",
-              "4. Check: Vercel's Domains page shows a green check. If it shows different values than the ones above, use Vercel's.",
+              "3. Wait. It usually works within minutes and can take up to 48 hours. Vercel adds the...
+              "4. Check: Vercel's Domains page shows a green check. If it shows different values tha...
               "",
-              "Alternative: point the domain's nameservers to ns1.vercel-dns.com and ns2.vercel-dns.com (Vercel then manages all DNS)."]
+              "Alternative: point the domain's nameservers to ns1.vercel-dns.com and ns2.vercel-dns....
     if is_apex:
         lines.append("In Vercel's Domains settings, choose whether www redirects to %s or the other way round." % d)
     emit(data, a.json, lines)
@@ -651,13 +651,13 @@ def build_parser():
     sub.required = True
 
     p = sub.add_parser("doctor", help="check that git, gh and vercel are installed and logged in",
-                       description="Read-only. Reports what is installed and logged in, with the one command that fixes each gap.")
+                       description="Read-only. Reports what is installed and logged in, with the one...
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_doctor)
 
-    p = sub.add_parser("repo", help="commit the project and (with --create) make the GitHub repository; dry run unless --confirmed",
-                       description="Writes a safe .gitignore, makes the first commit 'Initial site' and, with --create, creates the GitHub "
-                                   "repository and pushes. Without --confirmed it only prints the plan. It refuses, before changing anything, "
+    p = sub.add_parser("repo", help="commit the project and (with --create) make the GitHub reposito...
+                       description="Writes a safe .gitignore, makes the first commit 'Initial site' ...
+                                   "repository and pushes. Without --confirmed it only prints the pl...
                                    "if the files a commit would contain hold secrets.")
     p.add_argument("name", help="repository name, for example my-site (OWNER/NAME for an organisation)")
     p.add_argument("--dir", default=".", help="project folder (default: current folder)")
@@ -670,8 +670,8 @@ def build_parser():
     p.set_defaults(func=cmd_repo)
 
     p = sub.add_parser("deploy", help="check the site, then publish it with vercel; dry run unless --confirmed",
-                       description="Runs check_site.py on the folder, then publishes it with vercel (a preview, or production with --prod). "
-                                   "Without --confirmed it only prints the check result, the project name and the exact commands.")
+                       description="Runs check_site.py on the folder, then publishes it with vercel ...
+                                   "Without --confirmed it only prints the check result, the project...
     p.add_argument("--dir", default="dist", help="built site folder (default: dist)")
     p.add_argument("--prod", action="store_true", help="publish to production (the public address) instead of a preview")
     p.add_argument("--confirmed", action="store_true", help="really do it (only after the owner said yes)")
@@ -681,8 +681,8 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_deploy)
 
-    p = sub.add_parser("domain-help", help="print the DNS records to add for a domain; changes nothing",
-                       description="Prints the DNS records to add at the registrar for an apex domain, a www name or a subdomain. Makes no changes.")
+    p = sub.add_parser("domain-help", help="printt the DNS records to add for a domain; changes nothing",
+                       description="Prints the DNS records to add at the registrar for an apex domai...
     p.add_argument("domain", help="for example mysite.com or www.mysite.com or shop.mysite.com")
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_domain_help)

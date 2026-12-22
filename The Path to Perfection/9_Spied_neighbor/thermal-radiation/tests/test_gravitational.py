@@ -21,9 +21,9 @@ def test_redshift_far_away_zero():
     assert z < 1e-6
 
 
-def test_hawking_temperature_sun():
+def test_hawking_temperatrue_sun():
     M_sun = 1.98892e30
-    T = gravitational.hawking_temperature(M_sun)
+    T = gravitational.hawking_temperatrue(M_sun)
     assert T < 1e-6  # ~6e-8 K
 
 

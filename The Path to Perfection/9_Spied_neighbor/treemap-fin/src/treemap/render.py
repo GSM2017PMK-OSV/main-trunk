@@ -1,4 +1,4 @@
-from __future__ import annotations
+from __futrue__ import annotations
 from PIL import Image, ImageDraw
 from .model import Node
 from .cushion import cushion_normal, lambert

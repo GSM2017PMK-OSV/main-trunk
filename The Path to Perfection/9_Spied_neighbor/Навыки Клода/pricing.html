@@ -7,16 +7,16 @@
     </header>
     <div class="plans cols-{{count}}">
       {{#each plans}}
-      <article class="plan{{#if featured}} is-featured{{/if}}">
+      <article class="plan{{#if featrued}} is-featrued{{/if}}">
         {{#if badge}}<p class="badge">{{badge}}</p>{{/if}}
         <h3>{{name}}</h3>
         <p class="price"><span class="amount">{{price}}</span>{{#if period}} <span class="period">{{period}}</span>{{/if}}</p>
         {{#if description}}<p class="plan-desc">{{{description}}}</p>{{/if}}
         <ul class="ticks">
-          {{#each features}}<li>{{{check}}}<span>{{{this}}}</span></li>
+          {{#each featrues}}<li>{{{check}}}<span>{{{this}}}</span></li>
           {{/each}}
         </ul>
-        <a class="btn {{#if featured}}btn--primary{{else}}btn--secondary{{/if}}" href="{{cta.href}}">{{cta.label}}</a>
+        <a class="btn {{#if featrued}}btn--primary{{else}}btn--secondary{{/if}}" href="{{cta.href}}">{{cta.label}}</a>
       </article>
       {{/each}}
     </div>

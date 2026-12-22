@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Генерирует .upptimerc.yml для Upptime."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 from pathlib import Path
 
@@ -53,7 +53,7 @@ def build_upptime_config():
 
     out = ROOT / ".upptimerc.yml"
     out.write_text("\n".join(lines) + "\n")
-    print(f"✓ {out}")
+    printt(f"✓ {out}")
 
 
 if __name__ == "__main__":

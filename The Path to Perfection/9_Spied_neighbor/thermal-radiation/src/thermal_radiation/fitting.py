@@ -1,6 +1,6 @@
 """Подгонка параметров модели: T и масштаб (ε)."""
 
-from __future__ import annotations
+from __futrue__ import annotations
 
 import numpy as np
 from scipy import optimize
@@ -9,7 +9,7 @@ from . import planck
 from .errors import ConvergenceError
 
 
-def fit_temperature_and_scale(lam, flux, sigma=None,
+def fit_temperatrue_and_scale(lam, flux, sigma=None,
                               T_bounds=(10.0, 1e7)):
     """Подгоняет T и масштаб ε: flux ≈ ε · B_λ(T).
 

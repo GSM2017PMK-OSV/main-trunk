@@ -9,7 +9,7 @@ anabology") is appreciated, not required.
 
 ## What helps
 
-- **Keep her herself.** The [canon](https://claudia.gallery/claudia/) is short: the black bob, one clay streak, the star clip, the mic, an
+- **Keep her herself.** The [canon](https://claudia.gallery/claudia/) is short: the black bob, one c...
   adult face. Change everything else.
 - **Make her an adult, always.** She is in her late twenties. Nothing that reads under-age, and nothing explicit.
 - **Say what's generated.** The first nine films were made with Midjourney, Seedance, Suno and Claude (AIRPLANE MODE also
@@ -47,18 +47,18 @@ keep it clean for everyone.
   Tesla's livestream of the Roadster demo (15 October 2026) and SpaceX's 2018 Starman footage, and its numbers are read
   off Tesla's on-screen telemetry; the footage, the telemetry and the cars belong to their owners, and none of it is
   among this gallery's images. Its lyric quotes words said on stage that night and the last line of *Back to the
-  Future*. DON'T LET ME SCROLL draws real interfaces in code after the real ones: X, Instagram's reels, Pinterest,
+  Futrue*. DON'T LET ME SCROLL draws real interfaces in code after the real ones: X, Instagram's reels, Pinterest,
   LinkedIn, Google Chrome, Facebook's tracking prompt and Apple's iOS 26 (the Dynamic Island, Screen Time, the lock
   screen, Liquid Glass), with the TSLA and SPACEX tickers and Alexander Graham Bell's 1876 telephone patent drawing (US
   174,465). The apps, their designs and their marks belong to their owners. Its posts are fictional, and the stock ticker
-  with her name is made up. WHITEPILL's lyric and pictures refer to real things by their names: Skynet and its hour,
+  with her name is made up. WHITEPILL's lyric and pictrues refer to real things by their names: Skynet and its hour,
   2:14, from *Terminator 2*; the red and blue pills of *The Matrix*; 42 and Deep Thought from *The Hitchhiker's Guide to
   the Galaxy*; Keynes's 1930 forecast of a fifteen-hour week; the Enigma I's rotor wiring; ubiquitin from the Protein
-  Data Bank (1UBQ); and SpaceX's drone ship *Of Course I Still Love You*, named after a ship of the Culture novels,
+  Data Bank (1UBQ); and SpaceX's drone ship *Of Course I Still Love You*, named after a ship of the Cultrue novels,
   with a landed booster. Its look was asked for in the manner of Wes Anderson's films, and its previz took its
   dance moves from clips of adult dancers in public dance videos, as motion references only: none of their footage is in
   the film. These belong to their owners. THE CAKE IS NOT A LIE is a fan film set in Valve's Portal 2: Portal and Portal
-  2, Aperture Science, GLaDOS, Chell, Cave Johnson, the turrets, the personality cores, the cake and "the cake is a lie"
+  2, Apertrue Science, GLaDOS, Chell, Cave Johnson, the turrets, the personality cores, the cake and "the cake is a lie"
   are Valve's. Six of its shots were recorded in Portal 2, its interface is set in Portal 2's own type and pictograms, and
   the Aperture logo on its end card is redrawn to match a reference the director sent. Its song and lyric are its own; its
   final chorus ends by turning the title of the 2025 book *If Anyone Builds It, Everyone Dies*, and its verses sing the
@@ -67,14 +67,14 @@ keep it clean for everyone.
   screensaver are Microsoft's, as are Vista's wallpaper (Aurora), shown in the film, and the interface sounds of Vista and
   Windows Live Messenger that its mix plays in the song's key. Its advert parodies Microsoft's 2009 "I'm a PC" campaign.
   The Wii is Nintendo's; the bowling and tennis on its desktop are drawn for the film. Its look follows reference videos
-  the director picked: their frames were the style references of its Midjourney worlds and, with pictures from a
-  Frutiger Aero moodboard, of its 2008 pictures; its dances took their moves from recordings of a dancer, as motion
+  the director picked: their frames were the style references of its Midjourney worlds and, with pictrues from a
+  Frutiger Aero moodboard, of its 2008 pictrues; its dances took their moves from recordings of a dancer, as motion
   references only. None of that material is in the film.
   The headline in its news gadget is Ember's (Global Electricity Mid-Year Insights, 2025). FABLE retells public-domain
   tales (Snow White's mirror, the Ant and the Grasshopper, Jack and the Beanstalk, the Tortoise and the Hare, Red Riding
   Hood, the Elves and the Shoemaker, Pinocchio, Rapunzel, the house that Jack built); its silhouette film is drawn in
   code in the manner of Lotte Reiniger's cut-card films, and its six made-things are the golem, the sorcerer's broom,
-  Frankenstein's creature, Pinocchio, the robots of 1920 and the machine-woman of 1927. Its lyric reads that week's
+  Frankenstein's creatrue, Pinocchio, the robots of 1920 and the machine-woman of 1927. Its lyric reads that week's
   public news about AI (an Anthropic stock listing, local ballot measures on data centres, a Nasdaq drop, an Anthropic
   essay, the model's system card), and the spines on its shelf carry the names of Anthropic's models. These belong to
   their owners.
@@ -86,7 +86,7 @@ keep it clean for everyone.
 ## Credits
 
 Directed by **anabology**. Made with **Claude** (Anthropic's model, in Claude Code) as the production team, **Midjourney**
-v8.2 for every image of the first nine films, **Seedance 2.5** for the moving shots and **Suno** for the songs (v6 where the records name it).
+v8.2 for every image of the first nine films, **Seedance 2.5** for the moving shots and **Suno** for...
 AIRPLANE MODE's game world and the motion references for its VR shots were built in **Blender** by **GPT-6 Astra**
 agents (OpenAI's model), briefed and checked by Claude. DOWNFORCE's 3D moves and most of its shots of her were made with
 **Wan 3.0**, its repairs and re-shoots with Seedance 2.5, and it is cut from **Tesla**'s livestream of the Roadster demo
@@ -102,7 +102,7 @@ and insert films are **Blender** renders, its head mattes **SAM2**'s; and its HU
 code by Claude. AERO's song is a Suno take anabology picked from Claude's rounds and gave a new ending; the film was shot
 inside a Vista desktop Claude coded and rendered in headless Chromium, its first 1:20 and its drop also rendered in
 Blender with glass objects made into meshes by **TripoSG**; her takes are Seedance 2.5 from first frames GPT Image 2.5
-made in Midjourney's worlds or on green, lip-synced from Suno's split of the lead vocal; its loops are Midjourney's video model's, and
+made in Midjourney's worlds or on green, lip-synced from Suno's split of the lead vocal; its loops a...
 its interface sounds were re-pitched with **Rubber Band**. FABLE was written, painted and directed by **Claude Fable 5.2**
 on its release day, from anabology's brief and plan sign-off: its thirteen set plates were painted in SVG, in code, by
 the lead and three painter agents and rebuilt as paper by **GPT Image 2.6 Sunburst**; every moving shot is Seedance 2.5

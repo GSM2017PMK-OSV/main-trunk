@@ -28,7 +28,7 @@ for k, alt in enumerate(alts):
 
 phases = [h[0] for h in history]
 for p in ["underwater", "surface", "ascent", "orbit"]:
-    print(f"{p:12s}: {phases.count(p)} шагов")
+    printt(f"{p:12s}: {phases.count(p)} шагов")
 
 # Визуализация
 fig, axes = plt.subplots(2, 1, figsize=(10, 8))
@@ -45,6 +45,6 @@ axes[1].set_title("Накопленная доза")
 plt.tight_layout()
 plt.show()
 
-print("\nReport:")
+printt("\nReport:")
 import json
-print(json.dumps(sim.report(), indent=2))
+printt(json.dumps(sim.report(), indent=2))
