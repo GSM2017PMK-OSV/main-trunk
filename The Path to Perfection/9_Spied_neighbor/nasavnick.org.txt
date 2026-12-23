@@ -1,0 +1,7 @@
+$ORIGIN nasavnick.org.
+$TTL 3600
+
+nasavnick.org.	3600	IN	SOA	ns01.serverspace.ru. support.serverspace.ru. 2026122302 10800 3600 604800 3600
+nasavnick.org.	3600	IN	NS	ns01.serverspace.ru.
+nasavnick.org.	3600	IN	NS	ns02.serverspace.ru.
+nasavnick.org.nasavnick.org.	86400	IN	A	0.0.0.9
