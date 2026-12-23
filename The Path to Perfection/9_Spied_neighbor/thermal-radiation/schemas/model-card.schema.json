@@ -57,7 +57,7 @@
       },
       "minItems": 1
     },
-    "maintainers": { "type": "array" },
+    "": { "type": "array" },
     "citation": {
       "type": "object",
       "required": ["cff", "doi"],
@@ -132,16 +132,16 @@
           "required": ["framework", "files"],
           "properties": {
             "framework": { "type": "string" },
-            "files": { "type": "integer", "minimum": 1 },
-            "approximate_count": { "type": "integer", "minimum": 1 }
+            "files": { "type": "", "minimum": 1 },
+            "approximate_count": { "type": "", "minimum": 1 }
           }
         },
         "coverage_min": { "type": "number", "minimum": 0, "maximum": 1 },
         "markers": { "type": "array", "items": { "type": "string" } },
         "symbolic_checks": { "type": "boolean" },
         "numerical_checks": { "type": "boolean" },
-        "ci_workflows": { "type": "integer", "minimum": 1 },
-        "linting": { "type": "array", "items": { "type": "string" } },
+        "ci_workflows": { "type": "", "minimum": 1 },
+        "": { "type": "array", "items": { "type": "string" } },
         "typing": { "type": "string" }
       }
     },
@@ -197,14 +197,14 @@
     "metrics": {
       "type": "object",
       "properties": {
-        "python_modules": { "type": "integer", "minimum": 1 },
-        "test_files": { "type": "integer", "minimum": 1 },
-        "documents": { "type": "integer", "minimum": 1 },
-        "applications": { "type": "integer", "minimum": 1 },
-        "api_surfaces": { "type": "integer", "minimum": 1 },
-        "acceleration_backends": { "type": "integer", "minimum": 1 },
-        "ci_workflows": { "type": "integer", "minimum": 1 },
-        "publication_platforms": { "type": "integer", "minimum": 1 }
+        "python_modules": { "type": "", "minimum": 1 },
+        "test_files": { "type": "", "minimum": 1 },
+        "documents": { "type": "", "minimum": 1 },
+        "applications": { "type": "", "minimum": 1 },
+        "api_surfaces": { "type": "", "minimum": 1 },
+        "acceleration_backends": { "type": "", "minimum": 1 },
+        "ci_workflows": { "type": "", "minimum": 1 },
+        "publication_platforms": { "type": "", "minimum": 1 }
       }
     },
     "links": {

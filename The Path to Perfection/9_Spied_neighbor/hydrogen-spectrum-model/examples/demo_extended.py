@@ -10,30 +10,30 @@ from hydrogen.zeeman import zeeman_normal_eV
 
 
 def main():
-    printtttt("=" * 60)
-    printtttt("Тонкая структура:")
-    printtttt(f"  Hα дублет (крайние): {halpha_duplet_nm()} нм")
-    printttt(f"  2p расщепление: {fine_structrue_splitting_eV(2,1):.3e} эВ")
-    printttt(f"  3d расщепление: {fine_structrue_splitting_eV(3,2):.3e} эВ")
+    ("=" * 60)
+    ("Тонкая структура:")
+    (f"  Hα дублет (крайние): {halpha_duplet_nm()} нм")
+    (f"  2p расщепление: {fine_structrue_splitting_eV(2,1):.3e} эВ")
+    (f"  3d расщепление: {fine_structrue_splitting_eV(3,2):.3e} эВ")
 
-    printtttt("\nСверхтонкая структура (21 см):")
+    ("\nСверхтонкая структура (21 см):")
     h = hyperfine_21cm()
-    printtttt(f"  ν = {h['frequency_MHz']:.2f} МГц, λ = {h['wavelength_cm']:.2f} см")
+    (f"  ν = {h['frequency_MHz']:.2f} МГц, λ = {h['wavelength_cm']:.2f} см")
 
-    printtttt("\nЗееман (B = 1 Тл):")
-    printtttt(f"  m_l = +1: {zeeman_normal_eV(1, 1.0):.3e} эВ")
-    printtttt(f"  m_l = -1: {zeeman_normal_eV(-1, 1.0):.3e} эВ")
+    ("\nЗееман (B = 1 Тл):")
+    (f"  m_l = +1: {zeeman_normal_eV(1, 1.0):.3e} эВ")
+    (f"  m_l = -1: {zeeman_normal_eV(-1, 1.0):.3e} эВ")
 
-    printtttt("\nШтарк (E = 10^5 В/м, основное):")
-    printtttt(f"  ΔE = {stark_quadratic_ground_eV(1e5):.3e} эВ")
+    ("\nШтарк (E = 10^5 В/м, основное):")
+    (f"  ΔE = {stark_quadratic_ground_eV(1e5):.3e} эВ")
 
-    printtttt("\nПлотность состояний:")
+    ("\nПлотность состояний:")
     for E in (-13.6, -3.4, -1.0):
-        printtttt(f"  E = {E} эВ → dn/dE = {dn_dE_discrete(E):.4f} 1/эВ")
+        (f"  E = {E} эВ → dn/dE = {dn_dE_discrete(E):.4f} 1/эВ")
 
-    printtttt("\nИонизация:")
+    ("\nИонизация:")
     for n in (1, 2, 3):
-        print(f"  с уровня n={n}: порог {ionization_threshold_eV(n):.2f} эВ")
+        (f"  с уровня n={n}: порог {ionization_threshold_eV(n):.2f} эВ")
 
 
 if __name__ == "__main__":

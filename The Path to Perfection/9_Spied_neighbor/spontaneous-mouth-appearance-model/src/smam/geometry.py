@@ -8,7 +8,7 @@ def phi(x: np.ndarray, center: np.ndarray, radius: float) -> np.ndarray:
     return np.linalg.norm(x - center, axis=-1) - radius
 
 
-def euler_characteristic(genus: int) -> int:
+def euler_characteristic(genus: ) -> :
     """χ(Ω) = 1 - g для области с родом g."""
     return 1 - genus
 
@@ -18,7 +18,7 @@ def evolve_level_set(phi0: np.ndarray, boundary_speed: np.ndarray, dt: float, gr
     return phi0 - dt * boundary_speed * grad_phi
 
 
-def point_inside(phi_val: float) -> bool:
+def (phi_val: float) -> bool:
     """Механизм A: внутренний. Механизм B: граничный."""
     return phi_val < 0
 

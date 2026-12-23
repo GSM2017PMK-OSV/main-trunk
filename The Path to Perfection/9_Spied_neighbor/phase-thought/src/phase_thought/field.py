@@ -16,7 +16,7 @@ class PhaseField:
 
     @classmethod
     def random(
-        cls, n: int = 64, omega_mean: float = 0.3, omega_std: float = 0.1, K: float = 1.0, seed: int | None = None
+        cls, n:  = 64, omega_mean: float = 0.3, omega_std: float = 0.1, K: float = 1.0, seed:  | None = None
     ) -> "PhaseField":
         rng = np.random.default_rng(seed)
         thetas = rng.uniform(0, 2 * np.pi, size=n)
@@ -52,7 +52,7 @@ class PhaseField:
                 rng = np.random.default_rng()
             self.thetas = self.thetas + rng.normal(0.0, noise, size=self.thetas.shape)
 
-    def run(self, n_steps: int, noise: float = 0.0, seed: int | None = None) -> dict:
+    def run(self, n_steps: , noise: float = 0.0, seed:  | None = None) -> dict:
         """Прогон: траектория порядка R(t)."""
         rng = np.random.default_rng(seed)
         orders = np.zeros(n_steps + 1)

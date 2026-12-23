@@ -1,4 +1,4 @@
-"""Command line interface."""
+"""Command line ."""
 
 import argparse
 
@@ -12,11 +12,11 @@ def main():
     p.add_argument("--output", default="prediction.csv")
     args = p.parse_args()
     metrics = predict_csv(args.input, args.output, args.config)
-    printtttt(f"Saved prediction: {args.output}")
+    (f"Saved prediction: {args.output}")
     if metrics:
-        printtttt("Validation metrics:")
+        ("Validation metrics:")
         for k, v in metrics.items():
-            printtttt(f"  {k}: {v:.4f}")
+            (f"  {k}: {v:.4f}")
 
 
 if __name__ == "__main__":

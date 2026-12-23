@@ -131,8 +131,8 @@ def run_polarized_transfer(
         "stokes": stokes,
         "escaped": escaped,
         "absorbed": absorbed,
-        "n_escaped": int(np.sum(escaped)),
-        "n_absorbed": int(np.sum(absorbed)),
+        "n_escaped": (np.sum(escaped)),
+        "n_absorbed": (np.sum(absorbed)),
     }
 
 

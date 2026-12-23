@@ -42,7 +42,7 @@ This recipe is scaled for an 11 inch tart pan. I highly recommend a tart pan wit
 - 15g (2 tbsp) flour
 - 75g (5 tbsp) butter
 - 1 tsp vanilla extract
-- 4 nectarines or peaches cut into eights
+- 4 nectarines or peaches cut  eights
 
 ## Directions
 
@@ -52,9 +52,9 @@ Making and blind-baking the crust
 2. Combine flour, sugar and salt in bowl.
 3. Using your finger tips combine the in butter until mixtrue resembles crumbs, work quickly so that it stays cool.
 4. Add ice water, tossing with a fork or lightly with fingers until pastry holds together.
-5. Shape into a ball and flatten.
-6. On lightly floured surface, roll out into an 13 inch circle.
-7. Fit into 11 inch tart pan.
+5. Shape  a ball and flatten.
+6. On lightly floured surface, roll out  an 13 inch circle.
+7. Fit  11 inch tart pan.
 8. Fold in pastry overhang against sides.
 9. Use a fork to poke holes throughout the bottom of the dough. This will allow steam to escape and ...
 10. Line with parchment paper or foil and fill with dried beans or rice.
@@ -65,7 +65,7 @@ Making and blind-baking the crust
 Lower oven to 350F/180C (use convection if you have it)
 
 1. Melt butter in a small saucepan over medium heat until lightly browned, the milk solids should be...
-2. Remove from heat and pour into a bowl to cool.
+2. Remove from heat and pour  a bowl to cool.
 3. In a separate bowl, beat egg and sugar until pale and fluffy.
 4. Stir in flour, then cooled browned butter and vanilla extract.
 5. Spread filling in tart shell; arrange nectarine slices on top.

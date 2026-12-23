@@ -5,9 +5,9 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class State:
-    n: int  # главное
-    l: int  # орбитальное: 0..n-1
-    m: int  # магнитное: -l..l
+    n:   # главное
+    l:   # орбитальное: 0..n-1
+    m:   # магнитное: -l..l
     s: float = 0.5  # спин электрона
 
     def __post_init__(self):
@@ -24,7 +24,7 @@ class State:
         return self.l + 0.5 if self.l == 0 else None  # для l=0 только +1/2
 
 
-def all_states_for_n(n: int) -> list[State]:
+def all_states_for_n(n: ) -> list[State]:
     """Все (l, m) для данного n; число = n^2 (без учёта спина)."""
     out = []
     for l in range(n):
@@ -33,6 +33,6 @@ def all_states_for_n(n: int) -> list[State]:
     return out
 
 
-def spectroscopic_letter(l: int) -> str:
+def spectroscopic_letter(l: ) -> str:
     """l -> s, p, d, f, g, ..."""
     return "spdfghiklmnoq"[l] if l < 13 else f"[{l}]"

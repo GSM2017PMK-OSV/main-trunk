@@ -13,7 +13,7 @@ class ReverseProtection:
     def code_hash(self, source: bytes) -> str:
         return hashlib.sha256(source).hexdigest()
 
-    def verify_integrity(self, source: bytes) -> bool:
+    def (self, source: bytes) -> bool:
         if not self.expected_hash:
             return True
         return self.code_hash(source) == self.expected_hash
@@ -24,11 +24,11 @@ class ReverseProtection:
 
         return not any("pydevd" in m or "debugpy" in m for m in sys.modules)
 
-    def obfuscate_string(self, s: str, key: int = 42) -> str:
+    def obfuscate_string(self, s: str, key:  = 42) -> str:
         """Простая обфускация строк"""
         return ""join(chr(ord(c) ^ key) for c in s)
 
-    def deobfuscate_string(self, s: str, key: int = 42) -> str:
+    def deobfuscate_string(self, s: str, key:  = 42) -> str:
         return ""join(chr(ord(c) ^ key) for c in s)
 
     def canary(self) -> str:

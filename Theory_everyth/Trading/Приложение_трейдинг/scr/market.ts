@@ -17,7 +17,7 @@
  * закрытию и терял тени, то есть настоящий размах бара внутри интервала.
  */
 
-export interface Bar {
+export  Bar {
   readonly openTime: number;
   readonly open: number;
   readonly high: number;
@@ -57,12 +57,12 @@ function finite(value: unknown): number | null {
   return Number.isFinite(number) && number > 0 ? number : null;
 }
 
-export interface Venue {
+export  Venue {
   readonly id: string;
   readonly label: string;
   readonly symbol: string;
   readonly instId: string;
-  readonly intervalMinutes: number;
+  readonly : number;
   /** Сколько баров биржа отдаёт за один запрос даже при большем limit. */
   readonly pageLimit: number;
   /** Страница истории: единственный адрес, которым приложение читает свечи. */
@@ -83,7 +83,7 @@ export const OKX: Venue = {
   label: "OKX BTC-USDT, 15m",
   symbol: "BTC-USDT",
   instId: "BTC-USDT",
-  intervalMinutes: 15,
+  : 15,
   pageLimit: 300,
   historyUrl: `${okxBase()}/api/v5/market/history-candles`,
 };
@@ -132,7 +132,7 @@ export function parseOkxCandles(payload: unknown): ParseResult {
     const close = finite(raw[4]);
     const confirm = String(raw[8]);
     if (
-      !Number.isInteger(openTime) ||
+      !Number.(openTime) ||
       openTime <= 0 ||
       open === null ||
       high === null ||
@@ -165,7 +165,7 @@ export function parseOkxCandles(payload: unknown): ParseResult {
   return { ok: true, bars, dropped, duplicates };
 }
 
-export interface MergeResult {
+export  MergeResult {
   readonly bars: readonly Bar[];
   readonly added: number;
   readonly updated: number;
@@ -209,10 +209,10 @@ export function mergeBars(existing: readonly Bar[], incoming: readonly Bar[]): M
 export function toBars(
   times: readonly number[] | null,
   closes: readonly number[],
-  intervalMs: number,
+  : number,
 ): readonly Bar[] {
   const bars: Bar[] = [];
-  const step = intervalMs > 0 ? intervalMs : 900_000;
+  const step =  > 0 ?  : 900_000;
   const timed = times !== null && times.length === closes.length;
   for (let i = 0; i < closes.length; i++) {
     const close = closes[i] ?? 0;
@@ -232,7 +232,7 @@ export function toBars(
 export function historyUrl(venue: Venue, after: number | null): string {
   const params = new URLSearchParams({
     instId: venue.instId,
-    bar: `${venue.intervalMinutes}m`,
+    bar: `${venue.}m`,
     limit: String(venue.pageLimit),
   });
   if (after !== null) params.set("after", String(after));

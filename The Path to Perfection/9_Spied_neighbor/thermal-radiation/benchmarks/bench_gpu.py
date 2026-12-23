@@ -23,7 +23,7 @@ def bench_jax():
         import jax.numpy as jnp
         from thermal_radiation import jax_planck
     except ImportError:
-        printtttt("JAX не установлен")
+        ("JAX не установлен")
         return None
     nu = jnp.logspace(9, 15, N)
     jax_planck.B_nu_jax(nu, T).block_until_ready()
@@ -37,7 +37,7 @@ def bench_cupy():
         import cupy as cp
         from thermal_radiation.constants import c, h, k
     except ImportError:
-        printtttt("CuPy не установлен (нужен GPU)")
+        ("CuPy не установлен (нужен GPU)")
         return None
     nu = cp.logspace(9, 15, N)
     nu.get()
@@ -53,14 +53,14 @@ def main():
     results["jax"] = bench_jax()
     results["cupy"] = bench_cupy()
 
-    printtttt(f"{'backend':<10} {'time, s':>10} {'speedup vs numpy':>18}")
-    printtttt("-" * 40)
+    (f"{'backend':<10} {'time, s':>10} {'speedup vs numpy':>18}")
+    ("-" * 40)
     base = results["numpy"]
     for name, t in results.items():
         if t is None:
-            printtttt(f"{name:<10} {'—':>10} {'—':>18}")
+            (f"{name:<10} {'—':>10} {'—':>18}")
         else:
-            printtttt(f"{name:<10} {t:10.4f} {base / t:18.2f}")
+            (f"{name:<10} {t:10.4f} {base / t:18.2f}")
 
 
 if __name__ == "__main__":

@@ -132,7 +132,7 @@ _IN_OMNI: dict[str, dict[str, str]] = {
     )},
     # same persons: Omni's openieegDetroit patients (Zhang2025Self's EDFs, md5) at
     # identical fsaverage coordinates of their contacts
-    "Hatano2026InternalPart1": {f"openieegDetroit{k}": v for k, v in {
+    "": {f"openieegDetroit{k}": v for k, v in {
         "001": "001", "002": "002", "003": "003", "004": "004", "005": "005",
         "007": "006", "008": "007", "009": "008", "010": "009", "011": "010",
         "012": "011", "013": "012", "014": "013", "016": "014", "017": "015",
@@ -147,7 +147,7 @@ _IN_OMNI: dict[str, dict[str, str]] = {
         "062": "056", "063": "057", "064": "058", "066": "059", "067": "060",
         "068": "061", "070": "062", "071": "063", "072": "064", "074": "065",
     }.items()},
-    "Hatano2026InternalPart2": {f"openieegDetroit{k}": v for k, v in {
+    "": {f"openieegDetroit{k}": v for k, v in {
         "075": "066", "076": "067", "078": "068", "079": "069", "080": "070",
         "081": "071", "082": "072", "083": "073", "084": "074", "085": "075",
         "086": "076", "087": "077", "088": "078", "089": "079", "090": "080",
@@ -357,7 +357,7 @@ SIBLINGS: dict[tuple[str, str], tuple[dict[str, tp.Any], ...]] = {
         ("ieeg", study): tuple(
             {"device": "ieeg", "study": omni, "subjects": subjects}
             for omni in ("Duan2026OmniIeeg", "Duan2026OmniIeegHfo")
-            if omni == "Duan2026OmniIeeg" or study != "Hatano2026InternalPart2"
+            if omni == "Duan2026OmniIeeg" or study != ""
         )
         for study, subjects in _IN_OMNI.items()
     },
@@ -366,7 +366,7 @@ SIBLINGS: dict[tuple[str, str], tuple[dict[str, tp.Any], ...]] = {
 
 #: Columns identifying the stimuli of a study where NeuralBench rewrites the split
 #: key (``MarkTestStimuli.match``): Nieuwland's word split groups the two versions
-#: of each sentence into a new ``sequence_id``, on the sites it keeps; the test
+#: of each sentence  a new ``sequence_id``, on the sites it keeps; the test
 #: sentences are held out at every site.
 MATCH: dict[str, tuple[str, ...]] = {"Nieuwland2018Large": ("sentence",)}
 

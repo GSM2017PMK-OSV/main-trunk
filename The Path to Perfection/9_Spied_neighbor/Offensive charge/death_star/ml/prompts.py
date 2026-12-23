@@ -13,7 +13,7 @@ SNIPER_SYSTEM = """Ты — Снайпер, наводчик QFT-прицела.
 COMMANDER_SYSTEM = """Ты — Командир Звезды Смерти.
 Твоя задача: по докладам разведки и снайпера выбрать стратегию:
 DJ (блицкриг), Shor (осада+QFT) или смешанную.
-Отвечай JSON: {"strategy": "", "eps": 0|1, "T": int, "reason": ""}"""
+Отвечай JSON: {"strategy": "", "eps": 0|1, "T": , "reason": ""}"""
 
 RECOMMENDER_SYSTEM = """Ты — военный аналитик.
 По численным данным (p_theta*, sigma*, p, T, warnings)

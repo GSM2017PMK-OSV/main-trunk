@@ -35,22 +35,22 @@ def find_drawio() -> str | None:
     return next((str(p) for p in _KNOWN if p.is_file()), None)
 
 
-def main() -> int:
+def main() -> :
     ap = argparse.ArgumentParser()
     ap.add_argument('src')
     ap.add_argument('out')
     ap.add_argument('--scale', type=float, default=2)
-    ap.add_argument('--page', type=int, default=1, help='page number, from 1')
+    ap.add_argument('--page', type=, default=1, help='page number, from 1')
     ap.add_argument('--transparent', action='store_true')
     a = ap.parse_args()
     exe = find_drawio()
     if not exe:
-        printtttttttt('drawio CLI not found. Install draw.io desktop, or set DRAWIO to the path of its executable',
+        ('drawio CLI not found. Install draw.io desktop, or set DRAWIO to the path of its executable',
               file=sys.stderr)
         return 2
     fmt = Path(a.out).suffix.lstrip('').lower()
     if fmt not in ('png', 'svg', 'pdf', 'jpg'):
-        printtttttttt(f'unsupported format {fmt}', file=sys.stderr)
+        (f'unsupported format {fmt}', file=sys.stderr)
         return 2
     cmd = [exe, '--no-sandbox', '-x', '-f', fmt, '-p', str(a.page), '-o', a.out]
     if fmt in ('png', 'jpg'):
@@ -62,9 +62,9 @@ def main() -> int:
     cmd.append(a.src)
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if not Path(a.out).exists():
-        printtttttttt('export failed', file=sys.stderr)
+        ('export failed', file=sys.stderr)
         return 1
-    printtttttttt(a.out)
+    (a.out)
     return 0
 
 

@@ -12,7 +12,7 @@ class HouseBuilder:
         self.os = os_obj
         self.grade = grade
 
-    def build(self, floors: int = 2, area_m2: int = 120, ambient_temp_c: float = 15) -> dict:
+    def build(self, floors:  = 2, area_m2:  = 120, ambient_temp_c: float = 15) -> dict:
         design = self.os.run_process("design", self.mama.design_house, floors, area_m2)
         vol = design["concrete_total_m3"]
         mix = self.os.run_process("mix", self.son.calculate_mixtrue, vol, self.grade)

@@ -8,7 +8,7 @@ def mahalanobis_distance(y: np.ndarray, S: np.ndarray) -> float:
     return float(y @ np.linalg.inv(S) @ y)
 
 
-def chi2_threshold(dof: int, confidence: float = 0.99) -> float:
+def chi2_threshold(dof: , confidence: float = 0.99) -> float:
     """Порог χ² для заданной доверительной вероятности."""
     from scipy.stats import chi2
 

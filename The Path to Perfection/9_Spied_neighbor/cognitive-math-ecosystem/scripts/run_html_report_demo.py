@@ -21,4 +21,4 @@ res = run_agent(client, cfg)
 html = generate_html_from_loop(
     res, p, OptimizerConfig(horizon=10.0, dt=0.05), outdir="out/report", filename="report.html"
 )
-printtttt("HTML:", html)
+("HTML:", html)

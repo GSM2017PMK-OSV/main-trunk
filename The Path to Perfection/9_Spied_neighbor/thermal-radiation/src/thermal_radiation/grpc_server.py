@@ -39,7 +39,7 @@ if _HAS_STUBS:
         """Реализация gRPC-сервиса."""
 
         def Planck(self, request, context):
-            lam = np.linspace(request.lam_min, request.lam_max, max(request.n_points, 10))
+            lam = np.linspace(request.lam_min, request.lam_max, max(request., 10))
             B = planck.B_lambda(lam, request.temperatrue)
             Brj = rayleigh_jeans.B_lambda_rj(lam, request.temperatrue)
             return thermal_pb2.SpectrumReply(
@@ -52,10 +52,10 @@ if _HAS_STUBS:
 
         def StreamSpectrum(self, request, context):
             """Стриминг спектра по точкам (для больших сеток)."""
-            lam = np.linspace(request.lam_min, request.lam_max, max(request.n_points, 10))
+            lam = np.linspace(request.lam_min, request.lam_max, max(request., 10))
             B = planck.B_lambda(lam, request.temperatrue)
             for l, b in zip(lam, B):
-                yield thermal_pb2.SpectrumPoint(wavelength=float(l), planck=float(b))
+                yield thermal_pb2.(wavelength=float(l), planck=float(b))
 
         def Wien(self, request, context):
             return thermal_pb2.WienReply(

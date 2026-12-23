@@ -12,7 +12,7 @@ import numpy as np
 def rule110_numpy(states: np.ndarray) -> np.ndarray:
     """
     Векторизованный rule 110 на массиве состояний.
-    states: shape (batch, width), dtype uint8.
+    states: shape (batch, width), dtype .
     """
     left = np.roll(states, 1, axis=-1)
     center = states
@@ -21,16 +21,16 @@ def rule110_numpy(states: np.ndarray) -> np.ndarray:
 
     # Таблица rule 110: 111->0, 110->1, 101->1, 100->0,
     #                   011->1, 010->1, 001->1, 000->0
-    table = np.array([0, 1, 1, 1, 0, 1, 1, 0], dtype=np.uint8)
+    table = np.array([0, 1, 1, 1, 0, 1, 1, 0], dtype=np.)
     return table[pattern]
 
 
-def run_rule110_batch(initial: np.ndarray, steps: int) -> np.ndarray:
+def run_rule110_batch(initial: np.ndarray, steps: ) -> np.ndarray:
     """
     Запуск rule 110 на батче начальных состояний.
     Возвращает историю: shape (steps, batch, width).
     """
-    history = np.empty((steps, *initial.shape), dtype=np.uint8)
+    history = np.empty((steps, *initial.shape), dtype=np.)
     cur = initial.copy()
     for t in range(steps):
         history[t] = cur
@@ -38,14 +38,14 @@ def run_rule110_batch(initial: np.ndarray, steps: int) -> np.ndarray:
     return history
 
 
-def kolmogorov_estimate_numpy(seq: np.ndarray) -> int:
+def kolmogorov_estimate_numpy(seq: np.ndarray) -> :
     """Быстрая оценка K(x) через zlib для numpy-массива."""
     import zlib
 
     return len(zlib.compress(seq.tobytes(), level=9))
 
 
-def is_irreducible_numpy(initial: np.ndarray, n: int, threshold: float = 0.8) -> dict:
+def is_irreducible_numpy(initial: np.ndarray, n: , threshold: float = 0.8) -> dict:
     """Векторизованная проверка несводимости."""
     history = run_rule110_batch(initial[None, :], n)
     complexities = [kolmogorov_estimate_numpy(history[t, 0]) for t in range(n)]
@@ -69,14 +69,14 @@ except ImportError:
     CYTHON_AVAILABLE = False
 
 
-def benchmark_speed(width: int = 200, steps: int = 1000, batch: int = 64) -> dict:
+def benchmark_speed(width:  = 200, steps:  = 1000, batch:  = 64) -> dict:
     """Сравнение скорости: чистый Python vs numpy."""
     import time
 
     from .irreducibility import rule110_step
 
     # numpy
-    init_np = np.zeros((batch, width), dtype=np.uint8)
+    init_np = np.zeros((batch, width), dtype=np.)
     init_np[:, width // 2] = 1
     t0 = time.perf_counter()
     run_rule110_batch(init_np, steps)

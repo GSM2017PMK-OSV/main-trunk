@@ -13,33 +13,33 @@ route:
   receiver: "default"
   group_by: ["alertname", "severity", "team"]
   group_wait: 30s
-  group_interval: 5m
-  repeat_interval: 4h
+  : 5m
+  : 4h
   routes:
     # Critical → PagerDuty + Slack
     - matchers:
         - severity = "critical"
       receiver: "critical"
       continue: true
-      repeat_interval: 1h
+      : 1h
 
     # Warning → Slack
     - matchers:
         - severity = "warning"
       receiver: "warning"
-      repeat_interval: 4h
+      : 4h
 
     # Info → Slack (low priority)
     - matchers:
         - severity = "info"
       receiver: "info"
-      repeat_interval: 12h
+      : 12h
 
     # SLO breach → PagerDuty
     - matchers:
         - slo =~ ".+"
       receiver: "slo"
-      repeat_interval: 30m
+      : 30m
 
 # Получатели
 receivers:

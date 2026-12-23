@@ -26,7 +26,7 @@
 - `B_lambda_gray(lam, T, epsilon)`
 - `energy_luminosity_gray(T, epsilon)`
 
-## `thermal_radiation.integrals`
+## `thermal_radiation.`
 - `total_energy_density(T)`
 - `fraction_below_wavelength(lam_cut, T)`
 - `fraction_above_wavelength(lam_cut, T)`

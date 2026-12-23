@@ -48,7 +48,7 @@ class MySensor:
 
 ```python
 # swarm/formation.py
-def my_formation(n: int, spacing: float) -> np.ndarray:
+def my_formation(n: , spacing: float) -> np.ndarray:
     """Возвращает (n, 3) offsets в NED."""
     ...
 ```
@@ -85,7 +85,7 @@ make demo
 
 Стиль:
 
-· Python 3.10+, numpy/scipy, type hints.
+· Python 3.10+, numpy/scipy, type .
 · Функции маленькие, чистые, с docstring.
 · Формулы в docstring в LaTeX-подобной нотации.
 · Никаких магических чисел — только config.py.

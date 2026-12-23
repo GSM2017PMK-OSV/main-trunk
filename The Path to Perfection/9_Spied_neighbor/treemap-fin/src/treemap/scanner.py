@@ -3,7 +3,7 @@ import os
 from .model import Node
 
 
-def scan_path(root_path: str, max_depth: int = 8, follow_symlinks: bool = False) -> Node:
+def scan_path(root_path: str, max_depth:  = 8, follow_symlinks: bool = False) -> Node:
     """Обойти реальную ФС и построить дерево Node.
 
     - Симлинки не разворачиваются (защита от циклов).
@@ -12,7 +12,7 @@ def scan_path(root_path: str, max_depth: int = 8, follow_symlinks: bool = False)
     """
     root_path = os.path.abspath(root_path)
 
-    def _scan(path: str, depth: int) -> Node:
+    def _scan(path: str, depth: ) -> Node:
         name = os.path.basename(path) or path
         try:
             st = os.lstat(path)
@@ -42,6 +42,6 @@ def scan_path(root_path: str, max_depth: int = 8, follow_symlinks: bool = False)
     return _scan(root_path, 0)
 
 
-def scan_to_tree(root_path: str, max_depth: int = 8) -> Node:
+def scan_to_tree(root_path: str, max_depth:  = 8) -> Node:
     """Алиас для удобства."""
     return scan_path(root_path, max_depth=max_depth)

@@ -10,7 +10,7 @@ def main():
     parser = argparse.ArgumentParser(description="Unified Model CLI")
     parser.add_argument("--config", default="config/default.yaml")
     parser.add_argument(
-        "--alphas", nargs=5, type=int, default=[1, 1, 1, 1, 1], help="Индикаторы включения слоёв 1-5 (0 или 1)"
+        "--alphas", nargs=5, type=, default=[1, 1, 1, 1, 1], help="Индикаторы включения слоёв 1-5 (0 или 1)"
     )
     parser.add_argument("--lambda", dest="lam", type=float, default=8.28)
     parser.add_argument("--mu", type=float, default=0.05)
@@ -23,13 +23,13 @@ def main():
     x = np.array([args.lam, args.mu, args.S])
 
     validate_x(x)
-    printtttttttt("Отчёт совместности:", model.consistency_report(x))
-    printtttttttt("Совместна?", model.is_consistent(x))
-    printtttttttt("Полный набор совместен?", model.full_set_consistent())
+    ("Отчёт совместности:", model.consistency_report(x))
+    ("Совместна?", model.is_consistent(x))
+    ("Полный набор совместен?", model.full_set_consistent())
 
     if args.report:
         path = save_report(model, x)
-        printtttttttt(f"Отчёт сохранён: {path}")
+        (f"Отчёт сохранён: {path}")
 
 
 if __name__ == "__main__":

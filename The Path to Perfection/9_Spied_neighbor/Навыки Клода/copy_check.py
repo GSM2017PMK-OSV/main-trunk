@@ -70,10 +70,10 @@ def read_arg(arg: str, literal_ok: bool = True) -> str:
 
 
 def emit_json(obj) -> None:
-    printtttt(json.dumps(obj, indent=2, ensure_ascii=False, sort_keys=False))
+    (json.dumps(obj, indent=2, ensure_ascii=False, sort_keys=False))
 
 
-def pct(x: float, digits: int = 1) -> str:
+def pct(x: float, digits:  = 1) -> str:
     return ("%." + str(digits) + "f%%") % (x * 100)
 
 
@@ -156,7 +156,7 @@ def resolve(platform: str, field: str, specs: dict):
     return p, f, fields[f]
 
 
-def cut_index(cum_limit: float, w: list) -> int:
+def cut_index(cum_limit: float, w: list) -> :
     total = 0.0
     for i, x in enumerate(w):
         total += x
@@ -169,7 +169,7 @@ def flat(s: str) -> str:
     return s.replace("\n", "\\n")
 
 
-def clip_tail(s: str, n: int = 240) -> str:
+def clip_tail(s: str, n:  = 240) -> str:
     s = flat(s)
     return s if len(s) <= n else s[:n] + " ...(%d more characters)" % (len(s) - n)
 
@@ -181,7 +181,7 @@ def fit_one(platform: str, field: str, text: str, specs: dict) -> dict:
     text = text.strip("\n")
     limit, visible = spec.get("limit"), spec.get("visible")
     w = weights_for(text, p, f)
-    used = int(sum(w))
+    used = (sum(w))
     res = {"platform": p, "field": f, "chars": len(text), "used": used, "limit": limit, "visible": visible,
            "confidence": spec.get("confidence"), "notes": spec.get("notes", "")}
     px_limit = spec.get("px")
@@ -226,7 +226,7 @@ def sms_fit(field: str, spec: dict, text: str, specs: dict) -> dict:
         used = sum(2 if c in ext else 1 for c in text)
         single, multi = 160, 153
         enc = "GSM-7"
-    segments = 0 if used == 0 else (1 if used <= single else int(math.ceil(used / float(multi))))
+    segments = 0 if used == 0 else (1 if used <= single else (math.ceil(used / float(multi))))
     cap = single if segments <= 1 else multi * segments
     res = {"platform": "sms", "field": "message", "chars": len(text), "used": used, "limit": single, "visible": single,
            "encoding": enc, "segments": segments, "left": cap - used, "forced_unicode_by": bad[:8],
@@ -256,7 +256,7 @@ def render_fit(r: dict) -> str:
     elif r["status"] == "cut" and r["platform"] != "sms":
         verdict += " (%d characters fall outside what the reader sees)" % r["over_by"]
     elif r["status"] == "cut":
-        verdict += " (splits into %d billed segments)" % r["segments"]
+        verdict += " (splits  %d billed segments)" % r["segments"]
     else:
         verdict += ", %s left" % (r["left"] if r.get("left") is not None else "n/a")
     lines.append("  status: " + verdict)
@@ -270,7 +270,7 @@ def render_fit(r: dict) -> str:
     return "\n".join(lines)
 
 
-def cmd_fit(a) -> int:
+def cmd_fit(a) -> :
     specs = load_json("platform-specs.json")
     raw = read_arg(a.text)
     items = [ln.strip() for ln in raw.split("\n") if ln.strip()] if a.lines else [raw]
@@ -280,12 +280,12 @@ def cmd_fit(a) -> int:
     if a.json:
         emit_json({"verify_note": specs["_meta"]["verify_note"], "results": results})
     else:
-        printtttt("\n\n".join(render_fit(r) for r in results))
+        ("\n\n".join(render_fit(r) for r in results))
     bad = any(r["status"] == "over" or (a.strict and r["status"] == "cut") for r in results)
     return 1 if bad else 0
 
 
-def cmd_specs(a) -> int:
+def cmd_specs(a) -> :
     specs = load_json("platform-specs.json")
     keys = [k for k in specs if not k.startswith("_")]
     if a.platform:
@@ -297,12 +297,12 @@ def cmd_specs(a) -> int:
         emit_json({"_meta": specs["_meta"], **{k: specs[k] for k in keys}})
         return 0
     for k in keys:
-        printtttt(k)
+        (k)
         for f, s in specs[k].items():
             lim = "-" if s["limit"] is None else s["limit"]
             vis = "-" if s["visible"] is None else s["visible"]
-            printtttt("  %-24s limit %-5s visible %-5s %s" % (f, lim, vis, s["confidence"]))
-    printtttt("\n" + specs["_meta"]["verify_note"])
+            ("  %-24s limit %-5s visible %-5s %s" % (f, lim, vis, s["confidence"]))
+    ("\n" + specs["_meta"]["verify_note"])
     return 0
 
 
@@ -333,13 +333,13 @@ I_SET = {"I", "I'm", "I'll", "I've", "I'd", "my", "me", "mine", "myself", "My", 
 class Claimed:
     """Byte mask of text spans already matched, so overlap checks stay linear on big inputs."""
 
-    def __init__(self, n: int):
+    def __init__(self, n: ):
         self.mask = bytearray(n)
 
-    def overlaps(self, start: int, end: int) -> bool:
+    def overlaps(self, start: , end: ) -> bool:
         return any(self.mask[start:end])
 
-    def add(self, start: int, end: int) -> None:
+    def add(self, start: , end: ) -> None:
         self.mask[start:end] = b"\x01" * (end - start)
 
 
@@ -376,7 +376,7 @@ def words_of(text: str) -> list:
     return WORD_RE.findall(text)
 
 
-def syllables(word: str) -> int:
+def syllables(word: str) -> :
     w = re.sub(r"[^a-z]", "", word.lower())
     if len(w) <= 3:
         return 1
@@ -461,7 +461,7 @@ def term_regex(form: str):
     return re.compile(r"(?<![\w-])" + esc + r"(?![\w-])", re.I)
 
 
-def context(text: str, start: int, end: int, pad: int = 28) -> str:
+def context(text: str, start: , end: , pad:  = 28) -> str:
     a, b = max(0, start - pad), min(len(text), end + pad)
     return ("..." if a else "") + flat(text[a:b].strip()) + ("..." if b < len(text) else "")
 
@@ -545,7 +545,7 @@ AI_CONTRAST = [
 TRIAD_RE = re.compile(r"\b[A-Za-z]+,\s+[A-Za-z]+,?\s+(?:and|&)\s+[A-Za-z]+\b")
 
 
-def staccato_runs(sents: list) -> int:
+def staccato_runs(sents: list) -> :
     runs = cur = 0
     for s in sents:
         if s.endswith(".") and 1 <= len(words_of(s)) <= 3:
@@ -575,7 +575,7 @@ def heading_lines(raw: str) -> list:
     return out
 
 
-def cap_items(items: list, n: int = 6) -> list:
+def cap_items(items: list, n:  = 6) -> list:
     return items[:n] + (["+%d more" % (len(items) - n)] if len(items) > n else [])
 
 
@@ -603,7 +603,7 @@ def score_text(raw: str, kill: dict) -> dict:
         share = pr["you"] / float(tot)
         fl = "fix" if share < 0.4 else ("check" if share < 0.6 else "ok")
         add("you_we", "you vs we", "you %d : we %d (%s you)" % (pr["you"], pr["we"], pct(share, 0)), fl,
-            "Aim for at least 60% of pronouns pointing at the reader. Copy that talks about 'we' sel...
+            "Aim for at least 60% of pronouns  at the reader. Copy that talks about 'we' sel...
     rd = reading(clean)
     if n < 25 or rd["grade"] is None:
         add("reading", "reading grade", "n/a (under 25 words)", "n/a", "Too short to grade reliably.")
@@ -628,7 +628,7 @@ def score_text(raw: str, kill: dict) -> dict:
     add("kill_list", "kill-list hits", "%d hit%s" % (kt, "" if kt == 1 else "s"), "ok" if kt == 0 el...
         "Marketing-speak that says nothing. The fix is the named thing, never a synonym.",
         cap_items(["%s x%d: %s [%s]" % (h["term"], h["count"], h["fix"], h["example"]) for h in kh]))
-    fh = find_plain(clean, kill["intensifiers"])
+    fh = find_plain(clean, kill[""])
     ft = sum(h["count"] for h in fh)
     fper = ft * 100.0 / n
     add("filler", "filler words", "%d (%.1f per 100 words)" % (ft, fper), "check" if (fper >= 2.5 and not short) else "ok",
@@ -703,7 +703,7 @@ def rank_headlines(lines: list, kill: dict) -> list:
         parts = []
 
         def part(factor, pts, why):
-            parts.append({"factor": factor, "points": pts, "why": why})
+            parts.append({"factor": factor, "": pts, "why": why})
 
         if 5 <= n <= 12:
             part("length", 2, "%d words, in the 5 to 12 sweet spot" % n)
@@ -734,9 +734,9 @@ def rank_headlines(lines: list, kill: dict) -> list:
             part("superlative", -1, "unproven: " + ", ".join(x["term"] for x in sh))
         if h.endswith("?"):
             part("question", -1, "a question invites 'no'")
-        total = sum(p["points"] for p in parts)
-        ranked.append({"text": h, "points": total, "words": n, "chars": len(h), "parts": parts, "_i": idx})
-    ranked.sort(key=lambda r: (-r["points"], r["_i"]))
+        total = sum(p[""] for p in parts)
+        ranked.append({"text": h, "": total, "words": n, "chars": len(h), "parts": parts, "_i": idx})
+    ranked.sort(key=lambda r: (-r[""], r["_i"]))
     for i, r in enumerate(ranked, 1):
         r["rank"] = i
         del r["_i"]
@@ -755,17 +755,17 @@ def render_score(res, ranked) -> str:
                 out.append("        " + m["detail"])
             for it in m["items"]:
                 out.append("        - " + it)
-        out.append("\n%d to fix, %d to check. Flags are heuristics: they point at lines to read, not at a score to chase."
+        out.append("\n%d to fix, %d to check. Flags are heuristics: they  at lines to read, not at a score to chase."
                    % (res["fix"], res["check"]))
     if ranked:
         out.append(("\n" if res else "") + "HEADLINE RANKING (triage on length, specificity, outcome...
         for r in ranked:
-            out.append("%2d. [%+d] %s" % (r["rank"], r["points"], r["text"]))
-            out.append("        " + " | ".join("%s %+d (%s)" % (p["factor"], p["points"], p["why"]) for p in r["parts"]))
+            out.append("%2d. [%+d] %s" % (r["rank"], r[""], r["text"]))
+            out.append("        " + " | ".join("%s %+d (%s)" % (p["factor"], p[""], p["why"]) for p in r["parts"]))
     return "\n".join(out)
 
 
-def cmd_score(a) -> int:
+def cmd_score(a) -> :
     kill = load_json("kill-list.json")
     if not a.file and not a.headlines:
         raise UsageError("give a FILE to score, or --headlines FILE, or both")
@@ -781,7 +781,7 @@ def cmd_score(a) -> int:
     if a.json:
         emit_json({"score": res, "headlines": ranked})
     else:
-        printtttt(render_score(res, ranked))
+        (render_score(res, ranked))
     return 1 if (res and res["fix"]) else 0
 
 
@@ -798,13 +798,13 @@ def parse_rate(text: str, name: str) -> float:
     return v
 
 
-def sample_size(p1: float, p2: float, alpha: float, power: float, two_sided: bool = True) -> int:
+def sample_size(p1: float, p2: float, alpha: float, power: float, two_sided: bool = True) -> :
     nd = statistics.NormalDist()
     za = nd.inv_cdf(1 - alpha / 2.0) if two_sided else nd.inv_cdf(1 - alpha)
     zb = nd.inv_cdf(power)
     pbar = (p1 + p2) / 2.0
     num = (za * math.sqrt(2 * pbar * (1 - pbar)) + zb * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2
-    return int(math.ceil(num / ((p2 - p1) ** 2)))
+    return (math.ceil(num / ((p2 - p1) ** 2)))
 
 
 def min_detectable_lift(p1: float, per_variant: float, alpha: float, power: float, two_sided: bool):
@@ -822,7 +822,7 @@ def min_detectable_lift(p1: float, per_variant: float, alpha: float, power: floa
     return hi
 
 
-def abtest(baseline: float, lift: float, vpw: float, variants: int, alpha: float, power: float,
+def abtest(baseline: float, lift: float, vpw: float, variants: , alpha: float, power: float,
            two_sided: bool, absolute: bool, max_weeks: float) -> dict:
     if not 0 < baseline < 1:
         raise UsageError("--baseline must be between 0%% and 100%% (got %s)" % pct(baseline, 2))
@@ -845,27 +845,27 @@ def abtest(baseline: float, lift: float, vpw: float, variants: int, alpha: float
     per_week_variant = vpw / float(variants)
     res = {"baseline": baseline, "target": p2, "relative_lift": (p2 / baseline) - 1, "alpha": alpha,...
            "power": power, "two_sided": two_sided, "variants": variants, "visitors_per_variant": n, "visitors_total": total,
-           "visitors_per_week": vpw, "weeks_needed": round(weeks, 1), "control_conversions_expected": int(round(n * baseline)),
+           "visitors_per_week": vpw, "weeks_needed": round(weeks, 1), "control_conversions_expected": (round(n * baseline)),
            "max_weeks": max_weeks}
     if weeks <= 4:
         res["verdict"] = "testable"
         res["advice"] = ("Run it for %d full weeks so every weekday appears equally, fix the sample size before you start, "
-                         "and do not stop early because the numbers look good." % max(2, int(math.ceil(weeks))))
+                         "and do not stop early because the numbers look good." % max(2, (math.ceil(weeks))))
     elif weeks <= max_weeks:
         res["verdict"] = "slow"
         res["advice"] = ("Possible but slow (%d weeks). Consider a bolder change (bigger real lift needs fewer visitors), "
                          "a higher-traffic page, or a metric earlier in the funnel. Fix the end date before you start."
-                         % int(math.ceil(weeks)))
+                         % (math.ceil(weeks)))
     else:
         mde = min_detectable_lift(baseline, per_week_variant * max_weeks, a_eff, power, two_sided)
         res["verdict"] = "not testable"
         res["min_detectable_lift_in_max_weeks"] = None if mde is None else round(mde, 3)
-        need = int(math.ceil(total / float(max_weeks)))
+        need = (math.ceil(total / float(max_weeks)))
         res["visitors_per_week_needed"] = need
         res["advice"] = ("Not testable at this traffic. Ship the best judgment: pick the version that wins the message check and "
                          "the skim test, then compare the before and after periods and watch for a large change. "
                          "To run a real test you would need about %s visitors a week for %d weeks%s."
-                         % (format(need, ","), int(max_weeks),
+                         % (format(need, ","), (max_weeks),
                             "" if mde is None else ", or accept detecting only a relative lift of %s...
     if res["control_conversions_expected"] < 100:
         res["caution"] = "Fewer than 100 expected conversions in the control: the normal approximation is rough at this size."
@@ -880,7 +880,7 @@ def render_abtest(r: dict) -> str:
               round(r["power"] * 100), r["variants"]),
            "  needed : %s visitors per variant, %s in total (about %s conversions in the control arm)"
            % (format(r["visitors_per_variant"], ","), format(r["visitors_total"], ","), format(r["co...
-           "  traffic: %s visitors a week -> %.1f weeks" % (format(int(r["visitors_per_week"]), ","), r["weeks_needed"]),
+           "  traffic: %s visitors a week -> %.1f weeks" % (format((r["visitors_per_week"]), ","), r["weeks_needed"]),
            "  verdict: " + r["verdict"].upper(),
            "  " + r["advice"]]
     if r.get("caution"):
@@ -889,14 +889,14 @@ def render_abtest(r: dict) -> str:
     return "\n".join(out)
 
 
-def cmd_abtest(a) -> int:
+def cmd_abtest(a) -> :
     base = parse_rate(a.baseline, "--baseline")
     lift = parse_rate(a.lift, "--lift")
     r = abtest(base, lift, a.visitors_per_week, a.variants, a.alpha, a.power, not a.one_sided, a.absolute, a.max_weeks)
     if a.json:
         emit_json(r)
     else:
-        printtttt(render_abtest(r))
+        (render_abtest(r))
     return 0
 
 
@@ -926,22 +926,22 @@ def build_parser() -> argparse.ArgumentParser:
     ab.add_argument("--baseline", required=True, help="current conversion rate, for example 3.2%%")
     ab.add_argument("--lift", required=True, help="relative lift you hope to detect, for example 20%%")
     ab.add_argument("--visitors-per-week", type=float, required=True, help="total visitors to the page each week")
-    ab.add_argument("--variants", type=int, default=2, help="including the control (default 2)")
+    ab.add_argument("--variants", type=, default=2, help="including the control (default 2)")
     ab.add_argument("--alpha", type=float, default=0.05)
     ab.add_argument("--power", type=float, default=0.8)
     ab.add_argument("--one-sided", action="store_true")
-    ab.add_argument("--absolute", action="store_true", help="read --lift as percentage points instead of relative")
+    ab.add_argument("--absolute", action="store_true", help="read --lift as percentage  instead of relative")
     ab.add_argument("--max-weeks", type=float, default=8, help="longest test you would accept (default 8)")
     ab.add_argument("--json", action="store_true")
     ab.set_defaults(fn=cmd_abtest)
     return ap
 
 
-def main(argv=None) -> int:
+def main(argv=None) -> :
     ap = build_parser()
     a = ap.parse_args(argv)
     if not getattr(a, "fn", None):
-        ap.printtttt_help()
+        ap.()
         return 2
     try:
         if hasattr(sys.stdout, "reconfigure"):

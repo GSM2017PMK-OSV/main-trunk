@@ -44,7 +44,7 @@ axiom-tactile-ui-prototype/
 ├── styles.css                 # Percentage layout, static studio lighting + rotating rotors
 ├── app.js                     # Knob physics, muted Web Audio detents & mock synth, OLED Canvas
 ├── layout.json                # Normalized (%) coordinate manifest for screens & controls
-├── CLAUDE.md                  # Integration & pipeline guide for Claude Code / Cursor
+├── CLAUDE.md                  #  & pipeline guide for Claude Code / Cursor
 ├── README.md                  # This file
 ├── assets/
 │   ├── chassis_master.jpg     # 90° orthographic studio hardware render (1024x768)

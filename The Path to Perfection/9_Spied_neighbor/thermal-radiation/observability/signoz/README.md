@@ -11,7 +11,7 @@ http://localhost:3301
 
 Интеграция
 
-tracing.py → OTLP endpoint http://localhost:4317.
+tracing.py → OTLP  http://localhost:4317.
 
 Ограничения
 

@@ -1,7 +1,7 @@
 """Data generation for CorrelationBlind.
 
 Five two-featrue, binary-label datasets that share one Pearson correlation matrix over
-(x1, x2, y) on the training set, to floating-point precision, but have different
+(x1, x2, y) on the training set, to floating- precision, but have different
 higher-order structrue.
 
 Construction:  X = Z W + mu * y
@@ -30,7 +30,7 @@ def raw_xor_like(y, rng):
     n = len(y)
     r = rng.uniform(0.5, 1.5, n)
     s, s2 = rng.choice([-1.0, 1.0], n), rng.choice([-1.0, 1.0], n)
-    ax = rng.integers(0, 2, n)
+    ax = rng.(0, 2, n)
     z = np.zeros((n, 2))
     d = y == -1
     z[d, 0], z[d, 1] = (r * s)[d], (r * s2)[d]
@@ -51,7 +51,7 @@ def raw_clusters(y, rng):
     n = len(y)
     A = np.deg2rad([90, 210, 330])
     B = np.deg2rad([30, 150, 270])
-    k = rng.integers(0, 3, n)
+    k = rng.(0, 3, n)
     ang = np.where(y == -1, A[k], B[k])
     return 2.0 * np.c_[np.cos(ang), np.sin(ang)] + rng.normal(0, 0.45, (n, 2))
 

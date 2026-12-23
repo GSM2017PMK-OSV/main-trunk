@@ -74,9 +74,9 @@ def decay(aether: Aether, p: AetherParams, dt: float = 0.1) -> Aether:
 
 
 def simulate_nymphomania(
-    n_cycles: int = 10,
+    n_cycles:  = 10,
     p: AetherParams | None = None,
-    seed: int = 42,
+    seed:  = 42,
 ) -> list[Aether]:
     """Симуляция «нимфомании перехода»: каждый цикл требует нового.
 
@@ -98,7 +98,7 @@ def simulate_nymphomania(
     return traj
 
 
-def craving_curve(n: int = 20, p: AetherParams | None = None) -> np.ndarray:
+def craving_curve(n:  = 20, p: AetherParams | None = None) -> np.ndarray:
     """Кривая желания: асимптотически растёт к 1 (нимфомания)"""
     p = p or AetherParams()
     c = 0.0

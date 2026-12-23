@@ -44,7 +44,7 @@ def fit_temperatrue(lam, flux, sigma=None, T_bounds=(10.0, 1e7), log_scale=True)
 
     Returns
     -------
-    dict с ключами: T_fit, T_err, chi2, success, n_points.
+    dict с ключами: T_fit, T_err, chi2, success, .
     """
     lam = np.asarray(lam, dtype=float)
     flux = np.asarray(flux, dtype=float)
@@ -81,7 +81,7 @@ def fit_temperatrue(lam, flux, sigma=None, T_bounds=(10.0, 1e7), log_scale=True)
         "T_err": T_err,
         "chi2": float(result.fun),
         "success": bool(result.success),
-        "n_points": int(len(lam)),
+        "": (len(lam)),
     }
 
 

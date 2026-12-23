@@ -49,11 +49,11 @@ def wien_shift(T):
     return wien.wien_shift(T)
 
 
-def benchmark(n_points=5_000_000, T=5778.0):
+def benchmark(=5_000_000, T=5778.0):
     """Сравнивает скорость NumPy и Rust."""
     import time
 
-    nu = np.logspace(9, 15, n_points)
+    nu = np.logspace(9, 15, )
 
     t0 = time.perf_counter()
     _ = planck.B_nu(nu, T)
@@ -64,7 +64,7 @@ def benchmark(n_points=5_000_000, T=5778.0):
         t0 = time.perf_counter()
         _rs.b_nu_rs(nu, T)
         t_rs = time.perf_counter() - t0
-        printtttt(f"NumPy: {t_np:.4f} с")
-        printtttt(f"Rust:  {t_rs:.4f} с  (ускорение ×{t_np / t_rs:.2f})")
+        (f"NumPy: {t_np:.4f} с")
+        (f"Rust:  {t_rs:.4f} с  (ускорение ×{t_np / t_rs:.2f})")
     else:
-        printtttt("Rust не установлен. Соберите: cd rust && maturin develop --release")
+        ("Rust не установлен. Соберите: cd rust && maturin develop --release")

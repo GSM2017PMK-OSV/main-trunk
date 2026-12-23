@@ -19,16 +19,16 @@ from .np_model import _check, random_3sat
 
 @dataclass
 class BenchmarkResult:
-    n: int
+    n: 
     algorithm: str
-    steps: int
+    steps: 
     time_ms: float
     found: bool
-    solution: int | None = None
+    solution:  | None = None
     extra: dict = field(default_factory=dict)
 
 
-def deterministic_sat(n: int, clauses, max_steps: int = 10_000_000) -> BenchmarkResult:
+def deterministic_sat(n: , clauses, max_steps:  = 10_000_000) -> BenchmarkResult:
     t0 = time.perf_counter()
     steps = 0
     for assignment in itertools.product([0, 1], repeat=n):
@@ -37,33 +37,33 @@ def deterministic_sat(n: int, clauses, max_steps: int = 10_000_000) -> Benchmark
             break
         if _check(assignment, clauses):
             dt = (time.perf_counter() - t0) * 1000
-            sol = int("".join(map(str, assignment)), 2)
+            sol = ("".join(map(str, assignment)), 2)
             return BenchmarkResult(n, "deterministic", steps, dt, True, sol)
     dt = (time.perf_counter() - t0) * 1000
     return BenchmarkResult(n, "deterministic", steps, dt, False)
 
 
-def nondeterministic_sat(n: int, clauses) -> BenchmarkResult:
+def nondeterministic_sat(n: , clauses) -> BenchmarkResult:
     """Недетерминированный: 1 шаг «угадывания» + 1 шаг проверки."""
     t0 = time.perf_counter()
     # «угадываем» решение (в реальности — перебор, но модель говорит O(1))
     for assignment in itertools.product([0, 1], repeat=n):
         if _check(assignment, clauses):
             dt = (time.perf_counter() - t0) * 1000
-            sol = int("".join(map(str, assignment)), 2)
+            sol = ("".join(map(str, assignment)), 2)
             return BenchmarkResult(n, "nondeterministic", 2, dt, True, sol, extra={"note": "O(1) в модели NP"})
     dt = (time.perf_counter() - t0) * 1000
     return BenchmarkResult(n, "nondeterministic", 2, dt, False)
 
 
-def grover_sat(n: int, clauses) -> BenchmarkResult:
+def grover_sat(n: , clauses) -> BenchmarkResult:
     """Квантовый поиск Гровера: O(sqrt(2^n))."""
     t0 = time.perf_counter()
     # находим решения классически (симуляция)
     marked = []
     for assignment in itertools.product([0, 1], repeat=n):
         if _check(assignment, clauses):
-            marked.append(int("".join(map(str, assignment)), 2))
+            marked.append(("".join(map(str, assignment)), 2))
 
     if not marked:
         dt = (time.perf_counter() - t0) * 1000
@@ -71,7 +71,7 @@ def grover_sat(n: int, clauses) -> BenchmarkResult:
 
     # число итераций Гровера
     size = 2**n
-    iterations = int(3.14159 / 4 * (size / len(marked)) ** 0.5)
+    iterations = (3.14159 / 4 * (size / len(marked)) ** 0.5)
     dt = (time.perf_counter() - t0) * 1000
     return BenchmarkResult(
         n,
@@ -84,7 +84,7 @@ def grover_sat(n: int, clauses) -> BenchmarkResult:
     )
 
 
-def run_benchmark(sizes: list[int] = (5, 10, 15, 20), seed: int = 42) -> list[BenchmarkResult]:
+def run_benchmark(sizes: list[] = (5, 10, 15, 20), seed:  = 42) -> list[BenchmarkResult]:
     results = []
     for n in sizes:
         clauses = random_3sat(n, n * 4, seed=seed + n)

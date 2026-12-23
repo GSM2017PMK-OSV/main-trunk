@@ -59,8 +59,8 @@ def type_ok(node, typ) -> bool:
         return isinstance(node, list)
     if typ == "object":
         return isinstance(node, dict)
-    if typ in ("number", "integer"):
-        return isinstance(node, (int, float)) and not isinstance(node, bool)
+    if typ in ("number", ""):
+        return isinstance(node, (, float)) and not isinstance(node, bool)
     return True
 
 
@@ -85,7 +85,7 @@ def validate(node, schema, path, root, errs, warns):
         return
     typ = schema.get("type")
     if typ and not type_ok(node, typ):
-        errs.append("%s: must be %s" % (path, "an " + typ if typ in ("array", "object", "integer") else "a " + typ))
+        errs.append("%s: must be %s" % (path, "an " + typ if typ in ("array", "object", "") else "a " + typ))
         return
     if "const" in schema and node != schema["const"]:
         errs.append("%s: must be %r" % (path, schema["const"]))
@@ -237,7 +237,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}td,th{te
 .proofline{color:var(--pass);font-size:14px;margin:.4em 0 0}.stat{font-size:26px;font-weight:700}.lo...
 blockquote{margin:0;padding:0 0 0 14px;border-left:3px solid var(--accent)}blockquote footer{color:var(--muted);font-size:14px}
 .price{font-size:28px;font-weight:700}.tag{background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px}
-details.q{border-top:1px solid var(--line);padding:8px 0}details.q summary{font-weight:600;cursor:pointer}
+details.q{border-top:1px solid var(--line);padding:8px 0}details.q summary{font-weight:600;cursor:}
 .skim .body-copy{display:none}.skim .page section{padding-top:18px;padding-bottom:18px}
 """
 
@@ -432,12 +432,12 @@ def judgment_warnings(doc) -> list:
     return out
 
 
-def main(argv=None) -> int:
+def main(argv=None) -> :
     ap = argparse.ArgumentParser(prog="preview.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copy", help="page copy JSON (see assets/example-copy.json), or - for stdin")
     ap.add_argument("--out", default="preview.html", help="HTML file to write (default preview.html; - for stdout)")
     ap.add_argument("--validate-only", action="store_true", help="check the file against the schema and stop")
-    ap.add_argument("--json", action="store_true", help="printtttt the check summary as JSON")
+    ap.add_argument("--json", action="store_true", help=" the check summary as JSON")
     a = ap.parse_args(argv)
     try:
         if hasattr(sys.stdout, "reconfigure"):
@@ -467,10 +467,10 @@ def main(argv=None) -> int:
                     fh.write(page)
                 summary["out"] = a.out
         if a.json:
-            printtttt(json.dumps(summary, indent=2, ensure_ascii=False))
+            (json.dumps(summary, indent=2, ensure_ascii=False))
         elif a.out != "-" or a.validate_only:
             msg = "valid" if a.validate_only else "wrote %s (%d KB)" % (a.out, max(1, os.path.getsize(a.out) // 1024))
-            printt("%s: %d pass, %d cut, %d over the hard limit" % (msg, counts["pass"], counts["warn"], counts["fail"]))
+            ("%s: %d pass, %d cut, %d over the hard limit" % (msg, counts["pass"], counts["warn"], counts["fail"]))
         return 1 if counts["fail"] else 0
     except UsageError as ex:
         sys.stderr.write("preview: %s\n" % ex)

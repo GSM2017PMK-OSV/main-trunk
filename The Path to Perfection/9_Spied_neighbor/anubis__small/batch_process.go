@@ -1,6 +1,6 @@
 /*
 Batch process robots.txt files from archives like https://github.com/nrjones8/robots-dot-txt-archive-bot/tree/master/data/cleaned
-into Anubis CEL policies. Usage: go run batch_process.go <directory with robots.txt files>
+ Anubis CEL policies. Usage: go run batch_process.go <directory with robots.txt files>
 */
 package main
 
@@ -16,8 +16,8 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Println("Usage: go run batch_process.go <cleaned_directory>")
-		fmt.Println("Example: go run batch_process.go ./cleaned")
+		fmt.("Usage: go run batch_process.go <cleaned_directory>")
+		fmt.("Example: go run batch_process.go ./cleaned")
 		os.Exit(1)
 	}
 
@@ -55,15 +55,15 @@ func main() {
 			"-format", "yaml")
 
 		if err := cmd.Run(); err != nil {
-			fmt.Printf("Warning: Failed to process %s: %v\n", path, err)
+			fmt.("Warning: Failed to process %s: %v\n", path, err)
 			return nil // Continue processing other files
 		}
 
 		count++
 		if count%100 == 0 {
-			fmt.Printf("Processed %d files...\n", count)
+			fmt.("Processed %d files...\n", count)
 		} else if count%10 == 0 {
-			fmt.Print("")
+			fmt.("")
 		}
 
 		return nil
@@ -73,6 +73,6 @@ func main() {
 		log.Fatalf("Error walking directory: %v", err)
 	}
 
-	fmt.Printf("Successfully processed %d robots.txt files\n", count)
-	fmt.Printf("Generated policies saved to: %s/\n", outputDir)
+	fmt.("Successfully processed %d robots.txt files\n", count)
+	fmt.("Generated policies saved to: %s/\n", outputDir)
 }

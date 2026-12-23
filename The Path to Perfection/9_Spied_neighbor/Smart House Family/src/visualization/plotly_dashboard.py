@@ -71,7 +71,7 @@ def build_dashboard(build_result: dict, save_path: str = "dashboard.html") -> st
 
     # 4. Слои
     vol = recipe["volume_m3"]
-    layers = [min(0.5, vol)] * int(vol / 0.5) + ([vol % 0.5] if vol % 0.5 else [])
+    layers = [min(0.5, vol)] * (vol / 0.5) + ([vol % 0.5] if vol % 0.5 else [])
     fig.add_trace(
         go.Bar(
             x=[f"Слой {i+1}" for i in range(len(layers))],

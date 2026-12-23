@@ -2,7 +2,7 @@
 categories:
   - "[[Meetings]]"
 type:
-  - "[[Job Interviews]]"
+  - "[[Job ]]"
 org:
 people: []
 date: {{date}}

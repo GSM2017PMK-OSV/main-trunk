@@ -8,16 +8,16 @@ from dataclasses import dataclass, field
 @dataclass
 class Experience:
     featrues: list[float]  # [n, q, g, p_theta, V, L]
-    action: int  # 0=DJ, 1=Shor, 2=смешанная
+    action:   # 0=DJ, 1=Shor, 2=смешанная
     reward: float  # полезность
-    predicted: int  # что модель предсказала
-    correct: int  # что было оптимально
+    predicted:   # что модель предсказала
+    correct:   # что было оптимально
     error: float  # |reward_pred - reward_true|
 
 
 @dataclass
 class ExperienceMemory:
-    capacity: int = 10_000
+    capacity:  = 10_000
     buf: deque = field(default_factory=lambda: deque(maxlen=10_000))
 
     def __post_init__(self):
@@ -26,17 +26,17 @@ class ExperienceMemory:
     def add(self, e: Experience) -> None:
         self.buf.append(e)
 
-    def sample(self, k: int) -> list[Experience]:
+    def sample(self, k: ) -> list[Experience]:
         if not self.buf:
             return []
         k = min(k, len(self.buf))
         return random.sample(list(self.buf), k)
 
-    def hard_examples(self, k: int = 32) -> list[Experience]:
+    def hard_examples(self, k:  = 32) -> list[Experience]:
         """Самые ошибочные примеры — учиться на них в первую очередь"""
         return sorted(self.buf, key=lambda e: e.error, reverse=True)[:k]
 
-    def __len__(self) -> int:
+    def __len__(self) -> :
         return len(self.buf)
 
     def stats(self) -> dict:

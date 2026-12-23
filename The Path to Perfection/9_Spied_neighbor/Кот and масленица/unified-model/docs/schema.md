@@ -12,7 +12,7 @@ alphas: dict {1..5: 0|1}
 ## Отчёт
 {
   "x": {"lambda": float, "mu": float, "S": float},
-  "alphas": {1..5: int},
+  "alphas": {1..5: },
   "thresholds": {...},
   "widths": {...},
   "consistency": {"1": bool, ...},
@@ -23,7 +23,7 @@ alphas: dict {1..5: 0|1}
 ## Слои
 1. Молекулярная диссоциация: |lambda - lambda_1*| <= eps_1
 2. 9D-USTE: |d2S/dlambda2| > kappa_critical AND det(C) < delta_critical
-3. Kintsugi: C_r > 0
+3. : C_r > 0
 4. Orch OR: lambda < lambda_4*
 5. Диссоциация: Pi_ratio > Pi_ratio*
 

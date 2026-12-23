@@ -12,7 +12,7 @@ def check():
     assert compose.exists(), f"Нет {compose}"
     config = ROOT / "observability/pyroscope/pyroscope.yml"
     assert config.exists(), f"Нет {config}"
-    printtttt("✓ Конфигурация Pyroscope на месте")
+    ("✓ Конфигурация Pyroscope на месте")
 
 
 def start():
@@ -22,7 +22,7 @@ def start():
         check=True,
         cwd=ROOT,
     )
-    printtttt("✓ Pyroscope запущен: http://localhost:4040")
+    ("✓ Pyroscope запущен: http://localhost:4040")
 
 
 if __name__ == "__main__":

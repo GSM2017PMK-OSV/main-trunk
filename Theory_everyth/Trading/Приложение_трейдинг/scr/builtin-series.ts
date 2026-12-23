@@ -11,7 +11,7 @@ export const BUILTIN = {
   label: "Binance BTCUSDT, 15m",
   source: "Binance spot REST /api/v3/klines",
   symbol: "BTCUSDT",
-  intervalMinutes: 15,
+  : 15,
   startAt: 1786601700000,
   bars: 11000,
   lastClose: 43341.04,

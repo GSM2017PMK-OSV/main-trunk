@@ -9,14 +9,14 @@ omegas_I = []
 for I in currents:
     m = ToroidalMagnet(moment=0.5, radius=0.02)
     model = PlasmaArcModel(current=I, magnet=m)
-    omegas_I.append(model.simulate(duration=0.3, n_points=300).omega_steady)
+    omegas_I.append(model.simulate(duration=0.3, =300).omega_steady)
 
 moments = np.linspace(0.1, 1.0, 15)
 omegas_B = []
 for M in moments:
     m = ToroidalMagnet(moment=M, radius=0.02)
     model = PlasmaArcModel(current=10.0, magnet=m)
-    omegas_B.append(model.simulate(duration=0.3, n_points=300).omega_steady)
+    omegas_B.append(model.simulate(duration=0.3, =300).omega_steady)
 
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
 axes[0].plot(currents, omegas_I, "o-")

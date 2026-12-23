@@ -18,7 +18,7 @@ from typing import Callable
 class QuantumState:
     """Суперпозиция базисных состояний |x> с амплитудами."""
 
-    amplitudes: dict[int, complex] = field(default_factory=dict)
+    amplitudes: dict[, complex] = field(default_factory=dict)
 
     def __post_init__(self):
         self._normalize()
@@ -28,7 +28,7 @@ class QuantumState:
         if norm > 0:
             self.amplitudes = {k: v / norm for k, v in self.amplitudes.items()}
 
-    def measure(self, rng: random.Random | None = None) -> int:
+    def measure(self, rng: random.Random | None = None) -> :
         """Измерение: возвращает x с вероятностью |a_x|^2."""
         rng = rng or random
         r = rng.random()
@@ -39,7 +39,7 @@ class QuantumState:
                 return k
         return max(self.amplitudes, key=lambda k: abs(self.amplitudes[k]))
 
-    def probability_of(self, predicate: Callable[[int], bool]) -> float:
+    def probability_of(self, predicate: Callable[[], bool]) -> float:
         return sum(abs(a) ** 2 for k, a in self.amplitudes.items() if predicate(k))
 
     def entropy(self) -> float:
@@ -47,14 +47,14 @@ class QuantumState:
         return -sum(abs(a) ** 2 * math.log2(abs(a) ** 2) for a in self.amplitudes.values() if abs(a) > 1e-12)
 
 
-def uniform_superposition(n: int) -> QuantumState:
+def uniform_superposition(n: ) -> QuantumState:
     """Равномерная суперпозиция по 2^n базисным состояниям."""
     size = 2**n
     amp = 1.0 / math.sqrt(size)
     return QuantumState({x: complex(amp, 0) for x in range(size)})
 
 
-def grover_iteration(state: QuantumState, marked: set[int]) -> QuantumState:
+def grover_iteration(state: QuantumState, marked: set[]) -> QuantumState:
     """
     Один шаг алгоритма Гровера: оракул + диффузия.
     Для NP-полной задачи marked — множество решений.
@@ -70,7 +70,7 @@ def grover_iteration(state: QuantumState, marked: set[int]) -> QuantumState:
     return QuantumState(diffused)
 
 
-def grover_search(n: int, marked: set[int], iterations: int | None = None) -> dict:
+def grover_search(n: , marked: set[], iterations:  | None = None) -> dict:
     """
     Симуляция поиска Гровера.
 
@@ -80,7 +80,7 @@ def grover_search(n: int, marked: set[int], iterations: int | None = None) -> di
     state = uniform_superposition(n)
     size = 2**n
     if iterations is None:
-        iterations = int(math.pi / 4 * math.sqrt(size))
+        iterations = (math.pi / 4 * math.sqrt(size))
 
     history = []
     for it in range(iterations):
@@ -97,7 +97,7 @@ def grover_search(n: int, marked: set[int], iterations: int | None = None) -> di
     }
 
 
-def wolfram_skepticism_test(n_values: list[int] = (4, 6, 8)) -> dict:
+def wolfram_skepticism_test(n_values: list[] = (4, 6, 8)) -> dict:
     """
     Эмпирическая проверка тезиса Вольфрама:
     для NP-полной задачи (SAT) с малым числом решений

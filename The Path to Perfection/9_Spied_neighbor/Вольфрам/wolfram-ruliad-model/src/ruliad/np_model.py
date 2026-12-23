@@ -4,15 +4,15 @@ import itertools
 import random
 
 
-def brute_force_sat(num_vars: int, clauses: list[tuple[int, ...]]) -> int | None:
+def brute_force_sat(num_vars: , clauses: list[tuple[, ...]]) ->  | None:
     """Детерминированный перебор: O(2^n)."""
     for assignment in itertools.product([0, 1], repeat=num_vars):
         if _check(assignment, clauses):
-            return _to_int(assignment)
+            return (assignment)
     return None
 
 
-def nondet_sat(num_vars: int, clauses: list[tuple[int, ...]]) -> int:
+def nondet_sat(num_vars: , clauses: list[tuple[, ...]]) -> :
     """Недетерминированный «поиск»: O(1) шагов на ветку."""
     return 1  # одна из 2^n веток «находит» ответ
 
@@ -24,11 +24,11 @@ def _check(assignment, clauses) -> bool:
     return True
 
 
-def _to_int(assignment) -> int:
-    return int("".join(map(str, assignment)), 2)
+def (assignment) -> :
+    return ("".join(map(str, assignment)), 2)
 
 
-def random_3sat(num_vars: int, num_clauses: int, seed: int = 0) -> list[tuple[int, int, int]]:
+def random_3sat(num_vars: , num_clauses: , seed:  = 0) -> list[tuple[, , ]]:
     rng = random.Random(seed)
     clauses = []
     for _ in range(num_clauses):
@@ -38,7 +38,7 @@ def random_3sat(num_vars: int, num_clauses: int, seed: int = 0) -> list[tuple[in
     return clauses
 
 
-def empirical_p_vs_np(sizes: list[int] = (5, 10, 15, 20)) -> dict:
+def empirical_p_vs_np(sizes: list[] = (5, 10, 15, 20)) -> dict:
     """Сравнение времени детерминированного и многопутевого поиска."""
     results = {}
     for n in sizes:

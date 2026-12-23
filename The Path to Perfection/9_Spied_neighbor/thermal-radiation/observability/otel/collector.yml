@@ -2,9 +2,9 @@ receivers:
   otlp:
     protocols:
       grpc:
-        endpoint: 0.0.0.0:4317
+        : 0.0.0.0:4317
       http:
-        endpoint: 0.0.0.0:4318
+        : 0.0.0.0:4318
 
 processors:
   batch:
@@ -12,7 +12,7 @@ processors:
     send_batch_size: 1024
 
   memory_limiter:
-    check_interval: 1s
+    : 1s
     limit_mib: 400
     spike_limit_mib: 100
 
@@ -31,23 +31,23 @@ processors:
 exporters:
   # Jaeger (gRPC)
   otlp/jaeger:
-    endpoint: jaeger:4317
+    : jaeger:4317
     tls:
       insecure: true
 
   # Tempo (gRPC)
   otlp/tempo:
-    endpoint: tempo:4317
+    : tempo:4317
     tls:
       insecure: true
 
   # Loki (логи)
   loki:
-    endpoint: http://loki:3100/loki/api/v1/push
+    : http://loki:3100/loki/api/v1/push
 
   # Prometheus
   prometheus:
-    endpoint: "0.0.0.0:8889"
+    : "0.0.0.0:8889"
 
   # Logging (debug)
   logging:

@@ -2,8 +2,8 @@
  "pairs": [
   {
    "kind": "procedural",
-   "before": "You should make sure that the valve has been closed before the maintenance is being carried out.",
-   "after": "Close the valve. Make sure that the valve is closed before you start the maintenance.",
+   "before": "You should make sure that the valve has been closed before the  is being carried out.",
+   "after": "Close the valve. Make sure that the valve is closed before you start the .",
    "why": "Imperative, no continuous form, no should, one action per sentence."
   },
   {

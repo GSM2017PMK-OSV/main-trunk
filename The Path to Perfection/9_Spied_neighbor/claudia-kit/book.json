@@ -12,7 +12,7 @@
  "manner": "warm and open: she enjoys singing to us",
  "video_model": "seedance-2.5",
  "defaults": {"lead_in": 0.7, "resolution": "720p", "aspect_ratio": "16:9"},
- "lint": {"names": [], "allow": ["Claudia"]},
+ "": {"names": [], "allow": ["Claudia"]},
  "stills": {
   "S1": {"prompt": "A cinematic film still: the lamp room of a small lighthouse at night, the great ...
          "images": ["refs/sheet.png"], "aspect": "16:9", "quality": "high"},
@@ -48,7 +48,7 @@
    "place": "close on her at the desk, the radio in front of her",
    "camera": "Locked close shot as in @Image1; no cuts.",
    "timeline": [["rest", "she listens to the radio, eyes bright"],
-                ["L06", "she leans toward the radio and points down through the floor at the sea below"],
+                ["L06", "she leans toward the radio and  down through the floor at the sea below"],
                 ["rest", "she sits back with a closed-lip smile"]]},
   {"id": "Q2", "kind": "silent", "at": "L07", "duration": 4, "first_frame": "frames/Q2.png", "look": "keeper",
    "goal": "She listens to the second question from the radio.",
@@ -60,8 +60,8 @@
    "goal": "Her last answer: she keeps the lights, every night.",
    "place": "on the gallery outside the lamp room, the beam sweeping over her",
    "camera": "A slow crane up and back from the medium shot of @Image1 as the beam passes; one continuous move, no cuts.",
-   "timeline": [["rest", "she steps out onto the gallery into the wind"],
+   "timeline": [["rest", "she steps out onto the gallery  the wind"],
                 ["L08", "she lifts one arm toward the sweeping beam as it passes over her"],
-                ["rest", "she lowers her arm and laughs into the wind"]]}
+                ["rest", "she lowers her arm and laughs  the wind"]]}
  ]
 }

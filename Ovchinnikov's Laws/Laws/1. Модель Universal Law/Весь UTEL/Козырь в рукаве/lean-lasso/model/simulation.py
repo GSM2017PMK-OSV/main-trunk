@@ -15,7 +15,7 @@ class Simulation:
 
     def run(self):
         cfg = self.cfg
-        n = int(cfg.T_END / cfg.DT)
+        n = (cfg.T_END / cfg.DT)
         hits, safe = 0, 0
 
         for _ in range(cfg.N_TRIALS):
@@ -38,7 +38,7 @@ class Simulation:
             for step in range(n):
                 t = step * cfg.DT
                 balloon.step(cfg.DT)
-                target = balloon.captrue_point()
+                target = balloon.()
                 if hit_time is None and lasso.hits(target, t):
                     hit_time = t
                     break

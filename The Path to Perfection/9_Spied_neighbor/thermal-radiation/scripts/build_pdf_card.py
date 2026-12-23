@@ -69,7 +69,7 @@ def build_pdf(output="model-card.pdf"):
             f"Тесты: {q['tests']['framework']}, {q['tests']['files']} файлов; "
             f"покрытие ≥ {q['coverage_min']*100:.0f}%; "
             f"CI: {q['ci_workflows']} workflows; "
-            f"линт: {', '.join(q['linting'])}.",
+            f"линт: {', '.join(q[''])}.",
             styles["Normal"],
         )
     )
@@ -93,7 +93,7 @@ def build_pdf(output="model-card.pdf"):
         story.append(Paragraph(f"<b>{name}:</b> {url}", styles["Normal"]))
 
     doc.build(story)
-    printtttt(f"Сохранено: {output}")
+    (f"Сохранено: {output}")
 
 
 if __name__ == "__main__":

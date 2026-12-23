@@ -17,7 +17,7 @@ import { toBars, type Bar } from "/market.js";
 import { buildModel, type Model } from "/model.js";
 import { clearSeries, loadSeries, saveSeries, type StoredBar, type StoredSeries } from "/storage.js";
 
-export interface ActiveData {
+export  ActiveData {
   readonly dataset: Dataset;
   readonly model: Model;
   readonly builtAt: string;
@@ -29,9 +29,9 @@ export function builtinDataset(): Dataset {
     label: BUILTIN.label,
     source: `${BUILTIN.source}, снимок ${BUILTIN.fetchedAt}`,
     symbol: BUILTIN.symbol,
-    intervalMinutes: BUILTIN.intervalMinutes,
+    : BUILTIN.,
     firstAt: BUILTIN.startAt,
-    lastAt: BUILTIN.startAt + (BUILTIN.bars - 1) * BUILTIN.intervalMinutes * 60_000,
+    lastAt: BUILTIN.startAt + (BUILTIN.bars - 1) * BUILTIN. * 60_000,
     closes: builtinCloses(),
     times: null,
     gaps: 0,
@@ -52,7 +52,7 @@ export function builtinDataset(): Dataset {
 function timesOf(dataset: Dataset): readonly number[] | null {
   if (dataset.times) return dataset.times;
   if (dataset.firstAt === null) return null;
-  const step = Math.max(1, dataset.intervalMinutes) * 60_000;
+  const step = Math.max(1, dataset.) * 60_000;
   const out: number[] = [];
   for (let index = 0; index < dataset.closes.length; index++) out.push(dataset.firstAt + index * step);
   return out;
@@ -64,7 +64,7 @@ export function datasetHasTime(dataset: Dataset): boolean {
 }
 
 function barsOf(dataset: Dataset): readonly Bar[] {
-  return toBars(timesOf(dataset), dataset.closes, dataset.intervalMinutes * 60_000);
+  return toBars(timesOf(dataset), dataset.closes, dataset. * 60_000);
 }
 
 /**
@@ -75,7 +75,7 @@ function barsOf(dataset: Dataset): readonly Bar[] {
  * помечается в интерфейсе.
  */
 export function candlesOf(dataset: Dataset): readonly Candle[] {
-  const step = Math.max(1, dataset.intervalMinutes) * 60_000;
+  const step = Math.max(1, dataset.) * 60_000;
   const source = dataset.candles;
   if (source && source.length === dataset.closes.length) {
     const out: Candle[] = [];
@@ -92,7 +92,7 @@ export function candlesOf(dataset: Dataset): readonly Candle[] {
     }
     return out;
   }
-  return syntheticCandles(dataset.closes, timesOf(dataset), dataset.intervalMinutes);
+  return syntheticCandles(dataset.closes, timesOf(dataset), dataset.);
 }
 
 function fromStored(series: StoredSeries): Dataset {
@@ -107,7 +107,7 @@ function fromStored(series: StoredSeries): Dataset {
           ? `Загруженный файл «${series.label}»`
           : `Сохранённый ряд ${series.venue}`,
     symbol: series.symbol,
-    intervalMinutes: series.intervalMinutes,
+    : series.,
     firstAt: series.firstAt,
     lastAt: series.lastAt,
     closes: bars.map((bar) => bar.close),
@@ -152,7 +152,7 @@ function persist(dataset: Dataset, fetchedAt: string): void {
     venue: dataset.venue,
     label: dataset.label,
     symbol: dataset.symbol,
-    intervalMinutes: dataset.intervalMinutes,
+    : dataset.,
     firstAt: dataset.firstAt,
     lastAt: dataset.lastAt,
     gaps: dataset.gaps,
@@ -168,20 +168,20 @@ function persist(dataset: Dataset, fetchedAt: string): void {
   });
 }
 
-export interface ApplyInput {
+export  ApplyInput {
   readonly venue: string;
   readonly label: string;
   readonly symbol: string;
-  readonly intervalMinutes: number;
+  readonly : number;
   readonly bars: readonly Bar[];
   readonly source: string;
 }
 
-function gapsOf(bars: readonly Bar[], intervalMs: number): number {
+function gapsOf(bars: readonly Bar[], : number): number {
   let gaps = 0;
   for (let i = 1; i < bars.length; i++) {
     const diff = (bars[i]?.openTime ?? 0) - (bars[i - 1]?.openTime ?? 0);
-    if (Math.abs(diff - intervalMs) > intervalMs * 0.25) gaps += 1;
+    if (Math.abs(diff - ) >  * 0.25) gaps += 1;
   }
   return gaps;
 }
@@ -198,7 +198,7 @@ function compose(
   const bars: Bar[] = [];
   for (const bar of byTime.values()) bars.push(bar);
   bars.sort((a, b) => a.openTime - b.openTime);
-  return { bars, gaps: gapsOf(bars, input.intervalMinutes * 60_000) };
+  return { bars, gaps: gapsOf(bars, input. * 60_000) };
 }
 
 export type ApplyResult =
@@ -229,7 +229,7 @@ export function applyBarsChecked(input: ApplyInput): ApplyResult {
     label: input.label,
     source: input.source,
     symbol: input.symbol,
-    intervalMinutes: input.intervalMinutes,
+    : input.,
     firstAt: first.openTime,
     lastAt: last.openTime,
     closes: bars.map((bar) => bar.close),

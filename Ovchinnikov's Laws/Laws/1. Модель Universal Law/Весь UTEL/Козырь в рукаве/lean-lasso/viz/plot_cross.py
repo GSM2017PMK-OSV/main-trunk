@@ -24,12 +24,12 @@ def plot_cross(out_dir="output"):
         rng=rng,
     )
 
-    n = int(cfg.T_END / cfg.DT)
+    n = (cfg.T_END / cfg.DT)
     traj = np.zeros((n, 4, 3))
     omegas = np.zeros(n)
     for i in range(n):
         c.step(cfg.DT)
-        traj[i] = c.captrue_points()
+        traj[i] = c.()
         omegas[i] = np.linalg.norm(c.omega)
 
     fig = plt.figure(figsize=(14, 5))

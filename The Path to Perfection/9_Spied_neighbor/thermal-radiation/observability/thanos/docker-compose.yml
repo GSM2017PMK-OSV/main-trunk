@@ -61,8 +61,8 @@ services:
       - "query"
       - "--http-address=0.0.0.0:10902"
       - "--grpc-address=0.0.0.0:10901"
-      - "--endpoint=thanos-sidecar:10901"
-      - "--endpoint=thanos-store:10901"
+      - "--=thanos-sidecar:10901"
+      - "--=thanos-store:10901"
       - "--query.replica-label=replica"
     ports:
       - "10912:10902"

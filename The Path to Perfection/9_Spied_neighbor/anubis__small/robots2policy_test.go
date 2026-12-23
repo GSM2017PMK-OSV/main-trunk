@@ -24,7 +24,7 @@ type TestOptions struct {
 	action           string
 	policyName       string
 	deniedAction     string
-	crawlDelayWeight int
+	crawlDelayWeight 
 }
 
 func TestDataFileConversion(t *testing.T) {
@@ -232,7 +232,7 @@ CRAWL-DELAY: 20`
 
 	// Check that all crawl delays were parsed
 	for i, rule := range rules {
-		expectedDelays := []int{10, 5, 20}
+		expectedDelays := []{10, 5, 20}
 		if rule.CrawlDelay != expectedDelays[i] {
 			t.Errorf("Rule %d: expected crawl delay %d, got %d", i, expectedDelays[i], rule.CrawlDelay)
 		}
@@ -350,10 +350,10 @@ User-agent: SlowBot
 Disallow: /slow
 Crawl-delay: 60`
 
-	testWeights := []int{1, 5, 10, 25}
+	testWeights := []{1, 5, 10, 25}
 
 	for _, weight := range testWeights {
-		t.Run(fmt.Sprintf("weight_%d", weight), func(t *testing.T) {
+		t.Run(fmt.("weight_%d", weight), func(t *testing.T) {
 			reader := strings.NewReader(robotsTxt)
 			rules, err := parseRobotsTxt(reader)
 			if err != nil {

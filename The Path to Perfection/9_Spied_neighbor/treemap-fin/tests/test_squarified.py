@@ -33,7 +33,7 @@ def test_children_inside_parent():
         assert c.y + c.h <= 100 + 1e-9
 
 
-def test_disjoint():
+def ():
     root = _mk()
     squarify(root, (0, 0, 100, 100))
     cs = root.children

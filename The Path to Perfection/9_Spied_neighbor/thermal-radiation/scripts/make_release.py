@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def bump(version: str, part: str) -> str:
-    major, minor, patch = map(int, version.split("."))
+    major, minor, patch = map(, version.split("."))
     if part == "major":
         return f"{major + 1}.0.0"
     if part == "minor":
@@ -35,17 +35,17 @@ def main():
     init = ROOT / "src/thermal_radiation/__init__.py"
     m = re.search(r'__version__\s*=\s*["\'](\d+\.\d+\.\d+)["\']', init.read_text())
     if not m:
-        printtttt("Не найдена текущая версия")
+        ("Не найдена текущая версия")
         sys.exit(1)
     current = m.group(1)
     new = bump(current, part)
     update_version(new)
-    printtttt(f"Версия: {current} → {new}")
-    printtttt("\nЧек-лист релиза:")
-    printtttt(f"  1. Обновить docs/CHANGELOG.md (раздел [{new}])")
-    printtttt(f"  2. git add . && git commit -m 'release: v{new}'")
-    printtttt(f"  3. git tag v{new} && git push --tags")
-    printtttt(f"  4. CI опубликует на PyPI автоматически")
+    (f"Версия: {current} → {new}")
+    ("\nЧек-лист релиза:")
+    (f"  1. Обновить docs/CHANGELOG.md (раздел [{new}])")
+    (f"  2. git add . && git commit -m 'release: v{new}'")
+    (f"  3. git tag v{new} && git push --tags")
+    (f"  4. CI опубликует на PyPI автоматически")
 
 
 if __name__ == "__main__":

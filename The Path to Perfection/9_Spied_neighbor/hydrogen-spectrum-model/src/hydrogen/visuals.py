@@ -6,7 +6,7 @@ from .levels import energy_level
 from .series import series_limit_nm, series_lines
 
 
-def plot_levels(n_max: int = 6, path: str = "levels.png"):
+def plot_levels(n_max:  = 6, path: str = "levels.png"):
     """Диаграмма уровней энергии."""
     fig, ax = plt.subplots(figsize=(6, 8))
     for n in range(1, n_max + 1):
@@ -25,7 +25,7 @@ def plot_levels(n_max: int = 6, path: str = "levels.png"):
     return path
 
 
-def plot_series_spectrum(k_max: int = 6, n_max: int = 12, path: str = "spectrum.png"):
+def plot_series_spectrum(k_max:  = 6, n_max:  = 12, path: str = "spectrum.png"):
     """Цветные линии всех серий на шкале длин волн."""
     fig, ax = plt.subplots(figsize=(10, 3))
     colors = ["#7b2d8e", "#e63946", "#2a9d8f", "#e9c46a", "#457b9d", "#6a4c93"]
@@ -45,7 +45,7 @@ def plot_series_spectrum(k_max: int = 6, n_max: int = 12, path: str = "spectrum.
     return path
 
 
-def plot_balmer_detail(n_max: int = 12, path: str = "balmer.png"):
+def plot_balmer_detail(n_max:  = 12, path: str = "balmer.png"):
     """Детальная серия Бальмера (видимая часть)."""
     lines = series_lines(2, n_max)
     fig, ax = plt.subplots(figsize=(8, 2.5))

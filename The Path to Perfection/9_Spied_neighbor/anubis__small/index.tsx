@@ -16,7 +16,7 @@ const FeatureList: FeatureItem[] = [
     description: (
       <>
         Anubis sits in the background and weighs the risk of incoming requests.
-        If it asks a client to complete a challenge, no user interaction is
+        If it asks a client to complete a challenge, no user  is
         required.
       </>
     ),

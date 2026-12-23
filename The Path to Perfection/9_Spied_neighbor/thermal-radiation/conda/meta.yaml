@@ -38,5 +38,5 @@ about:
   doc_url: https://your-org.github.io/thermal-radiation/
 
 extra:
-  recipe-maintainers:
+  recipe-:
     - your-github-handle

@@ -87,13 +87,13 @@ class GeneralStaff:
         self.state.sigma = decision.sigma_star
         return order
 
-    def run_selflearn(self, epochs: int = 10) -> dict:
+    def run_selflearn(self, epochs:  = 10) -> dict:
         """Мобилизация модели (self-learn как обучение войск)"""
         loop = SelfLearnLoop(self.cfg, epochs=epochs, batch=8)
         loop.run()
         return loop.summary()
 
-    def evolve_config(self, steps: int = 5) -> dict:
+    def evolve_config(self, steps:  = 5) -> dict:
         """Эволюция конфигурации (модернизация вооружений)"""
         evo = Evolver(self.cfg)
         for _ in range(steps):

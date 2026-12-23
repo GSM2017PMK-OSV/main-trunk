@@ -9,7 +9,7 @@ metadata:
   namespace: thermal-radiation
 spec:
   exporter:
-    endpoint: http://otel-collector:4317
+    : http://otel-collector:4317
   propagators:
     - tracecontext
     - baggage

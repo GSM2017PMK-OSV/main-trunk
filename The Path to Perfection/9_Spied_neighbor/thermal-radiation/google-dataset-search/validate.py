@@ -39,16 +39,16 @@ def validate(path):
                 errors.append(f"distribution[{i}]: отсутствует {f}")
 
     if errors:
-        printtttt(f"✗ {path}")
+        (f"✗ {path}")
         for e in errors:
-            printtttt(f"  ERROR: {e}")
+            (f"  ERROR: {e}")
         for w in warnings:
-            printtttt(f"  WARN:  {w}")
+            (f"  WARN:  {w}")
         return False
 
-    printtttt(f"✓ {path}")
+    (f"✓ {path}")
     for w in warnings:
-        printtttt(f"  WARN:  {w}")
+        (f"  WARN:  {w}")
     return True
 
 

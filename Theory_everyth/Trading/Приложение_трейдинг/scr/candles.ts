@@ -17,7 +17,7 @@ import type { Bar } from "/market.js";
 /** Свеча для графика: те же четыре цены, что у бара. */
 export type Candle = Bar;
 
-export interface Timeframe {
+export  Timeframe {
   readonly id: string;
   readonly label: string;
   readonly minutes: number;
@@ -96,9 +96,9 @@ export function aggregate(bars: readonly Bar[], minutes: number): readonly Bar[]
 export function syntheticCandles(
   closes: readonly number[],
   times: readonly number[] | null,
-  intervalMinutes: number,
+  : number,
 ): readonly Bar[] {
-  const step = Math.max(1, intervalMinutes) * 60_000;
+  const step = Math.max(1, ) * 60_000;
   const timed = times !== null && times.length === closes.length;
   const out: Bar[] = [];
   for (let index = 0; index < closes.length; index++) {
@@ -115,7 +115,7 @@ export function syntheticCandles(
   return out;
 }
 
-export interface SeriesStats {
+export  SeriesStats {
   readonly count: number;
   readonly first: Bar | null;
   readonly last: Bar | null;
@@ -160,7 +160,7 @@ export function chartWindow(
 }
 
 /** Подпись интервала: «15 мин», «4 часа», «1 день» */
-export function intervalLabel(minutes: number): string {
+export function (minutes: number): string {
   if (minutes >= 1440 && minutes % 1440 === 0) {
     const days = minutes / 1440;
     return days === 1 ? "1 день" : `${days} дн.`;

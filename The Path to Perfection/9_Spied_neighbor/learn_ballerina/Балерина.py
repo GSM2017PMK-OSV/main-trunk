@@ -1,12 +1,12 @@
 // Single-line comment
 
-// Import modules into the current source file
+// Import modules  the current source file
 import ballerina/http
 import ballerina/io
 import ballerina/time
 import ballerinax/java.jdbc
 
-import ballerina/lang.'int as ints;
+import ballerina/lang.' as ;
 import ballerinax/awslambda;
 // Module alias "af" used in code in place of the full module name
 import ballerinax/azure.functions as af;
@@ -16,7 +16,7 @@ jdbc:Client accountsDB = new ({url: "jdbc:mysql://localhost:3306/AccountsDB",
                                username: "test", password: "test"});
 
 // A service is a first-class concept in Ballerina, and is one of the
-// entrypoints to a Ballerina program.
+//  to a Ballerina program.
 // The Ballerina platform also provides support for easy deployment to
 // environments such as Kubernetes (https://ballerina.io/learn/deployment/kubernetes/).
 service geoservice on new http:Listener(8080) {
@@ -25,9 +25,9 @@ service geoservice on new http:Listener(8080) {
         path: "/geoip/{ip}"
     }
     resource function geoip(http:Caller caller, http:Request request,
-                            string ip) returns @tainted error? {
-        http:Response resp = check clientEP->get("/json/" + <@untainted>ip);
-        check caller->respond(<@untainted> check resp.getTextPayload());
+                            string ip) returns @ error? {
+        http:Response resp = check clientEP->get("/json/" + <@>ip);
+        check caller->respond(<@> check resp.getTextPayload());
     }
 
 }
@@ -59,7 +59,7 @@ public function fromQueueToQueue(af:Context ctx,
 public type Person record {
     string id;              // required field
     string name;
-    int age?;               // optional field
+     age?;               // optional field
     string country = "N/A"; // default value
 };
 
@@ -74,62 +74,62 @@ public function fromHttpTriggerCosmosDBInput(
     return dbReq.function toString() { [native code] }();
 }
 
-public function main() returns @tainted error? {
-    int a = 10;               // 64-bit signed integer
-    float b = 1.56;           // 64-bit IEEE 754-2008 binary floating point number
+public function main() returns @ error? {
+     a = 10;               // 64-bit signed 
+    float b = 1.56;           // 64-bit IEEE 754-2008 binary floating  number
     string c = "hello";       // a unicode string
     boolean d = true;         // true, false
-    decimal e = 15.335;       // decimal floating point number
+    decimal e = 15.335;       // decimal floating  number
 
-    var f = 20;               // type inference with 'var' - 'f' is an int
+    var f = 20;               // type inference with 'var' - 'f' is an 
     
-    int[] intArray = [1, 2, 3, 4, 5, 6];
-    int x = intArray.shift(); // similar to a dequeue operation
-    x = intArray.pop();       // removes the last element
-    intArray.push(10);        // add to the end
+    []  = [1, 2, 3, 4, 5, 6];
+     x = .shift(); // similar to a dequeue operation
+    x = .pop();       // removes the last element
+    .push(10);        // add to the end
 
     // Tuples - similar to a fixed length array with a distinct type for each slot
-    [string, int] p1 = ["Jack", 1990];
-    [string, int] p2 = ["Tom", 1986];
-    io:printttttln("Name: ", p1[0], " Birth Year: ", p1[1]);
+    [string, ] p1 = ["Jack", 1990];
+    [string, ] p2 = ["Tom", 1986];
+    io:("Name: ", p1[0], " Birth Year: ", p1[1]);
 
     string name1;
-    int birthYear1;
+     birthYear1;
     [name1, birthYear1] = p1;     // tuple destructuring
 
     var [name2, birthYear2] = p2; // declare and assign values in the same statement
 
     // If statements
-    int ix = 10;
+     ix = 10;
     if ix < 10 {
-        io:printttttln("value is less than 10");
+        io:("value is less than 10");
     } else if ix == 10 {
-        io:printttttln("value equals to 10");
+        io:("value equals to 10");
     } else {
-        io:printttttln("value is greater than 10");
+        io:("value is greater than 10");
     }
 
     // Loops
-    int count = 10;
-    int i = 0;
+     count = 10;
+     i = 0;
     while i < 10 {
-        io:printttttln(i);
+        io:(i);
     }
     // Loop from 0 to count (inclusive)
     foreach var j in 0...count {
-        io:printttttln(j);
+        io:(j);
     }
     // Loop from 0 to count (non-inclusive)
     foreach var j in 0..<count {
-        io:printttttln(j);
+        io:(j);
     }
     // Loop a list
-    foreach var j in intArray {
-        io:printttttln(j);
+    foreach var j in  {
+        io:(j);
     }
 
     json j1 = { "name" : name1, "birthYear" : birthYear1, "zipcode" : 90210 };
-    io:printttttln(j1.name, " - ", j1.zipcode);
+    io:(j1.name, " - ", j1.zipcode);
     // New fields are added to a JSON value through "mergeJson"
     var j2 = j1.mergeJson({ "id" : "90400593053"});
 
@@ -139,36 +139,36 @@ public function main() returns @tainted error? {
     
     // XML variable from a literal value
     xml x1 = xml `<ns1:entry><name>{{name1}}</name><birthYear>{{birthYear1}}</birthYear></ns1:entry>`;
-    io:printttttln(x1);
+    io:(x1);
     // Access specific elements in the XML value
-    io:printttttln(x1/<name>);
+    io:(x1/<name>);
     // List all child items in the XML value
-    io:printttttln(x1/*);
+    io:(x1/*);
 
     // Function invocations
     x = add(1, 2);
-    io:printttttln(multiply(2, 4));
+    io:(multiply(2, 4));
     // Invocation providing value for the defaultable parameter
-    io:printttttln(multiply(3, 4, true));
+    io:(multiply(3, 4, true));
     // Invocation with values to a rest parameter (multi-valued)
-    io:printttttln(addAll(1, 2, 3));
-    io:printttttln(addAll(1, 2, 3, 4, 5));
+    io:(addAll(1, 2, 3));
+    io:(addAll(1, 2, 3, 4, 5));
 
-    // Function pointers
-    (function (int, int) returns int) op1 = getOperation("add");
-    (function (int, int) returns int) op2 = getOperation("mod");
-    io:printttttln(op1(5, 10));
-    io:printttttln(op2(13, 10));
+    // Function 
+    (function (, ) returns ) op1 = getOperation("add");
+    (function (, ) returns ) op2 = getOperation("mod");
+    io:(op1(5, 10));
+    io:(op2(13, 10));
 
     // Closures
-    (function (int x) returns int) add5 = getAdder(5);
-    (function (int x) returns int) add10 = getAdder(10);
-    io:printttttln(add5(10));
-    io:printttttln(add10(10));
+    (function ( x) returns ) add5 = getAdder(5);
+    (function ( x) returns ) add10 = getAdder(10);
+    io:(add5(10));
+    io:(add10(10));
 
-    int[] numbers = [1, 2, 3, 4, 5, 6, 7, 8];
+    [] numbers = [1, 2, 3, 4, 5, 6, 7, 8];
     // Functional iteration
-    int[] evenNumbers = numbers.filter(function (int x) returns boolean { return x % 2 == 0; });
+    [] evenNumbers = numbers.filter(function ( x) returns boolean { return x % 2 == 0; });
 
     // Union types - "input" is of type either string or byte[]
     string|byte[] uval = "XXX";
@@ -182,57 +182,57 @@ public function main() returns @tainted error? {
         // Since the expression in the "if" statement ruled out that it's not a string,
         // the only type left is "byte[]"; so in the current scope, "uval" will always
         // be a "byte[]".
-        int inputLength = uval.length();
+         inputLength = uval.length();
     }
 
     // Error handling
     string input = io:readln("Enter number: ");
-    int|error result = ints:fromString(input);
-    if result is int {
-        io:printttttln("Number: ", result);
+    |error result = :fromString(input);
+    if result is  {
+        io:("Number: ", result);
     } else {
-        io:printttttln("Invalid number: ", input);
+        io:("Invalid number: ", input);
     }
 
     // A check expression can be used to directly return the error from
     // the current function if its subexpression evaluated to an error
     // value in the runtime.
-    int number = check ints:fromString(input);
+     number = check :fromString(input);
 
     // Concurrent execution using workers in a function
     doWorkers();
 
     // Asynchronous execution with futrues
-    futrue<int> f10 = start fib(10);
+    futrue<> f10 = start fib(10);
     var webresult = clientEP->get("/");
-    int fresult = wait f10;
+     fresult = wait f10;
     if webresult is http:Response {
-        io:printttttln(webresult.getTextPayload());
-        io:printttttln(fresult);
+        io:(webresult.getTextPayload());
+        io:(fresult);
     }
 
     // Mapping types
-    map<int> ageMap = {};
+    map<> ageMap = {};
     ageMap["Peter"] = 25;
     ageMap["John"] = 30;
 
-    int? agePeter = ageMap["Peter"]; // int? is the union type int|() - int or nill
-    if agePeter is int {
-        io:printttttln("Peter's age is ", agePeter);
+    ? agePeter = ageMap["Peter"]; // ? is the union type |() -  or nill
+    if agePeter is  {
+        io:("Peter's age is ", agePeter);
     } else {
-        io:printttttln("Peter's age is not found");
+        io:("Peter's age is not found");
     }
 
     Person person1 = { id: "p1", name : "Anne", age: 28, country: "Sri Lanka" };
     Scores score1 = { physics : 80, mathematics: 95 };
     score1["chemistry"] = 75;
-    io:printttttln(score1["chemistry"]);
+    io:(score1["chemistry"]);
 
     Student student1 = { id: "s1", name: "Jack", age: 25, country: "Japan" };
     student1.college = "Stanford";
     string? jacksCollege = student1?.college; // optional field access
     if jacksCollege is string {
-        io:printttttln("Jack's college is ", jacksCollege);
+        io:("Jack's college is ", jacksCollege);
     }
 
     // Due to the structural type system, "student1" can be assigned to "person2",
@@ -240,7 +240,7 @@ public function main() returns @tainted error? {
     // where we can say, a "Student" is a "Person" as well.
     Person person2 = student1;
 
-    map<int> grades = {"Jack": 95, "Anne": 90, "John": 80, "Bill": 55};
+    map<> grades = {"Jack": 95, "Anne": 90, "John": 80, "Bill": 55};
     Person px1 = {id: "px1", name: "Jack", age: 30, country: "Canada"};
     Person px2 = {id: "px2", name: "John", age: 25};
     Person px3 = {id: "px3", name: "Anne", age: 17, country: "UK"};
@@ -253,7 +253,7 @@ public function main() returns @tainted error? {
 
     // Query expressions used to execute complex queries for list data
     Result[] results = from var person in persons
-                       let int lgrade = (grades[person.name] ?: 0)
+                       let  lgrade = (grades[person.name] ?: 0)
                        where lgrade > 75
                            let string targetCollege = "Stanford"
                            select {
@@ -262,24 +262,24 @@ public function main() returns @tainted error? {
                                grade: lgrade
                            };
 
-    // Compile-time taint checking for handling untrusted data
+    // Compile-time  checking for handling untrusted data
     string s1 = "abc";
     mySecureFunction(s1);
-    // Explicitly make "s2" a tainted value. External input to a Ballerina
+    // Explicitly make "s2" a  value. External input to a Ballerina
     // program such as command-line arguments and network input are by-default
-    // marked as tainted data.
-    string s2 = <@tainted> s1;
-    // "s2x" is now a tainted value, since its value is derived using a
-    // tainted value (s1).
+    // marked as  data.
+    string s2 = <@> s1;
+    // "s2x" is now a  value, since its value is derived using a
+    //  value (s1).
     string s2x = s2 + "abc";
     // The following line uncommented will result in a compilation error,
-    // since we are passing a tainted value (s2x) to a function which
-    // expects an untainted value.
+    // since we are passing a  value (s2x) to a function which
+    // expects an  value.
     // mySecureFunction(s2x);
 
     // Instantiating objects
     Employee emp1 = new("E0001", "Jack Smith", "Sales", 2009);
-    io:printtttln("The company service duration of ", emp1.name,
+    io:("The company service duration of ", emp1.name,
                " is ", emp1.serviceDuration());
 
     // Supported operations can be executed in a transaction by enclosing the actions
@@ -301,10 +301,10 @@ type Employee object {
     public string department;
     // The default qualifier is a "protected" field,
     // which are accessible only within the module.
-    int yearJoined;
+     yearJoined;
     
     // The object initialization function; automatically called when an object is instantiated.
-    public function __init(string empId, string name, string department, int yearJoined) {
+    public function __init(string empId, string name, string department,  yearJoined) {
         self.empId = empId;
         self.name = name;
         self.department = department;
@@ -312,7 +312,7 @@ type Employee object {
     }
 
     // An object method
-    public function serviceDuration() returns int {
+    public function serviceDuration() returns  {
         time:Time ct = time:currentTime();
         return time:getYear(ct) - self.yearJoined;
     }
@@ -323,27 +323,27 @@ type Employee object {
 type Student record {
     string id;
     string name;
-    int age;
+     age;
     string college?;
     string country;
 };
 
 type Scores record {
-    int physics;
-    int mathematics;
+     physics;
+     mathematics;
 };
 
 type Result record {
     string name;
     string college;
-    int grade;
+     grade;
 };
 
-public function getOperation(string op) returns (function (int, int) returns int) {
+public function getOperation(string op) returns (function (, ) returns ) {
     if op == "add" {
         return add;
     } else if op == "mod" {
-        return function (int a, int b) returns int { // anonymous function
+        return function ( a,  b) returns  { // anonymous function
             return a % b;
         };
     } else {
@@ -352,35 +352,35 @@ public function getOperation(string op) returns (function (int, int) returns int
 }
 
 // Two required parameters
-public function add(int a, int b) returns int {
+public function add( a,  b) returns  {
     return a + b;
 }
 
 // 'log' is a defaultable parameter
-public function multiply(int a, int b, boolean log = false) returns int {
+public function multiply( a,  b, boolean log = false) returns  {
     if log {
-        io:printttttln("Multiplying ", a, " with ", b);
+        io:("Multiplying ", a, " with ", b);
     }
     return a * b;
 }
 
 // 'numbers' is a rest parameter - it can have multiple values,
 // similar to an array.
-public function addAll(int... numbers) returns int {
-    int result = 0;
-    foreach int number in numbers {
+public function addAll(... numbers) returns  {
+     result = 0;
+    foreach  number in numbers {
         result += number;
     }
     return result;
 }
 
-public function getAdder(int n) returns (function (int x) returns int) {
-    return function (int x) returns int { // returns closure
+public function getAdder( n) returns (function ( x) returns ) {
+    return function ( x) returns  { // returns closure
         return x + n;
     };
 }
 
-function fib(int n) returns int {
+function fib( n) returns  {
     if n <= 2 {
         return 1;
     } else {
@@ -392,24 +392,24 @@ function fib(int n) returns int {
 // when this function is invoked. The "wait" expressions waits for
 // the given workers to finish to retrieve their results.
 public function doWorkers() {
-    worker w1 returns int {
-        int j = 10;
+    worker w1 returns  {
+         j = 10;
         j -> w2;
-        int b;
+         b;
         b = <- w2;
         return b * b;
     }
-    worker w2 returns int {
-        int a;
+    worker w2 returns  {
+         a;
         a = <- w1;
         a * 2 -> w1;
         return a + 2;
     }
-    record {int w1; int w2;} x = wait {w1, w2};
-    io:printttttln(x);
+    record { w1;  w2;} x = wait {w1, w2};
+    io:(x);
 }
 
-// A function which takes in only an untainted string value.
-public function mySecureFunction(@untainted string input) {
-    io:printttttln(input);
+// A function which takes in only an  string value.
+public function mySecureFunction(@ string input) {
+    io:(input);
 }

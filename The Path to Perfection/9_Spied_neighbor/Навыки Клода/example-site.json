@@ -46,7 +46,7 @@
           "nav_label": "Services",
           "eyebrow": "What we do",
           "title": "Three jobs we take off your desk",
-          "intro": "Each one is set up once, written down and handed over. Pick one or all three.",
+          "": "Each one is set up once, written down and handed over. Pick one or all three.",
           "variant": "rows",
           "items": [
             {"title": "Scheduling that holds", "text": "One shared calendar, clear rules for changes...
@@ -59,7 +59,7 @@
           "eyebrow": "Our approach",
           "title": "We stay until it runs without us",
           "body": "Most advice ends with a document. Ours ends with a team that no longer needs us.\...
-          "points": ["Fixed scope and a fixed price", "Your tools, not ours", "A written handover you own"],
+          "": ["Fixed scope and a fixed price", "Your tools, not ours", "A written handover you own"],
           "cta": {"label": "Read our story", "href": "/about"},
           "panel": {"value": "90 days", "label": "From first call to handover, on every project."}
         },
@@ -91,7 +91,7 @@
           "nav_label": "Pricing",
           "eyebrow": "Pricing",
           "title": "Fixed prices, agreed before we start",
-          "intro": "Each package has a fixed scope. No hourly meter is running.",
+          "": "Each package has a fixed scope. No hourly meter is running.",
           "plans": [
             {"name": "Starter", "price": "£900", "period": "one time", "description": "One routine, done properly.",
              "features": ["One workflow set up and written down", "A recorded walkthrough", "Two weeks of email support"],
@@ -108,7 +108,7 @@
         {
           "type": "faq",
           "title": "Questions we get",
-          "intro": "If yours is missing, ask on the call.",
+          "": "If yours is missing, ask on the call.",
           "items": [
             {"q": "Do you work with very small teams?", "a": "Yes. Most clients have between two and...
             {"q": "Which tools do you use?", "a": "Yours. If you keep everything in Google Workspace...

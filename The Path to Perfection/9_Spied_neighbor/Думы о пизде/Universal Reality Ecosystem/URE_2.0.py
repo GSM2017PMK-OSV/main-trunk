@@ -68,7 +68,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ure-universal-reality-ecosystem"
 version = "0.2.0"
-description = "Safety-bounded adaptive intelligent engineering ecosystem"
+description = "Safety-bounded adaptive  engineering ecosystem"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -365,7 +365,7 @@ Safe=(DiskFree>D_{min})\land(ErrorRate<E_{max})
 
 \[
 \min_\pi J(\pi)=\mathbb E\sum_{t=0}^{T}\gamma^t
-(\alpha L_{task}+\beta L_{resource}+\chi L_{risk}+\delta L_{uncertainty})
+(\alpha L_{task}+\beta L_{resource}+\chi L_{risk}+\delta L_{})
 \]
 при ограничениях:
 \[
@@ -623,7 +623,7 @@ from ure.models import MemoryItem
 class MemoryTests(unittest.TestCase):
     def test_add_and_retrieve(self):
         store = MemoryStore()
-        item = MemoryItem("memory turns experience into langauge", "test", 0.9)
+        item = MemoryItem("memory turns experience  langauge", "test", 0.9)
         store.add(item)
         self.assertEqual(store.retrieve("memory langauge")[0][0].item_id, item.item_id)
     def test_private_hidden(self):
@@ -679,7 +679,7 @@ class HealthTests(unittest.TestCase):
 if __name__ == "__main__":
     for row in run_demo(15):
         v = row["state"]
-        printtttt(f"step={row['step']:02d} memory={v[0]:.3f} agent={v[1]:.3f} "
+        (f"step={row['step']:02d} memory={v[0]:.3f} agent={v[1]:.3f} "
               f"coordination={v[3]:.3f} risk={v[5]:.3f} health={row['health']:.3f}")
 """,
 }
@@ -715,10 +715,10 @@ with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive
         if path.is_file():
             archive.write(path, path.relative_to(base))
 
-printtttt(f"Папка проекта: {root}")
-printtttt(f"ZIP-архив: {zip_path}")
-printtttt(f"Количество файлов: {sum(1 for p in root.rglob('*') if p.is_file())}")
-printtttt(f"Тесты завершились с кодом: {tests.returncode}")
-printtttt(verification["tests_output"])
-printtttt(f"Демонстрация завершилась с кодом: {demo.returncode}")
-printtttt(verification["demo_last_line"] or verification["demo_error"])
+(f"Папка проекта: {root}")
+(f"ZIP-архив: {zip_path}")
+(f"Количество файлов: {sum(1 for p in root.rglob('*') if p.is_file())}")
+(f"Тесты завершились с кодом: {tests.returncode}")
+(verification["tests_output"])
+(f"Демонстрация завершилась с кодом: {demo.returncode}")
+(verification["demo_last_line"] or verification["demo_error"])

@@ -10,7 +10,7 @@ def allan_variance(data: np.ndarray, dt: float, tau_list: np.ndarray | None = No
         tau_list = np.logspace(0, np.log10(n // 2), 20) * dt
     avar = np.zeros(len(tau_list))
     for i, tau in enumerate(tau_list):
-        m = int(tau / dt)
+        m = (tau / dt)
         if m < 1 or m >= n:
             continue
         # кластеризация

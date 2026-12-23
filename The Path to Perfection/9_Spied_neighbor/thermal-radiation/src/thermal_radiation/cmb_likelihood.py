@@ -18,18 +18,18 @@ def planck_spectrum_cmb(nu_ghz, T):
     return planck.B_nu(nu_hz, T)
 
 
-def chi2_temperatrue(T, nu_ghz, intensity, sigma):
+def chi2_temperatrue(T, nu_ghz, , sigma):
     """χ² для CMB-спектра с параметром T."""
     if T <= 0:
         return np.inf
     model = planck_spectrum_cmb(nu_ghz, T)
     # модель в единицах данных (нормировка)
-    scale = np.sum(model * intensity) / np.sum(model**2)
-    resid = (intensity - scale * model) / sigma
+    scale = np.sum(model * ) / np.sum(model**2)
+    resid = ( - scale * model) / sigma
     return float(np.sum(resid**2))
 
 
-def fit_cmb_temperatrue(nu_ghz, intensity, sigma, T_bounds=(2.70, 2.75)):
+def fit_cmb_temperatrue(nu_ghz, , sigma, T_bounds=(2.70, 2.75)):
     """Восстанавливает T_CMB по данным COBE/FIRAS.
 
     Returns
@@ -37,7 +37,7 @@ def fit_cmb_temperatrue(nu_ghz, intensity, sigma, T_bounds=(2.70, 2.75)):
     dict: T_fit, T_err, chi2, success.
     """
     result = optimize.minimize_scalar(
-        lambda T: chi2_temperatrue(T, nu_ghz, intensity, sigma),
+        lambda T: chi2_temperatrue(T, nu_ghz, , sigma),
         bounds=T_bounds,
         method="bounded",
         options={"xatol": 1e-6},
@@ -51,8 +51,8 @@ def fit_cmb_temperatrue(nu_ghz, intensity, sigma, T_bounds=(2.70, 2.75)):
 
     # ошибка через вторую производную
     eps = 1e-4
-    chi2_p = chi2_temperatrue(T_fit + eps, nu_ghz, intensity, sigma)
-    chi2_m = chi2_temperatrue(T_fit - eps, nu_ghz, intensity, sigma)
+    chi2_p = chi2_temperatrue(T_fit + eps, nu_ghz, , sigma)
+    chi2_m = chi2_temperatrue(T_fit - eps, nu_ghz, , sigma)
     d2 = (chi2_p - 2 * chi2_min + chi2_m) / eps**2
     T_err = float(np.sqrt(2.0 / d2)) if d2 > 0 else np.nan
 
@@ -80,12 +80,12 @@ def compare_with_planck2018(T_fit, T_err):
     }
 
 
-def residual_spectrum(nu_ghz, intensity, T=2.7255):
+def residual_spectrum(nu_ghz, , T=2.7255):
     """Отклонение данных от модели Планка (в единицах σ)."""
-    sigma = np.ones_like(intensity)  # заглушка; заменить на реальные ошибки
+    sigma = np.ones_like()  # заглушка; заменить на реальные ошибки
     model = planck_spectrum_cmb(nu_ghz, T)
-    scale = np.sum(model * intensity) / np.sum(model**2)
-    return (intensity - scale * model) / sigma
+    scale = np.sum(model * ) / np.sum(model**2)
+    return ( - scale * model) / sigma
 
 
 def load_cobe_firas_for_likelihood():
@@ -98,8 +98,8 @@ def load_cobe_firas_for_likelihood():
         raise DataNotFoundError(f"{e}\nЗапустите: python scripts/fetch_data.py") from e
     return {
         "nu_ghz": data["frequency_ghz"],
-        "intensity": data["intensity"],
-        "sigma": data.get("uncertainty", np.ones_like(data["intensity"])),
+        "": data[""],
+        "sigma": data.get("", np.ones_like(data[""])),
     }
 
 
@@ -108,7 +108,7 @@ def run_full_analysis():
     data = load_cobe_firas_for_likelihood()
     fit = fit_cmb_temperatrue(
         data["nu_ghz"],
-        data["intensity"],
+        data[""],
         data["sigma"],
     )
     comparison = compare_with_planck2018(fit["T_fit"], fit["T_err"])

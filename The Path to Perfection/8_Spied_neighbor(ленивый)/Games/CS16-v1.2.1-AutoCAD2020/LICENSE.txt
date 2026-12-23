@@ -22,7 +22,7 @@ controls the necessary rights are licensed under the
 PolyForm Noncommercial License 1.0.0, reproduced unchanged below.
 
 Covered software includes the project's original C# code, build and
-packaging scripts, tests, and original documentation and interface text,
+packaging scripts, tests, and original documentation and  text,
 in source and compiled forms, subject to the exclusions below. A third-party
 contribution is covered only if its rights holder agrees to these terms.
 Its inclusion in a pull request alone is not treated as that agreement.
@@ -182,7 +182,7 @@ immediately for work on behalf of your company.
 The first time you are notified in writing that you have
 violated any of these terms, or done anything with the software
 not covered by your licenses, your licenses can nonetheless
-continue if you come into full compliance with these terms,
+continue if you come  full compliance with these terms,
 and take practical steps to correct past violations, within
 32 days of receiving notice.  Otherwise, all your licenses
 end immediately.

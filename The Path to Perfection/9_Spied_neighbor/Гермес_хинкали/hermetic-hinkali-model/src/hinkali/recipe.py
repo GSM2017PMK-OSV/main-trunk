@@ -12,16 +12,16 @@ class HinkaliRecipe:
     beef_g: float = 300
     pork_g: float = 300
     onion_g: float = 200
-    garlic_cloves: int = 2
+    garlic_cloves:  = 2
     water_filling_ml: float = 100
-    cilantro_bunch: int = 1
+    cilantro_bunch:  = 1
     dough_per_item_g: float = 40
     filling_per_item_g: float = 40
     radius_cm: float = 6.0
     thickness_mm: float = 2.0
-    folds_max: int = 32
+    folds_max:  = 32
     cook_min: tuple = (8, 10)
-    yield_items: int = 20
+    yield_items:  = 20
 
     def check_invariants(self) -> dict:
         return {

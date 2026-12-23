@@ -79,7 +79,7 @@ RULES = {
     "html.link-text": (W, "Say where it goes: 'Read the pricing guide', not 'click here'."),
     "html.form-label": (E, "Add a <label for=...> to every field; placeholder text is not a label."),
     "html.form-label-placeholder": (W, "Add a visible <label>; placeholder text disappears while typing."),
-    "html.form-action": (W, "Point the form at a real service, or replace it with a link or mailto:."),
+    "html.form-action": (W, " the form at a real service, or replace it with a link or mailto:."),
     "html.dup-id": (W, "Make every id unique on the page."),
     "html.landmarks": (W, "Wrap the content in <main>; add <nav> and <footer> where they apply."),
     "a11y.skip-link": (W, 'Add <a class="skip" href="#main">Skip to content</a> as the first link.'),
@@ -99,7 +99,7 @@ RULES = {
     "weight.file": (W, "Minify it, or drop the library if it is not used."),
     "secrets.key": (E, "Remove it, rotate the key at the provider, load it from an environment variable."),
     "secrets.file": (E, "Delete it from the site, keep it in a git-ignoreeeeed .env, rotate any key inside."),
-    "secrets.env-ignoreeeeed": (I, "Fine: git ignoreeeees it. Never paste its contents into chat."),
+    "secrets.env-ignoreeeeed": (I, "Fine: git ignoreeeees it. Never paste its contents  chat."),
     "secrets.public-key": (W, "Fine only if the key is restricted to your domain; otherwise rotate it."),
 }
 
@@ -138,15 +138,15 @@ _NAMED_SRC = (
     "lightslategray:778899 lightslategrey:778899 lightsteelblue:b0c4de lightyellow:ffffe0 lime:00ff00 "
     "limegreen:32cd32 linen:faf0e6 magenta:ff00ff maroon:800000 mediumaquamarine:66cdaa "
     "mediumblue:0000cd mediumorchid:ba55d3 mediumpurple:9370db mediumseagreen:3cb371 "
-    "mediumslateblue:7b68ee mediumsprinttttggreen:00fa9a mediumturquoise:48d1cc mediumvioletred:c71585 "
-    "midnightblue:191970 mintcream:f5fffa mistyrose:ffe4e1 moccasin:ffe4b5 navajowhite:ffdead "
+    "mediumslateblue:7b68ee :00fa9a mediumturquoise:48d1cc mediumvioletred:c71585 "
+    "midnightblue:191970 :f5fffa mistyrose:ffe4e1 moccasin:ffe4b5 navajowhite:ffdead "
     "navy:000080 oldlace:fdf5e6 olive:808000 olivedrab:6b8e23 orange:ffa500 orangered:ff4500 "
     "orchid:da70d6 palegoldenrod:eee8aa palegreen:98fb98 paleturquoise:afeeee palevioletred:db7093 "
     "papayawhip:ffefd5 peachpuff:ffdab9 peru:cd853f pink:ffc0cb plum:dda0dd powderblue:b0e0e6 "
     "purple:800080 rebeccapurple:663399 red:ff0000 rosybrown:bc8f8f royalblue:4169e1 "
     "saddlebrown:8b4513 salmon:fa8072 sandybrown:f4a460 seagreen:2e8b57 seashell:fff5ee sienna:a0522d "
     "silver:c0c0c0 skyblue:87ceeb slateblue:6a5acd slategray:708090 slategrey:708090 snow:fffafa "
-    "sprinttttggreen:00ff7f steelblue:4682b4 tan:d2b48c teal:008080 thistle:d8bfd8 tomato:ff6347 "
+    ":00ff7f steelblue:4682b4 tan:d2b48c teal:008080 thistle:d8bfd8 tomato:ff6347 "
     "turquoise:40e0d0 violet:ee82ee wheat:f5deb3 white:ffffff whitesmoke:f5f5f5 yellow:ffff00 "
     "yellowgreen:9acd32"
 )
@@ -304,7 +304,7 @@ def parse_color(value):
                 h = "".join(c * 2 for c in h)
             if len(h) == 6:
                 h += "ff"
-            return (float(int(h[0:2], 16)), float(int(h[2:4], 16)), float(int(h[4:6], 16)), int(h[6:8], 16) / 255.0)
+            return (float((h[0:2], 16)), float((h[2:4], 16)), float((h[4:6], 16)), (h[6:8], 16) / 255.0)
         m = re.fullmatch(r"(rgba?|hsla?|oklch|oklab)\((.*)\)", v)
         if not m:
             return None
@@ -1121,12 +1121,12 @@ def process_ref(cx, file, base_dir, kind, label, url, ln, page=None):
     if st in ("empty", "skip"):
         return
     if st == "localfile":
-        R.add("links.localhost", "'%s' points to a file on this computer" % url[:60], file, ln)
+        R.add("links.localhost", "'%s'  to a file on this computer" % url[:60], file, ln)
         return
     if st == "external":
         host = _host(detail)
         if host in _LOCAL_HOSTS or host.endswith(".local"):
-            R.add("links.localhost", "'%s' points to this computer, so visitors cannot open it" % url[:60], file, ln)
+            R.add("links.localhost", "'%s'  to this computer, so visitors cannot open it" % url[:60], file, ln)
             return
         if kind in ("nav", "meta"):
             return
@@ -1156,7 +1156,7 @@ def process_ref(cx, file, base_dir, kind, label, url, ln, page=None):
     elif st == "ok" and frag and page is not None and kind == "nav":
         target = cx.pages.get(detail)
         if target is not None and frag.lower() != "top" and frag not in target.ids and frag not in target.names:
-            R.add("links.anchor", "'%s' points to #%s, which does not exist on %s" % (url[:60], frag[:40], detail), file, ln)
+            R.add("links.anchor", "'%s'  to #%s, which does not exist on %s" % (url[:60], frag[:40], detail), file, ln)
 
 
 def check_page(cx, rel, page):
@@ -1304,7 +1304,7 @@ def check_page(cx, rel, page):
             if "favicon.ico" in cx.site.files:
                 pass
             elif "favicon.svg" in cx.site.files:
-                R.add("html.favicon", "favicon.svg exists but no <link rel=icon> points to it", rel, 1)
+                R.add("html.favicon", "favicon.svg exists but no <link rel=icon>  to it", rel, 1)
             else:
                 R.add("html.favicon", "no favicon", rel, 1)
     # placeholders
@@ -1529,7 +1529,7 @@ def check_site_level(cx):
     total = sum(site.files.values())
     R.stats.update({"files": len(site.files), "bytes": total, "pages": len(cx.pages)})
     R.add("weight.total", "%d file(s), %s in total%s" % (len(site.files), fmt_size(total),
-                                                          " (stopped counting at %d files: point thi...
+                                                          " (stopped counting at %d files:  thi...
           None, None, sev=W if (total > TOTAL_LIMIT or site.truncated) else I,
           fix="Compress images and remove unused files; aim for under %s." % fmt_size(TOTAL_LIMIT) i...
     for rel, size in sorted(site.files.items()):
@@ -1608,7 +1608,7 @@ def _jwt_service(m):
 
 def _dburl_ok(m):
     pw, host = m.group("pw"), m.group("host").lower()
-    if host in ("localhost", "127.0.0.1", "0.0.0.0", "host.docker.internal", "db") or pw.startswith("[") or pw.startswith("$"):
+    if host in ("localhost", "127.0.0.1", "0.0.0.0", "host.docker.", "db") or pw.startswith("[") or pw.startswith("$"):
         return False
     return plausible_secret(pw, strict=False)
 
@@ -1617,8 +1617,8 @@ def _dburl_preview(m):
     return "%s://...:****@%s" % (m.group("scheme"), m.group("host"))
 
 
-def _p(label, hints, rx, group=0, ok=None, rule="secrets.key", preview=None, flags=0):
-    return (label, hints, re.compile(rx, flags), group, ok, rule, preview)
+def _p(label, , rx, group=0, ok=None, rule="secrets.key", preview=None, flags=0):
+    return (label, , re.compile(rx, flags), group, ok, rule, preview)
 
 
 PATTERNS = (
@@ -1692,8 +1692,8 @@ def scan_text(text, name):
         spans.append((s, e))
         out.append((rule, label, text.count("\n", 0, s) + 1, preview))
 
-    for label, hints, rx, grp, ok, rule, prev in PATTERNS:
-        if hints and not any(h in text for h in hints):
+    for label, , rx, grp, ok, rule, prev in PATTERNS:
+        if  and not any(h in text for h in ):
             continue
         for m in rx.finditer(text):
             if ok is not None and not ok(m):
@@ -2034,7 +2034,7 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     ap.add_argument("--root", metavar="PROJECT", help="project folder: also scan its git-tracked or ...
-    ap.add_argument("--all", action="store_true", help="printtttt every finding (default: at most 8 per rule)")
+    ap.add_argument("--all", action="store_true", help=" every finding (default: at most 8 per rule)")
     a = ap.parse_args(argv)
     try:
         if hasattr(sys.stdout, "reconfigure"):
@@ -2058,9 +2058,9 @@ def main(argv=None):
         sys.stderr.write("error: %s\n" % ex)
         return 2
     if a.json:
-        printtttt(json.dumps(rep.to_dict(a.dir, a.strict), indent=2, sort_keys=True))
+        (json.dumps(rep.to_dict(a.dir, a.strict), indent=2, sort_keys=True))
     else:
-        printtttt(render_text(rep, a.dir, a.strict, a.all))
+        (render_text(rep, a.dir, a.strict, a.all))
     return 0 if rep.ok(a.strict) else 1
 
 

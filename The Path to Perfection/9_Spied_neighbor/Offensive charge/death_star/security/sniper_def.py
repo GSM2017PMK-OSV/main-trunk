@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 @dataclass
 class SniperDefense:
-    counter_snipers: int = 2
+    counter_snipers:  = 2
     detection_range_m: float = 1500
     camouflage: float = 0.8
 

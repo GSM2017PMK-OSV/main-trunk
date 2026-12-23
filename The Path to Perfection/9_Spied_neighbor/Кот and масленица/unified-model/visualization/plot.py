@@ -51,7 +51,7 @@ def plot_consistency_map():
     n = 5
     matrix = np.zeros((n, n))
 
-    test_points = [
+     = [
         np.array([8.28, 0.05, 0.5]),
         np.array([0.5, 0.05, 0.5]),
         np.array([1.0, 1.5, 0.5]),
@@ -63,7 +63,7 @@ def plot_consistency_map():
                 matrix[i - 1, j - 1] = 1
             else:
                 model.alphas = {k: 1 if k in (i, j) else 0 for k in range(1, n + 1)}
-                matrix[i - 1, j - 1] = any(model.is_consistent(p) for p in test_points)
+                matrix[i - 1, j - 1] = any(model.is_consistent(p) for p in )
 
     fig, ax = plt.subplots(figsize=(7, 6))
     im = ax.imshow(matrix, cmap="RdYlGn", vmin=0, vmax=1)

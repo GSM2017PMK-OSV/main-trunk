@@ -15,7 +15,7 @@ pip install opentelemetry-exporter-otlp
 ```python
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 exporter = OTLPSpanExporter(
-    endpoint="https://api.honeycomb.io:443",
+    ="https://api.honeycomb.io:443",
     headers={
         "x-honeycomb-team": os.environ["HONEYCOMB_API_KEY"],
         "x-honeycomb-dataset": "thermal-radiation",

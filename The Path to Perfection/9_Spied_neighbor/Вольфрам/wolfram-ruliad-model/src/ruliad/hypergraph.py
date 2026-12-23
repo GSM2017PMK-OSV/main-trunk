@@ -9,12 +9,12 @@ from typing import Iterable
 class Hypergraph:
     """Гиперграф: множество вершин и гиперрёбер."""
 
-    vertices: frozenset[int]
-    edges: frozenset[frozenset[int]]
+    vertices: frozenset[]
+    edges: frozenset[frozenset[]]
     _cache: dict = field(default_factory=dict, compare=False, repr=False)
 
     @classmethod
-    def from_edges(cls, edges: Iterable[Iterable[int]]) -> "Hypergraph":
+    def from_edges(cls, edges: Iterable[Iterable[]]) -> "Hypergraph":
         edges = frozenset(frozenset(e) for e in edges)
         verts = frozenset(v for e in edges for v in e)
         return cls(verts, edges)
@@ -23,15 +23,15 @@ class Hypergraph:
     def empty(cls) -> "Hypergraph":
         return cls(frozenset(), frozenset())
 
-    def add_edge(self, edge: Iterable[int]) -> "Hypergraph":
+    def add_edge(self, edge: Iterable[]) -> "Hypergraph":
         e = frozenset(edge)
         return Hypergraph(self.vertices | e, self.edges | {e})
 
-    def remove_edge(self, edge: Iterable[int]) -> "Hypergraph":
+    def remove_edge(self, edge: Iterable[]) -> "Hypergraph":
         e = frozenset(edge)
         return Hypergraph(self.vertices, self.edges - {e})
 
-    def degree(self, v: int) -> int:
+    def degree(self, v: ) -> :
         return sum(1 for e in self.edges if v in e)
 
     def is_isomorphic(self, other: "Hypergraph") -> bool:
@@ -45,13 +45,13 @@ class Hypergraph:
             and self.edge_size_distribution() == other.edge_size_distribution()
         )
 
-    def degree_distribution(self) -> tuple[int, ...]:
+    def degree_distribution(self) -> tuple[, ...]:
         return tuple(sorted(self.degree(v) for v in self.vertices))
 
-    def edge_size_distribution(self) -> tuple[int, ...]:
+    def edge_size_distribution(self) -> tuple[, ...]:
         return tuple(sorted(len(e) for e in self.edges))
 
-    def fingerprinttttt(self) -> str:
+    def (self) -> str:
         """Канонический отпечаток для сравнения состояний."""
         payload = str(sorted(self.vertices)) + "|" + str(sorted(sorted(e) for e in self.edges))
         return hashlib.sha256(payload.encode()).hexdigest()[:16]

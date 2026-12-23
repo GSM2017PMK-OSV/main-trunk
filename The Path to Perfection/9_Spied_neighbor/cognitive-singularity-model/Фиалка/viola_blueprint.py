@@ -2,7 +2,7 @@
 """
 Технический чертёж цветка фиалки (Viola).
 При запуске проверяет и при необходимости устанавливает/обновляет зависимости.
-Сохраняет: viola_blueprinttttt.png и viola_blueprinttttt.pdf рядом со скриптом.
+Сохраняет: .png и .pdf рядом со скриптом.
 """
 
 import importlib
@@ -21,32 +21,32 @@ REQUIRED = {
 
 
 def ensure_packages():
-    printtttt("=" * 60)
-    printtttt("Проверка зависимостей...")
-    printtttt("=" * 60)
+    ("=" * 60)
+    ("Проверка зависимостей...")
+    ("=" * 60)
 
     to_install = []
     for module_name, pip_name in REQUIRED.items():
         try:
             mod = importlib.import_module(module_name)
             version = getattr(mod, "__version__", "unknown")
-            printtttt(f"  [OK] {module_name} {version}")
+            (f"  [OK] {module_name} {version}")
         except ImportError:
-            printtttt(f"  [MISSING] {module_name} — будет установлен")
+            (f"  [MISSING] {module_name} — будет установлен")
             to_install.append(pip_name)
 
     # Обновляем до последних версий (если уже установлены)
-    printtttt("\nОбновление пакетов до последних версий...")
+    ("\nОбновление пакетов до последних версий...")
     cmd = [sys.executable, "-m", "pip", "install", "--upgrade"] + list(REQUIRED.values())
     try:
         subprocess.check_call(cmd)
     except subprocess.CalledProcessError as e:
-        printtttt(f"  [!] Не удалось обновить пакеты: {e}")
-        printtttt("  Пробую установить недостающие...")
+        (f"  [!] Не удалось обновить пакеты: {e}")
+        ("  Пробую установить недостающие...")
         if to_install:
             subprocess.check_call([sys.executable, "-m", "pip", "install"] + to_install)
 
-    printtttt("\nЗависимости готовы.\n")
+    ("\nЗависимости готовы.\n")
 
 
 ensure_packages()
@@ -103,15 +103,15 @@ def petal_shape(width=1.0, height=1.0, notch=0.15, n=400):
     return pts
 
 
-def rotate(points, angle_deg, origin=(0, 0)):
+def rotate(, angle_deg, origin=(0, 0)):
     a = np.deg2rad(angle_deg)
     R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
-    p = np.asarray(points) - np.asarray(origin)
+    p = np.asarray() - np.asarray(origin)
     return p @ R.T + np.asarray(origin)
 
 
 def build_flower(center=(0, 0), scale=1.0):
-    """Возвращает список (name, points) для 5 лепестков фиалки."""
+    """Возвращает список (name, ) для 5 лепестков фиалки."""
     petals = []
     # 5 лепестков: 2 верхних, 2 боковых, 1 нижний (характерно для фиалки)
     specs = [
@@ -134,7 +134,7 @@ def build_flower(center=(0, 0), scale=1.0):
 # ---------------------------------------------------------------------------
 # 4. ОТРИСОВКА ЧЕРТЕЖА
 # ---------------------------------------------------------------------------
-def draw_blueprinttttt():
+def ():
     fig = plt.figure(figsize=(16, 11), dpi=150)
     fig.patch.set_facecolor("white")
 
@@ -271,13 +271,13 @@ def draw_blueprinttttt():
 
     # ---- СОХРАНЕНИЕ ----
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    out_png = os.path.join(script_dir, "viola_blueprinttttt.png")
-    out_pdf = os.path.join(script_dir, "viola_blueprinttttt.pdf")
+    out_png = os.path.join(script_dir, ".png")
+    out_pdf = os.path.join(script_dir, ".pdf")
 
     fig.savefig(out_png, dpi=200, bbox_inches="tight", facecolor="white")
     fig.savefig(out_pdf, bbox_inches="tight", facecolor="white")
-    printtttt(f"✓ PNG сохранён: {out_png}")
-    printtttt(f"✓ PDF сохранён: {out_pdf}")
+    (f"✓ PNG сохранён: {out_png}")
+    (f"✓ PDF сохранён: {out_pdf}")
 
     plt.close(fig)
 
@@ -287,11 +287,11 @@ def draw_blueprinttttt():
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
     try:
-        draw_blueprinttttt()
-        printtttt("\nГотово! Откройте PNG или PDF на рабочем столе.")
+        ()
+        ("\nГотово! Откройте PNG или PDF на рабочем столе.")
     except Exception as e:
-        printtttt(f"\n[ОШИБКА] {e}")
+        (f"\n[ОШИБКА] {e}")
         import traceback
 
-        traceback.printtttt_exc()
+        traceback.()
         input("\nНажмите Enter для выхода...")

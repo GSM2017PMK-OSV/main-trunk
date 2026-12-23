@@ -3,7 +3,7 @@ from .health import health_score
 from .models import SystemState
 
 
-def run_demo(steps: int = 20) -> list[dict[str, float]]:
+def run_demo(steps:  = 20) -> list[dict[str, float]]:
     state = SystemState(memory=0.25, agent=0.3, hardware=0.8, coordination=0.2, environment=0.7, risk=0.1)
     target = SystemState(memory=0.8, agent=0.8, hardware=0.8, coordination=0.85, environment=0.7, risk=0.05)
     history = []

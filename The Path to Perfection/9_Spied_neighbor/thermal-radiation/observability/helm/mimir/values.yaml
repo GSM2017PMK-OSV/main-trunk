@@ -9,7 +9,7 @@ mimir:
       storage:
         backend: s3
         s3:
-          endpoint: minio:9000
+          : minio:9000
           bucket_name: mimir
           access_key_id: mimir
           secret_access_key: mimir
@@ -17,7 +17,7 @@ mimir:
     blocks_storage:
       backend: s3
       s3:
-        endpoint: minio:9000
+        : minio:9000
         bucket_name: mimir-blocks
         access_key_id: mimir
         secret_access_key: mimir

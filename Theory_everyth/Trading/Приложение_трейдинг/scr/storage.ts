@@ -1,13 +1,13 @@
 import { appDataPath } from "@iskra/apps";
 import { DatabaseSync } from "node:sqlite";
 
-export interface Entry {
+export  Entry {
   readonly id: number;
   readonly createdAt: string;
   readonly spot: number;
   readonly strike: number;
   readonly priceUp: number;
-  readonly costPoints: number;
+  readonly : number;
   readonly stake: number;
   readonly side: string;
   readonly modelProbability: number;
@@ -19,12 +19,12 @@ export interface Entry {
 const db = new DatabaseSync(appDataPath("extreme-log.sqlite"));
 db.exec(`
   CREATE TABLE IF NOT EXISTS entries (
-    id INTEGER PRIMARY KEY,
+    id  PRIMARY KEY,
     created_at TEXT NOT NULL,
     spot REAL NOT NULL,
     strike REAL NOT NULL,
     price_up REAL NOT NULL,
-    cost_points REAL NOT NULL,
+     REAL NOT NULL,
     stake REAL NOT NULL,
     side TEXT NOT NULL,
     model_probability REAL NOT NULL,
@@ -34,13 +34,13 @@ db.exec(`
   )
 `);
 
-interface EntryRow {
+ EntryRow {
   id: number;
   created_at: string;
   spot: number;
   strike: number;
   price_up: number;
-  cost_points: number;
+  : number;
   stake: number;
   side: string;
   model_probability: number;
@@ -56,7 +56,7 @@ function toEntry(row: EntryRow): Entry {
     spot: row.spot,
     strike: row.strike,
     priceUp: row.price_up,
-    costPoints: row.cost_points,
+    : row.,
     stake: row.stake,
     side: row.side,
     modelProbability: row.model_probability,
@@ -69,7 +69,7 @@ function toEntry(row: EntryRow): Entry {
 export function entries(limit = 50): Entry[] {
   const rows = db
     .prepare(
-      `SELECT id, created_at, spot, strike, price_up, cost_points, stake, side,
+      `SELECT id, created_at, spot, strike, price_up, , stake, side,
               model_probability, edge, expected_profit, regime
          FROM entries
         ORDER BY id DESC
@@ -79,11 +79,11 @@ export function entries(limit = 50): Entry[] {
   return rows.map(toEntry);
 }
 
-export interface NewEntry {
+export  NewEntry {
   readonly spot: number;
   readonly strike: number;
   readonly priceUp: number;
-  readonly costPoints: number;
+  readonly : number;
   readonly stake: number;
   readonly side: string;
   readonly modelProbability: number;
@@ -96,8 +96,8 @@ export function createEntry(input: NewEntry): Entry {
   const createdAt = new Date().toISOString();
   const result = db
     .prepare(
-      `INSERT INTO entries
-        (created_at, spot, strike, price_up, cost_points, stake, side,
+      `INSERT  entries
+        (created_at, spot, strike, price_up, , stake, side,
          model_probability, edge, expected_profit, regime)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
@@ -106,7 +106,7 @@ export function createEntry(input: NewEntry): Entry {
       input.spot,
       input.strike,
       input.priceUp,
-      input.costPoints,
+      input.,
       input.stake,
       input.side,
       input.modelProbability,
@@ -138,7 +138,7 @@ export function entryStats(): { count: number; positive: number; averageEdge: nu
   return { count: Number(row.count), positive: Number(row.positive), averageEdge: Number(row.average_edge) };
 }
 
-export interface StoredBar {
+export  StoredBar {
   readonly openTime: number;
   readonly open: number;
   readonly high: number;
@@ -146,12 +146,12 @@ export interface StoredBar {
   readonly close: number;
 }
 
-export interface StoredSeries {
+export  StoredSeries {
   /** Площадка ряда; null — файл или встроенная история без площадки. */
   readonly venue: string | null;
   readonly label: string;
   readonly symbol: string;
-  readonly intervalMinutes: number;
+  readonly : number;
   readonly firstAt: number | null;
   readonly lastAt: number | null;
   readonly gaps: number;
@@ -163,14 +163,14 @@ export interface StoredSeries {
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS series (
-    id INTEGER PRIMARY KEY CHECK (id = 1),
+    id  PRIMARY KEY CHECK (id = 1),
     venue TEXT,
     label TEXT NOT NULL,
     symbol TEXT NOT NULL,
-    interval_minutes INTEGER NOT NULL,
-    first_at INTEGER,
-    last_at INTEGER,
-    gaps INTEGER NOT NULL,
+      NOT NULL,
+    first_at ,
+    last_at ,
+    gaps  NOT NULL,
     fetched_at TEXT NOT NULL,
     filename TEXT,
     bars TEXT NOT NULL
@@ -181,14 +181,14 @@ db.exec(`
 // чтобы существующая установка не теряла ряд при обновлении приложения.
 db.exec(`
   CREATE TABLE IF NOT EXISTS dataset (
-    id INTEGER PRIMARY KEY CHECK (id = 1),
+    id  PRIMARY KEY CHECK (id = 1),
     label TEXT NOT NULL,
     filename TEXT,
     uploaded_at TEXT NOT NULL,
-    interval_minutes INTEGER NOT NULL,
-    first_at INTEGER,
-    last_at INTEGER,
-    gaps INTEGER NOT NULL,
+      NOT NULL,
+    first_at ,
+    last_at ,
+    gaps  NOT NULL,
     closes TEXT NOT NULL
   )
 `);
@@ -202,11 +202,11 @@ function ensureMigrated(): void {
   migrateLegacySeries();
 }
 
-interface SeriesRow {
+ SeriesRow {
   venue: string | null;
   label: string;
   symbol: string;
-  interval_minutes: number;
+  : number;
   first_at: number | null;
   last_at: number | null;
   gaps: number;
@@ -229,7 +229,7 @@ function decodeBars(text: string): StoredBar[] | null {
     if (parts.length === 2) {
       const openTime = Number(parts[0]);
       const close = Number(parts[1]);
-      if (!Number.isInteger(openTime) || !Number.isFinite(close) || close <= 0) return null;
+      if (!Number.(openTime) || !Number.isFinite(close) || close <= 0) return null;
       const previous = bars.length > 0 ? (bars[bars.length - 1] as StoredBar).close : close;
       bars.push({
         openTime,
@@ -247,7 +247,7 @@ function decodeBars(text: string): StoredBar[] | null {
     const low = Number(parts[3]);
     const close = Number(parts[4]);
     if (
-      !Number.isInteger(openTime) ||
+      !Number.(openTime) ||
       !Number.isFinite(open) ||
       !Number.isFinite(high) ||
       !Number.isFinite(low) ||
@@ -278,7 +278,7 @@ export function loadSeries(): StoredSeries | null {
   ensureMigrated();
   const row = db
     .prepare(
-      `SELECT venue, label, symbol, interval_minutes, first_at, last_at, gaps, fetched_at, filename, bars
+      `SELECT venue, label, symbol, , first_at, last_at, gaps, fetched_at, filename, bars
          FROM series WHERE id = 1`,
     )
     .get() as unknown as SeriesRow | undefined;
@@ -289,7 +289,7 @@ export function loadSeries(): StoredSeries | null {
     venue: row.venue,
     label: row.label,
     symbol: row.symbol,
-    intervalMinutes: row.interval_minutes,
+    : row.,
     firstAt: row.first_at,
     lastAt: row.last_at,
     gaps: row.gaps,
@@ -301,13 +301,13 @@ export function loadSeries(): StoredSeries | null {
 
 export function saveSeries(series: StoredSeries): void {
   db.prepare(
-    `INSERT INTO series (id, venue, label, symbol, interval_minutes, first_at, last_at, gaps, fetched_at, filename, bars)
+    `INSERT  series (id, venue, label, symbol, , first_at, last_at, gaps, fetched_at, filename, bars)
      VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET
        venue = excluded.venue,
        label = excluded.label,
        symbol = excluded.symbol,
-       interval_minutes = excluded.interval_minutes,
+        = excluded.,
        first_at = excluded.first_at,
        last_at = excluded.last_at,
        gaps = excluded.gaps,
@@ -318,7 +318,7 @@ export function saveSeries(series: StoredSeries): void {
     series.venue,
     series.label,
     series.symbol,
-    series.intervalMinutes,
+    series.,
     series.firstAt,
     series.lastAt,
     series.gaps,
@@ -337,10 +337,10 @@ export function clearSeries(): void {
 export function loadLegacyCloses(): { label: string; filename: string | null; uploadedAt: string; in...
   const row = db
     .prepare(
-      `SELECT label, filename, uploaded_at, interval_minutes, closes
+      `SELECT label, filename, uploaded_at, , closes
          FROM dataset WHERE id = 1`,
     )
-    .get() as unknown as { label: string; filename: string | null; uploaded_at: string; interval_min...
+    .get() as unknown as { label: string; filename: string | null; uploaded_at: string; ...
   if (!row) return null;
   const closes: number[] = [];
   for (const chunk of row.closes.split(",")) {
@@ -353,7 +353,7 @@ export function loadLegacyCloses(): { label: string; filename: string | null; up
     label: row.label,
     filename: row.filename,
     uploadedAt: row.uploaded_at,
-    intervalMinutes: row.interval_minutes,
+    : row.,
     closes,
   };
 }
@@ -366,12 +366,12 @@ export function migrateLegacySeries(): void {
   if (loadSeries()) return;
   const legacy = loadLegacyCloses();
   if (!legacy) return;
-  const step = Math.max(1, legacy.intervalMinutes) * 60_000;
+  const step = Math.max(1, legacy.) * 60_000;
   saveSeries({
     venue: null,
     label: legacy.label,
     symbol: "BTCUSDT",
-    intervalMinutes: legacy.intervalMinutes,
+    : legacy.,
     firstAt: null,
     lastAt: null,
     gaps: 0,
@@ -393,7 +393,7 @@ export function migrateLegacySeries(): void {
 /** Только для тестов миграции: кладёт строку в старую таблицу. */
 export function legacyWriteClosesForTest(label: string, closes: string, uploadedAt: string): void {
   db.prepare(
-    `INSERT INTO dataset (id, label, filename, uploaded_at, interval_minutes, first_at, last_at, gaps, closes)
+    `INSERT  dataset (id, label, filename, uploaded_at, , first_at, last_at, gaps, closes)
      VALUES (1, ?, ?, ?, 15, NULL, NULL, 0, ?)
      ON CONFLICT(id) DO UPDATE SET label = excluded.label, closes = excluded.closes, uploaded_at = excluded.uploaded_at`,
   ).run(label, label, uploadedAt, closes);

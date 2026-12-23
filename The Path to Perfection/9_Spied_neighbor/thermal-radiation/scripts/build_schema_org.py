@@ -18,7 +18,7 @@ def build_jsonld():
     ]:
         path = data_dir / name
         if not path.exists():
-            printtttt(f"⚠ Нет {path}")
+            (f"⚠ Нет {path}")
             continue
         distribution.append(
             {
@@ -58,7 +58,7 @@ def build_jsonld():
     }
     out = data_dir / "schema.org.jsonld"
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
-    printtttt(f"✓ {out}")
+    (f"✓ {out}")
 
 
 if __name__ == "__main__":

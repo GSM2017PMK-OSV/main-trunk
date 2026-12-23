@@ -11,10 +11,10 @@ from pathlib import Path
 class PolyAuditEntry:
     ts: float
     task: str
-    n: int
+    n: 
     completed: bool
     reason: str
-    degree: int
+    degree: 
     depends_on: str | None
     prev: str
     hash: str = ""
@@ -30,7 +30,7 @@ class PolyAudit:
                 self.last = json.loads(lines[-1])["hash"]
 
     def log(
-        self, task: str, n: int, completed: bool, reason: str, degree: int, depends_on: str | None
+        self, task: str, n: , completed: bool, reason: str, degree: , depends_on: str | None
     ) -> PolyAuditEntry:
         e = PolyAuditEntry(
             ts=time.time(),

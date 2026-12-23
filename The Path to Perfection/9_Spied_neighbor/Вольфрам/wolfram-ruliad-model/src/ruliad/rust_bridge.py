@@ -11,7 +11,7 @@ except ImportError:
 import numpy as np
 
 
-def run_rule110_rust(initial: np.ndarray, steps: int) -> np.ndarray:
+def run_rule110_rust(initial: np.ndarray, steps: ) -> np.ndarray:
     """Быстрый запуск через Rust. Fallback — numpy."""
     if RUST_AVAILABLE:
         return np.asarray(ruliad_rs.run_rule110_batch(initial, steps))
@@ -20,12 +20,12 @@ def run_rule110_rust(initial: np.ndarray, steps: int) -> np.ndarray:
     return run_rule110_batch(initial, steps)
 
 
-def benchmark_rust_vs_python(width: int = 512, steps: int = 500, batch: int = 256) -> dict:
+def benchmark_rust_vs_python(width:  = 512, steps:  = 500, batch:  = 256) -> dict:
     import time
 
     from .accelerated import run_rule110_batch as np_run
 
-    init = np.zeros((batch, width), dtype=np.uint8)
+    init = np.zeros((batch, width), dtype=np.)
     init[:, width // 2] = 1
 
     t0 = time.perf_counter()

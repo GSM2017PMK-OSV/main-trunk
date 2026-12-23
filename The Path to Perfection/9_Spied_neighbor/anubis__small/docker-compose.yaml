@@ -22,5 +22,5 @@ services:
       - ../:/workspace/anubis:cached
     environment:
       VALKEY_URL: redis://valkey:6379/0
-    #entrypoint: ["/usr/bin/sleep", "infinity"]
+    #: ["/usr/bin/sleep", "infinity"]
     user: vscode

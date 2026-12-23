@@ -9,11 +9,11 @@ from pathlib import Path
 
 @dataclass
 class Block:
-    index: int
+    index: 
     timestamp: float
     data: dict
     prev_hash: str
-    nonce: int = 0
+    nonce:  = 0
     merkle_root: str = ""
     hash: str = ""
 
@@ -22,7 +22,7 @@ class Block:
 class LocalChain:
     """Локальная цепочка (для неотрицаемости внутри организации)"""
 
-    difficulty: int = 3
+    difficulty:  = 3
     path: str = "legal_chain.jsonl"
     blocks: list = field(default_factory=list)
 

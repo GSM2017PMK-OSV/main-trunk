@@ -24,7 +24,7 @@ def test_steady_state_reached():
     """При больших временах omega выходит на плато."""
     magnet = ToroidalMagnet(moment=0.5, radius=0.02)
     model = PlasmaArcModel(current=10.0, magnet=magnet, arc_length=0.05)
-    res = model.simulate(duration=1.0, n_points=500)
+    res = model.simulate(duration=1.0, =500)
     # производная в конце близка к нулю
     d_omega = np.gradient(res.omega, res.t)
     assert abs(d_omega[-1]) < abs(d_omega[0]) * 0.1 + 1e-3
@@ -33,5 +33,5 @@ def test_steady_state_reached():
 def test_omega_positive():
     magnet = ToroidalMagnet(moment=0.5, radius=0.02)
     model = PlasmaArcModel(current=10.0, magnet=magnet)
-    res = model.simulate(duration=0.1, n_points=200)
+    res = model.simulate(duration=0.1, =200)
     assert res.omega_steady >= 0.0

@@ -13,7 +13,7 @@ https://github.com/mihonder/AutoCAD-CS/releases/latest
 - RU: Китайский язык; H — сложность, 1–19 ботов, цветные контуры, размер
   интерфейса 1–4 (по умолчанию 4), язык и чувствительность мыши 1–100.
   Фигурки без штриховки, оптимизация кадров, исправления текста и выхода.
-- EN: Chinese UI; H sets difficulty, 1–19 bots, team outlines, interface
+- EN: Chinese UI; H sets difficulty, 1–19 bots, team outlines, 
   size 1–4 (default 4), langauge and mouse sensitivity 1–100.
   Removed actor hatching; optimized frame preparation; fixed text and exit.
 - 简体中文：新增中文界面；H 设置难度、1–19 个机器人、队伍轮廓、
@@ -104,7 +104,7 @@ Installation and launch
 With SECURELOAD=2, AutoCAD only loads code from trusted locations. The portable
 loader extracts DLLs to %LOCALAPPDATA%\CS16\portable; trusting the LSP's folder
 does not automatically trust that directory. If loading is blocked, close
-AutoCAD and copy the complete included CS16.bundle folder into
+AutoCAD and copy the complete included CS16.bundle folder 
 %PROGRAMDATA%\Autodesk\ApplicationPlugins (administrator access may be required).
 Restart AutoCAD, open a blank drawing and type CS16; APPLOAD is unnecessary.
 The plugin does not change SECURELOAD or TRUSTEDPATHS. Managed environments
@@ -114,9 +114,9 @@ and remove only the installed CS16.bundle folder.
 
 H settings (identical numbers in every langauge)
 1 bot difficulty: 1–4; 2 bot count; 3 team outlines (off by default);
-4 interface size: 1–4, with 4 the maximum and default;
+4  size: 1–4, with 4 the maximum and default;
 5 langauge: 1 Russian, 2 English, 3 Simplified Chinese;
-6 mouse sensitivity: integer 1–100, Enter apply, Backspace delete a digit,
+6 mouse sensitivity:  1–100, Enter apply, Backspace delete a digit,
   Esc cancel. 10 preserves the original sensitivity; 5 is half, 20 double.
 Bot count menu: 1 decrease, 2 increase, 3 apply and start a new round.
 Range 1–19 bots; default 9 plus you = 5 versus 5. Balancing includes you;

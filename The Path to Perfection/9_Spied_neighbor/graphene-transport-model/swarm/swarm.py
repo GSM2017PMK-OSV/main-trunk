@@ -8,13 +8,13 @@ from .agent import Agent, AgentRole, Genome, Memory
 class Swarm:
     def __init__(
         self,
-        n_agents: int = 12,
-        dim: int = 6,
+        n_agents:  = 12,
+        dim:  = 6,
         roles: List[str] | None = None,
         mutation_rate: float = 0.15,
         crossover_rate: float = 0.3,
         elite_fraction: float = 0.2,
-        seed: int = 42,
+        seed:  = 42,
     ):
         self.rng = np.random.default_rng(seed)
         self.memory = Memory()
@@ -52,7 +52,7 @@ class Swarm:
 
     def _evolve(self) -> None:
         self.agents.sort(key=lambda a: a.genome.fitness, reverse=True)
-        n_elite = max(1, int(self.elite_fraction * len(self.agents)))
+        n_elite = max(1, (self.elite_fraction * len(self.agents)))
         elites = self.agents[:n_elite]
         new_agents: List[Agent] = elites.copy()
         while len(new_agents) < len(self.agents):

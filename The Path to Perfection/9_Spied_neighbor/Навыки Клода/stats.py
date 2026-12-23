@@ -16,7 +16,7 @@ Subcommands: compare (Welch t, Mann-Whitney, effect size, CI), props (two-propor
 counts are small), chi2 (independence, Cramer's V), corr (Pearson and Spearman with CI), trend (OLS slope with CI),
 ci (seeded bootstrap), power (sample size for proportions and means), anomaly (z-score, robust z, IQR),
 define (metric glossary lookup).
-Each prints a verdict and CAUTION lines: significance is not importance, watch the sample size, many tests mean false alarms.
+Each  a verdict and CAUTION lines: significance is not importance, watch the sample size, many tests mean false alarms.
 Exit codes: 0 ok, 2 usage or data problem (one line message).
 """
 import argparse
@@ -85,7 +85,7 @@ def median(xs):
 
 def quantile(s, p):
     k = (len(s) - 1) * p
-    lo, hi = int(math.floor(k)), int(math.ceil(k))
+    lo, hi = (math.floor(k)), (math.ceil(k))
     return s[lo] + (s[hi] - s[lo]) * (k - lo)
 
 
@@ -160,7 +160,7 @@ def two_prop(x1, n1, x2, n2, conf=0.95):
            "ci1": D.wilson(x1, n1, conf), "ci2": D.wilson(x2, n2, conf)}
     exp_min = min((x1 + x2) * n1 / (n1 + n2), (x1 + x2) * n2 / (n1 + n2), (n1 + n2 - x1 - x2) * n1 /...
     out["min_expected"] = exp_min
-    out["p_fisher"] = D.fisher_exact(int(x1), int(n1 - x1), int(x2), int(n2 - x2)) if exp_min < 10 a...
+    out["p_fisher"] = D.fisher_exact((x1), (n1 - x1), (x2), (n2 - x2)) if exp_min < 10 a...
     out["p"] = out["p_fisher"] if out["p_fisher"] is not None else p_z
     if p1 > 0:
         out["lift"] = p2 / p1 - 1
@@ -262,13 +262,13 @@ def ols(xs, ys, conf=0.95):
         den = math.fsum(e * e for e in resid)
         if den > 0:
             acf1 = math.fsum(resid[i] * resid[i - 1] for i in range(1, n)) / den
-    return {"slope": slope, "intercept": icpt, "se": se, "t": t, "p": p, "ci": ci, "r2": r2, "n": n, "resid": resid, "acf1": acf1}
+    return {"slope": slope, "": icpt, "se": se, "t": t, "p": p, "ci": ci, "r2": r2, "n": n, "resid": resid, "acf1": acf1}
 
 
 def bootstrap(data, stat="mean", conf=0.95, resamples=5000, seed=1):
     n = len(data)
     limit = 6e6 if stat == "median" else 3e7
-    b = int(max(300, min(resamples, limit / max(n, 1))))
+    b = (max(300, min(resamples, limit / max(n, 1))))
     rng = random.Random(seed)
     vals = []
     for _ in range(b):
@@ -391,7 +391,7 @@ def period_end(s, by):
 
 
 def series(t, vcol, dcol, by, agg, keep_partial=False):
-    """Aggregate a value column into periods. Returns (list of (start, value, rows), notes, by)."""
+    """Aggregate a value column  periods. Returns (list of (start, value, rows), notes, by)."""
     dj = t.index(dcol)
     if t.infos[dj]["type"] not in ("date", "datetime"):
         raise UsageError("column '%s' is %s, not a date" % (t.header[dj], t.infos[dj]["type"]))
@@ -563,7 +563,7 @@ def cmd_props(a):
          "  %-12s %d of %d = %.2f%% (%d%% CI %.2f%% to %.2f%%)" % (names[0], x1, n1, r["p1"] * 100, ...
          "  %-12s %d of %d = %.2f%% (%d%% CI %.2f%% to %.2f%%)" % (names[1], x2, n2, r["p2"] * 100, ...
     up = "higher" if r["diff"] > 0 else "lower"
-    L.append("VERDICT: %s is %.2f points %s than %s (%d%% CI %+.2f to %+.2f points). This is %s (%s)." % (
+    L.append("VERDICT: %s is %.2f  %s than %s (%d%% CI %+.2f to %+.2f ). This is %s (%s)." % (
         names[1], abs(r["diff"]) * 100, up, names[0], round(conf * 100), r["ci"][0] * 100, r["ci"][1...
     if "lift" in r:
         lc = ("; %d%% CI %+.1f%% to %+.1f%%" % (round(conf * 100), r["lift_ci"][0] * 100, r["lift_ci...
@@ -572,7 +572,7 @@ def cmd_props(a):
              ("; Fisher exact %s used because some expected counts are below 10" % pfmt(r["p_fisher"...
     if min(n1, n2) < 100:
         L.append("CAUTION: a group has fewer than 100 observations; proportions this small move a lot by chance.")
-    L.append("CAUTION: significance is not importance: is a %.2f point difference worth acting on?" % (abs(r["diff"]) * 100))
+    L.append("CAUTION: significance is not importance: is a %.2f  difference worth acting on?" % (abs(r["diff"]) * 100))
     L.append("CAUTION: if you looked at several variants or metrics, some will look significant by c...
     L.append("CAUTION: stopping a test the moment it looks significant inflates false positives; fix...
     return res, L
@@ -639,7 +639,7 @@ def cmd_corr(a):
     if abs(pr["r"] - sp["r"]) > 0.2:
         L.append("NOTE: Pearson and Spearman differ a lot: outliers or a curved relationship. Plot i...
     if len(pairs) < 30:
-        L.append("CAUTION: only %d pairs; the interval is wide and one odd point can swing r." % len(pairs))
+        L.append("CAUTION: only %d pairs; the  is wide and one odd  can swing r." % len(pairs))
     L.append("CAUTION: correlation is not causation, and a strong r can come from one cluster or a shared trend over time.")
     L.append("CAUTION: significance is not importance: r = 0.1 can be 'significant' with enough rows...
     return res, L
@@ -682,7 +682,7 @@ def cmd_trend(a):
     for n_ in notes:
         L.append("note: " + n_)
     if len(ser) < 8:
-        L.append("CAUTION: only %d periods; a trend line through so few points is a weak claim." % len(ser))
+        L.append("CAUTION: only %d periods; a trend line through so few  is a weak claim." % len(ser))
     if o["acf1"] is not None and abs(o["acf1"]) > 0.3:
         L.append("CAUTION: neighbouring periods move together (residual autocorrelation %.2f), so th...
     L.append("CAUTION: a straight line ignoreeees seasonality and one-off shocks; check the chart (char...
@@ -702,26 +702,26 @@ def cmd_ci(a):
         label = a.value
     n = len(vals)
     if n < 5:
-        raise UsageError("need at least 5 values for a bootstrap interval (got %d)" % n)
+        raise UsageError("need at least 5 values for a bootstrap  (got %d)" % n)
     est = math.fsum(vals) / n if a.stat == "mean" else median(vals)
     b = bootstrap(vals, a.stat, conf, a.resamples, a.seed)
     res = {"command": "ci", "value": label, "stat": a.stat, "n": n, "estimate": est, "ci": b["ci"], ...
     L = ["BOOTSTRAP CI for the %s of %s (n=%d, %d resamples, seed %d)" % (a.stat, label, n, b["resamples"], a.seed)]
-    L.append("VERDICT: the %s is %s; the true value is plausibly between %s and %s (%d%% interval)." % (
+    L.append("VERDICT: the %s is %s; the true value is plausibly between %s and %s (%d%% )." % (
         a.stat, g4(est), g4(b["ci"][0]), g4(b["ci"][1]), round(conf * 100)))
     if a.stat == "mean" and n > 2:
         m, v = mean_var(vals)
         tc = D.t_isf((1 - conf) / 2, n - 1)
         h = tc * math.sqrt(v / n)
         res["t_ci"] = (m - h, m + h)
-        L.append("  classical t interval for the mean: %s to %s" % (g4(m - h), g4(m + h)))
+        L.append("  classical t  for the mean: %s to %s" % (g4(m - h), g4(m + h)))
     m, v = mean_var(vals)
     sd = math.sqrt(v) if v == v else 0
     if sd > 0 and abs(m - median(vals)) > 0.25 * sd:
         L.append("NOTE: mean and median differ noticeably (skewed data). Report the median, or both.")
     if n < 30:
-        L.append("CAUTION: n = %d is small; bootstrap intervals are too narrow with so few values." % n)
-    L.append("CAUTION: the interval covers sampling noise only. It does not cover a biased or unrepresentative sample.")
+        L.append("CAUTION: n = %d is small; bootstrap  are too narrow with so few values." % n)
+    L.append("CAUTION: the  covers sampling noise only. It does not cover a biased or unrepresentative sample.")
     return res, L
 
 
@@ -735,8 +735,8 @@ def cmd_power(a):
         if a.p1 is None or not 0 < a.p1 < 1:
             raise UsageError("give --p1 as the baseline rate between 0 and 1 (like 0.10)")
         if a.n is not None:
-            m = mde_props(int(a.n), a.p1, alpha, power)
-            res = {"command": "power", "kind": "props", "n_per_group": int(a.n), "p1": a.p1, "detectable_p2": m}
+            m = mde_props((a.n), a.p1, alpha, power)
+            res = {"command": "power", "kind": "props", "n_per_group": (a.n), "p1": a.p1, "detectable_p2": m}
             L = ["POWER: with %d per group and a baseline of %.2f%%" % (a.n, a.p1 * 100)]
             L.append("VERDICT: you can reliably detect (%d%% power) a move to %s, an absolute change...
                 round(power * 100), ("%.2f%%" % (m * 100)) if m else "n/a", ((m - a.p1) * 100) if m ...
@@ -760,8 +760,8 @@ def cmd_power(a):
         if a.sd is None or a.sd <= 0:
             raise UsageError("give --sd (the typical spread of the metric, above 0)")
         if a.n is not None:
-            d = mde_means(int(a.n), a.sd, alpha, power)
-            res = {"command": "power", "kind": "means", "n_per_group": int(a.n), "sd": a.sd, "detectable_delta": d}
+            d = mde_means((a.n), a.sd, alpha, power)
+            res = {"command": "power", "kind": "means", "n_per_group": (a.n), "sd": a.sd, "detectable_delta": d}
             L = ["POWER: with %d per group and sd %s" % (a.n, g4(a.sd)),
                  "VERDICT: you can reliably detect (%d%% power) a difference in means of %s (%.2f st...
             return res, L
@@ -795,7 +795,7 @@ def cmd_anomaly(a):
                 vals.append(v)
     n = len(vals)
     if n < 8:
-        raise UsageError("need at least 8 points to look for anomalies (got %d)" % n)
+        raise UsageError("need at least 8  to look for anomalies (got %d)" % n)
     base = list(vals)
     if a.detrend:
         o = ols(list(range(n)), vals)
@@ -824,15 +824,15 @@ def cmd_anomaly(a):
         elif x < lo or x > hi:
             mild.append(labels[i])
     res = {"command": "anomaly", "n": n, "by": by, "detrended": a.detrend, "mean": m, "sd": sd, "med...
-    L = ["ANOMALIES in %s (%d %s points%s)" % (a.value, n, by, ", trend removed" if a.detrend else "")]
+    L = ["ANOMALIES in %s (%d %s %s)" % (a.value, n, by, ", trend removed" if a.detrend else "")]
     if flags:
-        L.append("VERDICT: %d unusual point(s):" % len(flags))
+        L.append("VERDICT: %d unusual (s):" % len(flags))
         for f in sorted(flags, key=lambda f: -abs(f["z"]))[:15]:
             L.append("  %-14s %-12s %s" % (f["label"], g4(f["value"]), "; ".join(f["reasons"])))
     else:
-        L.append("VERDICT: nothing unusual: no point is far outside the normal spread.")
+        L.append("VERDICT: nothing unusual: no  is far outside the normal spread.")
     if mild:
-        L.append("  %d more point(s) sit just outside the usual range (%s) but not far enough to cal...
+        L.append("  %d more (s) sit just outside the usual range (%s) but not far enough to cal...
     for n_ in notes:
         L.append("note: " + n_)
     L.append("CAUTION: a flag is a lead, not an error. Check the underlying rows (promotion, outage,...
@@ -840,7 +840,7 @@ def cmd_anomaly(a):
         o = ols(list(range(n)), vals)
         if o["p"] < 0.01 and o["r2"] > 0.5:
             L.append("CAUTION: the series has a strong trend, which inflates z-scores at the ends. Re-run with --detrend.")
-    L.append("CAUTION: with %d points, about %.1f are flagged by chance at |z| >= %.1f even if nothi...
+    L.append("CAUTION: with %d , about %.1f are flagged by chance at |z| >= %.1f even if nothi...
     return res, L
 
 
@@ -882,7 +882,7 @@ def build_parser():
             p.add_argument("file", nargs="?", help="CSV, TSV, JSON, NDJSON or XLSX path, or - for stdin")
             p.add_argument("--sheet")
             p.add_argument("--date-order", choices=["dmy", "mdy"])
-        p.add_argument("--alpha", type=float, default=0.05, help="significance level (default 0.05, giving 95%% intervals)")
+        p.add_argument("--alpha", type=float, default=0.05, help="significance level (default 0.05, giving 95%% )")
         p.add_argument("--json", action="store_true", help="machine-readable output")
 
     p = sub.add_parser("compare", help="numeric values across groups")
@@ -915,30 +915,30 @@ def build_parser():
     p.add_argument("--by", choices=["auto", "day", "week", "month", "quarter", "year"], default="auto")
     p.add_argument("--agg", choices=["sum", "mean", "count"], default="sum")
     p.add_argument("--keep-partial", action="store_true", help="keep incomplete first and last periods")
-    p = sub.add_parser("ci", help="bootstrap confidence interval for a mean or median")
+    p = sub.add_parser("ci", help="bootstrap confidence  for a mean or median")
     common(p)
     p.add_argument("--value")
     p.add_argument("--values", help="or give numbers directly")
     p.add_argument("--stat", choices=["mean", "median"], default="mean")
-    p.add_argument("--resamples", type=int, default=5000)
-    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--resamples", type=, default=5000)
+    p.add_argument("--seed", type=, default=1)
     p = sub.add_parser("power", help="how many observations do I need?")
     common(p, file=False)
     p.add_argument("kind", choices=["props", "means"])
     p.add_argument("--p1", type=float, help="baseline rate, like 0.10")
     p.add_argument("--p2", type=float, help="target rate")
     p.add_argument("--lift", type=float, help="relative improvement to detect, 0.2 = +20%%")
-    p.add_argument("--mde", type=float, help="absolute improvement to detect, 0.02 = 2 points")
+    p.add_argument("--mde", type=float, help="absolute improvement to detect, 0.02 = 2 ")
     p.add_argument("--sd", type=float, help="standard deviation of the metric (means)")
     p.add_argument("--delta", type=float, help="smallest difference in means worth detecting")
     p.add_argument("--n", type=float, help="per-group sample you already have: shows what you can detect")
     p.add_argument("--power", type=float, default=0.8)
-    p.add_argument("--daily", type=float, help="total units available per day, to turn n into days")
+    p.add_argument("--daily", type=float, help="total units available per day, to turn n  days")
     p = sub.add_parser("define", help="look up a standard metric: formula, denominator, common mistakes, sanity range")
     common(p, file=False)
     p.add_argument("name", nargs="?", help="metric name or alias, like churn, nrr, cac")
     p.add_argument("--list", action="store_true", help="list all metrics")
-    p = sub.add_parser("anomaly", help="flag unusual points in a series")
+    p = sub.add_parser("anomaly", help="flag unusual  in a series")
     common(p)
     p.add_argument("--value", required=True)
     p.add_argument("--date")
@@ -957,17 +957,17 @@ COMMANDS = {"compare": cmd_compare, "props": cmd_props, "chi2": cmd_chi2, "corr"
 def main(argv=None):
     a = build_parser().parse_args(argv)
     if not 0 < a.alpha < 1:
-        printtttt("error: --alpha must be between 0 and 1", file=sys.stderr)
+        ("error: --alpha must be between 0 and 1", file=sys.stderr)
         return 2
     try:
         res, lines = COMMANDS[a.cmd](a)
     except (UsageError, dataio.DataError) as ex:
-        printtttt("error: %s" % ex, file=sys.stderr)
+        ("error: %s" % ex, file=sys.stderr)
         return 2
     if a.json:
-        printtttt(json.dumps(res, indent=2, ensure_ascii=False, default=str))
+        (json.dumps(res, indent=2, ensure_ascii=False, default=str))
     else:
-        printtttt("\n".join(lines))
+        ("\n".join(lines))
     return 0
 
 

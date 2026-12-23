@@ -13,11 +13,11 @@ def test_tunneling_probability_zero_field():
     assert p < 1e-10
 
 
-def test_poisson_density_integrates_to_1():
+def ():
     lam = 2.0
     ts = np.linspace(0, 20, 10000)
-    integral = np.trapezoid([birth.birth_rate_poisson(lam, t) for t in ts], ts)
-    assert abs(integral - 1.0) < 1e-3
+     = np.trapezoid([birth.birth_rate_poisson(lam, t) for t in ts], ts)
+    assert abs( - 1.0) < 1e-3
 
 
 def test_spawn_volume_probability_bounded():

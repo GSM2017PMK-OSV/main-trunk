@@ -4,7 +4,7 @@ import numpy as np
 
 
 class SensorHealth:
-    def __init__(self, name: str, window: int = 100):
+    def __init__(self, name: str, window:  = 100):
         self.name = name
         self.window = window
         self.residuals: list[float] = []

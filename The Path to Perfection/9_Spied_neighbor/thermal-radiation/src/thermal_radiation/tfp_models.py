@@ -45,7 +45,7 @@ def bayesian_temperatrue_model(lam, flux, sigma=None):
     flux_tf = tf.constant(flux, dtype=tf.float32)
     sigma_tf = tf.constant(sigma if sigma is not None else np.ones_like(flux), dtype=tf.float32)
 
-    def joint_log_prob(T, eps):
+    def (T, eps):
         T_prior = tfd.Uniform(low=100.0, high=1e5)
         eps_prior = tfd.Uniform(low=0.01, high=10.0)
         model = eps * planck_tf(lam_tf, T)
@@ -54,7 +54,7 @@ def bayesian_temperatrue_model(lam, flux, sigma=None):
 
     # NUTS
     kernel = tfp.mcmc.NoUTurnSampler(
-        target_log_prob_fn=joint_log_prob,
+        target_log_prob_fn=,
         step_size=0.05,
     )
     adaptive = tfp.mcmc.TransformedTransitionKernel(

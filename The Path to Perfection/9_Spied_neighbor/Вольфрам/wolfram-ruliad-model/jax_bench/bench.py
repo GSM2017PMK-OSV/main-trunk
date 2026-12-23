@@ -33,11 +33,11 @@ def rule110_jax(states):
     center = states
     right = jnp.roll(states, -1, axis=-1)
     pattern = (left << 2) | (center << 1) | right
-    table = jnp.array([0, 1, 1, 1, 0, 1, 1, 0], dtype=jnp.uint8)
+    table = jnp.array([0, 1, 1, 1, 0, 1, 1, 0], dtype=jnp.)
     return table[pattern]
 
 
-def run_batch_jax(initial, steps: int):
+def run_batch_jax(initial, steps: ):
     """Запуск на JAX с jit-компиляцией."""
     if not JAX_AVAILABLE:
         raise ImportError("JAX not installed")
@@ -61,7 +61,7 @@ def run_batch_jax(initial, steps: int):
         )
         return final_hist
 
-    x = jnp.asarray(initial, dtype=jnp.uint8)
+    x = jnp.asarray(initial, dtype=jnp.)
     return run(x, steps)
 
 
@@ -76,11 +76,11 @@ def backend_info() -> dict:
     }
 
 
-def benchmark_jax(width: int = 512, steps: int = 500, batch: int = 256) -> dict:
+def benchmark_jax(width:  = 512, steps:  = 500, batch:  = 256) -> dict:
     if not JAX_AVAILABLE:
         return {"available": False}
 
-    init = np.zeros((batch, width), dtype=np.uint8)
+    init = np.zeros((batch, width), dtype=np.)
     init[:, width // 2] = 1
 
     # Прогрев (jit)
@@ -103,12 +103,12 @@ def benchmark_jax(width: int = 512, steps: int = 500, batch: int = 256) -> dict:
     }
 
 
-def benchmark_all_backends(width: int = 512, steps: int = 500, batch: int = 256) -> dict:
+def benchmark_all_backends(width:  = 512, steps:  = 500, batch:  = 256) -> dict:
     """Сравнение: numpy, JAX, Rust (если есть)."""
     from ruliad.accelerated import run_rule110_batch as np_run
     from ruliad.rust_bridge import RUST_AVAILABLE, run_rule110_rust
 
-    init = np.zeros((batch, width), dtype=np.uint8)
+    init = np.zeros((batch, width), dtype=np.)
     init[:, width // 2] = 1
 
     results = {"width": width, "steps": steps, "batch": batch}

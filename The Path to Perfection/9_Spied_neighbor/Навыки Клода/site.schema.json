@@ -99,10 +99,10 @@
           "type": "string"
         },
         "width": {
-          "type": "integer"
+          "type": ""
         },
         "height": {
-          "type": "integer"
+          "type": ""
         }
       },
       "description": "Logo image used instead of the text name in the menu. alt should be the business name."
@@ -176,7 +176,7 @@
         },
         "legal": {
           "type": "string",
-          "description": "Small printtttt such as a company number."
+          "description": "Small  such as a company number."
         }
       },
       "required": [],
@@ -248,7 +248,7 @@
     },
     "public": {
       "type": "string",
-      "description": "Folder of images and files copied as-is into the site. Default: public/ next to site.json."
+      "description": "Folder of images and files copied as-is  the site. Default: public/ next to site.json."
     },
     "custom_css": {
       "type": "string",
@@ -515,7 +515,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "headline": {
           "type": "string",
@@ -582,10 +582,10 @@
               "type": "string"
             },
             "width": {
-              "type": "integer"
+              "type": ""
             },
             "height": {
-              "type": "integer"
+              "type": ""
             }
           },
           "description": "Turns on the split layout. Use only a real photo or illustration the owner supplied."
@@ -631,7 +631,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "label": {
           "type": "string",
@@ -661,10 +661,10 @@
                     "type": "string"
                   },
                   "width": {
-                    "type": "integer"
+                    "type": ""
                   },
                   "height": {
-                    "type": "integer"
+                    "type": ""
                   }
                 },
                 "description": "Optional logo file. Without it the name is set as a wordmark."
@@ -727,7 +727,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "title": {
           "type": "string"
@@ -735,7 +735,7 @@
         "eyebrow": {
           "type": "string"
         },
-        "intro": {
+        "": {
           "type": "string"
         },
         "variant": {
@@ -822,7 +822,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "title": {
           "type": "string"
@@ -844,7 +844,7 @@
         "eyebrow": {
           "type": "string"
         },
-        "points": {
+        "": {
           "type": "array",
           "items": {
             "type": "string"
@@ -883,10 +883,10 @@
               "type": "string"
             },
             "width": {
-              "type": "integer"
+              "type": ""
             },
             "height": {
-              "type": "integer"
+              "type": ""
             }
           },
           "description": "Photo or illustration the owner supplied."
@@ -942,7 +942,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "title": {
           "type": "string"
@@ -950,7 +950,7 @@
         "eyebrow": {
           "type": "string"
         },
-        "intro": {
+        "": {
           "type": "string"
         },
         "items": {
@@ -1021,7 +1021,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "title": {
           "type": "string"
@@ -1059,10 +1059,10 @@
                     "type": "string"
                   },
                   "width": {
-                    "type": "integer"
+                    "type": ""
                   },
                   "height": {
-                    "type": "integer"
+                    "type": ""
                   }
                 },
                 "description": "Optional portrait. Without it initials are shown."
@@ -1107,7 +1107,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "title": {
           "type": "string"
@@ -1115,7 +1115,7 @@
         "eyebrow": {
           "type": "string"
         },
-        "intro": {
+        "": {
           "type": "string"
         },
         "plans": {
@@ -1182,7 +1182,7 @@
         },
         "note": {
           "type": "string",
-          "description": "Small printtttt under the plans (taxes, terms)."
+          "description": "Small  under the plans (taxes, terms)."
         }
       },
       "required": [
@@ -1215,7 +1215,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "title": {
           "type": "string"
@@ -1223,7 +1223,7 @@
         "eyebrow": {
           "type": "string"
         },
-        "intro": {
+        "": {
           "type": "string"
         },
         "items": {
@@ -1291,7 +1291,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "title": {
           "type": "string"
@@ -1299,7 +1299,7 @@
         "eyebrow": {
           "type": "string"
         },
-        "intro": {
+        "": {
           "type": "string"
         },
         "items": {
@@ -1356,7 +1356,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "title": {
           "type": "string"
@@ -1434,7 +1434,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "title": {
           "type": "string"
@@ -1471,7 +1471,7 @@
         "form_action": {
           "type": "string",
           "pattern": "^https://",
-          "description": "https:// endpoint of a form service. Public, not a secret."
+          "description": "https://  of a form service. Public, not a secret."
         }
       },
       "required": [
@@ -1503,7 +1503,7 @@
             "surface",
             "accent"
           ],
-          "description": "Background band. auto alternates plain and tinted bands down the page."
+          "description": "Background band. auto alternates plain and  bands down the page."
         },
         "body": {
           "oneOf": [

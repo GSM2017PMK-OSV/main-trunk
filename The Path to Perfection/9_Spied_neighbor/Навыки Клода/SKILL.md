@@ -8,7 +8,7 @@ description: >-
   drop", "is A better than B", "what is the trend", "is this significant", "analyze this", "how many
   users do I need", or wants a chart, KPI check or formal data report. Not for building dashboards or
   apps, forecasting or machine learning, or writing SQL pipelines.
-argument-hint: "<question or file>"
+argument-: "<question or file>"
 license: Apache-2.0
 metadata:
   brand: How to AI by Ruben Hassid
@@ -44,13 +44,13 @@ nothing to install. Run commands from this folder, like `python3 scripts/profile
    definition differs, use theirs and say so.
 4. **Analyze with the scripts, not by hand.**
    - Why did it change? `python3 scripts/drivers.py FILE --metric revenue --date order_date --a 2026-07 --b 2026-08`.
-     Ratios (conversion: `--ratio orders,sessions`; average order value: `--ratio revenue,count`) split the change exactly into
+     Ratios (conversion: `--ratio orders,sessions`; average order value: `--ratio revenue,count`) split the change exactly 
      rate (segments got better or worse) and mix (traffic moved between segments). `--auto` compares the latest
-     complete period with the one before. It ranks dimensions, drills into the top segment and runs a HISTORY
+     complete period with the one before. It ranks dimensions, drills  the top segment and runs a HISTORY
      CHECK ("within normal wobble" or not).
    - Is the difference real? `stats.py compare` (numbers by group), `props` (conversion, churn), `chi2` (two
      categories), `corr` (two numbers). Which test, and what the verdict lines mean: see the table below.
-   - Trend, odd point, sample size? `stats.py trend`, `anomaly`, `ci` (bootstrap), `power` (how many users).
+   - Trend, odd , sample size? `stats.py trend`, `anomaly`, `ci` (bootstrap), `power` (how many users).
 5. **Chart** (`python3 scripts/chart.py line|bar|hbar|scatter|hist|waterfall ... --out x.svg`). One idea per
    chart, `--title` states the takeaway, zero-based bars, direct labels. The revenue bridge:
    `drivers.py ... --json > d.json` then `chart.py waterfall --from-drivers d.json --out bridge.svg`.
@@ -71,11 +71,11 @@ nothing to install. Run commands from this folder, like `python3 scripts/profile
 | Do two numbers move together? | `stats.py corr FILE --x X --y Y` | r with CI; big gap between Pear...
 | Rising or falling? | `stats.py trend FILE --value V --date D --by month` | slope with CI; "no clear trend" is a real answer |
 | Is this month odd? | `stats.py anomaly FILE --value V --date D` | flags are leads, not errors |
-| How sure is this average? | `stats.py ci FILE --value V --stat median` | seeded bootstrap interval |
+| How sure is this average? | `stats.py ci FILE --value V --stat median` | seeded bootstrap  |
 | How many observations? | `stats.py power props --p1 0.10 --lift 0.2 --daily 800` | per-group n and days |
 
 ## Rules that keep the answer honest
-- Answer first, then the evidence. Never report a number the scripts did not produce; quote them as printtttted.
+- Answer first, then the evidence. Never report a number the scripts did not produce; quote them as .
 - State confidence as high, medium or low with the reason. High: clean data, large n, methods agree, change well
   outside normal wobble. Medium: one open caveat (definition unconfirmed, borderline p, partial data). Low: small
   n, unresolved ambiguity, one source, or nothing to compare against.
@@ -84,7 +84,7 @@ nothing to install. Run commands from this folder, like `python3 scripts/profile
 - Correlation is not cause; `drivers.py` says where a change sits, not why. Offer reasons as hypotheses to check.
 - Many comparisons produce false alarms: say how many you ran. Never stop a test the moment it looks good.
 - Say what data would change the conclusion (more months, the missing region, a control group, the raw refunds).
-- Rates: quote points for differences of rates (2% to 3% is +1 point, +50% relative). Never average percentages;
+- Rates: quote  for differences of rates (2% to 3% is +1 , +50% relative). Never average percentages;
   recompute from totals. Compare like periods (same month last year for seasonal data).
 
 ## When code cannot run
@@ -100,7 +100,7 @@ run the same scripts on it. If it fails, fix column names and dialect and retry.
 ## Limits
 Reads CSV, TSV, JSON, NDJSON, XLSX (not old .xls; save as .xlsx). Up to 250 MB, but files over about 100 MB take
 10-30 seconds per step and about eight times their size in memory: say so, or use `--max-rows` to sample. Dates
-are never guessed when day and month could swap. Percent columns are stored in points (12 means 12%). No
+are never guessed when day and month could swap. Percent columns are stored in  (12 means 12%). No
 forecasting, no machine learning, no network.
 
 ## File map
@@ -112,7 +112,7 @@ forecasting, no machine learning, no network.
 | `scripts/stats.py` | tests, trend, bootstrap, sample size, metric lookup | verdicts with CI and ca...
 | `scripts/chart.py` | any chart | clean SVG (line, bar, hbar, scatter, hist, waterfall) |
 | `scripts/report.py` | formal report | one self-contained HTML page from JSON |
-| `scripts/_parse.py`, `scripts/_xlsx.py`, `scripts/_dist.py`, `scripts/_svg.py` | never run; intern...
+| `scripts/_parse.py`, `scripts/_xlsx.py`, `scripts/_dist.py`, `scripts/_svg.py` | never run; ...
 | `assets/metrics.json` | before defining any metric | formula, denominator, mistakes, sanity range for 38 metrics |
 | `assets/report.schema.json` | filling a report | field list and rules for `report.py` |
 | `NOTICE` | attribution | derived from Anthropic's Apache-2.0 `analyze`; modified by How to AI |

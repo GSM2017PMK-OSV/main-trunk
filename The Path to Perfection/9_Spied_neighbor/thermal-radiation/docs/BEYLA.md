@@ -6,7 +6,7 @@ Vendor-agnostic eBPF auto-instrumentation [citation:7].
 ## Требования
 - Linux kernel 5.8+ with BTF [citation:7]
 - eBPF enabled
-- Capabilities: BPF, NET_ADMIN, NET_RAW, PERFMON, SYS_PTRACE, CHECKPOINT_RESTORE [citation:13]
+- Capabilities: BPF, NET_ADMIN, NET_RAW, PERFMON, SYS_PTRACE,  [citation:13]
 
 ## Интеграция с Alloy
 ```hcl

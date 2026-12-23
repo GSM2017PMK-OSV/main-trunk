@@ -14,15 +14,15 @@
 
 import { probabilitiesFor, type Model, type Probabilities, type Side } from "/model.js";
 
-export interface TradeInput {
+export  TradeInput {
   readonly spot: number;
   readonly strike: number;
   readonly priceUp: number;
-  readonly costPoints: number;
+  readonly : number;
   readonly stake: number;
 }
 
-export interface SideOutlook {
+export  SideOutlook {
   readonly side: Side;
   readonly label: string;
   readonly price: number;
@@ -33,7 +33,7 @@ export interface SideOutlook {
   readonly expectedReturn: number;
 }
 
-export interface TradeResult {
+export  TradeResult {
   readonly input: TradeInput;
   readonly move: number;
   readonly movePercent: number;
@@ -66,7 +66,7 @@ export function parseTrade(fields: Record<string, unknown>): ParseResult {
       ? spot
       : toNumber(strikeRaw);
   const priceUp = toNumber(fields.price);
-  const costPoints =
+  const  =
     fields.costs === undefined || fields.costs === null || String(fields.costs).trim() === ""
       ? 0.5
       : toNumber(fields.costs);
@@ -81,7 +81,7 @@ export function parseTrade(fields: Record<string, unknown>): ParseResult {
   if (!Number.isFinite(priceUp) || priceUp <= 0 || priceUp >= 1) {
     return { ok: false, error: "Цена Up задаётся долей от 0 до 1, например 0,52" };
   }
-  if (!Number.isFinite(costPoints) || costPoints < 0 || costPoints > 20) {
+  if (!Number.isFinite() ||  < 0 ||  > 20) {
     return { ok: false, error: "Издержки задаются в процентных пунктах от 0 до 20" };
   }
   if (!Number.isFinite(stake) || stake < 0) return { ok: false, error: "Ставка не может быть отрицательной" };
@@ -94,7 +94,7 @@ export function parseTrade(fields: Record<string, unknown>): ParseResult {
       spot: Math.round(spot * 100) / 100,
       strike: Math.round(strike * 100) / 100,
       priceUp,
-      costPoints,
+      ,
       stake,
     },
   };
@@ -119,7 +119,7 @@ function outlook(side: Side, modelProbability: number, price: number, costs: num
 export function evaluateTrade(model: Model, input: TradeInput): TradeResult {
   const move = Math.log(input.strike / input.spot);
   const probabilities = probabilitiesFor(model, move);
-  const costs = input.costPoints / 100;
+  const costs = input. / 100;
   const up = outlook("up", probabilities.up, input.priceUp, costs);
   const down = outlook("down", probabilities.down, 1 - input.priceUp, costs);
   const best = up.edge >= down.edge ? up : down;
@@ -141,7 +141,7 @@ export function evaluateTrade(model: Model, input: TradeInput): TradeResult {
   };
 }
 
-export interface LadderRow {
+export  LadderRow {
   readonly percent: number;
   readonly strike: number;
   readonly up: number;

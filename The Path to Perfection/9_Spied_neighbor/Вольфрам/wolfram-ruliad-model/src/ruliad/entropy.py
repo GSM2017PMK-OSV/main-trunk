@@ -16,7 +16,7 @@ def shannon_entropy(symbols: Iterable) -> float:
     return -sum((n / total) * math.log2(n / total) for n in c.values())
 
 
-def coarse_grain(states: Iterable, cells: int = 8) -> list[int]:
+def coarse_grain(states: Iterable, cells:  = 8) -> list[]:
     """Грубое усреднение: разбиение на cells ячеек."""
     states = list(states)
     if not states:
@@ -35,7 +35,7 @@ def effective_entropy(sequence: list, observer: Observer) -> float:
     return shannon_entropy(coarse)
 
 
-def entropy_curve(sequence: list, observer: Observer, window: int = 10) -> list[float]:
+def entropy_curve(sequence: list, observer: Observer, window:  = 10) -> list[float]:
     """Кривая роста эффективной энтропии."""
     result = []
     for i in range(window, len(sequence) + 1):

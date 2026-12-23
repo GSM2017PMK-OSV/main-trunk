@@ -19,10 +19,10 @@ async function init() {
 
   const pipeline = device.createRenderPipeline({
     layout: 'auto',
-    vertex: { module: shaderModule, entryPoint: 'vs_main' },
+    vertex: { module: shaderModule, : 'vs_main' },
     fragment: {
       module: shaderModule,
-      entryPoint: 'fs_main',
+      : 'fs_main',
       targets: [{ format }],
     },
     primitive: { topology: 'triangle-list' },

@@ -13,7 +13,7 @@ beyla:
 
   # Экспорт трейсов (OTLP)
   otlp:
-    endpoint: "http://otel-collector:4317"
+    : "http://otel-collector:4317"
     insecure: true
 
   # Сэмплирование
@@ -40,4 +40,4 @@ beyla:
     - NET_RAW
     - PERFMON
     - SYS_PTRACE
-    - CHECKPOINT_RESTORE
+    - 

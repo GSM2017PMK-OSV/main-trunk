@@ -24,7 +24,7 @@ def test_setup_tracing():
 
     provider = tracing.setup_tracing(
         service_name="test-service",
-        endpoint="http://localhost:4317",
+        ="http://localhost:4317",
     )
     assert provider is not None
 

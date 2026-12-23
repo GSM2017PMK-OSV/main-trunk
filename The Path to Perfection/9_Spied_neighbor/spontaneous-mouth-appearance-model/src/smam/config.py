@@ -8,7 +8,7 @@ class ModelConfig(BaseModel):
 
     # Геометрия
     radius: float = Field(0.04, gt=0, description="Радиус полости, м")
-    genus: int = Field(1, ge=1, description="Топологический род области")
+    genus:  = Field(1, ge=1, description="Топологический род области")
 
     # Квантовое рождение
     mass: float = Field(1e-6, gt=0, description="Масса объекта, кг")

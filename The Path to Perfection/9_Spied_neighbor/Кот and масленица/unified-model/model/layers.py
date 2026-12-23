@@ -42,7 +42,7 @@ class Layer2:
 
 
 class Layer3:
-    """Kintsugi: термодинамика разрыва"""
+    """: термодинамика разрыва"""
 
     def __init__(self, w: float):
         self.w = w

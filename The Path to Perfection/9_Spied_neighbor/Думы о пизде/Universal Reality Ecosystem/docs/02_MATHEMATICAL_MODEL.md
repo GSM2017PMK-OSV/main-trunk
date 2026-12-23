@@ -38,7 +38,7 @@ J = \sum_{t=0}^{T}\gamma^t
 \alpha L_{\text{task}}+
 \beta L_{\text{resource}}+
 \chi L_{\text{risk}}+
-\delta L_{\text{uncertainty}}+
+\delta L_{\text{}}+
 \eta L_{\text{policy}}
 \right)
 \]

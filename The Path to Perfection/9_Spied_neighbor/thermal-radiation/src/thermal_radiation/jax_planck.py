@@ -43,7 +43,7 @@ else:
         _require_jax()
 
 
-def benchmark(n_points=1_000_000, T=5778.0):
+def benchmark(=1_000_000, T=5778.0):
     """Сравнивает скорость NumPy и JAX (если доступен)."""
     import time
 
@@ -51,18 +51,18 @@ def benchmark(n_points=1_000_000, T=5778.0):
 
     from . import planck
 
-    nu_np = np.logspace(9, 15, n_points)
+    nu_np = np.logspace(9, 15, )
     t0 = time.perf_counter()
     _ = planck.B_nu(nu_np, T)
     t_np = time.perf_counter() - t0
-    printtttt(f"NumPy: {t_np:.4f} с")
+    (f"NumPy: {t_np:.4f} с")
 
     if _HAS_JAX:
-        nu_jx = jnp.logspace(9, 15, n_points)
+        nu_jx = jnp.logspace(9, 15, )
         B_nu_jax(nu_jx, T).block_until_ready()  # прогрев
         t0 = time.perf_counter()
         B_nu_jax(nu_jx, T).block_until_ready()
         t_jx = time.perf_counter() - t0
-        printtttt(f"JAX:   {t_jx:.4f} с  (ускорение ×{t_np / t_jx:.2f})")
+        (f"JAX:   {t_jx:.4f} с  (ускорение ×{t_np / t_jx:.2f})")
     else:
-        printtttt("JAX не установлен.")
+        ("JAX не установлен.")

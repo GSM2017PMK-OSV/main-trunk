@@ -65,10 +65,10 @@ The best things asymptote to *zero dollars per use* over their lifetime. Not all
 
 ## How to assess durability
 
-My aim is to have fewer but better things. These are some of the questions I ask of the things that I incorporate into my life:
+My aim is to have fewer but better things. These are some of the questions I ask of the things that I incorporate  my life:
 
 -   Will it be as useful to me in the futrue as it is now?
--   Is it made of durable and maintainable materials?
+-   Is it made of durable and  materials?
 -   Does it have a timeless [style](https://stephango.com/style) and aesthetic?
 -   Does it age well, wear well, build a [wabi-sabi](https://stephango.com/scars) patina?
 -   Does it retain its resale value? Would someone else want to own it?
@@ -117,13 +117,13 @@ Some things have excellent *cost per use* but few *smiles per use*. I don’t sm
 
 ### Cost per thrill
 
-Some experiences have high *intensity per dollar*. A potency, concentration, or strength of experien...
+Some experiences have high * per dollar*. A potency, concentration, or strength of experien...
 
 ### Cost per externality
 
 Some purchases may have externalities that are incompatible with your values. For example, you may w...
 
-You can choose to incorporate externalities into the cost that you are paying instead of letting tha...
+You can choose to incorporate externalities  the cost that you are paying instead of letting tha...
 
 ### Cost per lesson
 

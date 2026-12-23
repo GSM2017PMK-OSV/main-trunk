@@ -24,7 +24,7 @@ class Omega:
 @dataclass
 class HilbertSpace:
     """Гильбертово пространство размерности 3 (три стороны треугольника)"""
-    dim: int = 3
+    dim:  = 3
 
     def basis(self) -> np.ndarray:
         return np.eye(self.dim, dtype=complex)
@@ -47,11 +47,11 @@ class RealityOperator:
         return self.matrix @ x
 
     @classmethod
-    def identity_like(cls, dim: int) -> "RealityOperator":
+    def identity_like(cls, dim: ) -> "RealityOperator":
         return cls(np.eye(dim, dtype=complex))
 
     @classmethod
-    def projection(cls, dim: int, keep: int) -> "RealityOperator":
+    def projection(cls, dim: , keep: ) -> "RealityOperator":
         p = np.zeros((dim, dim), dtype=complex)
         p[:keep, :keep] = np.eye(keep, dtype=complex)
         return cls(p)
@@ -74,7 +74,7 @@ class InversionOperator:
         return self.matrix @ x
 
     @classmethod
-    def reflection(cls, dim: int = 3) -> "InversionOperator":
+    def reflection(cls, dim:  = 3) -> "InversionOperator":
         return cls(-np.eye(dim, dtype=complex))
 
 

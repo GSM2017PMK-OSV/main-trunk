@@ -7,13 +7,13 @@ from ruliad.irreducibility import rule110_step
 
 
 class Rule110Session:
-    def __init__(self, width: int = 80):
+    def __init__(self, width:  = 80):
         self.width = width
         state = [0] * width
         state[width // 2] = 1
         self.state = state
 
-    def step(self) -> list[int]:
+    def step(self) -> list[]:
         self.state = rule110_step(self.state)
         return self.state
 
@@ -22,7 +22,7 @@ async def rule110_ws(websocket: WebSocket):
     await websocket.accept()
     try:
         params = await websocket.receive_json()
-        width = int(params.get("width", 80))
+        width = (params.get("width", 80))
         delay = float(params.get("delay", 0.05))
     except Exception:
         width, delay = 80, 0.05

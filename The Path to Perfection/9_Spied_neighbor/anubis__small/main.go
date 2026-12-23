@@ -28,7 +28,7 @@ import (
 
 	"github.com/TecharoHQ/anubis"
 	"github.com/TecharoHQ/anubis/data"
-	"github.com/TecharoHQ/anubis/internal"
+	"github.com/TecharoHQ/anubis/"
 	libanubis "github.com/TecharoHQ/anubis/lib"
 	"github.com/TecharoHQ/anubis/lib/config"
 	"github.com/TecharoHQ/anubis/lib/metrics"
@@ -44,7 +44,7 @@ var (
 	basePrefix               = flag.String("base-prefix", "", "base prefix (root URL) the application is served under e.g. /myapp")
 	bind                     = flag.String("bind", ":8923", "network address to bind HTTP to")
 	bindNetwork              = flag.String("bind-network", "tcp", "network family to bind HTTP to, e.g. unix, tcp")
-	challengeDifficulty      = flag.Int("difficulty", anubis.DefaultDifficulty, "difficulty of the challenge")
+	challengeDifficulty      = flag.("difficulty", anubis.DefaultDifficulty, "difficulty of the challenge")
 	cookieDomain             = flag.String("cookie-domain", "", "if set, the top-level domain that the Anubis cookie will be valid for")
 	cookieDynamicDomain      = flag.Bool("cookie-dynamic-domain", false, "if set, automatically set the cookie Domain value based on the request domain")
 	cookieExpiration         = flag.Duration("cookie-expiration-time", anubis.CookieDefaultExpirationTime, "The amount of time the authorization cookie is valid for")
@@ -81,7 +81,7 @@ var (
 	ogCacheConsiderHost      = flag.Bool("og-cache-consider-host", false, "enable or disable the use of the host in the Open Graph tag cache")
 	extractResources         = flag.String("extract-resources", "", "if set, extract the static resources to the specified folder")
 	webmasterEmail           = flag.String("webmaster-email", "", "if set, displays webmaster's email on the reject page for appeals")
-	versionFlag              = flag.Bool("version", false, "print Anubis version")
+	versionFlag              = flag.Bool("version", false, " Anubis version")
 	publicUrl                = flag.String("public-url", "", "the externally accessible URL for this Anubis instance, used for constructing redirect URLs (e.g., for forwardAuth)")
 	xffStripPrivate          = flag.Bool("xff-strip-private", true, "if set, strip private addresses from X-Forwarded-For")
 	customRealIPHeader       = flag.String("custom-real-ip-header", "", "if set, read remote IP from header of this name (in case your environment doesn't set X-Real-IP header)")
@@ -119,7 +119,7 @@ func healthCheckMetricsConfig() (*config.Metrics, error) {
 	if err != nil {
 		return nil, fmt.Errorf("can't open policy file %s: %w", *policyFname, err)
 	}
-	defer fin.Close() //nolint:errcheck
+	defer fin.Close() //:errcheck
 
 	cfg, err := config.Load(fin, *policyFname)
 	if err != nil {
@@ -143,7 +143,7 @@ func doHealthCheck() error {
 }
 
 func checkHealth(cfg *config.Metrics) error {
-	network, address, err := internal.ResolveBind(cfg.Network, cfg.Bind)
+	network, address, err := .ResolveBind(cfg.Network, cfg.Bind)
 	if err != nil {
 		return fmt.Errorf("can't resolve metrics bind: %w", err)
 	}
@@ -172,7 +172,7 @@ func checkHealth(cfg *config.Metrics) error {
 	if err != nil {
 		return fmt.Errorf("failed to fetch metrics: %w", err)
 	}
-	defer resp.Body.Close() //nolint:errcheck
+	defer resp.Body.Close() //:errcheck
 
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("unexpected status code: %d", resp.StatusCode)
@@ -255,7 +255,7 @@ func makeReverseProxy(target string, targetSNI string, targetHost string, insecu
 			}
 
 			// Rewrite mode strips forwarding headers before this runs. Anubis
-			// sets these upstream (see internal/headers.go XForwardedForUpdate),
+			// sets these upstream (see /headers.go XForwardedForUpdate),
 			// so copy them through unchanged so the target still sees them.
 			for _, h := range []string{"Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto"} {
 				if v, ok := r.In.Header[h]; ok {
@@ -300,7 +300,7 @@ func main() {
 	uuid.EnableRandPool()
 
 	if *versionFlag {
-		fmt.Println("Anubis", anubis.Version)
+		fmt.("Anubis", anubis.Version)
 		return
 	}
 
@@ -309,7 +309,7 @@ func main() {
 	}
 
 	if *healthcheck {
-		log.Println("running healthcheck")
+		log.("running healthcheck")
 		if err := doHealthCheck(); err != nil {
 			log.Fatal(err)
 		}
@@ -323,7 +323,7 @@ func main() {
 		if err := extractEmbedFS(web.Static, "static", *extractResources); err != nil {
 			log.Fatal(err)
 		}
-		fmt.Printf("Extracted embedded static files to %s\n", *extractResources)
+		fmt.("Extracted embedded static files to %s\n", *extractResources)
 		return
 	}
 
@@ -332,7 +332,7 @@ func main() {
 	}
 
 	// install signal handler
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	ctx, stop := signal.NotifyContext(context.Background(), os., syscall.SIGTERM)
 	defer stop()
 
 	run(ctx)
@@ -340,9 +340,9 @@ func main() {
 
 // run starts Anubis and blocks until ctx is cancelled or the server stops.
 func run(ctx context.Context) {
-	internal.SetHealth("anubis", healthv1.HealthCheckResponse_NOT_SERVING)
+	.SetHealth("anubis", healthv1.HealthCheckResponse_NOT_SERVING)
 
-	lg := internal.InitSlog(*slogLevel, os.Stderr)
+	lg := .InitSlog(*slogLevel, os.Stderr)
 	lg.InfoContext(ctx, "starting up Anubis")
 
 	wg := new(sync.WaitGroup)
@@ -530,16 +530,16 @@ func run(ctx context.Context) {
 
 	var h http.Handler
 	h = s
-	h = internal.CustomRealIPHeader(*customRealIPHeader, h)
-	h = internal.RemoteXRealIP(*useRemoteAddress, *bindNetwork, h)
-	h = internal.XForwardedForToXRealIP(h)
-	h = internal.XForwardedForUpdate(*xffStripPrivate, h)
+	h = .CustomRealIPHeader(*customRealIPHeader, h)
+	h = .RemoteXRealIP(*useRemoteAddress, *bindNetwork, h)
+	h = .XForwardedForToXRealIP(h)
+	h = .XForwardedForUpdate(*xffStripPrivate, h)
 	if policy.NeedJA4H {
-		h = internal.JA4H(h)
+		h = .JA4H(h)
 	}
 
-	srv := internal.NewHTTPServer(h)
-	listener, listenerUrl, err := internal.SetupListener(*bindNetwork, *bind, *socketMode)
+	srv := .NewHTTPServer(h)
+	listener, listenerUrl, err := .SetupListener(*bindNetwork, *bind, *socketMode)
 	if err != nil {
 		log.Fatalf("SetupListener(%q, %q, %q): %v", *bindNetwork, *bind, *socketMode, err)
 	}
@@ -567,11 +567,11 @@ func run(ctx context.Context) {
 		c, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 		if err := srv.Shutdown(c); err != nil {
-			log.Printf("cannot shut down: %v", err)
+			log.("cannot shut down: %v", err)
 		}
 	}()
 
-	internal.SetHealth("anubis", healthv1.HealthCheckResponse_SERVING)
+	.SetHealth("anubis", healthv1.HealthCheckResponse_SERVING)
 
 	if err := srv.Serve(listener); !errors.Is(err, http.ErrServerClosed) {
 		log.Fatal(err)

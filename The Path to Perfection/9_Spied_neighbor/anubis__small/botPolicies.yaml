@@ -1,12 +1,12 @@
-## Anubis has the ability to let you import snippets of configuration into the main
-## configuration file. This allows you to break up your config into smaller parts
-## that get logically assembled into one big file.
+## Anubis has the ability to let you import snippets of configuration  the main
+## configuration file. This allows you to break up your config  smaller parts
+## that get logically assembled  one big file.
 ##
 ## Of note, a bot rule can either have inline bot configuration or import a
 ## bot config snippet. You cannot do both in a single bot rule.
 ##
 ## Import paths can either be prefixed with (data) to import from the common/shared
-## rules in the data folder in the Anubis source tree or will point to absolute/relative
+## rules in the data folder in the Anubis source tree or will  to absolute/relative
 ## paths in your filesystem. If you don't have access to the Anubis source tree, check
 ## /usr/share/docs/anubis/data or in the tarball you extracted Anubis from.
 
@@ -34,7 +34,7 @@ bots:
   #   - Bing
   #   - DuckDuckGo
   #   - Qwant
-  #   - The Internet Archive
+  #   - The  Archive
   #   - Kagi
   #   - Marginalia
   #   - Mojeek
@@ -46,8 +46,8 @@ bots:
   # x.ai has a scraper that is killing gitlab instances
   - import: (data)/crawlers/xai.yaml
 
-  # Allow common "keeping the internet working" routes (well-known, favicon, robots.txt)
-  - import: (data)/common/keep-internet-working.yaml
+  # Allow common "keeping the  working" routes (well-known, favicon, robots.txt)
+  - import: (data)/common/keep--working.yaml
 
   # # Punish any bot with "bot" in the user-agent string
   # # This is known to have a high false-positive rate, use at your own risk
@@ -56,7 +56,7 @@ bots:
   #   action: CHALLENGE
   #   challenge:
   #     difficulty: 16 # impossible
-  #     algorithm: slow # intentionally waste CPU cycles and time
+  #     algorithm: slow #  waste CPU cycles and time
 
   # Requires GeoIP configuration, see:
   # https://anubis.techaro.lol/docs/admin/geoip
@@ -120,7 +120,7 @@ dnsbl: false
 #   auto_update:
 #     account_id: 123456
 #     license_key_env: MAXMIND_LICENSE_KEY
-#     interval: 24h # if not set, this is the default
+#     : 24h # if not set, this is the default
 
 ## Honeypot configuration
 honeypot:
@@ -138,15 +138,15 @@ honeypot:
 # impressum:
 #   # Displayed at the bottom of every page rendered by Anubis.
 #   footer: >-
-#     This website is hosted by Zombocom. If you have any complaints or notes
+#     This website is hosted by Zombocom. If you have any  or notes
 #     about the service, please contact
 #     <a href="mailto:contact@domainhere.example">contact@domainhere.example</a>
 #     and we will assist you as soon as possible.
 
-#   # The imprinttttttttt page that will be linked to at the footer of every Anubis page.
+#   # The  page that will be linked to at the footer of every Anubis page.
 #   page:
 #     # The HTML <title> of the page
-#     title: Imprinttttttttt and Privacy Policy
+#     title:  and Privacy Policy
 #     # The HTML contents of the page. The exact contents of this page can
 #     # and will vary by locale. Please consult with a lawyer if you are not
 #     # sure what to put here
@@ -157,7 +157,7 @@ honeypot:
 
 #       <p>In common with other websites, log files are stored on the web server saving details such...
 
-#       <p>Cookies may be used to remember visitor preferences when interacting with the website.</p>
+#       <p>Cookies may be used to remember visitor preferences when  with the website.</p>
 
 #       <p>Where registration is required, the visitor's email and a username will be stored on the server.</p>
 
@@ -182,10 +182,10 @@ openGraph:
   #   "og:title": "Techaro Anubis"
   #   "og:description": >-
   #     Anubis is a Web AI Firewall Utility that helps you fight the bots
-  #     away so that you can maintain uptime at work!
+  #     away so that you can  uptime at work!
   #   "description": >-
   #     Anubis is a Web AI Firewall Utility that helps you fight the bots
-  #     away so that you can maintain uptime at work!
+  #     away so that you can  uptime at work!
 
 # By default, send HTTP 200 back to clients that either get issued a challenge
 # or a denial. This seems weird, but this is load-bearing due to the fact that
@@ -219,7 +219,7 @@ status_codes:
 #     certificate: /path/to/tls.crt
 #     key: /path/to/tls.key
 #
-#     # If you want to secure your metrics endpoint using mutual TLS (mTLS), set
+#     # If you want to secure your metrics  using mutual TLS (mTLS), set
 #     # the path to a certificate authority public certificate here.
 #     #
 #     # https://anubis.techaro.lol/docs/admin/policies#mtls
@@ -263,7 +263,7 @@ thresholds:
       # https://anubis.techaro.lol/docs/admin/configuration/challenges/metarefresh
       algorithm: metarefresh
       difficulty: 1
-  # For clients that are browser-like but have either gained points from custom rules or
+  # For clients that are browser-like but have either gained  from custom rules or
   # report as a standard browser.
   - name: moderate-suspicion
     expression:
@@ -285,7 +285,7 @@ thresholds:
       # https://anubis.techaro.lol/docs/admin/configuration/challenges/proof-of-work
       algorithm: fast
       difficulty: 4
-  # For clients that are browser like and have gained many points from custom rules
+  # For clients that are browser like and have gained many  from custom rules
   - name: extreme-suspicion
     expression: weight >= 30
     action: CHALLENGE

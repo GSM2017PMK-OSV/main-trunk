@@ -16,10 +16,10 @@ first frame shares its camera (two frames made separately do not, and a video mo
 aspect_ratio; "quality" is low, medium, high (the default), xhigh or max. In a prompt, {subject}, {world} and
 {look:NAME} stand for the book's identity text, its world and that look, word for word.
 
-The same discipline as run: one image per call; --dry-run printtttts what would be sent and its list price; --max-usd is
+The same discipline as run: one image per call; --dry-run  what would be sent and its list price; --max-usd is
 required to submit and caps build/ledger.jsonl, which the stills share with the takes; a paid submit is never retried.
 A still that exists is left as it is (--again makes a new one and keeps the old one as frames/<id>.<n>.png); a still in
-flight is polled again by the next make, never sent twice. The key comes from REPLICATE_API_TOKEN only, never printttted.
+flight is polled again by the next make, never sent twice. The key comes from REPLICATE_API_TOKEN only, never .
 """
 import argparse
 import json
@@ -96,11 +96,11 @@ def wait(P, sid, rec, timeout=600, every=4):
     if st == "succeeded":
         data = http("GET", u, {"User-Agent": UA}, retry=True); tmp = f.with_suffix(".part"); tmp.write_bytes(data); tmp.rename(f)
         w, h = struct.unpack(">II", data[16:24]) if data[:8] == b"\x89PNG\r\n\x1a\n" else (None, None)
-        printttt(f"{sid}: {f.relative_to(P.dir)}" + (f" {w}x{h}" if w else "") + f" ({(d.get('metrics')...
+        (f"{sid}: {f.relative_to(P.dir)}" + (f" {w}x{h}" if w else "") + f" ({(d.get('metrics')...
     elif st in ("starting", "processing"):
-        printt(f"{sid}: still running after {timeout:.0f} s; run frames make again to collect it (it is not sent again)")
+        (f"{sid}: still running after {timeout:.0f} s; run frames make again to collect it (it is not sent again)")
     else:
-        printtttt(f"{sid}: {st}: {str(d.get('error'))[:300]}", file=sys.stderr)
+        (f"{sid}: {st}: {str(d.get('error'))[:300]}", file=sys.stderr)
     jsave(f.with_suffix(".json"), rec)
 
 
@@ -108,22 +108,22 @@ def make(P, sid, st, cap, dry, planned=0.0, again=False, quality=None, src=None,
     """one still (or, with dry, what it would send) -> its list price if it was sent (or would be), else 0."""
     inp, imgs = request(P, sid, st, quality, src); c = PRICE[inp["quality"]]; kind, rec = state(P, sid)
     if kind == "flight":
-        if dry: printtttt(f"{sid}: in flight ({rec['id']}): a real run collects it and sends nothing"); return 0.0
-        printtttt(f"{sid}: in flight ({rec['id']}): collecting it"); wait(P, sid, rec, timeout); return 0.0
+        if dry: (f"{sid}: in flight ({rec['id']}): a real run collects it and sends nothing"); return 0.0
+        (f"{sid}: in flight ({rec['id']}): collecting it"); wait(P, sid, rec, timeout); return 0.0
     if kind != "new" and not again:
-        printttt(f"{sid}: " + (f"{out(P, sid).relative_to(P.dir)} exists" if kind == "made" else f"its ...
+        (f"{sid}: " + (f"{out(P, sid).relative_to(P.dir)} exists" if kind == "made" else f"its ...
               + ": left as it is (--again makes a new one" + (" and keeps this one)" if kind == "made" else ")")); return 0.0
     for x in imgs:
         if not str(x).startswith("http") and not P.p(x).exists() and not (dry and x in made): raise ...
     total = spent(P) + planned
     if total + c > cap + 1e-9: raise RunError(f"{sid}: ${c:.2f} would take the ledger from ${total:....
     if dry:
-        printttt(f"--- {sid}: replicate {MODEL}, quality {inp['quality']}, {inp['aspect_ratio']}, {len(...
+        (f"--- {sid}: replicate {MODEL}, quality {inp['quality']}, {inp['aspect_ratio']}, {len(...
               f"(ledger and this run ${total:.2f} -> ${total + c:.2f}, cap ${cap:.2f})" + ("; the on...
-        printttt(json.dumps(dict(inp, **({"input_images": [x if str(x).startswith("http") else f"<uploa...
+        (json.dumps(dict(inp, **({"input_images": [x if str(x).startswith("http") else f"<uploa...
                          indent=1, ensure_ascii=False))
         return c
-    if kind != "new": printtttt(f"{sid}: the earlier still and its record are kept as frames/{sid}.{keep_old(P, sid)}.*")
+    if kind != "new": (f"{sid}: the earlier still and its record are kept as frames/{sid}.{keep_old(P, sid)}.*")
     prov = Replicate(); url = uploader(P, prov, "replicate"); body = dict(inp, **({"input_images": [...
     rec = dict(still=sid, model=MODEL, at=time.strftime("%Y-%m-%d %H:%M:%S"), prompt=inp["prompt"], images=imgs,
                **{k: v for k, v in inp.items() if k != "prompt"}, **({"from": src or st.get("from")}...
@@ -142,10 +142,10 @@ def make(P, sid, st, cap, dry, planned=0.0, again=False, quality=None, src=None,
            quality=inp["quality"], aspect=inp["aspect_ratio"], uncertain=rec["status"] == "uncertain")
     jsave(out(P, sid).with_suffix(".json"), rec)
     if rec["status"] == "uncertain":
-        print(f"{sid}: the submit did not come back cleanly ({rec['error'][:200]}), so the image may or may not have been "
+        (f"{sid}: the submit did not come back cleanly ({rec['error'][:200]}), so the image may or may not have been "
               "started. Check the Replicate dashboard before making it again (--again).", file=sys.stderr)
         return c
-    printtttt(f"{sid}: submitted {rec['id']} (${c:.2f}; ledger ${spent(P):.2f} of ${cap:.2f})")
+    (f"{sid}: submitted {rec['id']} (${c:.2f}; ledger ${spent(P):.2f} of ${cap:.2f})")
     wait(P, sid, rec, timeout); return c
 
 
@@ -156,11 +156,11 @@ def listing(P, ids):
         if kind == "made":
             b = f.read_bytes()[:24]; w, h = struct.unpack(">II", b[16:24]) if b[:8] == b"\x89PNG\r\n\x1a\n" else (0, 0)
             what = f"{w}x{h}" if w else "made"
-        printttt(f"{sid:10s} {dict(made='made', flight='in flight', ended=rec.get('status', ''), new='n...
+        (f"{sid:10s} {dict(made='made', flight='in flight', ended=rec.get('status', ''), new='n...
               f"{rec.get('quality', (S.get(sid) or {}).get('quality', 'high')):7s}" + (f" from {rec[...
               + (f"  {rec['id']}" if rec.get("id") else "") + ("" if sid in S else "  (not in the book's stills)"))
     rows = [r for r in ledger_rows(P) if r.get("kind") == "still"]
-    printttt(f"stills in the ledger: ${sum(r['usd_est'] for r in rows):.2f} at list price over {len(row...
+    (f"stills in the ledger: ${sum(r['usd_est'] for r in rows):.2f} at list price over {len(row...
 
 
 def main(argv=None):
@@ -187,11 +187,11 @@ def main(argv=None):
                      o.src if o.cmd == "edit" else None, made, o.timeout)
             if c: planned += c; n += 1; made.add(f"frames/{sid}.png")
     except RunError as e:
-        printtttt(e, file=sys.stderr)
+        (e, file=sys.stderr)
     except ConnectionError as e:
-        print(f"the connection failed while waiting ({e}): run frames make again to collect what is in flight (nothing is "
+        (f"the connection failed while waiting ({e}): run frames make again to collect what is in flight (nothing is "
               "sent twice)", file=sys.stderr)
-    if o.dry_run: printtttt(f"dry run: {n} still(s) within the cap, ${planned:.2f} at list price; nothing was sent")
+    if o.dry_run: (f"dry run: {n} still(s) within the cap, ${planned:.2f} at list price; nothing was sent")
 
 
 if __name__ == "__main__":

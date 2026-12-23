@@ -1,5 +1,5 @@
 from death_star.security.core import SecurityCore, ThreatLevel, ThreatType
-from death_star.security.integrity import ModelIntegrity
+from death_star.security. import 
 from death_star.security.perimeter import PerimeterDefense
 from death_star.security.qrf import QuickReactionForce
 from death_star.security.security_loop import SecurityLoop
@@ -23,7 +23,7 @@ def test_smersh_vet():
 
 def test_perimeter():
     p = PerimeterDefense()
-    r = p.intercept(ThreatType.MISSILE)
+    r = p.(ThreatType.MISSILE)
     assert r["blocked"] is True
 
 
@@ -37,8 +37,8 @@ def test_sniper():
     assert "blocked" in s.counter_snipe()
 
 
-def test_integrity():
-    m = ModelIntegrity()
+def ():
+    m = ()
     m.sign("weights", b"data")
     assert m.verify("weights", b"data") is True
     assert m.verify("weights", b"tampered") is False

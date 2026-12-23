@@ -10,15 +10,15 @@ import numpy as np
 class SwarmConfig:
     """Configuration of the swarm organism."""
 
-    n_nodes: int = 1000
-    cluster_size: int = 16
+    n_nodes:  = 1000
+    cluster_size:  = 16
     long_link_prob: float = 0.01
     # Node physics
     tokens_per_sec_max: float = 166.0
     gpu_power_w: float = 350.0
     mem_bandwidth_gbps: float = 936.0
     active_params: float = 3.0e9
-    bytes_per_param: int = 2
+    bytes_per_param:  = 2
     # Safety / BFT
     byzantine_fraction: float = 1.0 / 3.0
     # Fitness weights
@@ -28,7 +28,7 @@ class SwarmConfig:
     delta: float = 0.5
     # Predation
     evict_threshold: float = 0.1
-    evict_window: int = 10
+    evict_window:  = 10
     # Thermodynamics
     temp_crit_c: float = 85.0
 
@@ -37,10 +37,10 @@ class SwarmConfig:
 class Node:
     """A single bare-metal node."""
 
-    id: int
+    id: 
     tokens_per_sec: float = 0.0
     temp_c: float = 40.0
-    errors: int = 0
+    errors:  = 0
     reputation: float = 1.0
     alive: bool = True
     bank: str = "A"  # active code bank: "A" or "B"
@@ -57,8 +57,8 @@ class Swarm:
 
     cfg: SwarmConfig
     nodes: list[Node] = field(default_factory=list)
-    generation: int = 0
-    genome_version: int = 0
+    generation:  = 0
+    genome_version:  = 0
 
     @classmethod
     def create(cls, cfg: SwarmConfig) -> "Swarm":

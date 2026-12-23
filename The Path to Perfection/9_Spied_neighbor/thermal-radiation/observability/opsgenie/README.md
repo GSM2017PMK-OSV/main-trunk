@@ -25,7 +25,7 @@ Email, SMS, Slack, iOS, Android.
 
 ## Бесплатный тариф
 - 5 пользователей.
-- 1 integration.
+- 1 .
 - 1 schedule.
 
 ## Ограничения

@@ -504,7 +504,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/HaskoinTransactionRequest"
+                "$ref": "#/components/schemas/"
               },
               "example": {
                 "txId": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
@@ -518,7 +518,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HaskoinTransactionResponse"
+                  "$ref": "#/components/schemas/"
                 }
               }
             }
@@ -541,7 +541,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/HaskoinTransactionsRequest"
+                "$ref": "#/components/schemas/"
               },
               "example": {
                 "txIds": [
@@ -557,7 +557,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HaskoinTransactionsResponse"
+                  "$ref": "#/components/schemas/"
                 }
               }
             }
@@ -659,7 +659,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/HaskoinTransactionRequest"
+                "$ref": "#/components/schemas/"
               },
               "example": {
                 "txId": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
@@ -673,7 +673,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HaskoinTransactionResponse"
+                  "$ref": "#/components/schemas/"
                 }
               }
             }
@@ -696,7 +696,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/HaskoinTransactionsRequest"
+                "$ref": "#/components/schemas/"
               },
               "example": {
                 "txIds": [
@@ -712,7 +712,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HaskoinTransactionsResponse"
+                  "$ref": "#/components/schemas/"
                 }
               }
             }
@@ -1226,10 +1226,10 @@
         }
       }
     },
-    "/eth/address/internal-transactions": {
+    "/eth/address/-transactions": {
       "post": {
-        "summary": "Internal transactions",
-        "operationId": "getEthAddressInternalTransactions",
+        "summary": " transactions",
+        "operationId": "",
         "tags": [
           "Ethereum"
         ],
@@ -1238,7 +1238,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/GetEthAddressInternalTxsRequest"
+                "$ref": "#/components/schemas/"
               },
               "example": {
                 "network": "ETH",
@@ -1251,11 +1251,11 @@
         },
         "responses": {
           "200": {
-            "description": "Internal transactions",
+            "description": " transactions",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetEthAddressInternalTxsResponse"
+                  "$ref": "#/components/schemas/"
                 }
               }
             }
@@ -2761,7 +2761,7 @@
             "example": "SOL"
           },
           "limit": {
-            "type": "integer",
+            "type": "",
             "default": 10,
             "minimum": 1,
             "maximum": 20
@@ -2776,8 +2776,8 @@
         ],
         "properties": {
           "currentBlockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "blocks": {
             "type": "array",
@@ -2798,32 +2798,32 @@
         ],
         "properties": {
           "blockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "hash": {
             "type": "string"
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "height": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "transactionCount": {
-            "type": "integer"
+            "type": ""
           },
           "parentBlockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "totalRewards": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Sum of all reward lamports distributed in this block"
           }
         }
@@ -2840,8 +2840,8 @@
             "example": "SOL"
           },
           "blockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "includeTransactions": {
             "type": "boolean",
@@ -2862,21 +2862,21 @@
             "example": "SOL"
           },
           "blockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "limit": {
-            "type": "integer",
+            "type": "",
             "default": 15,
             "minimum": 1,
             "maximum": 50,
             "description": "Page size (capped at 50)"
           },
           "offset": {
-            "type": "integer",
+            "type": "",
             "default": 0,
             "minimum": 0,
-            "description": "Offset into the sorted transaction list. An offset beyond `total` return...
+            "description": "Offset  the sorted transaction list. An offset beyond `total` return...
           },
           "sort": {
             "type": "string",
@@ -2905,7 +2905,7 @@
         ],
         "properties": {
           "total": {
-            "type": "integer",
+            "type": "",
             "description": "Total transactions in the block — drives pagination. Matches `transactionCount` on `/sol/block`"
           },
           "transactions": {
@@ -2926,28 +2926,28 @@
         ],
         "properties": {
           "totalFees": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Sum of `fee` over every transaction in the block, in lamports"
           },
           "burntFees": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "The part of `totalFees` that was burned, in lamports: `totalFees` minus ...
           },
           "medianFee": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Median of `fee`, in lamports. The mean of the two middle values (rounded...
           },
           "minFee": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "maxFee": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           }
         }
       },
@@ -2973,8 +2973,8 @@
         ],
         "properties": {
           "blockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "hash": {
             "type": "string"
@@ -2983,28 +2983,28 @@
             "type": "string"
           },
           "parentBlockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "height": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "transactionCount": {
-            "type": "integer"
+            "type": ""
           },
           "successfulTransactionCount": {
-            "type": "integer"
+            "type": ""
           },
           "totalAmountSent": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Sum of all outgoing lamports in successful transactions"
           },
           "transactions": {
@@ -3021,8 +3021,8 @@
             }
           },
           "totalComputeUnitsConsumed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Sum of compute units consumed by all transactions in the block"
           },
           "transactionCostUtilization": {
@@ -3032,8 +3032,8 @@
             "example": 46.1
           },
           "reservedComputeUnits": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Sum of compute unit limits requested by all transactions - from transact...
           },
           "reservedComputeUnitsUtilization": {
@@ -3043,8 +3043,8 @@
             "example": 52.3
           },
           "epoch": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Solana epoch this block belongs to (slot / 432,000)"
           },
           "feeAggregates": {
@@ -3056,11 +3056,11 @@
             "description": "Fee figures over every transaction in the block (votes included), return...
           },
           "voteTransactionCount": {
-            "type": "integer",
+            "type": "",
             "description": "Transactions that are validator votes. Included in `transactionCount`"
           },
           "nonVoteTransactionCount": {
-            "type": "integer",
+            "type": "",
             "description": "`transactionCount` minus `voteTransactionCount`"
           }
         }
@@ -3096,18 +3096,18 @@
             "type": "string"
           },
           "blockId": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "fee": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "status": {
@@ -3128,13 +3128,13 @@
             }
           },
           "computeUnitsConsumed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Actual compute units consumed by this transaction"
           },
           "reservedComputeUnits": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Requested compute unit limit - from transactionConfig.computeUnitLimit o...
           },
           "computeUnitsUtilization": {
@@ -3219,8 +3219,8 @@
             "type": "string"
           },
           "amount": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Amount in lamports"
           },
           "rewardType": {
@@ -3242,7 +3242,7 @@
         "properties": {
           "identifier": {
             "type": "string",
-            "description": "\"native\" for SOL, mint address for SPL tokens",
+            "description": "\"native\" for SOL,  address for SPL tokens",
             "example": "native"
           },
           "symbol": {
@@ -3266,7 +3266,7 @@
             ]
           },
           "decimals": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "Decimals of the token. 9 for native SOL, null when unknown"
           }
@@ -3287,7 +3287,7 @@
                 "type": "string"
               },
               {
-                "type": "integer"
+                "type": ""
               }
             ],
             "example": 0
@@ -3318,17 +3318,17 @@
                         "accounts": {
                           "type": "array",
                           "items": {
-                            "type": "integer"
+                            "type": ""
                           }
                         },
                         "data": {
                           "type": "string"
                         },
                         "programIdIndex": {
-                          "type": "integer"
+                          "type": ""
                         },
                         "stackHeight": {
-                          "type": "integer",
+                          "type": "",
                           "nullable": true
                         }
                       }
@@ -3340,23 +3340,23 @@
                     "description": "Present only on Solana v1 transactions (SIMD-0296/SIMD-0385, mai...
                     "properties": {
                       "computeUnitLimit": {
-                        "type": "integer",
-                        "format": "int64",
+                        "type": "",
+                        "format": "",
                         "nullable": true
                       },
                       "heapSize": {
-                        "type": "integer",
-                        "format": "int64",
+                        "type": "",
+                        "format": "",
                         "nullable": true
                       },
                       "loadedAccountsDataSizeLimit": {
-                        "type": "integer",
-                        "format": "int64",
+                        "type": "",
+                        "format": "",
                         "nullable": true
                       },
                       "priorityFee": {
-                        "type": "integer",
-                        "format": "int64",
+                        "type": "",
+                        "format": "",
                         "nullable": true,
                         "description": "Absolute lamports (not micro-lamports per compute unit, unlike v0's SetComputeUnitPrice)"
                       }
@@ -3370,21 +3370,21 @@
             "type": "object",
             "properties": {
               "fee": {
-                "type": "integer",
-                "format": "int64"
+                "type": "",
+                "format": ""
               },
               "preBalances": {
                 "type": "array",
                 "items": {
-                  "type": "integer",
-                  "format": "int64"
+                  "type": "",
+                  "format": ""
                 }
               },
               "postBalances": {
                 "type": "array",
                 "items": {
-                  "type": "integer",
-                  "format": "int64"
+                  "type": "",
+                  "format": ""
                 }
               },
               "preTokenBalances": {
@@ -3425,13 +3425,13 @@
             }
           },
           "blockTime": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "slot": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           }
         }
@@ -3440,14 +3440,14 @@
         "type": "object",
         "required": [
           "accountIndex",
-          "mint",
+          "",
           "uiTokenAmount"
         ],
         "properties": {
           "accountIndex": {
-            "type": "integer"
+            "type": ""
           },
-          "mint": {
+          "": {
             "type": "string"
           },
           "owner": {
@@ -3465,7 +3465,7 @@
                 "type": "string"
               },
               "decimals": {
-                "type": "integer"
+                "type": ""
               },
               "uiAmountString": {
                 "type": "string"
@@ -3489,7 +3489,7 @@
             "type": "string"
           },
           "limit": {
-            "type": "integer",
+            "type": "",
             "default": 10,
             "minimum": 1,
             "maximum": 50
@@ -3513,8 +3513,8 @@
             "type": "string"
           },
           "balance": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Balance in lamports"
           },
           "owner": {
@@ -3527,14 +3527,14 @@
             "nullable": true
           },
           "rentEpoch": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Next epoch when rent is due; null means rent-exempt"
           },
           "space": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Account data size in bytes"
           },
@@ -3585,7 +3585,7 @@
         "type": "object",
         "required": [
           "wallet",
-          "mint",
+          "",
           "balance",
           "decimals"
         ],
@@ -3594,16 +3594,16 @@
             "type": "string",
             "description": "Token account address"
           },
-          "mint": {
+          "": {
             "type": "string",
-            "description": "Token mint address"
+            "description": "Token  address"
           },
           "balance": {
             "type": "string",
             "description": "Raw token balance in base units"
           },
           "decimals": {
-            "type": "integer"
+            "type": ""
           },
           "symbol": {
             "type": "string",
@@ -3627,12 +3627,12 @@
             "type": "string"
           },
           "blockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "confirmationStatus": {
@@ -3653,8 +3653,8 @@
             "nullable": true
           },
           "fee": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "status": {
@@ -3694,26 +3694,26 @@
             "type": "string"
           },
           "confirmed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Confirmed balance in satoshis"
           },
           "unconfirmed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Unconfirmed balance in satoshis"
           },
           "utxo": {
-            "type": "integer",
+            "type": "",
             "description": "Number of unspent outputs"
           },
           "txCount": {
-            "type": "integer",
+            "type": "",
             "description": "Total number of transactions"
           },
           "received": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Total received in satoshis"
           }
         }
@@ -3728,13 +3728,13 @@
             "type": "string"
           },
           "limit": {
-            "type": "integer",
+            "type": "",
             "default": 20,
             "minimum": 1,
             "maximum": 50
           },
           "offset": {
-            "type": "integer",
+            "type": "",
             "default": 0,
             "minimum": 0
           }
@@ -3751,14 +3751,14 @@
           "transactions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/HaskoinTransactionResponse"
+              "$ref": "#/components/schemas/"
             }
           },
           "limit": {
-            "type": "integer"
+            "type": ""
           },
           "offset": {
-            "type": "integer"
+            "type": ""
           }
         }
       },
@@ -3792,7 +3792,7 @@
           }
         }
       },
-      "HaskoinTransactionRequest": {
+      "": {
         "type": "object",
         "required": [
           "txId"
@@ -3803,7 +3803,7 @@
           }
         }
       },
-      "HaskoinTransactionsRequest": {
+      "": {
         "type": "object",
         "required": [
           "txIds"
@@ -3818,7 +3818,7 @@
           }
         }
       },
-      "HaskoinTransactionsResponse": {
+      "": {
         "type": "object",
         "required": [
           "transactions"
@@ -3827,12 +3827,12 @@
           "transactions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/HaskoinTransactionResponse"
+              "$ref": "#/components/schemas/"
             }
           }
         }
       },
-      "HaskoinTransactionResponse": {
+      "": {
         "type": "object",
         "required": [
           "txId",
@@ -3846,13 +3846,13 @@
             "type": "string"
           },
           "blockHeight": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Block height; null if unconfirmed"
           },
           "blockPosition": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "Position within the block"
           },
@@ -3861,30 +3861,30 @@
             "description": "True if the transaction is unconfirmed"
           },
           "mempoolTime": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Unix timestamp when the tx entered the mempool"
           },
           "time": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Block timestamp"
           },
           "fee": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Fee in satoshis"
           },
           "size": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "Transaction size in bytes"
           },
           "weight": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "SegWit weight units"
           },
@@ -3905,13 +3905,13 @@
             }
           },
           "version": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "Transaction version"
           },
           "locktime": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Transaction locktime"
           },
@@ -3938,8 +3938,8 @@
             "description": "Spending transaction ID; null for coinbase"
           },
           "output": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Output index being spent"
           },
@@ -3949,8 +3949,8 @@
             "description": "Signatrue script (scriptSig)"
           },
           "sequence": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Input sequence number"
           },
@@ -3960,8 +3960,8 @@
             "description": "Public key script of the output being spent"
           },
           "value": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Input value in satoshis"
           },
@@ -3994,8 +3994,8 @@
             "description": "Public key script (scriptPubKey)"
           },
           "value": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Output value in satoshis"
           },
@@ -4011,7 +4011,7 @@
                 "type": "string"
               },
               "input": {
-                "type": "integer"
+                "type": ""
               }
             }
           }
@@ -4021,15 +4021,15 @@
         "type": "object",
         "properties": {
           "limit": {
-            "type": "integer",
+            "type": "",
             "default": 10,
             "minimum": 1,
             "maximum": 50,
             "description": "Number of blocks to return (capped at 50)"
           },
           "after": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Cursor for pagination — block height to start from (inclusive, descendin...
           }
@@ -4043,8 +4043,8 @@
         ],
         "properties": {
           "currentHeight": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "blocks": {
             "type": "array",
@@ -4062,15 +4062,15 @@
           "mainchain",
           "txCount"
         ],
-        "description": "Block header with transaction count — returned by the latest-blocks endpoint",
+        "description": "Block header with transaction count — returned by the latest-blocks ",
         "properties": {
           "hash": {
             "type": "string",
             "description": "Block hash"
           },
           "height": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "mainchain": {
             "type": "boolean",
@@ -4082,33 +4082,33 @@
             "description": "Previous block hash"
           },
           "time": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Unix timestamp of the block"
           },
           "version": {
-            "type": "integer",
+            "type": "",
             "nullable": true
           },
           "bits": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Difficulty target in compact form"
           },
           "nonce": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "size": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "Block size in bytes"
           },
           "weight": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "Block weight (SegWit)"
           },
@@ -4118,20 +4118,20 @@
             "description": "Merkle root hash"
           },
           "subsidy": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Coinbase subsidy in satoshis"
           },
           "fees": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Total fees collected in satoshis"
           },
           "outputs": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Total output value in satoshis"
           },
@@ -4141,14 +4141,14 @@
             "description": "Cumulative chain work (hex)"
           },
           "txCount": {
-            "type": "integer",
+            "type": "",
             "description": "Number of transactions in the block"
           },
           "coinBaseTx": {
             "nullable": true,
             "allOf": [
               {
-                "$ref": "#/components/schemas/HaskoinTransactionResponse"
+                "$ref": "#/components/schemas/"
               }
             ],
             "description": "Full details of the coinbase (first) transaction in the block; null if unavailable"
@@ -4164,9 +4164,9 @@
             "example": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
           },
           "height": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Block height (non-negative integer). Provide either hash or height, not both",
+            "type": "",
+            "format": "",
+            "description": "Block height (non-negative ). Provide either hash or height, not both",
             "example": 850000
           },
           "includeTransactions": {
@@ -4191,8 +4191,8 @@
             "description": "Block hash"
           },
           "height": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Block height"
           },
           "mainchain": {
@@ -4205,53 +4205,53 @@
             "description": "Previous block hash"
           },
           "time": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Unix timestamp of the block"
           },
           "version": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "Block version"
           },
           "bits": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Difficulty target in compact form"
           },
           "nonce": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Proof-of-work nonce"
           },
           "size": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "Block size in bytes"
           },
           "weight": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "Block weight (SegWit)"
           },
           "txCount": {
-            "type": "integer",
+            "type": "",
             "description": "Number of transactions in the block. Always returned, including when `txs` is omitted"
           },
           "txs": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/HaskoinTransactionResponse"
+              "$ref": "#/components/schemas/"
             },
             "description": "Full transaction details for all transactions in the block. Absent from ...
           },
           "coinbaseTx": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/HaskoinTransactionResponse"
+                "$ref": "#/components/schemas/"
               }
             ],
             "nullable": true,
@@ -4266,20 +4266,20 @@
             "description": "Merkle root hash"
           },
           "subsidy": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Coinbase subsidy in satoshis"
           },
           "fees": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Total fees collected in satoshis"
           },
           "outputs": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "description": "Total output value in satoshis"
           },
@@ -4306,35 +4306,35 @@
         "description": "Roll-ups over the block's full transaction list, computed over every transac...
         "properties": {
           "inputValue": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Sum of all input values across all transactions, satoshis"
           },
           "outputValue": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Sum of all output values across all transactions, satoshis"
           },
           "inputCount": {
-            "type": "integer",
+            "type": "",
             "description": "Total number of inputs across all transactions"
           },
           "outputCount": {
-            "type": "integer",
+            "type": "",
             "description": "Total number of outputs across all transactions"
           },
           "witnessTxCount": {
-            "type": "integer",
+            "type": "",
             "description": "Transactions carrying at least one non-empty witness"
           },
           "medianTxValue": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Median of the per-transaction summed output value, satoshis. Even-sized ...
           },
           "medianFee": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Median of the per-transaction fee, satoshis. Even-sized blocks average t...
           },
           "minFeeRate": {
@@ -4358,23 +4358,23 @@
             "example": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
           },
           "height": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Block height (non-negative integer). Provide either hash or height, not both",
+            "type": "",
+            "format": "",
+            "description": "Block height (non-negative ). Provide either hash or height, not both",
             "example": 850000
           },
           "limit": {
-            "type": "integer",
+            "type": "",
             "default": 15,
             "minimum": 1,
             "maximum": 50,
             "description": "Page size (capped at 50)"
           },
           "offset": {
-            "type": "integer",
+            "type": "",
             "default": 0,
             "minimum": 0,
-            "description": "Offset into the sorted transaction list. An offset beyond `total` return...
+            "description": "Offset  the sorted transaction list. An offset beyond `total` return...
           },
           "sort": {
             "type": "string",
@@ -4404,7 +4404,7 @@
         ],
         "properties": {
           "total": {
-            "type": "integer",
+            "type": "",
             "description": "Total transactions in the block — drives pagination. Matches `txCount` on `/{chain}/block`"
           },
           "transactions": {
@@ -4428,14 +4428,14 @@
         ],
         "allOf": [
           {
-            "$ref": "#/components/schemas/HaskoinTransactionResponse"
+            "$ref": "#/components/schemas/"
           },
           {
             "type": "object",
             "properties": {
               "outputValue": {
-                "type": "integer",
-                "format": "int64",
+                "type": "",
+                "format": "",
                 "description": "Sum of this transaction's output values, satoshis"
               }
             }
@@ -4457,12 +4457,12 @@
             "type": "string"
           },
           "page": {
-            "type": "integer",
+            "type": "",
             "default": 1,
             "minimum": 0
           },
           "size": {
-            "type": "integer",
+            "type": "",
             "default": 20,
             "minimum": 1,
             "maximum": 50
@@ -4493,7 +4493,7 @@
             "type": "string",
             "nullable": true
           },
-          "internalTransactionCount": {
+          "": {
             "type": "string",
             "nullable": true
           },
@@ -4516,7 +4516,7 @@
             }
           },
           "page": {
-            "type": "integer"
+            "type": ""
           }
         }
       },
@@ -4535,13 +4535,13 @@
             "nullable": true
           },
           "blockNumber": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "from": {
@@ -4557,13 +4557,13 @@
             "description": "Value transferred in Wei"
           },
           "nonce": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "transactionIndex": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "gasPrice": {
@@ -4572,13 +4572,13 @@
             "description": "Gas price in Wei"
           },
           "gasLimit": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "gasUsed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "fee": {
@@ -4667,12 +4667,12 @@
             "nullable": true
           },
           "decimals": {
-            "type": "integer",
+            "type": "",
             "nullable": true
           }
         }
       },
-      "GetEthAddressInternalTxsRequest": {
+      "": {
         "type": "object",
         "required": [
           "network",
@@ -4687,23 +4687,23 @@
             "type": "string"
           },
           "page": {
-            "type": "integer",
+            "type": "",
             "default": 0,
             "minimum": 0
           },
           "size": {
-            "type": "integer",
+            "type": "",
             "default": 20,
             "minimum": 1,
             "maximum": 50
           }
         }
       },
-      "GetEthAddressInternalTxsResponse": {
+      "": {
         "type": "object",
         "required": [
           "address",
-          "internalTransactions",
+          "",
           "page",
           "size"
         ],
@@ -4711,21 +4711,21 @@
           "address": {
             "type": "string"
           },
-          "internalTransactions": {
+          "": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/EthInternalTransaction"
+              "$ref": "#/components/schemas/"
             }
           },
           "page": {
-            "type": "integer"
+            "type": ""
           },
           "size": {
-            "type": "integer"
+            "type": ""
           }
         }
       },
-      "EthInternalTransaction": {
+      "": {
         "type": "object",
         "required": [
           "value"
@@ -4744,13 +4744,13 @@
             "nullable": true
           },
           "blockNumber": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "from": {
@@ -4771,13 +4771,13 @@
             "example": "CALL"
           },
           "gasLimit": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "gasUsed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           }
         }
@@ -4793,7 +4793,7 @@
             "example": "ETH"
           },
           "limit": {
-            "type": "integer",
+            "type": "",
             "default": 10,
             "minimum": 0,
             "maximum": 20,
@@ -4809,8 +4809,8 @@
         ],
         "properties": {
           "currentBlockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "blocks": {
             "type": "array",
@@ -4827,8 +4827,8 @@
         ],
         "properties": {
           "blockId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "",
+            "format": ""
           },
           "hash": {
             "type": "string",
@@ -4863,13 +4863,13 @@
             "nullable": true
           },
           "gasLimit": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "gasUsed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "extraData": {
@@ -4877,13 +4877,13 @@
             "nullable": true
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "size": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "miner": {
@@ -4911,11 +4911,11 @@
             "nullable": true
           },
           "transactionCount": {
-            "type": "integer",
+            "type": "",
             "nullable": true
           },
-          "internalTransactionCount": {
-            "type": "integer",
+          "": {
+            "type": "",
             "nullable": true
           }
         }
@@ -4931,8 +4931,8 @@
             "example": "ETH"
           },
           "blockId": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "minimum": 0,
             "description": "Block number (non-negative); provide this or hash"
@@ -4946,7 +4946,7 @@
           "includeTransactions": {
             "type": "boolean",
             "default": true,
-            "description": "Set false to omit `transactions` and `internalTransactions` from the res...
+            "description": "Set false to omit `transactions` and `` from the res...
           }
         }
       },
@@ -4954,8 +4954,8 @@
         "type": "object",
         "properties": {
           "blockId": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "hash": {
@@ -4995,13 +4995,13 @@
             "nullable": true
           },
           "gasLimit": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "gasUsed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "extraData": {
@@ -5009,8 +5009,8 @@
             "nullable": true
           },
           "size": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "nonce": {
@@ -5040,16 +5040,16 @@
             "example": "29396987743586232"
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "transactionCount": {
-            "type": "integer",
+            "type": "",
             "nullable": true
           },
-          "internalTransactionCount": {
-            "type": "integer",
+          "": {
+            "type": "",
             "nullable": true,
             "description": "Always returned, including when the transaction arrays are omitted"
           },
@@ -5063,10 +5063,10 @@
             },
             "description": "Absent from the response entirely when the request set `includeTransactions: false`"
           },
-          "internalTransactions": {
+          "": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/EthBlockInternalTransaction"
+              "$ref": "#/components/schemas/"
             },
             "description": "Absent from the response entirely when the request set `includeTransactions: false`"
           }
@@ -5121,8 +5121,8 @@
             "example": "ETH"
           },
           "blockId": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true,
             "minimum": 0,
             "description": "Block number (non-negative); provide this or hash"
@@ -5133,17 +5133,17 @@
             "description": "Block hash; provide this or blockId"
           },
           "limit": {
-            "type": "integer",
+            "type": "",
             "default": 15,
             "minimum": 1,
             "maximum": 50,
             "description": "Page size (capped at 50)"
           },
           "offset": {
-            "type": "integer",
+            "type": "",
             "default": 0,
             "minimum": 0,
-            "description": "Offset into the sorted transaction list. An offset beyond `total` return...
+            "description": "Offset  the sorted transaction list. An offset beyond `total` return...
           },
           "sort": {
             "type": "string",
@@ -5173,7 +5173,7 @@
         ],
         "properties": {
           "total": {
-            "type": "integer",
+            "type": "",
             "description": "Total transactions in the block — drives pagination. Matches `transactionCount` on `/eth/block`"
           },
           "transactions": {
@@ -5199,8 +5199,8 @@
             "nullable": true
           },
           "blockNumber": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "from": {
@@ -5221,8 +5221,8 @@
             "description": "Total fee paid in Wei (gasUsed * gasPrice)"
           },
           "gasLimit": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "gasPrice": {
@@ -5230,27 +5230,27 @@
             "nullable": true
           },
           "gasUsed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "nonce": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "transactionIndex": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "status": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "1 = success, 0 = failed"
           },
@@ -5272,15 +5272,15 @@
             "nullable": true,
             "description": "Input data (hex-encoded)"
           },
-          "internalTransactions": {
+          "": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/EthInternalTransaction"
+              "$ref": "#/components/schemas/"
             }
           }
         }
       },
-      "EthBlockInternalTransaction": {
+      "": {
         "type": "object",
         "required": [
           "transactionHash",
@@ -5299,13 +5299,13 @@
             "nullable": true
           },
           "blockNumber": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "from": {
@@ -5326,13 +5326,13 @@
             "example": "CALL"
           },
           "gasLimit": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "gasUsed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           }
         }
@@ -5363,7 +5363,7 @@
         "required": [
           "hash",
           "value",
-          "internalTransactions"
+          ""
         ],
         "properties": {
           "hash": {
@@ -5374,8 +5374,8 @@
             "nullable": true
           },
           "blockNumber": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "from": {
@@ -5396,8 +5396,8 @@
             "description": "Total fee paid in Wei (gasUsed * gasPrice)"
           },
           "gasLimit": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "gasPrice": {
@@ -5406,27 +5406,27 @@
             "description": "Gas price in Wei"
           },
           "gasUsed": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "nonce": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "transactionIndex": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "status": {
-            "type": "integer",
+            "type": "",
             "nullable": true,
             "description": "1 = success, 0 = failed"
           },
@@ -5448,10 +5448,10 @@
             "type": "string",
             "nullable": true
           },
-          "internalTransactions": {
+          "": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/EthInternalTransaction"
+              "$ref": "#/components/schemas/"
             }
           },
           "transfers": {
@@ -5468,8 +5468,8 @@
         "type": "object",
         "properties": {
           "logIndex": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "tokenHash": {
@@ -5491,7 +5491,7 @@
             "description": "Raw token amount transferred, in the token's smallest unit"
           },
           "decimals": {
-            "type": "integer",
+            "type": "",
             "nullable": true
           },
           "blockHash": {
@@ -5503,33 +5503,33 @@
             "nullable": true
           },
           "blockNumber": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "idxFrom": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "idxTo": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "accountIdxFrom": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "accountIdxTo": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "timestamp": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "nullable": true
           },
           "tokenName": {
@@ -5554,7 +5554,7 @@
           "sampled": {
             "type": "boolean",
             "default": true,
-            "description": "Apply sampling to reduce data points"
+            "description": "Apply sampling to reduce data "
           },
           "metadata": {
             "type": "boolean",
@@ -5625,7 +5625,7 @@
             "items": {
               "$ref": "#/components/schemas/ChartValue"
             },
-            "description": "Array of time-series data points"
+            "description": "Array of time-series data "
           }
         }
       },
@@ -5637,8 +5637,8 @@
         ],
         "properties": {
           "x": {
-            "type": "integer",
-            "format": "int64",
+            "type": "",
+            "format": "",
             "description": "Unix timestamp in seconds",
             "example": 1704067200
           },
@@ -5678,8 +5678,8 @@
       "GetPoolsResponse": {
         "type": "object",
         "additionalProperties": {
-          "type": "integer",
-          "format": "int64"
+          "type": "",
+          "format": ""
         },
         "description": "Map of pool names to block count",
         "example": {

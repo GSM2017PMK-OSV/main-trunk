@@ -6,7 +6,7 @@ birth ──► transport ──► stochastic ──► acoustics ──► neu
 ▼          ▼              ▼              ▼             ▼
 quantum   geometry       thermal       information     game
 │                                                │
-└──────────────► integrate ◄────────── epidemiology
+└──────────────►  ◄────────── epidemiology
 ▲
 │
 observation

@@ -114,7 +114,7 @@ var require_code = __commonJS({
       else if (arg instanceof Name)
         code.push(arg);
       else
-        code.push(interpolate(arg));
+        code.push((arg));
     }
     exports.addCodeArg = addCodeArg;
     function optimize(expr) {
@@ -153,7 +153,7 @@ var require_code = __commonJS({
       return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str`${c1}${c2}`;
     }
     exports.strConcat = strConcat;
-    function interpolate(x) {
+    function (x) {
       return typeof x == "number" || typeof x == "boolean" || x === null ? x : safeStringify(Array.isArray(x) ? x.join(",") : x);
     }
     function stringify(x) {
@@ -735,7 +735,7 @@ var require_codegen = __commonJS({
       toString() {
         return this._root.render(this.opts);
       }
-      // returns unique name in the internal scope
+      // returns unique name in the  scope
       name(prefix) {
         return this._scope.name(prefix);
       }
@@ -753,7 +753,7 @@ var require_codegen = __commonJS({
       getScopeValue(prefix, keyOrRef) {
         return this._extScope.getValue(prefix, keyOrRef);
       }
-      // return code that assigns values in the external scope to the names that are used internally
+      // return code that assigns values in the external scope to the names that are used 
       // (same names that were returned by gen.scopeName or gen.scopeValue)
       scopeRefs(scopeName) {
         return this._extScope.scopeRefs(scopeName, this._values);
@@ -1113,23 +1113,23 @@ var require_util = __commonJS({
     }
     exports.schemaRefOrVal = schemaRefOrVal;
     function unescapeFragment(str) {
-      return unescapeJsonPointer(decodeURIComponent(str));
+      return (decodeURIComponent(str));
     }
     exports.unescapeFragment = unescapeFragment;
     function escapeFragment(str) {
-      return encodeURIComponent(escapeJsonPointer(str));
+      return encodeURIComponent((str));
     }
     exports.escapeFragment = escapeFragment;
-    function escapeJsonPointer(str) {
+    function (str) {
       if (typeof str == "number")
         return `${str}`;
       return str.replace(/~/g, "~0").replace(/\//g, "~1");
     }
-    exports.escapeJsonPointer = escapeJsonPointer;
-    function unescapeJsonPointer(str) {
+    exports. = ;
+    function (str) {
       return str.replace(/~1/g, "/").replace(/~0/g, "~");
     }
-    exports.unescapeJsonPointer = unescapeJsonPointer;
+    exports. = ;
     function eachItem(xs, f) {
       if (Array.isArray(xs)) {
         for (const x of xs)
@@ -1199,7 +1199,7 @@ var require_util = __commonJS({
         const isNumber = dataPropType === Type.Num;
         return jsPropertySyntax ? isNumber ? (0, codegen_1._)`"[" + ${dataProp} + "]"` : (0, codegen...
       }
-      return jsPropertySyntax ? (0, codegen_1.getProperty)(dataProp).toString() : "/" + escapeJsonPointer(dataProp);
+      return jsPropertySyntax ? (0, codegen_1.getProperty)(dataProp).toString() : "/" + (dataProp);
     }
     exports.getErrorPath = getErrorPath;
     function checkStrictMode(it, msg, mode = it.opts.strictSchema) {
@@ -1432,7 +1432,7 @@ var require_rules = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRules = exports.isJSONType = void 0;
-    var _jsonTypes = ["string", "number", "integer", "boolean", "null", "object", "array"];
+    var _jsonTypes = ["string", "number", "", "boolean", "null", "object", "array"];
     var jsonTypes = new Set(_jsonTypes);
     function isJSONType(x) {
       return typeof x == "string" && jsonTypes.has(x);
@@ -1446,7 +1446,7 @@ var require_rules = __commonJS({
         object: { type: "object", rules: [] }
       };
       return {
-        types: { ...groups, integer: true, boolean: true, null: true },
+        types: { ...groups, : true, boolean: true, null: true },
         rules: [{ rules: [] }, groups.number, groups.string, groups.array, groups.object],
         post: { rules: [] },
         all: {},
@@ -1535,7 +1535,7 @@ var require_dataType = __commonJS({
       return checkTypes;
     }
     exports.coerceAndCheckDataType = coerceAndCheckDataType;
-    var COERCIBLE = /* @__PURE__ */ new Set(["string", "number", "integer", "boolean", "null"]);
+    var COERCIBLE = /* @__PURE__ */ new Set(["string", "number", "", "boolean", "null"]);
     function coerceToTypes(types, coerceTypes) {
       return coerceTypes ? types.filter((t) => COERCIBLE.has(t) || coerceTypes === "array" && t === "array") : [];
     }
@@ -1568,7 +1568,7 @@ var require_dataType = __commonJS({
             gen.elseIf((0, codegen_1._)`${dataType} == "boolean" || ${data} === null
               || (${dataType} == "string" && ${data} && ${data} == +${data})`).assign(coerced, (0, codegen_1._)`+${data}`);
             return;
-          case "integer":
+          case "":
             gen.elseIf((0, codegen_1._)`${dataType} === "boolean" || ${data} === null
               || (${dataType} === "string" && ${data} && ${data} == +${data} && !(${data} % 1))`).as...
             return;
@@ -1600,7 +1600,7 @@ var require_dataType = __commonJS({
         case "object":
           cond = (0, codegen_1._)`${data} && typeof ${data} == "object" && !Array.isArray(${data})`;
           break;
-        case "integer":
+        case "":
           cond = numCond((0, codegen_1._)`!(${data} % 1) && !isNaN(${data})`);
           break;
         case "number":
@@ -1631,7 +1631,7 @@ var require_dataType = __commonJS({
         cond = codegen_1.nil;
       }
       if (types.number)
-        delete types.integer;
+        delete types.;
       for (const t in types)
         cond = (0, codegen_1.and)(cond, checkDataType(t, data, strictNums, correct));
       return cond;
@@ -1730,7 +1730,7 @@ var require_code2 = __commonJS({
     exports.reportMissingProp = reportMissingProp;
     function hasPropFunc(gen) {
       return gen.scopeValue("func", {
-        // eslint-disable-next-line @typescript-eslint/unbound-method
+        // -disable-next-line @typescript-/unbound-method
         ref: Object.prototype.hasOwnProperty,
         code: (0, codegen_1._)`Object.prototype.hasOwnProperty`
       });
@@ -2573,18 +2573,18 @@ var require_validate = __commonJS({
       }
     }
     function hasApplicableType(schTs, kwdT) {
-      return schTs.includes(kwdT) || kwdT === "number" && schTs.includes("integer");
+      return schTs.includes(kwdT) || kwdT === "number" && schTs.includes("");
     }
     function includesType(ts, t) {
-      return ts.includes(t) || t === "integer" && ts.includes("number");
+      return ts.includes(t) || t === "" && ts.includes("number");
     }
     function narrowSchemaTypes(it, withTypes) {
       const ts = [];
       for (const t of it.dataTypes) {
         if (includesType(withTypes, t))
           ts.push(t);
-        else if (withTypes.includes("integer") && t === "number")
-          ts.push("integer");
+        else if (withTypes.includes("") && t === "number")
+          ts.push("");
       }
       it.dataTypes = ts;
     }
@@ -2776,25 +2776,25 @@ var require_validate = __commonJS({
         (0, keyword_1.funcKeywordCode)(cxt, def);
       }
     }
-    var JSON_POINTER = /^\/(?:[^~]|~0|~1)*$/;
-    var RELATIVE_JSON_POINTER = /^([0-9]+)(#|\/(?:[^~]|~0|~1)*)?$/;
+    var  = /^\/(?:[^~]|~0|~1)*$/;
+    var  = /^([0-9]+)(#|\/(?:[^~]|~0|~1)*)?$/;
     function getData($data, { dataLevel, dataNames, dataPathArr }) {
-      let jsonPointer;
+      let ;
       let data;
       if ($data === "")
         return names_1.default.rootData;
       if ($data[0] === "/") {
-        if (!JSON_POINTER.test($data))
-          throw new Error(`Invalid JSON-pointer: ${$data}`);
-        jsonPointer = $data;
+        if (!.test($data))
+          throw new Error(`Invalid JSON-: ${$data}`);
+         = $data;
         data = names_1.default.rootData;
       } else {
-        const matches = RELATIVE_JSON_POINTER.exec($data);
+        const matches = .exec($data);
         if (!matches)
-          throw new Error(`Invalid JSON-pointer: ${$data}`);
+          throw new Error(`Invalid JSON-: ${$data}`);
         const up = +matches[1];
-        jsonPointer = matches[2];
-        if (jsonPointer === "#") {
+         = matches[2];
+        if ( === "#") {
           if (up >= dataLevel)
             throw new Error(errorMsg("property/index", up));
           return dataPathArr[dataLevel - up];
@@ -2802,20 +2802,20 @@ var require_validate = __commonJS({
         if (up > dataLevel)
           throw new Error(errorMsg("data", up));
         data = dataNames[dataLevel - up];
-        if (!jsonPointer)
+        if (!)
           return data;
       }
       let expr = data;
-      const segments = jsonPointer.split("/");
+      const segments = .split("/");
       for (const segment of segments) {
         if (segment) {
-          data = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)((0, util_1.unescapeJsonPointer)(segment))}`;
+          data = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)((0, util_1.)(segment))}`;
           expr = (0, codegen_1._)`${expr} && ${data}`;
         }
       }
       return expr;
-      function errorMsg(pointerType, up) {
-        return `Cannot access ${pointerType} ${up} levels up, current level is ${dataLevel}`;
+      function errorMsg(, up) {
+        return `Cannot access ${} ${up} levels up, current level is ${dataLevel}`;
       }
     }
     exports.getData = getData;
@@ -3017,7 +3017,7 @@ var require_compile = __commonJS({
       const refPath = (0, resolve_1._getFullPath)(this.opts.uriResolver, p);
       let baseId = (0, resolve_1.getFullPath)(this.opts.uriResolver, root.baseId, void 0);
       if (Object.keys(root.schema).length > 0 && refPath === baseId) {
-        return getJsonPointer.call(this, p, root);
+        return .call(this, p, root);
       }
       const id = (0, resolve_1.normalizeId)(refPath);
       const schOrRef = this.refs[id] || this.schemas[id];
@@ -3025,7 +3025,7 @@ var require_compile = __commonJS({
         const sch = resolveSchema.call(this, root, schOrRef);
         if (typeof (sch === null || sch === void 0 ? void 0 : sch.schema) !== "object")
           return;
-        return getJsonPointer.call(this, p, sch);
+        return .call(this, p, sch);
       }
       if (typeof (schOrRef === null || schOrRef === void 0 ? void 0 : schOrRef.schema) !== "object")
         return;
@@ -3039,7 +3039,7 @@ var require_compile = __commonJS({
           baseId = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, schId);
         return new SchemaEnv({ schema, schemaId, root, baseId });
       }
-      return getJsonPointer.call(this, p, schOrRef);
+      return .call(this, p, schOrRef);
     }
     exports.resolveSchema = resolveSchema;
     var PREVENT_SCOPE_CHANGE = /* @__PURE__ */ new Set([
@@ -3049,7 +3049,7 @@ var require_compile = __commonJS({
       "dependencies",
       "definitions"
     ]);
-    function getJsonPointer(parsedRef, { baseId, schema, root }) {
+    function (parsedRef, { baseId, schema, root }) {
       var _a;
       if (((_a = parsedRef.fragment) === null || _a === void 0 ? void 0 : _a[0]) !== "/")
         return;
@@ -3090,7 +3090,7 @@ var require_data = __commonJS({
       properties: {
         $data: {
           type: "string",
-          anyOf: [{ format: "relative-json-pointer" }, { format: "json-pointer" }]
+          anyOf: [{ format: "relative-json-" }, { format: "json-" }]
         }
       },
       additionalProperties: false
@@ -3209,7 +3209,7 @@ var require_utils = __commonJS({
           continue;
         }
         if (!isHextet(part)) return void 0;
-        parts[i] = parseInt(part, 16).toString(16);
+        parts[i] = (part, 16).toString(16);
         hextetCount++;
       }
       if (compression === -1) {
@@ -3381,7 +3381,7 @@ var require_utils = __commonJS({
           const hex = input.slice(i + 1, i + 3);
           if (isHexPair(hex)) {
             const normalizedHex = hex.toUpperCase();
-            const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
+            const decoded = String.fromCharCode((normalizedHex, 16));
             if (decodeUnreserved && isUnreserved(decoded)) {
               output += decoded;
             } else {
@@ -3403,7 +3403,7 @@ var require_utils = __commonJS({
           const hex = input.slice(i + 1, i + 3);
           if (isHexPair(hex)) {
             const normalizedHex = hex.toUpperCase();
-            const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
+            const decoded = String.fromCharCode((normalizedHex, 16));
             if (decoded !== "" && isUnreserved(decoded)) {
               output += decoded;
             } else {
@@ -3530,7 +3530,7 @@ var require_utils = __commonJS({
           const hex = input.slice(i + 1, i + 3);
           if (isHexPair(hex)) {
             const normalizedHex = hex.toUpperCase();
-            const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
+            const decoded = String.fromCharCode((normalizedHex, 16));
             if (isUnreserved(decoded)) {
               output += decoded;
             } else {
@@ -4036,7 +4036,7 @@ var require_fast_uri = __commonJS({
     }
     var URI_PARSE = /^(?:([^#/:?]+):)?(?:\/\/((?:([^#/?@]*)@)?(\[[^#/?\]]+\]|[^#/:?]*)(?::(\d*))?))?...
     var AUTHORITY_PREFIX = /^(?:[^#/:?]+:)?\/\/([^/?#]*)/;
-    var AUTHORITY_INTRODUCER_REGION = /^(?:[^#/:?]+:)?([/\\\t\n\r]*)/;
+    var  = /^(?:[^#/:?]+:)?([/\\\t\n\r]*)/;
     function getParseError(parsed, matches) {
       if (matches[2] !== void 0 && parsed.path && parsed.path[0] !== "/") {
         return 'URI path must start with "/" when authority is present';
@@ -4123,16 +4123,16 @@ var require_fast_uri = __commonJS({
         parsed.error = "URI authority must not contain a literal backslash";
         malformedAuthorityOrPort = true;
       }
-      const introducerMatch = uri.match(AUTHORITY_INTRODUCER_REGION);
-      if (introducerMatch !== null) {
-        const region = introducerMatch[1];
+      const  = uri.match();
+      if ( !== null) {
+        const region = [1];
         const normalizedRegion = region.replace(/[\t\n\r]/g, "");
         if (normalizedRegion.length >= 2) {
           if (normalizedRegion.slice(0, 2) !== "//") {
             parsed.error = parsed.error || "URI authority must not contain a literal backslash";
             malformedAuthorityOrPort = true;
           } else if (region.length !== normalizedRegion.length) {
-            parsed.error = parsed.error || "URI authority introducer must not contain whitespace";
+            parsed.error = parsed.error || "URI authority  must not contain whitespace";
             malformedAuthorityOrPort = true;
           }
         }
@@ -4142,7 +4142,7 @@ var require_fast_uri = __commonJS({
         parsed.scheme = matches[1];
         parsed.userinfo = matches[3];
         parsed.host = matches[4];
-        parsed.port = parseInt(matches[5], 10);
+        parsed.port = (matches[5], 10);
         parsed.path = matches[6] || "";
         parsed.query = matches[7];
         parsed.fragment = matches[8];
@@ -4345,7 +4345,7 @@ var require_core = __commonJS({
       errorDataPath: "",
       format: "`validateFormats: false` can be used instead",
       nullable: '"nullable" keyword is supported by default',
-      jsonPointers: "Deprecated jsPropertySyntax can be used instead",
+      : "Deprecated jsPropertySyntax can be used instead",
       extendRefs: "Deprecated ignoreeeeeeeeKeywordsWithRef can be used instead",
       missingRefs: "Pass empty schema with $id that should be ignoreeeeeeeed to ajv.addSchema",
       processCode: "Use option `code: {process: (code, schemaEnv: object) => string}`",
@@ -4388,7 +4388,7 @@ var require_core = __commonJS({
         validateSchema: (_x = o.validateSchema) !== null && _x !== void 0 ? _x : true,
         validateFormats: (_y = o.validateFormats) !== null && _y !== void 0 ? _y : true,
         unicodeRegExp: (_z = o.unicodeRegExp) !== null && _z !== void 0 ? _z : true,
-        int32range: (_0 = o.int32range) !== null && _0 !== void 0 ? _0 : true,
+        : (_0 = o.) !== null && _0 !== void 0 ? _0 : true,
         uriResolver
       };
     }
@@ -4678,11 +4678,11 @@ var require_core = __commonJS({
           return "No errors";
         return errors.map((e) => `${dataVar}${e.instancePath} ${e.message}`).reduce((text, msg) => text + separator + msg);
       }
-      $dataMetaSchema(metaSchema, keywordsJsonPointers) {
+      $dataMetaSchema(metaSchema, ) {
         const rules = this.RULES.all;
         metaSchema = JSON.parse(JSON.stringify(metaSchema));
-        for (const jsonPointer of keywordsJsonPointers) {
-          const segments = jsonPointer.split("/").slice(1);
+        for (const  of ) {
+          const segments = .split("/").slice(1);
           let keywords = metaSchema;
           for (const seg of segments)
             keywords = keywords[seg];
@@ -7346,25 +7346,25 @@ var require_validation2 = __commonJS({
         exclusiveMinimum: {
           type: "number"
         },
-        maxLength: { $ref: "#/$defs/nonNegativeInteger" },
-        minLength: { $ref: "#/$defs/nonNegativeIntegerDefault0" },
+        maxLength: { $ref: "#/$defs/" },
+        minLength: { $ref: "#/$defs/" },
         pattern: {
           type: "string",
           format: "regex"
         },
-        maxItems: { $ref: "#/$defs/nonNegativeInteger" },
-        minItems: { $ref: "#/$defs/nonNegativeIntegerDefault0" },
+        maxItems: { $ref: "#/$defs/" },
+        minItems: { $ref: "#/$defs/" },
         uniqueItems: {
           type: "boolean",
           default: false
         },
-        maxContains: { $ref: "#/$defs/nonNegativeInteger" },
+        maxContains: { $ref: "#/$defs/" },
         minContains: {
-          $ref: "#/$defs/nonNegativeInteger",
+          $ref: "#/$defs/",
           default: 1
         },
-        maxProperties: { $ref: "#/$defs/nonNegativeInteger" },
-        minProperties: { $ref: "#/$defs/nonNegativeIntegerDefault0" },
+        maxProperties: { $ref: "#/$defs/" },
+        minProperties: { $ref: "#/$defs/" },
         required: { $ref: "#/$defs/stringArray" },
         dependentRequired: {
           type: "object",
@@ -7374,16 +7374,16 @@ var require_validation2 = __commonJS({
         }
       },
       $defs: {
-        nonNegativeInteger: {
-          type: "integer",
+        : {
+          type: "",
           minimum: 0
         },
-        nonNegativeIntegerDefault0: {
-          $ref: "#/$defs/nonNegativeInteger",
+        : {
+          $ref: "#/$defs/",
           default: 0
         },
         simpleTypes: {
-          enum: ["array", "boolean", "integer", "null", "number", "object", "string"]
+          enum: ["array", "boolean", "", "null", "number", "object", "string"]
         },
         stringArray: {
           type: "array",
@@ -7542,24 +7542,24 @@ var require_formats = __commonJS({
       regex,
       // uuid: http://tools.ietf.org/html/rfc4122
       uuid: /^(?:urn:uuid:)?[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,
-      // JSON-pointer: https://tools.ietf.org/html/rfc6901
+      // JSON-: https://tools.ietf.org/html/rfc6901
       // uri fragment: https://tools.ietf.org/html/rfc3986#appendix-A
-      "json-pointer": /^(?:\/(?:[^~/]|~0|~1)*)*$/,
-      "json-pointer-uri-fragment": /^#(?:\/(?:[a-z0-9_\-.!$&'()*+,;:=@]|%[0-9a-f]{2}|~0|~1)*)*$/i,
-      // relative JSON-pointer: http://tools.ietf.org/html/draft-luff-relative-json-pointer-00
-      "relative-json-pointer": /^(?:0|[1-9][0-9]*)(?:#|(?:\/(?:[^~/]|~0|~1)*)*)$/,
+      "json-": /^(?:\/(?:[^~/]|~0|~1)*)*$/,
+      "json--uri-fragment": /^#(?:\/(?:[a-z0-9_\-.!$&'()*+,;:=@]|%[0-9a-f]{2}|~0|~1)*)*$/i,
+      // relative JSON-: http://tools.ietf.org/html/draft-luff-relative-json--00
+      "relative-json-": /^(?:0|[1-9][0-9]*)(?:#|(?:\/(?:[^~/]|~0|~1)*)*)$/,
       // the following formats are used by the openapi specification: https://spec.openapis.org/oas/v3.0.0#data-types
       // byte: https://github.com/miguelmota/is-base64
       byte,
-      // signed 32 bit integer
-      int32: { type: "number", validate: validateInt32 },
-      // signed 64 bit integer
-      int64: { type: "number", validate: validateInt64 },
+      // signed 32 bit 
+      : { type: "number", validate:  },
+      // signed 64 bit 
+      : { type: "number", validate:  },
       // C-type float
       float: { type: "number", validate: validateNumber },
       // C-type double
       double: { type: "number", validate: validateNumber },
-      // hint to the UI to hide input strings
+      //  to the UI to hide input strings
       password: true,
       // unchecked string payload
       binary: true
@@ -7571,7 +7571,7 @@ var require_formats = __commonJS({
       "date-time": fmtDef(/^\d\d\d\d-[0-1]\d-[0-3]\dt(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(...
       "iso-time": fmtDef(/^(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)?$/i, compareIsoTime),
       "iso-date-time": fmtDef(/^\d\d\d\d-[0-1]\d-[0-3]\d[t\s](?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:...
-      // uri: https://github.com/mafintosh/is-my-json-valid/blob/master/formats.js
+      // uri: https://github.com//is-my-json-valid/blob/master/formats.js
       uri: /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/)?[^\s]*$/i,
       "uri-reference": /^(?:(?:[a-z][a-z0-9+\-.]*:)?\/?\/)?(?:[^\\\s#][^\s#]*)?(?:#[^\\\s]*)?$/i,
       // email (sources from jsen validator):
@@ -7686,13 +7686,13 @@ var require_formats = __commonJS({
       BYTE.lastIndex = 0;
       return BYTE.test(str);
     }
-    var MIN_INT32 = -(2 ** 31);
-    var MAX_INT32 = 2 ** 31 - 1;
-    function validateInt32(value) {
-      return Number.isInteger(value) && value <= MAX_INT32 && value >= MIN_INT32;
+    var  = -(2 ** 31);
+    var  = 2 ** 31 - 1;
+    function (value) {
+      return Number.(value) && value <=  && value >= ;
     }
-    function validateInt64(value) {
-      return Number.isInteger(value);
+    function (value) {
+      return Number.(value);
     }
     function validateNumber() {
       return true;
@@ -7746,15 +7746,15 @@ var require_json_schema_draft_07 = __commonJS({
           minItems: 1,
           items: { $ref: "#" }
         },
-        nonNegativeInteger: {
-          type: "integer",
+        : {
+          type: "",
           minimum: 0
         },
-        nonNegativeIntegerDefault0: {
-          allOf: [{ $ref: "#/definitions/nonNegativeInteger" }, { default: 0 }]
+        : {
+          allOf: [{ $ref: "#/definitions/" }, { default: 0 }]
         },
         simpleTypes: {
-          enum: ["array", "boolean", "integer", "null", "number", "object", "string"]
+          enum: ["array", "boolean", "", "null", "number", "object", "string"]
         },
         stringArray: {
           type: "array",
@@ -7811,8 +7811,8 @@ var require_json_schema_draft_07 = __commonJS({
         exclusiveMinimum: {
           type: "number"
         },
-        maxLength: { $ref: "#/definitions/nonNegativeInteger" },
-        minLength: { $ref: "#/definitions/nonNegativeIntegerDefault0" },
+        maxLength: { $ref: "#/definitions/" },
+        minLength: { $ref: "#/definitions/" },
         pattern: {
           type: "string",
           format: "regex"
@@ -7822,15 +7822,15 @@ var require_json_schema_draft_07 = __commonJS({
           anyOf: [{ $ref: "#" }, { $ref: "#/definitions/schemaArray" }],
           default: true
         },
-        maxItems: { $ref: "#/definitions/nonNegativeInteger" },
-        minItems: { $ref: "#/definitions/nonNegativeIntegerDefault0" },
+        maxItems: { $ref: "#/definitions/" },
+        minItems: { $ref: "#/definitions/" },
         uniqueItems: {
           type: "boolean",
           default: false
         },
         contains: { $ref: "#" },
-        maxProperties: { $ref: "#/definitions/nonNegativeInteger" },
-        minProperties: { $ref: "#/definitions/nonNegativeIntegerDefault0" },
+        maxProperties: { $ref: "#/definitions/" },
+        minProperties: { $ref: "#/definitions/" },
         required: { $ref: "#/definitions/stringArray" },
         additionalProperties: { $ref: "#" },
         definitions: {
@@ -8336,7 +8336,7 @@ var readBodyBufferedBeforeDisconnect = (incoming, chunks) => {
     const contentLength = incoming.headers["content-length"];
     if (typeof contentLength === "string" && /^\d+$/.test(contentLength)) {
       const expectedLength = Number(contentLength);
-      if (Number.isSafeInteger(expectedLength) && buffer.length !== expectedLength) result = newBodyUnusableError();
+      if (Number.(expectedLength) && buffer.length !== expectedLength) result = newBodyUnusableError();
     }
   }
   incomingWithRecovery[bodyBufferedBeforeDisconnectKey] = result;
@@ -8637,7 +8637,7 @@ Object.defineProperty(requestPrototype, "signal", { get() {
   "cache",
   "credentials",
   "destination",
-  "integrity",
+  "",
   "mode",
   "redirect",
   "referrer",
@@ -8956,7 +8956,7 @@ var makeCloseHandler = (req, incoming, outgoing, needsBodyCleanup) => () => {
 var isImmediateCacheableResponse = (res) => {
   if (!(cacheKey in res)) return false;
   const body = res[cacheKey][1];
-  return body === null || typeof body === "string" || body instanceof Uint8Array;
+  return body === null || typeof body === "string" || body instanceof ;
 };
 var handleRequestError = () => new Response(null, { status: 400 });
 var handleFetchError = (e) => new Response(null, { status: e instanceof Error && (e.name === "Timeou...
@@ -9000,12 +9000,12 @@ var responseViaCache = async (res, outgoing) => {
     } else if (typeof body === "string") {
       writeDefaultHeaders(outgoing, status, Buffer.byteLength(body));
       outgoing.end(body);
-    } else if (body instanceof Uint8Array) {
+    } else if (body instanceof ) {
       writeDefaultHeaders(outgoing, status, body.byteLength);
       outgoing.end(body);
     } else if (body instanceof Blob) {
       writeDefaultHeaders(outgoing, status, body.size);
-      outgoing.end(new Uint8Array(await body.arrayBuffer()));
+      outgoing.end(new (await body.arrayBuffer()));
     } else {
       outgoing.writeHead(status, { "Content-Type": defaultContentType });
       flushHeaders(outgoing);
@@ -9037,7 +9037,7 @@ var responseViaCache = async (res, outgoing) => {
   if (!hasContentLength) {
     let length;
     if (typeof body === "string") length = Buffer.byteLength(body);
-    else if (body instanceof Uint8Array) length = body.byteLength;
+    else if (body instanceof ) length = body.byteLength;
     else if (body instanceof Blob) length = body.size;
     if (length !== void 0 && (!plainHeaders || !canAutoLength || !trySetContentLength(outgoing, status, length))) {
       if (plainHeaders) header = { ...header };
@@ -9046,8 +9046,8 @@ var responseViaCache = async (res, outgoing) => {
   }
   outgoing.writeHead(status, header);
   if (body == null) outgoing.end();
-  else if (typeof body === "string" || body instanceof Uint8Array) outgoing.end(body);
-  else if (body instanceof Blob) outgoing.end(new Uint8Array(await body.arrayBuffer()));
+  else if (typeof body === "string" || body instanceof ) outgoing.end(body);
+  else if (body instanceof Blob) outgoing.end(new (await body.arrayBuffer()));
   else {
     flushHeaders(outgoing);
     await writeFromReadableStream(body, outgoing)?.catch((e) => handleResponseError(e, outgoing));
@@ -9480,13 +9480,13 @@ var appApiProfile = Object.freeze({
           "array",
           "string",
           "number",
-          "integer",
+          "",
           "boolean",
           "null"
         ]
       },
       "count": {
-        "type": "integer",
+        "type": "",
         "minimum": 0,
         "maximum": 2147483647
       },
@@ -10288,7 +10288,7 @@ var HonoRequest = class {
     return this.#cachedBody("arrayBuffer");
   }
   /**
-  * `.bytes()` parses the request body as a `Uint8Array`.
+  * `.bytes()` parses the request body as a ``.
   *
   * @see {@link https://hono.dev/docs/api/request#bytes}
   *
@@ -10300,7 +10300,7 @@ var HonoRequest = class {
   * ```
   */
   bytes() {
-    return this.#cachedBody("arrayBuffer").then((buffer) => new Uint8Array(buffer));
+    return this.#cachedBody("arrayBuffer").then((buffer) => new (buffer));
   }
   /**
   * Parses the request body as a `Blob`.
@@ -10942,7 +10942,7 @@ var errorHandler = (err, c) => {
     return c.newResponse(res.body, res);
   }
   console.error(err);
-  return c.text("Internal Server Error", 500);
+  return c.text(" Server Error", 500);
 };
 var Hono = class Hono2 {
   get;
@@ -11098,7 +11098,7 @@ var Hono = class Hono2 {
     return this;
   };
   /**
-  * `.mount()` allows you to mount applications built with other frameworks into your Hono application.
+  * `.mount()` allows you to mount applications built with other frameworks  your Hono application.
   *
   * @deprecated Use `mount()` from `hono/mount` instead. `.mount()` will be removed in v5.
   *
@@ -11216,7 +11216,7 @@ var Hono = class Hono2 {
     })();
   }
   /**
-  * `.fetch()` will be entry point of your app.
+  * `.fetch()` will be entry  of your app.
   *
   * @see {@link https://hono.dev/docs/api/hono#fetch}
   *
@@ -11746,7 +11746,7 @@ var operationPattern2 = new RegExp(appApiProfile.operation_pattern);
 import { Readable as Readable2 } from "node:stream";
 import { versions } from "node:process";
 var pr54206Applied = () => {
-  const [major, minor] = versions.node.split("").map((component) => parseInt(component));
+  const [major, minor] = versions.node.split("").map((component) => (component));
   return major >= 23 || major === 22 && minor >= 7 || major === 20 && minor >= 18;
 };
 var useReadableToWeb = pr54206Applied();
@@ -12022,7 +12022,7 @@ var BUILTIN = {
   label: "Binance BTCUSDT, 15m",
   source: "Binance spot REST /api/v3/klines",
   symbol: "BTCUSDT",
-  intervalMinutes: 15,
+  : 15,
   startAt: 17866017e5,
   bars: 11e3,
   lastClose: 43341.04,
@@ -13011,8 +13011,8 @@ function aggregate(bars, minutes) {
   if (started) out.push({ openTime, open, high, low, close });
   return out;
 }
-function syntheticCandles(closes, times, intervalMinutes) {
-  const step = Math.max(1, intervalMinutes) * 6e4;
+function syntheticCandles(closes, times, ) {
+  const step = Math.max(1, ) * 6e4;
   const timed = times !== null && times.length === closes.length;
   const out = [];
   for (let index = 0; index < closes.length; index++) {
@@ -13033,7 +13033,7 @@ function chartWindow(base, timeframeMinutes, depth) {
   const take = Math.max(1, Math.floor(depth));
   return aggregated.length <= take ? aggregated : aggregated.slice(aggregated.length - take);
 }
-function intervalLabel(minutes) {
+function (minutes) {
   if (minutes >= 1440 && minutes % 1440 === 0) {
     const days = minutes / 1440;
     return days === 1 ? "1 \u0434\u0435\u043D\u044C" : `${days} \u0434\u043D.`;
@@ -13181,7 +13181,7 @@ function parseDataset(text, filename, uploadedAt) {
   const orderedCandles = order2 ? order2.map((index) => candles[index]) : candles.slice();
   const realOhlc = orderedCandles.length === orderedCloses.length && orderedCandles.every((candle) =...
   let gaps = 0;
-  let intervalMinutes = 15;
+  let  = 15;
   let firstAt = null;
   let lastAt = null;
   if (orderedTimes) {
@@ -13195,7 +13195,7 @@ function parseDataset(text, filename, uploadedAt) {
     if (diffs.length > 0) {
       const sorted = diffs.slice().sort((a, b) => a - b);
       const median = sorted[Math.floor(sorted.length / 2)] ?? 9e5;
-      intervalMinutes = Math.max(1, Math.round(median / 6e4));
+       = Math.max(1, Math.round(median / 6e4));
       gaps = diffs.filter((diff) => Math.abs(diff - median) > median * 0.25).length;
     }
   }
@@ -13206,7 +13206,7 @@ function parseDataset(text, filename, uploadedAt) {
       label: filename,
       source: `\u0417\u0430\u0433\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0439 \u0444\u0430\u0439\u043B \xAB${filename}\xBB`,
       symbol: "BTCUSDT",
-      intervalMinutes,
+      ,
       firstAt,
       lastAt,
       closes: orderedCloses,
@@ -13244,7 +13244,7 @@ var OKX = {
   label: "OKX BTC-USDT, 15m",
   symbol: "BTC-USDT",
   instId: "BTC-USDT",
-  intervalMinutes: 15,
+  : 15,
   pageLimit: 300,
   historyUrl: `${okxBase()}/api/v5/market/history-candles`
 };
@@ -13276,7 +13276,7 @@ function parseOkxCandles(payload) {
     const low = finite(raw2[3]);
     const close = finite(raw2[4]);
     const confirm = String(raw2[8]);
-    if (!Number.isInteger(openTime) || openTime <= 0 || open === null || high === null || low === null || close === null) {
+    if (!Number.(openTime) || openTime <= 0 || open === null || high === null || low === null || close === null) {
       dropped += 1;
       continue;
     }
@@ -13298,9 +13298,9 @@ function parseOkxCandles(payload) {
   bars.sort((a, b) => a.openTime - b.openTime);
   return { ok: true, bars, dropped, duplicates };
 }
-function toBars(times, closes, intervalMs) {
+function toBars(times, closes, ) {
   const bars = [];
-  const step = intervalMs > 0 ? intervalMs : 9e5;
+  const step =  > 0 ?  : 9e5;
   const timed = times !== null && times.length === closes.length;
   for (let i = 0; i < closes.length; i++) {
     const close = closes[i] ?? 0;
@@ -13312,7 +13312,7 @@ function toBars(times, closes, intervalMs) {
 function historyUrl(venue, after) {
   const params = new URLSearchParams({
     instId: venue.instId,
-    bar: `${venue.intervalMinutes}m`,
+    bar: `${venue.}m`,
     limit: String(venue.pageLimit)
   });
   if (after !== null) params.set("after", String(after));
@@ -13323,7 +13323,7 @@ function historyUrl(venue, after) {
 var VOL_WINDOW = 48;
 var MIN_RETURNS = 200;
 var TAIL_QUANTILE = 0.9;
-var SPARK_POINTS = 96;
+var  = 96;
 var SPARK_WIDTH = 300;
 var SPARK_HEIGHT = 64;
 var REGIME_LABELS = ["\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u044B\u0439 \u0440\u044B\u043D\u043...
@@ -13435,7 +13435,7 @@ function regimeLabel(index) {
   return REGIME_LABELS[index] ?? REGIME_LABELS[1] ?? "";
 }
 function sparkPaths(closes) {
-  const slice = closes.slice(-SPARK_POINTS);
+  const slice = closes.slice(-);
   if (slice.length < 2) return { line: "", area: "" };
   let min = Number.POSITIVE_INFINITY;
   let max = Number.NEGATIVE_INFINITY;
@@ -13446,12 +13446,12 @@ function sparkPaths(closes) {
   const span = max - min || 1;
   const pad = 3;
   const stepX = (SPARK_WIDTH - 2 * pad) / (slice.length - 1);
-  const points = slice.map((value, index) => {
+  const  = slice.map((value, index) => {
     const x = pad + index * stepX;
     const y = SPARK_HEIGHT - pad - (value - min) / span * (SPARK_HEIGHT - 2 * pad);
     return `${x.toFixed(2)},${y.toFixed(2)}`;
   });
-  const line = `M${points.join(" L")}`;
+  const line = `M${.join(" L")}`;
   const area = `${line} L${(SPARK_WIDTH - pad).toFixed(2)},${SPARK_HEIGHT} L${pad.toFixed(2)},${SPARK_HEIGHT} Z`;
   return { line, area };
 }
@@ -13515,8 +13515,8 @@ function buildModel(dataset) {
       break;
     }
   }
-  const interval = dataset.intervalMinutes > 0 ? dataset.intervalMinutes : 15;
-  const barsPerDay = Math.max(1, Math.round(24 * 60 / interval));
+  const  = dataset. > 0 ? dataset. : 15;
+  const barsPerDay = Math.max(1, Math.round(24 * 60 / ));
   const dayVol = currentVol * Math.sqrt(barsPerDay);
   const paths = sparkPaths(closes);
   let minPrice = Number.POSITIVE_INFINITY;
@@ -13532,7 +13532,7 @@ function buildModel(dataset) {
   return {
     bars: closes.length,
     returns: returns.length,
-    intervalMinutes: interval,
+    : ,
     firstPrice: closes[0] ?? 0,
     lastPrice: closes[closes.length - 1] ?? 0,
     minPrice,
@@ -13576,12 +13576,12 @@ import { DatabaseSync as DatabaseSync2 } from "node:sqlite";
 var db = new DatabaseSync2(appDataPath("extreme-log.sqlite"));
 db.exec(`
   CREATE TABLE IF NOT EXISTS entries (
-    id INTEGER PRIMARY KEY,
+    id  PRIMARY KEY,
     created_at TEXT NOT NULL,
     spot REAL NOT NULL,
     strike REAL NOT NULL,
     price_up REAL NOT NULL,
-    cost_points REAL NOT NULL,
+     REAL NOT NULL,
     stake REAL NOT NULL,
     side TEXT NOT NULL,
     model_probability REAL NOT NULL,
@@ -13597,7 +13597,7 @@ function toEntry(row) {
     spot: row.spot,
     strike: row.strike,
     priceUp: row.price_up,
-    costPoints: row.cost_points,
+    : row.,
     stake: row.stake,
     side: row.side,
     modelProbability: row.model_probability,
@@ -13608,7 +13608,7 @@ function toEntry(row) {
 }
 function entries(limit = 50) {
   const rows = db.prepare(
-    `SELECT id, created_at, spot, strike, price_up, cost_points, stake, side,
+    `SELECT id, created_at, spot, strike, price_up, , stake, side,
               model_probability, edge, expected_profit, regime
          FROM entries
         ORDER BY id DESC
@@ -13619,8 +13619,8 @@ function entries(limit = 50) {
 function createEntry(input) {
   const createdAt = (/* @__PURE__ */ new Date()).toISOString();
   const result = db.prepare(
-    `INSERT INTO entries
-        (created_at, spot, strike, price_up, cost_points, stake, side,
+    `INSERT  entries
+        (created_at, spot, strike, price_up, , stake, side,
          model_probability, edge, expected_profit, regime)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).run(
@@ -13628,7 +13628,7 @@ function createEntry(input) {
     input.spot,
     input.strike,
     input.priceUp,
-    input.costPoints,
+    input.,
     input.stake,
     input.side,
     input.modelProbability,
@@ -13657,14 +13657,14 @@ function entryStats() {
 }
 db.exec(`
   CREATE TABLE IF NOT EXISTS series (
-    id INTEGER PRIMARY KEY CHECK (id = 1),
+    id  PRIMARY KEY CHECK (id = 1),
     venue TEXT,
     label TEXT NOT NULL,
     symbol TEXT NOT NULL,
-    interval_minutes INTEGER NOT NULL,
-    first_at INTEGER,
-    last_at INTEGER,
-    gaps INTEGER NOT NULL,
+      NOT NULL,
+    first_at ,
+    last_at ,
+    gaps  NOT NULL,
     fetched_at TEXT NOT NULL,
     filename TEXT,
     bars TEXT NOT NULL
@@ -13672,14 +13672,14 @@ db.exec(`
 `);
 db.exec(`
   CREATE TABLE IF NOT EXISTS dataset (
-    id INTEGER PRIMARY KEY CHECK (id = 1),
+    id  PRIMARY KEY CHECK (id = 1),
     label TEXT NOT NULL,
     filename TEXT,
     uploaded_at TEXT NOT NULL,
-    interval_minutes INTEGER NOT NULL,
-    first_at INTEGER,
-    last_at INTEGER,
-    gaps INTEGER NOT NULL,
+      NOT NULL,
+    first_at ,
+    last_at ,
+    gaps  NOT NULL,
     closes TEXT NOT NULL
   )
 `);
@@ -13696,7 +13696,7 @@ function decodeBars(text) {
     if (parts.length === 2) {
       const openTime2 = Number(parts[0]);
       const close2 = Number(parts[1]);
-      if (!Number.isInteger(openTime2) || !Number.isFinite(close2) || close2 <= 0) return null;
+      if (!Number.(openTime2) || !Number.isFinite(close2) || close2 <= 0) return null;
       const previous = bars.length > 0 ? bars[bars.length - 1].close : close2;
       bars.push({
         openTime: openTime2,
@@ -13713,7 +13713,7 @@ function decodeBars(text) {
     const high = Number(parts[2]);
     const low = Number(parts[3]);
     const close = Number(parts[4]);
-    if (!Number.isInteger(openTime) || !Number.isFinite(open) || !Number.isFinite(high) || !Number.i...
+    if (!Number.(openTime) || !Number.isFinite(open) || !Number.isFinite(high) || !Number.i...
       return null;
     }
     bars.push({ openTime, open, high, low, close });
@@ -13729,7 +13729,7 @@ function encodeBars(bars) {
 function loadSeries() {
   ensureMigrated();
   const row = db.prepare(
-    `SELECT venue, label, symbol, interval_minutes, first_at, last_at, gaps, fetched_at, filename, bars
+    `SELECT venue, label, symbol, , first_at, last_at, gaps, fetched_at, filename, bars
          FROM series WHERE id = 1`
   ).get();
   if (!row) return null;
@@ -13739,7 +13739,7 @@ function loadSeries() {
     venue: row.venue,
     label: row.label,
     symbol: row.symbol,
-    intervalMinutes: row.interval_minutes,
+    : row.,
     firstAt: row.first_at,
     lastAt: row.last_at,
     gaps: row.gaps,
@@ -13750,13 +13750,13 @@ function loadSeries() {
 }
 function saveSeries(series) {
   db.prepare(
-    `INSERT INTO series (id, venue, label, symbol, interval_minutes, first_at, last_at, gaps, fetched_at, filename, bars)
+    `INSERT  series (id, venue, label, symbol, , first_at, last_at, gaps, fetched_at, filename, bars)
      VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET
        venue = excluded.venue,
        label = excluded.label,
        symbol = excluded.symbol,
-       interval_minutes = excluded.interval_minutes,
+        = excluded.,
        first_at = excluded.first_at,
        last_at = excluded.last_at,
        gaps = excluded.gaps,
@@ -13767,7 +13767,7 @@ function saveSeries(series) {
     series.venue,
     series.label,
     series.symbol,
-    series.intervalMinutes,
+    series.,
     series.firstAt,
     series.lastAt,
     series.gaps,
@@ -13782,7 +13782,7 @@ function clearSeries() {
 }
 function loadLegacyCloses() {
   const row = db.prepare(
-    `SELECT label, filename, uploaded_at, interval_minutes, closes
+    `SELECT label, filename, uploaded_at, , closes
          FROM dataset WHERE id = 1`
   ).get();
   if (!row) return null;
@@ -13797,7 +13797,7 @@ function loadLegacyCloses() {
     label: row.label,
     filename: row.filename,
     uploadedAt: row.uploaded_at,
-    intervalMinutes: row.interval_minutes,
+    : row.,
     closes
   };
 }
@@ -13805,12 +13805,12 @@ function migrateLegacySeries() {
   if (loadSeries()) return;
   const legacy = loadLegacyCloses();
   if (!legacy) return;
-  const step = Math.max(1, legacy.intervalMinutes) * 6e4;
+  const step = Math.max(1, legacy.) * 6e4;
   saveSeries({
     venue: null,
     label: legacy.label,
     symbol: "BTCUSDT",
-    intervalMinutes: legacy.intervalMinutes,
+    : legacy.,
     firstAt: null,
     lastAt: null,
     gaps: 0,
@@ -13836,9 +13836,9 @@ function builtinDataset() {
     label: BUILTIN.label,
     source: `${BUILTIN.source}, \u0441\u043D\u0438\u043C\u043E\u043A ${BUILTIN.fetchedAt}`,
     symbol: BUILTIN.symbol,
-    intervalMinutes: BUILTIN.intervalMinutes,
+    : BUILTIN.,
     firstAt: BUILTIN.startAt,
-    lastAt: BUILTIN.startAt + (BUILTIN.bars - 1) * BUILTIN.intervalMinutes * 6e4,
+    lastAt: BUILTIN.startAt + (BUILTIN.bars - 1) * BUILTIN. * 6e4,
     closes: builtinCloses(),
     times: null,
     gaps: 0,
@@ -13850,7 +13850,7 @@ function builtinDataset() {
 function timesOf(dataset) {
   if (dataset.times) return dataset.times;
   if (dataset.firstAt === null) return null;
-  const step = Math.max(1, dataset.intervalMinutes) * 6e4;
+  const step = Math.max(1, dataset.) * 6e4;
   const out = [];
   for (let index = 0; index < dataset.closes.length; index++) out.push(dataset.firstAt + index * step);
   return out;
@@ -13859,10 +13859,10 @@ function datasetHasTime(dataset) {
   return timesOf(dataset) !== null;
 }
 function barsOf(dataset) {
-  return toBars(timesOf(dataset), dataset.closes, dataset.intervalMinutes * 6e4);
+  return toBars(timesOf(dataset), dataset.closes, dataset. * 6e4);
 }
 function candlesOf(dataset) {
-  const step = Math.max(1, dataset.intervalMinutes) * 6e4;
+  const step = Math.max(1, dataset.) * 6e4;
   const source = dataset.candles;
   if (source && source.length === dataset.closes.length) {
     const out = [];
@@ -13879,7 +13879,7 @@ function candlesOf(dataset) {
     }
     return out;
   }
-  return syntheticCandles(dataset.closes, timesOf(dataset), dataset.intervalMinutes);
+  return syntheticCandles(dataset.closes, timesOf(dataset), dataset.);
 }
 function fromStored(series) {
   const bars = series.bars;
@@ -13888,7 +13888,7 @@ function fromStored(series) {
     label: series.label,
     source: series.venue === "okx-spot" ? "OKX public REST /api/v5/market/history-candles" : series....
     symbol: series.symbol,
-    intervalMinutes: series.intervalMinutes,
+    : series.,
     firstAt: series.firstAt,
     lastAt: series.lastAt,
     closes: bars.map((bar) => bar.close),
@@ -13925,7 +13925,7 @@ function persist(dataset, fetchedAt) {
     venue: dataset.venue,
     label: dataset.label,
     symbol: dataset.symbol,
-    intervalMinutes: dataset.intervalMinutes,
+    : dataset.,
     firstAt: dataset.firstAt,
     lastAt: dataset.lastAt,
     gaps: dataset.gaps,
@@ -13940,11 +13940,11 @@ function persist(dataset, fetchedAt) {
     }))
   });
 }
-function gapsOf(bars, intervalMs) {
+function gapsOf(bars, ) {
   let gaps = 0;
   for (let i = 1; i < bars.length; i++) {
     const diff = (bars[i]?.openTime ?? 0) - (bars[i - 1]?.openTime ?? 0);
-    if (Math.abs(diff - intervalMs) > intervalMs * 0.25) gaps += 1;
+    if (Math.abs(diff - ) >  * 0.25) gaps += 1;
   }
   return gaps;
 }
@@ -13956,7 +13956,7 @@ function compose2(base, input, sameVenue) {
   const bars = [];
   for (const bar of byTime.values()) bars.push(bar);
   bars.sort((a, b) => a.openTime - b.openTime);
-  return { bars, gaps: gapsOf(bars, input.intervalMinutes * 6e4) };
+  return { bars, gaps: gapsOf(bars, input. * 6e4) };
 }
 function applyBarsChecked(input) {
   if (input.bars.length === 0) return { ok: false, error: "\u0411\u0438\u0440\u0436\u0430 \u043D\u04...
@@ -13978,7 +13978,7 @@ function applyBarsChecked(input) {
     label: input.label,
     source: input.source,
     symbol: input.symbol,
-    intervalMinutes: input.intervalMinutes,
+    : input.,
     firstAt: first.openTime,
     lastAt: last.openTime,
     closes: bars.map((bar) => bar.close),
@@ -14180,7 +14180,7 @@ async function fetchFresh(venue, saved, options = {}) {
   bars.sort((a, b) => a.openTime - b.openTime);
   return { ok: true, bars: bars.slice(-MAX_FETCH_BARS), pages, dropped, lastUrl };
 }
-var MIN_REFRESH_INTERVAL_MS = 6e4;
+var  = 6e4;
 function decideRefresh(input) {
   if (input.venueId !== OKX.id) {
     return {
@@ -14192,7 +14192,7 @@ function decideRefresh(input) {
   if (input.lastAt === null || input.bars < input.minBars) {
     return { kind: "replace", pages: BACKFILL_PAGES, reason: "\u0420\u044F\u0434 \u043A\u043E\u0440\...
   }
-  const barMs = Math.max(1, input.intervalMinutes) * 6e4;
+  const barMs = Math.max(1, input.) * 6e4;
   const age = Math.max(0, input.now - input.lastAt);
   if (age < barMs) return { kind: "skip", reason: "\u0420\u044F\u0434 \u0441\u0432\u0435\u0436\u0438...
   const missed = Math.ceil(age / barMs);
@@ -14200,7 +14200,7 @@ function decideRefresh(input) {
 }
 function shouldAttempt(lastAttemptAt, now) {
   if (lastAttemptAt === null || !Number.isFinite(lastAttemptAt)) return true;
-  return now - lastAttemptAt >= MIN_REFRESH_INTERVAL_MS;
+  return now - lastAttemptAt >= ;
 }
 
 // src/refresh.ts
@@ -14294,7 +14294,7 @@ async function runRefresh(options) {
     bars: active.model.bars,
     lastAt: dataset.lastAt,
     now,
-    intervalMinutes: dataset.intervalMinutes,
+    : dataset.,
     minBars: MIN_BARS
   });
   if (decision.kind === "skip") {
@@ -14327,7 +14327,7 @@ async function runRefresh(options) {
     venue: venue.id,
     label: venue.label,
     symbol: venue.symbol,
-    intervalMinutes: venue.intervalMinutes,
+    : venue.,
     bars: fetched.bars,
     source: `${venue.label}: \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u0432\u0435\u0447\u0438 OKX`
   });
@@ -14371,7 +14371,7 @@ function parseTrade(fields) {
   const strikeRaw = fields.strike;
   const strike = strikeRaw === void 0 || strikeRaw === null || String(strikeRaw).trim() === "" ? spot : toNumber2(strikeRaw);
   const priceUp = toNumber2(fields.price);
-  const costPoints = fields.costs === void 0 || fields.costs === null || String(fields.costs).trim()...
+  const  = fields.costs === void 0 || fields.costs === null || String(fields.costs).trim()...
   const stakeRaw = fields.stake;
   const stake = stakeRaw === void 0 || stakeRaw === null || String(stakeRaw).trim() === "" ? 1e3 : toNumber2(stakeRaw);
   if (!Number.isFinite(spot) || spot <= 0) return { ok: false, error: "\u0423\u043A\u0430\u0436\u043...
@@ -14379,7 +14379,7 @@ function parseTrade(fields) {
   if (!Number.isFinite(priceUp) || priceUp <= 0 || priceUp >= 1) {
     return { ok: false, error: "\u0426\u0435\u043D\u0430 Up \u0437\u0430\u0434\u0430\u0451\u0442\u04...
   }
-  if (!Number.isFinite(costPoints) || costPoints < 0 || costPoints > 20) {
+  if (!Number.isFinite() ||  < 0 ||  > 20) {
     return { ok: false, error: "\u0418\u0437\u0434\u0435\u0440\u0436\u043A\u0438 \u0437\u0430\u0434\...
   }
   if (!Number.isFinite(stake) || stake < 0) return { ok: false, error: "\u0421\u0442\u0430\u0432\u04...
@@ -14392,7 +14392,7 @@ function parseTrade(fields) {
       spot: Math.round(spot * 100) / 100,
       strike: Math.round(strike * 100) / 100,
       priceUp,
-      costPoints,
+      ,
       stake
     }
   };
@@ -14415,7 +14415,7 @@ function outlook(side, modelProbability, price2, costs) {
 function evaluateTrade(model, input) {
   const move = Math.log(input.strike / input.spot);
   const probabilities = probabilitiesFor(model, move);
-  const costs = input.costPoints / 100;
+  const costs = input. / 100;
   const up = outlook("up", probabilities.up, input.priceUp, costs);
   const down = outlook("down", probabilities.down, 1 - input.priceUp, costs);
   const best = up.edge >= down.edge ? up : down;
@@ -14455,8 +14455,8 @@ var ru = (value, digits = 1) => value.toLocaleString("ru-RU", { minimumFractionD
 var STALE_BARS = 8;
 var CONFIDENT_EXCEEDANCES = 150;
 var USABLE_EXCEEDANCES = 60;
-function freshness(lastAt, intervalMinutes, now) {
-  const barMs = Math.max(1, intervalMinutes) * 6e4;
+function freshness(lastAt, , now) {
+  const barMs = Math.max(1, ) * 6e4;
   if (lastAt === null || !Number.isFinite(lastAt)) {
     return { bars: null, stale: false, text: "\u0423 \u0440\u044F\u0434\u0430 \u043D\u0435\u0442 \u0...
   }
@@ -14467,7 +14467,7 @@ function freshness(lastAt, intervalMinutes, now) {
   if (bars <= STALE_BARS) {
     return { bars, stale: false, text: `\u0420\u044F\u0434 \u043E\u0442\u0441\u0442\u0430\u043B \u04...
   }
-  const hours = bars * intervalMinutes / 60;
+  const hours = bars *  / 60;
   const span = hours >= 48 ? `${Math.round(hours / 24)} \u0434\u043D.` : `${Math.round(hours)} \u0447`;
   return {
     bars,
@@ -14549,8 +14549,8 @@ function exitRules(side, fairPrice, barMinutes, kellyShare) {
 function advise(model, input, context) {
   const move = Math.log(input.strike / input.spot);
   const probabilities = probabilitiesFor(model, move);
-  const costs = input.costPoints / 100;
-  const barMinutes = context.intervalMinutes && context.intervalMinutes > 0 ? context.intervalMinute...
+  const costs = input. / 100;
+  const barMinutes = context. && context. > 0 ? context....
   const regime = model.regimes[probabilities.regimeIndex] ?? model.regimes[1];
   const pUp = probabilities.up;
   const pDown = probabilities.down;
@@ -14594,8 +14594,8 @@ function advise(model, input, context) {
   if (regime && regime.bars < 400) {
     cautions.push(`\u0412 \u0440\u0435\u0436\u0438\u043C\u0435 \xAB${regime.label}\xBB \u0432\u0441\...
   }
-  if (input.costPoints >= 3) {
-    cautions.push(`\u0418\u0437\u0434\u0435\u0440\u0436\u043A\u0438 ${ru(input.costPoints)} \u043F.\...
+  if (input. >= 3) {
+    cautions.push(`\u0418\u0437\u0434\u0435\u0440\u0436\u043A\u0438 ${ru(input.)} \u043F.\...
   }
   const zoneText = thresholds.upEntry === null && thresholds.downEntry === null ? "\u0442\u043E\u044...
   if (fresh.stale) {
@@ -14802,25 +14802,25 @@ function geometry(input) {
     priceToY: (price2) => PAD_TOP + (max - price2) / (max - min) * PLOT_HEIGHT
   };
 }
-var timeFormat = new Intl.DateTimeFormat("ru-RU", {
+var timeFormat = new .DateTimeFormat("ru-RU", {
   hour: "2-digit",
   minute: "2-digit",
   timeZone: "Europe/Moscow"
 });
-var dayFormat = new Intl.DateTimeFormat("ru-RU", {
+var dayFormat = new .DateTimeFormat("ru-RU", {
   day: "2-digit",
   month: "2-digit",
   timeZone: "Europe/Moscow"
 });
-var fullFormat = new Intl.DateTimeFormat("ru-RU", {
+var fullFormat = new .DateTimeFormat("ru-RU", {
   day: "2-digit",
   month: "2-digit",
   hour: "2-digit",
   minute: "2-digit",
   timeZone: "Europe/Moscow"
 });
-function tickLabel(at, intervalMinutes) {
-  if (intervalMinutes >= 1440) return dayFormat.format(new Date(at));
+function tickLabel(at, ) {
+  if ( >= 1440) return dayFormat.format(new Date(at));
   return timeFormat.format(new Date(at));
 }
 function fullLabel(at) {
@@ -14908,7 +14908,7 @@ function buildChart(input) {
       if (!candle) continue;
       const center = geo.left + geo.slot * (position + 0.5);
       const anchor = position === 0 ? "start" : position === candles.length - 1 ? "end" : "middle";
-      const caption = timeKnown ? tickLabel(candle.openTime, input.intervalMinutes) : barLabel(position);
+      const caption = timeKnown ? tickLabel(candle.openTime, input.) : barLabel(position);
       timeParts.push(
         `<text x="${center.toFixed(2)}" y="${CHART_HEIGHT - 6}" class="chart__axis chart__axis--x" t...
       );
@@ -14942,7 +14942,7 @@ var signedPct = (value, digits = 1) => {
     maximumFractionDigits: digits
   })} \u043F.\u043F.`;
 };
-var signedPoints = (value, digits = 2) => {
+var  = (value, digits = 2) => {
   const sign = value > 0 ? "+" : value < 0 ? "\u2212" : "";
   return `${sign}${Math.abs(value).toLocaleString("ru-RU", {
     minimumFractionDigits: digits,
@@ -14974,7 +14974,7 @@ function navigation() {
     { href: "#data", label: "\u0414\u0430\u043D\u043D\u044B\u0435" }
   ];
 }
-var dateTimeFormat = new Intl.DateTimeFormat("ru-RU", {
+var dateTimeFormat = new .DateTimeFormat("ru-RU", {
   day: "numeric",
   month: "short",
   year: "numeric",
@@ -14986,11 +14986,11 @@ function moment(at) {
   if (at === null || !Number.isFinite(at)) return "\u043D\u0435\u0442 \u0432 \u0444\u0430\u0439\u043B\u0435";
   return dateTimeFormat.format(new Date(at));
 }
-function sourceAge(lastAt, intervalMinutes) {
+function sourceAge(lastAt, ) {
   if (lastAt === null) {
     return { text: "\u0412 \u0444\u0430\u0439\u043B\u0435 \u043D\u0435\u0442 \u043A\u0430\u043B\u043...
   }
-  const barMs = Math.max(1, intervalMinutes) * 6e4;
+  const barMs = Math.max(1, ) * 6e4;
   const bars = Math.max(0, Math.round((Date.now() - lastAt) / barMs));
   if (bars <= 1) {
     return { text: "\u0420\u044F\u0434 \u0441\u0432\u0435\u0436\u0438\u0439: \u043F\u043E\u0441\u043...
@@ -15019,20 +15019,20 @@ function venueName(venue) {
 }
 function dataCard(data, refresh) {
   const { dataset, model, builtAt } = data;
-  const age = sourceAge(dataset.lastAt, dataset.intervalMinutes);
+  const age = sourceAge(dataset.lastAt, dataset.);
   const change = changePercent(model);
   const uploaded = dataset.kind === "uploaded";
-  const interval = dataset.intervalMinutes >= 60 ? `${(dataset.intervalMinutes / 60).toFixed(dataset...
+  const  = dataset. >= 60 ? `${(dataset. / 60).toFixed(dataset...
   const gapsNote = dataset.gaps > 0 ? `${dataset.gaps} \u0440\u0430\u0437\u0440\u044B\u0432(\u043E\u...
   const built = Number.isFinite(Date.parse(builtAt)) ? Date.parse(builtAt) : null;
   return `<section class="card card--pad" id="data">
     <p class="section__title">\u0414\u0430\u043D\u043D\u044B\u0435 \u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A</p>
     <div class="kpis">
       <div class="kpi"><span class="kpi__label">\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A</sp...
-    dataset.kind === "venue" ? `${venueName(dataset.venue)}, ${dataset.intervalMinutes} \u043C\u0438...
+    dataset.kind === "venue" ? `${venueName(dataset.venue)}, ${dataset.} \u043C\u0438...
   )}</span></div>
       <div class="kpi"><span class="kpi__label">\u0411\u0430\u0440\u043E\u0432</span><span class="kp...
-      <div class="kpi"><span class="kpi__label">\u0428\u0430\u0433</span><span class="kpi__value">${interval}</span></div>
+      <div class="kpi"><span class="kpi__label">\u0428\u0430\u0433</span><span class="kpi__value">${}</span></div>
       <div class="kpi"><span class="kpi__label">\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u04...
     </div>
     <dl class="facts">
@@ -15050,7 +15050,7 @@ function dataCard(data, refresh) {
     ${diagnosticsBlock(refresh)}
     <form method="post" action="refresh" class="actions" id="refresh-form">
       <button class="btn-primary" type="submit">\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0...
-      <span class="hint hint--inline">\u041F\u0440\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\...
+      <span class=" --inline">\u041F\u0440\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\...
     </form>
     <form class="stack" method="post" action="data" enctype="multipart/form-data" id="data-form">
       <input type="hidden" name="action" value="upload" />
@@ -15058,7 +15058,7 @@ function dataCard(data, refresh) {
       <p class="actions"><button class="btn-primary" type="submit">\u0417\u0430\u0433\u0440\u0443\u0...
     </form>
     ${uploaded ? `<form method="post" action="data"><input type="hidden" name="action" value="reset"
-    <p class="hint">\u0424\u043E\u0440\u043C\u0430\u0442: \u043A\u043E\u043B\u043E\u043D\u043A\u0430...
+    <p class="">\u0424\u043E\u0440\u043C\u0430\u0442: \u043A\u043E\u043B\u043E\u043D\u043A\u0430...
   </section>`;
 }
 function diagnosticsBlock(refresh) {
@@ -15075,7 +15075,7 @@ function diagnosticsBlock(refresh) {
       <div><dt>\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0437\u0430\u043F\u0440\u043E...
     </dl>
     ${warnings === "" ? "" : `<ul class="cautions">${warnings}</ul>`}
-    <p class="hint">\u041F\u043E\u043B\u0435 \u0434\u043E\u043C\u0435\u043D\u043E\u0432 \u0432 \u043...
+    <p class="">\u041F\u043E\u043B\u0435 \u0434\u043E\u043C\u0435\u043D\u043E\u0432 \u0432 \u043...
   </details>`;
 }
 function refreshNote(refresh) {
@@ -15126,7 +15126,7 @@ function modelSummary(model) {
         <tbody>${regimes}</tbody>
       </table>
     </div>
-    <p class="hint">\u041F\u043E\u0440\u043E\u0433 u \u2014 90-\u0439 \u043F\u0440\u043E\u0446\u0435...
+    <p class="">\u041F\u043E\u0440\u043E\u0433 u \u2014 90-\u0439 \u043F\u0440\u043E\u0446\u0435...
   </section>`;
 }
 function resultCard(view) {
@@ -15168,7 +15168,7 @@ function resultCard(view) {
       <div class="kpi"><span class="kpi__label">\u0414\u043E\u043B\u044F \u041A\u0435\u043B\u043B\u0...
       <div class="kpi"><span class="kpi__label">\u0420\u0435\u0436\u0438\u043C</span><span class="kp...
     </div>
-    <p class="hint">\u041E\u0436\u0438\u0434\u0430\u043D\u0438\u0435 \u2014 \u0434\u043E\u043B\u044F...
+    <p class="">\u041E\u0436\u0438\u0434\u0430\u043D\u0438\u0435 \u2014 \u0434\u043E\u043B\u044F...
   </section>`;
 }
 function chartHref(view, timeframe, depth) {
@@ -15178,7 +15178,7 @@ function chartHref(view, timeframe, depth) {
   query.set("spot", String(view.spot));
   query.set("strike", String(view.strike));
   query.set("price", String(view.priceUp));
-  query.set("costs", String(view.costPoints));
+  query.set("costs", String(view.));
   query.set("stake", String(view.stake));
   return `?${query.toString()}#chart`;
 }
@@ -15189,7 +15189,7 @@ function chartCard(view, chart) {
     candles: chart.candles,
     spot: view.spot > 0 ? view.spot : null,
     strike: view.strike > 0 ? view.strike : null,
-    intervalMinutes: timeframe ? timeframe.minutes : 15,
+    : timeframe ? timeframe.minutes : 15,
     timeKnown: chart.timeKnown
   });
   const first = chart.candles[0] ?? null;
@@ -15226,8 +15226,8 @@ function chartCard(view, chart) {
       ${built.svg}
       <div class="chart__tip" data-chart-tip hidden></div>
     </div>
-    <p class="hint hint--inline">${windowCaption} \u0412\u0441\u0435\u0433\u043E \u0432 \u0440\u044F...
-    <p class="hint">${escapeHTML(sourceNote)} \u041B\u0438\u043D\u0438\u044F \xAB\u0441\u043F\u043E\...
+    <p class=" --inline">${windowCaption} \u0412\u0441\u0435\u0433\u043E \u0432 \u0440\u044F...
+    <p class="">${escapeHTML(sourceNote)} \u041B\u0438\u043D\u0438\u044F \xAB\u0441\u043F\u043E\...
   </section>`;
 }
 var fix = (value, digits) => value.toLocaleString("ru-RU", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -15301,10 +15301,10 @@ function adviceCard(advice) {
     ${trigger}
     ${kpis}
     ${adviceGauge(advice)}
-    <p class="hint">\u0428\u043A\u0430\u043B\u0430 \u2014 \u0446\u0435\u043D\u0430 Up \u0432 \u0434\...
+    <p class="">\u0428\u043A\u0430\u043B\u0430 \u2014 \u0446\u0435\u043D\u0430 Up \u0432 \u0434\...
     ${exits ? `<p class="advice__subtitle">\u041A\u043E\u0433\u0434\u0430 \u0432\u044B\u0445\u043E\u...
     ${cautions}
-    <p class="hint">\u0420\u0435\u0436\u0438\u043C \u0440\u0430\u0441\u0447\u0451\u0442\u0430: ${esc...
+    <p class="">\u0420\u0435\u0436\u0438\u043C \u0440\u0430\u0441\u0447\u0451\u0442\u0430: ${esc...
   </section>`;
 }
 function calculator(view, demoPrice) {
@@ -15335,12 +15335,12 @@ function scanner(rows, spot) {
         <td class="num">${pct(row.up)}</td>
         <td class="num">${pct(row.down)}</td>
         <td class="num col-optional">${pct(row.normalUp)}</td>
-        <td class="num">${signedPoints(row.tailGap)}</td>
+        <td class="num">${(row.tailGap)}</td>
       </tr>`
   ).join("");
   return `<section class="card card--pad" id="scan">
     <p class="section__title">\u0421\u043A\u0430\u043D\u0435\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439</p>
-    <p class="hint">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C Up \u0434\u04...
+    <p class="">\u0412\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C Up \u0434\u04...
     <div class="table-wrap">
       <table>
         <thead><tr><th>\u0423\u0434\u0430\u043B\u0435\u043D\u0438\u0435</th><th class="num col-optio...
@@ -15430,7 +15430,7 @@ function viewFromQuery(query, data) {
       spot,
       strike: numberFrom(strikeText, spot),
       priceUp: numberFrom(priceText, 0.5),
-      costPoints: numberFrom(costsText, 0.5),
+      : numberFrom(costsText, 0.5),
       stake: numberFrom(stakeText, 0),
       result: null,
       error: parsed.error
@@ -15440,7 +15440,7 @@ function viewFromQuery(query, data) {
     spot: parsed.input.spot,
     strike: parsed.input.strike,
     priceUp: parsed.input.priceUp,
-    costPoints: parsed.input.costPoints,
+    : parsed.input.,
     stake: parsed.input.stake,
     result: evaluateTrade(data.model, parsed.input),
     error: null
@@ -15451,7 +15451,7 @@ function adviceFor(data, view) {
   return advise(data.model, view.result.input, {
     lastAt: data.dataset.lastAt,
     now: Date.now(),
-    intervalMinutes: data.dataset.intervalMinutes
+    : data.dataset.
   });
 }
 function noticeOf(query) {
@@ -15574,7 +15574,7 @@ function createRoutes() {
         label: data.dataset.label,
         origin: data.dataset.source,
         symbol: data.dataset.symbol,
-        intervalMinutes: data.dataset.intervalMinutes,
+        : data.dataset.,
         bars: data.model.bars,
         firstAt: data.dataset.firstAt,
         lastAt: data.dataset.lastAt,
@@ -15656,7 +15656,7 @@ function createRoutes() {
       spot: parsed.input.spot,
       strike: parsed.input.strike,
       priceUp: parsed.input.priceUp,
-      costPoints: parsed.input.costPoints,
+      : parsed.input.,
       stake: parsed.input.stake,
       side: result.best.side,
       modelProbability: Math.round(result.best.modelProbability * 1e4) / 1e4,
@@ -15669,7 +15669,7 @@ function createRoutes() {
   ui.get("/api/entries", (context) => context.json({ ok: true, entries: entries() }));
   ui.post("/api/entries/:id/delete", (context) => {
     const id = Number(context.req.param("id"));
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Number.(id) || id <= 0) {
       return context.json({ ok: false, error: "\u041D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 \u04...
     }
     if (!removeEntry(id)) return context.json({ ok: false, error: "\u0417\u0430\u043F\u0438\u0441\u0...
@@ -15685,7 +15685,7 @@ function createRoutes() {
       spot: parsed.input.spot,
       strike: parsed.input.strike,
       priceUp: parsed.input.priceUp,
-      costPoints: parsed.input.costPoints,
+      : parsed.input.,
       stake: parsed.input.stake,
       side: result.best.side,
       modelProbability: Math.round(result.best.modelProbability * 1e4) / 1e4,
@@ -15697,7 +15697,7 @@ function createRoutes() {
       spot: String(parsed.input.spot),
       strike: String(parsed.input.strike),
       price: String(parsed.input.priceUp),
-      costs: String(parsed.input.costPoints),
+      costs: String(parsed.input.),
       stake: String(parsed.input.stake),
       notice: "\u0420\u0430\u0441\u0447\u0451\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D...
     });
@@ -15705,7 +15705,7 @@ function createRoutes() {
   });
   ui.post("/entries/:id/delete", (context) => {
     const id = Number(context.req.param("id"));
-    if (Number.isInteger(id) && id > 0) removeEntry(id);
+    if (Number.(id) && id > 0) removeEntry(id);
     return context.redirect(screenPath("notice=\u0417\u0430\u043F\u0438\u0441\u044C \u0443\u0434\u04...
   });
   return ui;

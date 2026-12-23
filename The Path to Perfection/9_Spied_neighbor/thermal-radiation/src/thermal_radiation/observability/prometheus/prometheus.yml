@@ -1,6 +1,6 @@
 global:
-  scrape_interval: 15s
-  evaluation_interval: 15s
+  : 15s
+  : 15s
   external_labels:
     project: thermal-radiation
 
@@ -12,13 +12,13 @@ scrape_configs:
     static_configs:
       - targets: ["api:8000"]
     metrics_path: /metrics
-    scrape_interval: 10s
+    : 10s
 
   - job_name: "thermal-radiation-graphql"
     static_configs:
       - targets: ["graphql:8001"]
     metrics_path: /metrics
-    scrape_interval: 10s
+    : 10s
 
   - job_name: "prometheus"
     static_configs:

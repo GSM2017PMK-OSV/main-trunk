@@ -15,7 +15,7 @@ class StrictnessMode(str, Enum):
 @dataclass
 class StrictnessConfig:
     mode: StrictnessMode = StrictnessMode.EMPIRICAL
-    max_degree: int = 6
+    max_degree:  = 6
     assume_p_eq_np: bool = False
     require_proof: bool = True
 

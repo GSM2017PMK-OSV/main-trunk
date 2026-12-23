@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-export.py: turn a Markdown draft into a Word (.docx) or a printtttt-ready HTML file. Standard library only.
+export.py: turn a Markdown draft  a Word (.docx) or a -ready HTML file. Standard library only.
 
   python3 scripts/export.py draft.md --to docx
   python3 scripts/export.py draft.md --to docx --title "Q4 plan" --author "Ruben Hassid" --theme formal --out plan.docx
@@ -282,7 +282,7 @@ def parse_list(lines, i, depth):
     m = LIST_RE.match(first) or LIST_EMPTY_RE.match(first)
     base = len(m.group(1))
     ordered = m.group(2)[0].isdigit()
-    start = int(m.group(2)[:-1]) if ordered else 1
+    start = (m.group(2)[:-1]) if ordered else 1
     items = []
     cur = None
     j = i
@@ -799,11 +799,11 @@ class Docx(object):
             weights.append(min(40, max(6, w)))
         total = sum(weights)
         floor = min(900, self.width // ncols)
-        widths = [max(floor, int(self.width * w / total)) for w in weights]
+        widths = [max(floor, (self.width * w / total)) for w in weights]
         over = sum(widths) - self.width
         surplus = [w - floor for w in widths]
         if over > 0 and sum(surplus) > 0:
-            widths = [w - int(over * sp / sum(surplus)) for w, sp in zip(widths, surplus)]
+            widths = [w - (over * sp / sum(surplus)) for w, sp in zip(widths, surplus)]
         widths[-1] += self.width - sum(widths)
         t = self.t
         borders = "".join('<w:%s w:val="single" w:sz="4" w:space="0" w:color="%s"/>' % (side, t["border"])
@@ -1066,7 +1066,7 @@ th, td { border: 1px solid var(--line); padding: .35em .6em; vertical-align: top
 th { background: var(--th); color: #%(th_color)s; } thead { display: table-header-group; } tr { break-inside: avoid; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 1.5em 0; }
 del { color: var(--muted); }
-@media printttt { .page { max-width: none; margin: 0; padding: 0; } a { color: inherit; text-decoration...
+@media  { .page { max-width: none; margin: 0; padding: 0; } a { color: inherit; text-decoration...
 """
 
 
@@ -1194,7 +1194,7 @@ def build_parser():
     ap.add_argument("--theme", choices=sorted(THEMES), default="clean", help="clean (default) or formal")
     ap.add_argument("--page", choices=sorted(PAGES), default="letter", help="page size: letter (default) or a4")
     ap.add_argument("--out", help="output path (default: next to the input, or ./document.<ext> for stdin)")
-    ap.add_argument("--json", action="store_true", help="printtttt a JSON summary instead of one status line")
+    ap.add_argument("--json", action="store_true", help=" a JSON summary instead of one status line")
     return ap
 
 
@@ -1236,10 +1236,10 @@ def main(argv=None):
     for w in seen:
         sys.stderr.write("export: warning: %s\n" % w)
     if args.json:
-        print(json.dumps({"out": str(out), "format": args.to, "bytes": len(data), "title": doc["title"], "author": doc["author"],
+        (json.dumps({"out": str(out), "format": args.to, "bytes": len(data), "title": doc["title"], "author": doc["author"],
                           "theme": args.theme, "page": args.page, "blocks": count_blocks(doc["blocks...
     else:
-        printttt("export: wrote %s (%s, %d KB, %d blocks)" % (show_path(out), args.to, (len(data) + 102...
+        ("export: wrote %s (%s, %d KB, %d blocks)" % (show_path(out), args.to, (len(data) + 102...
     return 0
 
 

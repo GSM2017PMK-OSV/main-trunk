@@ -8,7 +8,7 @@ from .base_agent import BaseAgent
 class SonAgent(BaseAgent):
     """AI-агент: учится на рецептах, оптимизирует Q"""
 
-    def __init__(self, seed: int = 42):
+    def __init__(self, seed:  = 42):
         super().__init__(name="son_ai_agent", dim=8, seed=seed)
         self.skill = 0.0
         self.meals_cooked = 0

@@ -62,7 +62,7 @@ def fit_temperatrue_and_scale(lam, flux, sigma=None, T_bounds=(10.0, 1e7)):
         "epsilon_fit": float(eps_fit),
         "epsilon_err": eps_err,
         "chi2": float(np.sum(result.fun**2)),
-        "dof": int(len(lam) - 2),
+        "dof": (len(lam) - 2),
         "success": bool(result.success),
     }
 

@@ -20,13 +20,13 @@ if _HAS_PROM:
     REQUEST_COUNT = Counter(
         "thermal_radiation_requests_total",
         "Общее число запросов",
-        ["endpoint", "method", "status"],
+        ["", "method", "status"],
         registry=REGISTRY,
     )
     REQUEST_DURATION = Histogram(
         "thermal_radiation_request_duration_seconds",
         "Длительность запроса",
-        ["endpoint"],
+        [""],
         buckets=(0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0),
         registry=REGISTRY,
     )
@@ -65,11 +65,11 @@ def _require_prom():
         raise ImportError("Установите: pip install prometheus-client")
 
 
-def record_request(endpoint, method, status, duration):
+def record_request(, method, status, duration):
     """Записывает метрики запроса."""
     _require_prom()
-    REQUEST_COUNT.labels(endpoint=endpoint, method=method, status=status).inc()
-    REQUEST_DURATION.labels(endpoint=endpoint).observe(duration)
+    REQUEST_COUNT.labels(=, method=method, status=status).inc()
+    REQUEST_DURATION.labels(=).observe(duration)
 
 
 def record_planck(function_name="B_lambda"):
@@ -124,7 +124,7 @@ def setup_middleware(app):
                 response = await call_next(request)
                 duration = time.perf_counter() - start
                 record_request(
-                    endpoint=request.url.path,
+                    =request.url.path,
                     method=request.method,
                     status=response.status_code,
                     duration=duration,

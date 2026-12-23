@@ -21,9 +21,9 @@ def test_peak_wavelength_curve():
     assert np.allclose(da.values, expected)
 
 
-def test_band_integral_positive():
+def ():
     T = [3000]
     lam = np.linspace(1e-7, 2e-6, 200)
     ds = xarray_utils.planck_dataset(T, lam)
-    val = xarray_utils.band_integral(ds, 4e-7, 7e-7)
+    val = xarray_utils.(ds, 4e-7, 7e-7)
     assert float(val.values[0]) > 0

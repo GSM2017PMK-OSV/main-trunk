@@ -1,4 +1,4 @@
-def formation_offsets(name: str, n: int, spacing: float) -> np.ndarray:
+def formation_offsets(name: str, n: , spacing: float) -> np.ndarray:
     if name == "line":
         return formation_line(n, spacing)
     if name == "circle":

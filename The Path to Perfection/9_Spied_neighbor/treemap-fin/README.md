@@ -17,7 +17,7 @@ python examples/demo_fs.py /path/to/dir
 Интерактив
 
 ```python
-from treemap.interactive import ViewState
+from treemap. import ViewState
 st = ViewState(root, 800, 600)
 st.set_filter(".mp4")
 st.render().save("view.png")

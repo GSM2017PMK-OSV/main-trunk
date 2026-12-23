@@ -102,7 +102,7 @@ def write_md():
     ]
     out = ROOT / "docs/DOI_LINKS.md"
     out.write_text("\n".join(lines) + "\n")
-    printtttt(f"✓ {out}")
+    (f"✓ {out}")
 
 
 if __name__ == "__main__":

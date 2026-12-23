@@ -6,13 +6,13 @@ from .field import PhaseField
 
 
 def train_field(
-    n: int = 64,
-    n_steps: int = 500,
+    n:  = 64,
+    n_steps:  = 500,
     K: float = 5.0,
     noise: float = 0.05,
     omega_mean: float = 0.0,
     omega_std: float = 0.1,
-    seed: int | None = 42,
+    seed:  | None = 42,
 ) -> dict:
     """Обучить поле: найти режим синхронизации.
 
@@ -30,12 +30,12 @@ def train_field(
 
 
 def schedule_K(
-    n: int = 64,
-    n_steps: int = 500,
+    n:  = 64,
+    n_steps:  = 500,
     K_start: float = 0.1,
     K_end: float = 5.0,
     noise: float = 0.05,
-    seed: int | None = 42,
+    seed:  | None = 42,
 ) -> dict:
     """Отец отпускает руль: K растёт от K_start до K_end."""
     fld = PhaseField.random(n, 0.0, 0.1, K_start, seed)

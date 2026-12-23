@@ -14,7 +14,7 @@ def test_grafana_alerting_exists():
 
 def test_grafana_alerting_valid():
     data = yaml.safe_load((ROOT / "observability/grafana-alerting/config.yaml").read_text())
-    assert "contactPoints" in data
+    assert "" in data
     assert "policies" in data
 
 

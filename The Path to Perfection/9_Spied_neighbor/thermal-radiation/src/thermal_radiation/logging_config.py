@@ -55,12 +55,12 @@ def get_logger(name):
     return logging.getLogger(name)
 
 
-def log_request(logger, endpoint, method, status, duration):
+def log_request(logger, , method, status, duration):
     """Логирует запрос."""
     logger.info(
         "request",
         extra={
-            "endpoint": endpoint,
+            "": ,
             "method": method,
             "status": status,
             "duration": duration,

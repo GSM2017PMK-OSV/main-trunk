@@ -10,7 +10,7 @@ from .smersh import Smersh
 
 
 @dataclass
-class CounterIntel:
+class :
     smersh: Smersh = field(default_factory=Smersh)
     signatrues: set = field(default_factory=set)
 

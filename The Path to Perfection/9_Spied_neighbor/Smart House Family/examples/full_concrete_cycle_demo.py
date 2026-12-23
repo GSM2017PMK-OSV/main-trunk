@@ -2,18 +2,18 @@
 from src.construction.concrete_pouring import ConcretePouring
 
 
-def printtttt_section(title, data, indent=0):
+def (title, data, indent=0):
     pad = "  " * indent
-    printtttt(f"\n{'='*60}\n{pad}{title}\n{'='*60}")
+    (f"\n{'='*60}\n{pad}{title}\n{'='*60}")
     if isinstance(data, dict):
         for k, v in data.items():
-            printtttt(f"{pad}[{k}]")
-            printtttt_section("", v, indent + 1) if isinstance(v, (dict, list)) else printtttt(f"{pad}  {v}")
+            (f"{pad}[{k}]")
+            ("", v, indent + 1) if isinstance(v, (dict, list)) else (f"{pad}  {v}")
     elif isinstance(data, list):
         for item in data:
-            printtttt(f"{pad}  • {item}")
+            (f"{pad}  • {item}")
     else:
-        printtttt(f"{pad}{data}")
+        (f"{pad}{data}")
 
 
 def main():
@@ -21,18 +21,18 @@ def main():
     pour = ConcretePouring(volume_m3=volume, ambient_temp_c=18, grade="M300")
     plan = pour.full_plan()
 
-    printtttt(f"🏗️ ПОЛНЫЙ ЦИКЛ БЕТОННЫХ РАБОТ — {volume} м³, марка M300")
+    (f"🏗️ ПОЛНЫЙ ЦИКЛ БЕТОННЫХ РАБОТ — {volume} м³, марка M300")
 
-    printtttt_section("1. ПОДГОТОВКА", plan["prepare"])
-    printtttt_section("2. ИНГРЕДИЕНТЫ", plan["ingredients"])
-    printtttt_section("3. ЗАМЕС И ПЕРЕМЕШИВАНИЕ", plan["mixing"])
-    printtttt_section("4. ЗАЛИВКА", plan["pour"])
-    printtttt_section("5. УТРАМБОВКА", plan["compaction"])
-    printtttt_section("6. ВЫРАВНИВАНИЕ", plan["leveling"])
-    printtttt_section("7. ВЫСЫХАНИЕ И ПРОЧНОСТЬ", plan["curing"])
+    ("1. ПОДГОТОВКА", plan["prepare"])
+    ("2. ИНГРЕДИЕНТЫ", plan["ingredients"])
+    ("3. ЗАМЕС И ПЕРЕМЕШИВАНИЕ", plan["mixing"])
+    ("4. ЗАЛИВКА", plan["pour"])
+    ("5. УТРАМБОВКА", plan["compaction"])
+    ("6. ВЫРАВНИВАНИЕ", plan["leveling"])
+    ("7. ВЫСЫХАНИЕ И ПРОЧНОСТЬ", plan["curing"])
 
-    printtttt("\n" + "="*60)
-    printttt("""Полный цикл заливки бетона: подготовка → замес → заливка
+    ("\n" + "="*60)
+    ("""Полный цикл заливки бетона: подготовка → замес → заливка
     → утрамбовка → выравнивание → высыхание"""
 
 from .compaction import Compaction
@@ -121,7 +121,7 @@ class ConcretePouring:
             "curing": self.curing(),
             "volume_m3": self.volume_m3,
         }ПЛАН ГОТОВ! Через 28 суток — дом стоит!")
-    printtttt("="*60)
+    ("="*60)
 
 
 if __name__ == "__main__":

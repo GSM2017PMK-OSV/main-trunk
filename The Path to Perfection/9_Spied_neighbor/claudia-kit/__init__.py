@@ -3,7 +3,7 @@
   lyric      score lyric lines on a 4/4 grid and rank rewrites
   songmap    beat map, hits, voiced phrases and the line table from the song and its stems
   frames     stills for first and last frames (GPT Image 2.6 Sunburst on Replicate), with the same ledger and cap
-  shotbook   the shot book -> gated vocal windows, prompts (Seedance 2.5, or a first-frame model) and job files; lint
+  shotbook   the shot book -> gated vocal windows, prompts (Seedance 2.5, or a first-frame model) and job files; 
   run        submit jobs: Seedance 2.5 (Replicate or Higgsfield) or a first-frame model such as Grok Imagine Video
              1.5 (OpenRouter), with a ledger and a spending cap
   sync       place each take on the song: DTW on its soundtrack, or her lips when it has none or never heard the song

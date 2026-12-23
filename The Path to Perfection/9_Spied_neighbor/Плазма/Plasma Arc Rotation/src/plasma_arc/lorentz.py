@@ -23,30 +23,30 @@ def azimuthal_force_density(J_r, J_z, B_r, B_z):
     return J_z * B_r - J_r * B_z
 
 
-def lorentz_force_on_curve(curve_points, current, field, n_samples=200):
+def lorentz_force_on_curve(, current, field, n_samples=200):
     """Полная сила Лоренца на кривую (дугу) с током I в поле B.
 
     Parameters
     ----------
-    curve_points : callable or (N,3) array
+     : callable or (N,3) array
         Параметризация кривой r(t), t∈[0,1] в декартовых координатах,
         либо массив точек (N,3).
     current : float
         Ток, А.
     field : MagneticField or callable
         Поле B(r) в декартовых координатах.
-    n_samples : int
+    n_samples : 
         Число точек дискретизации.
 
     Returns
     -------
     LorentzForce
     """
-    if callable(curve_points):
+    if callable():
         t = np.linspace(0, 1, n_samples)
-        P = np.array([curve_points(ti) for ti in t])
+        P = np.array([(ti) for ti in t])
     else:
-        P = np.asarray(curve_points, dtype=float)
+        P = np.asarray(, dtype=float)
         t = np.linspace(0, 1, len(P))
 
     dP = np.gradient(P, axis=0)

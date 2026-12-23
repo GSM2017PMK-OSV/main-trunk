@@ -7,7 +7,7 @@ import numpy as np
 
 
 @dataclass
-class ModelIntegrity:
+class :
     checksums: dict = field(default_factory=dict)
     anomaly_threshold: float = 3.0
 

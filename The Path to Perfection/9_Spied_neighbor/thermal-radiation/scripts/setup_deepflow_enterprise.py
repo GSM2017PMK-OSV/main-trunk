@@ -11,15 +11,15 @@ def check():
     config = ROOT / "observability/deepflow-enterprise/deepflow.yaml"
     assert compose.exists(), f"Нет {compose}"
     assert config.exists(), f"Нет {config}"
-    printtttt("✓ Конфигурация DeepFlow Enterprise на месте")
+    ("✓ Конфигурация DeepFlow Enterprise на месте")
     if not os.environ.get("DEEPFLOW_LICENSE"):
-        printtttt("⚠ DEEPFLOW_LICENSE не задан")
+        ("⚠ DEEPFLOW_LICENSE не задан")
     else:
-        printtttt("✓ DEEPFLOW_LICENSE задан")
-    printtttt()
-    printtttt("Запуск:")
-    printtttt("  cd observability/deepflow-enterprise && docker compose up -d")
-    printtttt("  UI: http://localhost:20416")
+        ("✓ DEEPFLOW_LICENSE задан")
+    ()
+    ("Запуск:")
+    ("  cd observability/deepflow-enterprise && docker compose up -d")
+    ("  UI: http://localhost:20416")
 
 
 if __name__ == "__main__":

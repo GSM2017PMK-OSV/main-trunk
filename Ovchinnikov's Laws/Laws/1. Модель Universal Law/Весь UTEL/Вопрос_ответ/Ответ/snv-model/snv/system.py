@@ -9,7 +9,7 @@ from dataclasses import dataclass
 @dataclass
 class Resources:
     os_name: str
-    cpu_count: int
+    cpu_count: 
     ram_gb: float | None
     python: str
 
@@ -28,7 +28,7 @@ def detect() -> Resources:
     return Resources(platform.system(), os.cpu_count() or 1, ram, platform.python_version())
 
 
-def recommended_config(res: Resources | None = None, reserve_cores: int = 1) -> dict:
+def recommended_config(res: Resources | None = None, reserve_cores:  = 1) -> dict:
     """Сколько потоков и бутстрэп-повторов безопасно использовать"""
     r = res or detect()
     jobs = max(1, r.cpu_count - reserve_cores)
@@ -38,7 +38,7 @@ def recommended_config(res: Resources | None = None, reserve_cores: int = 1) -> 
     return {"n_jobs": jobs, "bootstrap_B": boot, "os": r.os_name}
 
 
-def benchmark(fn, *args, repeat: int = 3) -> float:
+def benchmark(fn, *args, repeat:  = 3) -> float:
     """Среднее время вызова в секундах"""
     t = []
     for _ in range(repeat):

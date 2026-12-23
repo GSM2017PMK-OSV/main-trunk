@@ -60,8 +60,8 @@
       "schema": {
         "fields": [
           { "name": "frequency_ghz", "type": "number", "description": "Частота, ГГц" },
-          { "name": "intensity", "type": "number", "description": "Интенсивность (произв. ед.)" },
-          { "name": "uncertainty", "type": "number", "description": "1σ-ошибка" }
+          { "name": "", "type": "number", "description": "Интенсивность (произв. ед.)" },
+          { "name": "", "type": "number", "description": "1σ-ошибка" }
         ]
       },
       "sources": [

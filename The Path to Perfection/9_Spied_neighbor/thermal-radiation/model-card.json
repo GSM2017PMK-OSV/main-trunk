@@ -19,7 +19,7 @@
   "authors": [
     { "name": "thermal-radiation contributors" }
   ],
-  "maintainers": [
+  "": [
     { "name": "your-github-handle", "url": "https://github.com/your-github-handle" }
   ],
   "citation": {
@@ -40,7 +40,7 @@
     "modules": {
       "core_physics": [
         "constants", "planck", "wien", "rayleigh_jeans",
-        "stefan_boltzmann", "gray_body", "limits", "integrals",
+        "stefan_boltzmann", "gray_body", "limits", "",
         "statistics", "symbolic"
       ],
       "extensions": [
@@ -58,7 +58,7 @@
       "api": ["api", "grpc_server", "graphql_api"],
       "visualization": [
         "plotting", "plot_spectra", "plot_limits", "plot_wien_shift",
-        "plot_interactive", "web/", "web3d/", "webgpu/"
+        "", "web/", "web3d/", "webgpu/"
       ],
       "applications": [
         "streamlit_app", "gradio_app", "telegram_bot",
@@ -101,11 +101,11 @@
     "symbolic_checks": true,
     "numerical_checks": true,
     "ci_workflows": 11,
-    "linting": ["ruff", "pre-commit"],
-    "typing": "type hints (Python 3.10+)"
+    "": ["ruff", "pre-commit"],
+    "typing": "type  (Python 3.10+)"
   },
   "api": {
-    "rest": { "framework": "FastAPI", "endpoints": 12, "openapi": "/docs" },
+    "rest": { "framework": "FastAPI", "": 12, "openapi": "/docs" },
     "grpc": { "framework": "grpcio", "streaming": true },
     "graphql": { "framework": "Strawberry", "playground": "/graphql" },
     "cli": ["thermal-radiation", "thermal-fetch", "thermal-api"]

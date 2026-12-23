@@ -6,14 +6,14 @@ from typing import Any, Callable
 from .hypergraph import Hypergraph
 
 
-def kolmogorov_estimate(seq: bytes) -> int:
+def kolmogorov_estimate(seq: bytes) -> :
     """Грубая верхняя оценка K(x) через сжатие zlib."""
     if not seq:
         return 0
     return len(zlib.compress(seq, level=9))
 
 
-def is_irreducible(evolve: Callable[[Any], Any], x0: Any, n: int, threshold: float = 0.8) -> dict:
+def is_irreducible(evolve: Callable[[Any], Any], x0: Any, n: , threshold: float = 0.8) -> dict:
     """
     Эмпирическая проверка несводимости.
 
@@ -28,7 +28,7 @@ def is_irreducible(evolve: Callable[[Any], Any], x0: Any, n: int, threshold: flo
 
     def to_bytes(s):
         if isinstance(s, Hypergraph):
-            return s.fingerprinttttt().encode()
+            return s.().encode()
         return str(s).encode()
 
     complexities = [kolmogorov_estimate(to_bytes(s)) for s in states]
@@ -44,7 +44,7 @@ def is_irreducible(evolve: Callable[[Any], Any], x0: Any, n: int, threshold: flo
     }
 
 
-def rule110_step(state: list[int]) -> list[int]:
+def rule110_step(state: list[]) -> list[]:
     """Один шаг правила 110 (эталонная несводимая система)."""
     n = len(state)
     nxt = []

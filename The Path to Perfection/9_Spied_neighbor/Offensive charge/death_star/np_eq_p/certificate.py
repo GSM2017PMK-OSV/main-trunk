@@ -17,7 +17,7 @@ class PolyCertificate:
     """Сертификат: класс, степень, доказательство, допущение"""
 
     claimed_class: ComplexityClass
-    degree: int
+    degree: 
     is_proven: bool
     proof_method: str
     depends_on_conjectrue: str | None = None
@@ -36,16 +36,16 @@ class PolyCertificate:
 
 @dataclass
 class ComplexityEstimate:
-    n: int
-    operations: int
+    n: 
+    operations: 
     certificate: PolyCertificate
 
-    def empirical_degree(self) -> int:
+    def empirical_degree(self) -> :
         if self.n <= 1:
             return 0
-        return int(round(math.log(self.operations + 1) / math.log(self.n)))
+        return (round(math.log(self.operations + 1) / math.log(self.n)))
 
-    def is_polynomial(self, max_degree: int = 6) -> bool:
+    def is_polynomial(self, max_degree:  = 6) -> bool:
         return self.empirical_degree() <= max_degree
 
     def label(self) -> str:

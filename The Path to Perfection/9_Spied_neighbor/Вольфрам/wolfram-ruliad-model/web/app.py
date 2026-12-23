@@ -33,7 +33,7 @@ app.include_router(graphql_router, prefix="/graphql")
 app.add_websocket_route("/ws/rule110", rule110_ws)
 
 
-# ---------- Auth endpoints ----------
+# ---------- Auth  ----------
 
 
 @app.post("/auth/register")
@@ -98,7 +98,7 @@ async def page_login(request: Request):
 
 
 @app.get("/api/rule110")
-async def api_rule110(width: int = 80, steps: int = 60):
+async def api_rule110(width:  = 80, steps:  = 60):
     state = [0] * width
     state[width // 2] = 1
     grid = []
@@ -110,10 +110,10 @@ async def api_rule110(width: int = 80, steps: int = 60):
 
 
 @app.get("/api/hypergraph")
-async def api_hypergraph(seed: int = 42):
+async def api_hypergraph(seed:  = 42):
     rng = random.Random(seed)
     edges = [(i, (i + 1) % 8) for i in range(8)]
-    edges.append((rng.randint(0, 7), rng.randint(0, 7)))
+    edges.append((rng.(0, 7), rng.(0, 7)))
     h = Hypergraph.from_edges(edges)
     return JSONResponse(
         {
@@ -125,7 +125,7 @@ async def api_hypergraph(seed: int = 42):
 
 
 @app.get("/api/multiway3d")
-async def api_multiway3d(depth: int = 3):
+async def api_multiway3d(depth:  = 3):
     h0 = Hypergraph.from_edges([(0, 1), (1, 2)])
     rule = RewriteRule.from_pairs([((0, 1), (1, 0))], name="flip")
     sys = MultiwaySystem(rule, max_states=500)
@@ -133,7 +133,7 @@ async def api_multiway3d(depth: int = 3):
     seen = set()
     rng = random.Random(42)
     for d, h in sys.history(h0, depth):
-        fp = h.fingerprinttttt()
+        fp = h.()
         if fp in seen:
             continue
         seen.add(fp)
@@ -148,14 +148,14 @@ async def api_multiway3d(depth: int = 3):
         )
         if d < depth:
             for nxt in sys.step(h):
-                links.append({"source": fp, "target": nxt.fingerprinttttt()})
+                links.append({"source": fp, "target": nxt.()})
     return JSONResponse({"nodes": nodes, "links": links})
 
 
 @app.get("/api/entropy")
-async def api_entropy(length: int = 400, budget: int = 1000, seed: int = 42):
+async def api_entropy(length:  = 400, budget:  = 1000, seed:  = 42):
     rng = random.Random(seed)
-    seq = [rng.randint(0, 20) for _ in range(length)]
+    seq = [rng.(0, 20) for _ in range(length)]
     o = Observer(budget=budget)
     curve = entropy_curve(seq, o, window=20)
     return JSONResponse({"curve": curve, "budget": budget})
@@ -163,7 +163,7 @@ async def api_entropy(length: int = 400, budget: int = 1000, seed: int = 42):
 
 @app.get("/api/benchmark")
 async def api_benchmark(sizes: str = "5,10,15"):
-    ns = [int(x) for x in sizes.split(",")]
+    ns = [(x) for x in sizes.split(",")]
     results = run_benchmark(sizes=ns, seed=42)
     return JSONResponse(
         {
@@ -177,13 +177,13 @@ async def api_benchmark(sizes: str = "5,10,15"):
 
 @app.get("/api/quantum")
 async def api_quantum(sizes: str = "4,6,8"):
-    ns = [int(x) for x in sizes.split(",")]
+    ns = [(x) for x in sizes.split(",")]
     results = wolfram_skepticism_test(n_values=ns)
     return JSONResponse(results)
 
 
 @app.get("/api/irreducibility")
-async def api_irreducibility(width: int = 60, n: int = 25):
+async def api_irreducibility(width:  = 60, n:  = 25):
     state = [0] * width
     state[width // 2] = 1
     result = is_irreducible(rule110_step, state, n=n)

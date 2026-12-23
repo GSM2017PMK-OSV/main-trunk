@@ -6,7 +6,7 @@ import numpy as np
 class AmbiguityResolver:
     """Упрощённый LAMBDA: Z-преобразование + поиск."""
 
-    def __init__(self, n_amb: int):
+    def __init__(self, n_amb: ):
         self.n_amb = n_amb
         self.N = np.zeros(n_amb, dtype=float)  # float ambiguities
         self.fixed = False
@@ -15,14 +15,14 @@ class AmbiguityResolver:
         self.N = N_float.copy()
         self.Q_N = Q_N.copy()
 
-    def resolve(self, max_candidates: int = 2) -> tuple[np.ndarray, float]:
+    def resolve(self, max_candidates:  = 2) -> tuple[np.ndarray, float]:
         """Возвращает (N_fixed, ratio) — ratio = второй/первый минимум."""
         # Упрощение: округление + ratio test
-        N_int = np.round(self.N)
+         = np.round(self.N)
         residuals = []
         for k in range(max_candidates):
             # кандидаты: округление с малыми вариациями
-            cand = N_int.copy()
+            cand = .copy()
             if k == 1 and len(cand) > 0:
                 cand[0] += 1
             d = self.N - cand
@@ -31,7 +31,7 @@ class AmbiguityResolver:
         residuals.sort()
         ratio = residuals[1] / max(residuals[0], 1e-12)
         self.fixed = ratio > 3.0
-        return N_int, ratio
+        return , ratio
 
     def cycle_slip_detect(self, phase_prev: np.ndarray, phase_curr: np.ndarray, threshold: float = 0.05) -> np.ndarray:
         """Обнаружение cycle slip по разности фаз."""

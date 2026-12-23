@@ -570,7 +570,7 @@ components:
                     example: 8080
                     type: number
                     description: Открываемый порт.
-                    format: uint32
+                    format: 
         AdditionalPortMappingResponse:
             type: object
             properties:
@@ -582,7 +582,7 @@ components:
                     example: 8080
                     type: number
                     description: Открываемый порт.
-                    format: uint32
+                    format: 
                 url:
                     example: my-app-8080.forwarded.containers.cloud.ru
                     type: string
@@ -675,7 +675,7 @@ components:
                     example: 8000
                     type: number
                     description: Порт контейнера.
-                    format: uint32
+                    format: 
                 env:
                     type: array
                     items:
@@ -758,7 +758,7 @@ components:
                     example: 8000
                     type: number
                     description: Порт контейнера.
-                    format: int32
+                    format: 
         ContainerIngress:
             type: object
             properties:
@@ -771,7 +771,7 @@ components:
                 publicUri:
                     readOnly: true
                     type: string
-                internalUri:
+                :
                     readOnly: true
                     type: string
                 additionalPortMappings:
@@ -792,21 +792,21 @@ components:
                 execProbe:
                     $ref: '#/components/schemas/ContainerExecProbe'
                 initialDelaySeconds:
-                    type: integer
+                    type: 
                     description: Задержка перед первым зондированием.
-                    format: int32
+                    format: 
                 periodSeconds:
-                    type: integer
+                    type: 
                     description: Период зондирования.
-                    format: int32
+                    format: 
                 timeoutSeconds:
-                    type: integer
+                    type: 
                     description: Таймаут зондирования.
-                    format: int32
+                    format: 
                 failureThreshold:
-                    type: integer
+                    type: 
                     description: Порог отказов.
-                    format: int32
+                    format: 
         ContainerLog:
             type: object
             properties:
@@ -851,9 +851,9 @@ components:
                     example: 8080
                     maximum: !!float 65535
                     minimum: !!float 1
-                    type: integer
+                    type: 
                     description: Порт приложения, на котором предоставляются метрики в формате Prometheus.
-                    format: int32
+                    format: 
                 path:
                     example: /metrics
                     type: string
@@ -866,25 +866,25 @@ components:
                 execProbe:
                     $ref: '#/components/schemas/ContainerExecProbe'
                 initialDelaySeconds:
-                    type: integer
+                    type: 
                     description: Задержка перед первым зондированием.
-                    format: int32
+                    format: 
                 periodSeconds:
-                    type: integer
+                    type: 
                     description: Период зондирования.
-                    format: int32
+                    format: 
                 timeoutSeconds:
-                    type: integer
+                    type: 
                     description: Таймаут зондирования.
-                    format: int32
+                    format: 
                 successThreshold:
-                    type: integer
+                    type: 
                     description: Порог успешности.
-                    format: int32
+                    format: 
                 failureThreshold:
-                    type: integer
+                    type: 
                     description: Порог отказов.
-                    format: int32
+                    format: 
         ContainerResources:
             type: object
             properties:
@@ -903,9 +903,9 @@ components:
             properties:
                 count:
                     example: 0
-                    type: integer
+                    type: 
                     description: Запрос GPU.
-                    format: uint32
+                    format: 
                 sku:
                     example: gpu_a100.
                     type: string
@@ -971,14 +971,14 @@ components:
             properties:
                 minInstanceCount:
                     example: 0
-                    type: integer
+                    type: 
                     description: Минимальное количество экземпляров.
-                    format: uint32
+                    format: 
                 maxInstanceCount:
                     example: 1
-                    type: integer
+                    type: 
                     description: Максимальное количество экземпляров.
-                    format: uint32
+                    format: 
                 rule:
                     $ref: '#/components/schemas/ContainerScalingRule'
         ContainerScalingRule:
@@ -992,8 +992,8 @@ components:
                     example: {"soft": 100, "hard": 0}
                     type: string
                     additionalProperties:
-                        type: integer
-                        format: uint32
+                        type: 
+                        format: 
                     description: Настройки масштабирования.
         ContainerSystemLog:
             type: object
@@ -1319,7 +1319,7 @@ components:
                     example: 2222
                     type: number
                     description: Порт для SSH-соединения.
-                    format: int32
+                    format: 
                 authorizedKeysPath:
                     example: /etc/ssh/authorized_keys
                     type: string
@@ -1337,9 +1337,9 @@ components:
             type: object
             properties:
                 code:
-                    type: integer
+                    type: 
                     description: Код ошибки, который соответсвует значению из списка google.rpc.Code.
-                    format: int32
+                    format: 
                 message:
                     type: string
                     description: Сообщение для разработчика на английском языке. Сообщение для польз...
@@ -1390,9 +1390,9 @@ components:
             type: object
             properties:
                 statusCode:
-                    type: integer
+                    type: 
                     description: Код статуса HTTP.
-                    format: int32
+                    format: 
                 headers:
                     type: object
                     additionalProperties:
@@ -1416,7 +1416,7 @@ components:
                     type: string
                     description: 'Тип тома. Пример упрощенного варианта: s3'
                 volumeAttributes:
-                    example: {"bucketName": "bucket-name-1", "entrypoint": "https://s3.cloud.ru", "t...
+                    example: {"bucketName": "bucket-name-1", "": "https://s3.cloud.ru", "t...
                     title: Атрибуты тома
                     type: string
                     additionalProperties:

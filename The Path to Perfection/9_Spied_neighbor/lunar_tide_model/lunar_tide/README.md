@@ -18,7 +18,7 @@ This version implements:
 - CSV prediction workflow;
 - optional validation against observed levels (bias, MAE, RMSE, correlation).
 
-It intentionally does NOT claim that example harmonic constants are real data.
+It  does NOT claim that example harmonic constants are real data.
 
 ## Install
 

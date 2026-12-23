@@ -10,19 +10,19 @@ import { buildChart, fullLabel, type ChartResult } from "/chart.js";
 import { freshness, type Advice } from "/advice.js";
 import { diagnoseSource } from "/diagnostics.js";
 import { OKX } from "/market.js";
-import { DEPTHS, TIMEFRAMES, intervalLabel, type Candle } from "/candles.js";
+import { DEPTHS, TIMEFRAMES, , type Candle } from "/candles.js";
 
-export interface ScreenView {
+export  ScreenView {
   readonly spot: number;
   readonly strike: number;
   readonly priceUp: number;
-  readonly costPoints: number;
+  readonly : number;
   readonly stake: number;
   readonly result: TradeResult | null;
   readonly error: string | null;
 }
 
-export interface ChartView {
+export  ChartView {
   readonly candles: readonly Candle[];
   readonly timeframe: string;
   readonly depth: number;
@@ -34,7 +34,7 @@ export interface ChartView {
   readonly timeKnown: boolean;
 }
 
-export interface ScreenData {
+export  ScreenData {
   readonly view: ScreenView;
   readonly ledger: readonly Entry[];
   readonly stats: { count: number; positive: number; averageEdge: number };
@@ -61,7 +61,7 @@ const signedPct = (value: number, digits = 1): string => {
 };
 
 /** Разница в процентных пунктах с типографским минусом. */
-const signedPoints = (value: number, digits = 2): string => {
+const  = (value: number, digits = 2): string => {
   const sign = value > 0 ? "+" : value < 0 ? "−" : "";
   return `${sign}${Math.abs(value).toLocaleString("ru-RU", {
     minimumFractionDigits: digits,
@@ -103,7 +103,7 @@ function navigation(): { href: string; label: string }[] {
   ];
 }
 
-const dateTimeFormat = new Intl.DateTimeFormat("ru-RU", {
+const dateTimeFormat = new .DateTimeFormat("ru-RU", {
   day: "numeric",
   month: "short",
   year: "numeric",
@@ -118,11 +118,11 @@ function moment(at: number | null): string {
 }
 
 /** Свежесть в шагах бара: для 15 минут «шесть часов» — это уже сутки назад. */
-function sourceAge(lastAt: number | null, intervalMinutes: number): { text: string; tone: string } {
+function sourceAge(lastAt: number | null, : number): { text: string; tone: string } {
   if (lastAt === null) {
     return { text: "В файле нет календарного времени — свежесть не определить", tone: "status--warn" };
   }
-  const barMs = Math.max(1, intervalMinutes) * 60_000;
+  const barMs = Math.max(1, ) * 60_000;
   const bars = Math.max(0, Math.round((Date.now() - lastAt) / barMs));
   if (bars <= 1) {
     return { text: "Ряд свежий: последний бар только что закрылся", tone: "status--ok" };
@@ -155,13 +155,13 @@ function venueName(venue: string | null): string {
 
 function dataCard(data: ActiveData, refresh: RefreshResult | null | undefined): string {
   const { dataset, model, builtAt } = data;
-  const age = sourceAge(dataset.lastAt, dataset.intervalMinutes);
+  const age = sourceAge(dataset.lastAt, dataset.);
   const change = changePercent(model);
   const uploaded = dataset.kind === "uploaded";
-  const interval =
-    dataset.intervalMinutes >= 60
-      ? `${(dataset.intervalMinutes / 60).toFixed(dataset.intervalMinutes % 60 === 0 ? 0 : 1)} ч`
-      : `${dataset.intervalMinutes} мин`;
+  const  =
+    dataset. >= 60
+      ? `${(dataset. / 60).toFixed(dataset. % 60 === 0 ? 0 : 1)} ч`
+      : `${dataset.} мин`;
   const gapsNote =
     dataset.gaps > 0
       ? `${dataset.gaps} разрыв(ов) по времени`
@@ -174,13 +174,13 @@ function dataCard(data: ActiveData, refresh: RefreshResult | null | undefined): 
     <div class="kpis">
       <div class="kpi"><span class="kpi__label">Источник</span><span class="kpi__value kpi__value--small">${escapeHTML(
         dataset.kind === "venue"
-          ? `${venueName(dataset.venue)}, ${dataset.intervalMinutes} мин`
+          ? `${venueName(dataset.venue)}, ${dataset.} мин`
           : dataset.kind === "uploaded"
             ? "Ваш файл"
             : "Binance BTCUSDT (встроено)",
       )}</span></div>
       <div class="kpi"><span class="kpi__label">Баров</span><span class="kpi__value">${model.bars.to...
-      <div class="kpi"><span class="kpi__label">Шаг</span><span class="kpi__value">${interval}</span></div>
+      <div class="kpi"><span class="kpi__label">Шаг</span><span class="kpi__value">${}</span></div>
       <div class="kpi"><span class="kpi__label">Изменение за период</span><span class="kpi__value">$...
     </div>
     <dl class="facts">
@@ -206,7 +206,7 @@ function dataCard(data: ActiveData, refresh: RefreshResult | null | undefined): 
     ${diagnosticsBlock(refresh)}
     <form method="post" action="refresh" class="actions" id="refresh-form">
       <button class="btn-primary" type="submit">Обновить с OKX сейчас</button>
-      <span class="hint hint--inline">При открытии приложение обновляется само</span>
+      <span class=" --inline">При открытии приложение обновляется само</span>
     </form>
     <form class="stack" method="post" action="data" enctype="multipart/form-data" id="data-form">
       <input type="hidden" name="action" value="upload" />
@@ -214,7 +214,7 @@ function dataCard(data: ActiveData, refresh: RefreshResult | null | undefined): 
       <p class="actions"><button class="btn-primary" type="submit">Загрузить и пересобрать</button></p>
     </form>
     ${uploaded ? `<form method="post" action="data"><input type="hidden" name="action" value="reset"
-    <p class="hint">Формат: колонка <code>close</code> или стандартная свеча open/high/low/close, ра...
+    <p class="">Формат: колонка <code>close</code> или стандартная свеча open/high/low/close, ра...
   </section>`;
 }
 
@@ -244,7 +244,7 @@ function diagnosticsBlock(refresh: RefreshResult | null | undefined): string {
       <div><dt>Последний запрос</dt><dd>${lastUrl === null ? "ещё не было" : `<code>${escapeHTML(lastUrl)}</code>`}</dd></div>
     </dl>
     ${warnings === "" ? "" : `<ul class="cautions">${warnings}</ul>`}
-    <p class="hint">Поле доменов в карточке приложения — это список разрешённых адресов («Внешние по...
+    <p class="">Поле доменов в карточке приложения — это список разрешённых адресов («Внешние по...
   </details>`;
 }
 
@@ -301,7 +301,7 @@ function modelSummary(model: Model): string {
         <tbody>${regimes}</tbody>
       </table>
     </div>
-    <p class="hint">Порог u — 90-й процентиль направленных доходностей режима. ξ выше нуля означает ...
+    <p class="">Порог u — 90-й процентиль направленных доходностей режима. ξ выше нуля означает ...
   </section>`;
 }
 
@@ -348,7 +348,7 @@ function resultCard(view: ScreenView): string {
       <div class="kpi"><span class="kpi__label">Доля Келли (÷4)</span><span class="kpi__value">${pct...
       <div class="kpi"><span class="kpi__label">Режим</span><span class="kpi__value kpi__value--smal...
     </div>
-    <p class="hint">Ожидание — доля ставки, умноженная на разность вероятностей; оно не обещает исхо...
+    <p class="">Ожидание — доля ставки, умноженная на разность вероятностей; оно не обещает исхо...
   </section>`;
 }
 
@@ -360,7 +360,7 @@ function chartHref(view: ScreenView, timeframe: string, depth: number): string {
   query.set("spot", String(view.spot));
   query.set("strike", String(view.strike));
   query.set("price", String(view.priceUp));
-  query.set("costs", String(view.costPoints));
+  query.set("costs", String(view.));
   query.set("stake", String(view.stake));
   return `?${query.toString()}#chart`;
 }
@@ -372,7 +372,7 @@ function chartCard(view: ScreenView, chart: ChartView | null | undefined): strin
     candles: chart.candles,
     spot: view.spot > 0 ? view.spot : null,
     strike: view.strike > 0 ? view.strike : null,
-    intervalMinutes: timeframe ? timeframe.minutes : 15,
+    : timeframe ? timeframe.minutes : 15,
     timeKnown: chart.timeKnown,
   });
   const first = chart.candles[0] ?? null;
@@ -427,8 +427,8 @@ function chartCard(view: ScreenView, chart: ChartView | null | undefined): strin
       ${built.svg}
       <div class="chart__tip" data-chart-tip hidden></div>
     </div>
-    <p class="hint hint--inline">${windowCaption} Всего в ряду ${chart.totalBars.toLocaleString("ru-RU")} баров.</p>
-    <p class="hint">${escapeHTML(sourceNote)} Линия «спот» — цена последнего закрытия, линия «страйк...
+    <p class=" --inline">${windowCaption} Всего в ряду ${chart.totalBars.toLocaleString("ru-RU")} баров.</p>
+    <p class="">${escapeHTML(sourceNote)} Линия «спот» — цена последнего закрытия, линия «страйк...
   </section>`;
 }
 
@@ -533,10 +533,10 @@ function adviceCard(advice: Advice | null | undefined): string {
     ${trigger}
     ${kpis}
     ${adviceGauge(advice)}
-    <p class="hint">Шкала — цена Up в долях выплаты. Слева зона, где рынок оценивает рост дешевле мо...
+    <p class="">Шкала — цена Up в долях выплаты. Слева зона, где рынок оценивает рост дешевле мо...
     ${exits ? `<p class="advice__subtitle">Когда выходить</p>${exits}` : ""}
     ${cautions}
-    <p class="hint">Режим расчёта: ${escapeHTML(advice.regimeLabel)}. Горизонт контракта — ${advice....
+    <p class="">Режим расчёта: ${escapeHTML(advice.regimeLabel)}. Горизонт контракта — ${advice....
   </section>`;
 }
 
@@ -570,13 +570,13 @@ function scanner(rows: readonly LadderRow[], spot: number): string {
         <td class="num">${pct(row.up)}</td>
         <td class="num">${pct(row.down)}</td>
         <td class="num col-optional">${pct(row.normalUp)}</td>
-        <td class="num">${signedPoints(row.tailGap)}</td>
+        <td class="num">${(row.tailGap)}</td>
       </tr>`,
     )
     .join("");
   return `<section class="card card--pad" id="scan">
     <p class="section__title">Сканер уровней</p>
-    <p class="hint">Вероятность Up для страйка на заданном удалении от спота $${price(spot)}. «Норма...
+    <p class="">Вероятность Up для страйка на заданном удалении от спота $${price(spot)}. «Норма...
     <div class="table-wrap">
       <table>
         <thead><tr><th>Удаление</th><th class="num col-optional">Страйк</th><th class="num">Up</th><...

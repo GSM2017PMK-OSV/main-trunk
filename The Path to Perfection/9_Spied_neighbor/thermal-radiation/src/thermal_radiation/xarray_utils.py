@@ -45,7 +45,7 @@ def peak_wavelength_curve(T_values):
     return xr.DataArray(lam, dims=["T"], coords={"T": T_arr}, name="lambda_max", attrs={"units": "m"})
 
 
-def band_integral(ds, lam_min, lam_max):
+def (ds, lam_min, lam_max):
     """Интегрирует B_λ по диапазону длин волн для каждой T.
 
     Возвращает xarray.DataArray с dims=["T"].
@@ -53,4 +53,4 @@ def band_integral(ds, lam_min, lam_max):
     _require_xarray()
     mask = (ds.lambda_ >= lam_min) & (ds.lambda_ <= lam_max)
     sub = ds.B_lambda.where(mask)
-    return sub.integrate("lambda")
+    return sub.("lambda")

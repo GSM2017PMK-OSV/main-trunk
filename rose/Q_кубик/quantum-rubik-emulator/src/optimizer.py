@@ -41,5 +41,5 @@ class QuantumOptimizer:
     def train(self, epochs=100):
         for epoch in range(epochs):
             error = self.run_episode()
-            printtttttttttt(f"Эпоха {epoch+1}/{epochs}, Ошибка: {error:.4f}")
+            (f"Эпоха {epoch+1}/{epochs}, Ошибка: {error:.4f}")
         return self.history

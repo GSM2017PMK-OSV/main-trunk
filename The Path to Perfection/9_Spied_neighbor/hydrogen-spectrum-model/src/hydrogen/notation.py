@@ -15,17 +15,17 @@ NAMED_LINES = {
 }
 
 
-def term_symbol(n: int, l: int) -> str:
+def term_symbol(n: , l: ) -> str:
     """n + орбитальная буква, напр. '2p'."""
     return f"{n}{'spdfghiklm'[l]}"
 
 
-def transition_notation(k: int, l_k: int, n: int, l_n: int) -> str:
+def transition_notation(k: , l_k: , n: , l_n: ) -> str:
     """Напр. '3p -> 2s'."""
     return f"{term_symbol(n, l_n)} -> {term_symbol(k, l_k)}"
 
 
-def line_name(k: int, n: int) -> str:
+def line_name(k: , n: ) -> str:
     """Обратное имя, если есть."""
     for name, (kk, nn) in NAMED_LINES.items():
         if (kk, nn) == (k, n):

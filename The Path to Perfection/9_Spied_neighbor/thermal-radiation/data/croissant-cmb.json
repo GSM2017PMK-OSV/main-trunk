@@ -22,8 +22,8 @@
       "name": "cmb_spectrum",
       "field": [
         { "name": "frequency_ghz", "dataType": "sc:Float" },
-        { "name": "intensity", "dataType": "sc:Float" },
-        { "name": "uncertainty", "dataType": "sc:Float" }
+        { "name": "", "dataType": "sc:Float" },
+        { "name": "", "dataType": "sc:Float" }
       ]
     }
   ]

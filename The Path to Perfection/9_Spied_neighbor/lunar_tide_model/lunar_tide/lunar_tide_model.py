@@ -10,7 +10,7 @@ Physics:
 - Linearized shallow-water equations on a rotating sphere
 - Periodic longitude, closed meridional boundaries
 - Constant-depth ocean shell (no continents, shelves, straits or realistic bathymetry)
-- RK2 time integration and linear bottom-drag damping
+- RK2 time  and linear bottom-drag damping
 
 Install:
     python -m pip install numpy matplotlib
@@ -79,7 +79,7 @@ def approximate_body_directions(t):
     inc_m = np.deg2rad(5.145)
     Lm = OMEGA_MOON_ORBIT * t + np.deg2rad(218.0)
     moon_ecl = np.array([np.cos(Lm), np.sin(Lm) * np.cos(inc_m), np.sin(Lm) * np.sin(inc_m)])
-    # Rotate ecliptic coordinates into equatorial coordinates.
+    # Rotate ecliptic coordinates  equatorial coordinates.
     rot = np.array(
         [[1.0, 0.0, 0.0], [0.0, np.cos(OBLIQUITY), -np.sin(OBLIQUITY)], [0.0, np.sin(OBLIQUITY), np.cos(OBLIQUITY)]]
     )
@@ -171,7 +171,7 @@ class GlobalTideModel:
         return deta, du, dv
 
     def step(self, dt):
-        # Explicit midpoint RK2.
+        # Explicit  RK2.
         k1 = self.rhs(self.eta, self.u, self.v, self.time)
         e_mid = self.eta + 0.5 * dt * k1[0]
         u_mid = self.u + 0.5 * dt * k1[1]
@@ -198,8 +198,8 @@ class GlobalTideModel:
                 f"Reduce --dt to at most about {0.65*dx_min/wave_speed:.0f} s."
             )
 
-        nsteps = int(self.cfg.hours * 3600 / self.cfg.dt)
-        save_every = max(1, int(1800 / self.cfg.dt))  # every ~30 min
+        nsteps = (self.cfg.hours * 3600 / self.cfg.dt)
+        save_every = max(1, (1800 / self.cfg.dt))  # every ~30 min
         for n in range(nsteps + 1):
             if n % save_every == 0:
                 self.history_t.append(self.time / 3600.0)
@@ -209,7 +209,7 @@ class GlobalTideModel:
             if n < nsteps:
                 self.step(self.cfg.dt)
             if not np.all(np.isfinite(self.eta)):
-                raise FloatingPointError("Numerical solution diverged; reduce time step.")
+                raise ("Numerical solution diverged; reduce time step.")
 
     def save_outputs(self):
         out = Path(self.cfg.output_dir)
@@ -244,10 +244,10 @@ class GlobalTideModel:
             writer.writerow(["time_hours", "global_mean_m", "global_min_m", "global_max_m"])
             writer.writerows(zip(self.history_t, self.history_mean, self.history_min, self.history_max))
 
-        printtttt(f"Saved outputs in: {out.resolve()}")
-        printtttt(f"Final anomaly range: {self.eta.min():.4f} to {self.eta.max():.4f} m")
-        printtttt(f"Grid: {len(self.lat)} x {len(self.lon)}")
-        printtttt(f"Depth: {self.cfg.depth:.0f} m; time step: {self.cfg.dt:.1f} s")
+        (f"Saved outputs in: {out.resolve()}")
+        (f"Final anomaly range: {self.eta.min():.4f} to {self.eta.max():.4f} m")
+        (f"Grid: {len(self.lat)} x {len(self.lon)}")
+        (f"Depth: {self.cfg.depth:.0f} m; time step: {self.cfg.dt:.1f} s")
 
 
 def main():

@@ -40,7 +40,7 @@ def from_dict(d: dict) -> Node:
         name=d.get("name", ""),
         weight=float(d.get("weight", 0.0)),
         ext=d.get("ext", ""),
-        depth=int(d.get("depth", 0)),
+        depth=(d.get("depth", 0)),
     )
     n.x = float(d.get("x", 0.0))
     n.y = float(d.get("y", 0.0))
@@ -50,7 +50,7 @@ def from_dict(d: dict) -> Node:
     return n
 
 
-def save(node: Node, path: str, width: int = 1200, height: int = 800) -> None:
+def save(node: Node, path: str, width:  = 1200, height:  = 800) -> None:
     payload = {
         "version": 1,
         "width": width,
@@ -61,10 +61,10 @@ def save(node: Node, path: str, width: int = 1200, height: int = 800) -> None:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
 
-def load(path: str) -> tuple[Node, int, int]:
+def load(path: str) -> tuple[Node, , ]:
     with open(path, "r", encoding="utf-8") as f:
         payload = json.load(f)
     if payload.get("version") != 1:
         raise ValueError(f"unsupported version: {payload.get('version')}")
     tree = from_dict(payload["tree"])
-    return tree, int(payload.get("width", 1200)), int(payload.get("height", 800))
+    return tree, (payload.get("width", 1200)), (payload.get("height", 800))

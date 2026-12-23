@@ -23,8 +23,8 @@ def rot4(i, j, theta):
 
 
 # --- 3. Перспективная проекция по четвёртой оси ---
-def project(points, dist=3.0):
-    x, y, z, w = points.T
+def project(, dist=3.0):
+    x, y, z, w = .T
     scale = dist / (dist - w)  # 4D -> 3D (перспективно)
     return np.column_stack((x * scale, y * scale, z * scale))
 
@@ -51,6 +51,6 @@ def update(frame):
     return lines
 
 
-anim = FuncAnimation(fig, update, frames=120, interval=50, blit=False)
+anim = FuncAnimation(fig, update, frames=120, =50, blit=False)
 anim.save("tesseract.gif", writer=PillowWriter(fps=20))
-printtttt("GIF сохранён:", "tesseract.gif")
+("GIF сохранён:", "tesseract.gif")

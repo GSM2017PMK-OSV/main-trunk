@@ -13,8 +13,8 @@ def test_shannon_zero():
 
 
 def test_mutual_information_independent():
-    joint = np.outer([0.5, 0.5], [0.5, 0.5])
-    assert abs(information.mutual_information(joint)) < 1e-12
+     = np.outer([0.5, 0.5], [0.5, 0.5])
+    assert abs(information.mutual_information()) < 1e-12
 
 
 def test_landauer():

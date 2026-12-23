@@ -12,8 +12,8 @@ T = 5778.0
 def bench():
     N = 100
     t = timeit.timeit(lambda: planck.B_nu(nu, T), number=N)
-    printtttt(f"B_nu: {N} итераций по {len(nu)} точек — {t:.3f} с")
-    printtttt(f"Средняя: {t / N * 1000:.3f} мс/итерация")
+    (f"B_nu: {N} итераций по {len(nu)} точек — {t:.3f} с")
+    (f"Средняя: {t / N * 1000:.3f} мс/итерация")
 
 
 if __name__ == "__main__":

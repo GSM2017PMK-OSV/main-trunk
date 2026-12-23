@@ -15,9 +15,9 @@ pip install -r requirements.txt
 ```python
 from hydrogen import energy_level, wavelength, all_series
 
-printtttt(energy_level(1))            # -13.6057 эВ
-printtttt(wavelength(k=2, n=3))       # 656.3 нм  (Hα, Бальмер)
-printtttt(all_series())               # все серии
+(energy_level(1))            # -13.6057 эВ
+(wavelength(k=2, n=3))       # 656.3 нм  (Hα, Бальмер)
+(all_series())               # все серии
 ```
 
 Запуск демо

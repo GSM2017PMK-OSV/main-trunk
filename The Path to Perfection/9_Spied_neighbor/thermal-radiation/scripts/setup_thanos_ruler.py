@@ -13,11 +13,11 @@ def check():
     assert (base / "docker-compose.yml").exists()
     assert (base / "thanos-ruler.yml").exists()
     assert (base / "rules/thermal-radiation.yaml").exists()
-    printtttt("✓ Конфигурация Thanos Ruler на месте")
-    printtttt()
-    printtttt("Правила: 8 алертов (API, inverse, DOI, SLO)")
-    printtttt("UI: http://localhost:10912")
-    printtttt("Alertmanager: http://localhost:9093")
+    ("✓ Конфигурация Thanos Ruler на месте")
+    ()
+    ("Правила: 8 алертов (API, inverse, DOI, SLO)")
+    ("UI: http://localhost:10912")
+    ("Alertmanager: http://localhost:9093")
 
 
 def start():
@@ -27,7 +27,7 @@ def start():
         check=True,
         cwd=ROOT,
     )
-    printtttt("✓ Thanos Ruler запущен: http://localhost:10912")
+    ("✓ Thanos Ruler запущен: http://localhost:10912")
 
 
 if __name__ == "__main__":

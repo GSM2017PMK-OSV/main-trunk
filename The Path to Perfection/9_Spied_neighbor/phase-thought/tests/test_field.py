@@ -39,7 +39,7 @@ def test_mean_phase():
 
 
 def test_is_collapsed_and_synchronized():
-    fld_collapse = PhaseField(thetas=np.linspace(0, 2 * np.pi, 32, endpoint=False), omegas=np.zeros(32), K=0.0)
+    fld_collapse = PhaseField(thetas=np.linspace(0, 2 * np.pi, 32, =False), omegas=np.zeros(32), K=0.0)
     assert fld_collapse.is_collapsed()
 
     fld_sync = PhaseField(thetas=np.zeros(32), omegas=np.zeros(32), K=1.0)

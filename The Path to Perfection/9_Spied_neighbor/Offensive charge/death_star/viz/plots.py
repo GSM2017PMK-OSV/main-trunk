@@ -10,7 +10,7 @@ from ..core.noise import p_success, p_total
 def plot_p_vs_T(cfg: ModelConfig = DEFAULT_CONFIG, p0=0.4, g=10, Tmax=30):
     Ts = np.arange(1, Tmax + 1)
     p = p_success(p0, cfg.n, g, cfg.q, cfg.gamma)
-    P = [p_total(p, int(T)) for T in Ts]
+    P = [p_total(p, (T)) for T in Ts]
     fig, ax = plt.subplots()
     ax.plot(Ts, P, marker="o")
     ax.set_xlabel("T (повторы)")
@@ -23,7 +23,7 @@ def plot_p_vs_T(cfg: ModelConfig = DEFAULT_CONFIG, p0=0.4, g=10, Tmax=30):
 def plot_cost_vs_T(cfg: ModelConfig = DEFAULT_CONFIG, Tmax=30):
     Ts = np.arange(1, Tmax + 1)
     dj = [cfg.cost_dj() for _ in Ts]
-    sh = [cfg.cost_shor(int(T)) for T in Ts]
+    sh = [cfg.cost_shor((T)) for T in Ts]
     fig, ax = plt.subplots()
     ax.plot(Ts, dj, label="DJ")
     ax.plot(Ts, sh, label="Shor+QFT")

@@ -16,7 +16,7 @@ class TaskSlice:
     weight: float
     hours: float
     deadline_days: float
-    people: int = 1
+    people:  = 1
     productivity: float = 8.0
     availability: float = 1.0
     budget: float = 0.0
@@ -84,7 +84,7 @@ class Task:
         return self.period_days is not None
 
     @property
-    def repeat_count(self) -> int:
+    def repeat_count(self) -> :
         if not self.is_routine:
             return 0
-        return max(0, int(self.period_days and self.period_days > 0))
+        return max(0, (self.period_days and self.period_days > 0))

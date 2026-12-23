@@ -10,7 +10,7 @@ services:
       - "--storageDataPath=/storage"
       - "--httpListenAddr=:8428"
       - "--retentionPeriod=12"     # 12 месяцев
-      - "--selfScrapeInterval=10s"
+      - "--=10s"
     volumes:
       - vm-data:/storage
     ports:

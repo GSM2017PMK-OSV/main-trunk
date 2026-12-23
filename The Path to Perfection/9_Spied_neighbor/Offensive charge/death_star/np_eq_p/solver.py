@@ -12,7 +12,7 @@ class SolveResult:
     valid: bool
     gate: GateResult
     certificate: PolyCertificate
-    operations: int
+    operations: 
 
 
 class PolySolver:
@@ -22,14 +22,14 @@ class PolySolver:
         self.cfg = cfg
         self.gate = StrictnessGate(cfg)
 
-    def solve(self, algorithm, n: int, *args, **kwargs) -> SolveResult:
+    def solve(self, algorithm, n: , *args, **kwargs) -> SolveResult:
         """algorithm(n, *args) -> (answer, valid, cert)"""
         answer, valid, cert = algorithm(n, *args, **kwargs)
         est = ComplexityEstimate(n=n, operations=cert.degree ** max(1, n), certificate=cert)
         g = self.gate.evaluate(valid, est)
         return SolveResult(answer=answer, valid=valid, gate=g, certificate=cert, operations=est.operations)
 
-    def require(self, algorithm, n: int, *args, **kwargs) -> SolveResult:
+    def require(self, algorithm, n: , *args, **kwargs) -> SolveResult:
         r = self.solve(algorithm, n, *args, **kwargs)
         if not r.gate.completed:
             raise RuntimeError(f"Задача не выполнена за P: {r.gate.reason}")

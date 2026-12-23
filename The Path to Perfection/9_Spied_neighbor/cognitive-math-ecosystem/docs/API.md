@@ -33,4 +33,4 @@ generate_pdf_report, generate_pdf_from_loop
 ## cme.singularity
 SingularityConfig, Individual, SingularityResult, run_singularity
 
-Подробнее см. исходники — все сигнатуры с type hints.
+Подробнее см. исходники — все сигнатуры с type .

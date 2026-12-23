@@ -6,7 +6,7 @@ from dataclasses import dataclass
 @dataclass
 class ModelConfig:
     # квантовые параметры
-    n: int = 8  # число кубитов
+    n:  = 8  # число кубитов
     q: float = 1e-3  # ошибка на кубит
     gamma: float = 1.0  # константа шума
     c_min: float = 1e-3  # порог когерентности
@@ -30,7 +30,7 @@ class ModelConfig:
     def cost_dj(self) -> float:
         return self.c_h * self.n + self.c_u * self.n**3
 
-    def cost_shor(self, T: int = 1) -> float:
+    def cost_shor(self, T:  = 1) -> float:
         import math
 
         return T * (

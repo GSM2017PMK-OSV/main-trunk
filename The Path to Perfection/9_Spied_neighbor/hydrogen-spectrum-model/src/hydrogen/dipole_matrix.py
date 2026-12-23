@@ -7,18 +7,18 @@
 import math
 
 from .constants import E_CHARGE
-from .radial_integrals import radial_integral
+from . import 
 
 
-def radial_dipole(n1: int, l1: int, n2: int, l2: int) -> float:
+def radial_dipole(n1: , l1: , n2: , l2: ) -> float:
     """∫ R_{n1,l1} r R_{n2,l2} r^2 dr, м."""
     # Правило отбора Δl = ±1
     if abs(l1 - l2) != 1:
         return 0.0
-    return radial_integral(n1, l1, n2, l2, power=1)
+    return (n1, l1, n2, l2, power=1)
 
 
-def angular_dipole_factor(l1: int, m1: int, l2: int, m2: int) -> float:
+def angular_dipole_factor(l1: , m1: , l2: , m2: ) -> float:
     """Угловой коэффициент (без учёта конкретной компоненты).
 
     Для z-компоненты: <Y_lm|cosθ|Y_l'm'>; для x,y — аналог.
@@ -36,12 +36,12 @@ def angular_dipole_factor(l1: int, m1: int, l2: int, m2: int) -> float:
     return 0.0  # другие q считаем через Δm = ±1 аналогично
 
 
-def dipole_matrix_element(n1: int, l1: int, m1: int, n2: int, l2: int, m2: int) -> float:
+def dipole_matrix_element(n1: , l1: , m1: , n2: , l2: , m2: ) -> float:
     """<n1 l1 m1 | e*r | n2 l2 m2> в Кл·м (грубо, z-компонента)."""
     if abs(l1 - l2) != 1:
         return 0.0
     if m1 != m2:
         return 0.0  # для z-компоненты; x,y дают Δm=±1
-    r_int = radial_dipole(n1, l1, n2, l2)
+     = radial_dipole(n1, l1, n2, l2)
     ang = math.sqrt(angular_dipole_factor(l1, m1, l2, m2))
-    return E_CHARGE * r_int * ang
+    return E_CHARGE *  * ang

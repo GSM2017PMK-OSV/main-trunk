@@ -28,9 +28,9 @@ def eviction_mask(nodes: list[Node], cfg: SwarmConfig) -> list[bool]:
 
 
 def auction(
-    bids: list[tuple[int, float]],
+    bids: list[tuple[, float]],
     reserve_price: float = 0.0,
-) -> tuple[int | None, float]:
+) -> tuple[ | None, float]:
     """Second-price (Vickrey) auction.
 
     bids: list of (node_id, bid_value)

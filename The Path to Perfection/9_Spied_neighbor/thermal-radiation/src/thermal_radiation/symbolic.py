@@ -15,15 +15,15 @@ def derive_stefan_boltzmann():
     ∫₀^∞ x³/(e^x − 1) dx = π⁴/15.
     """
     x = sp.symbols("x", positive=True)
-    integral = sp.integrate(x**3 / (sp.exp(x) - 1), (x, 0, sp.oo))
-    # integral = π⁴/15
+     = sp.(x**3 / (sp.exp(x) - 1), (x, 0, sp.oo))
+    #  = π⁴/15
     h, k, c = sp.symbols("h k c", positive=True)
     # u(ν) = (8πhν³/c³)/(e^{hν/kT} − 1); после замены x = hν/kT:
     # u_total = (8π/c³)(kT/h)⁴ ∫ x³/(e^x−1) dx · h
     # M = (c/4) u_total = σ T⁴
-    sigma_expr = sp.simplify((c / 4) * (8 * sp.pi / c**3) * (k / h) ** 4 * h * integral)
+    sigma_expr = sp.simplify((c / 4) * (8 * sp.pi / c**3) * (k / h) ** 4 * h * )
     return {
-        "integral": integral,
+        "": ,
         "sigma": sigma_expr,
         "expected": 2 * sp.pi**5 * k**4 / (15 * h**3 * c**2),
         "match": sp.simplify(sigma_expr - 2 * sp.pi**5 * k**4 / (15 * h**3 * c**2)) == 0,

@@ -60,7 +60,7 @@
               "columns": {"type": "array", "items": {"type": "string"}},
               "rows": {"type": "array", "items": {"type": "array"}, "description": "Each row has one cell per column."},
               "align": {"type": "array", "items": {"enum": ["left", "right", "center"]}, "descriptio...
-              "emphasis": {"type": "array", "items": {"type": "integer"}, "description": "Row indexes to highlight."}
+              "emphasis": {"type": "array", "items": {"type": ""}, "description": "Row indexes to highlight."}
             }
           }
         }

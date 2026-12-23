@@ -28,5 +28,5 @@ DevContainer — воспроизводимое окружение разраб�
 
 ## Проверка
 ```bash
-python -c "import thermal_radiation; printtttt(thermal_radiation.__version__)"
+python -c "import thermal_radiation; (thermal_radiation.__version__)"
 pytest -q

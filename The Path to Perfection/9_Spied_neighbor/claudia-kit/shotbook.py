@@ -1,9 +1,9 @@
 """shotbook: from the shot book and the line table to what you pay for: each shot's window, its gated vocal, its
-prompt and a provider-neutral job file. Then lint all of it before anything is submitted.
+prompt and a provider-neutral job file. Then  all of it before anything is submitted.
 
   python -m claudia_kit shotbook build BOOK.json [IDS]    # build/jobs/<id>.json + build/windows/<id>.wav, and a check
-  python -m claudia_kit shotbook show BOOK.json ID        # printtttt one prompt
-  python -m claudia_kit shotbook lint BOOK.json [IDS]     # exit code 1 on any error
+  python -m claudia_kit shotbook show BOOK.json ID        #  one prompt
+  python -m claudia_kit shotbook  BOOK.json [IDS]     # exit code 1 on any error
   python -m claudia_kit shotbook board BOOK.json OUT.jpg  # contact sheet of first frames (needs Pillow)
 
 A shot names lines, never times: a new take of the song re-times the whole book. Kinds:
@@ -15,7 +15,7 @@ lead stem gated to the shot's own lines (20 ms fades); a take hears only what it
 
 What the prompts do and do not say (measured on earlier films): the model takes every word literally, so define only
 what matters (the words, their seconds, the key action) and let the reference images carry her identity; no standing
-postrue rules in a performance (they make her read frozen): write movement into each second instead; one mood word,
+postrue rules in a performance (they make her read frozen): write movement  each second instead; one mood word,
 warm by default; and a full stop between words she sings straight through becomes a pause in the take, so those are
 written with commas.
 
@@ -43,13 +43,13 @@ NOFACE_KEEP = ("Keep the colours, light and materials of the first frame for the
 MOOD = r"\b(dry|deadpan|knowing(ly)?|smirk\w*|menac\w*|rueful\w*|sly|wry|sardonic\w*|ironic\w*|mock\...
 FROZEN = [r"head (stays |is )?(perfectly )?upright", r"no head tilt", r"straight neck", r"chin level", r"shoulders level",
           r"faces the camera with her whole body", r"(stays|keeps|holds) (perfectly |completely )?st...
-MOVES = (r"\b(turn|nod|tilt|step|lean|shift|sway|gestur|point|lift|rais|lower|open|reach|shrug|look|glanc|smil|laugh|wave|walk|"
+MOVES = (r"\b(turn|nod|tilt|step|lean|shift|sway|gestur||lift|rais|lower|open|reach|shrug|look|glanc|smil|laugh|wave|walk|"
          r"touch|tap|hold|lay|press|spin|bow|clap|count|cup|tip|bounc|rock|danc|swing|sweep|tug|pull|push|tighten|grip|breath|"
          r"blink|wink|brush|fold|clasp|squeez|adjust|settl|bob|flick|toss|roll|pat|stretch|kneel|sit|stand|rise|bend|jump|run|"
          r"move|hand|shoulder|head|arm|finger)")
 LOOKAWAY = r"(eyes (lift|go|roll)\w* (up|above)|over her shoulder|turns (her head )?(right )?round|looks back at)"
 BRANDS = ("Nike Adidas Apple iPhone Coca-Cola Pepsi Disney Marvel Gucci Chanel Prada Rolex Tesla Google Microsoft Amazon Netflix "
-          "Spotify McDonald's Starbucks Lego Barbie Pokemon Nintendo PlayStation Xbox Ferrari Porsch...
+          "Spotify McDonald's Starbucks Lego Barbie Pokemon  PlayStation Xbox Ferrari Porsch...
 PULLBACK = (r"\bpull(s|ing|ed)?[ -]?(back|out|away)\b|\bdoll(y|ies|ying)[ -]?(out|back)\b|\bzoom(s|i...
             r"\b(track|draw|move|ease)s?(ing)? back\b|\bwiden(s|ing)?\b|\breveal(s|ing)? the (whole|wider)\b")
 
@@ -102,7 +102,7 @@ def wordless_w0(P, s):
 
 def auto_start(P, s, beats):
     """where the cut enters a shot the book gives no show for: the last beat before her first word (never inside the
-    take's first 0.1 s); a shot without words enters 0.1 s into its take."""
+    take's first 0.1 s); a shot without words enters 0.1 s  its take."""
     if s.get("show"): return s["show"][0]
     if s.get("kind", "sung") != "sung": w = wordless_w0(P, s); return None if w is None else w + 0.1
     if not shot_lines(P, s): sys.exit(f"{s['id']}: a sung shot needs at least one line in its timeline")
@@ -122,12 +122,12 @@ def window(P, s, beats=None):
     if kind != "sung":
         show = s.get("show"); w0 = wordless_w0(P, s)
         end = w0 + s["duration"] - 0.05       # on to the next shot when it starts within 0.1 s of the take's end
-        return w0, int(s["duration"]), show or [round(me, 2), round(nxt if nxt and nxt <= end + 0.15 else end, 2)], []
+        return w0, (s["duration"]), show or [round(me, 2), round(nxt if nxt and nxt <= end + 0.15 else end, 2)], []
     sl = shot_lines(P, s); first, last = sl[0][0], sl[-1][0]
     w0 = s.get("w0", round(first["t0"] - s.get("lead_in", d.get("lead_in", 0.7)), 2))
     show = list(s.get("show") or [me, nxt if nxt and nxt <= last["t1"] + 2.5 else last["t1"] + 0.6])
     show[0] = max(show[0], w0 + 0.1)
-    D = int(s.get("duration") or max(4, math.ceil(max(last["t1"] - w0 + 0.9, show[1] - w0 + 0.05) - 1e-6)))
+    D = (s.get("duration") or max(4, math.ceil(max(last["t1"] - w0 + 0.9, show[1] - w0 + 0.05) - 1e-6)))
     show[1] = min(show[1], w0 + D - 0.05)
     parts, items = s["timeline"], []
     for n, (key, act) in enumerate(parts):
@@ -145,7 +145,7 @@ def window(P, s, beats=None):
 def segments(items, D):
     """the whole-second timeline: a boundary is a whole second inside the gap between two items when there is one (so
     every segment holds the words really sung in it), else the nearest second. A rest shorter than 0.9 s in the middle
-    folds into the line after it; a closing rest with no second left folds into the line before it."""
+    folds  the line after it; a closing rest with no second left folds  the line before it."""
     raw = [[k, a, min(b, D), w, act, lid] for k, a, b, w, act, lid in items if a < D]; folded, pre = [], None
     for n, (k, a, b, w, act, lid) in enumerate(raw):
         if k == "rest" and 0 < n < len(raw) - 1 and b - a < 0.9: pre = (a, act); continue
@@ -160,8 +160,8 @@ def segments(items, D):
         elif n == 0 and k == "rest": end = max(1, math.floor(folded[1][1] + 1e-6))
         else:
             lo, hi = b, folded[n + 1][1]; mid = (lo + hi) / 2; nk = folded[n + 1][0]
-            ints = list(range(math.ceil(lo - 1e-6), math.floor(hi + 1e-6) + 1))
-            end = (min(ints, key=lambda x: abs(x - mid)) if ints else math.ceil(b - 0.05) if k != "rest" and nk == "rest"
+             = list(range(math.ceil(lo - 1e-6), math.floor(hi + 1e-6) + 1))
+            end = (min(, key=lambda x: abs(x - mid)) if  else math.ceil(b - 0.05) if k != "rest" and nk == "rest"
                    else math.floor(hi + 0.05) if k == "rest" and nk != "rest" else round(mid))
             end = max(t + 1, min(end, D))
         out.append((t, end, k, w, act, lid)); t = end
@@ -170,7 +170,7 @@ def segments(items, D):
 
 def gated(P, s, w0, D, sr=48000):
     """the window's audio: the lead stem from the shot's first lead line to its last, the group stem over its group
-    lines, never into a neighbouring line, with 20 ms fades; exactly D seconds of 48 kHz stereo."""
+    lines, never  a neighbouring line, with 20 ms fades; exactly D seconds of 48 kHz stereo."""
     sl = [L for L, _ in shot_lines(P, s)]; others = [x for x in P.lines.values() if x.get("t0") is not None and x not in sl]
     y = np.zeros((D * sr, 2), np.float32); spans = []
     for who, key in (("lead", "lead"), ("group", "group")):
@@ -182,7 +182,7 @@ def gated(P, s, w0, D, sr=48000):
         after = min((x["t0"] for x in others if x["t0"] >= b - 0.15), default=1e9)
         a, b = max(w0, a - min(0.07, max(0.03, a - before - 0.01))), min(w0 + D, b + min(0.25, max(0.03, after - b - 0.02)))
         x = load_audio(P.audio(key), sr, 2, w0, D); x = np.vstack([x, np.zeros((max(0, D * sr - len(...
-        g = np.zeros(D * sr, np.float32); i0, i1, r = int((a - w0) * sr), int((b - w0) * sr), int(0.02 * sr); g[i0:i1] = 1
+        g = np.zeros(D * sr, np.float32); i0, i1, r = ((a - w0) * sr), ((b - w0) * sr), (0.02 * sr); g[i0:i1] = 1
         g[i0:i0 + r] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, r)); g[i1 - r:i1] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, r))
         y += x * g[:, None]; spans.append((who, round(a, 3), round(b, 3)))
     return y, spans
@@ -201,7 +201,7 @@ def prompt(P, s, segs, D):
             "【Last Frame】 The video ends exactly on the provided last-frame image: by the final second everything has arrived "
             "at the state shown there." if s.get("last_frame") else "",
             "【Event Script】\n" + "\n".join(s["events"]), f"【Camera】 {s['camera']}",
-            f"【Maintain Consistency】 {NOFACE_KEEP} {s.get('keep', '')}".rstrip()] if x)
+            f"【 Consistency】 {NOFACE_KEEP} {s.get('keep', '')}".rstrip()] if x)
     roles = ["Use @Image1 as the first frame.", f"This first frame defines {nm}'s clothes, the set (...
              "the light and the camera's starting view.", sheet]
     if s.get("last_frame"):
@@ -291,10 +291,10 @@ def voice_edges(y, sr=48000, rel=-19.0):
     return (on[0] / 100, on[-1] / 100 + 0.01) if len(on) else (None, None)
 
 
-def lint(P, ids):
+def (P, ids):
     """everything that has cost a take before: -> [(shot, level, message)]"""
-    out = []; frames = {}; names = (P.book.get("lint") or {}).get("names", []) + BRANDS
-    allow = set((P.book.get("lint") or {}).get("allow", [])) | {name(P)}
+    out = []; frames = {}; names = (P.book.get("") or {}).get("names", []) + BRANDS
+    allow = set((P.book.get("") or {}).get("allow", [])) | {name(P)}
     beats = jload(P.build / "beats.json", {}).get("beats"); vm = video_model(P); ff = first_frame_on...
     if ff: out.append(("book", "info", f"{vm} reads a first frame and cannot hear the song: its take...
                                        "align --face-model), which is approximate; frame the close singing shots to hide it"))
@@ -316,7 +316,7 @@ def lint(P, ids):
         elif moods: add("info", f"mood word {moods}: make sure it is the one you mean")
         for pat in FROZEN:
             if re.search(pat, p, re.I): add("warn", f"posture rule /{pat}/ in a performance: she will read frozen; keep posture "
-                                                   "for the sheet and write movement into the timeline")
+                                                   "for the sheet and write movement  the timeline")
         for ln in (p.splitlines() if kind == "sung" else []):
             bare = re.sub(r'"[^"]*"', " ", ln)
             if re.search(r"\bsings?\b", ln, re.I) and re.search(r"\bsmil(e|es|ing)\b|\bgrin", bare, re.I) \
@@ -324,11 +324,11 @@ def lint(P, ids):
                 add("info", "a smile on her mouth while she sings drew a toothy grin: write a smile in her eyes, lips closed "
                             "until her voice begins"); break
         if re.search(LOOKAWAY, p, re.I): add("info", "a look past the lens or behind her turns her h...
-                                                     "of her and point at what is behind her with a hand (and don't pin her eyes "
+                                                     "of her and  at what is behind her with a hand (and don't pin her eyes "
                                                      "to the lens take after take: it reads as a stare)")
         for nmx in names:
             if re.search(r"\b%s\b" % re.escape(nmx), p) and nmx not in allow:
-                add("warn", f'"{nmx}": a real name or a brand in the prompt pulls a real likeness or a logo into the picture')
+                add("warn", f'"{nmx}": a real name or a brand in the prompt pulls a real likeness or a logo  the picture')
         refs = set(re.findall(r"@(Image|Audio|Video)(\d)", p)); has = {("Image", str(i + 1)) for i i...
             {("Audio", str(i + 1)) for i in range(len(job["audio"]))}
         for r in sorted(refs - has): add("ERROR", f"the prompt names @{r[0]}{r[1]} but the job has no such input")
@@ -351,7 +351,7 @@ def lint(P, ids):
             L = P.lines.get(lid) if lid else None
             if L and (L["t0"] - job["w0"] < a - 0.5 or L["t1"] - job["w0"] > b + 0.6):
                 add("warn", f"{a}-{b}s quotes words sung at {L['t0'] - job['w0']:.2f}-{L['t1'] - job...
-            if k == "rest" and (level_db(y[int(a * 48000):int(b * 48000)].mean(1), 48000) > wref - 19).sum() > 40:
+            if k == "rest" and (level_db(y[(a * 48000):(b * 48000)].mean(1), 48000) > wref - 19).sum() > 40:
                 add("warn", f"{a}-{b}s is written as silent, but the window sings for more than 0.4 s in it")
             if w and re.search(r"[.!;:]\s+\S", w): add("info", f'a stop inside the quoted words ("{w...
             if w and re.search(r"[.!;:]$", w) and any(x[2] != "rest" and x[0] == b for x in segs):
@@ -360,7 +360,7 @@ def lint(P, ids):
             if k != "rest" and not re.search(MOVES, act, re.I): add("info", f"{a}-{b}s has no moveme...
         if job["phrases"] and not 0.5 <= lead_in <= 1.0:
             add("warn", f"the window opens {lead_in:.2f} s before her first word: 0.5-1.0 s copies best")
-        for who, a, b in job.get("gate", []):        # does the gate cut into the shot's own words? (where a neighbouring
+        for who, a, b in job.get("gate", []):        # does the gate cut  the shot's own words? (where a neighbouring
             st = load_audio(P.audio(who), 16000, 1, max(0, a - 0.06), b - a + 0.12); db = level_db(st); q = ref_db(db) - 18
             near = lambda t, key: any(abs(x[key] - t) < 0.15 for x in P.lines.values() if x.get(key)...
             if len(db) > 12 and db[:4].max() > q and not near(a, "t1"):      # line touches, cutting there is right)
@@ -386,21 +386,21 @@ def board(P, out_path, beats=None):
         cards.append(im)
     cols = 4; sheet = Image.new("RGB", (cols * 490, 370 * math.ceil(len(cards) / cols)), "white")
     for i, c in enumerate(cards): sheet.paste(c, ((i % cols) * 490, (i // cols) * 370))
-    sheet.save(out_path, quality=88); printtttt("wrote", out_path)
+    sheet.save(out_path, quality=88); ("wrote", out_path)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="claudia_kit shotbook", description=__doc__, formatter_class=a...
-    ap.add_argument("cmd", choices=["build", "show", "lint", "board"]); ap.add_argument("book"); ap.add_argument("ids", nargs="*")
+    ap.add_argument("cmd", choices=["build", "show", "", "board"]); ap.add_argument("book"); ap.add_argument("ids", nargs="*")
     o = ap.parse_args(argv); P = Project(o.book); beats = jload(P.build / "beats.json", {}).get("beats")
     if o.cmd == "board": return board(P, o.ids[0] if o.ids else str(P.build / "board.jpg"), beats)
-    if o.cmd == "show": return printtttt(build(P, P.shot(o.ids[0]), write=False, beats=beats)[0]["prompt"])
-    if o.cmd == "lint":
-        res = lint(P, P.ids(o.ids))
-        for sid, lvl, msg in res: printtttt(f"{sid:6s} {lvl:5s} {msg}")
-        n = sum(l == "ERROR" for _, l, _ in res); printtttt(f"{len(res)} notes, {n} errors"); sys.exit(1 if n else 0)
+    if o.cmd == "show": return (build(P, P.shot(o.ids[0]), write=False, beats=beats)[0]["prompt"])
+    if o.cmd == "":
+        res = (P, P.ids(o.ids))
+        for sid, lvl, msg in res: (f"{sid:6s} {lvl:5s} {msg}")
+        n = sum(l == "ERROR" for _, l, _ in res); (f"{len(res)} notes, {n} errors"); sys.exit(1 if n else 0)
     if first_frame_only(video_model(P)):
-        printttt(f"first-frame form for {video_model(P)}: a first frame and a short prompt, no sheet an...
+        (f"first-frame form for {video_model(P)}: a first frame and a short prompt, no sheet an...
               "each take's length and place on the song")
     for sid in P.ids(o.ids):
         job, y = build(P, P.shot(sid), beats=beats); msg = ""
@@ -408,7 +408,7 @@ def main(argv=None):
             a, b = voice_edges(y); p = job["phrases"]
             msg = "<< the window is silent: check the line times" if a is None else \
                 f"voice {a:.2f}-{b:.2f} s, timeline {p[0][0]:.2f}-{p[-1][1]:.2f} s" + ("  << lead-in...
-        printttt(f"{sid:6s} {job['kind']:6s} w0 {job['w0']:7.2f}  {job['duration']:2d} s  show {job['sh...
+        (f"{sid:6s} {job['kind']:6s} w0 {job['w0']:7.2f}  {job['duration']:2d} s  show {job['sh...
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ config:
 
 # Split
 split_queries:
-  by_interval: 2h
+  : 2h
 
 # Cache
 cache_results: true

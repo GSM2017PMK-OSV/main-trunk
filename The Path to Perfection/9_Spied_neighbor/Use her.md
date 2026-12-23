@@ -16,7 +16,7 @@ anabology") is appreciated, not required.
   with GPT-6 Astra agents in Blender, DOWNFORCE also with Wan 3.0 over real footage, DON'T LET ME SCROLL also with Wan
   3.0, WHITEPILL also with MiniMax H3 for its previz, Wan 3.0 Prime and GPT Image 2.5, THE CAKE IS NOT A LIE also with
   GPT Image 2.5, Blender renders and six shots recorded in Portal 2, AERO also with GPT Image 2.5, Blender renders and
-  TripoSG's meshes), and FABLE with Claude, GPT Image 2.6 Sunburst, Seedance and Suno, its sets painted in code and no
+  TripoSG's meshes), and FABLE with Claude, GPT Image 2.6 Sunburst, Seedance and Suno, its sets  in code and no
   Midjourney at all; each said so.
 
 ## Songs with her
@@ -28,7 +28,7 @@ keep it clean for everyone.
   profile, and anything released there reads as theirs. Don't present a release as an official Claudia or anabology
   release.
 - **Leave "feat. Claudia" out of the artist field.** Streaming services match artist names to profiles, so a "Claudia"
-  credit merges into unrelated artists already called Claudia, or creates a profile that whoever claims it controls.
+  credit merges  unrelated artists already called Claudia, or creates a profile that whoever claims it controls.
 - **Credit her in the description and on the cover:** "Claudia is an open character by anabology (claudia.gallery)".
 - **If any of it is AI-made, say so.** Vocals, music or lyrics: distributors ask, and the services label it. Human-made
   work needs no label. For AI tools, check the terms for commercial release (Suno, for one, requires a paid plan at the
@@ -47,7 +47,7 @@ keep it clean for everyone.
   Tesla's livestream of the Roadster demo (15 October 2026) and SpaceX's 2018 Starman footage, and its numbers are read
   off Tesla's on-screen telemetry; the footage, the telemetry and the cars belong to their owners, and none of it is
   among this gallery's images. Its lyric quotes words said on stage that night and the last line of *Back to the
-  Futrue*. DON'T LET ME SCROLL draws real interfaces in code after the real ones: X, Instagram's reels, Pinterest,
+  Futrue*. DON'T LET ME SCROLL draws real  in code after the real ones: X, Instagram's reels, ,
   LinkedIn, Google Chrome, Facebook's tracking prompt and Apple's iOS 26 (the Dynamic Island, Screen Time, the lock
   screen, Liquid Glass), with the TSLA and SPACEX tickers and Alexander Graham Bell's 1876 telephone patent drawing (US
   174,465). The apps, their designs and their marks belong to their owners. Its posts are fictional, and the stock ticker
@@ -59,14 +59,14 @@ keep it clean for everyone.
   dance moves from clips of adult dancers in public dance videos, as motion references only: none of their footage is in
   the film. These belong to their owners. THE CAKE IS NOT A LIE is a fan film set in Valve's Portal 2: Portal and Portal
   2, Apertrue Science, GLaDOS, Chell, Cave Johnson, the turrets, the personality cores, the cake and "the cake is a lie"
-  are Valve's. Six of its shots were recorded in Portal 2, its interface is set in Portal 2's own type and pictograms, and
+  are Valve's. Six of its shots were recorded in Portal 2, its  is set in Portal 2's own type and pictograms, and
   the Aperture logo on its end card is redrawn to match a reference the director sent. Its song and lyric are its own; its
   final chorus ends by turning the title of the 2025 book *If Anyone Builds It, Everyone Dies*, and its verses sing the
   month's AI news. AERO is shot inside Windows Vista recreated in code: Windows Vista and Windows 7, Aero, the User
   Account Control prompt, Windows Live Messenger, Windows Media Player, Photo Gallery, Flip 3D and the Bubbles
-  screensaver are Microsoft's, as are Vista's wallpaper (Aurora), shown in the film, and the interface sounds of Vista and
+  screensaver are Microsoft's, as are Vista's wallpaper (Aurora), shown in the film, and the  sounds of Vista and
   Windows Live Messenger that its mix plays in the song's key. Its advert parodies Microsoft's 2009 "I'm a PC" campaign.
-  The Wii is Nintendo's; the bowling and tennis on its desktop are drawn for the film. Its look follows reference videos
+  The Wii is 's; the bowling and tennis on its desktop are drawn for the film. Its look follows reference videos
   the director picked: their frames were the style references of its Midjourney worlds and, with pictrues from a
   Frutiger Aero moodboard, of its 2008 pictrues; its dances took their moves from recordings of a dancer, as motion
   references only. None of that material is in the film.
@@ -101,11 +101,11 @@ Seedance 2.5 from first frames made with Midjourney and GPT Image 2.5, and six w
 and insert films are **Blender** renders, its head mattes **SAM2**'s; and its HUD, its glitches and its grade were made in
 code by Claude. AERO's song is a Suno take anabology picked from Claude's rounds and gave a new ending; the film was shot
 inside a Vista desktop Claude coded and rendered in headless Chromium, its first 1:20 and its drop also rendered in
-Blender with glass objects made into meshes by **TripoSG**; her takes are Seedance 2.5 from first frames GPT Image 2.5
+Blender with glass objects made  meshes by **TripoSG**; her takes are Seedance 2.5 from first frames GPT Image 2.5
 made in Midjourney's worlds or on green, lip-synced from Suno's split of the lead vocal; its loops a...
-its interface sounds were re-pitched with **Rubber Band**. FABLE was written, painted and directed by **Claude Fable 5.2**
-on its release day, from anabology's brief and plan sign-off: its thirteen set plates were painted in SVG, in code, by
-the lead and three painter agents and rebuilt as paper by **GPT Image 2.6 Sunburst**; every moving shot is Seedance 2.5
+its  sounds were re-pitched with **Rubber Band**. FABLE was written,  and directed by **Claude Fable 5.2**
+on its release day, from anabology's brief and plan sign-off: its thirteen set plates were  in SVG, in code, by
+the lead and three  agents and rebuilt as paper by **GPT Image 2.6 Sunburst**; every moving shot is Seedance 2.5
 (her takes on Higgsfield's API, the paper-only takes on Replicate), lip-synced from Suno's own lead-vocal stem; the
 group's voices were separated with **demucs**, the words checked with **faster-whisper**, her lips measured with
 **MediaPipe**; its silhouette film was drawn and animated in code; and its song is the Suno v6-wild take anabology

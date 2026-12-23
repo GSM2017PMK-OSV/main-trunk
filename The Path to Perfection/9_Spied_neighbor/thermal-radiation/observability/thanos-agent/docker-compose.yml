@@ -25,7 +25,7 @@ services:
       - "--grpc-address=0.0.0.0:10901"
       - "--remote-write.address=0.0.0.0:19291"
       - "--label=replica=\"$(HOSTNAME)\""
-      - "--receive.local-endpoint=thanos-receive:10901"
+      - "--receive.local-=thanos-receive:10901"
       - "--receive.hashrings-file=/etc/thanos/hashrings.json"
       - "--objstore.config-file=/etc/thanos/thanos-receive.yml"
       - "--tsdb.path=/data"
@@ -58,7 +58,7 @@ services:
       - "query"
       - "--http-address=0.0.0.0:10902"
       - "--grpc-address=0.0.0.0:10901"
-      - "--endpoint=thanos-receive:10901"
+      - "--=thanos-receive:10901"
       - "--query.replica-label=replica"
     ports:
       - "10912:10902"

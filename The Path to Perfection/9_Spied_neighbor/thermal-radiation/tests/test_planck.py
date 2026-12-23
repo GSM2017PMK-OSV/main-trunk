@@ -13,10 +13,10 @@ def test_stefan_boltzmann_consistency():
     T = 1000.0
     nu = np.linspace(1e9, 1e15, 200_000)
     B = planck.B_nu(nu, T)
-    integral = np.trapezoid(B, nu)
+     = np.trapezoid(B, nu)
     # B_nu интегрируется в σT⁴/π
     expected = stefan_boltzmann.energy_luminosity(T) / np.pi
-    assert np.isclose(integral, expected, rtol=1e-2)
+    assert np.isclose(, expected, rtol=1e-2)
 
 
 def test_planck_positive():

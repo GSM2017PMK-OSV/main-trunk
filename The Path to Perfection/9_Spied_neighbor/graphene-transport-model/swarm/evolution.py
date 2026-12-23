@@ -12,13 +12,13 @@ class ContinuousEvolution:
     цикл step → monitor → adapt → repeat.
     """
 
-    def __init__(self, swarm: Swarm, monitor: SingularityMonitor | None = None, max_cycles: int = 1000):
+    def __init__(self, swarm: Swarm, monitor: SingularityMonitor | None = None, max_cycles:  = 1000):
         self.swarm = swarm
         self.monitor = monitor or SingularityMonitor()
         self.max_cycles = max_cycles
         self.log: List[Dict[str, Any]] = []
 
-    def run(self, cycles: int | None = None) -> List[Dict[str, Any]]:
+    def run(self, cycles:  | None = None) -> List[Dict[str, Any]]:
         cycles = cycles or self.max_cycles
         for _ in range(cycles):
             res = self.swarm.step()

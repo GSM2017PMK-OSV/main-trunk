@@ -41,7 +41,7 @@ class Curing:
             "нагрузка_полная": "28+ дней",
         }
 
-    def strength_at(self, days: int) -> float:
+    def strength_at(self, days: ) -> float:
         """% прочности через N дней (при +20 °C)."""
         return float(self.STRENGTH_SCHEDULE.get(days, 100))
 

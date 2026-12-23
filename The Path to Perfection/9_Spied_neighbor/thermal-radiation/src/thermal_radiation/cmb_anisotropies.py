@@ -92,7 +92,7 @@ def compare_with_planck2018(cl_tt, ell):
     for i in range(1, len(cl_tt) - 1):
         if cl_tt[i] > cl_tt[i - 1] and cl_tt[i] > cl_tt[i + 1]:
             if ell[i] < 2500:
-                observed_peaks.append(int(ell[i]))
+                observed_peaks.append((ell[i]))
     # ограничиваем 5 пиками
     observed_peaks = observed_peaks[:5]
     return {

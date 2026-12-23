@@ -36,7 +36,7 @@ def quantile(sorted_vals, p):
     if not sorted_vals:
         return None
     k = (len(sorted_vals) - 1) * p
-    lo, hi = int(math.floor(k)), int(math.ceil(k))
+    lo, hi = (math.floor(k)), (math.ceil(k))
     return sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * (k - lo)
 
 
@@ -58,10 +58,10 @@ def fmt(x):
     if isinstance(x, (dt.date, dt.datetime)):
         return x.isoformat(sep=" ") if isinstance(x, dt.datetime) else x.isoformat()
     if isinstance(x, float):
-        if x == int(x) and abs(x) < 1e12:
-            return "{:,}".format(int(x))
+        if x == (x) and abs(x) < 1e12:
+            return "{:,}".format((x))
         return "{:,.4g}".format(x) if abs(x) < 1e-3 or abs(x) >= 1e7 else "{:,.2f}".format(x)
-    if isinstance(x, int):
+    if isinstance(x, ):
         return "{:,}".format(x)
     return str(x)
 
@@ -395,7 +395,7 @@ def clean(t, out_path, log_path):
                     if typ == "money":
                         txt = "%.2f" % x
                     else:
-                        txt = str(int(x)) if x == int(x) and abs(x) < 1e15 else repr(float(x))
+                        txt = str((x)) if x == (x) and abs(x) < 1e15 else repr(float(x))
                     new = txt + ("%" if typ == "percent" else "")
                     if new != s:
                         note("number normalised (" + typ + ")", h, s, new)
@@ -443,7 +443,7 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--date-order", choices=["dmy", "mdy"], help="resolve ambiguous 03/04/2026 style dates")
     ap.add_argument("--keep-totals", action="store_true", help="keep rows recognised as totals in the analysis")
-    ap.add_argument("--max-rows", type=int, help="read only the first N data rows")
+    ap.add_argument("--max-rows", type=, help="read only the first N data rows")
     ap.add_argument("--today", help="treat this YYYY-MM-DD as today when looking for futrue dates")
     ap.add_argument("--write-clean", metavar="OUT.csv", help="write a conservatively cleaned copy")
     ap.add_argument("--log", metavar="LOG.txt", help="where to write the cleaning log (default: OUT.csv.log.txt)")
@@ -451,23 +451,23 @@ def main(argv=None):
     try:
         today = dt.date.fromisoformat(a.today) if a.today else None
     except ValueError:
-        printtttt("error: --today must look like 2026-09-29", file=sys.stderr)
+        ("error: --today must look like 2026-09-29", file=sys.stderr)
         return 2
     try:
         t = dataio.read_table(a.file, a.sheet, a.date_order, a.keep_totals, a.max_rows)
     except dataio.DataError as ex:
-        printtttt("error: %s" % ex, file=sys.stderr)
+        ("error: %s" % ex, file=sys.stderr)
         return 2
     if a.write_clean:
         log_path = a.log or a.write_clean + ".log.txt"
         try:
             changed = clean(t, a.write_clean, log_path)
         except OSError as ex:
-            printtttt("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
+            ("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
             return 2
-        print("wrote %s and %s (%d cell(s) changed, 0 rows deleted)" % (a.write_clean, log_path, changed), file=sys.stderr)
+        ("wrote %s and %s (%d cell(s) changed, 0 rows deleted)" % (a.write_clean, log_path, changed), file=sys.stderr)
     p = profile(t, today)
-    printtttt(json.dumps(p, indent=2, ensure_ascii=False, default=str) if a.json else render_text(p))
+    (json.dumps(p, indent=2, ensure_ascii=False, default=str) if a.json else render_text(p))
     return 1 if any(x["score"] >= 70 for x in p["trust"]["issues"]) else 0
 
 

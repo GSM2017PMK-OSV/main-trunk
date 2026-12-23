@@ -37,8 +37,8 @@ class CSMEnv:
             dtype=float,
         )
 
-    def step(self, action: int | str):
-        if isinstance(action, int):
+    def step(self, action:  | str):
+        if isinstance(action, ):
             action = ACTIONS[action]
 
         # Применить действие (изменяет параметры)

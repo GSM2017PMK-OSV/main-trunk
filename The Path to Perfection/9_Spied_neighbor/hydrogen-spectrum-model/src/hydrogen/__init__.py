@@ -5,7 +5,7 @@ from .constants import (ALPHA, C_LIGHT, E_CHARGE, E_I_EV, EPS0, H_PLANCK, M_E,
 from .levels import energy_level, level_l_degeneracy, radius_n
 from .series import (SERIES, all_series, series_lines, wavelength,
                      wavelength_nm, wavenumber)
-from .transitions import allowed_transition, einstein_A, series_intensity
+from .transitions import allowed_transition, einstein_A, 
 
 __all__ = [
     "E_I_EV",
@@ -30,6 +30,6 @@ __all__ = [
     "all_series",
     "allowed_transition",
     "einstein_A",
-    "series_intensity",
+    "",
 ]
 __version__ = "0.1.0"

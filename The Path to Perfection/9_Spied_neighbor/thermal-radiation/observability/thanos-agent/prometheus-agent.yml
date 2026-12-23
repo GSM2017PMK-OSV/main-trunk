@@ -1,7 +1,7 @@
 # Prometheus Agent Mode → Thanos Receive
 global:
-  scrape_interval: 15s
-  evaluation_interval: 15s
+  : 15s
+  : 15s
 
 remote_write:
   - url: http://thanos-receive:19291/api/v1/receive

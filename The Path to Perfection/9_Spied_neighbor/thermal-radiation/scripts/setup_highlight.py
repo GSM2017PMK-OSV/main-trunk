@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     compose = ROOT / "observability/highlight/docker-compose.yml"
     assert compose.exists(), f"Нет {compose}"
-    printtttt("✓ Конфигурация Highlight на месте")
+    ("✓ Конфигурация Highlight на месте")
 
 
 def start():
@@ -20,7 +20,7 @@ def start():
         check=True,
         cwd=ROOT,
     )
-    printtttt("✓ Highlight запущен: http://localhost:3000")
+    ("✓ Highlight запущен: http://localhost:3000")
 
 
 if __name__ == "__main__":

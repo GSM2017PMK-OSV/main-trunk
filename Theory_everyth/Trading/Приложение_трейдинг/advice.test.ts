@@ -45,7 +45,7 @@ function dataset(bars = 2000): Dataset {
     label: "тест",
     source: "тест",
     symbol: "BTCUSDT",
-    intervalMinutes: 15,
+    : 15,
     firstAt: BASE,
     lastAt: BASE + (bars - 1) * 15 * MIN,
     closes,
@@ -68,7 +68,7 @@ function input(over: Partial<TradeInput> = {}): TradeInput {
     spot: model.lastPrice,
     strike: model.lastPrice,
     priceUp: 0.5,
-    costPoints: 0.5,
+    : 0.5,
     stake: 1000,
     ...over,
   };
@@ -85,7 +85,7 @@ test("вероятность модели берётся та же, что в к
 });
 
 test("пороги симметричны относительно вероятности и расходятся на две издержки", () => {
-  const advice = run({ spot: 43_000, strike: 43_000, costPoints: 1, priceUp: 0.5 });
+  const advice = run({ spot: 43_000, strike: 43_000, : 1, priceUp: 0.5 });
   const band = advice.thresholds.band;
   assert.ok(Math.abs(band - 0.02) < 1e-12, `ширина полосы ${band} должна быть 2 × 1 п.п.`);
   const up = advice.thresholds.upEntry;
@@ -95,7 +95,7 @@ test("пороги симметричны относительно вероят�
 });
 
 test("цена ниже порога Up даёт вердикт «Покупать Up»", () => {
-  const advice = run({ priceUp: 0.2, costPoints: 0.5 });
+  const advice = run({ priceUp: 0.2, : 0.5 });
   assert.equal(advice.verdict, "up");
   assert.equal(advice.side, "up");
   assert.equal(advice.headline, "Покупать Up");
@@ -103,7 +103,7 @@ test("цена ниже порога Up даёт вердикт «Покупат
 });
 
 test("цена выше порога Down даёт вердикт «Покупать Down»", () => {
-  const advice = run({ priceUp: 0.9, costPoints: 0.5 });
+  const advice = run({ priceUp: 0.9, : 0.5 });
   assert.equal(advice.verdict, "down");
   assert.equal(advice.side, "down");
   assert.equal(advice.headline, "Покупать Down");
@@ -111,7 +111,7 @@ test("цена выше порога Down даёт вердикт «Покупа
 });
 
 test("цена внутри полосы издержек даёт «Ждать» с причиной «полоса»", () => {
-  const base = run({ priceUp: 0.5, costPoints: 2 });
+  const base = run({ priceUp: 0.5, : 2 });
   // Цена ровно на вероятности модели: издержки 2 п.п. с каждой стороны.
   assert.equal(base.verdict, "wait");
   assert.equal(base.waitKind, "band");
@@ -119,16 +119,16 @@ test("цена внутри полосы издержек даёт «Ждать�
 });
 
 test("полоса ожидания закрывает обе стороны: на её краях сигнала ещё нет", () => {
-  const base = run({ priceUp: 0.5, costPoints: 1 });
+  const base = run({ priceUp: 0.5, : 1 });
   const up = base.thresholds.upEntry;
   const down = base.thresholds.downEntry;
   assert.ok(up !== null && down !== null);
-  const justInside = run({ priceUp: (up + down) / 2 + 0.001, costPoints: 1 });
+  const justInside = run({ priceUp: (up + down) / 2 + 0.001, : 1 });
   assert.equal(justInside.verdict, "wait", "внутри полосы сигнала нет");
 });
 
 test("у «ждать» есть триггер: до какой цены должна дойти цена Up", () => {
-  const advice = run({ priceUp: 0.5, costPoints: 1 });
+  const advice = run({ priceUp: 0.5, : 1 });
   assert.equal(advice.verdict, "wait");
   assert.ok(advice.trigger !== null);
   assert.match(advice.trigger ?? "", /цен[аы] Up/);
@@ -190,20 +190,20 @@ test("тонкий хвост понижает уверенность и поп�
 });
 
 test("при нулевых издержках полоса схлопывается, но запас MIN_EDGE оставляет честное «ждать»", () => {
-  const base = run({ priceUp: 0.5, costPoints: 0 });
+  const base = run({ priceUp: 0.5, : 0 });
   assert.equal(base.thresholds.band, 0, "полоса издержек нулевая");
   // Цена ровно на вероятности модели: перевес равен нулю, торговать не с чего.
-  const atFair = run({ priceUp: base.modelProbability, costPoints: 0 });
+  const atFair = run({ priceUp: base.modelProbability, : 0 });
   assert.equal(atFair.verdict, "wait");
   assert.equal(atFair.waitKind, "thin");
   assert.ok(MIN_EDGE > 0);
   // Чуть ниже справедливой цены перевес уже больше запаса — сигнал появляется.
-  const below = run({ priceUp: base.modelProbability - 0.05, costPoints: 0 });
+  const below = run({ priceUp: base.modelProbability - 0.05, : 0 });
   assert.equal(below.verdict, "up");
 });
 
 test("широкие издержки дают предупреждение о полосе", () => {
-  const advice = run({ priceUp: 0.5, costPoints: 5 });
+  const advice = run({ priceUp: 0.5, : 5 });
   assert.ok(advice.cautions.some((text) => /Издержки/.test(text)));
 });
 
@@ -218,7 +218,7 @@ test("рекомендация не противоречит калькулят�
   // Калькулятор считает перевес на каждой стороне; рекомендация называет
   // сторону только тогда, когда этот перевес положителен.
   for (const priceUp of [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95]) {
-    const advice = run({ priceUp, costPoints: 0.5 });
+    const advice = run({ priceUp, : 0.5 });
     if (advice.verdict === "up") {
       assert.ok(advice.edge > 0, `цена ${priceUp}: перевес роста должен быть положительным`);
     } else if (advice.verdict === "down") {
@@ -230,7 +230,7 @@ test("рекомендация не противоречит калькулят�
 });
 
 test("порог входа в Up всегда ниже порога входа в Down", () => {
-  const advice = run({ costPoints: 1.5 });
+  const advice = run({ : 1.5 });
   const up = advice.thresholds.upEntry;
   const down = advice.thresholds.downEntry;
   assert.ok(up !== null && down !== null);
@@ -254,7 +254,7 @@ test("числа в тексте — в русской записи, с запя
 });
 
 test("доля банка ограничена потолком, даже при огромном перевесе", () => {
-  const advice = run({ priceUp: 0.02, costPoints: 0.5 });
+  const advice = run({ priceUp: 0.02, : 0.5 });
   const size = advice.exits.find((rule) => rule.id === "size");
   assert.ok(size);
   const share = Number(/(\d+(?:,\d+)?)%/.exec(size.detail)?.[1]?.replace(",", "") ?? "NaN");
@@ -264,7 +264,7 @@ test("доля банка ограничена потолком, даже при
 
 
 test("когда Келли упирается в потолок, правило объясняет именно потолок", () => {
-  const advice = run({ priceUp: 0.02, costPoints: 0.5 });
+  const advice = run({ priceUp: 0.02, : 0.5 });
   const size = advice.exits.find((rule) => rule.id === "size");
   assert.ok(size);
   assert.match(size.detail, /потолок правила/, `текст: ${size.detail}`);
@@ -272,7 +272,7 @@ test("когда Келли упирается в потолок, правило
 });
 
 test("на умеренном перевесе правило говорит о Келли, а не о потолке", () => {
-  const advice = run({ priceUp: 0.45, costPoints: 0.5 });
+  const advice = run({ priceUp: 0.45, : 0.5 });
   if (advice.verdict === "wait") return; // на этом ряду перевес может не дойти до входа
   const size = advice.exits.find((rule) => rule.id === "size");
   assert.ok(size);

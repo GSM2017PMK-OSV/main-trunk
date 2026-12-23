@@ -8,11 +8,11 @@ from .orbit import kepler_to_rv
 from .simulator import Simulator
 
 
-def run_scenario(name: str, duration: float, seed: int):
+def run_scenario(name: str, duration: float, seed: ):
     cfg = Config(seed=seed, duration=duration)
     sim = Simulator(cfg)
     dt = 1.0
-    n = int(duration / dt)
+    n = (duration / dt)
 
     if name == "underwater":
         r0, v0 = kepler_to_rv(6778e3, 0.0, 0.9, 0.0, 0.0, 0.0)
@@ -38,6 +38,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(prog="navsim")
     parser.add_argument("scenario", choices=["underwater", "ascend", "orbit"])
     parser.add_argument("--duration", type=float, default=60.0)
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--seed", type=, default=42)
     args = parser.parse_args()
-    printtttt(json.dumps(run_scenario(args.scenario, args.duration, args.seed), indent=2))
+    (json.dumps(run_scenario(args.scenario, args.duration, args.seed), indent=2))

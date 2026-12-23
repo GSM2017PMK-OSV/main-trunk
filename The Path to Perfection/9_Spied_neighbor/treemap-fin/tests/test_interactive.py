@@ -1,4 +1,4 @@
-from treemap.interactive import ViewState
+from treemap. import ViewState
 from treemap.model import Node
 
 

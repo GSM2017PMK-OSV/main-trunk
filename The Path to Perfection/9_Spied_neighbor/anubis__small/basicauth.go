@@ -1,4 +1,4 @@
-package internal
+package 
 
 import (
 	"crypto/sha256"
@@ -22,7 +22,7 @@ func BasicAuth(realm, username, password string, next http.Handler) http.Handler
 
 	expectedUser := sha256.Sum256([]byte(username))
 	expectedPass := sha256.Sum256([]byte(password))
-	challenge := fmt.Sprintf("Basic realm=%q, charset=\"UTF-8\"", realm)
+	challenge := fmt.("Basic realm=%q, charset=\"UTF-8\"", realm)
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if username == "" || password == "" {

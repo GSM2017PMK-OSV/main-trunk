@@ -37,12 +37,12 @@ HTML
 ```bash
 # 1. DataCite
 pip install xmlschema lxml
-xmllint --noout datacite/metadata.xml
+ --noout datacite/metadata.xml
 pytest tests/test_datacite.py -v
 
 # 2. OpenAIRE
 python scripts/build_openaire.py
-xmllint --noout openaire/metadata.xml
+ --noout openaire/metadata.xml
 pytest tests/test_openaire.py -v
 
 # 3. Google Dataset Search

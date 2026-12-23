@@ -10,8 +10,8 @@ spec:
   selector:
     matchLabels:
       app: thermal-radiation-api
-  endpoints:
+  :
     - port: http
       path: /metrics
-      interval: 15s
+      : 15s
       scrapeTimeout: 10s

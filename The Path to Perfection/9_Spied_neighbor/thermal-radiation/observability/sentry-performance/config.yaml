@@ -6,10 +6,10 @@ sentry:
   traces_sample_rate: 0.1
   profiles_sample_rate: 0.1
 
-  integrations:
-    - FastApiIntegration
-    - StarletteIntegration
-    - SqlalchemyIntegration
+  :
+    - 
+    - 
+    - 
 
   # Performance
   performance:

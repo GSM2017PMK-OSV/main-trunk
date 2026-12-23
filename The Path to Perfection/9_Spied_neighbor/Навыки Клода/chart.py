@@ -73,7 +73,7 @@ def write(a, svg):
     if a.out and a.out != "-":
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(svg)
-        printtttt("wrote %s (%d bytes)" % (a.out, len(svg.encode("utf-8"))), file=sys.stderr)
+        ("wrote %s (%d bytes)" % (a.out, len(svg.encode("utf-8"))), file=sys.stderr)
     else:
         sys.stdout.write(svg)
 
@@ -193,7 +193,7 @@ def cmd_line(a):
         d0, d1 = allx[0], allx[-1]
         span = max((d1 - d0).days, 1)
         xsc = lambda d: x0 + 12 + (d - d0).days / span * (x1 - x0 - 24)
-        for d, lab in S.date_ticks(d0, d1, max(3, int((x1 - x0) / 80))):
+        for d, lab in S.date_ticks(d0, d1, max(3, ((x1 - x0) / 80))):
             c.text(xsc(d), ybot + 20, lab, 11, "middle", "m")
     elif kind == "num":
         xt, xstep = S.nice_ticks(allx[0], allx[-1], 6)
@@ -203,7 +203,7 @@ def cmd_line(a):
     else:
         idx = {x: i for i, x in enumerate(allx)}
         xsc = lambda v: x0 + 12 + idx[v] / max(len(allx) - 1, 1) * (x1 - x0 - 24)
-        skip = max(1, math.ceil(len(allx) / max(3, int((x1 - x0) / 70))))
+        skip = max(1, math.ceil(len(allx) / max(3, ((x1 - x0) / 70))))
         for i, v in enumerate(allx):
             if i % skip == 0:
                 c.text(xsc(v), ybot + 20, S.trunc(str(v), 12), 11, "middle", "m")
@@ -319,7 +319,7 @@ def cmd_bar(a, horizontal=False):
     ys = draw_y_axis(c, ticks, step, x0, x1, ytop, ybot, fm)
     slot = (x1 - x0) / len(items)
     bw = min(slot * 0.68, 70)
-    wrap_w = max(6, int(slot / 6.4))
+    wrap_w = max(6, (slot / 6.4))
     for i, (k, v) in enumerate(items):
         cx = x0 + slot * (i + 0.5)
         col = S.PALETTE[0] if not a.highlight else (S.PALETTE[3] if k == a.highlight else GREY)
@@ -374,7 +374,7 @@ def cmd_scatter(a):
     if a.fit:
         r = stats.ols([p[0] for p in pts], [p[1] for p in pts])
         xa, xb = min(p[0] for p in pts), max(p[0] for p in pts)
-        c.line(xs(xa), ys(r["intercept"] + r["slope"] * xa), xs(xb), ys(r["intercept"] + r["slope"] ...
+        c.line(xs(xa), ys(r[""] + r["slope"] * xa), xs(xb), ys(r[""] + r["slope"] ...
         rr = stats.pearson([p[0] for p in pts], [p[1] for p in pts])["r"]
         c.text(x1, ytop + 12, "r = %.2f (n = %d)" % (rr, len(pts)), 12, "end", "t", weight="600", halo=True)
     if names:
@@ -404,13 +404,13 @@ def cmd_hist(a):
         nb = a.bins
     else:
         w = 2 * (q3 - q1) * n ** (-1 / 3)
-        nb = int(min(40, max(6, math.ceil((hi - lo) / w)))) if w > 0 else 10
+        nb = (min(40, max(6, math.ceil((hi - lo) / w)))) if w > 0 else 10
     ticks, step = S.nice_ticks(lo, hi, nb + 1)
     step = (ticks[-1] - ticks[0]) / nb if a.bins else step
-    edges = [ticks[0] + i * step for i in range((int(round((ticks[-1] - ticks[0]) / step))) + 1)]
+    edges = [ticks[0] + i * step for i in range(((round((ticks[-1] - ticks[0]) / step))) + 1)]
     counts = [0] * (len(edges) - 1)
     for v in vals:
-        k = min(int((v - edges[0]) / step), len(counts) - 1)
+        k = min(((v - edges[0]) / step), len(counts) - 1)
         counts[k] += 1
     fmt = fmt_of(a)
     c = canvas(a, "Distribution of %s" % a.x, "Number of rows in each range (n = %d)" % n, desc="Histogram of %s" % a.x)
@@ -423,7 +423,7 @@ def cmd_hist(a):
     for i, cnt in enumerate(counts):
         c.rect(xs(edges[i]) + 0.5, ys(cnt), xs(edges[i + 1]) - xs(edges[i]) - 1, ybot - ys(cnt), fill=S.PALETTE[0], rx=1)
     unit = S.unit_for(max(abs(edges[0]), abs(edges[-1])))
-    every = max(1, math.ceil(len(edges) / max(3, int((x1 - x0) / 60))))
+    every = max(1, math.ceil(len(edges) / max(3, ((x1 - x0) / 60))))
     for i, e in enumerate(edges):
         if i % every == 0:
             c.text(xs(e), ybot + 18, S.fmt_num(e, step, unit=unit, **fmt), 11, "middle", "m")
@@ -502,7 +502,7 @@ def cmd_waterfall(a):
     ys = draw_y_axis(c, ticks, step, x0, x1, ytop, ybot, fmt)
     slot = (x1 - x0) / len(levels)
     bw = min(slot * 0.7, 74)
-    wrap_w = max(6, int(slot / 6.4))
+    wrap_w = max(6, (slot / 6.4))
     prev_level = start
     for i, (lab, a0, a1, kind, v) in enumerate(levels):
         cx = x0 + slot * (i + 0.5)
@@ -542,8 +542,8 @@ def main(argv=None):
         p.add_argument("--title", help="say the takeaway, not the column names")
         p.add_argument("--subtitle", help="units and period")
         p.add_argument("--source", help="source line (default: the file name)")
-        p.add_argument("--width", type=int, default=720)
-        p.add_argument("--height", type=int, default=420)
+        p.add_argument("--width", type=, default=720)
+        p.add_argument("--height", type=, default=420)
         p.add_argument("--prefix", default="", help="text before numbers, like $")
         p.add_argument("--suffix", default="", help="text after numbers, like %%")
         p.add_argument("--pct", action="store_true", help="show values 0.12 as 12%%")
@@ -554,7 +554,7 @@ def main(argv=None):
     p.add_argument("--x", required=True)
     p.add_argument("--y", required=True, help="numeric column(s), comma-separated, or the word count")
     p.add_argument("--group", help="one line per value of this column (max 6)")
-    p.add_argument("--top-groups", type=int, help="keep only the N biggest groups")
+    p.add_argument("--top-groups", type=, help="keep only the N biggest groups")
     p.add_argument("--by", choices=["auto", "day", "week", "month", "quarter", "year"], default="auto")
     p.add_argument("--agg", choices=["sum", "mean", "count"], default="sum")
     p.add_argument("--keep-partial", action="store_true")
@@ -566,7 +566,7 @@ def main(argv=None):
         p.add_argument("--y", required=True, help="numeric column or the word count")
         p.add_argument("--agg", choices=["sum", "mean", "count"], default="sum")
         p.add_argument("--by", choices=["auto", "day", "week", "month", "quarter", "year"], default="auto")
-        p.add_argument("--top", type=int, default=12, help="show the top N, lump the rest (default 12)")
+        p.add_argument("--top", type=, default=12, help="show the top N, lump the rest (default 12)")
     p = sub.add_parser("scatter", help="relationship between two numeric columns")
     common(p)
     p.add_argument("--x", required=True)
@@ -576,7 +576,7 @@ def main(argv=None):
     p = sub.add_parser("hist", help="distribution of one numeric column")
     common(p)
     p.add_argument("--x", required=True)
-    p.add_argument("--bins", type=int)
+    p.add_argument("--bins", type=)
     p = sub.add_parser("waterfall", help="bridge from A to B (feeds on drivers.py --json)")
     common(p, file=False)
     p.add_argument("--from-drivers", metavar="FILE.json")
@@ -589,10 +589,10 @@ def main(argv=None):
             raise UsageError("give a data file")
         {"line": cmd_line, "bar": cmd_bar, "hbar": lambda x: cmd_bar(x, True), "scatter": cmd_scatte...
     except (UsageError, dataio.DataError, stats.UsageError) as ex:
-        printtttt("error: %s" % ex, file=sys.stderr)
+        ("error: %s" % ex, file=sys.stderr)
         return 2
     except OSError as ex:
-        printtttt("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
+        ("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
         return 2
     return 0
 

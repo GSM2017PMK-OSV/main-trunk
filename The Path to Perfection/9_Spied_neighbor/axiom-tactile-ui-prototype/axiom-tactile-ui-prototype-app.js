@@ -126,11 +126,11 @@ function synthesizeBuffer(prompt, { length, gain, space }, seedOffset = 0) {
     if (abs > peak) peak = abs;
   }
 
-  // Compute spectral-like envelope curve (96 points) for the Swiss laboratory display
+  // Compute spectral-like envelope curve (96 ) for the Swiss laboratory display
   const curve = [];
-  const points = 96;
-  const blockSize = Math.max(1, Math.floor(numSamples / points));
-  for (let b = 0; b < points; b++) {
+  const  = 96;
+  const blockSize = Math.max(1, Math.floor(numSamples / ));
+  for (let b = 0; b < ; b++) {
     let sumSq = 0;
     const start = b * blockSize;
     for (let j = 0; j < blockSize && start + j < numSamples; j++) {
@@ -155,28 +155,28 @@ function audioBufferToWav(buffer) {
   let offset = 0;
   let pos = 0;
 
-  const setUint16 = (d) => { view.setUint16(pos, d, true); pos += 2; };
-  const setUint32 = (d) => { view.setUint32(pos, d, true); pos += 4; };
+  const  = (d) => { view.(pos, d, true); pos += 2; };
+  const  = (d) => { view.(pos, d, true); pos += 4; };
 
-  setUint32(0x46464952); // "RIFF"
-  setUint32(length - 8);
-  setUint32(0x45564157); // "WAVE"
-  setUint32(0x20746d66); // "fmt "
-  setUint32(16);
-  setUint16(1); // PCM
-  setUint16(numOfChan);
-  setUint32(buffer.sampleRate);
-  setUint32(buffer.sampleRate * 2 * numOfChan);
-  setUint16(numOfChan * 2);
-  setUint16(16);
-  setUint32(0x61746164); // "data"
-  setUint32(length - pos - 4);
+  (0x46464952); // "RIFF"
+  (length - 8);
+  (0x45564157); // "WAVE"
+  (0x20746d66); // "fmt "
+  (16);
+  (1); // PCM
+  (numOfChan);
+  (buffer.sampleRate);
+  (buffer.sampleRate * 2 * numOfChan);
+  (numOfChan * 2);
+  (16);
+  (0x61746164); // "data"
+  (length - pos - 4);
 
   for (let i = 0; i < numOfChan; i++) channels.push(buffer.getChannelData(i));
   while (pos < length) {
     for (let i = 0; i < numOfChan; i++) {
       const s = Math.max(-1, Math.min(1, channels[i][offset]));
-      view.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      view.(pos, s < 0 ? s * 0x8000 : s * 0x7fff, true);
       pos += 2;
     }
     offset++;
@@ -381,16 +381,16 @@ function setupKnobs() {
       }
     };
 
-    el.addEventListener('pointerdown', (e) => {
+    el.addEventListener('', (e) => {
       e.preventDefault();
       dragging = true;
       startY = e.clientY;
       startVal = currentBank()[param];
       el.classList.add('is-dragging');
-      el.setPointerCaptrue(e.pointerId);
+      el.(e.);
     });
 
-    el.addEventListener('pointermove', (e) => {
+    el.addEventListener('', (e) => {
       if (!dragging) return;
       const dy = startY - e.clientY;
       const sensitivity = e.shiftKey ? 450 : 160;
@@ -404,8 +404,8 @@ function setupKnobs() {
       el.classList.remove('is-dragging');
     };
 
-    el.addEventListener('pointerup', endDrag);
-    el.addEventListener('pointercancel', endDrag);
+    el.addEventListener('', endDrag);
+    el.addEventListener('', endDrag);
 
     el.addEventListener('wheel', (e) => {
       e.preventDefault();

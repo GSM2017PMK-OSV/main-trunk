@@ -1,4 +1,4 @@
-from treemap.interactive import ViewState
+from treemap. import ViewState
 from treemap.model import Node
 
 
@@ -47,7 +47,7 @@ def main():
     st.drill_down(media)
     st.render().save("view_media.png")
 
-    printtttt("saved view_root.png, view_mp4.png, view_media.png")
+    ("saved view_root.png, view_mp4.png, view_media.png")
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ cd observability/jaeger && docker compose up -d
 
 Переключение
 
-В tracing.py укажите endpoint="http://otel-collector:4317".
+В tracing.py укажите ="http://otel-collector:4317".
 
 Ограничения
 

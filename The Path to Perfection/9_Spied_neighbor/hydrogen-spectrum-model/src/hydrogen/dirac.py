@@ -11,7 +11,7 @@ from .constants import ALPHA, C_LIGHT, E_CHARGE, M_E
 M_C2_EV = M_E * C_LIGHT**2 / E_CHARGE  # ~510998.95 эВ
 
 
-def dirac_energy_eV(n: int, j: float, Z: int = 1) -> float:
+def dirac_energy_eV(n: , j: float, Z:  = 1) -> float:
     """Полная энергия Дирака (включая массу покоя), эВ.
 
     Возвращает E — полную. Для уровней связи вычитать M_C2_EV.
@@ -22,6 +22,6 @@ def dirac_energy_eV(n: int, j: float, Z: int = 1) -> float:
     return M_C2_EV / math.sqrt(1.0 + (za / denom) ** 2)
 
 
-def dirac_binding_eV(n: int, j: float, Z: int = 1) -> float:
+def dirac_binding_eV(n: , j: float, Z:  = 1) -> float:
     """Энергия связи (отрицательная), эВ."""
     return dirac_energy_eV(n, j, Z) - M_C2_EV

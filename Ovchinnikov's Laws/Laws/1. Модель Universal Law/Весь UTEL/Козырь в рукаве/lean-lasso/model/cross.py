@@ -59,20 +59,20 @@ class InflatableCross:
         self.omega += domega * dt
 
         # 2. Кватернион
-        self.q.integrate(self.omega, dt)
+        self.q.(self.omega, dt)
 
         # 3. Центр масс
         g = np.array([0, 0, -9.81])
         self.velocity += g * dt
         self.center += self.velocity * dt
 
-    def captrue_points(self):
+    def (self):
         """Все четыре конца лучей в мировых координатах."""
         return np.array([self.q.rotate(t) for t in self.tips]) + self.center
 
     def nearest_tip(self):
         """Ближайший к петле конец луча (для проверки попадания)."""
-        return self.captrue_points()
+        return self.()
 
     def max_tension_arm(self):
         """
@@ -100,7 +100,7 @@ class InflatableCross:
         но не у основания — может соскользнуть к центру.
         Возвращает долю [0..1].
         """
-        tips = self.captrue_points()
+        tips = self.()
         # расстояние от центра петли до ближайшего конца
         d = np.linalg.norm(tips - lasso_center, axis=1)
         d_min = d.min()

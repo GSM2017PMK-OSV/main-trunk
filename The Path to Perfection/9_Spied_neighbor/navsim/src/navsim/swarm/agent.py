@@ -6,7 +6,7 @@ from ..filter import EKF
 
 
 class Agent:
-    def __init__(self, agent_id: int, ekf: EKF, position_offset: np.ndarray):
+    def __init__(self, agent_id: , ekf: EKF, position_offset: np.ndarray):
         self.id = agent_id
         self.ekf = ekf
         self.desired_offset = position_offset

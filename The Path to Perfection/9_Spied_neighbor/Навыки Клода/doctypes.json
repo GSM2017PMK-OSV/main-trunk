@@ -2,7 +2,7 @@
  "_meta": {
   "version": "1.0.0",
   "updated": "2026-09-29",
-  "notes": "14 document blueprintttts. Keys: aliases, purpose, reader, length_words [min,max], grade_ma...
+  "notes": "14 document . Keys: aliases, purpose, reader, length_words [min,max], grade_ma...
  },
  "types": {
   "decision-doc": {
@@ -171,7 +171,7 @@
      "purpose": "Make the plan checkable: what happens when, and who owns each step.",
      "good_looks_like": "Three to six milestones with dates and named owners; the first result arrives early.",
      "words": [70, 300],
-     "common_failure": "A single end date with no checkpoints."
+     "common_failure": "A single end date with no ."
     },
     {
      "name": "Cost and resources",
@@ -371,7 +371,7 @@
    "sections": [
     {
      "name": "Overview",
-     "aka": ["summary", "tl;dr", "background", "executive summary", "introduction"],
+     "aka": ["summary", "tl;dr", "background", "executive summary", ""],
      "purpose": "Say in a paragraph what is being built, for whom and why now.",
      "good_looks_like": "The featrue, the user, the problem, the target date and the owner, in five lines.",
      "words": [55, 200],
@@ -420,7 +420,7 @@
     {
      "name": "Design and flows",
      "aka": ["user flow", "design", "ux", "mockups", "wireframes", "experience", "user experience"],
-     "purpose": "Show the intended experience so engineering and design build the same thing.",
+     "purpose": "Show the  experience so engineering and design build the same thing.",
      "good_looks_like": "Links to designs, the main flow in numbered steps, empty and error states named.",
      "words": [40, 300],
      "common_failure": "Screenshots with no explanation of behavior.",
@@ -540,9 +540,9 @@
     },
     {
      "name": "Goals and non-goals",
-     "aka": ["goals", "non goals", "non-goals", "requirements", "scope", "constraints"],
+     "aka": ["goals", "non goals", "non-goals", "requirements", "scope", ""],
      "purpose": "Set the yardstick the design will be judged against.",
-     "good_looks_like": "Numbered goals, explicit non-goals, hard constraints such as latency, cost, compatibility.",
+     "good_looks_like": "Numbered goals, explicit non-goals, hard  such as latency, cost, compatibility.",
      "words": [55, 300],
      "common_failure": "Goals that only the chosen design can meet."
     },
@@ -558,7 +558,7 @@
       "technical approach"
      ],
      "purpose": "Describe the design well enough that another engineer could build it.",
-     "good_looks_like": "Components and their interfaces, data model, key flows, one diagram, and th...
+     "good_looks_like": "Components and their , data model, key flows, one diagram, and th...
      "words": [210, 1400],
      "common_failure": "Code-level detail with no pictrue of the whole."
     },
@@ -602,7 +602,7 @@
      "purpose": "Say what can go wrong and how you will find out.",
      "good_looks_like": "Failure modes with detection and mitigation, the test strategy, and the metrics and alerts added.",
      "words": [70, 400],
-     "common_failure": "A test plan that repeats 'unit and integration tests'."
+     "common_failure": "A test plan that repeats 'unit and  tests'."
     },
     {
      "name": "Open questions",
@@ -610,7 +610,7 @@
      "purpose": "Keep the undecided parts visible for review.",
      "good_looks_like": "Each question with an owner and a date; futrue work separated from open questions.",
      "words": [20, 200],
-     "common_failure": "Hidden uncertainty; reviewers discover it late.",
+     "common_failure": "Hidden ; reviewers discover it late.",
      "optional": true
     }
    ],
@@ -735,7 +735,7 @@
     },
     {
      "name": "Risks and dependencies",
-     "aka": ["risks", "dependencies", "assumptions", "risks and mitigations", "constraints"],
+     "aka": ["risks", "dependencies", "assumptions", "risks and mitigations", ""],
      "purpose": "Expose what could derail the dates.",
      "good_looks_like": "The top five risks with likelihood, impact, an owner and a mitigation; depe...
      "words": [70, 350],
@@ -751,11 +751,11 @@
     },
     {
      "name": "Communication and reviews",
-     "aka": ["communication", "reporting", "check-ins", "cadence", "review points"],
+     "aka": ["communication", "reporting", "check-ins", "cadence", "review "],
      "purpose": "Say how progress is reported and when the plan is re-examined.",
-     "good_looks_like": "Cadence, format, audience, and the dates of the formal checkpoints.",
+     "good_looks_like": "Cadence, format, audience, and the dates of the formal .",
      "words": [20, 120],
-     "common_failure": "No checkpoints until the end.",
+     "common_failure": "No  until the end.",
      "optional": true
     }
    ],
@@ -892,7 +892,7 @@
      "purpose": "Separate what worked from what did not, and where luck helped.",
      "good_looks_like": "Three short lists: worked, failed, lucky. Detection and response time are called out.",
      "words": [40, 250],
-     "common_failure": "Only positives, or only a list of complaints."
+     "common_failure": "Only positives, or only a list of ."
     },
     {
      "name": "Action items",
@@ -906,7 +906,7 @@
       "prevention",
       "preventive actions"
      ],
-     "purpose": "Turn lessons into tracked work.",
+     "purpose": "Turn lessons  tracked work.",
      "good_looks_like": "Each action is specific, has one owner and a due date, and is labeled prevent, detect or mitigate.",
      "words": [40, 300],
      "common_failure": "'Improve monitoring' with no owner or date."
@@ -975,7 +975,7 @@
   "strategy-memo": {
    "name": "Strategy memo",
    "aliases": ["strategy", "strategy-doc", "strategic-memo", "memo", "leadership-memo", "position-paper"],
-   "purpose": "Choose a direction under uncertainty: diagnose the situation, make the guiding choice...
+   "purpose": "Choose a direction under : diagnose the situation, make the guiding choice...
    "reader": "Executives and team leads who must agree, fund and act on the direction.",
    "length_words": [560, 2500],
    "grade_max": 12,
@@ -1007,7 +1007,7 @@
     {
      "name": "Actions",
      "aka": ["coherent actions", "plan", "initiatives", "priorities", "what we will do", "roadmap", "key actions"],
-     "purpose": "Show the moves that put the choice into effect.",
+     "purpose": "Show the moves that put the choice  effect.",
      "good_looks_like": "Three to six actions that reinforce each other, each with an owner and a first date.",
      "words": [85, 450],
      "common_failure": "A wish list that does not follow from the choice."
@@ -1157,9 +1157,9 @@
      "name": "Costs",
      "aka": ["cost", "costs and benefits", "investment", "budget", "costs and resources", "total cost"],
      "purpose": "State what the preferred option costs, one-off and recurring.",
-     "good_looks_like": "Line items with amounts and timing, internal effort priced, and contingency shown separately.",
+     "good_looks_like": "Line items with amounts and timing,  effort priced, and contingency shown separately.",
      "words": [70, 350],
-     "common_failure": "Omits recurring or internal costs."
+     "common_failure": "Omits recurring or  costs."
     },
     {
      "name": "Benefits",
@@ -1190,7 +1190,7 @@
      "name": "Assumptions and risks",
      "aka": ["assumptions", "risks", "sensitivity", "risks and assumptions", "what could go wrong", "downside case"],
      "purpose": "Show which assumptions drive the answer and what happens if they fail.",
-     "good_looks_like": "The three assumptions that move the result most, a downside case, and the break-even point.",
+     "good_looks_like": "The three assumptions that move the result most, a downside case, and the break-even .",
      "words": [70, 350],
      "common_failure": "Assumptions buried in a spreadsheet nobody opens."
     },
@@ -1340,7 +1340,7 @@
       "questions for the group",
       "discussion questions"
      ],
-     "purpose": "Turn the discussion into the specific questions to settle.",
+     "purpose": "Turn the discussion  the specific questions to settle.",
      "good_looks_like": "Each question phrased so the answer is yes, no or a named choice, with the recommended answer.",
      "words": [20, 120],
      "common_failure": "Open-ended topics that will run over."
@@ -1496,7 +1496,7 @@
       "owner",
       "ownership",
       "document owner",
-      "maintenance",
+      "",
       "revision history",
       "last reviewed",
       "review",
@@ -1586,9 +1586,9 @@
    "sections": [
     {
      "name": "Purpose",
-     "aka": ["objective", "intent", "overview", "background", "summary", "policy statement"],
+     "aka": ["objective", "", "overview", "background", "summary", "policy statement"],
      "purpose": "Say what the policy protects or achieves in one short paragraph.",
-     "good_looks_like": "The risk or goal behind the rules, and the printtttciple in a sentence.",
+     "good_looks_like": "The risk or goal behind the rules, and the  in a sentence.",
      "words": [20, 120],
      "common_failure": "A history of the company."
     },
@@ -1622,7 +1622,7 @@
       "policy",
       "requirements",
       "policy requirements",
-      "printtttciples",
+      "",
       "standards",
       "what is required",
       "the policy",
@@ -1709,7 +1709,7 @@
      "label": "Gives an effective date",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:effective|in force|takes? effect|applies from|valid from|comes? into (?:effect|force))\\b", "date": true}
+      {"re": "\\b(?:effective|in force|takes? effect|applies from|valid from|comes?  (?:effect|force))\\b", "date": true}
      ]
     },
     {
@@ -1804,7 +1804,7 @@
       "scope",
       "research question",
       "context",
-      "introduction",
+      "",
       "questions"
      ],
      "purpose": "Say what question the work answers and what it leaves out.",
@@ -1836,7 +1836,7 @@
      "purpose": "Present the evidence behind each key finding.",
      "good_looks_like": "One subsection per finding, leading with the claim, then the chart or table, then what it means.",
      "words": [210, 1500],
-     "common_failure": "Charts without a claim; the reader must infer the point."
+     "common_failure": "Charts without a claim; the reader must infer the ."
     },
     {
      "name": "Limitations",
@@ -1846,7 +1846,7 @@
       "threats to validity",
       "what we could not test",
       "confidence",
-      "uncertainty",
+      "",
       "data quality"
      ],
      "purpose": "Say where the findings may be wrong.",
@@ -1865,7 +1865,7 @@
       "conclusions",
       "recommendations and next steps"
      ],
-     "purpose": "Turn findings into actions.",
+     "purpose": "Turn findings  actions.",
      "good_looks_like": "Each recommendation tied to a finding, with an owner and a first step.",
      "words": [55, 400],
      "common_failure": "Recommendations that do not follow from the findings."
@@ -1903,7 +1903,7 @@
      "label": "Explains the method and data source",
      "sev": "error",
      "any": [
-      {"re": "\\b(?:method\\w*|data ?sets?|data (?:source|from)|sample|survey\\w*|interview\\w*|sour...
+      {"re": "\\b(?:method\\w*|data ?sets?|data (?:source|from)|sample|survey\\w*|\\w*|sour...
      ]
     },
     {
@@ -2001,7 +2001,7 @@
      "purpose": "Say what happens before the next update.",
      "good_looks_like": "The next milestone with a date, and the two or three things that will move it.",
      "words": [30, 150],
-     "common_failure": "Vague intentions with no dates."
+     "common_failure": "Vague  with no dates."
     },
     {
      "name": "Risks and blockers",

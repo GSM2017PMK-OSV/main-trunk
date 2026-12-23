@@ -2,7 +2,7 @@
 │  levels.py         E_n = -E_I/n²                              │
 │  series.py         1/λ = R_H(1/k² - 1/n²) — все серии         │
 │  quantum_numbers.py (n,l,m,s) + вырождение                    │
-│  radial_integrals.py  R_{nl}(r), L_{n-l-1}^{2l+1}             │
+│  .py  R_{nl}(r), L_{n-l-1}^{2l+1}             │
 │  dipole_matrix.py  <nlm|r|n'l'm'> + правила отбора            │
 │  transitions.py    A_{nk} (оценка)                            │
 │  lifetime.py       τ_n = 1/ΣA                                 │

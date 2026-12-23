@@ -7,12 +7,12 @@ from plasma_arc import PlasmaArcModel, ToroidalMagnet
 magnet = ToroidalMagnet(moment=0.5, radius=0.02)
 model = PlasmaArcModel(current=10.0, magnet=magnet, arc_length=0.05)
 
-res = model.simulate(duration=1.0, n_points=2000)
+res = model.simulate(duration=1.0, =2000)
 
-printtttt(f"Момент электромагнитный: {res.torque_drive:.3e} Н·м")
-printtttt(f"Момент сопротивления:   {res.torque_drag:.3e} Н·м")
-printtttt(f"Установившаяся ω:       {res.omega_steady:.1f} рад/с")
-printtttt(f"                        ≈ {res.omega_steady/(2*np.pi):.1f} об/с")
+(f"Момент электромагнитный: {res.torque_drive:.3e} Н·м")
+(f"Момент сопротивления:   {res.torque_drag:.3e} Н·м")
+(f"Установившаяся ω:       {res.omega_steady:.1f} рад/с")
+(f"                        ≈ {res.omega_steady/(2*np.pi):.1f} об/с")
 
 plt.figure(figsize=(10, 4))
 plt.plot(res.t * 1e3, res.omega, lw=2)

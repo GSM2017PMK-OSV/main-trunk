@@ -4,7 +4,7 @@ import numpy as np
 
 
 class BaseAgent:
-    def __init__(self, name: str, dim: int = 8, seed: int = 42):
+    def __init__(self, name: str, dim:  = 8, seed:  = 42):
         self.name = name
         self.rng = np.random.default_rng(seed)
         self.weights = self.rng.normal(0, 0.1, dim)

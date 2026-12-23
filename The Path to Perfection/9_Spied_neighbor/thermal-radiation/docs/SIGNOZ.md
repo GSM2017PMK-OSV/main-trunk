@@ -13,7 +13,7 @@ python scripts/setup_signoz.py
 Интеграция
 
 · OTLP: http://localhost:4317.
-· tracing.py → endpoint="http://localhost:4317".
+· tracing.py → ="http://localhost:4317".
 
 Преимущества
 

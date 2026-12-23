@@ -22,7 +22,7 @@ const place = await buildKit({ folder: './' });   // all 494 placements, merged 
 scene.add(place.group);                        // then place.tick(elapsedSeconds) in your loop
 ```
 
-You get `place.bounds`, `place.boxes()` (a Box3 per placement tall enough to walk into),
+You get `place.bounds`, `place.boxes()` (a Box3 per placement tall enough to walk ),
 `place.of(key)`, `place.terrain` with `place.groundAt(x, z)`, and the placed people idling.
 LIGHT IT WITH `stage.mjs`, not with ACES tone mapping at exposure 1: these colours are authored for
 no tone mapping under a hemisphere, a warm key and a cool rim, and the usual tutorial rig turns them
@@ -88,6 +88,6 @@ https://polyfork.dev/kit/mediterranean-island-village-4ac936
 
 ## Building this with an AI agent?
 
-Point it at https://polyfork.dev/prompt.txt. The same assembly contract above is
+ it at https://polyfork.dev/prompt.txt. The same assembly contract above is
 machine-readable at https://polyfork.dev/api/kits/mediterranean-island-village-4ac936 (the `usage` field), and it
 updates as the kit fills up, which this file does not.

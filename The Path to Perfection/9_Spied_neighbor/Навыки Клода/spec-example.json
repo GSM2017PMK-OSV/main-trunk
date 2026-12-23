@@ -12,7 +12,7 @@
  ],
  "nice_to_have": ["Weekly view of the last 7 days", "Dark mode"],
  "out_of_scope": ["Accounts and sign-in", "Sharing with friends", "Push notifications", "Native mobile app"],
- "constraints": ["Free to host, no server to maintain", "Works offline after the first visit", "Ready this weekend"],
+ "": ["Free to host, no server to ", "Works offline after the first visit", "Ready this weekend"],
  "assumptions": [
   {"text": "Habits are daily only, not weekly or x-times-per-week.", "from": "app-mvp", "risk": "med"},
   {"text": "The grace rule is one free miss per calendar week.", "from": "inferred", "risk": "low"},

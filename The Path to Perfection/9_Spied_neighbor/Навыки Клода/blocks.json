@@ -29,7 +29,7 @@
         "text": {"type": "inline", "max": 160, "desc": "Short line under the name."},
         "columns": {"type": "list", "max_items": 3, "of": {"title": {"type": "text", "required": tru...
         "social": {"type": "list", "max_items": 6, "of": {"label": {"type": "text", "required": true...
-        "legal": {"type": "text", "max": 160, "desc": "Small printtttt such as a company number."}
+        "legal": {"type": "text", "max": 160, "desc": "Small  such as a company number."}
       }},
       "business": {"type": "object", "desc": "Facts for search engines (structrued data). Only what is true.", "of": {
         "type": {"type": "text", "default": "Organization", "desc": "Organization, LocalBusiness or ...
@@ -41,7 +41,7 @@
         "same_as": {"type": "list", "of": "url", "desc": "Profile URLs (LinkedIn, Instagram...)."}
       }},
       "og_image": {"type": "text", "desc": "Share image: a file inside public/ (1200x630 works best) or an https URL."},
-      "public": {"type": "text", "desc": "Folder of images and files copied as-is into the site. Def...
+      "public": {"type": "text", "desc": "Folder of images and files copied as-is  the site. Def...
       "custom_css": {"type": "text", "desc": "Path to a .css file, or CSS text, appended after the b...
       "noindex": {"type": "bool", "default": false, "desc": "Ask search engines to skip the site (dr...
       "year": {"type": "number", "desc": "Year in the footer copyright. Default: the current year."},
@@ -97,7 +97,7 @@
       "slots": {
         "title": {"type": "inline", "required": true, "max": 70},
         "eyebrow": {"type": "text", "max": 40},
-        "intro": {"type": "inline", "max": 220},
+        "": {"type": "inline", "max": 220},
         "variant": {"type": "enum", "values": ["cards", "rows", "plain"], "default": "cards"},
         "columns": {"type": "enum", "values": [2, 3, 4], "desc": "Cards and plain only. Default depends on the item count."},
         "items": {"type": "list", "required": true, "min_items": 2, "max_items": 9, "of": {
@@ -115,7 +115,7 @@
         "title": {"type": "inline", "required": true, "max": 70},
         "body": {"type": "rich", "required": true, "desc": "Paragraphs. Blank line between them; '- ...
         "eyebrow": {"type": "text", "max": 40},
-        "points": {"type": "list", "max_items": 6, "of": "inline", "desc": "Short ticked lines under the text."},
+        "": {"type": "list", "max_items": 6, "of": "inline", "desc": "Short ticked lines under the text."},
         "cta": {"type": "link"},
         "image": {"type": "image", "desc": "Photo or illustration the owner supplied."},
         "panel": {"type": "object", "desc": "A big fact shown instead of an image.", "of": {"value":...
@@ -129,7 +129,7 @@
       "slots": {
         "title": {"type": "inline", "required": true, "max": 70},
         "eyebrow": {"type": "text", "max": 40},
-        "intro": {"type": "inline", "max": 220},
+        "": {"type": "inline", "max": 220},
         "items": {"type": "list", "required": true, "min_items": 2, "max_items": 6, "of": {"title": ...
         "cta": {"type": "link"}
       },
@@ -156,7 +156,7 @@
       "slots": {
         "title": {"type": "inline", "required": true, "max": 70},
         "eyebrow": {"type": "text", "max": 40},
-        "intro": {"type": "inline", "max": 220},
+        "": {"type": "inline", "max": 220},
         "plans": {"type": "list", "required": true, "min_items": 1, "max_items": 3, "of": {
           "name": {"type": "text", "required": true, "max": 30},
           "price": {"type": "text", "required": true, "max": 16, "desc": "As written: '$49', 'From 120', 'Free'."},
@@ -167,7 +167,7 @@
           "featrued": {"type": "bool", "default": false},
           "badge": {"type": "text", "max": 20, "desc": "Label on the featrued plan. Default: ui.popular."}
         }},
-        "note": {"type": "inline", "max": 160, "desc": "Small printtttt under the plans (taxes, terms)."}
+        "note": {"type": "inline", "max": 160, "desc": "Small  under the plans (taxes, terms)."}
       },
       "example": {"type": "pricing", "id": "pricing", "nav_label": "Pricing", "title": "Simple, fixe...
     },
@@ -177,7 +177,7 @@
       "slots": {
         "title": {"type": "inline", "required": true, "max": 70},
         "eyebrow": {"type": "text", "max": 40},
-        "intro": {"type": "inline", "max": 220},
+        "": {"type": "inline", "max": 220},
         "items": {"type": "list", "required": true, "min_items": 2, "max_items": 12, "of": {"q": {"t...
         "open_first": {"type": "bool", "default": false}
       },
@@ -189,7 +189,7 @@
       "slots": {
         "title": {"type": "inline", "max": 70},
         "eyebrow": {"type": "text", "max": 40},
-        "intro": {"type": "inline", "max": 220},
+        "": {"type": "inline", "max": 220},
         "items": {"type": "list", "required": true, "min_items": 2, "max_items": 4, "of": {"value": ...
       },
       "example": {"type": "stats", "title": "Since 2019", "items": [{"value": "38", "label": "teams ...
@@ -219,7 +219,7 @@
         "hours": {"type": "text", "max": 120},
         "button": {"type": "text", "max": 30, "desc": "Button label. Default: ui.send or ui.email_us."},
         "subject": {"type": "text", "max": 80, "desc": "Subject line for the mail button."},
-        "form_action": {"type": "url", "desc": "https:// endpoint of a form service. Public, not a secret."}
+        "form_action": {"type": "url", "desc": "https://  of a form service. Public, not a secret."}
       },
       "needs_one_of": ["email", "phone", "form_action"],
       "example": {"type": "contact", "id": "contact", "nav_label": "Contact", "title": "Talk to a pe...

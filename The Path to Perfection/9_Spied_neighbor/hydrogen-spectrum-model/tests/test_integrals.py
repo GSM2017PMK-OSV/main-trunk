@@ -4,12 +4,12 @@ from hydrogen.density_of_states import dn_dE_discrete
 from hydrogen.dipole_matrix import radial_dipole
 from hydrogen.hyperfine import hyperfine_21cm
 from hydrogen.lifetime import lifetime_2p
-from hydrogen.radial_integrals import radial_integral
+from hydrogen. import 
 
 
 def test_radial_normalization():
     # ∫ R² r² dr = 1
-    val = radial_integral(1, 0, 1, 0, power=0)
+    val = (1, 0, 1, 0, power=0)
     assert val == pytest.approx(1.0, rel=1e-3)
 
 

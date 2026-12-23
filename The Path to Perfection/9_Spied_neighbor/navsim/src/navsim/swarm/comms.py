@@ -25,5 +25,5 @@ def connectivity(L: np.ndarray) -> float:
     return float(eigvals[1]) if len(eigvals) > 1 else 0.0
 
 
-def neighbors_list(A: np.ndarray) -> list[list[int]]:
+def neighbors_list(A: np.ndarray) -> list[list[]]:
     return [list(np.where(A[i] > 0)[0]) for i in range(A.shape[0])]

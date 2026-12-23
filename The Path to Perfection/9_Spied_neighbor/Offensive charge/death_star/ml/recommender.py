@@ -10,7 +10,7 @@ class Recommender:
         self.cfg = cfg
         self.game = GameModel(cfg)
 
-    def recommend(self, p0: float = 0.4, g: int = 10) -> dict:
+    def recommend(self, p0: float = 0.4, g:  = 10) -> dict:
         c = self.cfg
         p = p_success(p0, c.n, g, c.q, c.gamma)
         T = t_required(p, c.eta)

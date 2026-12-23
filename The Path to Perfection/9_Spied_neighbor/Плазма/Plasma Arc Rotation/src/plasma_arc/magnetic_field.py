@@ -41,7 +41,7 @@ class ToroidalField(MagneticField):
     Используется численное интегрирование по контуру тора.
     """
 
-    def __init__(self, moment_density: float, radius: float, n_segments: int = 64, mu0: float = 4e-7 * np.pi):
+    def __init__(self, moment_density: float, radius: float, n_segments:  = 64, mu0: float = 4e-7 * np.pi):
         self.lam = moment_density
         self.R = radius
         self.n = n_segments
@@ -75,7 +75,7 @@ class ToroidalMagnet:
     Для более точного поля — используйте ToroidalField.
     """
 
-    def __init__(self, moment: float = 0.5, radius: float = 0.02, use_exact: bool = False, n_segments: int = 64):
+    def __init__(self, moment: float = 0.5, radius: float = 0.02, use_exact: bool = False, n_segments:  = 64):
         self.moment = moment
         self.radius = radius
         self.use_exact = use_exact

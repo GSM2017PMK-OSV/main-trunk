@@ -55,7 +55,7 @@ runtime host assemblies in the checked package.
 
 The following legacy runtime dependencies retain their MIT license:
 System.Text.Json, System.Text.Encodings.Web, System.IO.Pipelines,
-Microsoft.Bcl.AsyncInterfaces, System.Buffers, System.Memory,
+Microsoft.Bcl., System.Buffers, System.Memory,
 System.Numerics.Vectors, System.Runtime.CompilerServices.Unsafe,
 System.Threading.Tasks.Extensions, System.ValueTuple.
 
@@ -93,7 +93,7 @@ Translation source commits:
 2179272a53de4c9d827a1cfbd7a0767de1c80a32
 11e38302fad1fbda09471925fde069a5cf422bba
 Original team-colour module: dd0054f22e00ca0ff360ea0acf41d2c0327b1cb9.
-Additional v1.2.0 settings labels were added during integration and
+Additional v1.2.0 settings labels were added during  and
 have not been reviewed by XT512; team colours became optional contours.
 No agreement by XT512 to PolyForm Noncommercial has yet been recorded here.
 Their contribution is therefore excluded from this version's PolyForm grant;

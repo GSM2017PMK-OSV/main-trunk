@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-doc_check.py: document blueprinttttts, a mechanical quality check, and a cold-reader test kit.
+doc_check.py: document , a mechanical quality check, and a cold-reader test kit.
 
   python3 scripts/doc_check.py types
-  python3 scripts/doc_check.py blueprinttttt decision-doc
+  python3 scripts/doc_check.py  decision-doc
   python3 scripts/doc_check.py check draft.md --type decision-doc
   python3 scripts/doc_check.py check draft.md --json
   python3 scripts/doc_check.py kit draft.md --type decision-doc --out reader-test.txt
@@ -11,8 +11,8 @@ doc_check.py: document blueprinttttts, a mechanical quality check, and a cold-re
 
 Subcommands
   types       list the 14 document types (keys, aliases, length, purpose)
-  blueprinttttt   printtttt one blueprinttttt: sections with word budgets, write order, reader questions, must-have checks
-  check       lint a Markdown/plain-text draft: placeholders, bottom line up front, headings vs blueprinttttt,
+      one : sections with word budgets, write order, reader questions, must-have checks
+  check        a Markdown/plain-text draft: placeholders, bottom line up front, headings vs ,
               word budgets, reading time and grade, long sentences and paragraphs, undefined acronyms,
               vague words and filler, relative dates, action items without owner/date, unsourced statistics
   kit         build ONE paste-ready file for a fresh chat (cold-reader test) plus an author-only answer key
@@ -102,8 +102,8 @@ def resolve_type(name, types=None):
             return key
     names = list(types) + [a for bp in types.values() for a in bp.get("aliases", [])]
     close = difflib.get_close_matches(k, names, n=3, cutoff=0.5)
-    hint = " Closest: %s." % ", ".join(close) if close else ""
-    die("unknown document type '%s'.%s Run: python3 scripts/doc_check.py types" % (name, hint))
+     = " Closest: %s." % ", ".join(close) if close else ""
+    die("unknown document type '%s'.%s Run: python3 scripts/doc_check.py types" % (name, ))
 
 
 # ------------------------------------------------------------------ text primitives
@@ -218,7 +218,7 @@ DATE_RE = re.compile(
 BARE_YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 _WD = r"(?:mon|tues?|wednes|thurs?|fri|satur|sun)day"
 REL_RE = re.compile(
-    r"\b(?:next|last|this|coming|previous|past)\s+(?:week|weekend|month|quarter|year|sprinttttt|cycle|half)\b"
+    r"\b(?:next|last|this|coming|previous|past)\s+(?:week|weekend|month|quarter|year||cycle|half)\b"
     r"|\b(?:next|this|last|coming)\s+" + _WD + r"\b"
     r"|\b(?:today|tomorrow|yesterday|tonight)\b"
     r"|\b(?:recently|soon|shortly|lately)\b"
@@ -274,7 +274,7 @@ FILLER = [
     (r"\bfacilitat(?:e|es|ed|ing)\b", "help, enable or run"),
     (r"\bdue to the fact that\b", "because"),
     (r"\bin the event that\b", "if"),
-    (r"\bat this point in time\b", "now"),
+    (r"\bat this  in time\b", "now"),
     (r"\bat the end of the day\b", "cut it"),
     (r"\b(?:it is|it's) (?:important|worth) (?:to )?(?:note|noting|mention|mentioning)(?: that)?\b|\...
     (r"\bin terms of\b", "rephrase"),
@@ -305,7 +305,7 @@ UN URL US USA USD UX VAT VP SVP EVP XML YTD README EOD EOW EOM EOQ EOY ETA
 STOP_CAPS = set("""
 NOT MUST SHALL SHOULD MAY AND OR THE ALL ANY NEW NOTE WARNING CAUTION IMPORTANT CRITICAL DO IF IN ON OF TO IS AT BY NO
 YES AS AN OUT TOP OFF ADD END FOR USE ONE TWO NOW PRO CON PROS CONS DONE OPEN FIXED RED GREEN AMBER BLUE YELLOW DRAFT
-FINAL PUBLIC INTERNAL CONFIDENTIAL WIP BUT WITH FROM THIS THAT WILL CAN TBD TBC TODO FIXME XXX
+FINAL PUBLIC  CONFIDENTIAL WIP BUT WITH FROM THIS THAT WILL CAN TBD TBC TODO FIXME XXX
 """.split())
 ACR_RE = re.compile(r"\b([A-Z]{2,8})(?:s|'s|\u2019s)?\b")
 ACR_DEF_RES = [
@@ -318,7 +318,7 @@ GLOSSARY_HEAD = re.compile(r"\b(?:glossary|definition|term|abbreviation|acronym|
 
 STAT_RE = re.compile(
     r"\b\d+(?:[.,]\d+)?\s?%"
-    r"|\b\d+(?:[.,]\d+)?\s?(?:percent|per cent|percentage points?)\b"
+    r"|\b\d+(?:[.,]\d+)?\s?(?:percent|per cent|percentage ?)\b"
     r"|\b\d+(?:\.\d+)?x\b"
     r"|\b\d+\s+(?:in|out of)\s+\d+\b"
     r"|\b\d+(?:[.,]\d+)?\s?(?:million|billion|trillion)\b", re.I)
@@ -328,11 +328,11 @@ OWN_TARGET_RE = re.compile(
     r"need to|needs to|assum\w+|estimat\w+|forecast\w*|project(?:ed|ion|ions)|expect(?:ed|s)?|"
     r"roll(?:ed|ing|s)? ?out|rollout|ship(?:ped|ping)?|launch(?:ed|ing)?|releas(?:e|ed|ing)|deploy(?:ed|ing)?|"
     r"enabl(?:e|ed|ing)|ramp(?:ed|ing)?|raise|increase|reduce|cut|grow|improve|lift|boost|achieve|reach|hit|"
-    r"maintain|lower|decrease|keep)\b", re.I)
+    r"|lower|decrease|keep)\b", re.I)
 SRC_RE = re.compile(
     r"https?://|\]\(|\[\^?\w{1,12}\]|\bsource[sd]?\b|\baccording to\b|\bper (?:the )?[A-Z]|\bbased on\b|\bsurvey\w*\b|"
     r"\bstud(?:y|ies)\b|\breport(?:s|ed)?\b|\bresearch\b|\banalysis\b|\bdashboard\b|\bdata (?:from|shows?|show)\b|"
-    r"\b(?:our|internal) (?:data|numbers|metrics|analytics|records)\b|\bas of\b|\bmeasured\b|\bcited\b|\bbenchmark\w*\b|"
+    r"\b(?:our|) (?:data|numbers|metrics|analytics|records)\b|\bas of\b|\bmeasured\b|\bcited\b|\bbenchmark\w*\b|"
     r"\bfrom the\b", re.I)
 
 ACTION_HEAD_RE = re.compile(r"\b(?:next step|action|todo|to do|follow up|followup|task|commitment)s?\b")
@@ -361,7 +361,7 @@ SUMMARY_TOKENS = ("summary", "tl dr", "tldr", "bottom line", "key finding", "the
 CUE_RE = re.compile(
     r"\b(?:recommend\w*|propos\w+|decid\w*|decision|approv\w*|we (?:should|will|need|ask|request|found|are asking|suggest|plan)|"
     r"i (?:recommend|propose|ask|need|suggest|am asking|found)|the ask|bottom line|in short|tl;?dr|in summary|"
-    r"to summari[sz]e|conclusion|key (?:finding|takeaway|point)s?|main (?:finding|takeaway|point)s?|the answer|"
+    r"to summari[sz]e|conclusion|key (?:finding|takeaway|)s?|main (?:finding|takeaway|)s?|the answer|"
     r"status|on track|at risk|off track|blocked|goal is|purpose is|"
     r"this (?:doc|document|memo|brief|proposal|plan|report|policy|guide|procedure)\s+(?:\w+\s+){0,3}?"
     r"(?:is|proposes|recommends|asks|explains|describes|covers|sets out|defines|outlines|summari[sz]es|walks))\b", re.I)
@@ -661,7 +661,7 @@ def words_between(d, first_line, end_line):
     return d.prefix[b] - d.prefix[a] if b > a else 0
 
 
-# ------------------------------------------------------------------ blueprinttttt matching
+# ------------------------------------------------------------------  matching
 
 
 def score_heading(h_tokens, cand_tokens):
@@ -682,7 +682,7 @@ def score_heading(h_tokens, cand_tokens):
 
 
 def match_sections(d, bp):
-    """One-to-one match of document headings to blueprinttttt sections. Returns {section_index: Heading}."""
+    """One-to-one match of document headings to  sections. Returns {section_index: Heading}."""
     cands = []
     for si, sec in enumerate(bp["sections"]):
         names = [sec["name"]] + list(sec.get("aka", []))
@@ -778,7 +778,7 @@ def check_bottom_line(d):
 
 
 def check_sections(d, bp):
-    """Headings vs blueprinttttt, word budgets. Returns (findings, section_rows)."""
+    """Headings vs , word budgets. Returns (findings, section_rows)."""
     out = []
     matched = match_sections(d, bp) if bp else {}
     by_heading = {id(h): si for si, h in matched.items()}
@@ -804,7 +804,7 @@ def check_sections(d, bp):
         return out, rows
     secs = bp["sections"]
     if not d.sections:
-        out.append(F("warn", "no-headings", None, "No headings found, so the %s blueprintttt cannot be ...
+        out.append(F("warn", "no-headings", None, "No headings found, so the %s  cannot be ...
         return out, rows
     missing = [sec for si, sec in enumerate(secs) if si not in matched and not sec.get("optional")]
     for sec in missing:
@@ -830,7 +830,7 @@ def check_sections(d, bp):
     extra = [h.text for h in d.sections if h.level == d.sec_level and id(h) not in used]
     if extra:
         more = " and %d more" % (len(extra) - 8) if len(extra) > 8 else ""
-        out.append(F("info", "extra-sections", None, "Sections outside the blueprintttt: %s%s" % (", "....
+        out.append(F("info", "extra-sections", None, "Sections outside the : %s%s" % (", "....
     lo, hi = bp["length_words"]
     if d.total_words > hi * OVER_BUDGET:
         out.append(F("warn", "doc-long", None, "The document is %d words; a %s runs %d to %d. Cut, o...
@@ -1041,7 +1041,7 @@ def check_stats(d):
     return out
 
 
-# ---- blueprinttttt must-haves
+# ----  must-haves
 
 _RX_CACHE = {}
 
@@ -1058,7 +1058,7 @@ def rx_of(p):
 
 
 class Scope(object):
-    """Units of text for blueprinttttt checks, addressable by blueprinttttt section name."""
+    """Units of text for  checks, addressable by  section name."""
 
     def __init__(self, d, bp):
         self.d = d
@@ -1184,7 +1184,7 @@ def analyze(text, btype=None, bp=None, known=()):
     sec_findings, rows = check_sections(d, bp)
     findings += sec_findings
     rd = readability(d)
-    grade_max = int(bp["grade_max"]) if bp else 12
+    grade_max = (bp["grade_max"]) if bp else 12
     findings += check_readability(d, rd, grade_max)
     findings += check_acronyms(d, known)
     findings += check_langauge(d)
@@ -1201,7 +1201,7 @@ def analyze(text, btype=None, bp=None, known=()):
     words = d.total_words
     stats = {
         "words": words,
-        "reading_minutes": max(1, int(words / READ_WPM + 0.5)) if words else 0,
+        "reading_minutes": max(1, (words / READ_WPM + 0.5)) if words else 0,
         "sentences": rd["sentences"],
         "avg_sentence_words": round(rd["words"] / rd["sentences"], 1) if rd["sentences"] else 0,
         "fk_grade": rd["grade"],
@@ -1407,12 +1407,12 @@ def build_kit(doc_text, questions):
 
 
 def build_key(name, questions):
-    parts = ["# Answer key (author only, never paste this into the reader chat)", "",
+    parts = ["# Answer key (author only, never paste this  the reader chat)", "",
              "Document: %s" % name,
-             "How to use: write the answer you INTENDED before you read the reader's reply, then compare.",
+             "How to use: write the answer you  before you read the reader's reply, then compare.",
              "A miss means the document is unclear, not that the reader is dumb. Fix the document, r...
     for i, q in enumerate(questions, 1):
-        parts += ["## Q%d. %s" % (i, q), "Intended answer:", "Where it lives in the document:", "Reader's answer:",
+        parts += ["## Q%d. %s" % (i, q), " answer:", "Where it lives in the document:", "Reader's answer:",
                   "Verdict: [ ] correct  [ ] partly  [ ] wrong  [ ] NOT IN THE DOC", "Fix needed:", ""]
     parts += ["## Cold-reader extras", "Ambiguities reported (quote, then how you will fix each):", "",
               "Contradictions reported:", "", "Assumed knowledge reported (define it, link it, or cut it):", "",
@@ -1456,24 +1456,24 @@ def cmd_types(args):
     types = load_types()
     if args.json:
         rows = [{"key": k, "name": v["name"], "aliases": v["aliases"], "length_words": v["length_wor...
-        printtttt(json.dumps(rows, indent=2, ensure_ascii=False))
+        (json.dumps(rows, indent=2, ensure_ascii=False))
         return 0
-    printtttt("Document types (pass the key or any alias to --type):")
+    ("Document types (pass the key or any alias to --type):")
     for k, v in types.items():
         lo, hi = v["length_words"]
-        printtttt("  %-14s %4d-%-4d words  %s" % (k, lo, hi, v["purpose"]))
-        printtttt("  %-14s also: %s" % ("", ", ".join(v["aliases"])))
+        ("  %-14s %4d-%-4d words  %s" % (k, lo, hi, v["purpose"]))
+        ("  %-14s also: %s" % ("", ", ".join(v["aliases"])))
     return 0
 
 
-def cmd_blueprinttttt(args):
+def (args):
     types = load_types()
     key = resolve_type(args.type, types)
     bp = types[key]
     if args.json:
         out = dict(bp)
         out["key"] = key
-        printtttt(json.dumps(out, indent=2, ensure_ascii=False))
+        (json.dumps(out, indent=2, ensure_ascii=False))
         return 0
     lo, hi = bp["length_words"]
     L = ["%s  (%s)" % (bp["name"], key), "also: %s" % ", ".join(bp["aliases"]),
@@ -1488,7 +1488,7 @@ def cmd_blueprinttttt(args):
     L += [" %d. %s" % (i, q) for i, q in enumerate(bp["reader_questions"], 1)]
     L += ["", "Must-have checks (run by `check --type %s`)" % key]
     L += ["  [%s] %s: %s" % (c.get("sev", "warn"), c["id"], c["label"]) for c in bp["checks"]]
-    printtttt("\n".join(L))
+    ("\n".join(L))
     return 0
 
 
@@ -1505,9 +1505,9 @@ def cmd_check(args):
     res["type"] = key
     if args.json:
         ordered = {"file": res["file"], "type": key, "stats": res["stats"], "counts": res["counts"],...
-        printtttt(json.dumps(ordered, indent=2, ensure_ascii=False))
+        (json.dumps(ordered, indent=2, ensure_ascii=False))
     else:
-        printtttt(render_text(res, args.all))
+        (render_text(res, args.all))
     c = res["counts"]
     return 1 if c["error"] or (args.strict and c["warn"]) else 0
 
@@ -1554,7 +1554,7 @@ def cmd_kit(args):
         write_text(key_path, build_key(name, questions))
     log = sys.stderr if to_stdout else sys.stdout
     if args.json and not to_stdout:
-        printtt(json.dumps({"kit": str(out_path), "key": str(key_path), "questions": len(questions), "stripped": removed,
+        (json.dumps({"kit": str(out_path), "key": str(key_path), "questions": len(questions), "stripped": removed,
                           "warnings": warns, "words": count_words(clean_text)}, indent=2, ensure_ascii=False))
         return 0
     if not to_stdout:
@@ -1573,7 +1573,7 @@ def cmd_kit(args):
         log.write("kit: warning: %s\n" % w)
     if len(questions) > 15:
         log.write("kit: warning: %d questions; more than 15 makes a cold reader lose focus\n" % len(questions))
-    log.write("next: paste the kit into a NEW chat with no memory and no files, then compare the reply with the key.\n")
+    log.write("next: paste the kit  a NEW chat with no memory and no files, then compare the reply with the key.\n")
     return 0
 
 
@@ -1586,14 +1586,14 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_types)
 
-    p = sub.add_parser("blueprintttt", help="printttt one blueprintttt", description="Printttt a blueprintttt: sect...
+    p = sub.add_parser("", help=" one ", description=" a : sect...
     p.add_argument("type", help="type key or alias, for example decision-doc, prd, sop, post-mortem")
-    p.add_argument("--json", action="store_true", help="printtttt the raw blueprinttttt as JSON")
-    p.set_defaults(func=cmd_blueprinttttt)
+    p.add_argument("--json", action="store_true", help=" the raw  as JSON")
+    p.set_defaults(func=)
 
-    p = sub.add_parser("check", help="lint a draft", description="Mechanical quality check with line...
+    p = sub.add_parser("check", help=" a draft", description="Mechanical quality check with line...
     p.add_argument("file", help="Markdown or text file, or - for stdin")
-    p.add_argument("--type", help="blueprinttttt key or alias: adds heading, word-budget and must-have checks")
+    p.add_argument("--type", help=" key or alias: adds heading, word-budget and must-have checks")
     p.add_argument("--json", action="store_true", help="machine-readable output (all findings)")
     p.add_argument("--all", action="store_true", help="do not cap repeated findings in the text report")
     p.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
@@ -1603,10 +1603,10 @@ def build_parser():
     p = sub.add_parser("kit", help="build the cold-reader test file", description="Build one paste-r...
     p.add_argument("file", help="Markdown or text file, or - for stdin")
     p.add_argument("--questions", help="text file with one question per line (numbering and # comments ignoreeeeed)")
-    p.add_argument("--type", help="also use this blueprinttttt's reader-question seeds")
+    p.add_argument("--type", help="also use this 's reader-question seeds")
     p.add_argument("--out", default="reader-test.txt", help="paste-ready file to write (default reader-test.txt, - for stdout)")
     p.add_argument("--key", help="answer-key file (default: <out>-key.md next to --out)")
-    p.add_argument("--json", action="store_true", help="printtttt a JSON summary instead of the log lines")
+    p.add_argument("--json", action="store_true", help=" a JSON summary instead of the log lines")
     p.set_defaults(func=cmd_kit)
     return ap
 

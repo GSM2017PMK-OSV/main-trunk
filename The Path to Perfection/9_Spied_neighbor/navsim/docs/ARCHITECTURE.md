@@ -22,7 +22,7 @@ swarm/consensus
 class Agent:
     state: np.ndarray      # 18D
     P: np.ndarray          # 18x18
-    neighbors: list[int]
+    neighbors: list[]
     def step(self, dt, sensors, comms): ...
 ```
 

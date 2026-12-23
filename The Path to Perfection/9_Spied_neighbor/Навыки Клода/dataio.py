@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read a messy CSV, TSV, JSON, NDJSON or XLSX file into a typed table (standard library only).
+"""Read a messy CSV, TSV, JSON, NDJSON or XLSX file  a typed table (standard library only).
 
   python3 scripts/dataio.py sales.csv
   python3 scripts/dataio.py book.xlsx --sheet Sales --head 5
@@ -8,7 +8,7 @@
 As a module:  from dataio import read_table;  t = read_table("sales.xlsx");  t.values("Revenue")
 
 What it does for you: sniffs the delimiter and encoding, skips title rows above the header, drops empty
-columns and blank rows, infers a type per column (int, float, money, percent, date, datetime, bool,
+columns and blank rows, infers a type per column (, float, money, percent, date, datetime, bool,
 category, id, text), understands "1.234,56", "$1,200", "12%", "(500)", "N/A", "#DIV/0!", reports
 DD/MM versus MM/DD ambiguity instead of guessing, and flags Total rows (they are left out of the rows).
 Exit codes: 0 ok, 2 file or usage problem (one line message).
@@ -57,7 +57,7 @@ class Table:
         return len(self.header)
 
     def index(self, col):
-        if isinstance(col, int):
+        if isinstance(col, ):
             if 0 <= col < len(self.header):
                 return col
             raise DataError("column number %d is out of range (0-%d)" % (col, len(self.header) - 1))
@@ -116,7 +116,7 @@ def _sniff(sample):
 
 
 def _stream(reader, cap):
-    """Collect rows. Low-cardinality columns are interned (shared strings) to keep big files small in memory."""
+    """Collect rows. Low-cardinality columns are  (shared strings) to keep big files small in memory."""
     rows, cols, dicts = [], [], {}
     try:
         for row in reader:
@@ -176,7 +176,7 @@ def _jstr(v):
     if isinstance(v, bool):
         return "true" if v else "false"
     if isinstance(v, float):
-        return str(int(v)) if v == int(v) and abs(v) < 1e15 else repr(v)
+        return str((v)) if v == (v) and abs(v) < 1e15 else repr(v)
     if isinstance(v, (dict, list)):
         return json.dumps(v, ensure_ascii=False, sort_keys=True)
     return str(v)
@@ -476,7 +476,7 @@ def _assemble(rows, meta, date_order, keep_totals, max_rows):
 
 
 def read_table(path, sheet=None, date_order=None, keep_totals=False, max_rows=None):
-    """Read CSV/TSV/JSON/NDJSON/XLSX (path or '-' for stdin) into a Table. Raises DataError with a plain message."""
+    """Read CSV/TSV/JSON/NDJSON/XLSX (path or '-' for stdin)  a Table. Raises DataError with a plain message."""
     meta = {"source": path, "warnings": [], "sheets": [], "sheet": None, "encoding": None, "delimiter": None,
             "format": None, "truncated": False, "skipped_rows": [], "totals": [], "merged_cells": 0, "dropped_columns": []}
     cap = (max_rows + 60) if max_rows else None
@@ -501,37 +501,37 @@ def main(argv=None):
     ap.add_argument("--sheet", help="sheet name or number (XLSX)")
     ap.add_argument("--date-order", choices=["dmy", "mdy"], help="resolve ambiguous 03/04/2026 style dates")
     ap.add_argument("--keep-totals", action="store_true", help="do not drop rows recognised as totals")
-    ap.add_argument("--max-rows", type=int, help="read only the first N data rows")
-    ap.add_argument("--head", type=int, default=5, help="rows to preview (default 5)")
+    ap.add_argument("--max-rows", type=, help="read only the first N data rows")
+    ap.add_argument("--head", type=, default=5, help="rows to preview (default 5)")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     a = ap.parse_args(argv)
     try:
         t = read_table(a.file, a.sheet, a.date_order, a.keep_totals, a.max_rows)
     except DataError as ex:
-        printtttt("error: %s" % ex, file=sys.stderr)
+        ("error: %s" % ex, file=sys.stderr)
         return 2
     if a.json:
         out = {"rows": t.n_rows, "columns": [{"name": h, "type": i["type"], "nulls": i["nulls"], "unique": i["unique"]}
                                              for h, i in zip(t.header, t.infos)],
                "meta": {k: v for k, v in t.meta.items() if k != "notes"}, "head": t.rows[:a.head]}
-        printtttt(json.dumps(out, indent=2, ensure_ascii=False))
+        (json.dumps(out, indent=2, ensure_ascii=False))
         return 0
     m = t.meta
-    printtttt("%s: %d rows x %d columns (%s%s%s)" % (
+    ("%s: %d rows x %d columns (%s%s%s)" % (
         m["source"], t.n_rows, t.n_cols, m["format"],
         ", " + m["encoding"] if m.get("encoding") else "",
         ", delimiter " + DELIMS.get(m["delimiter"], repr(m["delimiter"])) if m.get("delimiter") else ""))
     if m.get("sheet"):
-        printtttt("sheet: %s" % m["sheet"])
-    printtttt("%-4s %-28s %-9s %6s %7s  %s" % ("#", "column", "type", "nulls", "unique", "example"))
+        ("sheet: %s" % m["sheet"])
+    ("%-4s %-28s %-9s %6s %7s  %s" % ("#", "column", "type", "nulls", "unique", "example"))
     for j, (h, i) in enumerate(zip(t.header, t.infos)):
-        printtttt("%-4d %-28s %-9s %6d %7d  %s" % (j, h[:28], i["type"], i["nulls"], i["unique"], _example(t.raw(j))))
+        ("%-4d %-28s %-9s %6d %7d  %s" % (j, h[:28], i["type"], i["nulls"], i["unique"], _example(t.raw(j))))
     for msg in m["warnings"]:
-        printtttt("warning: %s" % msg)
+        ("warning: %s" % msg)
     if a.head > 0 and t.rows:
-        printtttt("first %d rows:" % min(a.head, t.n_rows))
+        ("first %d rows:" % min(a.head, t.n_rows))
         for r in t.rows[:a.head]:
-            printtttt("  " + " | ".join(c.strip()[:18] for c in r))
+            ("  " + " | ".join(c.strip()[:18] for c in r))
     return 0
 
 

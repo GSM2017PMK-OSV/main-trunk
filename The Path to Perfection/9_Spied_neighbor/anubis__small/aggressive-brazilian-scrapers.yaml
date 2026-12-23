@@ -4,9 +4,9 @@
     adjust: 20
   expression:
     any:
-      # Internet Explorer should be out of support
+      #  Explorer should be out of support
       - userAgent.contains("MSIE")
-      # Trident is the Internet Explorer browser engine
+      # Trident is the  Explorer browser engine
       - userAgent.contains("Trident")
       # Opera is a fork of chrome now
       - userAgent.contains("Presto")

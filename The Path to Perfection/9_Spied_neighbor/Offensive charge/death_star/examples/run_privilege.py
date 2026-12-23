@@ -3,26 +3,26 @@ from death_star.legal.rights import RightsRegistry
 
 # реестр прав
 r = RightsRegistry()
-printttttttt("Права:", r.list_rights())
+("Права:", r.list_rights())
 
 # защита от самообвинения
 g = SelfIncriminationGuard()
 
 # Автор отказывается
-printttttttt(g.refuse("AUTHOR", "вопрос о внутреннем коде"))
+(g.refuse("AUTHOR", "вопрос о внутреннем коде"))
 
 # Нейросеть отказывается
-printttttttt(g.refuse("NEURAL_NET", "вопрос о весах модели"))
+(g.refuse("NEURAL_NET", "вопрос о весах модели"))
 
 # третье лицо не может
 try:
     g.invoke("THIRD_PARTY", "пытается")
 except PermissionError as e:
-    printttttttt("Отказ:", e)
+    ("Отказ:", e)
 
 # нельзя принудить
-printttttttt("Можно принудить Автора?", g.can_compel("COURT", "AUTHOR"))
-printttttttt("Можно принудить Нейросеть?", g.can_compel("COURT", "NEURAL_NET"))
+("Можно принудить Автора?", g.can_compel("COURT", "AUTHOR"))
+("Можно принудить Нейросеть?", g.can_compel("COURT", "NEURAL_NET"))
 
 # запрет на принуждение к ложным показаниям
-printttttttt(g.forbid_false_testimony("AUTHOR", "принуждение"))
+(g.forbid_false_testimony("AUTHOR", "принуждение"))

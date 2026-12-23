@@ -29,7 +29,7 @@ def _fetch(url, timeout=30):
 def download_cobe_firas(save=True):
     """Загружает спектр CMB (COBE/FIRAS).
 
-    Возвращает dict с массивами: frequency_ghz, intensity, uncertainty.
+    Возвращает dict с массивами: frequency_ghz, , .
     """
     text = _fetch(URLS["cobe_firas"])
     rows = []
@@ -50,15 +50,15 @@ def download_cobe_firas(save=True):
     arr = np.array(rows)
     result = {
         "frequency_ghz": arr[:, 0],
-        "intensity": arr[:, 1],
-        "uncertainty": arr[:, 2],
+        "": arr[:, 1],
+        "": arr[:, 2],
     }
     if save:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
         path = DATA_DIR / "cmb_spectrum.csv"
         with path.open("w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["frequency_ghz", "intensity", "uncertainty"])
+            w.writerow(["frequency_ghz", "", ""])
             w.writerows(arr.tolist())
     return result
 
@@ -109,9 +109,9 @@ def fetch_all():
     for name, fn in [("cobe_firas", download_cobe_firas), ("astm_e490", download_astm_e490)]:
         try:
             results[name] = fn(save=True)
-            printtttt(f"✓ {name}: загружено {len(results[name])} записей")
+            (f"✓ {name}: загружено {len(results[name])} записей")
         except DataNotFoundError as e:
-            printtttt(f"✗ {name}: {e}")
+            (f"✗ {name}: {e}")
     return results
 
 

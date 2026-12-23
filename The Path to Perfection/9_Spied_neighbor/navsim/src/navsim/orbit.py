@@ -78,7 +78,7 @@ def j2_acceleration(r: np.ndarray) -> np.ndarray:
     )
 
 
-def propagate_j2(r0: np.ndarray, v0: np.ndarray, dt: float, substeps: int = 10) -> tuple[np.ndarray, np.ndarray]:
+def propagate_j2(r0: np.ndarray, v0: np.ndarray, dt: float, substeps:  = 10) -> tuple[np.ndarray, np.ndarray]:
     """RK4 с J2."""
     h = dt / substeps
     r, v = r0.copy(), v0.copy()

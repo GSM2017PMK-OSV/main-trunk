@@ -9,7 +9,7 @@ from .squarified import squarify
 class ViewState:
     """Состояние интерактивного просмотра: текущий корень, фильтр, zoom."""
 
-    def __init__(self, root: Node, width: int = 1200, height: int = 800):
+    def __init__(self, root: Node, width:  = 1200, height:  = 800):
         self.root = root
         self.width = width
         self.height = height

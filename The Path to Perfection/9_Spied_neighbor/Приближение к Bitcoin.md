@@ -33,7 +33,7 @@ Practical Quantum Safe Bitcoin (PQSB)
 
 أطلقوا على الفكرة:
 
-Introspection Signatrues
+ Signatrues
 
 وتعتمد على التشفير القائم على دوال التجزئة (Hash-Based Cryptography)، بدلًا من الاعتماد على التوقيعات التقليدية وحدها.
 
@@ -91,4 +91,4 @@ NVIDIA RTX 5090 وApple M3.
 
 هل تعتقد أن الحلول التي تستفيد من إمكانيات البروتوكولات الحالية ستكون أسرع في حماية العملات الرقمية ...
 
-#Bitcoin #QuantumComputing #Cryptography #CyberSecurity #ArtificialIntelligence
+#Bitcoin #QuantumComputing #Cryptography #CyberSecurity #

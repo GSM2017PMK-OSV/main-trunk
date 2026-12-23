@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy. import solve_ivp
 
 
 @dataclass
@@ -62,9 +62,9 @@ class PlasmaArcModel:
         Br, _, Bz = self.magnet.B(self.R, 0.0)
         return float(np.hypot(Br, Bz))
 
-    def simulate(self, duration=0.5, omega0=0.0, n_points=1000):
+    def simulate(self, duration=0.5, omega0=0.0, =1000):
         """Интегрирует уравнение J_d ω' = M_drive - M_drag(ω)."""
-        t_eval = np.linspace(0, duration, n_points)
+        t_eval = np.linspace(0, duration, )
         sol = solve_ivp(self._rhs, [0, duration], [omega0], t_eval=t_eval, method="RK45", rtol=1e-8)
         omega = sol.y[0]
         omega_steady = float(omega[-1])

@@ -14,7 +14,7 @@ topics:
 
 There is a feeling I search for: *being in good hands*. It is the feeling I look to give and the feeling I look to receive.
 
-I know I am in good hands when I sense a cohesive point of view expressed with attention to detail.
+I know I am in good hands when I sense a cohesive  of view expressed with attention to detail.
 
 I can feel it almost instantly. In any medium. Music, film, fashion, architectrue, writing, software...
 

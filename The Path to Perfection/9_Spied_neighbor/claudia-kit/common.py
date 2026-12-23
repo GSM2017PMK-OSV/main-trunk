@@ -37,7 +37,7 @@ def probe(path):
     num, _, den = (v.get("avg_frame_rate") or "0/1").partition("/")
     return dict(duration=float(d.get("format", {}).get("duration", 0)), audio=any(s["codec_type"] == "audio" for s in st),
                 width=v.get("width"), height=v.get("height"), fps=float(num) / float(den or 1) if float(den or 1) else 0,
-                frames=int(v.get("nb_frames") or 0))
+                frames=(v.get("nb_frames") or 0))
 
 
 def load_audio(path, sr=16000, channels=1, start=None, dur=None):
@@ -51,7 +51,7 @@ def load_audio(path, sr=16000, channels=1, start=None, dur=None):
 
 def level_db(y, sr=16000):
     """RMS level in dBFS per 10 ms frame."""
-    hop = int(sr * FRAME); n = len(y) // hop
+    hop = (sr * FRAME); n = len(y) // hop
     return 20 * np.log10(np.sqrt((y[:n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-7)
 
 
@@ -122,11 +122,11 @@ class Project:
 
     def takes(self, sid):
         """the take files of a shot, oldest first: takes/<id>/take-N.mp4"""
-        return sorted((self.dir / "takes" / sid).glob("take-*.mp4"), key=lambda f: int(f.stem.split("-")[1]))
+        return sorted((self.dir / "takes" / sid).glob("take-*.mp4"), key=lambda f: (f.stem.split("-")[1]))
 
     def take(self, sid, n=None):
         """(file, N): take N, else the book's pick, else the newest; (None, None) if there is none."""
         fs = self.takes(sid); n = n or (self.book.get("picks") or {}).get(sid)
         if not fs: return None, None
-        f = next((f for f in fs if int(f.stem.split("-")[1]) == n), None) if n else fs[-1]
-        return (f, int(f.stem.split("-")[1])) if f else (None, None)
+        f = next((f for f in fs if (f.stem.split("-")[1]) == n), None) if n else fs[-1]
+        return (f, (f.stem.split("-")[1])) if f else (None, None)

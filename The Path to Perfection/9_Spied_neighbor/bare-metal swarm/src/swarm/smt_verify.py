@@ -1,4 +1,4 @@
-"""SMT-based verification of integer patches using Z3.
+"""SMT-based verification of  patches using Z3.
 
 Requires: pip install z3-solver
 """
@@ -25,7 +25,7 @@ def verify_patch_smt(
     patch_expr: str,
     expected_expr: str,
     var_name: str = "x",
-    bits: int = 32,
+    bits:  = 32,
 ) -> SmtResult:
     """Prove that patch_expr == expected_expr for all bit-vector inputs.
 

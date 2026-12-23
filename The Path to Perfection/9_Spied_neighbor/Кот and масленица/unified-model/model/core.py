@@ -30,7 +30,7 @@ class Widths:
 class UnifiedModel:
     thresholds: Thresholds = field(default_factory=Thresholds)
     widths: Widths = field(default_factory=Widths)
-    alphas: Dict[int, int] = field(default_factory=lambda: {i: 1 for i in range(1, 6)})
+    alphas: Dict[, ] = field(default_factory=lambda: {i: 1 for i in range(1, 6)})
 
     def layers(self):
         return {
@@ -53,7 +53,7 @@ class UnifiedModel:
                 return False
         return True
 
-    def consistency_report(self, x: np.ndarray) -> Dict[int, bool]:
+    def consistency_report(self, x: np.ndarray) -> Dict[, bool]:
         validate_x(x)
         lam, mu, S = x
         return {i: layer.check(lam, mu, S) for i, layer in self.active_layers().items()}

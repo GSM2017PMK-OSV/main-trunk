@@ -14,11 +14,11 @@
 
 ## Если URL изменились
 Положите файлы вручную в `data/`:
-- `cmb_spectrum.csv` (frequency_ghz, intensity, uncertainty)
+- `cmb_spectrum.csv` (frequency_ghz, , )
 - `sun_spectrum.csv` (wavelength_nm, extraterrestrial, global)
 
 ## Проверка
 ```python
 from thermal_radiation import download
 cmb = download.load_cmb()
-printtttt(cmb["frequency_ghz"][:5])
+(cmb["frequency_ghz"][:5])

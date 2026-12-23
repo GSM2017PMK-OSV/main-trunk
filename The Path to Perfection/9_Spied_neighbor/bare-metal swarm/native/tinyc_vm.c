@@ -21,7 +21,7 @@ enum {
     OP_DROP     = 0x0F,
 };
 
-int tinyc_init(tinyc_vm_t *vm, const uint8_t *code, size_t len) {
+ tinyc_init(tinyc_vm_t *vm, const  *code, size_t len) {
     if (!vm || !code || len > TINYC_BANK_SIZE) return -1;
     memcpy(vm->code, code, len);
     vm->code_len = len;
@@ -30,33 +30,33 @@ int tinyc_init(tinyc_vm_t *vm, const uint8_t *code, size_t len) {
     return 0;
 }
 
-static inline int push(tinyc_vm_t *vm, int64_t v) {
+static inline  push(tinyc_vm_t *vm,  v) {
     if (vm->sp >= 256) return -1;
     vm->stack[vm->sp++] = v;
     return 0;
 }
 
-static inline int pop(tinyc_vm_t *vm, int64_t *v) {
+static inline  pop(tinyc_vm_t *vm,  *v) {
     if (vm->sp == 0) return -1;
     *v = vm->stack[--vm->sp];
     return 0;
 }
 
-int tinyc_run(tinyc_vm_t *vm, int64_t x, int64_t *out) {
+ tinyc_run(tinyc_vm_t *vm,  x,  *out) {
     if (!vm || !out) return -1;
     size_t pc = 0;
     vm->sp = 0;
 
     while (pc < vm->code_len) {
-        uint8_t op = vm->code[pc++];
-        int64_t a, b;
+         op = vm->code[pc++];
+         a, b;
 
         switch (op) {
         case OP_NOP: break;
 
         case OP_PUSH_IMM: {
             if (pc + 8 > vm->code_len) return -1;
-            int64_t imm;
+             imm;
             memcpy(&imm, &vm->code[pc], 8);
             pc += 8;
             if (push(vm, imm) < 0) return -1;
@@ -105,14 +105,14 @@ int tinyc_run(tinyc_vm_t *vm, int64_t x, int64_t *out) {
 
         case OP_JMP: {
             if (pc + 4 > vm->code_len) return -1;
-            uint32_t addr;
+             addr;
             memcpy(&addr, &vm->code[pc], 4);
             pc = addr;
             break;
         }
         case OP_JZ: {
             if (pc + 4 > vm->code_len) return -1;
-            uint32_t addr;
+             addr;
             memcpy(&addr, &vm->code[pc], 4);
             pc += 4;
             if (pop(vm, &a) < 0) return -1;
@@ -146,12 +146,12 @@ int tinyc_run(tinyc_vm_t *vm, int64_t x, int64_t *out) {
     return -4; /* нет RET */
 }
 
-void tinyc_hotswap_init(tinyc_hotswap_t *hs, const uint8_t *code_a, size_t len_a) {
+void tinyc_hotswap_init(tinyc_hotswap_t *hs, const  *code_a, size_t len_a) {
     tinyc_init(&hs->bank_a, code_a, len_a);
     hs->active = &hs->bank_a;
 }
 
-int tinyc_hotswap_load_b(tinyc_hotswap_t *hs, const uint8_t *code_b, size_t len_b) {
+ tinyc_hotswap_load_b(tinyc_hotswap_t *hs, const  *code_b, size_t len_b) {
     return tinyc_init(&hs->bank_b, code_b, len_b);
 }
 
@@ -160,7 +160,7 @@ void tinyc_hotswap_commit(tinyc_hotswap_t *hs) {
     __atomic_store_n(&hs->active, &hs->bank_b, __ATOMIC_RELEASE);
 }
 
-int tinyc_hotswap_run(tinyc_hotswap_t *hs, int64_t x, int64_t *out) {
+ tinyc_hotswap_run(tinyc_hotswap_t *hs,  x,  *out) {
     tinyc_vm_t *vm = __atomic_load_n(&hs->active, __ATOMIC_ACQUIRE);
     return tinyc_run(vm, x, out);
 }

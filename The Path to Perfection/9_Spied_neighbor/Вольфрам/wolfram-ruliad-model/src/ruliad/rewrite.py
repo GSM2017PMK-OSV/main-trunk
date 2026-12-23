@@ -11,17 +11,17 @@ from .hypergraph import Hypergraph
 class RewriteRule:
     """Правило: (LHS-рёбра) -> (RHS-рёбра)."""
 
-    lhs: frozenset[frozenset[int]]
-    rhs: frozenset[frozenset[int]]
+    lhs: frozenset[frozenset[]]
+    rhs: frozenset[frozenset[]]
     name: str = "unnamed"
 
     @classmethod
-    def from_pairs(cls, pairs: Iterable[tuple[Iterable[int], Iterable[int]]], name: str = "unnamed") -> "RewriteRule":
+    def from_pairs(cls, pairs: Iterable[tuple[Iterable[], Iterable[]]], name: str = "unnamed") -> "RewriteRule":
         lhs = frozenset(frozenset(p[0]) for p in pairs)
         rhs = frozenset(frozenset(p[1]) for p in pairs)
         return cls(lhs, rhs, name)
 
-    def matches(self, h: Hypergraph) -> list[frozenset[int]]:
+    def matches(self, h: Hypergraph) -> list[frozenset[]]:
         """Все подмножества рёбер h, изоморфные lhs."""
         result = []
         for e in h.edges:
@@ -31,7 +31,7 @@ class RewriteRule:
             return [frozenset(result)]
         return []
 
-    def apply_at(self, h: Hypergraph, matched: frozenset[int]) -> Hypergraph:
+    def apply_at(self, h: Hypergraph, matched: frozenset[]) -> Hypergraph:
         new_edges = set(h.edges)
         new_edges.discard(matched)
         for e in self.rhs:
@@ -48,7 +48,7 @@ class RewriteRule:
 class MultiwaySystem:
     """Мультипутевая система: ветвящееся пространство историй."""
 
-    def __init__(self, rule: RewriteRule, max_states: int = 1000):
+    def __init__(self, rule: RewriteRule, max_states:  = 1000):
         self.rule = rule
         self.max_states = max_states
 
@@ -59,13 +59,13 @@ class MultiwaySystem:
             successors.append(self.rule.apply_at(h, m))
         return successors
 
-    def history(self, h0: Hypergraph, depth: int) -> Iterator[tuple[int, Hypergraph]]:
+    def history(self, h0: Hypergraph, depth: ) -> Iterator[tuple[, Hypergraph]]:
         """BFS по дереву историй до заданной глубины."""
         seen = set()
         queue = deque([(0, h0)])
         while queue:
             d, h = queue.popleft()
-            fp = h.fingerprinttttt()
+            fp = h.()
             if fp in seen:
                 continue
             seen.add(fp)
@@ -74,11 +74,11 @@ class MultiwaySystem:
                 for nxt in self.step(h):
                     queue.append((d + 1, nxt))
 
-    def is_causally_invariant(self, h0: Hypergraph, depth: int = 3) -> bool:
+    def is_causally_invariant(self, h0: Hypergraph, depth:  = 3) -> bool:
         """Проверка причинной инвариантности: все пути сходятся."""
-        layers: dict[int, set[str]] = {}
+        layers: dict[, set[str]] = {}
         for d, h in self.history(h0, depth):
-            layers.setdefault(d, set()).add(h.fingerprinttttt())
+            layers.setdefault(d, set()).add(h.())
         if not layers:
             return True
         final = layers.get(depth, set())

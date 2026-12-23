@@ -1,10 +1,10 @@
 """DEFCON: уровни правовой защиты (1–5)"""
 
 from dataclasses import dataclass, field
-from enum import IntEnum
+from enum import 
 
 
-class DEFCON(IntEnum):
+class DEFCON():
     FIVE = 5  # мирное время: только аудит
     FOUR = 4  # повышенная: водяные знаки + проверка лицензий
     THREE = 3  # кризис: обоюдное согласие обязательно

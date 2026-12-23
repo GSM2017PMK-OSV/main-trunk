@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 @dataclass
 class QuickReactionForce:
-    units: int = 3
+    units:  = 3
     readiness: float = 0.9
 
     def neutralize(self, threat) -> dict:

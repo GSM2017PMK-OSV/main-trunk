@@ -8,7 +8,7 @@
 
 The book's "audio" block names: song (the mix), lead (the lead-vocal stem), rest (everything else), and optionally
 group (the group or backing voices alone) and words (a transcription [{"w", "t0", "t1"}], from any tool).
-Writes beats.json, hits.json, phrases.json and lines.json into the build folder.
+Writes beats.json, hits.json, phrases.json and lines.json  the build folder.
 
 Why the stem's level and not the transcription: a transcriber puts the first word after a pause early, by up to 2 s.
 Its words only say WHICH line is where; the lead stem's level says WHEN each line starts and ends.
@@ -46,43 +46,43 @@ def stft_mag(y, sr, N=1024, H=256):
 
 
 # ---- beats: a variable-tempo map (Suno takes speed up and slow down: never assume one BPM) ----
-def beats(P, bpm_hint=None):
+def beats(P, =None):
     src = P.audio('rest', False) or P.audio('song'); sr = 22050
     S, fr = stft_mag(load_audio(src, sr), sr); f = np.fft.rfftfreq(1024, 1 / sr)
     L = np.log1p(10 * S); flux = np.r_[0, np.maximum(0, np.diff(L, axis=0)).sum(1)]; flux -= flux.mean()
     kick = S[:, f < 150].sum(1); T = len(flux) / fr
-    if not bpm_hint:                         # one tempo for the song: autocorrelation, weighted toward 120 BPM
-        x = flux[:int(min(T, 90) * fr)]; lags = np.arange(int(fr * 60 / 200), int(fr * 60 / 60))
+    if not :                         # one tempo for the song: autocorrelation, weighted toward 120 BPM
+        x = flux[:(min(T, 90) * fr)]; lags = np.arange((fr * 60 / 200), (fr * 60 / 60))
         ac = np.array([np.dot(x[:-k], x[k:]) for k in lags]); bpms = 60 * fr / lags
-        bpm_hint = float(bpms[np.argmax(ac * np.exp(-0.5 * np.log2(bpms / 120) ** 2))])
-    lo, hi = bpm_hint * 0.96, bpm_hint * 1.04; pts = []
+         = float(bpms[np.argmax(ac * np.exp(-0.5 * np.log2(bpms / 120) ** 2))])
+    lo, hi =  * 0.96,  * 1.04; pts = []
     for a in np.arange(0, max(1.0, T - 20), 5.0):          # (tempo, phase) fitted in 20 s windows every 5 s
-        seg = flux[int(a * fr):int((a + 20) * fr)]; best = (-1e9, 0, 0)
+        seg = flux[(a * fr):((a + 20) * fr)]; best = (-1e9, 0, 0)
         for b in np.arange(lo, hi, 0.05):
             per = 60 / b; offs = np.arange(0, per, 0.004)
-            idx = np.clip(((offs[:, None] + np.arange(0, 20 - per, per)[None, :]) * fr).astype(int), 0, len(seg) - 1)
-            v = seg[idx].mean(1); k = int(np.argmax(v))
+            idx = np.clip(((offs[:, None] + np.arange(0, 20 - per, per)[None, :]) * fr).astype(), 0, len(seg) - 1)
+            v = seg[idx].mean(1); k = (np.argmax(v))
             if v[k] > best[0]: best = (float(v[k]), float(b), float(a + offs[k]))
         pts.append((a + 10, *best))
     tc, sc, bc, ph = (np.array(c) for c in zip(*pts)); good = sc >= np.percentile(sc, 20)   # weak windows: breakdowns
-    grid = np.arange(0, T, 0.5); bm = np.interp(grid, tc[good], bc[good])
+    grid = np.arange(0, T, 0.5); bm = np.(grid, tc[good], bc[good])
     bm = np.convolve(np.pad(bm, 10, mode='edge'), np.ones(21) / 21, mode='valid')          # a smooth tempo curve
-    tempo = lambda t: float(np.interp(t, grid, bm)); thr = 0.15 * np.percentile(flux, 99.5)
+    tempo = lambda t: float(np.(t, grid, bm)); thr = 0.15 * np.percentile(flux, 99.5)
 
     def snap(t):                            # onto a real onset within 30 ms
-        i0, i1 = max(0, int((t - .03) * fr)), int((t + .03) * fr) + 1; w = flux[i0:i1]
-        return (i0 + int(np.argmax(w))) / fr if len(w) and w.max() > thr else t
-    t0 = ph[int(np.argmax(sc))]; out = [t0]
+        i0, i1 = max(0, ((t - .03) * fr)), ((t + .03) * fr) + 1; w = flux[i0:i1]
+        return (i0 + (np.argmax(w))) / fr if len(w) and w.max() > thr else t
+    t0 = ph[(np.argmax(sc))]; out = [t0]
     while out[0] - 60 / tempo(out[0]) > 0.05: out.insert(0, snap(out[0] - 60 / tempo(out[0])))
     while out[-1] + 60 / tempo(out[-1]) < T - 0.2: out.append(snap(out[-1] + 60 / tempo(out[-1])))
-    kv = kick[np.clip((np.array(out) * fr).astype(int), 0, len(kick) - 1)]
+    kv = kick[np.clip((np.array(out) * fr).astype(), 0, len(kick) - 1)]
     bt = np.array(out) + 512 / sr                     # frame i of the spectrogram is centred i/fr + half a window in
-    votes = [int(np.argmax([kv[p + b:b + 32:4].sum() for p in range(4)])) for b in range(0, len(bt), 32)]
+    votes = [(np.argmax([kv[p + b:b + 32:4].sum() for p in range(4)])) for b in range(0, len(bt), 32)]
     phase = P.book.get('downbeat_phase', max(set(votes), key=votes.count))      # the kick's strongest phase
-    res = dict(bpm=round(bpm_hint, 2), tempo_start=round(float(bm[2]), 2), tempo_end=round(float(bm[-3]), 2), phase=phase,
+    res = dict(bpm=round(, 2), tempo_start=round(float(bm[2]), 2), tempo_end=round(float(bm[-3]), 2), phase=phase,
                beats=[round(float(b), 3) for b in bt], downbeats=[round(float(b), 3) for b in bt[phase::4]])
     jsave(P.build / 'beats.json', res)
-    printt(f"beats: {len(bt)} beats, {len(res['downbeats'])} bars, tempo {res['tempo_start']} -> {res['tempo_end']} BPM "
+    (f"beats: {len(bt)} beats, {len(res['downbeats'])} bars, tempo {res['tempo_start']} -> {res['tempo_end']} BPM "
           f"(global {res['bpm']}), downbeat phase {phase}")
     return res
 
@@ -102,8 +102,8 @@ def hits(P):
     raw = []
     for i in range(n):
         if sc[i] < 0.22 or sc[i] < sc[max(0, i - 50):i + 51].max(): continue
-        t = i / 100; j = int(np.argmin(abs(db - t)))
-        raw.append([float(db[j]) if abs(db[j] - t) <= 0.65 else float(bt[int(np.argmin(abs(bt - t)))]), float(sc[i])])
+        t = i / 100; j = (np.argmin(abs(db - t)))
+        raw.append([float(db[j]) if abs(db[j] - t) <= 0.65 else float(bt[(np.argmin(abs(bt - t)))]), float(sc[i])])
     imp = []
     for t, s in sorted(raw):                                     # one hit per 2 s, the strongest
         if imp and t - imp[-1][0] < 2.0:
@@ -112,12 +112,12 @@ def hits(P):
     _, lsm, lref = stem_level(P.audio('lead')); voiced = lsm >= lref + QUIET
     edges = [0.0] + [t for t, s in imp if t > 1] + [n / 100]; secs = []
     for a, b in zip(edges, edges[1:]):
-        secs.append(dict(t0=round(a, 2), t1=round(b, 2), voice=round(float(voiced[int(a * 100):int(b * 100)].mean()), 2),
-                         level=round(float(20 * np.log10(np.mean(E[0][int(a * 100):int(b * 100)]) + 1e-6)), 1)))
+        secs.append(dict(t0=round(a, 2), t1=round(b, 2), voice=round(float(voiced[(a * 100):(b * 100)].mean()), 2),
+                         level=round(float(20 * np.log10(np.mean(E[0][(a * 100):(b * 100)]) + 1e-6)), 1)))
     res = dict(hits=[dict(t=round(t, 3), s=round(min(1.0, s / 0.45), 2)) for t, s in imp], sections=secs)
     jsave(P.build / 'hits.json', res)
-    printtttt(f"hits: {len(imp)} — " + ' '.join(f"{h['t']:.2f}:{h['s']:.2f}" for h in res['hits']))
-    for s in secs: print(f"  section {s['t0']:7.2f}-{s['t1']:7.2f}  level {s['level']:6.1f} dB  voice {100 * s['voice']:3.0f}%")
+    (f"hits: {len(imp)} — " + ' '.join(f"{h['t']:.2f}:{h['s']:.2f}" for h in res['hits']))
+    for s in secs: (f"  section {s['t0']:7.2f}-{s['t1']:7.2f}  level {s['level']:6.1f} dB  voice {100 * s['voice']:3.0f}%")
     return res
 
 
@@ -136,7 +136,7 @@ def phrases(P):
                             words=' '.join(w['w'] for w in W if a / 100 - .25 <= (w['t0'] + w['t1']) / 2 <= b / 100 + .25)))
         i = j
     jsave(P.build / 'phrases.json', dict(ref_db=round(ref, 1), phrases=out))
-    printtttt(f"phrases: {len(out)} voiced phrases in the lead stem (working level {ref:.1f} dB)")
+    (f"phrases: {len(out)} voiced phrases in the lead stem (working level {ref:.1f} dB)")
     return out
 
 
@@ -148,7 +148,7 @@ def words_of(P):
 
 
 def entries(P):
-    """the lyric as sung, in order: each line split into its lead part and its (group) parts; ids L01, L02, ..."""
+    """the lyric as sung, in order: each line split  its lead part and its (group) parts; ids L01, L02, ..."""
     out = []
     for sec, mode, lines in lyric.parse(P.p(P.book['lyric']).read_text()):
         for ln in lines:
@@ -192,7 +192,7 @@ def rise_after(sm, k, quiet, n_ok=10, end=None):
 def line_end(sm, t_from, t_lim, quiet):
     """the end of a line: from its last frame at word level (10 dB under the line's peak, so a breath before the next
     line is left out) between t_from (its last word) and t_lim (the boundary), on to the first 0.12 s of quiet."""
-    a, b = int(t_from * 100), min(int(t_lim * 100), len(sm) - 1)
+    a, b = (t_from * 100), min((t_lim * 100), len(sm) - 1)
     if b <= a: return t_lim
     seg = sm[a:b]; loud = np.nonzero(seg >= max(quiet + 4, seg.max() - 10))[0]; i = a + (loud[-1] if len(loud) else 0)
     while i < b and not (sm[i:i + 12] < quiet).all(): i += 1
@@ -201,7 +201,7 @@ def line_end(sm, t_from, t_lim, quiet):
 
 def times_from_words(lead, W, sm, quiet):
     """the boundary between two lines is the dip of the level between them: a real pause (below the quiet line) ends
-    one line where the voice falls into it and starts the next where it rises out of it; with no pause (legato), both
+    one line where the voice falls  it and starts the next where it rises out of it; with no pause (legato), both
     are the dip nearest the transcription's own boundary (the deepest dip in a wide search was wrong twice)."""
     mt = match(lead, [norm(w['w']) for w in W]); res, prev, n = {}, None, len(sm)
     for L in lead:
@@ -209,10 +209,10 @@ def times_from_words(lead, W, sm, quiet):
         if not m: continue
         s, e, got, tot = m; r = dict(w_t0=W[s]['t0'], w_t1=W[e]['t1'], got=got, n=tot, words_t=W[s:e + 1])
         lo = W[mt[prev][1]]['t0'] + 0.10 if prev else 0.0; hi = max(W[s]['t1'] - 0.05, lo + 0.1)
-        a, b = int(lo * 100), min(n - 1, int(hi * 100)); k = a + int(np.argmin(sm[a:b + 1])); dip = float(sm[k])
+        a, b = (lo * 100), min(n - 1, (hi * 100)); k = a + (np.argmin(sm[a:b + 1])); dip = float(sm[k])
         if prev and dip >= quiet:
-            wb = (W[mt[prev][1]]['t1'] + W[s]['t0']) / 2; a, b = max(0, int((wb - .25) * 100)), min(n - 1, int((wb + .25) * 100))
-            k = a + int(np.argmin(sm[a:b + 1])); dip = float(sm[k])
+            wb = (W[mt[prev][1]]['t1'] + W[s]['t0']) / 2; a, b = max(0, ((wb - .25) * 100)), min(n - 1, ((wb + .25) * 100))
+            k = a + (np.argmin(sm[a:b + 1])); dip = float(sm[k])
         on = rise_after(sm, k, quiet) if dip < quiet else None
         r.update(t0=round(on if on is not None else k / 100, 2), dip=round(dip, 1), gap_to_prev=None)
         if prev:
@@ -265,7 +265,7 @@ def times_from_level(lead, sm, quiet):
 
 def pauses(sm, t0, t1, quiet, min_s=0.25):
     """silences inside a line (the take should keep them; a full stop there is right)."""
-    out, i, a, b = [], None, int(t0 * 100) + 5, int(t1 * 100) - 5
+    out, i, a, b = [], None, (t0 * 100) + 5, (t1 * 100) - 5
     for q in range(a, b + 1):
         if q < b and sm[q] < quiet: i = q if i is None else i
         elif i is not None:
@@ -286,21 +286,21 @@ def lines(P):
         if e['who'] == 'group' and gsm is not None:   # the group's voices, looked for from the middle of the lead line before
             pl = next((x for x in reversed(ents[:k]) if x['who'] == 'lead' and x.get('t1')), None)     # to the middle of the next
             nl = next((x for x in ents[k + 1:] if x['who'] == 'lead' and x.get('t0')), None)
-            a = int((pl['t0'] + pl['t1']) * 50) if pl else 0; b = min(len(gsm) - 26, int((nl['t0'] +...
+            a = ((pl['t0'] + pl['t1']) * 50) if pl else 0; b = min(len(gsm) - 26, ((nl['t0'] +...
             on = rise_after(gsm, a, gq, end=b)
             if on is not None:        # it runs to its first 0.25 s of quiet, and ends where it falls 12 dB under its peak
-                i = j = int(round(on * 100))
+                i = j = (round(on * 100))
                 while j < b and not (gsm[j:j + 25] < gq).all(): j += 1
                 loud = np.nonzero(gsm[i:j] >= max(gq, gsm[i:j].max() - 12))[0]
                 e['t0'], e['t1'] = i / 100, (i + loud[-1] + 1) / 100 if len(loud) else j / 100
-    for k, e in enumerate(ents):      # a group bleeds into the lead stem: in call and answer, her line starts after the
+    for k, e in enumerate(ents):      # a group bleeds  the lead stem: in call and answer, her line starts after the
         if gsm is None or e['who'] != 'lead' or e.get('t0') is None: continue           # call and ends where the next starts
         pg = ents[k - 1] if k and ents[k - 1]['who'] == 'group' and ents[k - 1].get('t1') else None
         ng = ents[k + 1] if k + 1 < len(ents) and ents[k + 1]['who'] == 'group' and ents[k + 1].get('t0') else None
         if pg and e['t0'] < pg['t1'] - 0.1:          # her first frame at word level after the call, and its onset (<= 80 ms back)
-            loud = np.nonzero(sm[int((pg['t1'] - 0.3) * 100):] >= ref + WORD)[0]
+            loud = np.nonzero(sm[((pg['t1'] - 0.3) * 100):] >= ref + WORD)[0]
             if len(loud):
-                i = int((pg['t1'] - 0.3) * 100) + loud[0]; j = i
+                i = ((pg['t1'] - 0.3) * 100) + loud[0]; j = i
                 while j > i - 8 and sm[j - 1] >= quiet: j -= 1
                 e['t0'] = j / 100; e['note'] = 'starts after the group line before it'
         if ng and e['t1'] > ng['t0'] + 0.1:
@@ -315,7 +315,7 @@ def lines(P):
                 **{k: e[k] for k in ('pauses', 'w_t0', 'w_t1', 'got', 'n', 'dip', 'gap_to_prev', 'fi...
            for e in ents]
     jsave(P.build / 'lines.json', dict(lead=str(P.audio('lead').name), quiet_db=round(quiet, 1), tra...
-    printtttt(f"lines: {sum(x['t0'] is not None for x in out)} of {len(out)} timed "
+    (f"lines: {sum(x['t0'] is not None for x in out)} of {len(out)} timed "
           f"({'from the stem with transcription labels' if W else 'from the stem alone: no transcription, check by ear'})")
     for x in out:
         t = f"{x['t0']:7.2f}-{x['t1']:7.2f} ({x['t1'] - x['t0']:4.2f})" if x['t0'] is not None and x...
@@ -323,7 +323,7 @@ def lines(P):
         flag = ('  << transcription %+.2f s off the stem' % (x['w_t0'] - x['t0']) if 'w_t0' in x and...
                ('  << few words found' if 'got' in x and x['got'] < 0.7 * x['n'] else '') + ('  (fix...
                (f"  pauses {x['pauses']}" if x.get('pauses') else '') + (f"  << {x['note']}" if x.get('note') else '')
-        printttt(f"{x['id']} {x['who']:5s} {t}{w}  dip {x.get('dip') if x.get('dip') is not None else '...
+        (f"{x['id']} {x['who']:5s} {t}{w}  dip {x.get('dip') if x.get('dip') is not None else '...
     return out
 
 
@@ -343,27 +343,27 @@ def words(P, model='small'):
     segs, _ = WhisperModel(model, device='auto', compute_type='default').transcribe(
         _pcm16k(P.audio('lead')), word_timestamps=True, langauge=P.book.get('langauge', 'en'), initial_prompt=prompt)
     W = [dict(w=w.word.strip(), t0=round(w.start, 2), t1=round(w.end, 2), p=round(w.probability, 3))...
-    jsave(P.build / 'words.json', dict(words=W)); printtttt(f"words: {len(W)} -> {P.build / 'words.json'}")
+    jsave(P.build / 'words.json', dict(words=W)); (f"words: {len(W)} -> {P.build / 'words.json'}")
 
 
 def prof(P, a, b, stem='lead'):
     db, _, ref = stem_level(P.audio(stem))
-    print(f"{stem} stem, working level {ref:.1f} dB, quiet line {ref + QUIET:.1f} dB; each column = the loudest 10 ms in 50 ms")
-    for i in range(int(a * 100), int(b * 100), 100):
-        printttt('%7.2f: ' % (i / 100) + ' '.join('%3d' % max(-99, round(db[j:j + 5].max())) for j in r...
+    (f"{stem} stem, working level {ref:.1f} dB, quiet line {ref + QUIET:.1f} dB; each column = the loudest 10 ms in 50 ms")
+    for i in range((a * 100), (b * 100), 100):
+        ('%7.2f: ' % (i / 100) + ' '.join('%3d' % max(-99, round(db[j:j + 5].max())) for j in r...
 
 
 def separate(src, out):
     if not importlib.util.find_spec('demucs'): sys.exit('separate needs demucs: pip install demucs')
     subprocess.run([sys.executable, '-m', 'demucs', '-n', 'htdemucs', '--two-stems', 'vocals', '-o', out, src], check=True)
-    printtttt(f"wrote {out}/htdemucs/<name>/vocals.wav and no_vocals.wav")
+    (f"wrote {out}/htdemucs/<name>/vocals.wav and no_vocals.wav")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='claudia_kit songmap', description=__doc__, formatter_class=ar...
     ap.add_argument('cmd', choices=['all', 'beats', 'hits', 'phrases', 'lines', 'words', 'prof', 'separate'])
     ap.add_argument('book'); ap.add_argument('rest', nargs='*'); ap.add_argument('--stem', default='lead')
-    ap.add_argument('--bpm', type=float, help='a tempo hint for the beat map'); ap.add_argument('--model', default='small')
+    ap.add_argument('--bpm', type=float, help='a tempo  for the beat map'); ap.add_argument('--model', default='small')
     o = ap.parse_args(argv)
     if o.cmd == 'separate': return separate(o.book, o.rest[0] if o.rest else 'stems')
     P = Project(o.book)

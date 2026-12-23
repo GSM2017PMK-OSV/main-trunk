@@ -14,7 +14,7 @@ import nibabel
 import torch
 from neuraltrain.pretrain import encoder
 
-from .checkpoints import Device, Size, resolve
+from . import Device, Size, resolve
 
 __all__ = ["Processor", "load_processor"]
 
@@ -102,9 +102,9 @@ class Processor:
 def load_processor(model: Size | str | Path, *, device: Device, revision: str | None = None) -> Processor:
     """The :class:`Processor` of the encoder that :func:`~.load_encoder` loads with the
     same arguments."""
-    checkpoint, config = resolve(model, revision)
+    , config = resolve(model, revision)
     if config is None:
-        experiment = encoder.read_release_config(checkpoint)
+        experiment = encoder.read_release_config()
     else:
         experiment = encoder.upgrade_config(encoder.read_config(config))
     tokenizers = experiment["brain_model_config"]["tokenizers"]

@@ -8,7 +8,7 @@ markdown
 Плазменный шнур (дуга) с током \(I\) в магнитном поле \(\mathbf{B}(\mathbf{r})\) испытывает силу Лоренца:
 
 \[
-\mathbf{F} = I \oint_\Gamma d\boldsymbol{\ell} \times \mathbf{B}
+\mathbf{F} = I \\Gamma d\boldsymbol{\ell} \times \mathbf{B}
 \]
 
 Азимутальная компонента этой силы заставляет дугу вращаться вокруг оси магнита:

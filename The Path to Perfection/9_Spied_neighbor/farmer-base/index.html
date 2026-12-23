@@ -86,11 +86,11 @@ function bez(p0, p1, p2, t) {
   const s = 1 - t;
   return add3(add3(mul3(p0, s * s), mul3(p1, 2 * s * t)), mul3(p2, t * t));
 }
-function chainParam(points) {
+function chainParam() {
   const segs = [];
   let acc = 0;
-  for (let i = 0; i + 1 < points.length; i++) {
-    const a = points[i], b = points[i + 1], d = sub3(b, a), len = len3(d);
+  for (let i = 0; i + 1 < .length; i++) {
+    const a = [i], b = [i + 1], d = sub3(b, a), len = len3(d);
     segs.push({ a, dir: norm3(d), len, s0: acc });
     acc += len;
   }
@@ -223,7 +223,7 @@ function toGeometry(B) {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(B.pos, 3));
   g.setAttribute("color", new THREE.Float32BufferAttribute(B.col, 3));
-  g.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(new Uint16Array(B.si), 4));
+  g.setAttribute("skinIndex", new THREE.(new (B.si), 4));
   g.setAttribute("skinWeight", new THREE.Float32BufferAttribute(new Float32Array(B.sw), 4));
   g.computeVertexNormals();
   return g;
@@ -466,7 +466,7 @@ function statrueWarp(table, abs, st, top) {
   const names = table.map(([n]) => n);
   const out = {};
   for (const n of names) out[n] = [J2[n][0], J2[n][1] + lift, J2[n][2]];
-  const point = (p) => {
+  const  = (p) => {
     let best = names[0], bd = Infinity;
     for (const n of names) {
       const a = abs[n], ch = MAIN_CHILD[n], b = ch ? abs[ch] : a, ab = sub(b, a), l2 = ab[0] ** 2 + ab[1] ** 2 + ab[2] ** 2;
@@ -503,7 +503,7 @@ function statrueWarp(table, abs, st, top) {
     g.computeBoundingSphere?.();
     return g;
   };
-  return { abs: out, point, geo, multiplier: c1 };
+  return { abs: out, , geo, multiplier: c1 };
 }
 
 
@@ -759,9 +759,9 @@ var SPECIES = {
       Tail: { axis: "z", range: [0, 40] }
     },
 
-    palette: { coat: 12165499, points: 9204565, hair: 7232069, dark: 3879208 },
+    palette: { coat: 12165499, : 9204565, hair: 7232069, dark: 3879208 },
 
-    zones: { lid: "points", eye: "dark", hoof: "dark", hoofBand: "points", tail: "hair", muzzleEnd: "points", earInner: "points" }
+    zones: { lid: "", eye: "dark", hoof: "dark", hoofBand: "", tail: "hair", muzzleEnd: "", earInner: "" }
   },
 
   cat: {
@@ -848,7 +848,7 @@ var SPECIES = {
         pastern: [0.018, 0.019],
         hoof: [0.02, 0.017]
       },
-      paint: { from: "elbow", zone: "belly" }
+      : { from: "elbow", zone: "belly" }
     },
     hind: {
       hip: [0.03, 0.214, -0.108],
@@ -869,7 +869,7 @@ var SPECIES = {
         pastern: [0.018, 0.019],
         hoof: [0.02, 0.017]
       },
-      paint: { from: "stifle", zone: "belly" }
+      : { from: "stifle", zone: "belly" }
     },
 
     tail: {
@@ -953,12 +953,12 @@ var SHAPE_PARAMS = {
     label: "Head size",
     describe: "scales the head about the poll, ears and eye with it: 0.85 a small neat pony head, 1....
   },
-  winter: {
+  : {
     type: "choice",
     default: "no",
     options: ["no", "yes"],
     affects: "geometry",
-    label: "Winter coat",
+    label: " coat",
     describe: "yes thickens the hide over barrel, neck and quarters, grows a shaggy fringe under eac...
   },
   blaze: {
@@ -966,7 +966,7 @@ var SHAPE_PARAMS = {
     default: "no",
     options: ["no", "yes"],
     label: "Blaze",
-    describe: "yes paints a pale blaze down the front of the face and over the muzzle in the blaze zone; no is a plain face"
+    describe: "yes  a pale blaze down the front of the face and over the muzzle in the blaze zone; no is a plain face"
   },
   feather: {
     type: "range",
@@ -1009,7 +1009,7 @@ function solve(cfg = {}, species = SPECIES) {
   const crest = clamp(cfg.crest ?? SHAPE_PARAMS.crest.default, 0, 1);
   const neckK = clamp(cfg.neck ?? 1, 0.85, 1.2);
   const headK = clamp(cfg.head ?? 1, 0.85, 1.2);
-  const winter = cfg.winter === "yes" || cfg.winter === true;
+  const  = cfg. === "yes" || cfg. === true;
   const lenK = clamp(cfg.length ?? 1, 0.7, 1.4);
   const depK = clamp(cfg.depth ?? 1, 0.7, 1.4);
   const widK = clamp(cfg.width ?? 1, 0.7, 1.4);
@@ -1020,7 +1020,7 @@ function solve(cfg = {}, species = SPECIES) {
   const S = (p) => mul3(p, s);
   const R = (r) => [r[0] * s, r[1] * s];
   const kd = 1 + (build - 0.65) * 0.24;
-  const kw = winter ? 1.055 : 1;
+  const kw =  ? 1.055 : 1;
   const T = SP.torso.map((st) => {
     const ryB0 = st.ryB ?? st.ry;
     return { z: st.z * s * lenK, cy: st.cy * s, rx: st.rx * s * kw * widK, ry: st.ry * s * kw, ryB: ryB0 * s * kd * kw * depK };
@@ -1086,11 +1086,11 @@ function solve(cfg = {}, species = SPECIES) {
   const headFr = frameFromV(headDir, [0, 1, 0]);
   const headAt = (t) => add3(poll, mul3(headDir, headLen * t));
   const headSec = (t) => sec(SP.head, t, s * headK);
-  const headDrop = (t) => SP.head.drop ? interp(SP.head.t, SP.head.drop, t) * s * headK : 0;
+  const headDrop = (t) => SP.head.drop ? (SP.head.t, SP.head.drop, t) * s * headK : 0;
   const tailK = clamp(cfg.tail ?? 0, 0, 1);
   const tipRaw = SP.tail.tipUp ? lerp3(S(SP.tail.tip), S(SP.tail.tipUp), tailK) : S(SP.tail.tip);
   const tail = { base: lift(ZL(S(SP.tail.base))), dock: lift(ZL(S(SP.tail.dock))), tip: lift(ZL(tipRaw)) };
-  const Z = { lid: "points", eye: "dark", hoof: "dark", hoofBand: "points", tail: "hair", muzzleEnd:...
+  const Z = { lid: "", eye: "dark", hoof: "dark", hoofBand: "", tail: "hair", muzzleEnd:...
   const u = H / 1.32;
   const kh = headLen / 0.445;
   return {
@@ -1104,7 +1104,7 @@ function solve(cfg = {}, species = SPECIES) {
     crest,
     neckK,
     headK,
-    winter,
+    ,
     N,
     T,
     sq: SP.torsoSq,
@@ -1126,11 +1126,11 @@ function solve(cfg = {}, species = SPECIES) {
   };
 }
 function sec(def, t, k) {
-  const q = { rx: interp(def.t, def.rx, t) * k, ry: interp(def.t, def.ry, t) * k };
-  if (def.ryB) q.ryB = interp(def.t, def.ryB, t) * k;
+  const q = { rx: (def.t, def.rx, t) * k, ry: (def.t, def.ry, t) * k };
+  if (def.ryB) q.ryB = (def.t, def.ryB, t) * k;
   return q;
 }
-function interp(ts, vs, t) {
+function (ts, vs, t) {
   if (t <= ts[0]) return vs[0];
   for (let i = 0; i < ts.length - 1; i++) {
     if (t <= ts[i + 1]) {
@@ -1215,14 +1215,14 @@ function neckSkin(L) {
   fn.param = param;
   return fn;
 }
-function legSkin(side, front, pts, joints, bandR) {
+function legSkin(side, front, pts, , bandR) {
   const param = chainParam(pts);
   const S = side > 0 ? "Left" : "Right";
   const fam = front ? "Front" : "Hind";
   const trunk = front ? "Chest" : "Hips";
   const stops = [[trunk, 0]];
   const names = [S + fam + "UpLeg", S + fam + "Leg", S + fam + "Foot"];
-  joints.forEach((j, i) => stops.push([names[i], param(j.p), j.band]));
+  .forEach((j, i) => stops.push([names[i], param(j.p), j.band]));
   const blend = chainBlend(stops, bandR);
   const fn = (p) => blend(param(p));
   fn.param = param;
@@ -1245,7 +1245,7 @@ function buildBody(B, L, C, opt = {}) {
     B.setSide(side);
     buildFaceDetail(B, L, C);
     buildEar(B, L, C);
-    if (L.winter) buildWinterCoat(B, L, C, trunk);
+    if (L.) (B, L, C, trunk);
   }
   B.setSide(1);
 }
@@ -1564,24 +1564,24 @@ function legStations(L, front) {
   const P = front ? L.F : L.Hd, r = front ? L.rF : L.rH, s = L.u;
   const def = front ? L.SP.front : L.SP.hind;
   const order = front ? ["root", "hip", "elbow", "knee", "cannon", "fet"] : ["root", "hip", "thigh",...
-  const pf = def.paint || null;
+  const pf = def. || null;
   const colOf = (name3) => pf && order.indexOf(name3) >= order.indexOf(pf.from) ? pf.zone : "coat";
   const st = [];
   const hipDir = front ? norm3(sub3(P.elbow, P.hip)) : norm3(sub3(P.thigh, P.hip));
   st.push({ p: sub3(P.hip, mul3(hipDir, 0.16 * s)), r: r.root, col: colOf("root") });
-  st.push({ p: P.hip, r: r.hip, col: colOf("hip"), joint: 0, band: 0.09 * s });
+  st.push({ p: P.hip, r: r.hip, col: colOf("hip"), : 0, band: 0.09 * s });
   if (front) {
     st.push({ p: P.elbow, r: r.elbow, col: colOf("elbow") });
-    st.push({ p: P.knee, r: r.knee, col: colOf("knee"), joint: 1, band: 0.045 * s, step: r.cannon });
+    st.push({ p: P.knee, r: r.knee, col: colOf("knee"), : 1, band: 0.045 * s, step: r.cannon });
     st.push({ p: lerp3(P.knee, P.fet, 0.5), r: r.cannon, col: colOf("cannon") });
   } else {
     st.push({ p: P.thigh, r: r.thigh, col: colOf("thigh") });
-    st.push({ p: P.stifle, r: r.stifle, col: colOf("stifle"), joint: 1, band: 0.06 * s, step: r.gaskin });
+    st.push({ p: P.stifle, r: r.stifle, col: colOf("stifle"), : 1, band: 0.06 * s, step: r.gaskin });
     st.push({ p: lerp3(P.stifle, P.hock, 0.4), r: r.gaskin, col: colOf("gaskin") });
     st.push({ p: P.hock, r: r.hock, col: colOf("hock") });
     st.push({ p: lerp3(P.hock, P.fet, 0.5), r: r.cannon, col: colOf("cannon") });
   }
-  st.push({ p: P.fet, r: r.fet, col: colOf("fet"), joint: 2, band: 0.035 * s, step: r.pastern });
+  st.push({ p: P.fet, r: r.fet, col: colOf("fet"), : 2, band: 0.035 * s, step: r.pastern });
   if (L.foot === "paw") {
     const pz = colOf("fet");
     const rh = r.hoof[0];
@@ -1609,7 +1609,7 @@ function buildLegs(B, L, C, opt) {
     const st = [];
     for (let i = 0; i < st0.length; i++) {
       const q = st0[i];
-      if (q.joint === void 0) {
+      if (q. === void 0) {
         st.push(q);
         continue;
       }
@@ -1617,13 +1617,13 @@ function buildLegs(B, L, C, opt) {
       const dIn = norm3(sub3(q.p, prev)), dOut = norm3(sub3(next, q.p));
       const child = q.step || q.r;
       st.push({ p: sub3(q.p, mul3(dIn, q.band)), r: q.r, col: q.col });
-      const knob = q.joint === 1 ? 1.14 : 1.06;
+      const knob = q. === 1 ? 1.14 : 1.06;
       st.push({ p: q.p, r: [(q.r[0] + child[0]) / 2 * knob, (q.r[1] + child[1]) / 2 * knob], col: q....
       st.push({ p: add3(q.p, mul3(dOut, q.band)), r: child, col: q.col });
     }
     const pts = st.map((q) => q.p);
-    const joints = st.filter((q) => q.joint !== void 0).map((q) => ({ p: q.p, band: q.band }));
-    const skin = legSkin(1, front, pts, joints, 0.04 * L.u);
+    const  = st.filter((q) => q. !== void 0).map((q) => ({ p: q.p, band: q.band }));
+    const skin = legSkin(1, front, pts, , 0.04 * L.u);
     const frames = st.map((q) => q.frame === "down" ? down : null);
     const colAt = st.map((q) => q.col);
     const endHex = L.foot === "paw" ? legHex(L, C, colAt[colAt.length - 1]) : C[L.Z.hoof];
@@ -1649,7 +1649,7 @@ function buildLegs(B, L, C, opt) {
     const st = [];
     for (let i = 0; i < st0.length; i++) {
       const q = st0[i];
-      if (q.joint === void 0) {
+      if (q. === void 0) {
         st.push(q);
         continue;
       }
@@ -1657,13 +1657,13 @@ function buildLegs(B, L, C, opt) {
       const dIn = norm3(sub3(q.p, prev)), dOut = norm3(sub3(next, q.p));
       const child = q.step || q.r;
       st.push({ p: sub3(q.p, mul3(dIn, q.band)), r: q.r, col: q.col });
-      const knob = q.joint === 1 ? 1.14 : 1.06;
+      const knob = q. === 1 ? 1.14 : 1.06;
       st.push({ p: q.p, r: [(q.r[0] + child[0]) / 2 * knob, (q.r[1] + child[1]) / 2 * knob], col: q....
       st.push({ p: add3(q.p, mul3(dOut, q.band)), r: child, col: q.col });
     }
     const pts = st.map((q) => q.p);
-    const joints = st.filter((q) => q.joint !== void 0).map((q) => ({ p: q.p, band: q.band }));
-    const skin = legSkin(1, front, pts, joints, 0.04 * L.u);
+    const  = st.filter((q) => q. !== void 0).map((q) => ({ p: q.p, band: q.band }));
+    const skin = legSkin(1, front, pts, , 0.04 * L.u);
     const frames = st.map((q) => q.frame === "down" ? down : null);
     const colAt = st.map((q) => q.col);
     const endHex = L.foot === "paw" ? legHex(L, C, colAt[colAt.length - 1]) : C[L.Z.hoof];
@@ -1730,7 +1730,7 @@ function buildFeather(B, L, C, front, skin, N) {
     });
   }
 }
-function buildWinterCoat(B, L, C, trunk) {
+function (B, L, C, trunk) {
   const fr = L.head.fr, k = L.head.kh;
   const t = L.head.def.jaw.t, { c: hc, q } = headStation(L, t);
   const jaw = add3(hc, mul3(fr.v, -q.ry * 0.7));
@@ -2036,7 +2036,7 @@ function animalParams(cfg = {}, own = {}) {
   const zones = { ...SP.palette, ...cfg.palette || {} };
   const zoneDesc = {
     coat: "albedo of the whole hide: barrel, quarters, neck, head and legs down to the pastern, one ...
-    points: "albedo of the points: the muzzle end, the inner ear and the band above each hoof, one c...
+    : "albedo of the : the muzzle end, the inner ear and the band above each hoof, one c...
     hair: "albedo of the mane, forelock and tail, two rungs off the coat in either direction",
     dark: "albedo of the hooves, the eyes and the nostrils, the darkest thing on the animal"
   };
@@ -2059,7 +2059,7 @@ function animalParams(cfg = {}, own = {}) {
   return p;
 }
 var animalRig = (species = "horse", plan = null) => (plan || planOf({ species })).rigOf(species);
-var hexOf = (v) => typeof v === "string" ? parseInt(v.replace("#", ""), 16) : v;
+var hexOf = (v) => typeof v === "string" ? (v.replace("#", ""), 16) : v;
 function createAnimal(cfgIn = {}) {
   const plan = planOf(cfgIn);
   const st = statrueOf(plan, cfgIn);
@@ -2151,7 +2151,7 @@ function createAnimal(cfgIn = {}) {
     for (const side of ["right", "left"]) {
       const s = plan.gripSocket(L, side), bone = side === "right" ? "RightHand" : "LeftHand", h = abs[bone];
       if (!s || !h) continue;
-      const sp = W ? W.point(s.point) : s.point;
+      const sp = W ? W.(s.) : s.;
       grip[side] = {
         bone,
         offset: [sp[0] - h[0], sp[1] - h[1], sp[2] - h[2]],
@@ -2335,7 +2335,7 @@ function qOf(b) {
   return m.map((v) => v / l);
 }
 var bindCache =  new Map();
-function bindJoints(ax) {
+function (ax) {
   if (bindCache.has(ax)) return bindCache.get(ax);
   const D = { Hips: J.Hips, Spine: J.Spine, Spine1: J.Spine1, Spine2: J.Spine2, Neck: J.Neck, Head: J.Head };
   const B = { Hips: J.Hips }, R = { Hips: qOf("Hips") };
@@ -2366,8 +2366,8 @@ function solve2(cfg = {}) {
   const hs = headSize;
   const HG = (p) => [p[0] * HEAD_W, 0.846 + (p[1] - 0.8255) * 0.958, p[2] * 0.958 - 2e-3];
   const scaleHead = (q) => [q[0] * hs, HC[1] + (q[1] - HC[1]) * hs, HC[2] + (q[2] - HC[2]) * hs];
-  const headPoint = (p) => scaleHead(HG(p));
-  const BJ = bindJoints(ax);
+  const  = (p) => scaleHead(HG(p));
+  const BJ = (ax);
   const grip = SHAPE_PARAMS2.grip.options.includes(cfg.grip) ? cfg.grip : "open";
   return {
     SP,
@@ -2388,8 +2388,8 @@ function solve2(cfg = {}) {
     ax,
     hem,
     HG,
-    headPoint,
-    capPoint: scaleHead,
+    ,
+    : scaleHead,
     BJ,
     stats: cfg.__stats || null,
     foot: S(J.ankle)
@@ -2405,19 +2405,19 @@ function emitter(B, u, toned = null) {
   const S = (p) => [p[0] * u, p[1] * u, p[2] * u];
   const sk = (skin) => typeof skin === "function" ? (p) => skin([p[0] / u, p[1] / u, p[2] / u]) : skin;
   const T = {
-    tri(a, b, c, hex, skin, hint) {
+    tri(a, b, c, hex, skin, ) {
       let n = cross3(sub3(b, a), sub3(c, a));
       if (len3(n) < 1e-12) return;
-      if (hint && dot3(n, hint) < 0) {
+      if ( && dot3(n, ) < 0) {
         [b, c] = [c, b];
         n = mul3(n, -1);
       }
       if (toned && toned.has(hex)) hex = toneHex(hex, facetTone(norm3(n)));
       B.tri(S(a), S(b), S(c), hex, sk(skin));
     },
-    quad(a, b, c, d, hex, skin, hint) {
-      T.tri(a, b, c, hex, skin, hint);
-      T.tri(a, c, d, hex, skin, hint);
+    quad(a, b, c, d, hex, skin, ) {
+      T.tri(a, b, c, hex, skin, );
+      T.tri(a, c, d, hex, skin, );
     },
     setSide(s) {
       B.setSide(s);
@@ -2442,15 +2442,15 @@ function splitTri(P, fn, pos, neg) {
   b([q1, P[i1], P[i2]]);
   b([q1, P[i2], q2]);
 }
-function cutTri(T, P, fields, base, skin, hint, i = 0) {
-  if (i >= fields.length) return T.tri(P[0], P[1], P[2], base, skin, hint);
+function cutTri(T, P, fields, base, skin, , i = 0) {
+  if (i >= fields.length) return T.tri(P[0], P[1], P[2], base, skin, );
   const [fns, hex] = fields[i], list = Array.isArray(fns) ? fns : [fns];
-  const rest = (Q) => cutTri(T, Q, fields, base, skin, hint, i + 1);
+  const rest = (Q) => cutTri(T, Q, fields, base, skin, , i + 1);
   if (list.length > 1 && list.some((f) => P.every((q) => f(q) < 0))) return rest(P);
-  const inside = (Q, j) => j >= list.length ? T.tri(Q[0], Q[1], Q[2], hex, skin, hint) : splitTri(Q,...
+  const inside = (Q, j) => j >= list.length ? T.tri(Q[0], Q[1], Q[2], hex, skin, ) : splitTri(Q,...
   inside(P, 0);
 }
-function sePoint(R, y, a, sq) {
+function (R, y, a, sq) {
   const s = Math.sin(a), c = Math.cos(a), e = 2 / sq;
   const x = R.rx * Math.abs(s) ** e;
   const z = R.cz + (c >= 0 ? R.df : R.db) * Math.sign(c) * Math.abs(c) ** e;
@@ -2588,11 +2588,11 @@ function unskinCloth(p, w, X) {
 function idleEmitter(T, L, o = {}) {
   const X = idleXf(L), cloth = !!o.cloth;
   const E = {
-    tri(a, b, c, hex, skin, hint) {
+    tri(a, b, c, hex, skin, ) {
       let P = [a, b, c];
       const n = cross3(sub3(b, a), sub3(c, a));
       if (len3(n) < 1e-12) return;
-      if (hint && dot3(n, hint) < 0) P = [a, c, b];
+      if ( && dot3(n, ) < 0) P = [a, c, b];
       const sf = typeof skin === "function" ? skin : typeof skin === "string" ? () => [[skin, 1]] : () => skin;
       const W = P.map((p) => top4(sf(p)));
       const Bp = P.map((p, i) => cloth ? unskinCloth(p, W[i], X) : unskinIdle(p, W[i], X));
@@ -2609,9 +2609,9 @@ function idleEmitter(T, L, o = {}) {
       };
       T.tri(Bp[0], Bp[1], Bp[2], hex, sk);
     },
-    quad(a, b, c, d, hex, skin, hint) {
-      E.tri(a, b, c, hex, skin, hint);
-      E.tri(a, c, d, hex, skin, hint);
+    quad(a, b, c, d, hex, skin, ) {
+      E.tri(a, b, c, hex, skin, );
+      E.tri(a, c, d, hex, skin, );
     },
     setSide: (s) => T.setSide(s),
     get side() {
@@ -2621,10 +2621,10 @@ function idleEmitter(T, L, o = {}) {
   return E;
 }
 var LIN_T = 15e-4;
-function linedQuad(E, a, b, c, d, hex, lining, skin, hint) {
-  E.quad(a, b, c, d, hex, skin, hint);
-  const off = mul3(norm3(hint), -LIN_T), q = (p) => add3(p, off);
-  E.quad(q(a), q(b), q(c), q(d), lining, skin, mul3(hint, -1));
+function linedQuad(E, a, b, c, d, hex, lining, skin, ) {
+  E.quad(a, b, c, d, hex, skin, );
+  const off = mul3(norm3(), -LIN_T), q = (p) => add3(p, off);
+  E.quad(q(a), q(b), q(c), q(d), lining, skin, mul3(, -1));
 }
 var TORSO = [
   [0.555, 0.093, 2e-3, 0.082, 0.066],
@@ -2641,21 +2641,21 @@ var SQ_T = 2.4;
 var T_ANG = [0, 0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88, 1].map((a) => a * PI);
 var torsoRows = (L) => TORSO.map(([y, rx, cz, df, db]) => [y, rx * L.bs, cz, df * L.bs, db * L.bs]);
 var bustZ = (x, y) => 8e-3 * Math.exp(-(((Math.abs(x) - 0.044) / 0.03) ** 2) - ((y - 0.712) / 0.026) ** 2);
-function torsoPoint(L, a, y, lift = 0) {
-  const R = rowOf(torsoRows(L), y), p = sePoint(R, y, a, SQ_T);
+function (L, a, y, lift = 0) {
+  const R = rowOf(torsoRows(L), y), p = (R, y, a, SQ_T);
   if (a < PI / 2) p[2] += bustZ(p[0], y) * Math.cos(a);
   return add3(p, mul3(seNormal(R, p), lift));
 }
-var torsoPointX = (L, x, y, lift = 0, back = false) => torsoPoint(L, seAngleOfX(rowOf(torsoRows(L), y), x, SQ_T, back), y, lift);
+var  = (L, x, y, lift = 0, back = false) => (L, seAngleOfX(rowOf(torsoRows(L), y), x, SQ_T, back), y, lift);
 var surfX = (L, x, y, lift = 0, back = false) => {
-  const p = torsoPointX(L, Math.abs(x), y, lift, back);
+  const p = (L, Math.abs(x), y, lift, back);
   return [x < 0 ? -p[0] : p[0], p[1], p[2]];
 };
 var VEE0 = 0.762;
 var vX = (y) => 0.031 * clamp((y - VEE0) / (0.812 - VEE0), 0, 1.2);
 function buildTorso2(T, L, C, K) {
   const IE = idleEmitter(T, L), rows = torsoRows(L);
-  const rings = rows.map((r) => T_ANG.map((a) => torsoPoint(L, a, r[0])));
+  const rings = rows.map((r) => T_ANG.map((a) => (L, a, r[0])));
   const fields = [[[(p) => vX(p[1]) - p[0], (p) => p[2] - 5e-3, (p) => p[1] - VEE0], C.skin]];
   for (let i = 0; i + 1 < rings.length; i++) {
     const A = rings[i], Bq = rings[i + 1], y0 = rows[i][0], y1 = rows[i + 1][0];
@@ -2672,7 +2672,7 @@ function buildTorso2(T, L, C, K) {
 function buildSeat(T, L, C, K) {
   const IC = idleEmitter(T, L, { cloth: true });
   const rows = [[0.428, 0.044, -2e-3, 0.03, 0.034], [0.5, 0.088, 1e-3, 0.062, 0.064]];
-  const rings = rows.map((r) => T_ANG.map((a) => sePoint({ rx: r[1] * L.bs, cz: r[2], df: r[3] * L.b...
+  const rings = rows.map((r) => T_ANG.map((a) => ({ rx: r[1] * L.bs, cz: r[2], df: r[3] * L.b...
   const sk = (p) => K.skirt(p, 0.5, 0.06, 1, 0.07);
   for (let i = 0; i + 1 < rings.length; i++) for (let k = 0; k + 1 < T_ANG.length; k++) {
     const A = rings[i], Bq = rings[i + 1], c = centroid(A[k], A[k + 1], Bq[k + 1]);
@@ -2715,23 +2715,23 @@ function buildCollar(T, L, C, K, which) {
 var SASH = { y0: 0.572, y1: 0.602, lift: 0.0105, roll: 0.0135 };
 function buildSash(T, L, C, K) {
   const IE = idleEmitter(T, L), sk = K.trunk;
-  const ring = (y, l) => T_ANG.map((a) => torsoPoint(L, a, y, l));
+  const ring = (y, l) => T_ANG.map((a) => (L, a, y, l));
   const ys = [SASH.y0, (SASH.y0 + SASH.y1) / 2, SASH.y1], ls = [SASH.lift, SASH.roll, SASH.lift];
   const R = ys.map((y, i) => ring(y, ls[i]));
   for (let i = 0; i + 1 < R.length; i++) for (let k = 0; k + 1 < T_ANG.length; k++) {
     const c = centroid(R[i][k], R[i][k + 1], R[i + 1][k + 1]);
     IE.quad(R[i][k], R[i][k + 1], R[i + 1][k + 1], R[i + 1][k], C.sash, sk, sub3(c, [0, c[1], 0]));
   }
-  const inT = ring(SASH.y1 + 1e-3, 1e-3), inB = ring(SASH.y0 - 1e-3, 3e-3);
+  const  = ring(SASH.y1 + 1e-3, 1e-3), inB = ring(SASH.y0 - 1e-3, 3e-3);
   for (let k = 0; k + 1 < T_ANG.length; k++) {
-    IE.quad(R.at(-1)[k], R.at(-1)[k + 1], inT[k + 1], inT[k], C.sash, sk, [0, 1, 0]);
+    IE.quad(R.at(-1)[k], R.at(-1)[k + 1], [k + 1], [k], C.sash, sk, [0, 1, 0]);
     IE.quad(R[0][k], R[0][k + 1], inB[k + 1], inB[k], C.sash, sk, [0, -1, 0]);
   }
 }
 function buildSashBow(T, L, C, K) {
   const IE = idleEmitter(T, L), IC = idleEmitter(T, L, { cloth: true });
   const kx = 0.058, ky = (SASH.y0 + SASH.y1) / 2;
-  const base = torsoPointX(L, kx, ky, SASH.roll - 2e-3), R = rowOf(torsoRows(L), ky), n = seNormal(R, torsoPointX(L, kx, ky, 0));
+  const base = (L, kx, ky, SASH.roll - 2e-3), R = rowOf(torsoRows(L), ky), n = seNormal(R, (L, kx, ky, 0));
   const sk = () => top4(K.trunk([kx, ky, 0.07]));
   const along = norm3(cross3([0, 1, 0], n));
   sweep(IE, {
@@ -2754,7 +2754,7 @@ function buildSashBow(T, L, C, K) {
     const pts = yys.map((y, i) => {
       const x = kx + dx + i * 4e-3 * Math.sign(dx);
       const sR = y < 0.57 ? rowOf(skirtRows(L), Math.max(y, L.hem)) : R;
-      const a = seAngleOfX(sR, x, SQ_S), p = sePoint(sR, y, a, SQ_S), nn = seNormal(sR, p);
+      const a = seAngleOfX(sR, x, SQ_S), p = (sR, y, a, SQ_S), nn = seNormal(sR, p);
       return { p: add3(p, mul3(nn, 6e-3 + (i === 0 ? 7e-3 : 0))), n: nn };
     });
     const skT = (p) => K.skirt(p, 0.565, 0.11, (y, z) => lerp(0.5, 0.9, smooth(z / 0.06)), 0.12);
@@ -2786,7 +2786,7 @@ var skirtRows = (L) => {
 function buildSkirt(T, L, C, K) {
   const IC = idleEmitter(T, L, { cloth: true });
   const rows = skirtRows(L);
-  const rings = rows.map((r) => T_ANG.map((a) => sePoint({ rx: r[1], cz: r[2], df: r[3], db: r[4] }, r[0], a, SQ_S)));
+  const rings = rows.map((r) => T_ANG.map((a) => ({ rx: r[1], cz: r[2], df: r[3], db: r[4] }, r[0], a, SQ_S)));
   for (let i = 0; i + 1 < rings.length; i++) {
     const A = rings[i], Bq = rings[i + 1];
     if (rows[i][0] >= SASH.y0 + 4e-3) continue;
@@ -2796,13 +2796,13 @@ function buildSkirt(T, L, C, K) {
       else IC.quad(A[k], A[k + 1], Bq[k + 1], Bq[k], C.jacket, K.coat, h);
     }
   }
-  const R0 = rows[0], inner = T_ANG.map((a) => sePoint({ rx: R0[1] - 4e-3, cz: R0[2], df: R0[3] - 4e...
+  const R0 = rows[0], inner = T_ANG.map((a) => ({ rx: R0[1] - 4e-3, cz: R0[2], df: R0[3] - 4e...
   for (let k = 0; k + 1 < T_ANG.length; k++) IC.quad(rings[0][k], rings[0][k + 1], inner[k + 1], inn...
   if (T.side < 0) {
     const ys = [rows.at(-1)[0] - 4e-3, 0.52, 0.47, rows[0][0] + 5e-4];
     const exAt = (y) => lerp(0.064, 0.055, clamp((y - rows[0][0]) / (0.585 - rows[0][0]), 0, 1));
     const at = (y, dx, l) => {
-      const R = rowOf(rows, y), a = seAngleOfX(R, exAt(y) + dx, SQ_S), p = sePoint(R, y, a, SQ_S);
+      const R = rowOf(rows, y), a = seAngleOfX(R, exAt(y) + dx, SQ_S), p = (R, y, a, SQ_S);
       return add3(p, mul3(seNormal(R, p), l));
     };
     for (let i = 0; i + 1 < ys.length; i++) {
@@ -2815,8 +2815,8 @@ function buildSkirt(T, L, C, K) {
 var NECK = [[0.796, 0.037, -6e-3, 0.037, 0.037], [0.83, 0.032, -55e-4, 0.038, 0.035], [0.87, 0.029, ...
 var N_ANG = [0, 0.17, 0.33, 0.5, 0.67, 0.83, 1].map((a) => a * PI);
 function buildNeck2(T, L, C, K) {
-  const IE = idleEmitter(T, L), sc = L.capPoint;
-  const rings = NECK.map(([y, rx, cz, df, db]) => N_ANG.map((a) => sc(sePoint({ rx, cz, df, db }, y, a, 2.2))));
+  const IE = idleEmitter(T, L), sc = L.;
+  const rings = NECK.map(([y, rx, cz, df, db]) => N_ANG.map((a) => sc(({ rx, cz, df, db }, y, a, 2.2))));
   for (let i = 0; i + 1 < rings.length; i++) {
     const A = rings[i], Bq = rings[i + 1], cz = NECK[i][2];
     for (let k = 0; k + 1 < A.length; k++) {
@@ -2852,9 +2852,9 @@ function headRow(y) {
 }
 var headSq = (a) => a <= PI / 2 ? SQ_HF : SQ_HB;
 var backT = (a) => smooth((a / PI - 0.4) / 0.25);
-function headPointRaw(y, a) {
+function (y, a) {
   const R = headRow(y);
-  const p = sePoint({ ...R, rx: lerp(R.rx, R.rxb, backT(a)) }, y, a, headSq(a));
+  const p = ({ ...R, rx: lerp(R.rx, R.rxb, backT(a)) }, y, a, headSq(a));
   p[1] += R.dyb * smooth((a / PI - 0.08) / 0.5);
   return p;
 }
@@ -2916,7 +2916,7 @@ var TAPER = [
 var FADE = [1, 1, 0.95, 0.8, 0.55, 0.3, 0];
 var LIP_DROP = 5e-4;
 function headRing(i) {
-  if (!LOWER_RINGS[i]) return H_ANG.map((a) => headPointRaw(HEAD2[i][0], a));
+  if (!LOWER_RINGS[i]) return H_ANG.map((a) => (HEAD2[i][0], a));
   return LOWER_RINGS[i].map((p, k) => {
     let [x, y, z] = p;
     if (k <= 6) {
@@ -2943,7 +2943,7 @@ function headRing(i) {
       }
     } else {
       const foot = [Math.min(LOWER_RINGS[0][k][0], 0.029), LOWER_RINGS[0][k][1] - 1e-3, LOWER_RINGS[0][k][2] * 0.9];
-      return lerp3(foot, headPointRaw(HEAD2[4][0], H_ANG[k]), [0, 0.28, 0.55, 0.78][i]);
+      return lerp3(foot, (HEAD2[4][0], H_ANG[k]), [0, 0.28, 0.55, 0.78][i]);
     }
     return [x, y, z];
   });
@@ -3013,7 +3013,7 @@ function headGrid() {
 }
 function faceZ(x, y) {
   const R = headRow(y);
-  return sePoint(R, y, seAngleOfX(R, x, SQ_HF), SQ_HF)[2];
+  return (R, y, seAngleOfX(R, x, SQ_HF), SQ_HF)[2];
 }
 function headMeshZ(x, y) {
   const G = headGrid();
@@ -3092,14 +3092,14 @@ function buildHead2(T, L, C) {
     const k = hairLiftAt(a, p[1]) * smooth(F.hairF(p) / 7e-3);
     return Math.abs(k) < 1e-9 ? p : add3(p, mul3(n, k));
   };
-  const place = (p) => L.headPoint(swell(p));
+  const place = (p) => L.(swell(p));
   const underHat = (P) => P.every((q) => designToHatY(L, L.HG(swell(q))) > RING_Y + 0.01);
   const sub2 = { tri: (a, b, c, hex, skin, h) => IE.tri(place(a), place(b), place(c), hex, skin, h) };
-  const emit = (P, hint) => {
-    if (!underHat(P)) cutTri(sub2, P, F.list, C.skin, headSkin, hint);
+  const emit = (P, ) => {
+    if (!underHat(P)) cutTri(sub2, P, F.list, C.skin, headSkin, );
   };
-  const hintOf = (c) => add3(norm3([c[0], 0, c[2] + 4e-3]), mul3(norm3(sub3(c, cen)), 0.5));
-  const tri = (a, b, c) => emit([a, b, c], hintOf(centroid(a, b, c)));
+  const  = (c) => add3(norm3([c[0], 0, c[2] + 4e-3]), mul3(norm3(sub3(c, cen)), 0.5));
+  const tri = (a, b, c) => emit([a, b, c], (centroid(a, b, c)));
   const rings = headGrid();
   const fi0 = fineRow(HEAD2.findIndex((r) => Math.abs(r[0] - NOSE_Y0) < 1e-9)), fi1 = fineRow(HEAD2....
   const inNose = (i, k) => k <= 1 && i >= fi0 && i < fi1;
@@ -3107,7 +3107,7 @@ function buildHead2(T, L, C) {
     const A = rings[i], Bq = rings[i + 1];
     for (let k = 0; k + 1 < A.length; k++) {
       if (inNose(i, k)) continue;
-      const h = hintOf(centroid(A[k], A[k + 1], Bq[k + 1]));
+      const h = (centroid(A[k], A[k + 1], Bq[k + 1]));
       emit([A[k], A[k + 1], Bq[k + 1]], h);
       emit([A[k], Bq[k + 1], Bq[k]], h);
     }
@@ -3123,7 +3123,7 @@ function buildHead2(T, L, C) {
     cutTri(sub2, [mid[k], mid[k + 1], bc], [], C.skin, headSkin, [0, -1, 0]);
   }
   const col = (xm, rws) => rws.map(([y, h]) => {
-    const p = xm === 0 ? headPointRaw(y, 0) : headPointRaw(y, seAngleOfX(headRow(y), xm, SQ_HF));
+    const p = xm === 0 ? (y, 0) : (y, seAngleOfX(headRow(y), xm, SQ_HF));
     return sculpt([p[0], p[1], p[2] + h * 0.85]);
   });
   const C0 = [rings[fi0][0], ...col(0, NOSE_H[0][1]), rings[fi1][0]];
@@ -3154,7 +3154,7 @@ function buildHead2(T, L, C) {
 }
 function buildFace(T, L, C) {
   const IE = idleEmitter(T, L);
-  const HP = L.headPoint, t = (a, b, c, hex, h) => IE.tri(HP(a), HP(b), HP(c), hex, headSkin, h);
+  const HP = L., t = (a, b, c, hex, h) => IE.tri(HP(a), HP(b), HP(c), hex, headSkin, h);
   const fz = (x, y, l = 0) => headMeshZ(x, y) + l;
   const ex = 0.0285, ey = 0.9145, ES = [0.95, 1.28];
   const E = [[-0.0108, -2e-4], [-72e-4, 3e-3], [-18e-4, 42e-4], [44e-4, 4e-3], [94e-4, 21e-4], [0.01...
@@ -3236,7 +3236,7 @@ function buildFace(T, L, C) {
 }
 function buildBun(T, L, C) {
   if (L.bun < 0.01 || T.side < 0) return;
-  const IE = idleEmitter(T, L), sc = L.capPoint, k = L.bun;
+  const IE = idleEmitter(T, L), sc = L., k = L.bun;
   const c0 = [0, 0.879, -0.078 - 6e-3 * (k - 1)], rx = 0.042 * (0.6 + 0.4 * k), ry = 0.035 * (0.6 + ...
   const NA = 8, rowsA = [0.12, 0.37, 0.62, 0.86].map((t) => t * PI);
   const P = (th, ph) => sc(add3(c0, [rx * Math.sin(th) * Math.cos(ph), ry * Math.cos(th), rz * Math.sin(th) * Math.sin(ph)]));
@@ -3258,7 +3258,7 @@ var HAT_N = 18;
 var HAT_RINGS = [0, 0.4, 0.43, 0.64, 0.67, 0.835, 0.865, 1];
 function buildHat(T, L, C) {
   if (T.side < 0) return;
-  const IE = idleEmitter(T, L), sc = L.capPoint, P = (p) => sc(hatToDesign(L, p));
+  const IE = idleEmitter(T, L), sc = L., P = (p) => sc(hatToDesign(L, p));
   const ang = (j) => j / HAT_N * 2 * PI;
   const top = (f, j) => [HAT_R * f * Math.sin(ang(j)), HAT_H * (1 - f), HAT_R * f * Math.cos(ang(j))];
   const axisAt = (y) => P([0, y, 0]);
@@ -3375,7 +3375,7 @@ var GL_THUMB = [-130, -65, 0, 65, 130];
 function handLoft(T, hex, skin, F, S) {
   const D = PI / 180, S6 = (q) => Math.sign(q) * Math.abs(q) ** 0.6;
   const at = (x, dy, dz = 0) => add3(add3(add3(F.o, mul3(F.X, x)), mul3(F.Y, dy)), mul3(F.Z, dz));
-  const quad = (a, b, c, d, hint) => T.quad(a, b, c, d, hex, skin, hint);
+  const quad = (a, b, c, d, ) => T.quad(a, b, c, d, hex, skin, );
   const ring = ([x, dy, deg, hz, hy, bulge = 0], angs) => {
     const c = at(x, dy), h = deg * D, yv = add3(mul3(F.X, -Math.sin(h)), mul3(F.Y, Math.cos(h)));
     return { c, pts: angs.map((a) => {
@@ -3710,7 +3710,7 @@ function sockLoft(T, hex, limbSkin, G, fork) {
 var sockSide = (L, sd) => L.grip === "both" || L.grip === sd;
 function gripSocket(L, side = "right") {
   const sd = side === "left" ? "left" : "right", G = sockGeom(L, sd), m = sd === "left" ? 1 : -1, mx...
-  return { point: mx(L.S(G.center)), axis: mx(G.E.Z), facing: mx(G.E.X), radius: 0.016 };
+  return { : mx(L.S(G.center)), axis: mx(G.E.Z), facing: mx(G.E.X), radius: 0.016 };
 }
 function buildHand(T, L, C, K) {
   const sd = T.side < 0 ? "right" : "left";
@@ -3978,7 +3978,7 @@ function boneTable2(L) {
   return out;
 }
 function landmarks2(L) {
-  const b = boneTable2(L), S = L.S, HP = L.headPoint;
+  const b = boneTable2(L), S = L.S, HP = L.;
   return {
     head: { pivot: b.Head, poll: S([0, 1, -4e-3]), mid: S(HP([0, 0.89, 0])), crown: S([0, 1, -4e-3])...
     neck: { base: S([0, 0.8, -8e-3]), mid: b.Neck, throat: S([0, 0.83, 0.025]) },
@@ -4000,8 +4000,8 @@ function makeFit2(L) {
     s: L.s,
     u,
     trunk: (p) => K.trunk([p[0] / u, p[1] / u, p[2] / u]),
-    surface: (x, y, lift = 0) => L.S(torsoPointX(L, x / u, y / u, lift / u)),
-    head: { pivot: boneTable2(L).Head, at: (p) => L.S(L.headPoint(p)) },
+    surface: (x, y, lift = 0) => L.S((L, x / u, y / u, lift / u)),
+    head: { pivot: boneTable2(L).Head, at: (p) => L.S(L.(p)) },
     hands: { left: boneTable2(L).LeftHand, right: boneTable2(L).RightHand },
     landmarks: landmarks2(L),
     sweep: (B, o) => sweep(B, o)

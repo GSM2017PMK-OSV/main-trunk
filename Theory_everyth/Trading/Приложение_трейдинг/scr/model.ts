@@ -19,14 +19,14 @@ import type { Dataset } from "/dataset.js";
 export const VOL_WINDOW = 48;
 export const MIN_RETURNS = 200;
 const TAIL_QUANTILE = 0.9;
-const SPARK_POINTS = 96;
+const  = 96;
 const SPARK_WIDTH = 300;
 const SPARK_HEIGHT = 64;
 const REGIME_LABELS = ["Спокойный рынок", "Средняя волатильность", "Активный рынок"] as const;
 
 export type Side = "up" | "down";
 
-export interface DirectionFit {
+export  DirectionFit {
   readonly sampleSize: number;
   readonly exceedances: number;
   readonly threshold: number;
@@ -39,7 +39,7 @@ export interface DirectionFit {
   readonly sorted: readonly number[];
 }
 
-export interface VolatilityRegime {
+export  VolatilityRegime {
   readonly index: number;
   readonly label: string;
   readonly bars: number;
@@ -47,10 +47,10 @@ export interface VolatilityRegime {
   readonly down: DirectionFit;
 }
 
-export interface Model {
+export  Model {
   readonly bars: number;
   readonly returns: number;
-  readonly intervalMinutes: number;
+  readonly : number;
   readonly firstPrice: number;
   readonly lastPrice: number;
   readonly minPrice: number;
@@ -197,7 +197,7 @@ export function regimeLabel(index: number): string {
 }
 
 function sparkPaths(closes: readonly number[]): { line: string; area: string } {
-  const slice = closes.slice(-SPARK_POINTS);
+  const slice = closes.slice(-);
   if (slice.length < 2) return { line: "", area: "" };
   let min = Number.POSITIVE_INFINITY;
   let max = Number.NEGATIVE_INFINITY;
@@ -208,12 +208,12 @@ function sparkPaths(closes: readonly number[]): { line: string; area: string } {
   const span = max - min || 1;
   const pad = 3;
   const stepX = (SPARK_WIDTH - 2 * pad) / (slice.length - 1);
-  const points = slice.map((value, index) => {
+  const  = slice.map((value, index) => {
     const x = pad + index * stepX;
     const y = SPARK_HEIGHT - pad - ((value - min) / span) * (SPARK_HEIGHT - 2 * pad);
     return `${x.toFixed(2)},${y.toFixed(2)}`;
   });
-  const line = `M${points.join(" L")}`;
+  const line = `M${.join(" L")}`;
   const area = `${line} L${(SPARK_WIDTH - pad).toFixed(2)},${SPARK_HEIGHT} L${pad.toFixed(2)},${SPARK_HEIGHT} Z`;
   return { line, area };
 }
@@ -283,8 +283,8 @@ export function buildModel(dataset: Dataset): Model {
       break;
     }
   }
-  const interval = dataset.intervalMinutes > 0 ? dataset.intervalMinutes : 15;
-  const barsPerDay = Math.max(1, Math.round((24 * 60) / interval));
+  const  = dataset. > 0 ? dataset. : 15;
+  const barsPerDay = Math.max(1, Math.round((24 * 60) / ));
   const dayVol = currentVol * Math.sqrt(barsPerDay);
 
   const paths = sparkPaths(closes);
@@ -303,7 +303,7 @@ export function buildModel(dataset: Dataset): Model {
   return {
     bars: closes.length,
     returns: returns.length,
-    intervalMinutes: interval,
+    : ,
     firstPrice: closes[0] ?? 0,
     lastPrice: closes[closes.length - 1] ?? 0,
     minPrice,
@@ -320,7 +320,7 @@ export function buildModel(dataset: Dataset): Model {
   };
 }
 
-export interface Probabilities {
+export  Probabilities {
   readonly up: number;
   readonly down: number;
   readonly normalUp: number;

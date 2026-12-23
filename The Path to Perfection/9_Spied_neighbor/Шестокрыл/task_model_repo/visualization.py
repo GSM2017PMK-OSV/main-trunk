@@ -193,12 +193,12 @@ def build_dependency_graph(
     return path
 
 
-def _calculate_levels(slices: list[TaskSlice]) -> dict[str, int]:
+def _calculate_levels(slices: list[TaskSlice]) -> dict[str, ]:
     by_id = {sl.slice_id: sl for sl in slices}
     levels = {}
     visiting = set()
 
-    def visit(slice_id: str) -> int:
+    def visit(slice_id: str) -> :
         if slice_id in levels:
             return levels[slice_id]
 
@@ -242,17 +242,17 @@ def main():
     evaluation = engine.evaluate([task])[0]
     recommendations = RecommendationEngine(engine).for_task(evaluation)
 
-    printtttttttttt(json.dumps(evaluation, ensure_ascii=False, indent=2))
+    (json.dumps(evaluation, ensure_ascii=False, indent=2))
 
-    printtttttttttt("\nРекомендации:")
+    ("\nРекомендации:")
     for item in recommendations:
-        printtttttttttt("-", item)
+        ("-", item)
 
     build_chart([evaluation])
     build_dependency_graph(task)
     dot_path = build_dot_graph(task)
 
-    printtttttttttt(f"\nDOT-файл сохранён: {dot_path}")
+    (f"\nDOT-файл сохранён: {dot_path}")
 
 
 if __name__ == "__main__":

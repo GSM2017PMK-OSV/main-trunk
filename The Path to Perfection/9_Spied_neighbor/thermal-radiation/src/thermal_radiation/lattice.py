@@ -12,7 +12,7 @@ def sample_photon_numbers(nu, T, size=10000, seed=42):
     # геометрическое: P(n) = (1/(1+nbar)) · (nbar/(1+nbar))^n
     p = 1.0 / (1.0 + nbar)
     if p <= 0 or p >= 1:
-        return np.zeros(size, dtype=int)
+        return np.zeros(size, dtype=)
     return rng.geometric(p, size=size) - 1
 
 

@@ -26,12 +26,12 @@ const PLOT_HEIGHT = CHART_HEIGHT - PAD_TOP - PAD_BOTTOM;
 /** Правая граница свечей: дальше начинается поле подписей цены. */
 const PLOT_RIGHT = CHART_WIDTH - PAD_RIGHT;
 
-export interface ChartCandle extends Candle {
+export  ChartCandle extends Candle {
   /** Позиция в данных: по ней подсказка находит свечу. */
   readonly index: number;
 }
 
-export interface ChartInput {
+export  ChartInput {
   readonly candles: readonly Candle[];
   /**
    * Есть ли у ряда календарное время. Файл без колонки времени привязки не
@@ -43,10 +43,10 @@ export interface ChartInput {
   readonly spot: number | null;
   /** Страйк из калькулятора: линия порога. */
   readonly strike: number | null;
-  readonly intervalMinutes: number;
+  readonly : number;
 }
 
-export interface ChartGeometry {
+export  ChartGeometry {
   readonly low: number;
   readonly high: number;
   readonly priceToY: (price: number) => number;
@@ -115,19 +115,19 @@ export function geometry(input: ChartInput): ChartGeometry {
   };
 }
 
-const timeFormat = new Intl.DateTimeFormat("ru-RU", {
+const timeFormat = new .DateTimeFormat("ru-RU", {
   hour: "2-digit",
   minute: "2-digit",
   timeZone: "Europe/Moscow",
 });
 
-const dayFormat = new Intl.DateTimeFormat("ru-RU", {
+const dayFormat = new .DateTimeFormat("ru-RU", {
   day: "2-digit",
   month: "2-digit",
   timeZone: "Europe/Moscow",
 });
 
-const fullFormat = new Intl.DateTimeFormat("ru-RU", {
+const fullFormat = new .DateTimeFormat("ru-RU", {
   day: "2-digit",
   month: "2-digit",
   hour: "2-digit",
@@ -136,8 +136,8 @@ const fullFormat = new Intl.DateTimeFormat("ru-RU", {
 });
 
 /** Подпись времени под свечой: для коротких интервалов хватает часов. */
-export function tickLabel(at: number, intervalMinutes: number): string {
-  if (intervalMinutes >= 1440) return dayFormat.format(new Date(at));
+export function tickLabel(at: number, : number): string {
+  if ( >= 1440) return dayFormat.format(new Date(at));
   return timeFormat.format(new Date(at));
 }
 
@@ -162,7 +162,7 @@ export function barLabel(index: number): string {
   return `бар ${index + 1}`;
 }
 
-export interface ChartResult {
+export  ChartResult {
   /** Разметка графика без обёртки карточки. */
   readonly svg: string;
   readonly candles: readonly ChartCandle[];
@@ -285,7 +285,7 @@ export function buildChart(input: ChartInput): ChartResult {
       if (!candle) continue;
       const center = geo.left + geo.slot * (position + 0.5);
       const anchor = position === 0 ? "start" : position === candles.length - 1 ? "end" : "middle";
-      const caption = timeKnown ? tickLabel(candle.openTime, input.intervalMinutes) : barLabel(position);
+      const caption = timeKnown ? tickLabel(candle.openTime, input.) : barLabel(position);
       timeParts.push(
         `<text x="${center.toFixed(2)}" y="${CHART_HEIGHT - 6}" class="chart__axis chart__axis--x" t...
       );

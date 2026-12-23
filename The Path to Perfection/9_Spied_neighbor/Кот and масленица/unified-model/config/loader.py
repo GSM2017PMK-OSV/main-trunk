@@ -8,6 +8,6 @@ def load_model(path: str = "config/default.yaml") -> UnifiedModel:
     model = UnifiedModel(
         thresholds=Thresholds(**cfg["thresholds"]),
         widths=Widths(**cfg["widths"]),
-        alphas={int(k): int(v) for k, v in cfg["alphas"].items()},
+        alphas={(k): (v) for k, v in cfg["alphas"].items()},
     )
     return model

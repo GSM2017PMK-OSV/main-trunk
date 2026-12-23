@@ -7,17 +7,17 @@ from typing import Callable, Iterable
 @dataclass
 class VerifyResult:
     ok: bool
-    passed: int
-    total: int
-    failures: list[tuple[int, int, int]] = field(default_factory=list)
+    passed: 
+    total: 
+    failures: list[tuple[, , ]] = field(default_factory=list)
     """failures: (input, expected, actual)"""
 
 
 def verify_patch(
-    fn: Callable[[int], int],
-    inputs: Iterable[int],
-    expected: Callable[[int], int],
-    max_failures: int = 10,
+    fn: Callable[[], ],
+    inputs: Iterable[],
+    expected: Callable[[], ],
+    max_failures:  = 10,
 ) -> VerifyResult:
     """Run fn on inputs, compare to expected.
 
@@ -25,7 +25,7 @@ def verify_patch(
     """
     passed = 0
     total = 0
-    failures: list[tuple[int, int, int]] = []
+    failures: list[tuple[, , ]] = []
 
     for x in inputs:
         total += 1
@@ -46,11 +46,11 @@ def verify_patch(
 
 
 def two_way_verify(
-    fn: Callable[[int], int],
-    expected: Callable[[int], int],
-    lo: int = 0,
-    hi: int = 1_000_000,
-    step: int = 1,
+    fn: Callable[[], ],
+    expected: Callable[[], ],
+    lo:  = 0,
+    hi:  = 1_000_000,
+    step:  = 1,
 ) -> VerifyResult:
     """Verify in forward and reverse direction (property-based)."""
     forward = verify_patch(fn, range(lo, hi, step), expected)

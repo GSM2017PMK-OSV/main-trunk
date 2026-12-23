@@ -28,4 +28,4 @@ def style_axes(ax, xlabel, ylabel, title=None):
 def save(fig, path):
     """Сохраняет фигуру и печатает путь."""
     fig.savefig(path)
-    printtttt(f"Сохранено: {path}")
+    (f"Сохранено: {path}")

@@ -61,7 +61,7 @@ export type Verdict = "up" | "down" | "wait";
 /** Почему вердикт «ждать»: без этого непонятно, чего ждать. */
 export type WaitKind = "stale" | "band" | "thin" | null;
 
-export interface Thresholds {
+export  Thresholds {
   /** Максимальная цена Up, при которой выгоден рост; null — недостижима. */
   readonly upEntry: number | null;
   /** Минимальная цена Up, при которой выгодно падение; null — недостижима. */
@@ -70,7 +70,7 @@ export interface Thresholds {
   readonly band: number;
 }
 
-export interface ExitRule {
+export  ExitRule {
   readonly id: string;
   readonly title: string;
   readonly detail: string;
@@ -78,7 +78,7 @@ export interface ExitRule {
 
 export type Confidence = "high" | "medium" | "low";
 
-export interface Advice {
+export  Advice {
   readonly verdict: Verdict;
   readonly waitKind: WaitKind;
   readonly side: "up" | "down" | null;
@@ -104,7 +104,7 @@ export interface Advice {
   readonly barMinutes: number;
 }
 
-export interface AdviceContext {
+export  AdviceContext {
   /** Время последнего бара активного ряда; null — ряд без календаря. */
   readonly lastAt: number | null;
   readonly now: number;
@@ -112,18 +112,18 @@ export interface AdviceContext {
    * Шаг бара ряда. Необязателен: обычно он уже есть в модели, но у ряда из
    * файла шаг мог быть задан явно, и тогда свежесть считается по нему.
    */
-  readonly intervalMinutes?: number;
+  readonly ?: number;
 }
 
-export interface Freshness {
+export  Freshness {
   readonly bars: number | null;
   readonly stale: boolean;
   readonly text: string;
 }
 
 /** Насколько ряд отстал от текущего момента, в шагах бара. */
-export function freshness(lastAt: number | null, intervalMinutes: number, now: number): Freshness {
-  const barMs = Math.max(1, intervalMinutes) * 60_000;
+export function freshness(lastAt: number | null, : number, now: number): Freshness {
+  const barMs = Math.max(1, ) * 60_000;
   if (lastAt === null || !Number.isFinite(lastAt)) {
     return { bars: null, stale: false, text: "У ряда нет календарного времени: свежесть не проверить" };
   }
@@ -134,7 +134,7 @@ export function freshness(lastAt: number | null, intervalMinutes: number, now: n
   if (bars <= STALE_BARS) {
     return { bars, stale: false, text: `Ряд отстал на ${bars} шага — ещё рабочий, но проверьте обновление` };
   }
-  const hours = (bars * intervalMinutes) / 60;
+  const hours = (bars * ) / 60;
   const span = hours >= 48 ? `${Math.round(hours / 24)} дн.` : `${Math.round(hours)} ч`;
   return {
     bars,
@@ -243,12 +243,12 @@ function exitRules(side: "up" | "down", fairPrice: number, barMinutes: number, k
 export function advise(model: Model, input: TradeInput, context: AdviceContext): Advice {
   const move = Math.log(input.strike / input.spot);
   const probabilities = probabilitiesFor(model, move);
-  const costs = input.costPoints / 100;
+  const costs = input. / 100;
   const barMinutes =
-    context.intervalMinutes && context.intervalMinutes > 0
-      ? context.intervalMinutes
-      : model.intervalMinutes > 0
-        ? model.intervalMinutes
+    context. && context. > 0
+      ? context.
+      : model. > 0
+        ? model.
         : 15;
   const regime = model.regimes[probabilities.regimeIndex] ?? model.regimes[1];
   const pUp = probabilities.up;
@@ -310,8 +310,8 @@ export function advise(model: Model, input: TradeInput, context: AdviceContext):
   if (regime && regime.bars < 400) {
     cautions.push(`В режиме «${regime.label}» всего ${regime.bars} баров: редкие движения там представлены слабо.`);
   }
-  if (input.costPoints >= 3) {
-    cautions.push(`Издержки ${ru(input.costPoints)} п.п. — это широкая полоса ожидания: короткие сигналы не отобьют вход.`);
+  if (input. >= 3) {
+    cautions.push(`Издержки ${ru(input.)} п.п. — это широкая полоса ожидания: короткие сигналы не отобьют вход.`);
   }
 
   const zoneText =

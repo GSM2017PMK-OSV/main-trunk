@@ -11,7 +11,7 @@ class SingularityMonitor:
     - ускорение (вторая производная) метрик
     """
 
-    def __init__(self, window: int = 20, improvement_threshold: float = 0.05, novelty_threshold: float = 0.75):
+    def __init__(self, window:  = 20, improvement_threshold: float = 0.05, novelty_threshold: float = 0.75):
         self.window = window
         self.improvement_threshold = improvement_threshold
         self.novelty_threshold = novelty_threshold

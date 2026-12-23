@@ -30,7 +30,7 @@ def test_entropy_monotonic():
     import random
 
     rng = random.Random(0)
-    seq = [rng.randint(0, 10) for _ in range(300)]
+    seq = [rng.(0, 10) for _ in range(300)]
     o = Observer(budget=1000)
     result = verify_entropy_monotonic(seq, o)
     assert result["status"] in ("ok", "violation", "too_short")
@@ -47,7 +47,7 @@ def test_verify_all():
     h = Hypergraph.from_edges([(0, 1), (1, 2)])
     o = Observer(budget=1000)
     rng = random.Random(0)
-    seq = [rng.randint(0, 10) for _ in range(200)]
+    seq = [rng.(0, 10) for _ in range(200)]
     result = verify_all(h, o, seq)
     assert "hypergraph_invariants" in result
     assert result["hypergraph_invariants"]["all_passed"]

@@ -36,7 +36,7 @@ deepflow:
       enabled: true
     uprobe:
       enabled: true
-    tracepoint:
+    :
       enabled: true
 
   # Retention

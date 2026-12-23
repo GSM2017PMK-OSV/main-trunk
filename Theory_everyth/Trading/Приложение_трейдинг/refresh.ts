@@ -22,7 +22,7 @@ export type RefreshOutcome =
   | "failed"
   | "pending";
 
-export interface RefreshResult {
+export  RefreshResult {
   readonly outcome: RefreshOutcome;
   readonly attempted: boolean;
   readonly added: number;
@@ -35,7 +35,7 @@ export interface RefreshResult {
 /** Сколько открытие экрана готово ждать биржу. Дальше обновление идёт фоном. */
 export const OPEN_BUDGET_MS = 1800;
 
-export interface RefreshOptions {
+export  RefreshOptions {
   readonly now?: number;
   readonly fetchImpl?: FetchLike;
   readonly venue?: Venue;
@@ -43,7 +43,7 @@ export interface RefreshOptions {
   readonly budgetMs?: number;
 }
 
-interface RefreshState {
+ RefreshState {
   lastAttemptAt: number | null;
   lastSuccessAt: number | null;
   lastError: string | null;
@@ -62,7 +62,7 @@ const state: RefreshState = {
   lastUrl: null,
 };
 
-export interface RefreshSnapshot {
+export  RefreshSnapshot {
   readonly lastAttemptAt: number | null;
   readonly lastSuccessAt: number | null;
   readonly lastError: string | null;
@@ -180,7 +180,7 @@ async function runRefresh(options: RefreshOptions): Promise<RefreshResult> {
     bars: active.model.bars,
     lastAt: dataset.lastAt,
     now,
-    intervalMinutes: dataset.intervalMinutes,
+    : dataset.,
     minBars: MIN_BARS,
   });
 
@@ -225,7 +225,7 @@ async function runRefresh(options: RefreshOptions): Promise<RefreshResult> {
     venue: venue.id,
     label: venue.label,
     symbol: venue.symbol,
-    intervalMinutes: venue.intervalMinutes,
+    : venue.,
     bars: fetched.bars,
     source: `${venue.label}: публичные свечи OKX`,
   });

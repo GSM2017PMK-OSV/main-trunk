@@ -36,7 +36,7 @@ class LicenseManager:
     def _sign(self, payload: str) -> str:
         return hmac.new(self.secret, payload.encode(), hashlib.sha256).hexdigest()
 
-    def issue(self, licensee: str, work_id: str, scope: Scope, days: int = 365) -> License:
+    def issue(self, licensee: str, work_id: str, scope: Scope, days:  = 365) -> License:
         now = time.time()
         lid = hashlib.sha256(f"{licensee}{work_id}{now}"encode()).hexdigest()[:16]
         payload = f"{lid}|{licensee}|{work_id}|{scope}|{now}|{now+days*86400}"

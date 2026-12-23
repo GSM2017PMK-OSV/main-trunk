@@ -4,7 +4,7 @@ import numpy as np
 from scipy.optimize import brentq
 
 from .analysis import lambda_of
-from .integrator import Trajectory
+from . import Trajectory
 from .parameters import Params
 
 
@@ -35,5 +35,5 @@ def critical_surface(
 
 
 def eta_at_critical(traj: Trajectory, t_crit: float) -> float:
-    idx = int(np.argmin(np.abs(traj.t - t_crit)))
+    idx = (np.argmin(np.abs(traj.t - t_crit)))
     return float(traj.eta[idx])

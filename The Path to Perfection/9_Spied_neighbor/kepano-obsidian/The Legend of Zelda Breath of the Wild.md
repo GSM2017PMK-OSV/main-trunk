@@ -1,8 +1,8 @@
 ---
 categories:
   - "[[Games]]"
-system: "[[Nintendo Switch]]"
-maker: "[[Nintendo]]"
+system: "[[ Switch]]"
+maker: "[[]]"
 genre:
   - "[[Open world]]"
 aliases:

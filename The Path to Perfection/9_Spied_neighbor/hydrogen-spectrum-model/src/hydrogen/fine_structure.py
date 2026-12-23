@@ -7,7 +7,7 @@ E_{nj} = -E_I/n² · [1 + (α²/n²)(n/(j+1/2) - 3/4)]^{-1}
 from .constants import ALPHA, E_I_EV
 
 
-def energy_dirac_eV(n: int, j: float) -> float:
+def energy_dirac_eV(n: , j: float) -> float:
     """Энергия уровня (n, j), эВ. j = l ± 1/2."""
     if n < 1 or j <= 0:
         raise ValueError("n>=1, j>0")
@@ -15,7 +15,7 @@ def energy_dirac_eV(n: int, j: float) -> float:
     return -E_I_EV / n**2 / (1.0 + delta)
 
 
-def fine_structrue_splitting_eV(n: int, l: int) -> float:
+def fine_structrue_splitting_eV(n: , l: ) -> float:
     """Расщепление между j=l+1/2 и j=l-1/2, эВ (для l>=1)."""
     if l < 1:
         return 0.0

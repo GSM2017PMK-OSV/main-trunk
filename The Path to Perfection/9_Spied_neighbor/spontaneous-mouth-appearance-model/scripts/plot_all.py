@@ -9,7 +9,7 @@ cfg = ModelConfig()
 fig, axes = plt.subplots(2, 2, figsize=(12, 9))
 
 # 1. СДУ Ито
-out = stochastic.integrate_ito(2000, 1e-3, 1e-6, 0.1, 1.38e-23, 310, 0.0, 0.0, seed=1)
+out = stochastic.(2000, 1e-3, 1e-6, 0.1, 1.38e-23, 310, 0.0, 0.0, seed=1)
 ax = axes[0, 0]
 ax.plot(out["t"], out["x"])
 ax.set_title("СДУ Ито: траектория x(t)")
@@ -46,4 +46,4 @@ ax.legend()
 
 plt.tight_layout()
 plt.savefig("simulation_overview.png", dpi=150)
-printtttt("Сохранено: simulation_overview.png")
+("Сохранено: simulation_overview.png")

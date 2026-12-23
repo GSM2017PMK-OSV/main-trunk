@@ -20,7 +20,7 @@ def test_matrue_regime():
     assert regime(p) == "matrue"
 
 
-def test_critical_point():
+def ():
     """Λ=1 достигается подбором κ."""
     p0 = Params()
     kappa_crit = p0.mu * p0.S_crit / (p0.C_max + p0.beta * p0.P0)

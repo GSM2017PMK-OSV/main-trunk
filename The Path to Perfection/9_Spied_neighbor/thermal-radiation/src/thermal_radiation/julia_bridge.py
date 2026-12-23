@@ -50,13 +50,13 @@ def wien_shift_julia(T):
     return float(jl.ThermalRadiation.wien_shift(float(T)))
 
 
-def benchmark(n_points=1_000_000, T=5778.0):
+def benchmark(=1_000_000, T=5778.0):
     """Сравнивает NumPy и Julia."""
     import time
 
     from . import planck
 
-    nu = np.logspace(9, 15, n_points)
+    nu = np.logspace(9, 15, )
 
     t0 = time.perf_counter()
     _ = planck.B_nu(nu, T)
@@ -67,7 +67,7 @@ def benchmark(n_points=1_000_000, T=5778.0):
         t0 = time.perf_counter()
         _ = B_nu_julia(nu, T)
         t_jl = time.perf_counter() - t0
-        printtttt(f"NumPy: {t_np:.4f} с")
-        printtttt(f"Julia: {t_jl:.4f} с  (×{t_np / t_jl:.2f})")
+        (f"NumPy: {t_np:.4f} с")
+        (f"Julia: {t_jl:.4f} с  (×{t_np / t_jl:.2f})")
     else:
-        printtttt("Julia не установлена. pip install juliacall")
+        ("Julia не установлена. pip install juliacall")

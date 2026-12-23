@@ -12,13 +12,13 @@ pip install sentry-sdk[fastapi]
 
 ```python
 import sentry_sdk
-from sentry_sdk.integrations.fastapi import FastApiIntegration
+from sentry_sdk..fastapi import 
 
 sentry_sdk.init(
     dsn=os.environ["SENTRY_DSN"],
     replays_session_sample_rate=0.1,
     replays_on_error_sample_rate=1.0,
-    integrations=[FastApiIntegration()],
+    =[()],
 )
 ```
 
@@ -29,7 +29,7 @@ Sentry.init({
   dsn: "...",
   replaysSessionSampleRate: 0.1,
   replaysOnErrorSampleRate: 1.0,
-  integrations: [Sentry.replayIntegration()],
+  : [Sentry.()],
 });
 ```
 

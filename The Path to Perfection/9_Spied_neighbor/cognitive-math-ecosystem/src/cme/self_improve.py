@@ -24,15 +24,15 @@ from .potential import Params, lnK
 
 @dataclass
 class SelfImproveConfig:
-    generations: int = 20
-    population: int = 6
+    generations:  = 20
+    population:  = 6
     mutation_rate: float = 0.15
     elite_frac: float = 0.3
     horizon: float = 5.0
     dt: float = 0.05
     capability_cap: float = 100.0
     initial_capability: float = 1.0
-    seed: int = 42
+    seed:  = 42
 
 
 @dataclass
@@ -61,7 +61,7 @@ class Policy:
 
 @dataclass
 class SelfImproveResult:
-    generations: int
+    generations: 
     capability_history: list[float]
     best_J_history: list[float]
     health_ok_history: list[bool]
@@ -151,14 +151,14 @@ def run(p: Params | None = None, cfg: SelfImproveConfig | None = None, **overrid
         health_ok_history.append(bool(best_ok))
 
         # Отбор элиты
-        elite_n = max(1, int(len(scored) * cfg.elite_frac))
+        elite_n = max(1, (len(scored) * cfg.elite_frac))
         elites = [s[3] for s in scored[:elite_n]]
         new_population: list[Policy] = []
         for e in elites:
             e.capability = cap
             new_population.append(e)
         while len(new_population) < cfg.population:
-            parent = elites[rng.integers(len(elites))]
+            parent = elites[rng.(len(elites))]
             child = parent.mutate(cfg.mutation_rate, rng)
             child.capability = cap
             new_population.append(child)

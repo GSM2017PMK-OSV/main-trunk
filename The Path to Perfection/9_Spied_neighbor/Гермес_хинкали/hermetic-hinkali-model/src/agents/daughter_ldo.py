@@ -4,7 +4,7 @@
 class DaughterLDO:
     """LDO = Low-level Device Operator: железо + ОС"""
 
-    def __init__(self, cpu_cores: int = 8, ram_gb: float = 16.0, disk_gb: float = 512.0):
+    def __init__(self, cpu_cores:  = 8, ram_gb: float = 16.0, disk_gb: float = 512.0):
         self.cpu_cores = cpu_cores
         self.ram_gb = ram_gb
         self.disk_gb = disk_gb

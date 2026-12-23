@@ -10,7 +10,7 @@ loki:
   password: "${GRAFANA_CLOUD_API_KEY}"
 
 tempo:
-  endpoint: "https://tempo-prod-XX-prod-us-central-0.grafana.net:443"
+  : "https://tempo-prod-XX-prod-us-central-0.grafana.net:443"
   username: "${GRAFANA_CLOUD_USER}"
   password: "${GRAFANA_CLOUD_API_KEY}"
 

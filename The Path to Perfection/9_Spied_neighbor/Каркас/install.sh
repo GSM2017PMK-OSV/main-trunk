@@ -6,10 +6,10 @@
 # What it does, in order (and nothing else):
 #   1. finds out which computer this is (system, processor, graphics card) so it can fetch the right archive;
 #   2. downloads the Terminal archive named in the release folder's install-manifest.txt and checks its SHA-256 against it;
-#   3. unpacks it into  ${XDG_DATA_HOME:-~/.local/share}/strata/terminal/<version>  (no administrator rights, nothing outside your home);
+#   3. unpacks it   ${XDG_DATA_HOME:-~/.local/share}/strata/terminal/<version>  (no administrator rights, nothing outside your home);
 #   4. checks the release's signed feed with the Terminal it just unpacked (`strata update --check`); if that check fails, it removes
 #      what it unpacked and stops;
-#   5. puts a `strata` link in ~/.local/bin and prints:  Installed. Run: strata launch
+#   5. puts a `strata` link in ~/.local/bin and :  Installed. Run: strata launch
 #
 # The engine (the part that talks to your graphics card) and the model are NOT part of this: `strata launch` fetches the engine for
 # your card the first time you choose a model, from the same release folder, signed.
@@ -26,8 +26,8 @@ FEED="${FEED%/}"
 DATA_DIR="${STRATA_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/strata}"
 BIN_DIR="${STRATA_BIN_DIR:-$HOME/.local/bin}"
 
-say() { printf '%s\n' "$*"; }
-die() { printf 'strata installer: %s\n' "$*" >&2; exit 1; }
+say() {  '%s\n' "$*"; }
+die() {  'strata installer: %s\n' "$*" >&2; exit 1; }
 
 [ -n "$FEED" ] || die "this installer does not know where the Strata release folder is. Set STRATA_FEED to its address and run it again, for example: STRATA_FEED=https://example.org/strata sh install.sh"
 
@@ -62,56 +62,56 @@ main() {
     Linux-x86_64|Linux-amd64) platform=linux-x86_64 ;;
     Darwin-arm64|Darwin-aarch64) platform=macos-arm64 ;;
     Linux-aarch64|Linux-arm64) platform=linux-aarch64 ;;      # the NVIDIA DGX Spark (GB10); the note below says so for any other ARM computer
-    Darwin-x86_64) die "this Mac has an Intel processor. Strata for Mac needs Apple silicon (M1 or newer), so it could not run a model here" ;;
+    Darwin-x86_64) die "this Mac has an  processor. Strata for Mac needs Apple silicon (M1 or newer), so it could not run a model here" ;;
     *) die "this computer ($os $arch) has no Strata Terminal. Supported: Linux x86_64 with an NVIDIA or AMD card, Linux ARM64 on an NVIDIA DGX Spark, macOS on Apple silicon (Windows: use install.ps1)" ;;
   esac
   # The cards, for the person to read (nothing here decides which engine is used). Every card is named, with its count when several are the
   # same ("2 x NVIDIA RTX A4000"); a name carries its maker once ("NVIDIA RTX A4000", not "NVIDIA NVIDIA RTX A4000").
   # <cards>
   with_maker() {     # $1 maker, $2 name: the name with the maker in front unless it already starts with it
-    case "$2" in "$1"*) printf '%s\n' "$2" ;; *) printf '%s %s\n' "$1" "$2" ;; esac
+    case "$2" in "$1"*)  '%s\n' "$2" ;; *)  '%s %s\n' "$1" "$2" ;; esac
   }
   pci_card() {       # $1 an lspci line after the class (maker, chip, [product], (rev xx)): a plain name; nothing for a maker that is not ours
-    s=$(printf '%s' "$1" | sed -e 's/ *(rev [0-9A-Fa-f]*)//' -e 's/^ *//' -e 's/ *$//')
+    s=$( '%s' "$1" | sed -e 's/ *(rev [0-9A-Fa-f]*)//' -e 's/^ *//' -e 's/ *$//')
     case "$s" in
       "Advanced Micro Devices, Inc. [AMD/ATI]"*) maker=AMD; rest=${s#"Advanced Micro Devices, Inc. [AMD/ATI]"} ;;
       "NVIDIA Corporation"*) maker=NVIDIA; rest=${s#"NVIDIA Corporation"} ;;
-      "Intel Corporation"*) maker=Intel; rest=${s#"Intel Corporation"} ;;
+      " Corporation"*) maker=; rest=${s#" Corporation"} ;;
       *) return 0 ;;
     esac
-    rest=$(printf '%s' "$rest" | sed 's/^ *//')
+    rest=$( '%s' "$rest" | sed 's/^ *//')
     case "$rest" in
       "Device "*)    # a pciutils that does not know the id yet (a new card): the ids Strata's engines cover are named here
-        id=$(printf '%s' "${rest#Device }" | tr 'A-F' 'a-f' | cut -c1-4)
+        id=$( '%s' "${rest#Device }" | tr 'A-F' 'a-f' | cut -c1-4)
         case "$maker:$id" in
-          AMD:7550) printf '%s\n' "AMD Radeon RX 9070 series" ;;
-          AMD:7551) printf '%s\n' "AMD Radeon AI PRO R9700" ;;
-          AMD:7590) printf '%s\n' "AMD Radeon RX 9060 XT" ;;
-          AMD:1586) printf '%s\n' "AMD Radeon 8060S (Strix Halo)" ;;
-          AMD:150e) printf '%s\n' "AMD Radeon 890M / 880M (Strix Point)" ;;
-          AMD:15bf|AMD:15c8|AMD:1900|AMD:1901) printf '%s\n' "AMD Radeon 780M" ;;
-          *) printf '%s\n' "$maker graphics card (PCI device $id)" ;;
+          AMD:7550)  '%s\n' "AMD Radeon RX 9070 series" ;;
+          AMD:7551)  '%s\n' "AMD Radeon AI PRO R9700" ;;
+          AMD:7590)  '%s\n' "AMD Radeon RX 9060 XT" ;;
+          AMD:1586)  '%s\n' "AMD Radeon 8060S (Strix Halo)" ;;
+          AMD:150e)  '%s\n' "AMD Radeon 890M / 880M (Strix )" ;;
+          AMD:15bf|AMD:15c8|AMD:1900|AMD:1901)  '%s\n' "AMD Radeon 780M" ;;
+          *)  '%s\n' "$maker graphics card (PCI device $id)" ;;
         esac ;;
       *"["*"]"*)     # the product name in brackets ("Navi 48 [Radeon RX 9070/9070 XT]", "DG2 [Arc A750]") is the name a person knows
-        with_maker "$maker" "$(printf '%s' "$rest" | sed 's/^[^[]*\[\(.*\)\]$/\1/')" ;;
+        with_maker "$maker" "$( '%s' "$rest" | sed 's/^[^[]*\[\(.*\)\]$/\1/')" ;;
       *) with_maker "$maker" "$rest" ;;
     esac
   }
   list_cards() {     # stdin: one card name per line; stdout: "A, 2 x B"
-    awk 'NF { c[$0]++; if (!($0 in o)) { o[$0] = ++n; k[n] = $0 } } END { for (i = 1; i <= n; i++) printf "%s%s%s", (i > 1 ? ", " : ""), (c[k[i]] > 1 ? c[k[i]] " x " : ""), k[i]; printf "\n" }'
+    awk 'NF { c[$0]++; if (!($0 in o)) { o[$0] = ++n; k[n] = $0 } } END { for (i = 1; i <= n; i++)  "%s%s%s", (i > 1 ? ", " : ""), (c[k[i]] > 1 ? c[k[i]] " x " : ""), k[i];  "\n" }'
   }
   # </cards>
   gpu=""
   if command -v nvidia-smi >/dev/null 2>&1; then
-    # only a clean answer is a card name: a driver that is not loaded prints an error sentence (on stdout, exit status 9)
+    # only a clean answer is a card name: a driver that is not loaded  an error sentence (on stdout, exit status 9)
     names=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null) || names=""
     case "$names" in *[Ff]ailed*|*NVIDIA-SMI*|*"couldn't communicate"*|*"No devices"*) names="" ;; esac
     if [ -n "$names" ]; then
-      gpu=$(printf '%s\n' "$names" | sed 's/^ *//; s/ *$//' | while IFS= read -r n; do if [ -n "$n" ]; then with_maker NVIDIA "$n"; fi; done | list_cards)
+      gpu=$( '%s\n' "$names" | sed 's/^ *//; s/ *$//' | while IFS= read -r n; do if [ -n "$n" ]; then with_maker NVIDIA "$n"; fi; done | list_cards)
     fi
   fi
   if [ -z "$gpu" ] && [ "$os" = Linux ] && command -v lspci >/dev/null 2>&1; then
-    # the PCI class decides, not a word anywhere in the line (an SSD sold as "3D NAND" is not a graphics card); only NVIDIA, AMD and Intel
+    # the PCI class decides, not a word anywhere in the line (an SSD sold as "3D NAND" is not a graphics card); only NVIDIA, AMD and 
     # cards are named (a server board's ASPEED management chip is not a card to run a model on)
     gpu=$(lspci 2>/dev/null | grep -iE '^[^ ]+ (vga compatible controller|3d controller|display controller)[^:]*:' | sed 's/^[^ ]* [^:]*: *//' \
           | while IFS= read -r line; do pci_card "$line"; done | list_cards || true)
@@ -131,11 +131,11 @@ main() {
 
   # ---- 2. download and check
   work=$(mktemp -d "${TMPDIR:-/tmp}/strata-install.XXXXXX") || die "cannot make a temporary folder"
-  trap 'rm -rf "$work"' EXIT INT TERM
-  host=$(printf '%s' "$FEED" | sed -n 's#^[A-Za-z][A-Za-z0-9+.-]*://\([^/:]*\).*#\1#p')
+  trap 'rm -rf "$work"' EXIT  TERM
+  host=$( '%s' "$FEED" | sed -n 's#^[A-Za-z][A-Za-z0-9+.-]*://\([^/:]*\).*#\1#p')
   host=${host:-$FEED}
   fetch "$FEED/install-manifest.txt" "$work/manifest.txt" || die "$host did not answer (or this computer is offline), so the installer could not start. Check that this computer can open https://$host, then run the same line again. Nothing was installed"
-  line=$(awk -v p="$platform" '{ sub(/\r$/, "") } $1 == p { print; exit }' "$work/manifest.txt")   # a manifest saved with CRLF line ends reads the same
+  line=$(awk -v p="$platform" '{ sub(/\r$/, "") } $1 == p { ; exit }' "$work/manifest.txt")   # a manifest saved with CRLF line ends reads the same
   [ -n "$line" ] || die "this release has no Terminal for $platform"
   set -- $line
   version=$2; rel=$3; want=$4
@@ -169,7 +169,7 @@ main() {
   if ! "$dest.incoming/bin/strata" update --check --no-engine --feed "$FEED" >"$work/check.txt" 2>&1; then
     sed -e 's/^/    /' "$work/check.txt" >&2
     rm -rf "$dest.incoming"
-    die "the release folder's signed feed could not be verified, so nothing was installed. The reason is printed above; if it names a newer feed already accepted here, use the newest release folder, or follow the step it gives. If you trust this source and see no such reason, ask its owner to publish a signed feed"
+    die "the release folder's signed feed could not be verified, so nothing was installed. The reason is  above; if it names a newer feed already accepted here, use the newest release folder, or follow the step it gives. If you trust this source and see no such reason, ask its owner to publish a signed feed"
   fi
   say "  Signature ok"
 

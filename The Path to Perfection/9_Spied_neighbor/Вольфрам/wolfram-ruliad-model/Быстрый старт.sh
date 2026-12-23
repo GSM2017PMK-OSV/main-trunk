@@ -20,13 +20,13 @@ make web
 # Rust-бенчмарк
 python -c "
 from ruliad.rust_bridge import benchmark_rust_vs_python
-print(benchmark_rust_vs_python())
+(benchmark_rust_vs_python())
 "
 
 # JAX-бенчмарк
 python -c "
 from jax_bench.bench import benchmark_all_backends
-print(benchmark_all_backends())
+(benchmark_all_backends())
 "
 
 # Lean

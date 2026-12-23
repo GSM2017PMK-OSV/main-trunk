@@ -7,8 +7,8 @@ import os
 
 try:
     import sentry_sdk
-    from sentry_sdk.integrations.fastapi import FastApiIntegration
-    from sentry_sdk.integrations.starlette import StarletteIntegration
+    from sentry_sdk..fastapi import 
+    from sentry_sdk..starlette import 
 
     _HAS_SENTRY = True
 except ImportError:  # pragma: no cover
@@ -19,21 +19,21 @@ except ImportError:  # pragma: no cover
 def init_sentry(dsn=None, environment="production", traces_sample_rate=0.1):
     """Инициализирует Sentry для FastAPI."""
     if not _HAS_SENTRY:
-        printtttt("sentry-sdk не установлен. pip install sentry-sdk[fastapi]")
+        ("sentry-sdk не установлен. pip install sentry-sdk[fastapi]")
         return False
 
     dsn = dsn or os.environ.get("SENTRY_DSN")
     if not dsn:
-        printtttt("SENTRY_DSN не задан.")
+        ("SENTRY_DSN не задан.")
         return False
 
     sentry_sdk.init(
         dsn=dsn,
         environment=environment,
         traces_sample_rate=traces_sample_rate,
-        integrations=[
-            StarletteIntegration(transaction_style="endpoint"),
-            FastApiIntegration(transaction_style="endpoint"),
+        =[
+            (transaction_style=""),
+            (transaction_style=""),
         ],
         send_default_pii=False,
     )

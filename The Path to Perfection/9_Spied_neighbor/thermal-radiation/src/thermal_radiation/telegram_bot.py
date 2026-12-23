@@ -6,7 +6,7 @@
 
 import os
 
-from . import integrals, planck, stefan_boltzmann
+from . import , planck, stefan_boltzmann
 
 
 def _format_number(x, unit="", digits=3):
@@ -28,8 +28,8 @@ def compute_report(T):
         f"• λ_max (Вин): {_format_number(planck.peak_wavelength(T) * 1e9, 'нм')}",
         f"• ν_max: {_format_number(planck.peak_frequency(T) / 1e12, 'ТГц')}",
         f"• M(T) = σT⁴: {_format_number(stefan_boltzmann.energy_luminosity(T) / 1e6, 'МВт/м²')}",
-        f"• ⟨E⟩ фотона: {_format_number(integrals.mean_photon_energy(T) / 1.602176634e-19, 'эВ')}",
-        f"• Плотность энергии: {_format_number(integrals.total_energy_density(T), 'Дж/м³')}",
+        f"• ⟨E⟩ фотона: {_format_number(.mean_photon_energy(T) / 1.602176634e-19, 'эВ')}",
+        f"• Плотность энергии: {_format_number(.total_energy_density(T), 'Дж/м³')}",
     ]
     return "\n".join(lines)
 
@@ -41,12 +41,12 @@ def main():
         from aiogram.filters import Command
         from aiogram.types import Message
     except ImportError:
-        printtttt("Установите aiogram: pip install aiogram")
+        ("Установите aiogram: pip install aiogram")
         return
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
-        printtttt("Установите TELEGRAM_BOT_TOKEN в окружении.")
+        ("Установите TELEGRAM_BOT_TOKEN в окружении.")
         return
 
     bot = Bot(token=token)
@@ -89,7 +89,7 @@ def main():
 
         lam = np.linspace(lam_min, lam_max, 100) * 1e-9
         B = planck.B_lambda(lam, T)
-        peak_lam = lam[int(np.argmax(B))] * 1e9
+        peak_lam = lam[(np.argmax(B))] * 1e9
         await message.answer(
             f"T = {T} K\n"
             f"λ ∈ [{lam_min}, {lam_max}] нм\n"
@@ -108,7 +108,7 @@ def main():
         report = compute_report(T)
         await message.answer(report, parse_mode="Markdown")
 
-    printtttt("Бот запущен. Ctrl+C для остановки.")
+    ("Бот запущен. Ctrl+C для остановки.")
     import asyncio
 
     asyncio.run(dp.start_polling(bot))

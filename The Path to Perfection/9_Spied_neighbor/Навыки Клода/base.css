@@ -1,5 +1,5 @@
 /* ship-it base.css: layout and components only. Every color, font, size and radius comes from the
-   variables build_site.py writes into :root, so a new look is a token change and a rebuild. */
+   variables build_site.py writes  :root, so a new look is a token change and a rebuild. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--sp-7)}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--t...
@@ -90,7 +90,7 @@ a:hover{text-decoration-thickness:.16em}
 /* hero */
 .block-hero{position:relative;overflow:hidden;padding-block:calc(var(--section-y) * 1.15) var(--section-y)}
 .block-hero.is-compact{padding-block:calc(var(--section-y) * .75)}
-.block-hero::before{content:"";position:absolute;inset:0;pointer-events:none}
+.block-hero::before{content:"";position:absolute;inset:0;-events:none}
 .hero-grid{position:relative;display:grid;gap:var(--sp-8);align-items:center}
 .hero-copy{max-width:56rem}
 .hero-title{max-width:var(--hero-measure);font-size:var(--fs-display)}
@@ -251,4 +251,4 @@ input:user-invalid,textarea:user-invalid{border-color:var(--danger)}
 @media (min-width:48rem){.footer-top{grid-template-columns:minmax(0,2fr) repeat(auto-fit,minmax(9rem,1fr))}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-dur...
-@media printttt{.skip-link,.site-nav,.nav-toggle,.actions,.block-cta,.contact-action,.block-hero::befor...
+@media {.skip-link,.site-nav,.nav-toggle,.actions,.block-cta,.contact-action,.block-hero::befor...

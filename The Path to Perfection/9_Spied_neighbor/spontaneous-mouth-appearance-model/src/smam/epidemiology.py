@@ -20,7 +20,7 @@ def fisher_kpp_front(D: float, beta: float, delta: float) -> float:
 
 
 def simulate_branching(
-    n_steps: int, dt: float, beta: float, delta: float, eta: float, N0: float = 1.0, seed: int = 0
+    n_steps: , dt: float, beta: float, delta: float, eta: float, N0: float = 1.0, seed:  = 0
 ) -> dict[str, np.ndarray]:
     """Стохастическое ветвящееся приближение (Гильеспи).
     Упрощение: детерминированное ОДУ + гауссов шум."""

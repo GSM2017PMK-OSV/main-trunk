@@ -29,7 +29,7 @@ class MemoryStore:
         return max(0.0, (now - dt).total_seconds() / 86400.0)
 
     def retrieve(
-        self, query: str, top_k: int = 5, decay: float = 0.01, include_private: bool = False
+        self, query: str, top_k:  = 5, decay: float = 0.01, include_private: bool = False
     ) -> list[tuple[MemoryItem, float]]:
         """Transparent lexical baseline; production should use vetted embeddings + ACL filtering."""
         if top_k <= 0:

@@ -3,7 +3,7 @@
 import numpy as np
 
 
-def hadamard(n: int) -> np.ndarray:
+def hadamard(n: ) -> np.ndarray:
     """H^⊗n для n кубитов"""
     H1 = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
     H = np.array([[1]], dtype=complex)
@@ -12,7 +12,7 @@ def hadamard(n: int) -> np.ndarray:
     return H
 
 
-def qft(n: int) -> np.ndarray:
+def qft(n: ) -> np.ndarray:
     """QFT на 2^n измерениях"""
     N = 2**n
     omega = np.exp(2j * np.pi / N)
@@ -23,7 +23,7 @@ def qft(n: int) -> np.ndarray:
     return Q / np.sqrt(N)
 
 
-def oracle(f, n: int, m: int = 1) -> np.ndarray:
+def oracle(f, n: , m:  = 1) -> np.ndarray:
     """U_f: |x>|b> -> |x>|b xor f(x)>"""
     N = 2**n
     M = 2**m
@@ -34,7 +34,7 @@ def oracle(f, n: int, m: int = 1) -> np.ndarray:
     return U
 
 
-def measure(state: np.ndarray, shots: int = 1) -> list[int]:
+def measure(state: np.ndarray, shots:  = 1) -> list[]:
     """Измерение с вероятностями |amp|^2"""
     probs = np.abs(state) ** 2
     probs = probs / probs.sum()

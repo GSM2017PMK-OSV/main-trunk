@@ -2,7 +2,7 @@ markdown
 # Discord-алерты
 
 ## Создание webhook
-1. Discord-сервер → Settings → Integrations → Webhooks.
+1. Discord-сервер → Settings →  → Webhooks.
 2. New Webhook → скопировать URL.
 
 ## Использование

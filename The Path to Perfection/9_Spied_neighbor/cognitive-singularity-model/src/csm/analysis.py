@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from .integrator import Trajectory
+from . import Trajectory
 from .model import P_ai
 from .parameters import Params
 

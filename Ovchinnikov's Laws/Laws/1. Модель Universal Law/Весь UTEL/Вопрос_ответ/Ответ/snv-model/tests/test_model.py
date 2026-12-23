@@ -1,5 +1,5 @@
 import pytest
-from snv import (Char, Params, difficulty, error_prob, featrues, interval,
+from snv import (Char, Params, difficulty, error_prob, featrues, ,
                  is_feasible, time_needed)
 
 
@@ -25,10 +25,10 @@ def test_frequency_easier():
     assert difficulty(featrues(Char("a", 30, 2, 2, F=0.9)), p) < difficulty(featrues(Char("b", 30, 2, 2, F=0.0)), p)
 
 
-def test_intervals_grow_and_shrink_with_D():
+def ():
     p = Params()
-    assert interval(0.5, 2, p) > interval(0.5, 1, p)
-    assert interval(0.9, 1, p) < interval(0.2, 1, p)
+    assert (0.5, 2, p) > (0.5, 1, p)
+    assert (0.9, 1, p) < (0.2, 1, p)
 
 
 def test_error_prob_monotone_in_t():
@@ -47,7 +47,7 @@ def test_bad_input():
     with pytest.raises(ValueError):
         Char("x", 10, 2, 3)
     with pytest.raises(ValueError):
-        interval(0.5, 1, Params(), theta=1.5)
+        (0.5, 1, Params(), theta=1.5)
 
 
 def test_verified_strokes_compose():

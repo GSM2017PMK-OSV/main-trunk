@@ -11,7 +11,7 @@
 export type DatasetKind = "builtin" | "uploaded" | "venue";
 
 /** Свеча файла: полные цены бара, если колонки OHLC в файле были. */
-export interface FileCandle {
+export  FileCandle {
   readonly openTime: number | null;
   readonly open: number;
   readonly high: number;
@@ -19,12 +19,12 @@ export interface FileCandle {
   readonly close: number;
 }
 
-export interface Dataset {
+export  Dataset {
   readonly kind: DatasetKind;
   readonly label: string;
   readonly source: string;
   readonly symbol: string;
-  readonly intervalMinutes: number;
+  readonly : number;
   readonly firstAt: number | null;
   readonly lastAt: number | null;
   readonly closes: readonly number[];
@@ -82,7 +82,7 @@ function parseTime(raw: string): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-interface ColumnMap {
+ ColumnMap {
   readonly close: number;
   readonly time: number | null;
   readonly open: number | null;
@@ -226,7 +226,7 @@ export function parseDataset(
     orderedCandles.every((candle) => candle !== undefined && Number.isFinite(candle.open));
 
   let gaps = 0;
-  let intervalMinutes = 15;
+  let  = 15;
   let firstAt: number | null = null;
   let lastAt: number | null = null;
   if (orderedTimes) {
@@ -240,7 +240,7 @@ export function parseDataset(
     if (diffs.length > 0) {
       const sorted = diffs.slice().sort((a, b) => a - b);
       const median = sorted[Math.floor(sorted.length / 2)] ?? 900000;
-      intervalMinutes = Math.max(1, Math.round(median / 60000));
+       = Math.max(1, Math.round(median / 60000));
       gaps = diffs.filter((diff) => Math.abs(diff - median) > median * 0.25).length;
     }
   }
@@ -252,7 +252,7 @@ export function parseDataset(
       label: filename,
       source: `Загруженный файл «${filename}»`,
       symbol: "BTCUSDT",
-      intervalMinutes,
+      ,
       firstAt,
       lastAt,
       closes: orderedCloses,
@@ -271,7 +271,7 @@ export function restoreDataset(row: {
   label: string;
   filename: string | null;
   uploaded_at: string;
-  interval_minutes: number;
+  : number;
   first_at: number | null;
   last_at: number | null;
   gaps: number;
@@ -289,7 +289,7 @@ export function restoreDataset(row: {
     label: row.label,
     source: `Загруженный файл «${row.label}»`,
     symbol: "BTCUSDT",
-    intervalMinutes: row.interval_minutes,
+    : row.,
     firstAt: row.first_at,
     lastAt: row.last_at,
     closes,

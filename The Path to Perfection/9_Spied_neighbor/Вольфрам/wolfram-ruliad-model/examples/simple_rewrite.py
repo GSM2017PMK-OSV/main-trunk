@@ -16,11 +16,11 @@ def main():
     sys = MultiwaySystem(rule, max_states=200)
     history = list(sys.history(h0, depth=3))
 
-    printtttt(f"Состояний в истории: {len(history)}")
+    (f"Состояний в истории: {len(history)}")
     for d, h in history[:10]:
-        printtttt(f"  d={d}  {h}")
+        (f"  d={d}  {h}")
 
-    printtttt(f"Причинная инвариантность: {sys.is_causally_invariant(h0, depth=3)}")
+    (f"Причинная инвариантность: {sys.is_causally_invariant(h0, depth=3)}")
 
 
 if __name__ == "__main__":

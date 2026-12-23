@@ -6,14 +6,14 @@ import networkx as nx
 
 
 def hierarchical_small_world(
-    n_nodes: int,
-    cluster_size: int = 16,
+    n_nodes: ,
+    cluster_size:  = 16,
     long_link_prob: float = 0.01,
-    seed: int = 0,
+    seed:  = 0,
 ) -> nx.Graph:
     """Build a hierarchical small-world graph.
 
-    Nodes grouped into clusters (ring inside), sparse long links between clusters.
+    Nodes grouped  clusters (ring inside), sparse long links between clusters.
     """
     if n_nodes <= 0:
         raise ValueError("n_nodes must be positive")
@@ -42,7 +42,7 @@ def hierarchical_small_world(
     return G
 
 
-def diameter_estimate(n_nodes: int, avg_degree: float, long_link_prob: float) -> float:
+def diameter_estimate(n_nodes: , avg_degree: float, long_link_prob: float) -> float:
     """Analytical estimate of average path length (hierarchical small world)."""
     if avg_degree <= 1:
         raise ValueError("avg_degree must be > 1")

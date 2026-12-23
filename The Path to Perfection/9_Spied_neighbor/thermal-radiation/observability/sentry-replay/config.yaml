@@ -14,5 +14,5 @@ sentry:
   block_all_media: true
 
   # Интеграции
-  integrations:
-    - ReplayIntegration
+  :
+    - 

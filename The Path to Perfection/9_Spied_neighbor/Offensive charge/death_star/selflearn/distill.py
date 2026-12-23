@@ -35,5 +35,5 @@ class Distiller:
         return float(loss.item())
 
     @torch.no_grad()
-    def predict(self, featrues: torch.Tensor) -> int:
-        return int(self.teacher(featrues)[:, :2].argmax(dim=1).item())
+    def predict(self, featrues: torch.Tensor) -> :
+        return (self.teacher(featrues)[:, :2].argmax(dim=1).item())

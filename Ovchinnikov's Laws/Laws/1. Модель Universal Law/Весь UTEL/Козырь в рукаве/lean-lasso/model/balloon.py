@@ -29,14 +29,14 @@ class Balloon:
         self.omega += -self.theta * self.omega * dt + self.sigma * dW
 
         # 2. Кватернион
-        self.q.integrate(self.omega, dt)
+        self.q.(self.omega, dt)
 
         # 3. Центр масс (свободное падение с сопротивлением)
         g = np.array([0, 0, -9.81])
         self.velocity += g * dt
         self.center += self.velocity * dt
 
-    def captrue_point(self):
+    def (self):
         return self.q.rotate(self.r0) + self.center
 
     def max_tension(self):

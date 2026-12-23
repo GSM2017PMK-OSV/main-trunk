@@ -9,7 +9,7 @@ metadata:
 spec:
   groups:
     - name: thermal-radiation
-      interval: 30s
+      : 30s
       rules:
         - alert: APIDown
           expr: up{job="thermal-radiation-api"} == 0

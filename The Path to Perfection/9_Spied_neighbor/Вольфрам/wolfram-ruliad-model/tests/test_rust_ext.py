@@ -7,7 +7,7 @@ from ruliad.rust_bridge import (RUST_AVAILABLE, benchmark_rust_vs_python,
 
 @pytest.mark.skipif(not RUST_AVAILABLE, reason="ruliad_rs not installed")
 def test_rust_matches_numpy():
-    init = np.zeros((4, 20), dtype=np.uint8)
+    init = np.zeros((4, 20), dtype=np.)
     init[:, 10] = 1
     r1 = run_rule110_rust(init, 10)
     r2 = run_rule110_batch(init, 10)
@@ -15,7 +15,7 @@ def test_rust_matches_numpy():
 
 
 def test_fallback_works():
-    init = np.zeros((2, 10), dtype=np.uint8)
+    init = np.zeros((2, 10), dtype=np.)
     init[:, 5] = 1
     result = run_rule110_rust(init, 5)
     assert result.shape == (5, 2, 10)

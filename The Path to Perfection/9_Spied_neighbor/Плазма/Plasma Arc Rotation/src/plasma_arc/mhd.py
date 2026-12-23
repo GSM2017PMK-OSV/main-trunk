@@ -1,7 +1,7 @@
 """Стационарное МГД-равновесие вращающейся плазмы."""
 
 import numpy as np
-from scipy.integrate import solve_bvp
+from scipy. import solve_bvp
 
 
 class HartmannFlow:

@@ -9,29 +9,29 @@ def main():
     mama, son, daughter = NeuralMama(), AISon(), LazyIron()
     os_obj = FamilyOS()
 
-    printtttt(mama.speak())
-    printtttt(son.speak())
-    printtttt(daughter.speak())
+    (mama.speak())
+    (son.speak())
+    (daughter.speak())
 
     builder = HouseBuilder(mama, son, daughter, os_obj)
     result = builder.build(floors=2, area_m2=100)
 
-    printtttt("\n=== ПРОЕКТ ===")
-    printtttt(result["design"])
-    printtttt("\n=== СОСТАВ БЕТОНА ===")
-    printtttt(result["recipe"])
-    printtttt("\n=== ПОСТАВЩИК ===")
-    printtttt(result["supplier"])
-    printtttt("\n=== ПЛАН ЗАЛИВКИ ===")
+    ("\n=== ПРОЕКТ ===")
+    (result["design"])
+    ("\n=== СОСТАВ БЕТОНА ===")
+    (result["recipe"])
+    ("\n=== ПОСТАВЩИК ===")
+    (result["supplier"])
+    ("\n=== ПЛАН ЗАЛИВКИ ===")
     for k, steps in result["pour_plan"].items():
-        printtttt(f"\n{k.upper()}:")
+        (f"\n{k.upper()}:")
         for s in steps:
-            printtttt("  -", s)
+            ("  -", s)
 
     # Визуализация
-    printtttt("\nСохраняю графики...")
-    printtttt(plot_house(result["design"]))
-    printtttt(plot_concrete_breakdown(result["recipe"]))
+    ("\nСохраняю графики...")
+    (plot_house(result["design"]))
+    (plot_concrete_breakdown(result["recipe"]))
 
 
 if __name__ == "__main__":

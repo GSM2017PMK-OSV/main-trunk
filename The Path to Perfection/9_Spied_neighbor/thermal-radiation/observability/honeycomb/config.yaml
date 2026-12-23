@@ -1,7 +1,7 @@
 # Honeycomb OTLP exporter
 exporter:
   otlp:
-    endpoint: "https://api.honeycomb.io:443"
+    : "https://api.honeycomb.io:443"
     headers:
       "x-honeycomb-team": "${HONEYCOMB_API_KEY}"
       "x-honeycomb-dataset": "thermal-radiation"

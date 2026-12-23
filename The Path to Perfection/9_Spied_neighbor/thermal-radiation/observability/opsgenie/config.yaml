@@ -51,7 +51,7 @@ opsgenie:
               username: "user_manager@your-org.dev"
 
   # Интеграции
-  integrations:
+  :
     - type: "Prometheus"
       name: "thermal-radiation-prometheus"
       enabled: true

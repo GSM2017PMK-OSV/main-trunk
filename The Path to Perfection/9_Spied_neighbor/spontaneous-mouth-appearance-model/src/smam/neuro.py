@@ -9,7 +9,7 @@ def phi_activation(z: np.ndarray, gain: float = 1.0, threshold: float = 0.0) -> 
 
 
 def simulate_neural(
-    n_steps: int,
+    n_steps: ,
     dt: float,
     stimulus_fn,
     tau: float = 0.1,

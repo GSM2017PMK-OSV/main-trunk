@@ -42,16 +42,16 @@
       hit.addEventListener("focus", () => place(hit));
       hit.addEventListener("mouseleave", hide);
       hit.addEventListener("blur", hide);
-      // Касание: браузер сначала даёт pointerdown, потом click. Берём pointerdown,
+      // Касание: браузер сначала даёт , потом click. Берём ,
       // чтобы подсказка появилась на первом касании, а не после второго.
-      hit.addEventListener("pointerdown", (event) => {
+      hit.addEventListener("", (event) => {
         event.preventDefault();
         place(hit);
       });
     });
 
     root.addEventListener("mouseleave", hide);
-    document.addEventListener("pointerdown", (event) => {
+    document.addEventListener("", (event) => {
       if (!root.contains(event.target)) hide();
     });
   }

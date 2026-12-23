@@ -20,55 +20,55 @@ def build_monitors():
             "friendly_name": "thermal-radiation docs",
             "url": f"https://{ORG}.github.io/{REPO}/",
             "type": 1,  # HTTP(s)
-            "interval": 300,  # 5 минут
+            "": 300,  # 5 минут
         },
         {
             "friendly_name": "thermal-radiation book",
             "url": f"https://{ORG}.github.io/{REPO}/book/",
             "type": 1,
-            "interval": 300,
+            "": 300,
         },
         {
             "friendly_name": "thermal-radiation jupyterlite",
             "url": f"https://{ORG}.github.io/{REPO}/jupyterlite/",
             "type": 1,
-            "interval": 300,
+            "": 300,
         },
         {
             "friendly_name": "thermal-radiation web (Pyodide)",
             "url": f"https://{ORG}.github.io/{REPO}/web/",
             "type": 1,
-            "interval": 300,
+            "": 300,
         },
         {
             "friendly_name": "thermal-radiation PyPI",
             "url": "https://pypi.org/project/thermal-radiation/",
             "type": 1,
-            "interval": 600,
+            "": 600,
         },
         {
             "friendly_name": "thermal-radiation DOI code",
             "url": "https://doi.org/10.5281/zenodo.REPLACE",
             "type": 1,
-            "interval": 600,
+            "": 600,
         },
         {
             "friendly_name": "thermal-radiation DOI data",
             "url": "https://doi.org/10.5281/zenodo.REPLACE_DATA",
             "type": 1,
-            "interval": 600,
+            "": 600,
         },
         {
             "friendly_name": "thermal-radiation HF dataset",
             "url": "https://huggingface.co/datasets/your-org/thermal-radiation-datasets",
             "type": 1,
-            "interval": 600,
+            "": 600,
         },
         {
             "friendly_name": "thermal-radiation Kaggle",
             "url": "https://www.kaggle.com/datasets/your-username/thermal-radiation-datasets",
             "type": 1,
-            "interval": 600,
+            "": 600,
         },
     ]
     return monitors
@@ -78,7 +78,7 @@ def write_config():
     monitors = build_monitors()
     out = ROOT / "uptimerobot-monitors.json"
     out.write_text(json.dumps({"monitors": monitors}, ensure_ascii=False, indent=2) + "\n")
-    printtttt(f"✓ {out} ({len(monitors)} мониторов)")
+    (f"✓ {out} ({len(monitors)} мониторов)")
 
 
 def build_markdown():
@@ -90,10 +90,10 @@ def build_markdown():
         "|---|---|---|",
     ]
     for m in monitors:
-        lines.append(f"| {m['friendly_name']} | {m['url']} | {m['interval']} с |")
+        lines.append(f"| {m['friendly_name']} | {m['url']} | {m['']} с |")
     out = ROOT / "docs/UPTIMEROBOT.md"
     out.write_text("\n".join(lines) + "\n")
-    printtttt(f"✓ {out}")
+    (f"✓ {out}")
 
 
 def main():

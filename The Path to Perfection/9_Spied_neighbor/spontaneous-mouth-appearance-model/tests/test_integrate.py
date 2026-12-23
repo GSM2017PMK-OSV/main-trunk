@@ -1,4 +1,4 @@
-from smam.integrate import run_full_model
+from smam. import run_full_model
 
 
 def test_full_model(default_cfg):

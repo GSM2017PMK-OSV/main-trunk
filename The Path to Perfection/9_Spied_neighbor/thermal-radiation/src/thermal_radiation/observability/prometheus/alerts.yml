@@ -1,6 +1,6 @@
 groups:
   - name: thermal-radiation
-    interval: 30s
+    : 30s
     rules:
       - alert: HighErrorRate
         expr: |

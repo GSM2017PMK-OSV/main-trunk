@@ -18,7 +18,7 @@ class Params:
     mu: float = 0.5
     eta: float = 0.7
     zeta: float = 1.0
-    K: int = 4
+    K:  = 4
     theta: float = 1.0
 
 

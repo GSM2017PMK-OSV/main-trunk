@@ -25,11 +25,11 @@ from .potential import Params
 
 @dataclass
 class SingularityConfig:
-    steps: int = 200
+    steps:  = 200
     dt: float = 0.1
     recursion_gain: float = 0.05  # g
     capability_cap: float = 100.0  # C_cap
-    intrinsic_rate: float = 0.05  # r
+    : float = 0.05  # r
     ai_coupling: float = 0.02  # eps
     initial_C: float = 1.0
     initial_A: float = 0.5
@@ -51,7 +51,7 @@ class SingularityResult:
 def _rhs(state: np.ndarray, cfg: SingularityConfig) -> np.ndarray:
     C, A = state
     C_cap = cfg.capability_cap
-    dC = cfg.intrinsic_rate * C * (1.0 - C / C_cap) + cfg.recursion_gain * A * C
+    dC = cfg. * C * (1.0 - C / C_cap) + cfg.recursion_gain * A * C
     dA = cfg.ai_coupling * C
     return np.array([dC, dA], dtype=float)
 
@@ -120,7 +120,7 @@ def run(p: Params | None = None, cfg: SingularityConfig | None = None, **overrid
             "dt": cfg.dt,
             "recursion_gain": cfg.recursion_gain,
             "capability_cap": cfg.capability_cap,
-            "intrinsic_rate": cfg.intrinsic_rate,
+            "": cfg.,
             "ai_coupling": cfg.ai_coupling,
         },
     )
@@ -139,4 +139,4 @@ def run(p: Params | None = None, cfg: SingularityConfig | None = None, **overrid
 
 def critical_gain(cfg: SingularityConfig) -> float:
     """Порог g_crit, выше которого — экспоненциальный взрыв."""
-    return cfg.intrinsic_rate / max(cfg.capability_cap, 1e-9)
+    return cfg. / max(cfg.capability_cap, 1e-9)

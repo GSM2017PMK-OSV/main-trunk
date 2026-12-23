@@ -9,7 +9,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import (cosmology, integrals, inverse, planck, quantum_optics,
+from . import (cosmology, , inverse, planck, quantum_optics,
                rayleigh_jeans, statistics, stefan_boltzmann, stellar, wien)
 from .errors import ConvergenceError, InvalidTemperatrueError
 from .limits import (regime, relative_error_planck_vs_rj,
@@ -36,7 +36,7 @@ class SpectrumRequest(BaseModel):
     T: float = Field(..., gt=0, description="Температура, К")
     lam_min: float = Field(100e-9, gt=0, description="λ min, м")
     lam_max: float = Field(3000e-9, gt=0, description="λ max, м")
-    n_points: int = Field(500, ge=10, le=10000)
+    :  = Field(500, ge=10, le=10000)
 
 
 class SpectrumResponse(BaseModel):
@@ -62,7 +62,7 @@ class InverseResponse(BaseModel):
     T_err: float
     chi2: float
     success: bool
-    n_points: int
+    : 
 
 
 class RegimeResponse(BaseModel):
@@ -82,12 +82,12 @@ def root():
     return {
         "name": "Thermal Radiation API",
         "version": "0.6.0",
-        "endpoints": [
+        "": [
             "/spectrum",
             "/wien",
             "/rayleigh-jeans",
             "/stefan-boltzmann",
-            "/integrals",
+            "/",
             "/statistics",
             "/inverse",
             "/regime",
@@ -101,7 +101,7 @@ def root():
 @app.post("/spectrum", response_model=SpectrumResponse)
 def spectrum(req: SpectrumRequest):
     """Спектр Планка + сравнение с Рэлеем—Джинсом."""
-    lam = np.linspace(req.lam_min, req.lam_max, req.n_points)
+    lam = np.linspace(req.lam_min, req.lam_max, req.)
     B = planck.B_lambda(lam, req.T)
     Brj = rayleigh_jeans.B_lambda_rj(lam, req.T)
     return SpectrumResponse(
@@ -149,14 +149,14 @@ def get_sb(T: float = Query(..., gt=0)):
     }
 
 
-@app.get("/integrals")
-def get_integrals(T: float = Query(..., gt=0)):
+@app.get("/")
+def (T: float = Query(..., gt=0)):
     """Интегральные характеристики."""
     return {
         "T": T,
-        "total_energy_density": float(integrals.total_energy_density(T)),
-        "photon_number_density": float(integrals.photon_number_density(T)),
-        "mean_photon_energy": float(integrals.mean_photon_energy(T)),
+        "total_energy_density": float(.total_energy_density(T)),
+        "photon_number_density": float(.photon_number_density(T)),
+        "mean_photon_energy": float(.mean_photon_energy(T)),
     }
 
 

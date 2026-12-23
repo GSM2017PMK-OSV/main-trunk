@@ -62,7 +62,7 @@
       "@type": "cr:FileObject",
       "@id": "cmb-spectrum",
       "name": "cmb_spectrum.csv",
-      "description": "Спектр CMB (COBE/FIRAS): frequency_ghz, intensity, uncertainty",
+      "description": "Спектр CMB (COBE/FIRAS): frequency_ghz, , ",
       "contentUrl": "https://raw.githubusercontent.com/your-org/thermal-radiation/main/data/cmb_spectrum.csv",
       "encodingFormat": "text/csv",
       "sha256": "REPLACE_SHA256_CMB"
@@ -125,22 +125,22 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "cmb/intensity",
-          "name": "intensity",
+          "@id": "cmb/",
+          "name": "",
           "dataType": "sc:Float",
           "source": {
             "fileObject": { "@id": "cmb-spectrum" },
-            "extract": { "column": "intensity" }
+            "extract": { "column": "" }
           }
         },
         {
           "@type": "cr:Field",
-          "@id": "cmb/uncertainty",
-          "name": "uncertainty",
+          "@id": "cmb/",
+          "name": "",
           "dataType": "sc:Float",
           "source": {
             "fileObject": { "@id": "cmb-spectrum" },
-            "extract": { "column": "uncertainty" }
+            "extract": { "column": "" }
           }
         }
       ]

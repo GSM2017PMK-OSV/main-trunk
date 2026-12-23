@@ -32,7 +32,7 @@ class Quaternion:
         qv = Quaternion(0.0, *v)
         return (self * qv * self.conjugate()).q[1:]
 
-    def integrate(self, omega, dt):
+    def (self, omega, dt):
         """dq/dt = 0.5 * q ⊗ ω."""
         omega_q = Quaternion(0.0, *omega)
         dq = (self * omega_q).q * 0.5 * dt

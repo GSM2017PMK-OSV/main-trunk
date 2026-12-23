@@ -8,7 +8,7 @@ also runs a cheaper video model that takes a first frame only, Grok Imagine Vide
 ([below](#with-a-cheaper-video-model-first-frame-only)).
 
 It is written for a coding agent (or a person) with a Suno song, its stems and a set of first frames. The method it
-runs is [the recipe](https://claudia.gallery/wiki/recipe/) (one page; read it first, it has the checkpoints where a person
+runs is [the recipe](https://claudia.gallery/wiki/recipe/) (one page; read it first, it has the  where a person
 decides). Her reference sheets: [claudia-face-sheet.png](https://claudia.gallery/kit/claudia-face-sheet.png) (her face, for
 every take that shows it) and [claudia-reference-sheet.png](https://claudia.gallery/kit/claudia-reference-sheet.png) (face and
 body, for full-length shots). Every stage is a
@@ -37,8 +37,8 @@ directed by anabology; the kit is released under the MIT licence.
    other; a last frame made as an edit of the first (two frames made separately do not share a camera, and the model
    joins them with a dissolve). `frames make` makes the stills the book's `stills` block describes with GPT Image 2.6
    Sunburst on Replicate (about $0.13 a still at high quality), and `frames edit B --from A` makes B as an edit of A.
-7. **The shot book and lint.** Shots name lines, never times, so a new take of the song re-times the whole book.
-   `shotbook build` writes each shot's window, its gated vocal and its prompt; `shotbook lint` flags what has cost
+7. **The shot book and .** Shots name lines, never times, so a new take of the song re-times the whole book.
+   `shotbook build` writes each shot's window, its gated vocal and its prompt; `shotbook ` flags what has cost
    takes before; `shotbook board` puts the first frames, windows and lines on one sheet to look at before paying.
 8. **Takes.** `run --dry-run` first. Then one take per job, with `--max-usd` as the cap. Nothing is ever resubmitted
    automatically. In the films every take that carried her face sheet ran on Higgsfield's API (`--provider higgsfield`),
@@ -61,7 +61,7 @@ Python 3.10 or newer, numpy and the ffmpeg command-line tools (ffmpeg and ffprob
 
 ```sh
 pip install -r requirements.txt                 # numpy
-python3 -m claudia_kit lyric fetch-dict          # CMUdict into ~/.cache/claudia-kit (or pass --dict FILE)
+python3 -m claudia_kit lyric fetch-dict          # CMUdict  ~/.cache/claudia-kit (or pass --dict FILE)
 ```
 
 Optional, each imported only by the step that needs it, with a message if it is missing:
@@ -78,7 +78,7 @@ Optional, each imported only by the step that needs it, with a message if it is 
 MediaPipe needs its face landmarker model: download `face_landmarker.task` from the Face Landmarker page of Google's
 MediaPipe documentation (Google AI Edge) and pass it as `--face-model`.
 
-Keys come from the environment only, and are never printtttted: `REPLICATE_API_TOKEN` (`frames`, and `run` on Replicate),
+Keys come from the environment only, and are never : `REPLICATE_API_TOKEN` (`frames`, and `run` on Replicate),
 `HIGGSFIELD_API_KEY` as `id:secret`, `OPENROUTER_API_KEY` (`run` on OpenRouter).
 
 Run every stage as `python3 -m claudia_kit <stage> ...` from this folder (or put it on PYTHONPATH; `python` where that is
@@ -97,7 +97,7 @@ python3 -m claudia_kit songmap all demo/book.json        # beats, hits, phrases 
 python3 -m claudia_kit songmap prof demo/book.json 9 12  # the lead stem's level, 50 ms a column
 python3 -m claudia_kit shotbook build demo/book.json     # windows, gated vocals, prompts, job files
 python3 -m claudia_kit shotbook show demo/book.json S1   # one prompt in full
-python3 -m claudia_kit shotbook lint demo/book.json
+python3 -m claudia_kit shotbook  demo/book.json
 python3 -m claudia_kit shotbook board demo/book.json demo/board.jpg
 python3 -m claudia_kit frames make demo/book.json --max-usd 1 --dry-run   # the stills block: what would be sent
 python3 -m claudia_kit run demo/book.json --provider higgsfield --max-usd 10 --dry-run
@@ -112,13 +112,13 @@ python3 -m claudia_kit cut flash demo/film.mp4
 
 What to look at:
 
-- **The line table** printtttts one row per line: `L06 lead 32.40- 35.36 ...`. The demo has no transcription, so the
+- **The line table**  one row per line: `L06 lead 32.40- 35.36 ...`. The demo has no transcription, so the
   table comes from the level alone (`check by ear`). With your own song, run `songmap words` first.
-- **`shotbook build`** printtttts each window: `A1 sung w0 31.70 5 s show 32.10-35.40 voice 0.70-3.67 s, timeline
-  0.70-3.66 s`. The voice must start in silence 0.5 to 1.0 s into the window.
+- **`shotbook build`**  each window: `A1 sung w0 31.70 5 s show 32.10-35.40 voice 0.70-3.67 s, timeline
+  0.70-3.66 s`. The voice must start in silence 0.5 to 1.0 s  the window.
 - **The stills' dry run** leaves `S1` alone (`frames/S1.png exists: left as it is`: the demo's card is there) and shows
   the request for `Q1-end`, a last frame for Q1 made as an edit of its first: `<upload frames/Q1.png>` goes first, $0.13.
-- **The dry run** printttts exactly what would be sent and its list price, and stops at the shot that would pass the cap:
+- **The dry run**  exactly what would be sent and its list price, and stops at the shot that would pass the cap:
   `S2: $6.47 would take the ledger from $6.47 past the cap of $10.00; nothing sent`.
 - **`sync check`** finds what the stand-in takes did: `cost 0.05 rate 1.04 offsets +0.14 +0.22 +0.27`: a clean copy
   (cost under 0.2), sung 4% slow, starting 0.14 s late and drifting later along the line. The cut follows that path.
@@ -132,7 +132,7 @@ What to look at:
    `songmap prof A B` and add `"line_fixes": {"L14": [null, 65.56]}` to the book (null keeps the measured edge).
 3. Write the shots: which lines each sings, what she does in each, the first frame, the camera. One line per take for
    anything sung fast; two lines in 9-10 s for verses. Write a still for each first frame in `stills` and make them
-   (`frames make --dry-run`, then with a cap; a low-quality draft first if you like). Build, lint and board until lint
+   (`frames make --dry-run`, then with a cap; a low-quality draft first if you like). Build,  and board until 
    is clean and the board looks right.
 4. Run a dry run, then the takes with a cap. Sync, check, and look at every flagged phrase.
 5. Cut, audit, sheets, flash. Fix only what the review flagged: a new take (`picks`), a nudge, or hand knots.
@@ -150,7 +150,7 @@ Set the book's `"video_model"` to `"grok-imagine-video-1.5"` (or `"grok-imagine-
   the words she sings in quotes so her mouth moves to them, a smile in her eyes while she sings, the camera in one
   line, her look as in the first frame, natural anatomy, one of her, no on-screen text. About 80-150 words: these
   models are not tuned for long structrued prompts. The window still sets each take's length and where it sits on the
-  song; no sound is sent. `shotbook lint` knows the form: no @Audio1 to check (none is sent), a length note over 150
+  song; no sound is sent. `shotbook ` knows the form: no @Audio1 to check (none is sent), a length note over 150
   words, a last frame is an error (Grok takes none), and a pull-back is a warning.
 - **`run` sends the first frame alone,** as a JPEG at the take's size: `--provider openrouter` (`--model
   x-ai/grok-imagine-video-1.5`, `x-ai/grok-imagine-video-1.5-lite`, or any video model OpenRouter lists; by default the
@@ -159,7 +159,7 @@ Set the book's `"video_model"` to `"grok-imagine-video-1.5"` (or `"grok-imagine-
   says so: give `--rate` when you know it).
 - **Sync goes by her lips.** A take comes back with a sound of its own invention (or none), so `sync align` never
   matches it against the song: it places each sung phrase on her mouth's own open runs and each b, m and p on the frame
-  where her lips part (`--face-model`, as for takes without sound). `sync check` then printtts, per phrase, the mouth run
+  where her lips part (`--face-model`, as for takes without sound). `sync check` then , per phrase, the mouth run
   it went on and its rate, and, as cut, how often her mouth is open where she sings and shut where she does not.
 
 Lip sync placed by her lips is approximate. The model sings the quoted words at its own pace and its mouth shapes are
@@ -169,7 +169,7 @@ dancing) and the camera moving, cutaways (her hands, the place, a `noface` or `s
 less, and only a few short close singing shots, each from the take whose lips check best.
 
 What Grok Imagine did in an earlier film: it pushed in when asked to pull back (for a wordless shot, ask for a push-in
-and play the take backwards), it redrew a painted frame during a pull-back, and it garbled label text in big push-ins.
+and play the take backwards), it redrew a  frame during a pull-back, and it garbled label text in big push-ins.
 A Lite take at 480p came back 736 x 400, a little wider than 16:9: the cut fills the frame and crops the edges (`cut
 audit` says so; a `crop` in the book decides instead).
 
@@ -194,7 +194,7 @@ python3 -m claudia_kit songmap all demo-ff/book.json
 python3 -m claudia_kit frames make demo-ff/book.json --max-usd 1 --dry-run
 python3 -m claudia_kit shotbook build demo-ff/book.json
 python3 -m claudia_kit shotbook show demo-ff/book.json A1
-python3 -m claudia_kit shotbook lint demo-ff/book.json
+python3 -m claudia_kit shotbook  demo-ff/book.json
 python3 -m claudia_kit run demo-ff/book.json --provider openrouter --max-usd 5 --dry-run
 python3 examples/demo.py takes demo-ff
 python3 -m claudia_kit sync align demo-ff/book.json
@@ -202,19 +202,19 @@ python3 -m claudia_kit sync check demo-ff/book.json
 python3 -m claudia_kit cut render demo-ff/book.json demo-ff/film.mp4 --draft
 ```
 
-`shotbook show ... A1` printtttts the whole prompt:
+`shotbook show ... A1`  the whole prompt:
 
 ```
 One answer in the call and answer: she answers the radio. Her manner is warm and open: she enjoys singing to us.
 0-1s: her lips closed; she listens to the radio, eyes bright.
-1-4s: she sings "Only me, and you below"; she leans toward the radio and points down through the floor at the sea below.
+1-4s: she sings "Only me, and you below"; she leans toward the radio and  down through the floor at the sea below.
 4-5s: her lips closed; she sits back with a closed-lip smile.
 While she sings there is a smile in her eyes, never a grin.
 Camera: Locked close shot as in the first frame; no cuts.
 Claudia looks as in the first frame, wearing a heavy navy wool coat over a cream fisherman's jumper,...
 ```
 
-Lint warns about A2's crane up and back; the dry run sends each first frame as `<JPEG data URL of frames/S1.png at
+ warns about A2's crane up and back; the dry run sends each first frame as `<JPEG data URL of frames/S1.png at
 1280x720>` at $0.14 a second and stops at A1, which would pass the cap; `sync check` says `placed by her lips (the
 model did not hear the song)` with each phrase's mouth run and rate (the stand-in's mouth is right by construction: a
 real take reads lower, and the b, m and p need word times from `songmap words`).
@@ -228,16 +228,16 @@ Roles, Subject, World, Performance Timeline in whole seconds, Camera, Core Requi
 - **The model takes every word literally.** Define precisely only what matters: the words she sings, their seconds,
   the key action. Leave the rest to the reference images, which carry her identity.
 - **No standing postrue rules in a performance.** Rules like "head upright, no tilt, faces the camera with her whole
-  body" made her read frozen. Write movement into each second instead: a turn of the head, a nod, a step, a gestrue.
+  body" made her read frozen. Write movement  each second instead: a turn of the head, a nod, a step, a gestrue.
 - **One mood word, warm by default.** Stacked mood and irony words (dry, deadpan, knowing, smirk...) are each obeyed,
   and together they read as unhappy or menacing. The book's `manner` sets her register; it defaults to warm.
 - **A full stop is a pause.** A full stop between words she sings straight through became a pause in the take, so the
   kit writes those with commas and keeps a full stop only where the stem has a real pause.
 - **A take hears only its own words.** The window opens about 0.7 s before her first word, in silence; the lead stem is
   gated to the shot's lines with 20 ms fades; every timed segment holds the words really sung in it.
-- **Looks stay in front of her.** A look past the lens or behind her turns her head too far; point at what is behind
+- **Looks stay in front of her.** A look past the lens or behind her turns her head too far;  at what is behind
   her with a hand. Don't pin her eyes to the lens take after take: it reads as a stare. Name every garment that can
-  come into view.
+  come  view.
 - **A smile in her eyes while she sings.** "Smiling" over sung words drew a toothy grin; her lips stay closed until her
   voice begins.
 
@@ -256,8 +256,8 @@ comments. A `pron.json` beside it adds pronunciations: `{"claudia": "K L AO1 D I
 | `looks`, `world`, `manner` | named outfits (every garment that can show), the world in one paragraph, her default register |
 | `video_model` | `seedance-2.5` (the default: her sheet and the vocal go with each take) or a first...
 | `defaults` | `lead_in` (0.7 s), `resolution`, `aspect_ratio`, `sound` |
-| `stills` | `{"S1": {"prompt", "images", "aspect", "quality", "from"}}`: what `frames` makes, into `frames/<id>.png` |
-| `lint` | `names`: real names and brands to flag; `allow`: names that are fine |
+| `stills` | `{"S1": {"prompt", "images", "aspect", "quality", "from"}}`: what `frames` makes,  `frames/<id>.png` |
+| `` | `names`: real names and brands to flag; `allow`: names that are fine |
 | `line_fixes` | `{"L14": [t0, t1]}` by hand; null keeps the measured edge |
 | `picks`, `nudge`, `knots`, `crop`, `sections` | the edit: the take per shot, seconds added to its ...
 

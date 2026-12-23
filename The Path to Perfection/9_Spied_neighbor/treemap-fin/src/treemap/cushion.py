@@ -14,7 +14,7 @@ def profile_deriv(t: float) -> float:
 
 
 def cushion_height(
-    x: float, y: float, rect: tuple[float, float, float, float], gamma: float = 0.7, depth: int = 0
+    x: float, y: float, rect: tuple[float, float, float, float], gamma: float = 0.7, depth:  = 0
 ) -> float:
     rx, ry, rw, rh = rect
     if rw <= 0 or rh <= 0:
@@ -25,7 +25,7 @@ def cushion_height(
 
 
 def cushion_normal(
-    x: float, y: float, rect: tuple[float, float, float, float], gamma: float = 0.7, depth: int = 0
+    x: float, y: float, rect: tuple[float, float, float, float], gamma: float = 0.7, depth:  = 0
 ) -> tuple[float, float, float]:
     rx, ry, rw, rh = rect
     if rw <= 0 or rh <= 0:

@@ -3,7 +3,7 @@
 import numpy as np
 from scipy.optimize import minimize
 
-from .printtttttttciples import SevenPrinttttttttciples
+from . import 
 from .state import SystemState
 
 
@@ -11,10 +11,10 @@ class Optimizer:
     def __init__(self, weights: dict, config: dict):
         self.w = weights
         self.cfg = config
-        self.P = SevenPrinttttttttciples()
+        self.P = ()
 
     def objective(self, x: np.ndarray) -> float:
-        s = SystemState(m_t=x[0], m_f=x[1], m_o=x[2], V_w=x[3], r=x[4], h=x[5], n_s=int(x[6]), T_cook=x[7])
+        s = SystemState(m_t=x[0], m_f=x[1], m_o=x[2], V_w=x[3], r=x[4], h=x[5], n_s=(x[6]), T_cook=x[7])
         q_values = np.array([10, 4, 2, 1])  # сочный, сухой, порвался, разваренный
 
         q1 = self.P.q1_mentalism(s.psi, q_values)

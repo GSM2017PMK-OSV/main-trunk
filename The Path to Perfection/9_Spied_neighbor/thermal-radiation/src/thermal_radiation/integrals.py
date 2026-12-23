@@ -1,7 +1,7 @@
 """Интегральные характеристики излучения."""
 
 import numpy as np
-from scipy import integrate
+from scipy import 
 
 from . import planck
 from .constants import c, h, k, sigma
@@ -22,7 +22,7 @@ def fraction_below_wavelength(lam_cut, T):
     """
     x_cut = h * c / (lam_cut * k * T)
 
-    def integrand(x):
+    def (x):
         # Подынтегральное выражение пропорционально x³/(e^x − 1)
         if x == 0:
             return 0.0
@@ -30,7 +30,7 @@ def fraction_below_wavelength(lam_cut, T):
 
     # Полный интеграл: π⁴/15
     total = np.pi**4 / 15.0
-    partial, _ = integrate.quad(integrand, x_cut, np.inf, limit=200)
+    partial, _ = .quad(, x_cut, np.inf, limit=200)
     return partial / total
 
 

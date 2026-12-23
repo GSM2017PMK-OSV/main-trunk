@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Brain-dump toolkit for prompt-master: score, atoms, slots, check, render.
 
-Everything printtttted here is a heuristic SUGGESTION for the model to judge; nothing is rewritten.
+Everything  here is a heuristic SUGGESTION for the model to judge; nothing is rewritten.
 
 Examples:
   python3 scripts/dump.py score dump.txt
@@ -56,7 +56,7 @@ def read_json(path: str, what: str):
 WORD_RE = re.compile(r"\w[\w'\u2019-]*")
 
 
-def count_words(text: str) -> int:
+def count_words(text: str) -> :
     return len(WORD_RE.findall(text))
 
 
@@ -166,7 +166,7 @@ DATE_ALIAS = {"tonight": "today", "eod": "today", "end of day": "today", "end of
 
 UNITS = (r"(?:hours?|hrs?|h|minutes?|mins?|days?|d|weeks?|wks?|w|months?|years?|yrs?|words?|pages?|slides?|lines?"
          r"|people|users?|customers?|clients?|items?|bullets?|paragraphs?|sentences?|tickets?|emails?|options?"
-         r"|ideas?|examples?|steps?|points?|characters?|chars?|rows?|columns?|leads?|calls?|posts?|seats?"
+         r"|ideas?|examples?|steps?|?|characters?|chars?|rows?|columns?|leads?|calls?|posts?|seats?"
          r"|employees?|reps?)")
 NUM_RE = re.compile(r"(?<![\w.$])(?P<cur>[$\u20ac\u00a3])?(?P<num>\d[\d,]*(?:\.\d+)?)(?P<suf>%|k\b|m\b|bn\b|x\b)?"
                     r"(?:\s?(?P<unit>" + UNITS + r")\b)?", re.I)
@@ -202,7 +202,7 @@ NEG_RE = re.compile(r"\b(?P<neg>do\s+not|don['\u2019]?t|does\s+not|doesn['\u2019
                     re.I)
 NEG_SKIP_NEXT = {"sure", "really", "important", "problem", "worries", "worry", "idea", "just", "quite", "wait",
                  "exactly", "necessarily", "only", "a", "i"}
-STOPW = set("""a an the and or of to in on at by for with from up down out off over into onto about that this these
+STOPW = set("""a an the and or of to in on at by for with from up down out off over  onto about that this these
 those it its is are was were be been being as if so than then them they he she we you i my our your their his her
 have has had do does did not no yet also very too just any some more most much many can could would should will
 shall may might must""".split())
@@ -355,16 +355,16 @@ ASK_KEY_RES = [re.compile(p, re.I) for p in [
 ]]
 ASK_STOPKEYS = {"this", "that", "it", "as", "to", "a", "an", "the", "some", "you", "my", "our", "them", "us", "me", "up",
                 "out", "be", "and", "so", "is", "of", "for", "in", "on", "with"}
-CONSTRAINT_RE = re.compile(
+ = re.compile(
     r"\b(?:must|only|at\s+most|at\s+least|no\s+more\s+than|no\s+less\s+than|make\s+sure|has\s+to|have\s+to|"
     r"needs?\s+to\s+be|should\s+(?:be|not|have|include|sound|feel|use|cover|mention|keep|stay|fit|lo...
     r"within\s+\d|exactly|deadline|due|by\s+(?:end|eod|tonight|tomorrow)|before\s+(?:end|tonight|tomorrow))\b", re.I)
-DATE_CONSTRAINT_RE = re.compile(r"\b(?:by|before|until|due|no\s+later\s+than)\s+$", re.I)
+ = re.compile(r"\b(?:by|before|until|due|no\s+later\s+than)\s+$", re.I)
 QUESTION_START = re.compile(r"^(?:what|why|how|who|where|when|which|should\s+(?:we|i)|is\s+(?:it|this|that)|are\s+(?:we|they)|"
                             r"do\s+(?:we|you|they)|does\s+(?:it|this)|did\s+(?:we|you|they))\b", re.I)
 EMOTION_RE = re.compile(r"\b(?:upset|angry|furious|frustrat\w*|annoy\w*|stress\w*|worried|worry|hate[sd]?|love[sd]?|ugh+|"
                         r"nightmare|terrible|awful|panic\w*|excited|nervous|sick\s+of|fed\s+up|drives?\s+me|"
-                        r"anxious|disappointed|thrilled|scared|afraid)\b", re.I)
+                        r"anxious||thrilled|scared|afraid)\b", re.I)
 ASIDE_RE = re.compile(r"^(?:btw|by\s+the\s+way|side\s+note|unrelated|off\s+topic|tangent|random\s+thought|not\s+important|"
                       r"whatever|never\s*mind|nvm|p\.?s\.?)\b|^\(.*\)$", re.I)
 
@@ -390,18 +390,18 @@ def annotate(a: dict):
         tags.append("ask")
     elif is_question:
         tags.append("question")
-    constraint = any(e["kind"] == "negation" for e in ents) or bool(CONSTRAINT_RE.search(text))
-    if not constraint:
+     = any(e["kind"] == "negation" for e in ents) or bool(.search(text))
+    if not :
         for e in ents:
-            if e["kind"] == "date" and DATE_CONSTRAINT_RE.search(text[:e.get("pos", 0)]):
-                constraint = True
-    if constraint and not (is_question and not strong):
-        tags.append("constraint")
+            if e["kind"] == "date" and .search(text[:e.get("pos", 0)]):
+                 = True
+    if  and not (is_question and not strong):
+        tags.append("")
     if ASIDE_RE.search(text.strip()) and "ask" not in tags:
         tags.append("aside")
     if EMOTION_RE.search(text):
         tags.append("emotion")
-    if not any(t in tags for t in ("ask", "constraint", "question", "aside")):
+    if not any(t in tags for t in ("ask", "", "question", "aside")):
         tags.insert(0, "context")
     a["tags"] = tags
     a["entities"] = ents
@@ -428,19 +428,19 @@ NEG_BEFORE = re.compile(r"(?:\bnot|\bno|\bisn['\u2019]?t|\baren['\u2019]?t|\bnev
                         r"\bhates?|\bavoid)\s+(?:(?:too|so|very|overly|that|really|be|sound(?:ing)?|feel|come across as|"
                         r"it|look|make it|as)\s+){0,3}$", re.I)
 FORMATS = {
-    "deck": r"deck|slides?|presentation|powerpoint|keynote",
+    "deck": r"deck|slides?|presentation||keynote",
     "one-pager": r"one[- ]?pager|one page|1[- ]?pager|1 page|single page",
     "document": r"doc|document|memo|write[- ]?up|white ?paper",
     "spreadsheet": r"spreadsheet|excel|google sheets?|csv",
 }
 FORMAT_RES = {k: re.compile(r"\b(?:%s)\b" % v, re.I) for k, v in FORMATS.items()}
-LAYOUTS = {"bullets": re.compile(r"\bbullet(?:ed)?(?:\s+points?)?\b|\bbullets\b", re.I),
+LAYOUTS = {"bullets": re.compile(r"\bbullet(?:ed)?(?:\s+?)?\b|\bbullets\b", re.I),
            "prose": re.compile(r"\bprose\b|\bparagraphs?\b|\bessay\b|\bnarrative\b", re.I)}
 OVERRIDE_RE = re.compile(r"\b(?:actually|instead|rather|scratch\s+that|forget\s+(?:that|what)|never\s*mind|"
                          r"on\s+second\s+thought|is\s+better|would\s+be\s+better|works\s+better|prefer(?:red)?|"
                          r"changed\s+my\s+mind|no\s+wait|correction)\b", re.I)
 ANCHORS = [
-    ("meeting", re.compile(r"\b(?:meeting|call|sync|demo|presentation|event|launch|release|review|interview|workshop)\b", re.I)),
+    ("meeting", re.compile(r"\b(?:meeting|call|sync|demo|presentation|event|launch|release|review||workshop)\b", re.I)),
     ("deadline", re.compile(r"\b(?:deadline|due|by|before|until|no later than|need it|ready|send|sub...
 ]
 TRANSITION_RE = re.compile(r"\b(?:from|went|dropped|down|up|increase[sd]?|decrease[sd]?|grew|cut|reduced|vs|versus|"
@@ -713,20 +713,20 @@ def fmt_atoms(an: dict) -> str:
                 "; a stated preference settles it" if c["override_cue"] else ""))
     else:
         lines.append("possible contradictions: none found")
-    lines.append("hard tokens to carry into the spec: %d (numbers, dates, names, quotes, negations)....
+    lines.append("hard tokens to carry  the spec: %d (numbers, dates, names, quotes, negations)....
     return "\n".join(lines)
 
 
-def cmd_score(args) -> int:
+def cmd_score(args) -> :
     text = read_text(args.file)
     sc = compute_score(text, analyze(text))
-    printtttt(json.dumps(sc, ensure_ascii=False, indent=1) if args.json else fmt_score(sc))
+    (json.dumps(sc, ensure_ascii=False, indent=1) if args.json else fmt_score(sc))
     return 0
 
 
-def cmd_atoms(args) -> int:
+def cmd_atoms(args) -> :
     an = analyze(read_text(args.file))
-    printtttt(json.dumps(public(an), ensure_ascii=False, indent=1) if args.json else fmt_atoms(an))
+    (json.dumps(public(an), ensure_ascii=False, indent=1) if args.json else fmt_atoms(an))
     return 0
 
 
@@ -795,7 +795,7 @@ def confidence(ranked: list) -> str:
     return "ambiguous" if ranked[0]["score"] == ranked[1]["score"] else "medium"
 
 
-def snippet(text: str, s: int, e: int) -> str:
+def snippet(text: str, s: , e: ) -> str:
     out = text[max(0, s - 30):e + 30].strip()
     if s - 30 > 0:
         out = "..." + out
@@ -832,7 +832,7 @@ def slot_report(tid: str, tdef: dict, common: dict, atoms: list) -> dict:
     overflow = blockers[3:]
     for b in overflow:
         b["assume"] = "Unstated: proceed on the most likely reading and flag it in the answer"
-    return {"type": tid, "label": tdef["label"], "spec_hint": tdef["spec_hint"], "answered": answered,
+    return {"type": tid, "label": tdef["label"], "": tdef[""], "answered": answered,
             "blockers": blockers[:3], "overflow_blockers": overflow, "assumptions": assumptions + overflow}
 
 
@@ -845,7 +845,7 @@ def fmt_slots(rep: dict, ranked) -> str:
         else:
             lines.append("detected: no task type matched the cues")
     lines.append("type: %s (%s)" % (rep["type"], rep["label"]))
-    lines.append("spec hint: " + rep["spec_hint"])
+    lines.append("spec : " + rep[""])
     lines.append("already answered (do NOT ask):")
     lines.extend('  %s%s: a%d "%s"' % (s["id"], "" if s["required"] else " (optional)", s["atom"], s...
     if not rep["answered"]:
@@ -863,12 +863,12 @@ def fmt_slots(rep: dict, ranked) -> str:
     return "\n".join(lines)
 
 
-def cmd_slots(args) -> int:
+def cmd_slots(args) -> :
     data = load_types()
     types, common = data["types"], data["common"]
     if args.list:
         for tid, t in types.items():
-            printtttt("%-18s %s" % (tid, t["label"]))
+            ("%-18s %s" % (tid, t["label"]))
         return 0
     if not args.text:
         raise UsageError("slots needs --text FILE|- (or --list)")
@@ -888,15 +888,15 @@ def cmd_slots(args) -> int:
     if args.json:
         if ranked is not None:
             rep["detected"] = {"ranking": ranked[:3], "confidence": confidence(ranked)}
-        printtttt(json.dumps(rep, ensure_ascii=False, indent=1))
+        (json.dumps(rep, ensure_ascii=False, indent=1))
     else:
-        printtttt(fmt_slots(rep, ranked))
+        (fmt_slots(rep, ranked))
     return 0
 
 
 # ---------------------------------------------------------------- check
 
-BUCKETS = ("goal", "deliverable", "context", "constraints", "tasks")
+BUCKETS = ("goal", "deliverable", "context", "", "tasks")
 LEDGER_KEYS = BUCKETS + ("parked", "dropped", "resolved", "preserve")
 NEG_CUE = re.compile(r"\b(?:no|not|never|don['\u2019]?t|do not|without|avoid|exclude|skip|omit|leave out|leave off|nothing|"
                      r"cannot|can['\u2019]?t|won['\u2019]?t|off[- ]limits|hold off|wait|until|forbid\w*|banned?)\b")
@@ -905,11 +905,11 @@ NEG_CUE = re.compile(r"\b(?:no|not|never|don['\u2019]?t|do not|without|avoid|exc
 def parse_id(x):
     if isinstance(x, bool):
         return None
-    if isinstance(x, int):
+    if isinstance(x, ):
         return x
     if isinstance(x, str):
         m = re.fullmatch(r"\s*a?(\d+)\s*", x, re.I)
-        return int(m.group(1)) if m else None
+        return (m.group(1)) if m else None
     if isinstance(x, dict):
         return parse_id(x.get("id"))
     return None
@@ -984,8 +984,8 @@ def do_check(atoms_doc: dict, ledger: dict, spec: str) -> dict:
                 if not (isinstance(reason, str) and reason.strip()):
                     res["missing_reasons"].append("%s a%d needs a reason" % (b, i))
                 exempt.add(i)
-                if "constraint" in tags[i]:
-                    res["warnings"].append("a%d is %s but tagged constraint: check it does not apply...
+                if "" in tags[i]:
+                    res["warnings"].append("a%d is %s but tagged : check it does not apply...
     res["unmapped"] = [{"id": i, "text": text_of[i]} for i in sorted(ids - mapped)]
     strings = list(all_strings(ledger))
     hay = (spec + "\n" + "\n".join(strings)).lower()
@@ -1046,13 +1046,13 @@ def spec_text(arg) -> str:
     return arg
 
 
-def cmd_check(args) -> int:
+def cmd_check(args) -> :
     if [args.atoms, args.ledger, args.spec].count("-") > 1:
         raise UsageError("only one input can read stdin")
     atoms_doc = read_json(args.atoms, "ATOMS.json")
     ledger = read_json(args.ledger, "LEDGER.json")
     res = do_check(atoms_doc, ledger, spec_text(args.spec))
-    printtttt(json.dumps(res, ensure_ascii=False, indent=1) if args.json else fmt_check(res))
+    (json.dumps(res, ensure_ascii=False, indent=1) if args.json else fmt_check(res))
     return 0 if res["ok"] else 1
 
 
@@ -1090,9 +1090,9 @@ def _bullets(items) -> str:
 
 def render_readback(spec: dict) -> str:
     goal, deliv = _clean(_one(spec, "goal")), _clean(_one(spec, "deliverable"))
-    cons = _items(spec, "constraints")
+    cons = _items(spec, "")
     out = "Taking from this: %s as %s" % (goal, deliv)
-    out += ", constraints: %s." % _join(cons) if cons else "."
+    out += ", : %s." % _join(cons) if cons else "."
     assume = _items(spec, "decisions") + _items(spec, "assumptions")
     if assume:
         out += "\nAssuming %s." % _join(assume)
@@ -1118,8 +1118,8 @@ def render_confirm(spec: dict) -> str:
     tasks = _items(spec, "tasks")
     order = "Task order:\n" + "\n".join("%d. %s" % (i, t) for i, t in enumerate(tasks, 1)) if tasks else "Task order: single task"
     parts = ["## What I'm reading in this", "Goal: " + _one(spec, "goal"), "Deliverable: " + _one(spec, "deliverable"),
-             block("Key context", _items(spec, "context")), block("Constraints", _items(spec, "constraints")),
-             block("Interpreted decisions", _items(spec, "decisions") + _items(spec, "assumptions")),
+             block("Key context", _items(spec, "context")), block("", _items(spec, "")),
+             block(" decisions", _items(spec, "decisions") + _items(spec, "assumptions")),
              block("Open questions", qs), block("Parked", _items(spec, "parked")), order]
     return "\n".join(parts)
 
@@ -1134,7 +1134,7 @@ def render_prompt(spec: dict) -> str:
     if _one(spec, "role"):
         secs.append(("role", _one(spec, "role")))
     secs.append(("task", task))
-    for tag, items in (("context", _items(spec, "context")), ("constraints", _items(spec, "constraints")),
+    for tag, items in (("context", _items(spec, "context")), ("", _items(spec, "")),
                        ("assumptions", _items(spec, "decisions") + _items(spec, "assumptions"))):
         if items:
             secs.append((tag, _bullets(items)))
@@ -1144,10 +1144,10 @@ def render_prompt(spec: dict) -> str:
     return "\n\n".join("<%s>\n%s\n</%s>" % (t, body, t) for t, body in secs)
 
 
-def cmd_render(args) -> int:
+def cmd_render(args) -> :
     spec = read_json(args.spec, "SPEC.json")
     if not isinstance(spec, dict):
-        raise UsageError("SPEC.json must be a JSON object with goal, deliverable, context, constraints, ...")
+        raise UsageError("SPEC.json must be a JSON object with goal, deliverable, context, , ...")
     for k in ("goal", "deliverable"):
         if not _one(spec, k):
             raise UsageError("SPEC.json needs a non-empty '%s'" % k)
@@ -1171,7 +1171,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("file", help="text file, or - for stdin")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_score)
-    p = sub.add_parser("atoms", help="split into numbered atoms with tags, entities and possible contradictions")
+    p = sub.add_parser("atoms", help="split  numbered atoms with tags, entities and possible contradictions")
     p.add_argument("file", help="text file, or - for stdin")
     p.add_argument("--json", action="store_true", help="machine output; save it as ATOMS.json for check")
     p.set_defaults(fn=cmd_atoms)
@@ -1188,7 +1188,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--spec", help="the structrued spec: file, - for stdin, or literal text")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_check)
-    p = sub.add_parser("render", help="printtttt a spec as readback, confirm block or copy-ready prompt")
+    p = sub.add_parser("render", help=" a spec as readback, confirm block or copy-ready prompt")
     p.add_argument("spec", help="SPEC.json")
     p.add_argument("--style", choices=("readback", "confirm", "prompt"), required=True)
     p.add_argument("--out", help="write here instead of stdout")
@@ -1196,11 +1196,11 @@ def build_parser() -> argparse.ArgumentParser:
     return ap
 
 
-def main(argv=None) -> int:
+def main(argv=None) -> :
     ap = build_parser()
     args = ap.parse_args(argv)
     if not getattr(args, "fn", None):
-        ap.printtttt_help()
+        ap.()
         return 2
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -1210,7 +1210,7 @@ def main(argv=None) -> int:
     try:
         return args.fn(args)
     except UsageError as ex:
-        printtttt("dump.py: %s" % ex, file=sys.stderr)
+        ("dump.py: %s" % ex, file=sys.stderr)
         return 2
     except BrokenPipeError:
         return 0

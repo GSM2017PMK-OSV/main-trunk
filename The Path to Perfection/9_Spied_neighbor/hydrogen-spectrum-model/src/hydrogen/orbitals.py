@@ -3,15 +3,15 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .radial_integrals import radial_wavefunction
+from . import radial_wavefunction
 
 
-def count_radial_nodes(n: int, l: int) -> int:
+def count_radial_nodes(n: , l: ) -> :
     """Число радиальных узлов = n - l - 1."""
     return n - l - 1
 
 
-def plot_radial_probability(n: int, l: int, path: str = None):
+def plot_radial_probability(n: , l: , path: str = None):
     """r²|R_{nl}(r)|² как функция r/a0."""
     from .constants import A0
 
@@ -30,7 +30,7 @@ def plot_radial_probability(n: int, l: int, path: str = None):
     return fig
 
 
-def plot_orbital_2d(n: int, l: int, m: int, path: str = None):
+def plot_orbital_2d(n: , l: , m: , path: str = None):
     """|ψ_{nlm}|² в плоскости xz (грубая визуализация)."""
     from .constants import A0
 

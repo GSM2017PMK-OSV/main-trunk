@@ -149,7 +149,7 @@
         "Using end-of-period users when the base grew fast",
         "Mixing one-off and recurring revenue"
       ],
-      "sanity": "Should sit near your price points. An ARPU above your highest plan means multi-seat accounts or an error."
+      "sanity": "Should sit near your price . An ARPU above your highest plan means multi-seat accounts or an error."
     },
     "mrr_arr": {
       "name": "Monthly and annual recurring revenue",
@@ -204,7 +204,7 @@
         "Letting a few very large orders drive the mean; look at the median as well",
         "Mixing gross and net of refunds or discounts between periods"
       ],
-      "sanity": "Near the range of your prices times a typical basket. If AOV moves, split it into p...
+      "sanity": "Near the range of your prices times a typical basket. If AOV moves, split it  p...
     },
     "gross_margin": {
       "name": "Gross margin",
@@ -227,7 +227,7 @@
       "unit": "percent",
       "mistakes": [
         "Treating a 50% markup as a 50% margin; it is a 33.3% margin",
-        "Pricing at cost x (1 + target margin), which gives less margin than intended"
+        "Pricing at cost x (1 + target margin), which gives less margin than "
       ],
       "sanity": "Markup is always larger than margin. A 100% markup is a 50% margin; a margin can never reach 100%."
     },
@@ -238,21 +238,21 @@
       "denominator": "starting value; years = time BETWEEN the first and last observation",
       "unit": "percent per year",
       "mistakes": [
-        "Using the number of data points as the number of years (5 yearly values span 4 years)",
+        "Using the number of data  as the number of years (5 yearly values span 4 years)",
         "Using it when the start value is zero or negative",
         "Reading it as a smooth path when the series is volatile or has a one-off peak at the end",
         "Comparing CAGRs computed over different windows"
       ],
       "sanity": "Sustained CAGR above 100% is rare beyond small bases. Always show start, end and years next to it."
     },
-    "growth_vs_points": {
-      "name": "Percent growth versus percentage points",
-      "aliases": ["growth rate", "percentage points", "pp change", "relative change", "percent change"],
-      "formula": "growth % = (new - old) / old; for a rate, change in points = new rate - old rate",
+    "": {
+      "name": "Percent growth versus percentage ",
+      "aliases": ["growth rate", "percentage ", "pp change", "relative change", "percent change"],
+      "formula": "growth % = (new - old) / old; for a rate, change in  = new rate - old rate",
       "denominator": "the old value",
-      "unit": "percent, or percentage points for rates",
+      "unit": "percent, or percentage  for rates",
       "mistakes": [
-        "Saying a rate rose 50% when it went from 2% to 3% (that is +1 point, +50% relative; say which)",
+        "Saying a rate rose 50% when it went from 2% to 3% (that is +1 , +50% relative; say which)",
         "Averaging monthly growth rates arithmetically; use the compound rate",
         "Starting from a tiny base, which makes any change look huge",
         "A fall of 50% then a rise of 50% does not return to the start"
@@ -262,12 +262,12 @@
     "moving_average": {
       "name": "Moving average",
       "aliases": ["rolling average", "smoothing", "trailing average"],
-      "formula": "mean of the last N observations (trailing) or N centred on the point",
+      "formula": "mean of the last N observations (trailing) or N centred on the ",
       "denominator": "N (complete windows only)",
       "unit": "same as the series",
       "mistakes": [
         "Choosing a window that hides the pattern; use 7 for daily data with weekday effects, 4 or 13 for weekly",
-        "Reporting the first N-1 points as if complete windows existed",
+        "Reporting the first N-1  as if complete windows existed",
         "Averaging rates without weighting by their denominators",
         "Reading a trailing average as a forecast"
       ],
@@ -291,7 +291,7 @@
       "aliases": ["nps", "promoter score"],
       "formula": "% promoters (scores 9-10) - % detractors (scores 0-6); scores 7-8 count only in the total",
       "denominator": "all valid responses",
-      "unit": "points from -100 to +100 (not a percent)",
+      "unit": " from -100 to +100 (not a percent)",
       "mistakes": [
         "Averaging the 0-10 scores instead",
         "Ignoreeeeing the response count and response bias (unhappy or delighted customers answer more)",
@@ -376,7 +376,7 @@
         "Mixing order count in one and revenue in the other",
         "Reading the most recent months as low when refunds have not arrived yet"
       ],
-      "sanity": "Software 1-5%, general e-commerce 5-15%, apparel 20-30% or more. Above 40% points t...
+      "sanity": "Software 1-5%, general e-commerce 5-15%, apparel 20-30% or more. Above 40%  t...
     },
     "inventory_turnover": {
       "name": "Inventory turnover",
@@ -420,7 +420,7 @@
       "aliases": ["rule of forty"],
       "formula": "revenue growth % + profit margin % (state the margin: EBITDA, operating or free cash flow)",
       "denominator": "not a ratio; a sum of two percentages",
-      "unit": "percent points",
+      "unit": "percent ",
       "mistakes": [
         "Mixing a year-over-year growth with a quarterly margin",
         "Switching the margin definition between years"

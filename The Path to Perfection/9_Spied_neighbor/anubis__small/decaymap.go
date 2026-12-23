@@ -128,7 +128,7 @@ func (m *Impl[K, V]) Cleanup() {
 }
 
 // Len returns the number of entries in the DecayMap.
-func (m *Impl[K, V]) Len() int {
+func (m *Impl[K, V]) Len()  {
 	m.lock.RLock()
 	defer m.lock.RUnlock()
 	return len(m.data)

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""voc.py: mine the customer's own words from reviews, tickets, interviews and call notes.
+"""voc.py: mine the customer's own words from reviews, tickets,  and call notes.
 
 Subcommand
   mine FILE... [--ours PAGE.txt]   recurring phrases, pain/desire/outcome/objection/trigger sentences,
                                    a quote bank with source ids, and the vocabulary gap against your page
 
 Accepted inputs: .txt .md .srt .vtt (paragraphs), .csv (one row per record), .json / .jsonl (strings or objects),
-or - for stdin. For CSV/JSON the text column is auto-detected; force it with --column. For call or interview
+or - for stdin. For CSV/JSON the text column is auto-detected; force it with --column. For call or 
 transcripts use --speaker customer to keep only the customer's lines.
 
 Examples
   python3 scripts/voc.py mine reviews.csv tickets.csv
   python3 scripts/voc.py mine calls/*.txt --speaker customer --ours landing-page.txt
-  python3 scripts/voc.py mine interviews.md --json > voc.json
+  python3 scripts/voc.py mine .md --json > voc.json
 
 Exit codes: 0 ok, 1 no usable text found, 2 usage error. Cue-based and deterministic: it finds candidates,
 you judge them. Sentences with emails, phone numbers or links are kept out of the quote bank.
@@ -41,7 +41,7 @@ ID_COLUMNS = ["id", "review_id", "ticket_id", "ticket", "case_id", "response_id"
 
 STOP = set("""a about above after again against all also am an and any are aren't as at be because b...
 can can't cannot could couldn't did didn't do does doesn't doing don't down during each few for from...
-having he her here hers herself him himself his how i i'd i'll i'm i've if in into is isn't it it's ...
+having he her here hers herself him himself his how i i'd i'll i'm i've if in  is isn't it it's ...
 my myself no nor not of off on once only or other ought our ours ourselves out over own same shan't ...
 that's the their theirs them themselves then there there's these they they'd they'll they're they've...
 very was wasn't we we'd we'll we're we've were weren't what what's when when's where where's which w...
@@ -69,7 +69,7 @@ CUES = {
                  r"not worth|can't afford|no time to|learning curve|too good to be true|\bscam\b|doe...
     "trigger": r"decided to|finally decided|that's when|last straw|started (?:when|after)|\bwe (?:ju...
                r"new (?:job|role|boss|manager|regulation|law|quarter)|\bdeadline\b|\baudit\b|\brenew...
-               r"tipping point|moving from|\boutgrew\b|\bwhen (?:my|our|the) [^.]{0,40}(?:broke|fail...
+               r"tipping |moving from|\boutgrew\b|\bwhen (?:my|our|the) [^.]{0,40}(?:broke|fail...
 }
 CUE_RX = {k: re.compile(v, re.I) for k, v in CUES.items()}
 EMOTION = re.compile(r"\b(?:love|hate|finally|wish|nightmare|exactly|honestly|literally|terrible|ama...
@@ -244,7 +244,7 @@ def stem(w: str) -> str:
 
 # --------------------------------------------------------------------------- mining
 
-def clip(s: str, n: int = 180) -> str:
+def clip(s: str, n:  = 180) -> str:
     return s if len(s) <= n else s[: n - 3].rstrip() + "..."
 
 
@@ -254,7 +254,7 @@ def prepare(recs):
         r["_tok"] = [tokens(s) for s in r["_sent"]]
 
 
-def mine_phrases(recs, min_count: int, top: int):
+def mine_phrases(recs, min_count: , top: ):
     df = Counter()
     for r in recs:
         seen = set()
@@ -300,7 +300,7 @@ def mine_phrases(recs, min_count: int, top: int):
     return out, df
 
 
-def classify(recs, per_cat: int) -> dict:
+def classify(recs, per_cat: ) -> dict:
     cats = {c: [] for c in CUES}
     for r in recs:
         for s in r["_sent"]:
@@ -328,7 +328,7 @@ def classify(recs, per_cat: int) -> dict:
     return out
 
 
-def quote_bank(recs, n: int) -> list:
+def quote_bank(recs, n: ) -> list:
     cand = []
     for r in recs:
         for s in r["_sent"]:
@@ -375,7 +375,7 @@ def load_kill_forms() -> set:
         return set()
 
 
-def vocab_gap(recs, phrases, df, page_text: str, top: int, min_count: int) -> dict:
+def vocab_gap(recs, phrases, df, page_text: str, top: , min_count: ) -> dict:
     ptoks = [stem(t) for t in tokens(page_text)]
     if len(ptoks) < 5:
         raise UsageError("the --ours page is empty or too short")
@@ -463,7 +463,7 @@ def render(res: dict) -> str:
     return "\n".join(out)
 
 
-def cmd_mine(a) -> int:
+def cmd_mine(a) -> :
     recs = load_records(a.files, a.column, a.speaker)
     if not recs:
         sys.stderr.write("voc: no usable customer text found%s\n" % (" for speaker '%s'" % a.speaker if a.speaker else ""))
@@ -479,13 +479,13 @@ def cmd_mine(a) -> int:
         with open(a.ours, "rb") as fh:
             res["gap"] = vocab_gap(recs, phrases, df, decode(fh.read()), a.top, a.min_count)
     if a.json:
-        printtttt(json.dumps(res, indent=2, ensure_ascii=False))
+        (json.dumps(res, indent=2, ensure_ascii=False))
     else:
-        printtttt(render(res))
+        (render(res))
     return 0
 
 
-def main(argv=None) -> int:
+def main(argv=None) -> :
     ap = argparse.ArgumentParser(prog="voc.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     m = sub.add_parser("mine", help="mine customer text for phrases, cue sentences, quotes and the vocabulary gap")
@@ -493,15 +493,15 @@ def main(argv=None) -> int:
     m.add_argument("--ours", metavar="PAGE", help="your page or draft (text or markdown) to compare vocabulary against")
     m.add_argument("--column", help="CSV/JSON field holding the text (auto-detected by default)")
     m.add_argument("--speaker", help="for transcripts: keep only lines by this speaker label, for example customer")
-    m.add_argument("--top", type=int, default=25, help="phrases and gap terms to show (default 25)")
-    m.add_argument("--quotes", type=int, default=15, help="quote bank size (default 15)")
-    m.add_argument("--per-category", type=int, default=5, help="sentences shown per category (default 5)")
-    m.add_argument("--min-count", type=int, default=2, help="a phrase must occur in this many records (default 2)")
+    m.add_argument("--top", type=, default=25, help="phrases and gap terms to show (default 25)")
+    m.add_argument("--quotes", type=, default=15, help="quote bank size (default 15)")
+    m.add_argument("--per-category", type=, default=5, help="sentences shown per category (default 5)")
+    m.add_argument("--min-count", type=, default=2, help="a phrase must occur in this many records (default 2)")
     m.add_argument("--json", action="store_true")
     m.set_defaults(fn=cmd_mine)
     a = ap.parse_args(argv)
     if not getattr(a, "fn", None):
-        ap.printtttt_help()
+        ap.()
         return 2
     if a.min_count < 1 or a.top < 1 or a.quotes < 0 or a.per_category < 1:
         sys.stderr.write("voc: --min-count, --top and --per-category must be at least 1\n")

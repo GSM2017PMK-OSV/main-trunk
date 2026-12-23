@@ -24,7 +24,7 @@ except ImportError:
     SYMPY_AVAILABLE = False
 
 
-def verify_causal_invariance_z3(depth: int = 2) -> dict:
+def verify_causal_invariance_z3(depth:  = 2) -> dict:
     """
     Проверка: для булевой алгебры переписывания
     порядок применения правил не влияет на предел.
@@ -59,7 +59,7 @@ def verify_hypergraph_invariants(h) -> dict:
         "degree_sum_equals_2x_edges_for_graph": (
             sum(h.degree(v) for v in h.vertices) == 2 * len(h.edges) if all(len(e) == 2 for e in h.edges) else None
         ),
-        "fingerprinttttt_stable": (h.fingerprinttttt() == h.fingerprinttttt()),
+        "": (h.() == h.()),
     }
     return {
         "checks": checks,

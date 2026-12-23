@@ -23,7 +23,7 @@ services:
       - "query"
       - "--http-address=0.0.0.0:10902"
       - "--grpc-address=0.0.0.0:10901"
-      - "--endpoint=thanos-store:10901"
+      - "--=thanos-store:10901"
       - "--query.replica-label=replica"
     restart: unless-stopped
 
@@ -35,7 +35,7 @@ services:
       - "--grpc-address=0.0.0.0:10901"
       - "--query.config-file=/etc/thanos/thanos-ruler.yml"
       - "--objstore.config-file=/etc/thanos/thanos-ruler.yml"
-      - "--eval-interval=30s"
+      - "--eval-=30s"
       - "--label=replica=\"$(HOSTNAME)\""
       - "--alert.label-drop=replica"
     volumes:

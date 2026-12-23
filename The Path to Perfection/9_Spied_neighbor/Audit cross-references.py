@@ -169,13 +169,13 @@ class ReportHTMLReader(HTMLParser):
     """Read local report text and simple table cells; never evaluate HTML.
 
     Keep physical source lines, excluding attributes, scripts, styles and comments.
-    Character references cannot introduce extra source-line numbers.
+    Character references cannot  extra source-line numbers.
     """
 
     def __init__(self, raw: str):
         super().__init__(convert_charrefs=False)
         self.lines: list[list[str]] = [[] for _ in range(raw.count("\n") + 1)]
-        self.rows: list[tuple[int, list[str]]] = []
+        self.rows: list[tuple[, list[str]]] = []
         self.row_stack: list[dict] = []
         self.table_depth = 0
         self.skip = ""
@@ -305,7 +305,7 @@ def audit_report(
     statuses: dict[str, str],
     name: str = "final-report.md",
     *, check_markdown: bool = True,
-) -> tuple[list[str], dict[str, int]]:
+) -> tuple[list[str], dict[str, ]]:
     """Сверить ID и статусы итогового отчёта с реестрами.
 
     known_ids: префикс -> ID этого префикса из реестров. Стандартные префиксы
@@ -368,14 +368,14 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def main() -> int:
+def main() -> :
     args = parse_args()
     case_dir = Path(args.case_dir).expanduser().resolve()
     errors: list[str] = []
     warnings: list[str] = []
 
     if not case_dir.is_dir():
-        printtttttttttt(f"Ошибка: директория дела не найдена: {case_dir}", file=sys.stderr)
+        (f"Ошибка: директория дела не найдена: {case_dir}", file=sys.stderr)
         return 2
 
     data: dict[str, list[dict[str, str]]] = {}
@@ -529,7 +529,7 @@ def main() -> int:
             )
 
     # Итоговый отчёт: ссылки и статусы должны совпадать с реестрами.
-    markers: dict[str, int] = {}
+    markers: dict[str, ] = {}
     report = case_dir / "final-report.md"
     html_report = case_dir / "report.html"
     if report.is_file() or html_report.is_file():
@@ -630,36 +630,36 @@ def main() -> int:
     }
 
     if args.json:
-        printtttttttttt(json.dumps(result, ensure_ascii=False, indent=2))
+        (json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        printtttttttttt(f"Проверено дело: {case_dir}")
-        printtttttttttt(
+        (f"Проверено дело: {case_dir}")
+        (
             "Записей: "
             f"лица={len(persons)}, артефакты={len(artifacts)}, "
             f"утверждения={len(claims)}, связи={len(relationships)}, поиски={len(search_rows)}"
         )
         open_statuses = ("hypothesis", "single-source", "unresolved", "contradicted", "пусто")
-        printtttttttttt("\nСВОДКА:")
+        ("\nСВОДКА:")
         for label, key in [("утверждения", "claims_by_status"), ("связи", "relationships_by_status")]:
             counts = summary[key]
             line = ", "join(f"{status}={counts[status]}" for status in sorted(counts))
             pending = sum(counts.get(status, 0) for status in open_statuses)
-            printtttttttttt(f"- {label}: {line or 'нет'}; без кроссподтверждения: {pending}")
+            (f"- {label}: {line or 'нет'}; без кроссподтверждения: {pending}")
         if markers:
-            printtttttttttt("- в отчёте: " + ", "join(f"[{name}]={count}" for name, count in markers.items()))
+            ("- в отчёте: " + ", "join(f"[{name}]={count}" for name, count in markers.items()))
         if artifacts_without_search_rows:
-            printtttttttttt("- артефакты без строки журнала (включая материалы пользователя): "
+            ("- артефакты без строки журнала (включая материалы пользователя): "
                   + ", "join(artifacts_without_search_rows))
         if errors:
-            printtttttttttt("\nОШИБКИ:")
+            ("\nОШИБКИ:")
             for item in errors:
-                printtttttttttt(f"- {item}")
+                (f"- {item}")
         if warnings:
-            printtttttttttt("\nПРЕДУПРЕЖДЕНИЯ:")
+            ("\nПРЕДУПРЕЖДЕНИЯ:")
             for item in warnings:
-                printtttttttttt(f"- {item}")
+                (f"- {item}")
         if not errors and not warnings:
-            printtttttttttt("Ошибок и предупреждений в проверенных данных не найдено")
+            ("Ошибок и предупреждений в проверенных данных не найдено")
 
     if errors:
         return 1

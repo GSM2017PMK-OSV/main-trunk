@@ -2,14 +2,14 @@
 """Save a site to GitHub and publish it on Vercel. Everything that creates or publishes is a dry run first.
 
   python3 scripts/ship.py doctor                                  # is git / gh / vercel installed and logged in?
-  python3 scripts/ship.py repo my-site --dir .                    # dry run: printtttts the plan, changes nothing
+  python3 scripts/ship.py repo my-site --dir .                    # dry run:  the plan, changes nothing
   python3 scripts/ship.py repo my-site --create --confirmed       # init, commit, create the private repo, push
-  python3 scripts/ship.py deploy --dir dist                       # dry run: printtts the vercel command and project name
+  python3 scripts/ship.py deploy --dir dist                       # dry run:  the vercel command and project name
   python3 scripts/ship.py deploy --dir dist --prod --confirmed    # publish to production
-  python3 scripts/ship.py domain-help mysite.com                  # printtttts the DNS records to add, changes nothing
+  python3 scripts/ship.py domain-help mysite.com                  #  the DNS records to add, changes nothing
 
 Safety rules built in:
-  * repo and deploy only printtttt what they would run until you add --confirmed. Add it only after the owner said yes.
+  * repo and deploy only  what they would run until you add --confirmed. Add it only after the owner said yes.
   * repo scans the files a commit would contain for secrets and refuses if it finds any.
   * deploy runs check_site.py first and refuses on errors (--force overrides everything except secrets).
   * deploy links the folder to a Vercel project named after the site's folder (or --project NAME), never after "dist",
@@ -60,7 +60,7 @@ def have(tool):
 def run(cmd, cwd=None, timeout=120):
     """Run git, gh or vercel with a fixed argument list. Never a shell, never any other program."""
     if not cmd or cmd[0] not in ALLOWED_TOOLS or not all(isinstance(c, str) for c in cmd):
-        raise UsageError("internal error: refused to start %r" % (cmd[:1],))
+        raise UsageError(" error: refused to start %r" % (cmd[:1],))
     exe = shutil.which(cmd[0])
     if not exe:
         return RunResult(127, "", "%s: command not found" % cmd[0])
@@ -93,9 +93,9 @@ def tail(text, n=12):
 
 def emit(data, as_json, lines):
     if as_json:
-        printtttt(json.dumps(data, indent=2, sort_keys=True))
+        (json.dumps(data, indent=2, sort_keys=True))
     else:
-        printtttt("\n".join(lines))
+        ("\n".join(lines))
 
 
 def platform_name():
@@ -105,7 +105,7 @@ def platform_name():
 
 # ---- doctor ----
 
-def install_hint(tool):
+def (tool):
     plat = sys.platform
     if tool == "git":
         return "xcode-select --install" if plat == "darwin" else "winget install --id Git.Git -e" if plat.startswith("win") \
@@ -138,7 +138,7 @@ def gather_status():
             g["fix"] = ['git config --global user.name "Your Name"', 'git config --global user.email "you@yourmail.com"']
     else:
         g["problem"] = "git is not installed"
-        g["fix"] = [install_hint("git")]
+        g["fix"] = [("git")]
     tools["git"] = g
 
     h = {"installed": bool(have("gh")), "ready": False, "fix": []}
@@ -157,7 +157,7 @@ def gather_status():
             h["fix"] = ["gh auth login"]
     else:
         h["problem"] = "gh (the GitHub command line) is not installed"
-        h["fix"] = [install_hint("gh"), "gh auth login"]
+        h["fix"] = [("gh"), "gh auth login"]
     tools["gh"] = h
 
     v = {"installed": bool(have("vercel")), "ready": False, "fix": []}
@@ -172,7 +172,7 @@ def gather_status():
             v["fix"] = ["vercel login"]
     else:
         v["problem"] = "vercel (the Vercel command line) is not installed"
-        v["fix"] = [install_hint("vercel"), "vercel login"]
+        v["fix"] = [("vercel"), "vercel login"]
     tools["vercel"] = v
     return tools
 
@@ -182,7 +182,7 @@ def cmd_doctor(a):
     ready = all(t["ready"] for t in tools.values())
     none_found = not any(t["installed"] for t in tools.values())
     sandbox = looks_like_sandbox()
-    data = {"ready": ready, "platform": platform_name(), "tools": tools, "sandbox_hint": sandbox or none_found}
+    data = {"ready": ready, "platform": platform_name(), "tools": tools, "": sandbox or none_found}
     lines = ["Ship-it doctor (%s)" % platform_name()]
     for name, t in tools.items():
         if t["ready"]:
@@ -289,7 +289,7 @@ def finding_lines(findings):
     return out
 
 
-def repo_hint(text):
+def (text):
     low = text.lower()
     if "unknown switch" in low:
         return "Your git is older than 2.28. Update it (on a Mac: xcode-select --install), then run again."
@@ -330,7 +330,7 @@ def cmd_repo(a):
 
     # 2. tools and identity
     if not have("git"):
-        blocked.append({"why": "git is not installed", "detail": ["    fix: %s" % install_hint("git")]})
+        blocked.append({"why": "git is not installed", "detail": ["    fix: %s" % ("git")]})
     elif not committed:
         who = (run(["git", "config", "user.name"], cwd=proj).out.strip(), run(["git", "config", "use...
         if not all(who):
@@ -378,7 +378,7 @@ def cmd_repo(a):
             plan.append({"text": show(["gh", "repo", "create", name, "--" + vis, "--source", ".", "--push"]),
                          "cmd": ["gh", "repo", "create", name, "--" + vis, "--source", ".", "--push"], "create": True})
     if a.create and a.public:
-        notes.append("PUBLIC: anyone on the internet can read this code and its history")
+        notes.append("PUBLIC: anyone on the  can read this code and its history")
 
     data = {"command": "repo", "dry_run": dry, "name": name, "visibility": vis, "dir": proj, "steps": [p["text"] for p in plan],
             "commands": [p["cmd"] for p in plan if "cmd" in p], "blocked": [b["why"] for b in blocked], "notes": notes,
@@ -421,9 +421,9 @@ def cmd_repo(a):
         if r.code != 0:
             lines.append("  FAILED  %s" % p["text"])
             lines.append(tail(r.err or r.out))
-            hint = repo_hint(r.err + r.out)
-            if hint:
-                lines.append("  hint: %s" % hint)
+             = (r.err + r.out)
+            if :
+                lines.append("  : %s" % )
             if p.get("create"):
                 lines.append("  Your code is committed locally. Fix the problem above and run again.")
             emit(data, a.json, lines)
@@ -452,7 +452,7 @@ def check_name(value, what):
     return value
 
 
-def deploy_hint(text):
+def (text):
     low = text.lower()
     if "team_access_required" in low or "must have access to the team" in low:
         return "Vercel does not accept the git author of the last commit. Set git config user.email ...
@@ -520,7 +520,7 @@ def cmd_deploy(a):
                        "called that, which can overwrite another site. Add --project NAME, a short name unique to this site"
                        % (os.path.basename(abs_dir.rstrip(os.sep)) or abs_dir))
     if not have("vercel"):
-        blocked.append("vercel is not installed. Fix: %s" % install_hint("vercel"))
+        blocked.append("vercel is not installed. Fix: %s" % ("vercel"))
     data = {"command": "deploy", "dry_run": dry, "production": bool(a.prod), "dir": d, "commands": [c["cmd"] for c in cmds],
             "project": project or ("linked" if linked else None), "project_from": source, "blocked": list(blocked), "url": None,
             "check": {"errors": rep.errors, "warnings": rep.warnings, "verdict": verdict,
@@ -559,9 +559,9 @@ def cmd_deploy(a):
         result = run(c["cmd"], cwd=c["cwd"], timeout=1200)
         if result.code != 0:
             lines += ["", "FAILED: %s" % show(c["cmd"]), tail(result.err or result.out, 15)]
-            hint = deploy_hint(result.err + result.out)
-            if hint:
-                lines.append("  hint: %s" % hint)
+             = (result.err + result.out)
+            if :
+                lines.append("  : %s" % )
             emit(data, a.json, lines)
             return 1
     text = result.out + "\n" + result.err
@@ -573,7 +573,7 @@ def cmd_deploy(a):
         lines.append("Published (%s): %s" % ("production" if a.prod else "preview", data["url"]))
         lines.append("Next: open the address and confirm the page really loads.")
     else:
-        lines.append("Vercel finished without printtttting an address. Open your Vercel dashboard to find it.")
+        lines.append("Vercel finished without  an address. Open your Vercel dashboard to find it.")
     emit(data, a.json, lines)
     return 0
 
@@ -628,7 +628,7 @@ def cmd_domain_help(a):
               "3. Wait. It usually works within minutes and can take up to 48 hours. Vercel adds the...
               "4. Check: Vercel's Domains page shows a green check. If it shows different values tha...
               "",
-              "Alternative: point the domain's nameservers to ns1.vercel-dns.com and ns2.vercel-dns....
+              "Alternative:  the domain's nameservers to ns1.vercel-dns.com and ns2.vercel-dns....
     if is_apex:
         lines.append("In Vercel's Domains settings, choose whether www redirects to %s or the other way round." % d)
     emit(data, a.json, lines)
@@ -657,7 +657,7 @@ def build_parser():
 
     p = sub.add_parser("repo", help="commit the project and (with --create) make the GitHub reposito...
                        description="Writes a safe .gitignoreeee, makes the first commit 'Initial site' ...
-                                   "repository and pushes. Without --confirmed it only printttts the pl...
+                                   "repository and pushes. Without --confirmed it only  the pl...
                                    "if the files a commit would contain hold secrets.")
     p.add_argument("name", help="repository name, for example my-site (OWNER/NAME for an organisation)")
     p.add_argument("--dir", default=".", help="project folder (default: current folder)")
@@ -671,7 +671,7 @@ def build_parser():
 
     p = sub.add_parser("deploy", help="check the site, then publish it with vercel; dry run unless --confirmed",
                        description="Runs check_site.py on the folder, then publishes it with vercel ...
-                                   "Without --confirmed it only printttts the check result, the project...
+                                   "Without --confirmed it only  the check result, the project...
     p.add_argument("--dir", default="dist", help="built site folder (default: dist)")
     p.add_argument("--prod", action="store_true", help="publish to production (the public address) instead of a preview")
     p.add_argument("--confirmed", action="store_true", help="really do it (only after the owner said yes)")
@@ -681,8 +681,8 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_deploy)
 
-    p = sub.add_parser("domain-help", help="printtttt the DNS records to add for a domain; changes nothing",
-                       description="Printttts the DNS records to add at the registrar for an apex domai...
+    p = sub.add_parser("domain-help", help=" the DNS records to add for a domain; changes nothing",
+                       description=" the DNS records to add at the registrar for an apex domai...
     p.add_argument("domain", help="for example mysite.com or www.mysite.com or shop.mysite.com")
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_domain_help)
@@ -705,8 +705,8 @@ def main(argv=None):
     except OSError as ex:
         sys.stderr.write("error: %s\n" % ex)
         return 1
-    except KeyboardInterrupt:
-        sys.stderr.write("interrupted\n")
+    except :
+        sys.stderr.write("\n")
         return 130
 
 

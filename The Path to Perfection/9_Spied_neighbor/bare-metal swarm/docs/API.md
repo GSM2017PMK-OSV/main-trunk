@@ -29,7 +29,7 @@
 
 ## `swarm.quorum`
 
-- `bft_quorum(n_nodes) -> int` — `⌊2N/3⌋ + 1`.
+- `bft_quorum(n_nodes) -> ` — `⌊2N/3⌋ + 1`.
 - `compromise_probability(n_nodes, p) -> float` — биномиальный хвост.
 - `chernoff_bound(n_nodes, p) -> float` — экспоненциальная верхняя граница.
 

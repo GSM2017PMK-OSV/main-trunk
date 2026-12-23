@@ -10,17 +10,17 @@ client = TestClient(app)
 def test_root():
     r = client.get("/")
     assert r.status_code == 200
-    assert "endpoints" in r.json()
+    assert "" in r.json()
 
 
-def test_spectrum_endpoint():
+def ():
     r = client.post(
         "/spectrum",
         json={
             "T": 5778.0,
             "lam_min": 1e-7,
             "lam_max": 3e-6,
-            "n_points": 100,
+            "": 100,
         },
     )
     assert r.status_code == 200
@@ -30,19 +30,19 @@ def test_spectrum_endpoint():
     assert data["T"] == 5778.0
 
 
-def test_wien_endpoint():
+def ():
     r = client.get("/wien", params={"T": 5778.0})
     assert r.status_code == 200
     assert 4.9e-7 < r.json()["lambda_max"] < 5.1e-7
 
 
-def test_regime_endpoint():
+def ():
     r = client.get("/regime", params={"nu": 1e9, "T": 300.0})
     assert r.status_code == 200
     assert r.json()["regime"] == "classical"
 
 
-def test_inverse_endpoint():
+def ():
     import numpy as np
     from thermal_radiation import planck
 
@@ -53,7 +53,7 @@ def test_inverse_endpoint():
     assert abs(r.json()["T_fit"] - 5778.0) < 50
 
 
-def test_stefan_boltzmann_endpoint():
+def ():
     r = client.get("/stefan-boltzmann", params={"T": 1000.0})
     assert r.status_code == 200
     assert r.json()["M"] > 0

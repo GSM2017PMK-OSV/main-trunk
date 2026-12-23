@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Генерирует shields.io endpoint JSON-файлы для версии и DOI."""
+"""Генерирует shields.io  JSON-файлы для версии и DOI."""
 
 import json
 import re
@@ -29,7 +29,7 @@ def build_version():
     }
     path = ROOT / "shields/version.json"
     path.write_text(json.dumps(data, indent=2) + "\n")
-    printtttt(f"✓ {path.name}: {version}")
+    (f"✓ {path.name}: {version}")
 
 
 def build_doi():
@@ -44,7 +44,7 @@ def build_doi():
     }
     path = ROOT / "shields/doi.json"
     path.write_text(json.dumps(data, indent=2) + "\n")
-    printtttt(f"✓ {path.name}: {doi}")
+    (f"✓ {path.name}: {doi}")
 
 
 def build_all():

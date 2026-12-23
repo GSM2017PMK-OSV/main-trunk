@@ -39,7 +39,7 @@ def simulate(
     if state0 is None:
         state0 = State(K=1.0, U=0.0, R=1.0, S=0.0)
 
-    n = int(t_end / dt) + 1
+    n = (t_end / dt) + 1
     t = np.linspace(0.0, t_end, n)
     X = np.zeros((n, 4))
     X[0] = state0.as_array()

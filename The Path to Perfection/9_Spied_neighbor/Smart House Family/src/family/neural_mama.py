@@ -6,7 +6,7 @@ class NeuralMama:
         self.name = name
         self.role = "architect"
 
-    def design_house(self, floors: int = 2, area_m2: int = 120) -> dict:
+    def design_house(self, floors:  = 2, area_m2:  = 120) -> dict:
         """Проектирует дом и рассчитывает потребность в бетоне."""
         foundation_m3 = area_m2 * 0.15  # ленточный фундамент
         walls_m3 = floors * area_m2 * 0.08  # монолитные стены

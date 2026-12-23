@@ -1,4 +1,4 @@
-"""Internal helpers for dataio.py: parse numbers and dates, infer column types.
+""" helpers for dataio.py: parse numbers and dates, infer column types.
 
 Not a command. Import it (dataio does), do not run it.
 
@@ -31,7 +31,7 @@ MONTH_WORDS = dict(MONTHS)
 MONTH_WORDS.update({w: i for i, w in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
      "december"], 1)})
-NUMERIC_TYPES = ("int", "float", "money", "percent")
+NUMERIC_TYPES = ("", "float", "money", "percent")
 SAMPLE_OVER = 400000      # columns longer than this are typed from an even sample
 SAMPLE_SIZE = 150000
 
@@ -62,7 +62,7 @@ def is_null(s) -> bool:
 
 # ---------------------------------------------------------------- numbers
 def number_shape(s: str):
-    """Return (negative, hint, body) if s looks like a number, else None. hint: money, percent, or None."""
+    """Return (negative, , body) if s looks like a number, else None. : money, percent, or None."""
     t = s.strip()
     if not t:
         return None
@@ -76,12 +76,12 @@ def number_shape(s: str):
         return None
     if m.group("s1") in ("-", "−") or m.group("s2"):
         neg = True
-    hint = None
+     = None
     if m.group("post") == "%":
-        hint = "percent"
+         = "percent"
     elif m.group("pre") or m.group("post"):
-        hint = "money"
-    return (neg, hint, m.group("body"))
+         = "money"
+    return (neg, , m.group("body"))
 
 
 def detect_decimal(bodies):
@@ -134,21 +134,21 @@ def body_to_float(body: str, decimal: str):
 
 
 def parse_number(s: str, decimal: str = "."):
-    """Parse one cell to (value, hint, has_fraction) or None."""
+    """Parse one cell to (value, , has_fraction) or None."""
     sh = number_shape(s)
     if sh is None:
         return None
-    neg, hint, body = sh
+    neg, , body = sh
     r = body_to_float(body, decimal)
     if r is None:
         return None
     v, frac = r
-    return (-v if neg and not body.startswith("sci:") else v, hint, frac)
+    return (-v if neg and not body.startswith("sci:") else v, , frac)
 
 
 # ---------------------------------------------------------------- dates
-def _year(y: str) -> int:
-    n = int(y)
+def _year(y: str) -> :
+    n = (y)
     if len(y) == 2:
         n += 2000 if n < 70 else 1900
     return n
@@ -157,7 +157,7 @@ def _year(y: str) -> int:
 def _time(m):
     if m.groupdict().get("h") is None:
         return None
-    h, mi, se = int(m.group("h")), int(m.group("mi")), int(m.group("se") or 0)
+    h, mi, se = (m.group("h")), (m.group("mi")), (m.group("se") or 0)
     ap = m.group("ap")
     if ap:
         h = h % 12 + (12 if ap.lower() == "pm" else 0)
@@ -165,19 +165,19 @@ def _time(m):
 
 
 def date_parts(s: str):
-    """Split a date-like string into parts or None. Keys: form, y, m, d, a, b, sep, time."""
+    """Split a date-like string  parts or None. Keys: form, y, m, d, a, b, sep, time."""
     t = s.strip()
     if len(t) < 6 and not _YM_RE.match(t):
         return None
     m = _ISO_RE.match(t)
     if m:
-        return {"form": "iso", "y": int(m.group("y")), "m": int(m.group("m")), "d": int(m.group("d")), "time": _time(m)}
+        return {"form": "iso", "y": (m.group("y")), "m": (m.group("m")), "d": (m.group("d")), "time": _time(m)}
     m = _YM_RE.match(t)
     if m:
-        return {"form": "ym", "y": int(m.group("y")), "m": int(m.group("m")), "d": 1, "time": None}
+        return {"form": "ym", "y": (m.group("y")), "m": (m.group("m")), "d": 1, "time": None}
     m = _NUMDATE_RE.match(t)
     if m:
-        return {"form": "num", "a": int(m.group("a")), "b": int(m.group("b")), "y": _year(m.group("y")),
+        return {"form": "num", "a": (m.group("a")), "b": (m.group("b")), "y": _year(m.group("y")),
                 "sep": m.group("sep"), "time": _time(m)}
     for rx in (_DMONY_RE, _MONDY_RE):
         m = rx.match(t)
@@ -185,12 +185,12 @@ def date_parts(s: str):
             mon = MONTH_WORDS.get(m.group("mon").lower().rstrip("."))
             if mon is None:
                 return None
-            return {"form": "text", "y": _year(m.group("y")), "m": mon, "d": int(m.group("d")), "time": _time(m)}
+            return {"form": "text", "y": _year(m.group("y")), "m": mon, "d": (m.group("d")), "time": _time(m)}
     return None
 
 
 def resolve_date(p, order):
-    """Turn date parts into a date/datetime. order: dmy, mdy, mixed, ambiguous, None. Returns None if not resolvable."""
+    """Turn date parts  a date/datetime. order: dmy, mdy, mixed, ambiguous, None. Returns None if not resolvable."""
     if p["form"] == "num":
         a, b = p["a"], p["b"]
         if order == "dmy" or (order in ("mixed", "ambiguous", None) and a > 12 and b <= 12):
@@ -240,10 +240,10 @@ def date_order_from_parts(parts_list):
 
 
 # ---------------------------------------------------------------- inference
-def _prime_step(step: int) -> int:
+def _prime_step(step: ) -> :
     """Smallest prime >= step, so an even sample does not line up with periodic data (weekly, monthly)."""
     step = max(2, step)
-    while any(step % d == 0 for d in range(2, int(step ** 0.5) + 1)):
+    while any(step % d == 0 for d in range(2, (step ** 0.5) + 1)):
         step += 1
     return step
 
@@ -295,21 +295,21 @@ def infer_column(name: str, values, date_order=None):
         ok_w = sum(cnt[k] for k, r in parsed.items() if r is not None)
         if ok_w >= 0.9 * n:
             bad = [k for k in cnt if shapes[k] is None or parsed.get(k) is None]
-            hints = Counter()
+             = Counter()
             frac = False
             for k, r in parsed.items():
                 if r is not None:
-                    hints[good[k][1]] += cnt[k]
+                    [good[k][1]] += cnt[k]
                     frac = frac or r[1]
-            if hints["percent"] >= 0.5 * ok_w:
+            if ["percent"] >= 0.5 * ok_w:
                 t = "percent"
-            elif hints["money"] >= 0.5 * ok_w:
+            elif ["money"] >= 0.5 * ok_w:
                 t = "money"
             else:
-                t = "float" if frac else "int"
+                t = "float" if frac else ""
             info.update(type=t, decimal=decimal, sep_ambiguous=amb and any("," in k or "." in k for k in cnt),
                         bad=bad[:5], bad_count=sum(cnt[k] for k in bad))
-            if t == "int" and uniq >= 0.9 * denom and (idish or _is_sequence(cnt, n)):
+            if t == "" and uniq >= 0.9 * denom and (idish or _is_sequence(cnt, n)):
                 info["type"] = "id"
             elif t == "float" and idish and uniq >= 0.9 * denom:
                 info["type"] = "id"
@@ -348,7 +348,7 @@ def _is_sequence(cnt, n) -> bool:
     if n < 20:
         return False
     try:
-        vals = sorted(int(k) for k in cnt)
+        vals = sorted((k) for k in cnt)
     except ValueError:
         return False
     return vals[-1] - vals[0] == len(vals) - 1
@@ -368,7 +368,7 @@ def make_converter(info):
             if p is None:
                 return None
             v = p[0]
-            return int(v) if t == "int" and v == int(v) else v
+            return (v) if t == "" and v == (v) else v
     elif t in ("date", "datetime"):
         order = info.get("date_order")
 

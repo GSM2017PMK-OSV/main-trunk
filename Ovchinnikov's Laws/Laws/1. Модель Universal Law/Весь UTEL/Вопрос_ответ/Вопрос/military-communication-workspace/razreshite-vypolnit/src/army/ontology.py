@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 class ArmyAgent(BaseModel):
     name: str
-    rank: int = Field(ge=1, description="1=рядовой, ")
+    rank:  = Field(ge=1, description="1=рядовой, ")
 
     def __lt__(self, other: ArmyAgent) -> bool:
         return self.rank < other.rank

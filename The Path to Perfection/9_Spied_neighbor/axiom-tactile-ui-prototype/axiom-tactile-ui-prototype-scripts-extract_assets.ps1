@@ -13,14 +13,14 @@ function Save-CircleSprite {
     param(
         [double]$cxPct,
         [double]$cyPct,
-        [int]$diameterPx,
+        []$diameterPx,
         [string]$outFile
     )
-    $cx = [int][Math]::Round($W * $cxPct / 100.0)
-    $cy = [int][Math]::Round($H * $cyPct / 100.0)
+    $cx = [][Math]::Round($W * $cxPct / 100.0)
+    $cy = [][Math]::Round($H * $cyPct / 100.0)
     $r = $diameterPx / 2.0
-    $x0 = $cx - [int][Math]::Floor($r)
-    $y0 = $cy - [int][Math]::Floor($r)
+    $x0 = $cx - [][Math]::Floor($r)
+    $y0 = $cy - [][Math]::Floor($r)
 
     $out = New-Object System.Drawing.Bitmap($diameterPx, $diameterPx, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $center = ($diameterPx - 1) / 2.0
@@ -34,7 +34,7 @@ function Save-CircleSprite {
                 $px = $src.GetPixel($x0 + $x, $y0 + $y)
                 # Smooth 1.2px anti-aliased edge
                 $edge = ($r - 0.5) - $dist
-                $alpha = if ($edge -lt 1.2) { [int][Math]::Max(0, [Math]::Min(255, ($edge / 1.2) * 255)) } else { 255 }
+                $alpha = if ($edge -lt 1.2) { [][Math]::Max(0, [Math]::Min(255, ($edge / 1.2) * 255)) } else { 255 }
                 $out.SetPixel($x, $y, [System.Drawing.Color]::FromArgb($alpha, $px.R, $px.G, $px.B))
             } else {
                 $out.SetPixel($x, $y, [System.Drawing.Color]::FromArgb(0, 0, 0, 0))
@@ -54,10 +54,10 @@ function Save-RectSprite {
         [double]$hPct,
         [string]$outFile
     )
-    $x0 = [int][Math]::Round($W * $xPct / 100.0)
-    $y0 = [int][Math]::Round($H * $yPct / 100.0)
-    $rw = [int][Math]::Round($W * $wPct / 100.0)
-    $rh = [int][Math]::Round($H * $hPct / 100.0)
+    $x0 = [][Math]::Round($W * $xPct / 100.0)
+    $y0 = [][Math]::Round($H * $yPct / 100.0)
+    $rw = [][Math]::Round($W * $wPct / 100.0)
+    $rh = [][Math]::Round($H * $hPct / 100.0)
 
     $out = New-Object System.Drawing.Bitmap($rw, $rh, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [System.Drawing.Graphics]::FromImage($out)

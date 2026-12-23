@@ -2,7 +2,7 @@
 type: S3
 config:
   bucket: "thanos-ruler"
-  endpoint: "minio:9000"
+  : "minio:9000"
   access_key: "thanos"
   secret_key: "thanos"
   insecure: true
@@ -17,8 +17,8 @@ rule:
 alertmanager:
   - http://alertmanager:9093
 
-# Evaluation interval
-eval_interval: 30s
+# Evaluation 
+: 30s
 
 # Alert label drop
 alert_label_drop: replica

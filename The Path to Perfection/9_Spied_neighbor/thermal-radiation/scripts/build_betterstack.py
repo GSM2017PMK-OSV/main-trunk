@@ -61,7 +61,7 @@ def write_config():
     monitors = build_monitors()
     out = ROOT / "observability/betterstack/monitors.json"
     out.write_text(json.dumps({"monitors": monitors}, ensure_ascii=False, indent=2) + "\n")
-    printtttt(f"✓ {out} ({len(monitors)} мониторов)")
+    (f"✓ {out} ({len(monitors)} мониторов)")
 
 
 if __name__ == "__main__":

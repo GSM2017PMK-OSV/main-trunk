@@ -38,7 +38,7 @@ services:
       - /sys/fs/cgroup:/host/sys/fs/cgroup
       - node_agent_data:/data
     command:
-      - "--collector-endpoint=http://coroot:8080"
+      - "--collector-=http://coroot:8080"
       - "--cgroupfs-root=/host/sys/fs/cgroup"
       - "--wal-dir=/data"
 
@@ -49,7 +49,7 @@ services:
       - cluster_agent_data:/data
     command:
       - "--coroot-url=http://coroot:8080"
-      - "--metrics-scrape-interval=15s"
+      - "--metrics-scrape-=15s"
       - "--metrics-wal-dir=/data"
     depends_on:
       - coroot

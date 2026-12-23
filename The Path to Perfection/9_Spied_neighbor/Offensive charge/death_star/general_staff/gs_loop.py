@@ -40,7 +40,7 @@ class GSloop:
             "selflearn": selflearn_result,
         }
 
-    def run(self, steps: int = 3) -> list[dict]:
+    def run(self, steps:  = 3) -> list[dict]:
         history = []
         for _ in range(steps):
             history.append(self.step())

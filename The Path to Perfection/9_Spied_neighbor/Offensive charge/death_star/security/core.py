@@ -37,9 +37,9 @@ class SecurityState:
     level: ThreatLevel = ThreatLevel.LOW
     shields: float = 1.0  # 0..1 (целостность контура)
     alerts: list = field(default_factory=list)
-    blocked: int = 0
-    detected: int = 0
-    neutralized: int = 0
+    blocked:  = 0
+    detected:  = 0
+    neutralized:  = 0
 
 
 class SecurityCore:
@@ -49,10 +49,10 @@ class SecurityCore:
         self.state = SecurityState()
         self.layers = {
             "perimeter": None,
-            "counterintel": None,
+            "": None,
             "qrf": None,
             "sniper": None,
-            "integrity": None,
+            "": None,
         }
 
     def register(self, name: str, layer):
@@ -78,18 +78,18 @@ class SecurityCore:
         for t in threats:
             if t in (ThreatType.MISSILE, ThreatType.DRONE):
                 if self.layers["perimeter"]:
-                    results[t.value] = self.layers["perimeter"].intercept(t)
+                    results[t.value] = self.layers["perimeter"].(t)
             elif t in (ThreatType.SABOTEUR, ThreatType.INSIDER):
-                if self.layers["counterintel"]:
-                    results[t.value] = self.layers["counterintel"].detect(t)
+                if self.layers[""]:
+                    results[t.value] = self.layers[""].detect(t)
                 if self.layers["qrf"]:
                     results[t.value + "_qrf"] = self.layers["qrf"].neutralize(t)
             elif t == ThreatType.SNIPER:
                 if self.layers["sniper"]:
                     results[t.value] = self.layers["sniper"].counter_snipe()
             elif t in (ThreatType.POISONING, ThreatType.ADVERSARIAL):
-                if self.layers["integrity"]:
-                    results[t.value] = self.layers["integrity"].check(t)
+                if self.layers[""]:
+                    results[t.value] = self.layers[""].check(t)
 
         # обновляем щит
         blocked = sum(1 for r in results.values() if r.get("blocked"))

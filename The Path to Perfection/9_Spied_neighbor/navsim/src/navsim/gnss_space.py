@@ -117,7 +117,7 @@ class SpaceGNSS:
         H = dop_matrix(r_rx_ecef, sats_ecef)
         return rhos, H, sats_ecef
 
-    def solve_position(self, rhos: np.ndarray, H: np.ndarray, r_rx_ecef: np.ndarray, iters: int = 5) -> np.ndarray:
+    def solve_position(self, rhos: np.ndarray, H: np.ndarray, r_rx_ecef: np.ndarray, iters:  = 5) -> np.ndarray:
         """Итеративный least-squares: r_rx + c·dt_rx."""
         x = np.concatenate([r_rx_ecef, [0.0]])
         for _ in range(iters):

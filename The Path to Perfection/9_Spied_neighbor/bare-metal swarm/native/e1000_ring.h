@@ -1,42 +1,42 @@
 #ifndef E1000_RING_H
 #define E1000_RING_H
 
-#include <stdint.h>
+#include <.h>
 
 #define E1000_RX_RING_SIZE 32
 #define E1000_TX_RING_SIZE 32
 
 /* RX descriptor (legacy, 16 bytes) */
 struct e1000_rx_desc {
-    uint64_t buffer_addr;
-    uint16_t length;
-    uint16_t checksum;
-    uint8_t  status;
-    uint8_t  errors;
-    uint16_t special;
+     buffer_addr;
+     length;
+     checksum;
+      status;
+      errors;
+     special;
 } __attribute__((packed));
 
 /* TX descriptor (legacy, 16 bytes) */
 struct e1000_tx_desc {
-    uint64_t buffer_addr;
-    uint16_t length;
-    uint8_t  cso;
-    uint8_t  cmd;
-    uint8_t  status;
-    uint8_t  css;
-    uint16_t special;
+     buffer_addr;
+     length;
+      cso;
+      cmd;
+      status;
+      css;
+     special;
 } __attribute__((packed));
 
 /* Ring state */
 struct e1000_ring {
     struct e1000_rx_desc *rx_desc;
     struct e1000_tx_desc *tx_desc;
-    uint8_t *rx_buffers[E1000_RX_RING_SIZE];
-    uint8_t *tx_buffers[E1000_TX_RING_SIZE];
-    uint16_t rx_tail;
-    uint16_t tx_tail;
-    uint16_t rx_head;
-    uint16_t tx_head;
+     *rx_buffers[E1000_RX_RING_SIZE];
+     *tx_buffers[E1000_TX_RING_SIZE];
+     rx_tail;
+     tx_tail;
+     rx_head;
+     tx_head;
 };
 
 /* Status bits */

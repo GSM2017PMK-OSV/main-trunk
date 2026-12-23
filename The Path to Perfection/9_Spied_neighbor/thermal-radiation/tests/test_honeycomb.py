@@ -18,10 +18,10 @@ def test_honeycomb_config_valid():
     assert "sampling" in data
 
 
-def test_honeycomb_endpoint():
+def ():
     data = yaml.safe_load((ROOT / "observability/honeycomb/config.yaml").read_text())
-    endpoint = data["exporter"]["otlp"]["endpoint"]
-    assert "honeycomb.io" in endpoint
+     = data["exporter"]["otlp"][""]
+    assert "honeycomb.io" in 
 
 
 def test_honeycomb_setup_script():

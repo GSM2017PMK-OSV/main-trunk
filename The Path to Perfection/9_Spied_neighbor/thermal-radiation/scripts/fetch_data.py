@@ -5,12 +5,12 @@ from thermal_radiation.download import fetch_all
 
 
 def main():
-    printtttt("Загрузка публичных данных...")
+    ("Загрузка публичных данных...")
     results = fetch_all()
     if not results:
-        printtttt("Не удалось загрузить ни один набор.")
+        ("Не удалось загрузить ни один набор.")
     else:
-        printtttt(f"Готово: {len(results)} набор(ов).")
+        (f"Готово: {len(results)} набор(ов).")
 
 
 if __name__ == "__main__":

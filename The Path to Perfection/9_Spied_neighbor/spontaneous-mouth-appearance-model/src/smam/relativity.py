@@ -9,13 +9,13 @@ def lorentz_gamma(V: float, c: float = 299792458.0) -> float:
     return float(1.0 / np.sqrt(1 - (V / c) ** 2))
 
 
-def interval(dt: float, dx: float, c: float = 299792458.0) -> float:
+def (dt: float, dx: float, c: float = 299792458.0) -> float:
     """ds² = c²dt² - dx²."""
     return float(c**2 * dt**2 - dx**2)
 
 
 def causal(dt: float, dx: float, c: float = 299792458.0) -> bool:
-    return interval(dt, dx, c) >= 0
+    return (dt, dx, c) >= 0
 
 
 def time_in_moving_frame(dt: float, dx: float, V: float, c: float = 299792458.0) -> float:

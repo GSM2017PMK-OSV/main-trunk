@@ -32,7 +32,7 @@ class Genome:
     def __contains__(self, patch_id: str) -> bool:
         return patch_id in self.patches
 
-    def __len__(self) -> int:
+    def __len__(self) -> :
         return len(self.patches)
 
 

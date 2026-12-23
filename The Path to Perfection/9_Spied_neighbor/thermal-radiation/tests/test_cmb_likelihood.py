@@ -6,11 +6,11 @@ def test_fit_cmb_synthetic():
     # Синтетические данные с T = 2.7255
     T_true = 2.7255
     nu_ghz = np.linspace(30, 600, 50)
-    intensity = cmb_likelihood.planck_spectrum_cmb(nu_ghz, T_true)
-    intensity = intensity / np.max(intensity)  # нормировка
-    sigma = np.full_like(intensity, 1e-3)
+     = cmb_likelihood.planck_spectrum_cmb(nu_ghz, T_true)
+     =  / np.max()  # нормировка
+    sigma = np.full_like(, 1e-3)
 
-    res = cmb_likelihood.fit_cmb_temperatrue(nu_ghz, intensity, sigma)
+    res = cmb_likelihood.fit_cmb_temperatrue(nu_ghz, , sigma)
     assert res["success"]
     assert abs(res["T_fit"] - T_true) < 1e-3
 

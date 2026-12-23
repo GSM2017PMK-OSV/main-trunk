@@ -19,8 +19,8 @@ fn step_row(row: &[u8], out: &mut [u8]) {
 }
 
 /// Запуск rule 110 на батче состояний.
-/// initial: (batch, width) uint8
-/// history: (steps, batch, width) uint8
+/// initial: (batch, width) 
+/// history: (steps, batch, width) 
 #[pyfunction]
 fn run_rule110_batch<'py>(
     py: Python<'py>,
@@ -81,7 +81,7 @@ fn is_irreducible_batch<'py>(
     dict.set_item("n", n)?;
     dict.set_item("threshold", threshold)?;
     dict.set_item("history_shape", history.getattr("shape")?)?;
-    Ok(dict.into_any())
+    Ok(dict.())
 }
 
 #[pymodule]

@@ -10,7 +10,7 @@ class AgentRole(str, Enum):
     SIMULATOR = "simulator"  # запускает модель
     CRITIC = "critic"  # проверяет ограничения
     EXPLORER = "explorer"  # исследует пространство параметров
-    INTEGRATOR = "integrator"  # объединяет результаты
+     = ""  # объединяет результаты
 
 
 @dataclass
@@ -19,7 +19,7 @@ class Genome:
 
     params: np.ndarray
     fitness: float = 0.0
-    age: int = 0
+    age:  = 0
 
     def mutate(self, rate: float, rng: np.random.Generator) -> "Genome":
         mask = rng.random(self.params.shape) < rate
@@ -35,7 +35,7 @@ class Genome:
 
 @dataclass
 class Memory:
-    capacity: int = 1000
+    capacity:  = 1000
     decay: float = 0.99
     items: List[Dict[str, Any]] = field(default_factory=list)
 
@@ -47,7 +47,7 @@ class Memory:
         for it in self.items:
             it["weight"] = it.get("weight", 1.0) * self.decay
 
-    def sample(self, k: int, rng: np.random.Generator) -> List[Dict[str, Any]]:
+    def sample(self, k: , rng: np.random.Generator) -> List[Dict[str, Any]]:
         if not self.items:
             return []
         weights = np.array([it.get("weight", 1.0) for it in self.items])
@@ -78,8 +78,8 @@ class Agent:
             return {"type": "critique", "valid": ok}
         if self.role == AgentRole.EXPLORER:
             return {"type": "explore", "sample": (p + self.rng.normal(0, 0.05, p.shape)).tolist()}
-        if self.role == AgentRole.INTEGRATOR:
-            return {"type": "integrate", "summary": float(np.mean(p))}
+        if self.role == AgentRole.:
+            return {"type": "", "summary": float(np.mean(p))}
         return {"type": "noop"}
 
     def update(self, reward: float) -> None:

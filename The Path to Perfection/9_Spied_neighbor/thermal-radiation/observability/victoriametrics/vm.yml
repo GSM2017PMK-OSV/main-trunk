@@ -7,7 +7,7 @@ http:
   listen_addr: ":8428"
 
 self_scrape:
-  interval: 10s
+  : 10s
 
 # Оптимизации
 cache:

@@ -5,7 +5,7 @@ URE может минимизировать потери качества зад
 \mathbb{E}\left[
 \sum_{t=0}^{T}\gamma^t
 (\alpha L_{task}+\beta L_{resource}+\chi L_{risk}
-+\delta L_{uncertainty})
++\delta L_{})
 \right]
 \]
 

@@ -32,7 +32,7 @@ beyla.ebpf "default" {
 }
 ```
 
-Alloy требует capabilities: BPF, SYS_PTRACE, NET_RAW, CAP_CHECKPOINT_RESTORE, DAC_READ_SEARCH, PERFMON .
+Alloy требует capabilities: BPF, SYS_PTRACE, NET_RAW, , DAC_READ_SEARCH, PERFMON .
 
 Kubernetes (unprivileged, recommended)
 
@@ -40,7 +40,7 @@ Kubernetes (unprivileged, recommended)
 securityContext:
   privileged: false
   capabilities:
-    add: [BPF, NET_ADMIN, NET_RAW, PERFMON, SYS_PTRACE, CHECKPOINT_RESTORE]
+    add: [BPF, NET_ADMIN, NET_RAW, PERFMON, SYS_PTRACE, ]
 ```
 
 

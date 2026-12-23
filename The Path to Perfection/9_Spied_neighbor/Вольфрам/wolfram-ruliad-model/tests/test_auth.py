@@ -15,7 +15,7 @@ def test_register_and_login():
     assert token.count(".") == 2
 
 
-def test_me_endpoint():
+def ():
     client.post("/auth/register?username=bob&password=pw")
     form = {"username": "bob", "password": "pw"}
     token = client.post("/auth/token", data=form).json()["access_token"]

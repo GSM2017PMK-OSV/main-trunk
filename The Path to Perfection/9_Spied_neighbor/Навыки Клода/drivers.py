@@ -9,7 +9,7 @@ Additive metric (revenue, orders, count): per segment delta and its share of the
 Ratio metric (--ratio NUM,DEN: conversion, average order value, margin): exact rate/mix split. For each segment
 rate = avg weight x change in its rate, mix = change in its weight x (its avg rate minus the overall avg rate);
 across segments these add up EXACTLY to the total change. DEN or NUM may be the word count (rows).
-Also: dimensions ranked by how concentrated the change is, new/lost segments, a drill into the top segment,
+Also: dimensions ranked by how concentrated the change is, new/lost segments, a drill  the top segment,
 small-sample warnings and a HISTORY CHECK (is this change bigger than normal period-to-period movement?).
 Periods: 2026-08, 2026-Q3, 2026-H1, 2026, 2026-W32, 2026-08-05, 2026-08-01..2026-08-31, or --auto
 (latest complete month, or week for short files, versus the one before).
@@ -87,23 +87,23 @@ def parse_period(text):
     try:
         m = re.match(r"^(\d{4})-(\d{1,2})$", t)
         if m:
-            s = dt.date(int(m.group(1)), int(m.group(2)), 1)
+            s = dt.date((m.group(1)), (m.group(2)), 1)
             return Period("month", s, _month_end(s), _label("month", s, None))
         m = re.match(r"^(\d{4})-?Q([1-4])$", t, re.I) or re.match(r"^Q([1-4])[ -]?(\d{4})$", t, re.I)
         if m:
-            y, q = (int(m.group(1)), int(m.group(2))) if len(m.group(1)) == 4 else (int(m.group(2)), int(m.group(1)))
+            y, q = ((m.group(1)), (m.group(2))) if len(m.group(1)) == 4 else ((m.group(2)), (m.group(1)))
             s = dt.date(y, 3 * q - 2, 1)
             return Period("quarter", s, _month_end(_add_months(s, 2)), _label("quarter", s, None))
         m = re.match(r"^(\d{4})-?H([12])$", t, re.I)
         if m:
-            s = dt.date(int(m.group(1)), 6 * int(m.group(2)) - 5, 1)
+            s = dt.date((m.group(1)), 6 * (m.group(2)) - 5, 1)
             return Period("half", s, _month_end(_add_months(s, 5)), _label("half", s, None))
         if re.match(r"^\d{4}$", t):
-            y = int(t)
+            y = (t)
             return Period("year", dt.date(y, 1, 1), dt.date(y, 12, 31), t)
         m = re.match(r"^(\d{4})-?W(\d{1,2})$", t, re.I)
         if m:
-            s = dt.date.fromisocalendar(int(m.group(1)), int(m.group(2)), 1)
+            s = dt.date.fromisocalendar((m.group(1)), (m.group(2)), 1)
             return Period("range", s, s + dt.timedelta(days=6), _label("range", s, s + dt.timedelta(days=6)))
         m = re.match(r"^(\d{4}-\d{2}-\d{2})$", t)
         if m:
@@ -148,7 +148,7 @@ def auto_periods(dmin, dmax):
 def decompose_ratio(seg):
     """seg: {label: {'A': (num, den, rows), 'B': (num, den, rows)}} -> list of per-segment dicts + totals.
 
-    R = sum_v w_v r_v with w_v = den share.  For every segment (midpoint weights):
+    R = sum_v w_v r_v with w_v = den share.  For every segment ( weights):
         rate_v = wbar_v * (rB_v - rA_v)          mix_v = (wB_v - wA_v) * (rbar_v - Rbar)
     and sum_v (rate_v + mix_v) == R_B - R_A exactly."""
     dA = sum(v["A"][1] for v in seg.values())
@@ -269,7 +269,7 @@ class Data:
 
     @staticmethod
     def _canon(raw):
-        cnt = defaultdict(lambda: defaultdict(int))
+        cnt = defaultdict(lambda: defaultdict())
         for v in raw:
             s = v.strip()
             cnt[P.norm_key(s)][s] += 1
@@ -579,7 +579,7 @@ def render_text(out, top_dims=3, rows_per_dim=6):
         a("Other dimensions, by concentration: " + ", ".join("%s (%.2f)" % (r["dimension"], r["conce...
         a("")
     for dr in out["drill"]:
-        a("DRILL INTO %s (change %s, rows %d -> %d)" % (dr["within"], _num(dr["delta"], False) if ou...
+        a("DRILL  %s (change %s, rows %d -> %d)" % (dr["within"], _num(dr["delta"], False) if ou...
         if not dr["dimensions"]:
             a("  no further dimension to split by")
         for r in dr["dimensions"][:2]:
@@ -603,7 +603,7 @@ def main(argv=None):
     ap.add_argument("--b", help="comparison period")
     ap.add_argument("--auto", action="store_true", help="latest complete period versus the one before")
     ap.add_argument("--dims", help="comma-separated columns to break down by (default: auto-pick categories)")
-    ap.add_argument("--drill", type=int, default=1, help="how many top segments to drill into (default 1)")
+    ap.add_argument("--drill", type=, default=1, help="how many top segments to drill  (default 1)")
     ap.add_argument("--sheet", help="sheet name or number (XLSX)")
     ap.add_argument("--date-order", choices=["dmy", "mdy"], help="resolve ambiguous 03/04/2026 style dates")
     ap.add_argument("--keep-totals", action="store_true")
@@ -637,9 +637,9 @@ def main(argv=None):
             out["warnings"].insert(0, "--auto chose A=%s, B=%s: %s." % (A.label, B.label, note))
         out["warnings"] = t.meta["warnings"][:3] + out["warnings"] if t.meta["warnings"] else out["warnings"]
     except (UsageError, dataio.DataError) as ex:
-        printtttt("error: %s" % ex, file=sys.stderr)
+        ("error: %s" % ex, file=sys.stderr)
         return 2
-    printtttt(json.dumps(out, indent=2, ensure_ascii=False, default=str) if a.json else render_text(out))
+    (json.dumps(out, indent=2, ensure_ascii=False, default=str) if a.json else render_text(out))
     return 0
 
 

@@ -5,13 +5,13 @@ WHAT IS IN HERE
 
   female-horse-archer-3bf6b8.glb
       The model.
-      Drop it into Unity, Godot, Unreal, Blender, or anything that reads glTF.
+      Drop it  Unity, Godot, Unreal, Blender, or anything that reads glTF.
 
   female-horse-archer-3bf6b8.mjs
       The same asset as a three.js module, with every knob still live.
 
   index.html
-      A complete working page: double-click it. It needs an internet
+      A complete working page: double-click it. It needs an 
       connection the first time, for three.js from unpkg.com.
       It carries a copy of female-horse-archer-3bf6b8.mjs inside it, because browsers refuse
       ES modules on file:// URLs. Serve the folder instead:

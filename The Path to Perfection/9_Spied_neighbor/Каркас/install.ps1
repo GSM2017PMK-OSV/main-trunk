@@ -5,10 +5,10 @@
 # What it does, in order (and nothing else):
 #   1. finds out which computer this is (Windows, processor, graphics card);
 #   2. downloads the Terminal archive named in the release folder's install-manifest.txt and checks its SHA-256 against it;
-#   3. unpacks it into  %LOCALAPPDATA%\Strata\terminal\<version>  (no administrator rights);
+#   3. unpacks it   %LOCALAPPDATA%\Strata\terminal\<version>  (no administrator rights);
 #   4. checks the release's signed feed with the Terminal it just unpacked (`strata update --check`); if that fails it removes what it
 #      unpacked and stops;
-#   5. adds  %LOCALAPPDATA%\Strata\terminal\current\bin  to your user PATH and prints:  Installed. Run: strata launch
+#   5. adds  %LOCALAPPDATA%\Strata\terminal\current\bin  to your user PATH and :  Installed. Run: strata launch
 #
 # The engine and the model are not part of this: `strata launch` fetches the engine for your graphics card the first time you choose
 # a model, from the same release folder, signed.
@@ -23,7 +23,7 @@ $ProgressPreference = 'SilentlyContinue'
 
 function Die([string]$msg) { [Console]::Error.WriteLine("strata installer: $msg"); throw "strata installer stopped" }
 # older Windows 10 builds offer only TLS 1.0/1.1 to Windows PowerShell 5.1, and GitHub accepts only 1.2; a company proxy may want the Windows sign-in
-try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch { }
+try { [Net.]::SecurityProtocol = [Net.]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch { }
 try { if ([Net.WebRequest]::DefaultWebProxy) { [Net.WebRequest]::DefaultWebProxy.Credentials = [Net.CredentialCache]::DefaultNetworkCredentials } } catch { }
 
 $feed = if ($env:STRATA_FEED) { $env:STRATA_FEED } else { 'https://github.com/Niko1221/Strata/releases/latest/download' }
@@ -102,7 +102,7 @@ if (-not $feed) {
 }
 if ([Environment]::OSVersion.Platform -ne 'Win32NT') { Die 'this is the Windows installer; on Linux or macOS use install.sh' }
 $arch = $env:PROCESSOR_ARCHITEW6432; if (-not $arch) { $arch = $env:PROCESSOR_ARCHITECTURE }
-if ($arch -ne 'AMD64') { Die "this computer ($arch) is a Windows on ARM PC. Strata needs an NVIDIA or AMD graphics card and has no engine for ARM processors, so it could not run a model here. Run this installer on a Windows PC with an Intel or AMD processor (x64) and one of those cards" }
+if ($arch -ne 'AMD64') { Die "this computer ($arch) is a Windows on ARM PC. Strata needs an NVIDIA or AMD graphics card and has no engine for ARM processors, so it could not run a model here. Run this installer on a Windows PC with an  or AMD processor (x64) and one of those cards" }
 $platform = 'windows-x86_64'
 $gpu = ''
 # a discrete card is named before a built-in one (a Ryzen's "AMD Radeon(TM) Graphics" is listed first on many PCs); this line is only for the person to read
@@ -118,7 +118,7 @@ New-Item -ItemType Directory -Path $work | Out-Null
 try {
     try { Fetch "$feed/install-manifest.txt" (Join-Path $work 'manifest.txt') }
     catch {
-        [Console]::Error.WriteLine("    $($_.Exception.Message)")   # the reason, as curl prints its own
+        [Console]::Error.WriteLine("    $($_.Exception.Message)")   # the reason, as curl  its own
         Die "$feedHost did not answer (or this computer is offline), so the installer could not start. Check that this computer can open https://$feedHost, then run the same line again. Nothing was installed. If this PC is behind a company proxy or firewall, ask for the release folder to be allowed"
     }
     $line = Get-Content (Join-Path $work 'manifest.txt') | Where-Object { $_ -match "^$platform\s" } | Select-Object -First 1
@@ -144,9 +144,9 @@ try {
     $tooLong = 'If it says a path is too long, set $env:STRATA_DATA_DIR to a short folder such as C:\Strata and run this again; otherwise check the free disk space'
     try {
         # tar.exe (Windows 10 1803 and later) handles long paths; Expand-Archive in Windows PowerShell 5.1 does not.
-        # tar.exe receives its arguments through the ANSI/OEM code page, so a folder with an accented letter in its name turns into one with a question mark and the
+        # tar.exe receives its arguments through the ANSI/OEM code page, so a folder with an accented letter in its name turns  one with a question mark and the
         # unpack fails (A04). It is therefore started with ASCII-only, relative arguments from inside the data folder (PowerShell's own cmdlets are Unicode-safe),
-        # unpacks into a folder with an ASCII name, and that folder is renamed to $incoming.
+        # unpacks  a folder with an ASCII name, and that folder is renamed to $incoming.
         # Windows' own bsdtar first: a GNU tar from Git for Windows or MSYS earlier on the PATH cannot read a zip
         $tar = Get-Command (Join-Path $env:SystemRoot 'System32\tar.exe') -ErrorAction SilentlyContinue
         if (-not $tar) { $tar = Get-Command tar.exe -ErrorAction SilentlyContinue }
@@ -190,7 +190,7 @@ try {
     if ($code -ne 0) {
         ($out -split "`r?`n" | Where-Object { $_.Trim() } | ForEach-Object { "    $_" }) | ForEach-Object { [Console]::Error.WriteLine($_) }
         Remove-Item -Recurse -Force $incoming
-        Die "the release folder's signed feed could not be verified, so nothing was installed. The reason is printed above; if it names a newer feed already accepted here, use the newest release folder, or follow the step it gives. If you trust this source and see no such reason, ask its owner to publish a signed feed"
+        Die "the release folder's signed feed could not be verified, so nothing was installed. The reason is  above; if it names a newer feed already accepted here, use the newest release folder, or follow the step it gives. If you trust this source and see no such reason, ask its owner to publish a signed feed"
     }
     Write-Host '  Signature ok'
 

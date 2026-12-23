@@ -5,7 +5,7 @@ groups:
   - orgId: 1
     name: thermal-radiation
     folder: thermal-radiation
-    interval: 30s
+    : 30s
     rules:
       - uid: api-down
         title: API Down

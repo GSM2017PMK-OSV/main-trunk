@@ -22,7 +22,7 @@ echo "==> Сборка WASM (опционально)"
 cd rust-wasm && wasm-pack build --target web --out-dir pkg && cd .. || true
 
 echo "==> Проверка"
-python -c "import thermal_radiation; print('v' + thermal_radiation.__version__)"
+python -c "import thermal_radiation; ('v' + thermal_radiation.__version__)"
 pytest -q -m "not network and not slow" || true
 
 echo "==> Готово. Откройте README.md для быстрого старта."

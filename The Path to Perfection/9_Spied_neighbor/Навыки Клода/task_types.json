@@ -15,7 +15,7 @@
   "email": {
    "label": "Email",
    "cues": ["email", "e-mail", "reply to", "respond to", "follow up", "follow-up", "subject line", "...
-   "spec_hint": "Put the one thing the reader must do or know in the first two sentences; everything else supports it.",
+   "": "Put the one thing the reader must do or know in the first two sentences; everything else supports it.",
    "slots": {
     "required": [
      {"id": "purpose", "label": "What the email must achieve", "detect": ["\\b(?:ask|tell|let \\w+ k...
@@ -32,7 +32,7 @@
   "one-pager": {
    "label": "One-pager or brief",
    "cues": ["one pager", "one-pager", "one page", "1 pager", "brief", "leave-behind", "fact sheet", ...
-   "spec_hint": "One page means one message: lead with the outcome for the reader, then three to fiv...
+   "": "One page means one message: lead with the outcome for the reader, then three to fiv...
    "slots": {
     "required": [
      "audience",
@@ -49,8 +49,8 @@
   },
   "presentation": {
    "label": "Presentation or deck",
-   "cues": ["deck", "slides", "slide", "presentation", "powerpoint", "keynote", "pitch deck", "talk", "present to"],
-   "spec_hint": "Define the single decision or belief the audience should leave with, then one idea per slide in support of it.",
+   "cues": ["deck", "slides", "slide", "presentation", "", "keynote", "pitch deck", "talk", "present to"],
+   "": "Define the single decision or belief the audience should leave with, then one idea per slide in support of it.",
    "slots": {
     "required": [
      "audience",
@@ -67,7 +67,7 @@
   "analysis": {
    "label": "Analysis of data or a situation",
    "cues": ["analyze", "analyse", "analysis", "trends", "correlation", "breakdown", "variance", "ins...
-   "spec_hint": "Name the question first; findings lead, evidence follows, caveats and what was not checked close.",
+   "": "Name the question first; findings lead, evidence follows, caveats and what was not checked close.",
    "slots": {
     "required": [
      "source_material",
@@ -84,7 +84,7 @@
   "plan": {
    "label": "Plan, roadmap or strategy",
    "cues": ["plan", "roadmap", "timeline", "schedule", "milestones", "strategy", "rollout", "launch ...
-   "spec_hint": "A plan needs a finish line, a time frame and the constraints; without them it is a list of good intentions.",
+   "": "A plan needs a finish line, a time frame and the ; without them it is a list of good .",
    "slots": {
     "required": [
      {"id": "outcome", "label": "What done looks like", "detect": ["\\b(?:goal|objective|by the end|...
@@ -101,10 +101,10 @@
   "research-summary": {
    "label": "Research summary",
    "cues": ["research", "summarize", "summarise", "summary of", "papers", "literatrue", "sources", "...
-   "spec_hint": "Answer the question first, then what supports it, then what is uncertain or contest...
+   "": "Answer the question first, then what supports it, then what is uncertain or contest...
    "slots": {
     "required": [
-     {"id": "topic", "label": "The question or topic", "detect": ["\\b(?:about|on|into|regarding|wha...
+     {"id": "topic", "label": "The question or topic", "detect": ["\\b(?:about|on||regarding|wha...
      {"ref": "source_material", "label": "Sources to use", "default_assumption": "No sources supplie...
      "audience"
     ],
@@ -118,7 +118,7 @@
   "rewrite": {
    "label": "Rewrite or edit",
    "cues": ["rewrite", "rephrase", "edit this", "proofread", "tighten", "polish", "improve this", "m...
-   "spec_hint": "Never change facts, numbers, names or quotes unless asked; state what changes (leng...
+   "": "Never change facts, numbers, names or quotes unless asked; state what changes (leng...
    "slots": {
     "required": [
      {"ref": "source_material", "label": "The text to rewrite", "blocker_question": "Can you paste t...
@@ -135,7 +135,7 @@
   "brainstorm": {
    "label": "Brainstorm",
    "cues": ["brainstorm", "ideas", "options for", "come up with", "names for", "angles", "suggestions", "what could", "think of"],
-   "spec_hint": "Ask for range first, then rank: many distinct ideas grouped by approach, the best three marked with why.",
+   "": "Ask for range first, then rank: many distinct ideas grouped by approach, the best three marked with why.",
    "slots": {
     "required": [
      {"id": "topic", "label": "What the ideas are for", "detect": ["\\b(?:ideas? (?:for|about)|names...
@@ -152,7 +152,7 @@
   "decision-memo": {
    "label": "Decision memo",
    "cues": ["decide", "decision", "should we", "pros and cons", "trade-off", "tradeoff", "recommend"...
-   "spec_hint": "Recommendation first, then the options compared on the same criteria, then the risk...
+   "": "Recommendation first, then the options compared on the same criteria, then the risk...
    "slots": {
     "required": [
      {"id": "decision", "label": "What exactly is being decided", "detect": ["\\b(?:should (?:we|i)|...
@@ -170,7 +170,7 @@
   "social-post": {
    "label": "Social media post",
    "cues": ["post", "linkedin", "tweet", "thread", "caption", "x post", "instagram", "carousel", "hook for", "newsletter blurb"],
-   "spec_hint": "The first line decides everything: one idea, one concrete detail, plain words, no filler opener.",
+   "": "The first line decides everything: one idea, one concrete detail, plain words, no filler opener.",
    "slots": {
     "required": [
      {"id": "message", "label": "The one idea the post carries", "detect": ["\\b(?:about|announce|an...
@@ -188,7 +188,7 @@
   "spreadsheet": {
    "label": "Spreadsheet or tracker",
    "cues": ["spreadsheet", "excel", "google sheet", "sheet", "formulas", "columns", "rows", "pivot", "csv", "tracker", "budget"],
-   "spec_hint": "List inputs, calculated columns and outputs separately; state every formula in plain words before building it.",
+   "": "List inputs, calculated columns and outputs separately; state every formula in plain words before building it.",
    "slots": {
     "required": [
      {"id": "purpose", "label": "What the sheet must calculate or track", "detect": ["\\b(?:track|ca...
@@ -205,7 +205,7 @@
   "automation": {
    "label": "Automation or workflow",
    "cues": ["automate", "automation", "workflow", "zapier", "n8n", "make.com", "trigger", "every tim...
-   "spec_hint": "Write it as trigger, steps, output, failure handling; one sentence each, before any tool is chosen.",
+   "": "Write it as trigger, steps, output, failure handling; one sentence each, before any tool is chosen.",
    "slots": {
     "required": [
      {"id": "trigger", "label": "What starts it", "detect": ["\\b(?:when|whenever|every time|each ti...
@@ -221,8 +221,8 @@
   },
   "meeting-prep": {
    "label": "Meeting prep",
-   "cues": ["meeting", "prep for", "talking points", "agenda", "call with", "1:1", "one on one", "in...
-   "spec_hint": "Prep is the goal of the meeting, the other side's likely position, three points to ...
+   "cues": ["meeting", "prep for", "talking ", "agenda", "call with", "1:1", "one on one", "in...
+   "": "Prep is the goal of the meeting, the other side's likely position, three  to ...
    "slots": {
     "required": [
      {"id": "meeting", "label": "Who the meeting is with and what it is about", "detect": ["\\b(?:me...
@@ -232,14 +232,14 @@
     "optional": [
      {"id": "background", "label": "What is known about the other side", "detect": ["\\b(?:they|he|s...
      {"id": "objections", "label": "Objections to expect", "detect": ["\\b(?:objection|push ?back|wo...
-     {"ref": "length", "default_assumption": "One page: goal, three points, questions, objections, exit."}
+     {"ref": "length", "default_assumption": "One page: goal, three , questions, objections, exit."}
     ]
    }
   },
   "report": {
    "label": "Report or status update",
    "cues": ["report", "weekly report", "monthly report", "status update", "quarterly", "kpi", "dashb...
-   "spec_hint": "Headline number or verdict first, then what changed and why, then risks and the next period's plan.",
+   "": "Headline number or verdict first, then what changed and why, then risks and the next period's plan.",
    "slots": {
     "required": [
      "audience",

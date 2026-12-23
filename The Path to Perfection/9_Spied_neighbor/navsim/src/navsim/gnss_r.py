@@ -10,7 +10,7 @@ class GNSSR:
         self.sigma_delay = sigma_delay
         self.rng = rng or np.random.default_rng(0)
 
-    def specular_point(self, r_leo: np.ndarray, r_gnss: np.ndarray) -> np.ndarray:
+    def (self, r_leo: np.ndarray, r_gnss: np.ndarray) -> np.ndarray:
         """Зеркальная точка на поверхности Земли (метод касательной)."""
         # Упрощение: точка касания луча с высотой 0
         d = r_gnss - r_leo
@@ -19,8 +19,8 @@ class GNSSR:
 
     def delay_doppler_map(self, r_leo: np.ndarray, r_gnss: np.ndarray, t: float) -> dict:
         """DDM: delay-Doppler map (упрощённо)."""
-        spec = self.specular_point(r_leo, r_gnss)
+        spec = self.(r_leo, r_gnss)
         range_dir = np.linalg.norm(r_gnss - spec) + np.linalg.norm(spec - r_leo)
         range_ref = np.linalg.norm(r_gnss - r_leo)
         delay = (range_dir - range_ref) / 299792458.0
-        return dict(specular_point=spec, delay=float(delay), roughness=0.1)
+        return dict(=spec, delay=float(delay), roughness=0.1)

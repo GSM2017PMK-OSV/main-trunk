@@ -9,7 +9,7 @@
     "lang": "en",
     "url": "tallyfox.example/reports",
     "title": "Weekly client reports in 15 minutes | Tallyfox",
-    "description": "Tallyfox pulls Stripe, HubSpot and Google Ads into one client report. Set up in ...
+    "description": "Tallyfox pulls Stripe, HubSpot and Google Ads  one client report. Set up in ...
     "og_title": "Weekly client reports in 15 minutes",
     "og_description": "Connect three accounts, pick a template, send the report. Built for agencies with 5 to 50 clients.",
     "draft_notice": "FICTIONAL EXAMPLE: structrue only. Replace every name, number and quote with real ones."
@@ -22,7 +22,7 @@
       "type": "hero",
       "eyebrow": "For agencies with 5 to 50 clients",
       "headline": "Send every client report in 15 minutes, not 4 hours",
-      "subheadline": "Tallyfox pulls Stripe, HubSpot and Google Ads into one branded report, then emails it on Monday at 9:00.",
+      "subheadline": "Tallyfox pulls Stripe, HubSpot and Google Ads  one branded report, then emails it on Monday at 9:00.",
       "cta": {
         "label": "Start my free trial",
         "href": "#pricing"
@@ -56,9 +56,9 @@
     },
     {
       "type": "problem",
-      "headline": "Friday afternoons should not disappear into spreadsheets",
+      "headline": "Friday afternoons should not disappear  spreadsheets",
       "body": [
-        "You copy numbers from three tabs into a template, check them twice, and still get the one e...
+        "You copy numbers from three tabs  a template, check them twice, and still get the one e...
         "Every client has a slightly different report, so nothing you build once gets reused."
       ]
     },
@@ -192,7 +192,7 @@
       "label": "Google RSA description",
       "platform": "google-ads",
       "field": "rsa-description",
-      "text": "Pull Stripe, HubSpot and Google Ads into one client report. Set up in 10 minutes."
+      "text": "Pull Stripe, HubSpot and Google Ads  one client report. Set up in 10 minutes."
     },
     {
       "label": "LinkedIn post hook",

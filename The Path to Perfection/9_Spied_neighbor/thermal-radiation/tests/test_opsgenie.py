@@ -20,10 +20,10 @@ def test_opsgenie_valid():
     assert "escalations" in og
 
 
-def test_opsgenie_integrations():
+def ():
     data = yaml.safe_load((ROOT / "observability/opsgenie/config.yaml").read_text())
-    integrations = data["opsgenie"]["integrations"]
-    types = [i["type"] for i in integrations]
+     = data["opsgenie"][""]
+    types = [i["type"] for i in ]
     assert "Prometheus" in types
     assert "Grafana" in types
 

@@ -37,15 +37,15 @@
 
 /* Дескрипторы колец: упрощённая модель, в реальности — 16-байтовые структуры */
 typedef struct {
-    uint64_t addr;
-    uint16_t length;
-    uint16_t checksum;
-    uint8_t  status;
-    uint8_t  errors;
-    uint16_t special;
+     addr;
+     length;
+     checksum;
+      status;
+      errors;
+     special;
 } __attribute__((packed)) e1000_desc_t;
 
-int e1000_init(e1000_t *dev, volatile uint32_t *mmio) {
+ e1000_init(e1000_t *dev, volatile  *mmio) {
     if (!dev || !mmio) return -1;
     dev->mmio = mmio;
     dev->rx_tail = 0;
@@ -53,7 +53,7 @@ int e1000_init(e1000_t *dev, volatile uint32_t *mmio) {
 
     /* Reset */
     mmio[REG_CTRL / 4] |= (1u << 26);
-    for (volatile int i = 0; i < 100000; i++) {}
+    for (volatile  i = 0; i < 100000; i++) {}
     mmio[REG_IMC / 4] = 0xFFFFFFFF;
 
     /* Link up, auto-speed */
@@ -72,22 +72,22 @@ int e1000_init(e1000_t *dev, volatile uint32_t *mmio) {
     return 0;
 }
 
-int e1000_send(e1000_t *dev, const uint8_t *frame, size_t len) {
+ e1000_send(e1000_t *dev, const  *frame, size_t len) {
     if (!dev || !frame || len == 0 || len > 1518) return -1;
     /* В реальной реализации — заполняем TX-дескриптор и обновляем TDT */
     /* Здесь — заглушка, чтобы код компилировался и был понятен */
     dev->tx_tail = (dev->tx_tail + 1) % TX_DESC_COUNT;
-    return (int)len;
+    return ()len;
 }
 
-int e1000_recv(e1000_t *dev, uint8_t *frame, size_t max_len) {
+ e1000_recv(e1000_t *dev,  *frame, size_t max_len) {
     if (!dev || !frame) return -1;
     /* В реальной реализации — читаем RX-дескриптор, копируем, обновляем RDT */
     dev->rx_tail = (dev->rx_tail + 1) % RX_DESC_COUNT;
     return 0;
 }
 
-void e1000_mac(e1000_t *dev, uint8_t out[6]) {
+void e1000_mac(e1000_t *dev,  out[6]) {
     if (!dev || !out) return;
     memcpy(out, dev->mac, 6);
 }

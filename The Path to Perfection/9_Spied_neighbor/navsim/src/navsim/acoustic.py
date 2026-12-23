@@ -55,7 +55,7 @@ class LBL:
         R = np.eye(len(ranges)) * self.sigma_range**2
         return z, R
 
-    def trilaterate(self, ranges: np.ndarray, init: np.ndarray, iters: int = 10) -> np.ndarray:
+    def trilaterate(self, ranges: np.ndarray, init: np.ndarray, iters:  = 10) -> np.ndarray:
         r = init.copy()
         for _ in range(iters):
             diff = r - self.beacons

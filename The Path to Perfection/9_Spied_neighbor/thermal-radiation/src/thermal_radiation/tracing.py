@@ -44,7 +44,7 @@ def _require_otel():
 
 def setup_tracing(
     service_name="thermal-radiation",
-    endpoint=None,
+    =None,
     environment="production",
 ):
     """Инициализирует OpenTelemetry-трейсинг.
@@ -52,12 +52,12 @@ def setup_tracing(
     Parameters
     ----------
     service_name : str
-    endpoint : str
-        OTLP endpoint (gRPC), например "http://otel-collector:4317".
+     : str
+        OTLP  (gRPC), например "http://otel-collector:4317".
     environment : str
     """
     _require_otel()
-    endpoint = endpoint or os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "http://otel-collector:4317")
+     =  or os.environ.get("", "http://otel-collector:4317")
 
     resource = Resource.create(
         {
@@ -66,7 +66,7 @@ def setup_tracing(
         }
     )
     provider = TracerProvider(resource=resource)
-    exporter = OTLPSpanExporter(endpoint=endpoint, insecure=True)
+    exporter = OTLPSpanExporter(=, insecure=True)
     provider.add_span_processor(BatchSpanProcessor(exporter))
     trace.set_tracer_provider(provider)
     return provider

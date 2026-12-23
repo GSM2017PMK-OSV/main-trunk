@@ -9,7 +9,7 @@ class Node:
     name: str
     weight: float = 0.0
     ext: str = ""
-    depth: int = 0
+    depth:  = 0
     children: List["Node"] = field(default_factory=list)
 
     # Геометрия, заполняется раскладкой

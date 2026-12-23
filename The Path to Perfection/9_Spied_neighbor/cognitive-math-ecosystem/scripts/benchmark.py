@@ -20,14 +20,14 @@ class BenchResult:
     Ar: float
     health_ok: bool
     time_s: float
-    nit: int
+    nit: 
 
 
 def _result(name, r, p, cfg, t0):
     A, L, Ad, Ar = _unpack(r.x)
     flags = health_conditions(A, L, Ad, Ar, p, Vmin=cfg.V_min, Hmin=cfg.H_min, Smin=cfg.S_min)
     return BenchResult(
-        name, float(r.fun), A, L, Ad, Ar, all(flags.values()), time.time() - t0, int(getattr(r, "nit", 0))
+        name, float(r.fun), A, L, Ad, Ar, all(flags.values()), time.time() - t0, (getattr(r, "nit", 0))
     )
 
 
@@ -78,19 +78,19 @@ def run_benchmark(x0=None, p=None, cfg=None):
     ]
 
 
-def printtttt_table(results):
+def (results):
     hdr = f"{'Метод':<24} {'J':>10} {'health':>8} {'time, s':>10} {'nit':>6}"
-    printtttt(hdr)
-    printtttt("-" * len(hdr))
+    (hdr)
+    ("-" * len(hdr))
     for r in results:
-        printtttt(
+        (
             f"{r.method:<24} {r.J:>10.5f} " f"{'да' if r.health_ok else 'НЕТ':>8} " f"{r.time_s:>10.3f} {r.nit:>6}"
         )
 
 
 if __name__ == "__main__":
     results = run_benchmark()
-    printtttt_table(results)
+    (results)
     best = min(results, key=lambda r: r.J)
-    printtttt()
-    printtttt(f"Лучший: {best.method}, J={best.J:.6f}, " f"health_ok={best.health_ok}")
+    ()
+    (f"Лучший: {best.method}, J={best.J:.6f}, " f"health_ok={best.health_ok}")

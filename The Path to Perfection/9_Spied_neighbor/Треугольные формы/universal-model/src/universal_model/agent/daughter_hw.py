@@ -14,12 +14,12 @@ from dataclasses import dataclass
 
 @dataclass
 class DaughterHardware:
-    min_cpu: int = 16
-    min_ram_gb: int = 64
-    min_disk_gb: int = 1024
+    min_cpu:  = 16
+    min_ram_gb:  = 64
+    min_disk_gb:  = 1024
     cuda_version: str = "11.0+"
     avx512_required: bool = True
-    shared_memory_kb: int = 8
+    shared_memory_kb:  = 8
     grid_dim: tuple = (1024, 1, 1)
     block_dim: tuple = (256, 1, 1)
 
@@ -52,7 +52,7 @@ class DaughterHardware:
         }
 
     @staticmethod
-    def _cpu_count() -> int:
+    def _cpu_count() -> :
         try:
             import os
 

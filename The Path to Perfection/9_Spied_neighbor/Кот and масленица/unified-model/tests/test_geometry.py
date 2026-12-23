@@ -1,15 +1,15 @@
 import pytest
 from model.geometry import (all_pairwise_areas, all_triple_volumes,
-                            compute_diagonal, compute_intersection_area,
-                            compute_intersection_volume)
+                            compute_diagonal, ,
+                            )
 
 
-def test_intersection_volume():
-    assert compute_intersection_volume([0.1, 0.2, 0.3]) == pytest.approx(8 * 0.1 * 0.2 * 0.3)
+def ():
+    assert ([0.1, 0.2, 0.3]) == pytest.approx(8 * 0.1 * 0.2 * 0.3)
 
 
-def test_intersection_area():
-    assert compute_intersection_area(0.1, 0.2) == pytest.approx(4 * 0.1 * 0.2)
+def ():
+    assert (0.1, 0.2) == pytest.approx(4 * 0.1 * 0.2)
 
 
 def test_diagonal():

@@ -24,7 +24,7 @@
       "name": "thermal-radiation contributors"
     }
   ],
-  "maintainer": [
+  "": [
     {
       "@type": "Person",
       "name": "your-github-handle",
@@ -55,7 +55,7 @@
   ],
   "developmentStatus": "active",
   "readme": "https://github.com/your-org/thermal-radiation/blob/main/README.md",
-  "contIntegration": "https://github.com/your-org/thermal-radiation/actions",
+  "": "https://github.com/your-org/thermal-radiation/actions",
   "releaseNotes": "https://github.com/your-org/thermal-radiation/blob/main/docs/CHANGELOG.md",
   "citation": "https://github.com/your-org/thermal-radiation/blob/main/CITATION.cff"
 }

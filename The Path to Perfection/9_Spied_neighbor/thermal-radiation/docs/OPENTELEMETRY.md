@@ -19,7 +19,7 @@ from thermal_radiation import tracing
 
 tracing.setup_tracing(
     service_name="thermal-radiation-api",
-    endpoint="http://otel-collector:4317",
+    ="http://otel-collector:4317",
 )
 tracing.instrument_fastapi(app)
 ```

@@ -9,8 +9,8 @@
       "id": 1,
       "targets": [
         {
-          "expr": "sum by (endpoint) (rate(thermal_radiation_requests_total[5m]))",
-          "legendFormat": "{{endpoint}}"
+          "expr": "sum by () (rate(thermal_radiation_requests_total[5m]))",
+          "legendFormat": "{{}}"
         }
       ],
       "title": "REST API: запросы",
@@ -23,8 +23,8 @@
       "id": 2,
       "targets": [
         {
-          "expr": "sum by (endpoint) (rate(thermal_radiation_request_duration_seconds_sum[5m])) / su...
-          "legendFormat": "{{endpoint}}"
+          "expr": "sum by () (rate(thermal_radiation_request_duration_seconds_sum[5m])) / su...
+          "legendFormat": "{{}}"
         }
       ],
       "title": "REST API: средняя латентность",

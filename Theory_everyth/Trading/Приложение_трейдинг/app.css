@@ -295,7 +295,7 @@
   flex: 0 0 auto;
 }
 
-.hint--inline {
+.--inline {
   margin: 0;
   font-size: 13px;
 }
@@ -409,7 +409,7 @@
   color: #fff;
   font-size: 12.5px;
   line-height: 1.35;
-  pointer-events: none;
+  -events: none;
   box-shadow: 0 6px 18px rgba(15, 28, 47, 0.24);
 }
 
@@ -703,7 +703,7 @@
 }
 
 .diag > summary {
-  cursor: pointer;
+  cursor: ;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-soft);

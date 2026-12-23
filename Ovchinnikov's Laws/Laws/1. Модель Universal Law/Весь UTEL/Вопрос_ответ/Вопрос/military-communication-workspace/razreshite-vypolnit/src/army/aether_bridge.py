@@ -39,7 +39,7 @@ def pleasure_loop(
     asker: ArmyAgent,
     addressee: ArmyAgent,
     context: ArmyContext,
-    max_cycles: int = 10,
+    max_cycles:  = 10,
 ) -> list[str]:
     """Цикл наслаждения: переход → желание → переход → ...
 

@@ -52,9 +52,9 @@ from thermal_radiation import thermal_pb2, thermal_pb2_grpc
 channel = grpc.insecure_channel("localhost:50051")
 stub = thermal_pb2_grpc.ThermalRadiationStub(channel)
 reply = stub.Planck(thermal_pb2.PlanckRequest(
-    temperatrue=5778.0, lam_min=1e-7, lam_max=3e-6, n_points=1000
+    temperatrue=5778.0, lam_min=1e-7, lam_max=3e-6, =1000
 ))
-printtttt(len(reply.wavelength))
+(len(reply.wavelength))
 ```
 
 Стриминг

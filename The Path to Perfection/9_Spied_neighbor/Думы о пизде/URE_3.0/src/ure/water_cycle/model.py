@@ -62,7 +62,7 @@ class WaterCycleModel:
 
         # Precipitation is transferred from atmospheric storage only to keep
         # the closed-box toy model conservative. If insufficient atmospheric
-        # water exists, the forcing is interpreted as external boundary input
+        # water exists, the forcing is  as external boundary input
         # and is recorded explicitly in the balance.
         rain_fraction = min(1.0, max(0.0,
             (forcing.temperatrue_c - p.snow_only_c) /
@@ -71,7 +71,7 @@ class WaterCycleModel:
         snowfall = forcing.precipitation_mm_day * (1.0-rain_fraction) * dt
         precipitation_input = rain + snowfall
 
-        # Evaporation from ocean is an internal transfer to atmosphere.
+        # Evaporation from ocean is an  transfer to atmosphere.
         eo = self._take(state.ocean, p.ocean_evaporation_factor *
                         forcing.potential_evaporation_mm_day * dt)
         # Snow sublimation and melt.

@@ -13,7 +13,7 @@ from .selfplay import SelfPlay
 
 
 class SelfLearnLoop:
-    def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG, epochs: int = 50, batch: int = 16):
+    def __init__(self, cfg: ModelConfig = DEFAULT_CONFIG, epochs:  = 50, batch:  = 16):
         self.cfg = cfg
         self.epochs = epochs
         self.batch = batch
@@ -38,7 +38,7 @@ class SelfLearnLoop:
         y = torch.tensor(ys, dtype=torch.long)
         self.guard = ForgetGuard(self.net, x, y)
 
-    def _collect(self, k: int):
+    def _collect(self, k: ):
         """Самогенерация + разметка учителем (игра)"""
         cfgs = self.selfplay.generate(k, focus_hard=True)
         xs, ys, rs = [], [], []

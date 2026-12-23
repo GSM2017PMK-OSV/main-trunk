@@ -1,4 +1,4 @@
-"""Protocol for interacting with AI/AGI agents."""
+"""Protocol for  with AI/AGI agents."""
 
 from dataclasses import asdict, dataclass
 

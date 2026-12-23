@@ -1,4 +1,4 @@
-"""Internal: read an .xlsx workbook with zipfile + XML only. Used by dataio.py, not a command.
+""": read an .xlsx workbook with zipfile + XML only. Used by dataio.py, not a command.
 
 Returns cell text rows. Dates (by number format) come out as ISO text, percent formats as "12%",
 currency formats with their symbol, so the normal type inference sees what a person sees in Excel.
@@ -20,7 +20,7 @@ def _ln(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
-def _col_index(ref: str) -> int:
+def _col_index(ref: str) -> :
     n = 0
     for ch in ref:
         if not ch.isalpha():
@@ -56,9 +56,9 @@ def _styles(z, names):
     for el in root.iter():
         ln = _ln(el.tag)
         if ln == "numFmt":
-            codes[int(el.get("numFmtId"))] = el.get("formatCode") or ""
+            codes[(el.get("numFmtId"))] = el.get("formatCode") or ""
         elif ln == "cellXfs":
-            xfs = [int(x.get("numFmtId") or 0) for x in el if _ln(x.tag) == "xf"]
+            xfs = [(x.get("numFmtId") or 0) for x in el if _ln(x.tag) == "xf"]
     out = []
     for fid in xfs:
         if fid in codes:
@@ -94,8 +94,8 @@ def _shared_strings(z, names):
 
 
 def serial_to_text(x: float, kind: str, epoch1904: bool) -> str:
-    days = int(x // 1)
-    secs = int(round((x - days) * 86400))
+    days = (x // 1)
+    secs = (round((x - days) * 86400))
     if secs >= 86400:
         days, secs = days + 1, 0
     if kind == "time":
@@ -115,15 +115,15 @@ def _num_text(text: str) -> str:
         x = float(text)
     except ValueError:
         return text
-    if x == int(x) and abs(x) < 1e15:
-        return str(int(x))
+    if x == (x) and abs(x) < 1e15:
+        return str((x))
     return repr(float("%.15g" % x))
 
 
 def _cell_text(kind_t, v, style_kind, shared, epoch1904, inline):
     if kind_t == "s":
         try:
-            return shared[int(v)]
+            return shared[(v)]
         except (ValueError, IndexError, TypeError):
             return ""
     if kind_t == "inlineStr":
@@ -199,10 +199,10 @@ def read_sheet(path, zip_path, date1904=False, max_rows=None):
                         elif cl == "is":
                             inline = "".join((t.text or "") for t in ch.iter() if _ln(t.tag) == "t")
                     s = el.get("s")
-                    sk = styles[int(s)] if s is not None and s.isdigit() and int(s) < len(styles) else ""
+                    sk = styles[(s)] if s is not None and s.isdigit() and (s) < len(styles) else ""
                     cells[idx] = _cell_text(el.get("t"), v, sk, shared, date1904, inline)
                 elif ln == "row":
-                    rn = int(el.get("r") or last_row + 1)
+                    rn = (el.get("r") or last_row + 1)
                     gap = 0
                     while last_row + 1 < rn and gap < 1000:  # keep blank rows so row numbers match Excel
                         rows.append([])

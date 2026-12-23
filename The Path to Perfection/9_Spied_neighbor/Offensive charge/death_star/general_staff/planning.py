@@ -11,12 +11,12 @@ class PlanningCell:
 
     cfg: ModelConfig
 
-    def suggest_T(self, threat_level: str) -> int:
+    def suggest_T(self, threat_level: str) -> :
         """Рекомендуемое число повторов по уровню угрозы"""
         base = {"calm": 3, "tense": 5, "crisis": 10, "conflict": 20, "war": 30}
         return base.get(threat_level, 10)
 
-    def suggest_eps(self, threat_level: str) -> int:
+    def suggest_eps(self, threat_level: str) -> :
         """Прицел: нужен ли QFT"""
         return 1 if threat_level in ("conflict", "war") else 0
 

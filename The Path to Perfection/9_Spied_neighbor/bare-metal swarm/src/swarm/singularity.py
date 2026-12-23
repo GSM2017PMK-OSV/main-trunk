@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 class CapabilityCurve:
     """Tracks emergent capabilities as a function of swarm size."""
 
-    n_nodes: int
+    n_nodes: 
     capability: float = 0.0
     history: list[float] = field(default_factory=list)
 
@@ -45,7 +45,7 @@ class SingularityTracker:
 
 
 def emergence_probability(
-    n_nodes: int,
+    n_nodes: ,
     capability_per_node: float = 1e-3,
     synergy: float = 0.01,
 ) -> float:

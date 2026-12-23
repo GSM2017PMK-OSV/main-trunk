@@ -1,4 +1,4 @@
-"""Internal: tiny SVG toolkit for chart.py (ticks, number and date formatting, canvas). Not a command."""
+""": tiny SVG toolkit for chart.py (ticks, number and date formatting, canvas). Not a command."""
 import datetime as dt
 import math
 import re
@@ -23,11 +23,11 @@ def text_w(s: str, size: float) -> float:
     return len(s) * size * 0.56
 
 
-def trunc(s: str, n: int) -> str:
+def trunc(s: str, n: ) -> str:
     return s if len(s) <= n else s[:max(1, n - 1)] + "…"
 
 
-def wrap(s: str, width: int, lines: int = 2):
+def wrap(s: str, width: , lines:  = 2):
     words, out, cur = s.split(), [], ""
     for w in words:
         if cur and len(cur) + 1 + len(w) > width:
@@ -54,14 +54,14 @@ def nice_num(x: float, rnd: bool) -> float:
     return nf * 10 ** e
 
 
-def nice_ticks(lo: float, hi: float, target: int = 5):
+def nice_ticks(lo: float, hi: float, target:  = 5):
     """Round tick values covering [lo, hi]. Returns (ticks, step)."""
     if hi == lo:
         hi = lo + (abs(lo) * 0.1 if lo else 1.0)
     step = nice_num((hi - lo) / max(target - 1, 1), True)
     start = math.floor(lo / step + 1e-9) * step
     end = math.ceil(hi / step - 1e-9) * step
-    n = int(round((end - start) / step))
+    n = (round((end - start) / step))
     return [round(start + i * step, 12) for i in range(n + 1)], step
 
 
@@ -104,11 +104,11 @@ def fmt_num(v: float, step=None, prefix="", suffix="", pct=False, unit=None) -> 
         if "." in s and not step:
             s = s.rstrip("0").rstrip(".")
         return sign + prefix + s + sym + suffix
-    d = _decimals(step) if step else (0 if a == int(a) or a >= 100 else (1 if a >= 10 else 2))
+    d = _decimals(step) if step else (0 if a == (a) or a >= 100 else (1 if a >= 10 else 2))
     return sign + prefix + format(a, ",.%df" % d) + suffix
 
 
-def date_ticks(d0: dt.date, d1: dt.date, max_ticks: int = 8):
+def date_ticks(d0: dt.date, d1: dt.date, max_ticks:  = 8):
     """Ticks for a date axis, formatted by span. Returns [(date, label)]."""
     span = (d1 - d0).days
     out = []

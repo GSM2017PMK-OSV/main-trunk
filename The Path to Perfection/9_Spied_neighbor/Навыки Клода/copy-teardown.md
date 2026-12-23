@@ -10,7 +10,7 @@ work. After edits at any level, re-check the level above still holds.
 - Pass 2: Sections
 - Pass 3: Lines
 - The final read
-- Marketing-speak kill list (pointer)
+- Marketing-speak kill list ()
 - Refresh or rewrite?
 - Page shapes: the job and the trap
 - Delivering the teardown
@@ -56,7 +56,7 @@ nouns ("solutions", "workflows"), and adjectives doing a noun's job all get
 replaced with numbers, timeframes, names, and mechanisms. What can't be made
 specific is filler. Cut it.
 
-**Where's the feeling?** Flat sections that should resonate: paint the
+**Where's the feeling?** Flat sections that should resonate:  the
 before-state in sensory detail, use a micro-story, name the cost they're
 already paying. Emotion serves the argument: if a line exists only to
 push feelings, cut it; readers smell manipulation.
@@ -70,7 +70,7 @@ time commitment hidden until after the click is a refund request later.
 
 Now, and only now, the words:
 
-- Cut intensifiers and filler: very, really, extremely, just, actually,
+- Cut  and filler: very, really, extremely, just, actually,
   basically, "in order to" → "to". `score` counts them per 100 words.
 - Exclamation marks out. Confidence is in the claim, not the punctuation.
 - Passive → active. Nominalizations back to verbs ("make a decision" →
@@ -96,7 +96,7 @@ failure.
 | Page | Its job | The trap |
 |---|---|---|
 | Landing page (paid traffic) | One message, one CTA; continue the ad's exact promise | Extra naviga...
-| Homepage | Route mixed intents; broadest true claim up top, clear paths per audience | Writing it ...
+| Homepage | Route mixed ; broadest true claim up top, clear paths per audience | Writing it ...
 | Pricing | Resolve "which plan is me?"; recommend one plan visibly | Feature grids that never say who each plan is for |
 | Feature page | Feature → capability → outcome, with a path to try it | Spec-sheet writing that never reaches the outcome |
 | Sales page (long-form) | The full objection sequence for an expensive, considered yes | Length wit...
@@ -122,7 +122,7 @@ For published pages that have decayed:
    recommend copy, don't just flag problems. Show original → rewrite for the
    lines that matter most.
 3. **The can't-fix list.** What the copy needs that writing can't supply:
-   missing proof points, no differentiated claim, no testimonials with
+   missing proof , no differentiated claim, no testimonials with
    specifics. Name exactly what to go get.
 4. **What already works**, named explicitly, so it survives the revision.
    Preserve the author's voice throughout: the job is a sharper version of

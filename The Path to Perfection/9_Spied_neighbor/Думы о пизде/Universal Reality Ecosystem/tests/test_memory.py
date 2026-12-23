@@ -4,7 +4,7 @@ from ure.models import MemoryItem
 
 def test_add_and_retrieve():
     store = MemoryStore()
-    item = MemoryItem(content="memory turns experience into langauge", source="test", confidence=0.9)
+    item = MemoryItem(content="memory turns experience  langauge", source="test", confidence=0.9)
     store.add(item)
     results = store.retrieve("memory langauge")
     assert results

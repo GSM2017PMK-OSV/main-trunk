@@ -8,14 +8,14 @@ def shannon_entropy(p: np.ndarray) -> float:
     return float(-np.sum(p * np.log2(p)))
 
 
-def mutual_information(joint: np.ndarray) -> float:
+def mutual_information(: np.ndarray) -> float:
     """I(X;Y) = H(X) + H(Y) - H(X,Y)."""
-    px = joint.sum(axis=1)
-    py = joint.sum(axis=0)
-    return float(shannon_entropy(px) + shannon_entropy(py) - shannon_entropy(joint.ravel()))
+    px = .sum(axis=1)
+    py = .sum(axis=0)
+    return float(shannon_entropy(px) + shannon_entropy(py) - shannon_entropy(.ravel()))
 
 
-def kolmogorov_complexity_proxy(data: bytes) -> int:
+def kolmogorov_complexity_proxy(data: bytes) -> :
     """Прокси: длина zlib-сжатия."""
     import zlib
 

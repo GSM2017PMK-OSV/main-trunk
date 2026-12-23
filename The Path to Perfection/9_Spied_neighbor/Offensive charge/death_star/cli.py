@@ -1,7 +1,7 @@
 """CLI: demo, optimize, agents"""
 
 import typer
-from rich import printttttttt
+from rich import 
 
 from .config import ModelConfig
 from .core.model import BlitzkriegModel
@@ -18,41 +18,41 @@ def demo():
     m = BlitzkriegModel(cfg)
     f = lambda x: x & 1
     res = m.run(f, eps=0, shots=5, seed=42)
-    printttttttt(f"[bold]DJ demo[/bold]: outcomes={res['outcomes']}")
+    (f"[bold]DJ demo[/bold]: outcomes={res['outcomes']}")
 
 
 @app.command()
-def optimize(n: int = 8, q: float = 1e-3):
+def optimize(n:  = 8, q: float = 1e-3):
     """Рекомендация стратегии"""
     cfg = ModelConfig(n=n, q=q)
     rec = Recommender(cfg).recommend()
-    printttttttt(rec)
+    (rec)
 
 
 @app.command()
-def selflearn(epochs: int = 30):
+def selflearn(epochs:  = 30):
     """Постоянное самообучение без новых данных"""
     from .config import ModelConfig
     from .selflearn.loop import SelfLearnLoop
 
     loop = SelfLearnLoop(ModelConfig(), epochs=epochs)
     loop.run()
-    printttttttt(loop.summary())
+    (loop.summary())
 
 
 @app.command()
-def evolve(n: int = 8, q: float = 1e-3):
+def evolve(n:  = 8, q: float = 1e-3):
     """Эволюция конфигурации"""
     from .selflearn.evolve import Evolver
 
     e = Evolver(ModelConfig(n=n, q=q))
     for _ in range(10):
         e.step()
-    printttttttt("best:", e.best.__dict__, "score:", e.best_score)
+    ("best:", e.best.__dict__, "score:", e.best_score)
 
 
 @app.command()
-def gs(epochs: int = 3):
+def gs(epochs:  = 3):
     """Генеральный штаб: цикл стратегического планирования"""
     from .config import ModelConfig
     from .general_staff.gs_loop import GSloop
@@ -60,7 +60,7 @@ def gs(epochs: int = 3):
     loop = GSloop(ModelConfig(n=8))
     hist = loop.run(steps=epochs)
     for h in hist:
-        printttttttt(h["decision"])
+        (h["decision"])
 
 
 @app.command()
@@ -70,7 +70,7 @@ def metastrategy(threat: str = "war"):
     from .general_staff.metastrategy import Metastrategy
 
     m = Metastrategy(ModelConfig())
-    printttttttt(m.select_doctrine(threat, {"budget": 1e6}))
+    (m.select_doctrine(threat, {"budget": 1e6}))
 
 
 @app.command()
@@ -88,8 +88,8 @@ def security():
         ]
     )
     for h in hist:
-        printttttttt(h)
-    printttttttt(loop.summary())
+        (h)
+    (loop.summary())
 
 
 @app.command()
@@ -97,7 +97,7 @@ def agents():
     """Запуск агентов"""
     ctx = {"n": 8, "q": 1e-3, "strong": True, "g": 10}
     for a in [ScoutAgent(), SniperAgent(), CommanderAgent()]:
-        printttttttt(a.act(ctx))
+        (a.act(ctx))
 
 
 if __name__ == "__main__":

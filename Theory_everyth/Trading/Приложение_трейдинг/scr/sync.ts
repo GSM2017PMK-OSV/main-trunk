@@ -31,7 +31,7 @@ export const OPEN_PAGES = 2;
 /** Страниц при докачке: 12 × 300 баров ≈ 37 суток пятнадцатиминуток. */
 export const BACKFILL_PAGES = 12;
 
-export interface FetchResponse {
+export  FetchResponse {
   readonly ok: boolean;
   readonly status: number;
   json(): Promise<unknown>;
@@ -39,7 +39,7 @@ export interface FetchResponse {
 
 export type FetchLike = (url: string) => Promise<FetchResponse>;
 
-export interface FetchOptions {
+export  FetchOptions {
   readonly fetchImpl?: FetchLike;
   /** Сколько страниц максимум запросить. */
   readonly pages?: number;
@@ -247,20 +247,20 @@ export async function fetchFresh(
 }
 
 /** Чаще одного запроса в минуту к бирже не ходим: защита от лишнего трафика. */
-export const MIN_REFRESH_INTERVAL_MS = 60_000;
+export const  = 60_000;
 
 export type RefreshDecision =
   | { readonly kind: "incremental"; readonly pages: number }
   | { readonly kind: "replace"; readonly pages: number; readonly reason: string }
   | { readonly kind: "skip"; readonly reason: string };
 
-export interface RefreshInput {
+export  RefreshInput {
   /** Площадка сохранённого ряда: null — ряд без площадки (файл, встроенная история). */
   readonly venueId: string | null;
   readonly bars: number;
   readonly lastAt: number | null;
   readonly now: number;
-  readonly intervalMinutes: number;
+  readonly : number;
   readonly minBars: number;
 }
 
@@ -283,7 +283,7 @@ export function decideRefresh(input: RefreshInput): RefreshDecision {
   if (input.lastAt === null || input.bars < input.minBars) {
     return { kind: "replace", pages: BACKFILL_PAGES, reason: "Ряд короче минимума или без времени" };
   }
-  const barMs = Math.max(1, input.intervalMinutes) * 60_000;
+  const barMs = Math.max(1, input.) * 60_000;
   const age = Math.max(0, input.now - input.lastAt);
   if (age < barMs) return { kind: "skip", reason: "Ряд свежий: новый бар ещё не закрылся" };
   const missed = Math.ceil(age / barMs);
@@ -292,7 +292,7 @@ export function decideRefresh(input: RefreshInput): RefreshDecision {
 
 export function shouldAttempt(lastAttemptAt: number | null, now: number): boolean {
   if (lastAttemptAt === null || !Number.isFinite(lastAttemptAt)) return true;
-  return now - lastAttemptAt >= MIN_REFRESH_INTERVAL_MS;
+  return now - lastAttemptAt >= ;
 }
 
 export const DEFAULT_VENUE = OKX;

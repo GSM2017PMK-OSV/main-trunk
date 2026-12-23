@@ -40,7 +40,7 @@ export function proxyHost(raw: string | undefined): string | null {
   }
 }
 
-export interface NetworkEnvironment {
+export  NetworkEnvironment {
   /** Прокси для HTTPS: хост и порт, без учётных данных. */
   readonly httpsProxy: string | null;
   readonly httpProxy: string | null;
@@ -64,7 +64,7 @@ export function networkEnvironment(env: NodeJS.ProcessEnv = process.env): Networ
   };
 }
 
-export interface SourceDiagnosis {
+export  SourceDiagnosis {
   /** Базовый адрес OKX, который реально используется. */
   readonly base: string;
   /** `default` — из сборки, `env` — подменён переменной окружения. */

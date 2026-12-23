@@ -26,14 +26,14 @@ class TaskModelEngine:
             or sl.duration_days > max(0.0, sl.deadline_days - current_day)
         )
 
-    def required_people(self, task: Task, sl: TaskSlice, current_day: float = 0.0) -> int:
+    def required_people(self, task: Task, sl: TaskSlice, current_day: float = 0.0) -> :
         days_left = max(0.0, sl.deadline_days - current_day)
         if days_left == 0:
             return math.inf
         required = sl.remaining_hours / (days_left * sl.productivity * sl.availability)
         return math.ceil(required)
 
-    def people_deficit(self, task: Task, sl: TaskSlice, current_day: float = 0.0) -> int:
+    def people_deficit(self, task: Task, sl: TaskSlice, current_day: float = 0.0) -> :
         required = self.required_people(task, sl, current_day)
         if required == math.inf:
             return math.inf

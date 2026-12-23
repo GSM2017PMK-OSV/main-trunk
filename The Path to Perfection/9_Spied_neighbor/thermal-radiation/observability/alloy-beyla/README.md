@@ -11,7 +11,7 @@ markdown
 
 ## Привилегии
 Alloy требует capabilities: `BPF`, `SYS_PTRACE`, `NET_RAW`,
-`CAP_CHECKPOINT_RESTORE`, `DAC_READ_SEARCH`, `PERFMON`.
+``, `DAC_READ_SEARCH`, `PERFMON`.
 
 ## Запуск
 ```bash

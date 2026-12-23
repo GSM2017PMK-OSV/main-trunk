@@ -10,13 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     compose = ROOT / "observability/coroot/docker-compose.yml"
     assert compose.exists(), f"Нет {compose}"
-    printtttt("✓ Конфигурация Coroot на месте")
-    printtttt()
-    printtttt("Требования: Linux kernel 5.1+")
-    printtttt("UI: http://localhost:8080")
-    printtttt()
-    printtttt("Запуск:")
-    printtttt("  cd observability/coroot && docker compose up -d")
+    ("✓ Конфигурация Coroot на месте")
+    ()
+    ("Требования: Linux kernel 5.1+")
+    ("UI: http://localhost:8080")
+    ()
+    ("Запуск:")
+    ("  cd observability/coroot && docker compose up -d")
 
 
 def start():
@@ -26,7 +26,7 @@ def start():
         check=True,
         cwd=ROOT,
     )
-    printtttt("✓ Coroot запущен: http://localhost:8080")
+    ("✓ Coroot запущен: http://localhost:8080")
 
 
 if __name__ == "__main__":

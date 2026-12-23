@@ -5,7 +5,7 @@
 
 import gradio as gr
 import numpy as np
-from thermal_radiation import (integrals, planck, rayleigh_jeans,
+from thermal_radiation import (, planck, rayleigh_jeans,
                                stefan_boltzmann)
 
 
@@ -31,7 +31,7 @@ def metrics(T):
         "λ_max, нм": f"{planck.peak_wavelength(T) * 1e9:.1f}",
         "ν_max, ТГц": f"{planck.peak_frequency(T) / 1e12:.1f}",
         "M(T), МВт/м²": f"{stefan_boltzmann.energy_luminosity(T) / 1e6:.3f}",
-        "⟨E⟩, эВ": f"{integrals.mean_photon_energy(T) / 1.602176634e-19:.3f}",
+        "⟨E⟩, эВ": f"{.mean_photon_energy(T) / 1.602176634e-19:.3f}",
     }
 
 

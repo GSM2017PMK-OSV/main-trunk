@@ -10,17 +10,17 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     config = ROOT / "observability/opsgenie/config.yaml"
     assert config.exists(), f"Нет {config}"
-    printtttt("✓ Конфигурация Opsgenie на месте")
+    ("✓ Конфигурация Opsgenie на месте")
     if not os.environ.get("OPSGENIE_API_KEY"):
-        printtttt("⚠ OPSGENIE_API_KEY не задан")
+        ("⚠ OPSGENIE_API_KEY не задан")
     else:
-        printtttt("✓ OPSGENIE_API_KEY задан")
-    printtttt()
-    printtttt("Настройка в Opsgenie UI:")
-    printtttt("  1. Teams → thermal-radiation")
-    printtttt("  2. Schedules → thermal-radiation-primary")
-    printtttt("  3. Escalations → thermal-radiation-critical")
-    printtttt("  4. Integrations → Prometheus, Grafana")
+        ("✓ OPSGENIE_API_KEY задан")
+    ()
+    ("Настройка в Opsgenie UI:")
+    ("  1. Teams → thermal-radiation")
+    ("  2. Schedules → thermal-radiation-primary")
+    ("  3. Escalations → thermal-radiation-critical")
+    ("  4.  → Prometheus, Grafana")
 
 
 if __name__ == "__main__":

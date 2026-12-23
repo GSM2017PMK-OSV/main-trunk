@@ -16,7 +16,7 @@ log = logging.getLogger("cme.agent_loop")
 
 @dataclass
 class LoopConfig:
-    max_steps: int = 20
+    max_steps:  = 20
     tol: float = 2e-2
     horizon: float = 10.0
     dt: float = 0.05
@@ -27,7 +27,7 @@ class LoopConfig:
 
 @dataclass
 class LoopResult:
-    steps: int
+    steps: 
     converged: bool
     final_state: dict
     final_control: tuple[float, float, float, float]

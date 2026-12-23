@@ -9,7 +9,7 @@ def apply_psf(signal: np.ndarray, sigma: float = 2.0) -> np.ndarray:
     return gaussian_filter1d(signal, sigma=sigma)
 
 
-def observe(signal: np.ndarray, sigma_psf: float = 2.0, noise_sigma: float = 0.01, seed: int = 0) -> np.ndarray:
+def observe(signal: np.ndarray, sigma_psf: float = 2.0, noise_sigma: float = 0.01, seed:  = 0) -> np.ndarray:
     """y = K * I + ε."""
     rng = np.random.default_rng(seed)
     return apply_psf(signal, sigma_psf) + noise_sigma * rng.standard_normal(signal.shape)

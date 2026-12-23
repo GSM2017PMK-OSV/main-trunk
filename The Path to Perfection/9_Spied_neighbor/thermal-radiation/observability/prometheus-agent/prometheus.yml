@@ -3,8 +3,8 @@
 # Подходит для больших кластеров и edge
 
 global:
-  scrape_interval: 15s
-  evaluation_interval: 15s
+  : 15s
+  : 15s
 
 # Agent mode
 agent:

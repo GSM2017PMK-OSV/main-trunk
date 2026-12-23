@@ -24,9 +24,9 @@ def plot_trajectory(out_dir="output"):
     )
 
     xs, ys, zs, omegas = [], [], [], []
-    for _ in range(int(cfg.T_END / cfg.DT)):
+    for _ in range((cfg.T_END / cfg.DT)):
         b.step(cfg.DT)
-        p = b.captrue_point()
+        p = b.()
         xs.append(p[0])
         ys.append(p[1])
         zs.append(p[2])

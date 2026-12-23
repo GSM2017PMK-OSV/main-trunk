@@ -6,7 +6,7 @@
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
-from thermal_radiation import (integrals, planck, rayleigh_jeans, statistics,
+from thermal_radiation import (, planck, rayleigh_jeans, statistics,
                                stefan_boltzmann)
 from thermal_radiation.limits import regime, relative_error_planck_vs_rj
 
@@ -49,7 +49,7 @@ col1, col2, col3, col4 = st.columns(4)
 col1.metric("λ_max, нм", f"{planck.peak_wavelength(T) * 1e9:.1f}")
 col2.metric("ν_max, ТГц", f"{planck.peak_frequency(T) / 1e12:.1f}")
 col3.metric("M(T), МВт/м²", f"{stefan_boltzmann.energy_luminosity(T) / 1e6:.3f}")
-col4.metric("Средняя E фотона, эВ", f"{integrals.mean_photon_energy(T) / 1.602176634e-19:.3f}")
+col4.metric("Средняя E фотона, эВ", f"{.mean_photon_energy(T) / 1.602176634e-19:.3f}")
 
 # --- Режим ---
 st.subheader("Режим излучения")

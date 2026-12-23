@@ -37,8 +37,8 @@ octopus-drying-line.glb  Octopus Drying Line by Polyfork (https://polyfork.dev/a
 older-woman-with-basket.glb  Older Woman with a Basket by Polyfork (https://polyfork.dev/asset/older...
 olive-tree.glb  Olive Tree by Polyfork (https://polyfork.dev/asset/olive-tree-3cb4a4), CC BY 4.0
 pack-donkey.glb  Pack Donkey by Polyfork (https://polyfork.dev/asset/pack-donkey-c69029), CC BY 4.0
-painted-chair.glb  Painted Taverna Chair by Polyfork (https://polyfork.dev/asset/painted-taverna-chair-f4e97e), CC BY 4.0
-painted-rowing-boat.glb  Painted Rowing Boat by Polyfork (https://polyfork.dev/asset/painted-rowing-boat-ca5c1a), CC BY 4.0
+-chair.glb   Taverna Chair by Polyfork (https://polyfork.dev/asset/-taverna-chair-f4e97e), CC BY 4.0
+-rowing-boat.glb   Rowing Boat by Polyfork (https://polyfork.dev/asset/-rowing-boat-ca5c1a), CC BY 4.0
 pencil-cypress.glb  Pencil Cypress by Polyfork (https://polyfork.dev/asset/pencil-cypress-73f3f4), CC BY 4.0
 postcard-stand.glb  Postcard and Sponge Stand by Polyfork (https://polyfork.dev/asset/postcard-and-sponge-stand-fe9bc9), CC BY 4.0
 pottery-stall.glb  Ceramic Pot Stall by Polyfork (https://polyfork.dev/asset/ceramic-pot-stall-7e9181), CC BY 4.0

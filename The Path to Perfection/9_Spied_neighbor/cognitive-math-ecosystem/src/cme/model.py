@@ -1,4 +1,4 @@
-"""Gradient flow: zeta * dX/dt = -grad V(X; A, L). RK4 integrator."""
+"""Gradient flow: zeta * dX/dt = -grad V(X; A, L). RK4 ."""
 
 from dataclasses import dataclass
 from typing import Callable
@@ -50,7 +50,7 @@ def step(x: np.ndarray, t: float, dt: float, ctrl: Control, p: Params) -> np.nda
 def simulate(
     x0: np.ndarray, t_end: float, dt: float, ctrl: Control, p: Params
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    n = int(np.ceil(t_end / dt)) + 1
+    n = (np.ceil(t_end / dt)) + 1
     times = np.zeros(n)
     states = np.zeros((n, 5))
     pots = np.zeros(n)

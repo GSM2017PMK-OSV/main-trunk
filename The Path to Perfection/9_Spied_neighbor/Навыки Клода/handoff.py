@@ -2,10 +2,10 @@
 """handoff.py: mine a long AI conversation for what must survive, build the handoff, prove it is faithful.
 
 Subcommands
-  sweep     list candidate corrections, constraints, decisions, dead ends, open questions and verbatim
+  sweep     list candidate corrections, , decisions, dead ends, open questions and verbatim
             values from a saved conversation, plus (Claude Code) the files really written
-  build     render HANDOFF.json into HANDOFF.md (+ resume-prompt.txt for an AI reader, + optional HTML)
-  check     lint HANDOFF.json or HANDOFF.md and prove every verbatim value occurs in the transcript
+  build     render HANDOFF.json  HANDOFF.md (+ resume-prompt.txt for an AI reader, + optional HTML)
+  check      HANDOFF.json or HANDOFF.md and prove every verbatim value occurs in the transcript
   profiles  show what else to captrue for a kind of work (code, writing, research, ...)
 
 Examples
@@ -47,7 +47,7 @@ class UserError(Exception):
 
 
 # ------------------------------------------------------------------ text helpers
-def clip(s: str, n: int = 140) -> str:
+def clip(s: str, n:  = 140) -> str:
     s = re.sub(r"\s+", " ", s).strip()
     if len(s) <= n:
         return s
@@ -58,17 +58,17 @@ def clip(s: str, n: int = 140) -> str:
     return cut.rstrip(" ,;:-") + "..."
 
 
-def est_tokens(text: str) -> int:
+def est_tokens(text: str) -> :
     if not text:
         return 0
-    return int(max(len(text) / 4.0, len(text.split()) * 1.3) + 0.5)
+    return (max(len(text) / 4.0, len(text.split()) * 1.3) + 0.5)
 
 
-def read_secs(text: str) -> int:
-    return int(len(text.split()) / 230.0 * 60 + 0.5)
+def read_secs(text: str) -> :
+    return (len(text.split()) / 230.0 * 60 + 0.5)
 
 
-def fmt_secs(s: int) -> str:
+def fmt_secs(s: ) -> str:
     return "%ds" % s if s < 60 else "%dm%02ds" % (s // 60, s % 60)
 
 
@@ -178,7 +178,7 @@ QUOTE_RES = (re.compile(r"\"([^\"\n]{6,140})\""), re.compile(r"“([^”\n]{6,14
 _BLOB_RE = re.compile(r"\S{200,}")
 _TICKET_DENY = {"UTF", "ISO", "SHA", "MD", "COVID", "AES", "RSA", "TLS", "SSL", "ASCII", "HTTP"}
 KIND_ORDER = ("url", "email", "path", "id", "date", "time", "money", "percent", "version", "color", "quantity", "error", "quote")
-ERR_HINTS = ("rror", "xception", "Traceback", "fatal:", "panic:", "ERR!", "ENOENT", "EACCES", "ECONN", "ETIMEDOUT",
+ = ("rror", "xception", "Traceback", "fatal:", "panic:", "ERR!", "ENOENT", "EACCES", "ECONN", "ETIMEDOUT",
              "EADDRINUSE", "denied", "not found", "No such file", "Cannot find", "HTTP")
 ERR_RE = re.compile(
     r"^\s*(?:[\w.]*(?:Error|Exception)\b[:(]|Traceback \(most recent call last\)|npm ERR!|fatal:|panic:|error(?: TS\d+)?:|"
@@ -286,7 +286,7 @@ class Transcript:
         self.skipped = 0
         self.compactions = 0
         self.cwds, self.branches, self.sessions = [], [], []
-        self.first_ts = self.last_ts = self.title_hint = None
+        self.first_ts = self.last_ts = self. = None
         self.conversations = None
         self.picked = None
         self.attachments = []
@@ -326,7 +326,7 @@ class Transcript:
 
 
 def to_epoch(v):
-    if isinstance(v, (int, float)):
+    if isinstance(v, (, float)):
         return float(v)
     if isinstance(v, str) and v:
         s = v.strip().replace("Z", "+00:00")
@@ -357,7 +357,7 @@ _INJECTED = ("system-reminder", "local-command-stdout", "local-command-stderr", 
 _INJ_RE = re.compile(r"<(%s)\b[^>]*>.*?</\1>" % "|".join(_INJECTED), re.S)
 _CMD_NAME = re.compile(r"<command-name>\s*(.*?)\s*</command-name>", re.S)
 _CMD_ARGS = re.compile(r"<command-args>\s*(.*?)\s*</command-args>", re.S)
-_INTERRUPT = re.compile(r"^\[Request interrupted by user[^\]]*\]$")
+ = re.compile(r"^\[Request  by user[^\]]*\]$")
 
 
 def clean_text(t: str) -> str:
@@ -371,7 +371,7 @@ def clean_text(t: str) -> str:
         else:
             t = _INJ_RE.sub("", t)
     t = t.strip()
-    return "" if _INTERRUPT.match(t) else t
+    return "" if .match(t) else t
 
 
 def as_blocks(content):
@@ -431,7 +431,7 @@ def _load_claude_code(objs, tr):
         typ = o.get("type")
         if typ == "summary":
             if isinstance(o.get("summary"), str):
-                tr.title_hint = o["summary"]
+                tr. = o["summary"]
                 tr.extra.append(o["summary"])
             continue
         msg = o.get("message")
@@ -552,7 +552,7 @@ def _pick_conversation(convs, pick, tr):
     tr.conversations = len(convs)
     if pick:
         if pick.isdigit():
-            i = int(pick) - 1
+            i = (pick) - 1
             if not 0 <= i < len(convs):
                 raise UserError("--pick %s is out of range (the file has %d conversations)" % (pick, len(convs)))
             idx = i
@@ -763,7 +763,7 @@ CORRECTIONS = _tbl([
     (r"^(?:but|wait|hold on|hang on|hmm|however)\b", 2, "but/wait"),
     (r"\b(?:should be|should have been|supposed to|meant to be|needs? to be|change (?:it|this|that) ...
 ])
-CONSTRAINTS = _tbl([
+ = _tbl([
     (r"\b(?:must(?: not|n'?t)?|has to|have to|needs? to|required?|requirements?|mandatory|non-?negot...
     (r"\b(?:never|always|do not|don'?t|under no circumstances)\b", 2, "never/always"),
     (r"\bonly (?:use|include|send|write|show|keep|do|pick|choose|work|cite|mention|from|in|on|for|if...
@@ -781,7 +781,7 @@ DEC_BOTH = _tbl([
     (r"\b(?:switch(?:ed)?|migrat(?:e|ed)|mov(?:e|ed)) (?:from|to)\b", 2, "switch"),
     (r"\bship it\b|\bgo(?:ing)? with (?:option|plan|approach|the)\b|\boption [a-z0-9]\b", 2, "option"),
 ])
-DEC_INTENT = _tbl([
+ = _tbl([
     (r"\blet'?s (?:go with|use|do|pick|choose|stick with|start with|keep|switch to|move to|take|buil...
     (r"\b(?:we'?ll|we will|i'?ll|i will|we'?re going to|i'?m going to|going to|gonna) (?:use|go with...
     (r"\bwe should (?:use|go|pick|choose|build|keep|switch|start)\b", 3, "we should"),
@@ -866,7 +866,7 @@ def analyze(tr, ctx, limit):
     turns = tr.turns
     labeled = any(t.role != "unknown" for t in turns)
     first_asst = next((t.n for t in turns if t.role == "assistant"), None)
-    found = {k: [] for k in ("corrections", "constraints", "decisions", "dead_ends", "open")}
+    found = {k: [] for k in ("corrections", "", "decisions", "dead_ends", "open")}
     seen = {k: set() for k in found}
     questions = []
 
@@ -893,13 +893,13 @@ def analyze(tr, ctx, limit):
                 if sc >= 2:
                     add("corrections", t, s, sc, tags)
             if is_user:
-                sc, tags = score_of(CONSTRAINTS, low)
+                sc, tags = score_of(, low)
                 if sc and NUMERIC_RE.search(low):
                     sc += 1
                 if sc >= 2:
-                    add("constraints", t, s, sc, tags)
+                    add("", t, s, sc, tags)
             sc, tags = score_of(DEC_BOTH, low)
-            isc, itags = score_of(DEC_INTENT, low)
+            isc, itags = score_of(, low)
             if is_user:
                 total = sc + (3 if isc else 0)
                 if total >= 2:
@@ -945,7 +945,7 @@ def collect_verbatim(tr, ctx, limit):
             text = text[:40000] + "\n" + text[-20000:]
         is_user = t.role != "assistant"
         toks = extract_tokens(text, quotes=is_user)
-        if any(h in text for h in ERR_HINTS):
+        if any(h in text for h in ):
             for line in text.split("\n"):
                 if len(line) <= 300 and ERR_RE.match(line):
                     toks.append(("error", clip(line.strip(), 200)))
@@ -1045,7 +1045,7 @@ def inventory(tr):
             for rec in files.values():
                 p = rec["path"]
                 if p == t or (key and p.endswith("/" + key)) or (t and p.startswith(t + "/")):
-                    rec["gone_hint"] = {"turn": n, "how": verb}
+                    rec[""] = {"turn": n, "how": verb}
     inv = sorted(files.values(), key=lambda r: (r["scratch"], -r["last_turn"], r["path"]))
     return inv
 
@@ -1085,7 +1085,7 @@ def sweep_result(tr, limit=12, only=None, qlen=140):
     res = {
         "source": {"name": tr.name, "path": tr.path, "format": tr.format, "turns": len(turns), "user_turns": len(users),
                    "assistant_turns": len(asst), "first_timestamp": tr.first_ts, "last_timestamp": tr.last_ts,
-                   "cwd": tr.cwds, "branch": tr.branches, "session": tr.sessions, "title_hint": tr.title_hint,
+                   "cwd": tr.cwds, "branch": tr.branches, "session": tr.sessions, "": tr.,
                    "conversations_in_file": tr.conversations, "picked": tr.picked, "attachments": tr.attachments,
                    "skipped_lines": tr.skipped, "notes": tr.notes},
         "first_request": {"turn": users[0].n, "quote": ctx.q(users[0].text, 300)} if users else None,
@@ -1102,7 +1102,7 @@ def sweep_result(tr, limit=12, only=None, qlen=140):
     res["secrets_masked"] = ctx.masked
     if only:
         for k in list(res):
-            if k in ("corrections", "constraints", "decisions", "dead_ends", "open", "verbatim", "artifacts") and k not in only:
+            if k in ("corrections", "", "decisions", "dead_ends", "open", "verbatim", "artifacts") and k not in only:
                 res[k] = {} if k == "verbatim" else []
     return res
 
@@ -1120,8 +1120,8 @@ def render_sweep(res):
         L.append("cwd %s  |  branch %s" % (", ".join(s["cwd"][-2:]) or "?", ", ".join(s["branch"][-2:]) or "?"))
     if s["picked"]:
         L.append("conversation %d of %d: %r (use --pick to change)" % (s["picked"][0], s["conversati...
-    if s["title_hint"]:
-        L.append("session title: %s" % clip(s["title_hint"], 100))
+    if s[""]:
+        L.append("session title: %s" % clip(s[""], 100))
     if res["kind_guess"]:
         best = res["kind_guess"][0]["kind"]
         L.append("kind guess: %s  ->  python3 scripts/handoff.py profiles %s"
@@ -1129,14 +1129,14 @@ def render_sweep(res):
     for n in s["notes"]:
         L.append("note: " + n)
     if res["secrets_masked"]:
-        L.append("note: %d secret-like string(s) masked below; never copy secrets into a handoff" % res["secrets_masked"])
+        L.append("note: %d secret-like string(s) masked below; never copy secrets  a handoff" % res["secrets_masked"])
     if res["first_request"]:
         L += ["", "FIRST REQUEST", "  T%d user: %s" % (res["first_request"]["turn"], res["first_request"]["quote"])]
     if res["last_turns"]:
         L += ["", "WHERE THE THREAD STOPPED"]
         L += ["  T%d %s: %s" % (d["turn"], d["role"], d["quote"]) for d in res["last_turns"]]
     titles = (("corrections", "CORRECTIONS (user pushback: each is a preference already paid for)"),
-              ("constraints", "CONSTRAINTS (must / never / always / only / deadline / budget)"),
+              ("", " (must / never / always / only / deadline / budget)"),
               ("decisions", "DECISIONS (who said it; assistant proposals show the user's reaction)"),
               ("dead_ends", "DEAD ENDS AND REJECTIONS"),
               ("open", "OPEN (questions the next reply skipped, pending and blocked markers)"))
@@ -1170,11 +1170,11 @@ def render_sweep(res):
         c = res["counts"]["artifacts"]
         L += ["", "FILES WRITTEN IN THIS SESSION (ground truth from tool calls)  %d of %d" % (c["shown"], c["total"])]
         for r in res["artifacts"]:
-            gone = "   [maybe %s by shell at T%d]" % ("removed" if r["gone_hint"]["how"] == "rm" els...
-                if r.get("gone_hint") else ""
+            gone = "   [maybe %s by shell at T%d]" % ("removed" if r[""]["how"] == "rm" els...
+                if r.get("") else ""
             L.append("  %s   writes %d, edits %d, last T%d%s%s" % (r["path"], r["writes"], r["edits"], r["last_turn"],
                                                                    "  (scratch)" if r["scratch"] else "", gone))
-    L += ["", "These are leads, not facts. Open the turn and confirm each one before it goes into HANDOFF.json."]
+    L += ["", "These are leads, not facts. Open the turn and confirm each one before it goes  HANDOFF.json."]
     return "\n".join(L)
 
 
@@ -1257,7 +1257,7 @@ def _objects(v, sect, keys, problems):
 
 
 def normalize_doc(obj):
-    """Coerce a loaded JSON object into the canonical shape. Returns (doc, present, problems)."""
+    """Coerce a loaded JSON object  the canonical shape. Returns (doc, present, problems)."""
     problems = []
     present = set(k for k in obj if not str(k).startswith("_"))
     doc = {}
@@ -1311,7 +1311,7 @@ HEADINGS = {
              "verbatim": "Verbatim essentials", "preferences": "Working preferences (learned the har...
              "unresolved": "Unresolved", "uncertain": "Unconfirmed (do not trust these)"},
 }
-INTRO = {"ai": "State snapshot for a new AI session. Trust it over assumptions; settled decisions stay settled.",
+ = {"ai": "State snapshot for a new AI session. Trust it over assumptions; settled decisions stay settled.",
          "human": "Prepared so you can pick up this work without reading the original conversation.",
          "self": "Note to futrue me. Half of this will be forgotten by then, so the reasons are written down."}
 HEAD_KEYS = [
@@ -1362,7 +1362,7 @@ def render_sections(doc, rcpt):
     """Return [(key, heading, body)] in reading order; key 'head' is the title block."""
     H = HEADINGS[rcpt]
     date = doc["date"] or "(no date)"
-    head = "%s · %s%s\n\n_%s_" % (date, RECIPIENT_LABEL[rcpt], " · kind: " + doc["kind"] if doc["kind"] else "", INTRO[rcpt])
+    head = "%s · %s%s\n\n_%s_" % (date, RECIPIENT_LABEL[rcpt], " · kind: " + doc["kind"] if doc["kind"] else "", [rcpt])
     out = [("head", "# Handoff: %s" % (doc["title"] or "(untitled)"), head)]
     out.append(("objective", H["objective"], doc["objective"] or "(not provided)"))
     out.append(("current_state", H["current_state"], doc["current_state"] or "(not provided)"))
@@ -1429,7 +1429,7 @@ h2{font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em;border-bottom
 table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;...
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f4f4f4}
 pre{padding:.6rem .8rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.2rem 0}li{margin:.25rem 0}
-@media printtttt{body{margin:0;max-width:none}h2{break-after:avoid}li,tr{break-inside:avoid}}@page{margin:18mm}"""
+@media {body{margin:0;max-width:none}h2{break-after:avoid}li,tr{break-inside:avoid}}@page{margin:18mm}"""
 
 
 def render_html(doc, rcpt):
@@ -1481,7 +1481,7 @@ _FENCE_OPEN = re.compile(r"^\s*(`{3,}|~{3,})")
 
 
 def _bullets(lines):
-    """Group lines into top-level bullets: {text, fence, kids}. Nested bullets become kids."""
+    """Group lines  top-level bullets: {text, fence, kids}. Nested bullets become kids."""
     items, fence = [], None
     for ln in lines:
         m = _FENCE_OPEN.match(ln)
@@ -1641,8 +1641,8 @@ VERBS = frozenset("""add ask approve archive assign attach audit back begin book
 collect commit compare complete confirm connect contact continue convert copy create cut decide defi...
 diagnose discuss document double-check download draft edit email enable ensure enter estimate evalua...
 finalise finalize find finish fix follow forward generate get give go handle identify implement impo...
-integrate invite keep launch list load log look make map measure merge migrate monitor move name not...
-outline override pay pick ping plan polish post prepare present printttt prioritise prioritize profile ...
+ invite keep launch list load log look make map measure merge migrate monitor move name not...
+outline override pay pick ping plan polish post prepare present  prioritise prioritize profile ...
 rebuild record reduce refactor register reject release remove rename reorder repeat replace reply re...
 reserve reset resolve restart restore retry review revise revert rewrite run sample save schedule sc...
 sign sketch split start submit summarise summarize switch sync take test thank tidy track translate ...
@@ -1650,7 +1650,7 @@ use validate verify view visit wait walk watch write proofread chase nudge draw"
 NOT_VERB_START = frozenset("""the a an we i you they he she it this that these those then next after...
 maybe probably possibly todo tbd none nothing n/a my our your their his her some any all both more a...
 should must will would could can may might to ready""".split())
-GERUND_OK = frozenset(("bring", "string", "sprinttttg"))
+GERUND_OK = frozenset(("bring", "string", ""))
 REL_DATE_RE = re.compile(
     r"\b(today|tomorrow|yesterday|tonight|this (?:week|month|year|morning|afternoon|evening|weekend)|"
     r"next (?:week|month|year|weekend|quarter|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|"
@@ -1889,7 +1889,7 @@ def fidelity(doc, tr, add):
 
 # ------------------------------------------------------------------ commands
 def emit_json(obj):
-    printtttt(json.dumps(obj, indent=2, ensure_ascii=False))
+    (json.dumps(obj, indent=2, ensure_ascii=False))
 
 
 def resolve_source(args):
@@ -1914,14 +1914,14 @@ def cmd_sweep(args):
     only = None
     if args.only:
         only = {x.strip() for x in args.only.split(",") if x.strip()}
-        bad = only - {"corrections", "constraints", "decisions", "dead_ends", "open", "verbatim", "artifacts"}
+        bad = only - {"corrections", "", "decisions", "dead_ends", "open", "verbatim", "artifacts"}
         if bad:
             raise UserError("--only: unknown section(s) %s" % ", ".join(sorted(bad)))
     res = sweep_result(tr, limit=args.limit, only=only)
     if args.json:
         emit_json(res)
     else:
-        printtttt(render_sweep(res))
+        (render_sweep(res))
     return 0
 
 
@@ -1931,7 +1931,7 @@ def resolve_out(out):
         cwd = Path.cwd().resolve()
         target = (cwd / p).resolve()
         if target != cwd and cwd not in target.parents:
-            raise UserError("--out %s is outside the current folder: pass an absolute path if that is intended" % out)
+            raise UserError("--out %s is outside the current folder: pass an absolute path if that is " % out)
         p = target
     try:
         p.mkdir(parents=True, exist_ok=True)
@@ -1988,16 +1988,16 @@ def cmd_build(args):
         emit_json({"recipient": rcpt, "files": written, "sections": secs, "total": total,
                    "problems": [{"level": a, "code": b, "where": c, "message": d} for a, b, c, d in problems]})
         return 0
-    printtttt("built for %s from %s" % (rcpt, args.file))
+    ("built for %s from %s" % (rcpt, args.file))
     for w in written:
-        printtttt("  wrote %-22s ~%d tokens, ~%s to read" % (w["path"], w["tokens"], fmt_secs(w["read_seconds"])))
-    printtttt("\n  %-44s %7s %6s %7s" % ("section", "tokens", "words", "read"))
+        ("  wrote %-22s ~%d tokens, ~%s to read" % (w["path"], w["tokens"], fmt_secs(w["read_seconds"])))
+    ("\n  %-44s %7s %6s %7s" % ("section", "tokens", "words", "read"))
     for s in secs:
-        printtttt("  %-44s %7d %6d %7s" % (clip(s["section"], 44), s["tokens"], s["words"], fmt_secs(s["read_seconds"])))
-    print("  %-44s %7d %6d %7s" % ("TOTAL (HANDOFF.md)", total["tokens"], total["words"], fmt_secs(total["read_seconds"])))
+        ("  %-44s %7d %6d %7s" % (clip(s["section"], 44), s["tokens"], s["words"], fmt_secs(s["read_seconds"])))
+    ("  %-44s %7d %6d %7s" % ("TOTAL (HANDOFF.md)", total["tokens"], total["words"], fmt_secs(total["read_seconds"])))
     if problems:
-        printtttt("\nnote: %d problem(s) in the JSON; run check for details" % len(problems))
-    print("next: run  python3 scripts/handoff.py check %s  (add --latest or --transcript FILE to verify the quotes)" % args.file)
+        ("\nnote: %d problem(s) in the JSON; run check for details" % len(problems))
+    ("next: run  python3 scripts/handoff.py check %s  (add --latest or --transcript FILE to verify the quotes)" % args.file)
     return 0
 
 
@@ -2039,15 +2039,15 @@ def cmd_check(args):
                    "read_seconds": secs, "errors": errs, "warnings": warns, "ok": errs == 0, "findings": findings,
                    "fidelity": fid})
         return 1 if errs else 0
-    printtttt("handoff check: %s  (%s, ~%d tokens, ~%s to read)" % (args.file, fmt, tokens, fmt_secs(secs)))
+    ("handoff check: %s  (%s, ~%d tokens, ~%s to read)" % (args.file, fmt, tokens, fmt_secs(secs)))
     for f in findings:
-        printtttt("  %s %s  %-28s %s" % (f["level"], f["code"], f["where"], f["message"]))
+        ("  %s %s  %-28s %s" % (f["level"], f["code"], f["where"], f["message"]))
     if fid is not None:
-        printtttt("fidelity vs %s: %d verbatim value(s) checked, %d exact, %d near, %d NOT found"
+        ("fidelity vs %s: %d verbatim value(s) checked, %d exact, %d near, %d NOT found"
               % (fid["transcript"], fid["checked"], fid["exact"], fid["normalized"] + fid["case"], fid["missing"]))
     else:
-        print("fidelity: not checked (add --transcript FILE or --latest to prove the verbatim values occur in the thread)")
-    printtttt("ok: no errors, no warnings" if not findings else "result: %d error(s), %d warning(s)" % (errs, warns))
+        ("fidelity: not checked (add --transcript FILE or --latest to prove the verbatim values occur in the thread)")
+    ("ok: no errors, no warnings" if not findings else "result: %d error(s), %d warning(s)" % (errs, warns))
     return 1 if errs else 0
 
 
@@ -2060,11 +2060,11 @@ def cmd_profiles(args):
             emit_json({k: v.get("title", k) for k, v in profiles.items()})
         else:
             for k, v in profiles.items():
-                printttt("%-10s %s (%d fields)" % (k, v.get("title", ""), len(v.get("captrue", []))))
-            printtttt("general    anything else: no extra fields")
+                ("%-10s %s (%d fields)" % (k, v.get("title", ""), len(v.get("captrue", []))))
+            ("general    anything else: no extra fields")
         return 0
     if args.kind == "general":
-        printtttt("general: no extra fields beyond the schema")
+        ("general: no extra fields beyond the schema")
         return 0
     if args.kind not in profiles:
         raise UserError("unknown kind %r: choose one of %s" % (args.kind, ", ".join(list(profiles) + ["general"])))
@@ -2072,12 +2072,12 @@ def cmd_profiles(args):
     if args.json:
         emit_json(p)
         return 0
-    printtttt("%s (kind: %s)" % (p.get("title", args.kind), args.kind))
-    printttt("Also captrue, in the section shown in brackets:")
+    ("%s (kind: %s)" % (p.get("title", args.kind), args.kind))
+    ("Also captrue, in the section shown in brackets:")
     for c in p.get("captrue", []):
-        printtttt("  - %s [%s]: %s" % (c["field"], c.get("where", "verbatim"), c.get("why", "")))
+        ("  - %s [%s]: %s" % (c["field"], c.get("where", "verbatim"), c.get("why", "")))
     for t in p.get("traps", []):
-        printtttt("Watch out: " + t)
+        ("Watch out: " + t)
     return 0
 
 
@@ -2099,24 +2099,24 @@ def build_parser():
                        epilog="examples:\n  handoff.py sweep --latest\n  handoff.py sweep chat.txt -...
     p.add_argument("transcript", nargs="?", help="transcript file, or - for stdin")
     source_args(p)
-    p.add_argument("--limit", type=int, default=12, help="max candidates per list (default 12, 0 = all)")
-    p.add_argument("--only", metavar="LIST", help="comma list of: corrections,constraints,decisions,...
+    p.add_argument("--limit", type=, default=12, help="max candidates per list (default 12, 0 = all)")
+    p.add_argument("--only", metavar="LIST", help="comma list of: corrections,,decisions,...
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_sweep)
 
-    p = sub.add_parser("build", formatter_class=raw, help="render HANDOFF.json into HANDOFF.md (+ resume prompt, + HTML)",
-                       description="Render HANDOFF.json (see assets/handoff.schema.json) into HANDOFF.md.\n"
+    p = sub.add_parser("build", formatter_class=raw, help="render HANDOFF.json  HANDOFF.md (+ resume prompt, + HTML)",
+                       description="Render HANDOFF.json (see assets/handoff.schema.json)  HANDOFF.md.\n"
                                    "For an AI reader also writes resume-prompt.txt, one paste-ready ...
                                    "Reports approximate tokens and reading time per section.",
                        epilog="examples:\n  handoff.py build HANDOFF.json\n  handoff.py build HANDOF...
     p.add_argument("file", help="HANDOFF.json, or - for stdin")
     p.add_argument("--for", dest="rcpt", choices=RECIPIENTS, help="recipient (default: the recipient field, else ai)")
     p.add_argument("--out", default=".", metavar="DIR", help="output folder (default: current folder...
-    p.add_argument("--html", action="store_true", help="also write a clean printttttable HANDOFF.html")
+    p.add_argument("--html", action="store_true", help="also write a clean  HANDOFF.html")
     p.add_argument("--json", action="store_true", help="machine-readable report")
     p.set_defaults(func=cmd_build)
 
-    p = sub.add_parser("check", formatter_class=raw, help="lint a handoff and prove its verbatim values are real",
+    p = sub.add_parser("check", formatter_class=raw, help=" a handoff and prove its verbatim values are real",
                        description="Check structrue and quality of HANDOFF.json or HANDOFF.md. With ...
                                    "every verbatim value must occur literally in the thread.\n"
                                    "Exit 0 = no errors, 1 = errors found, 2 = could not run.",
@@ -2125,7 +2125,7 @@ def build_parser():
     p.add_argument("--transcript", metavar="FILE", help="conversation to verify against (any format sweep reads)")
     source_args(p)
     p.add_argument("--profile", metavar="KIND", help="check the fields of this kind of work (default: the kind field)")
-    p.add_argument("--budget", type=int, default=1500, metavar="TOKENS", help="token budget before warning (default 1500)")
+    p.add_argument("--budget", type=, default=1500, metavar="TOKENS", help="token budget before warning (default 1500)")
     p.add_argument("--json", action="store_true", help="machine-readable output")
     p.set_defaults(func=cmd_check)
 
@@ -2148,7 +2148,7 @@ def main(argv=None):
     try:
         return args.func(args)
     except UserError as e:
-        printtttt("error: %s" % e, file=sys.stderr)
+        ("error: %s" % e, file=sys.stderr)
         return 2
     except BrokenPipeError:
         try:
@@ -2157,10 +2157,10 @@ def main(argv=None):
             pass
         return 0
     except (RecursionError, MemoryError):
-        printtttt("error: the input is too large or too deeply nested to process", file=sys.stderr)
+        ("error: the input is too large or too deeply nested to process", file=sys.stderr)
         return 2
     except OSError as e:
-        printtttt("error: %s" % (e.strerror or e), file=sys.stderr)
+        ("error: %s" % (e.strerror or e), file=sys.stderr)
         return 2
 
 

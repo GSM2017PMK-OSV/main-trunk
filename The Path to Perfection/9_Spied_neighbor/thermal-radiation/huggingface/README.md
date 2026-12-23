@@ -33,7 +33,7 @@ configs:
 | Файл | Описание |
 |---|---|
 | `sun_spectrum.csv` | Спектр Солнца (ASTM G173/E-490): λ, AM0, AM1.5 |
-| `cmb_spectrum.csv` | Спектр CMB (COBE/FIRAS): ν, intensity, uncertainty |
+| `cmb_spectrum.csv` | Спектр CMB (COBE/FIRAS): ν, ,  |
 
 ## Использование
 

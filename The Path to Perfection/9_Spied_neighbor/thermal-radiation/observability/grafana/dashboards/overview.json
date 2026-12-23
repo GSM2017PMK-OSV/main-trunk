@@ -15,7 +15,7 @@
       "targets": [
         {
           "expr": "rate(thermal_radiation_requests_total[5m])",
-          "legendFormat": "{{endpoint}} {{method}} {{status}}"
+          "legendFormat": "{{}} {{method}} {{status}}"
         }
       ],
       "title": "Запросы (req/s)",

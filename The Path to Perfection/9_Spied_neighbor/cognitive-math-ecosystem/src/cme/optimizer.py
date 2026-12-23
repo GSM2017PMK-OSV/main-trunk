@@ -23,7 +23,7 @@ class OptimizerConfig:
     w_L: float = 0.05
     horizon: float = 20.0
     dt: float = 0.05
-    max_iter: int = 60
+    max_iter:  = 60
 
 
 def _unpack(theta: np.ndarray) -> tuple[float, float, float, float]:

@@ -66,8 +66,8 @@ def create_token(username: str, role: str = "user") -> str:
     payload = {
         "sub": username,
         "role": role,
-        "iat": int(time.time()),
-        "exp": int(time.time()) + TOKEN_TTL,
+        "iat": (time.time()),
+        "exp": (time.time()) + TOKEN_TTL,
     }
     h = _b64(json.dumps(header).encode())
     p = _b64(json.dumps(payload).encode())

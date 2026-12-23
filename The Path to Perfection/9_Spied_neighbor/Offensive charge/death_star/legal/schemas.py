@@ -21,7 +21,7 @@ class LicenseIn(BaseModel):
     licensee: str
     work_id: str
     scope: str = Field("commercial", pattern="^(personal|research|commercial)$")
-    days: int = 365
+    days:  = 365
 
 
 class LicenseOut(BaseModel):

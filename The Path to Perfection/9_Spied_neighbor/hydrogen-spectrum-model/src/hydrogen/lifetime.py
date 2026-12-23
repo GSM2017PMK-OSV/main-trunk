@@ -11,7 +11,7 @@ from .dipole_matrix import dipole_matrix_element
 from .series import wavenumber
 
 
-def einstein_A_exact(n: int, l: int, m: int, k: int, l_k: int, m_k: int) -> float:
+def einstein_A_exact(n: , l: , m: , k: , l_k: , m_k: ) -> float:
     """Точный A_{nk}, с^-1 (дипольное приближение)."""
     d = dipole_matrix_element(n, l, m, k, l_k, m_k)
     if d == 0.0:
@@ -32,7 +32,7 @@ def lifetime_2p() -> float:
     return 1.0 / A
 
 
-def lifetime_estimate_s(n: int) -> float:
+def lifetime_estimate_s(n: ) -> float:
     """Оценка времени жизни n-го уровня (радиационное)."""
     # Масштаб: τ_n ~ n^3 (растёт с n)
     tau_2p = 1.6e-9  # с

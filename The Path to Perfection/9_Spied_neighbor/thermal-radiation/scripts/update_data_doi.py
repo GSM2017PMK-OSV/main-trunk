@@ -77,11 +77,11 @@ def update_readme(doi):
 
 def main():
     if len(sys.argv) < 2:
-        printtttt("Использование: python scripts/update_data_doi.py <DOI>")
+        ("Использование: python scripts/update_data_doi.py <DOI>")
         sys.exit(1)
     doi = sys.argv[1]
     if not doi.startswith("10."):
-        printtttt(f"Некорректный DOI: {doi}")
+        (f"Некорректный DOI: {doi}")
         sys.exit(1)
 
     update_datacite(doi)
@@ -90,7 +90,7 @@ def main():
     update_datapackage(doi)
     update_croissant(doi)
     update_readme(doi)
-    printtttt(f"✓ DOI данных обновлён: {doi}")
+    (f"✓ DOI данных обновлён: {doi}")
 
 
 if __name__ == "__main__":

@@ -8,8 +8,8 @@ def sigma_fdt(gamma: float, k_B: float, T: float) -> float:
     return float(np.sqrt(2.0 * gamma * k_B * T))
 
 
-def integrate_ito(
-    n_steps: int,
+def (
+    n_steps: ,
     dt: float,
     m: float,
     gamma: float,
@@ -18,7 +18,7 @@ def integrate_ito(
     x0: float,
     v0: float,
     F_ext: float = 0.0,
-    seed: int = 0,
+    seed:  = 0,
 ) -> dict[str, np.ndarray]:
     """СДУ Ито: m dv = [F - γv]dt + σ dW, dx = v dt."""
     rng = np.random.default_rng(seed)

@@ -18,31 +18,31 @@ SERIES = {
 }
 
 
-def wavenumber(k: int, n: int) -> float:
+def wavenumber(k: , n: ) -> float:
     """Волновое число 1/λ, м^-1."""
     if k < 1 or n <= k:
         raise ValueError("Require 1 <= k < n")
     return R_H * (1.0 / k**2 - 1.0 / n**2)
 
 
-def wavelength(k: int, n: int) -> float:
+def wavelength(k: , n: ) -> float:
     """Длина волны, м."""
     return 1.0 / wavenumber(k, n)
 
 
-def wavelength_nm(k: int, n: int) -> float:
+def wavelength_nm(k: , n: ) -> float:
     """Длина волны, нм."""
     return wavelength(k, n) * 1e9
 
 
-def series_limit_nm(k: int) -> float:
+def series_limit_nm(k: ) -> float:
     """Предел серии (n -> ∞), нм."""
     if k < 1:
         raise ValueError("k must be >= 1")
     return 1e9 * (k**2 / R_H)
 
 
-def series_lines(k: int, n_max: int = 20) -> list[dict]:
+def series_lines(k: , n_max:  = 20) -> list[dict]:
     """Список линий серии k от n=k+1 до n_max."""
     if k < 1:
         raise ValueError("k must be >= 1")
@@ -62,20 +62,20 @@ def series_lines(k: int, n_max: int = 20) -> list[dict]:
     return out
 
 
-def all_series(n_max: int = 12, k_max: int = 6) -> dict:
+def all_series(n_max:  = 12, k_max:  = 6) -> dict:
     """Полная система серий: {имя: [линии]}."""
     return {SERIES.get(k, f"k={k}"): series_lines(k, n_max) for k in range(1, k_max + 1)}
 
 
 # Частные удобные обёртки
-def balmer_lines(n_max: int = 12) -> list[dict]:
+def balmer_lines(n_max:  = 12) -> list[dict]:
     """Серия Бальмера, k=2."""
     return series_lines(2, n_max)
 
 
-def lyman_lines(n_max: int = 12) -> list[dict]:
+def lyman_lines(n_max:  = 12) -> list[dict]:
     return series_lines(1, n_max)
 
 
-def paschen_lines(n_max: int = 12) -> list[dict]:
+def paschen_lines(n_max:  = 12) -> list[dict]:
     return series_lines(3, n_max)

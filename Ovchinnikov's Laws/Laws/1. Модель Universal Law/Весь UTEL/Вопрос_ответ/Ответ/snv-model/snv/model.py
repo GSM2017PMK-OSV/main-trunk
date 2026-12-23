@@ -22,31 +22,31 @@ def difficulty(x: np.ndarray, p: Params) -> float:
     return float(np.clip((np.asarray(x) * SIGN) @ p.w, 0.0, 1.0))
 
 
-def forgetting_rate(D: float, n: int, p: Params) -> float:
+def forgetting_rate(D: float, n: , p: Params) -> float:
     return p.lam0 * p.a_p * (1 + p.alpha * D) * p.delta ** (n - 1)
 
 
-def error_prob(D: float, n: int, t: float, p: Params) -> float:
+def error_prob(D: float, n: , t: float, p: Params) -> float:
     return float(1 - np.exp(-forgetting_rate(D, n, p) * t))
 
 
-def interval(D: float, n: int, p: Params, theta: float = 0.8) -> float:
+def (D: float, n: , p: Params, theta: float = 0.8) -> float:
     """I_n = ln(1/theta) / lambda_n (дни)"""
     if not 0 < theta < 1:
         raise ValueError("theta должно быть в (0, 1)")
     return float(np.log(1 / theta) / forgetting_rate(D, n, p))
 
 
-def time_needed(D: float, p: Params, n_rep: int = 5, theta: float = 0.8) -> float:
-    return float(sum(interval(D, n, p, theta) for n in range(1, n_rep + 1)))
+def time_needed(D: float, p: Params, n_rep:  = 5, theta: float = 0.8) -> float:
+    return float(sum((D, n, p, theta) for n in range(1, n_rep + 1)))
 
 
-def is_feasible(D: float, p: Params, budget_days: float, n_rep: int = 5, theta: float = 0.8) -> bool:
+def is_feasible(D: float, p: Params, budget_days: float, n_rep:  = 5, theta: float = 0.8) -> bool:
     """Критерий «возможно»: T_need <= T_budget"""
     return time_needed(D, p, n_rep, theta) <= budget_days
 
 
-def sensitivity(c_K: int, p: Params, s_max: float = 48, u_max: float = 4) -> dict:
+def sensitivity(c_K: , p: Params, s_max: float = 48, u_max: float = 4) -> dict:
     """Частные производные D по параметрам"""
     w = p.w
     return {"dD/dS": w[0] / s_max, "dD/dU": w[1] / u_max + w[4] / c_K, "dD/dF": -w[2], "dD/dM": -w[3]}

@@ -1,7 +1,7 @@
 SKILL.md                         main instructions (workflow, hard rules, langauge policy)
 references/
   source-strategy.md             source hierarchy, query patterns, catalogs, archive requests
-  correspondence.md              recipients, mail integration, authorized sending and replies
+  correspondence.md              recipients, mail , authorized sending and replies
   government-portals.md          civil-registration services and request delivery routes
   evidence-protocol.md           artifact assessment, statuses, identity resolution, conflicts
   ex-ussr-locale-guide.md        jurisdictions, name variants, calendars, record types by period
@@ -21,11 +21,11 @@ references/
   familysearch-mcp.md           connected tools, structrued reads, scoped writes and verification
   ww1-search.md                 GWAR WWI person/locality search and source-image locators
   gedcom.md                     portable family-tree exports with sources and evidence notes
-assets/                          case intake, CSV registers, final report template,
+assets/                          case , CSV registers, final report template,
                                  photos README template, research-state template, HTML report template (report.template.html)
 scripts/                         init_case.py, hash_artifact.py, audit_evidence.py, build_pdf.py
                                  familysearch.py, gwar.py, register_search.py, scan_montage.py (needs Pillow)
                                  htr_search.py (fuzzy name search in recognized page text)
-                                 check_gedcom.py (optional GEDCOM lint), and shared local analysis modules
+                                 check_gedcom.py (optional GEDCOM ), and shared local analysis modules
 evals/discovery-and-logic.yaml   trigger and reasoning test cases
 tests/                           unit tests (python3 -m unittest discover -s tests)

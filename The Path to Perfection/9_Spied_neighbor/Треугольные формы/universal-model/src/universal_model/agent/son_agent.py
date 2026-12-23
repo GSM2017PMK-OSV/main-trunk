@@ -15,7 +15,7 @@ from ..id_generator import delta_k, generate_id, triangular_number
 
 @dataclass
 class SonAgent:
-    N: int
+    N: 
     p: float = 0.4
     target: float = 1e-9
 

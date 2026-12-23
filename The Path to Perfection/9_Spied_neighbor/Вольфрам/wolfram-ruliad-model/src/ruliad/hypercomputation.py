@@ -30,7 +30,7 @@ class TuringMachine:
     accept: str
     reject: str
 
-    def step(self, state: str, tape: list[str], head: int):
+    def step(self, state: str, tape: list[str], head: ):
         symbol = tape[head] if 0 <= head < len(tape) else "_"
         if (state, symbol) not in self.transitions:
             return state, tape, head, False
@@ -40,7 +40,7 @@ class TuringMachine:
         new_head = head + (1 if move == "R" else -1)
         return new_state, tape, new_head, True
 
-    def run(self, tape: list[str], max_steps: int = 10_000) -> tuple[str, int]:
+    def run(self, tape: list[str], max_steps:  = 10_000) -> tuple[str, ]:
         state = self.start
         head = 0
         for step in range(max_steps):

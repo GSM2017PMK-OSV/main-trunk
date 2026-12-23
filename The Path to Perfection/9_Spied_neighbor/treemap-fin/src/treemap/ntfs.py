@@ -35,7 +35,7 @@ class _Reader:
         self.path = path
         self.f = open(path, "rb", buffering=0)
 
-    def read_at(self, offset: int, size: int) -> bytes:
+    def read_at(self, offset: , size: ) -> bytes:
         self.f.seek(offset)
         return self.f.read(size)
 
@@ -63,7 +63,7 @@ def _parse_bpb(boot: bytes) -> dict:
     }
 
 
-def _apply_fixups(record: bytearray, sector_size: int) -> bytearray:
+def _apply_fixups(record: bytearray, sector_size: ) -> bytearray:
     """Применить update sequence array (USA) к записи MFT."""
     usa_offset = struct.unpack_from("<H", record, 0x04)[0]
     usa_count = struct.unpack_from("<H", record, 0x06)[0]
@@ -77,7 +77,7 @@ def _apply_fixups(record: bytearray, sector_size: int) -> bytearray:
     return record
 
 
-def _parse_attrs(record: bytes, record_size: int) -> list[dict]:
+def _parse_attrs(record: bytes, record_size: ) -> list[dict]:
     """Разобрать атрибуты записи MFT."""
     attrs: list[dict] = []
     attr_off = struct.unpack_from("<H", record, 0x14)[0]
@@ -115,7 +115,7 @@ def _parse_file_name(value: bytes) -> dict:
     return {"parent": parent_ref, "name": name, "flags": flags}
 
 
-def scan_mft(device: str, max_depth: int = 8) -> Node:
+def scan_mft(device: str, max_depth:  = 8) -> Node:
     """Просканировать NTFS-том через MFT. Возвращает корневое дерево."""
     r = _Reader(device)
     try:
@@ -126,7 +126,7 @@ def scan_mft(device: str, max_depth: int = 8) -> Node:
 
         # читаем первые записи MFT, чтобы найти $MFT (запись 0)
         # и корневую директорию (запись 5)
-        records: dict[int, dict] = {}
+        records: dict[, dict] = {}
         # читаем блоками: MFT может быть фрагментирован, но для простоты
         # читаем последовательно с mft_offset
         mft_off = info["mft_offset"]
@@ -169,13 +169,13 @@ def scan_mft(device: str, max_depth: int = 8) -> Node:
             idx += 1
 
         # строим дерево: root = запись 5 (корневая директория)
-        children_map: dict[int, list[int]] = {}
+        children_map: dict[, list[]] = {}
         for rid, rec in records.items():
             if rid == 5:
                 continue
             children_map.setdefault(rec["parent"], []).append(rid)
 
-        def _build(rid: int, depth: int) -> Node:
+        def _build(rid: , depth: ) -> Node:
             rec = records[rid]
             if depth >= max_depth or not rec["is_dir"]:
                 ext = os.path.splitext(rec["name"])[1].lower()

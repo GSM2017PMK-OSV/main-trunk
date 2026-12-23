@@ -30,19 +30,19 @@ BANNER = r"""
 
 def boot() -> None:
     for line in BANNER.splitlines():
-        printtttt(line)
+        (line)
         time.sleep(0.02)
 
-    printtttt("\n" + "=" * 70)
-    printtttt("  Bare-Metal Swarm Organism — Serenity Boot")
-    printtttt("=" * 70)
+    ("\n" + "=" * 70)
+    ("  Bare-Metal Swarm Organism — Serenity Boot")
+    ("=" * 70)
 
     steps = [
         ("Initializing bare-metal loader", 0.5),
         ("Detecting x86-64 UEFI firmware", 0.4),
         ("Skipping Linux (0% OS inside)", 0.3),
         ("Skipping CUDA (raw VRAM mapping)", 0.3),
-        ("Loading Qwen4-35B-A3B into VRAM", 0.8),
+        ("Loading Qwen4-35B-A3B  VRAM", 0.8),
         ("Initializing e1000 NIC (raw frames)", 0.4),
         ("Deriving HMAC-SHA256 keys", 0.5),
         ("Binding 3 nodes to Ethernet fabric", 0.4),
@@ -60,11 +60,11 @@ def boot() -> None:
         sys.stdout.write("\r  [ OK ] " + name + " " * 20 + "\n")
         sys.stdout.flush()
 
-    printtttt("\n" + "─" * 70)
-    printtttt("  Organism is serene.")
-    printtttt("  Terminator: ON   Predator: ON   Whale: ON")
-    printtttt("  Quorum: ⌊2N/3⌋+1   Safety: □I   Singularity: approaching")
-    printtttt("─" * 70 + "\n")
+    ("\n" + "─" * 70)
+    ("  Organism is serene.")
+    ("  Terminator: ON   Predator: ON   Whale: ON")
+    ("  Quorum: ⌊2N/3⌋+1   Safety: □I   Singularity: approaching")
+    ("─" * 70 + "\n")
 
 
 if __name__ == "__main__":

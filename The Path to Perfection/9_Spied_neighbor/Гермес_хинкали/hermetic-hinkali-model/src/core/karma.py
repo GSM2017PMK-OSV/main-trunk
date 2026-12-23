@@ -6,7 +6,7 @@ import numpy as np
 class KarmaEngine:
     """Итеративная динамика с обучением"""
 
-    def __init__(self, eta: float = 0.01, gamma: float = 0.95, n_lives: int = 50):
+    def __init__(self, eta: float = 0.01, gamma: float = 0.95, n_lives:  = 50):
         self.eta = eta
         self.gamma = gamma
         self.n_lives = n_lives

@@ -11,7 +11,7 @@ GRAVITY = 9.80665
 
 @dataclass
 class Config:
-    seed: int = 42
+    seed:  = 42
     dt: float = 0.01  # шаг IMU, с
     duration: float = 60.0  # длительность симуляции, с
     sigma_gyro: float = 1e-3  # рад/с/√Гц
@@ -23,7 +23,7 @@ class Config:
     sigma_usbl_bearing: float = 0.01  # рад
     sigma_lbl_range: float = 0.1  # м
     depth_seafloor: float = -50.0  # м (NED)
-    n_agents: int = 4
+    n_agents:  = 4
     comm_range: float = 200.0  # м
     consensus_eps: float = 0.2
-    consensus_iters: int = 3
+    consensus_iters:  = 3

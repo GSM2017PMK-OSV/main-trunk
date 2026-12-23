@@ -25,8 +25,8 @@ def perelman_entropy(g, f, tau):
     R = scalar_curvatrue(g)
     grad_f_sq = np.sum(gradient(f) ** 2)
     weight = (4 * np.pi * tau) ** (-n / 2) * np.exp(-f)
-    integrand = tau * (R + grad_f_sq) + f - n
-    return np.sum(integrand * weight * volume_element(g))
+     = tau * (R + grad_f_sq) + f - n
+    return np.sum( * weight * volume_element(g))
 
 
 # --- 3. Детектор сингулярности (образование «шеи») ---

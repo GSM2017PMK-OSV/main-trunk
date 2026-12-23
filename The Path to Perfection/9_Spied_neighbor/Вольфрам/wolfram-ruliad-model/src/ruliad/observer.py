@@ -13,11 +13,11 @@ class Observer:
     subjective_time: счётчик шагов, воспринимаемых как «время».
     """
 
-    budget: int = 10_000
-    subjective_time: int = 0
+    budget:  = 10_000
+    subjective_time:  = 0
     history: list[Any] = field(default_factory=list)
 
-    def can_compute(self, n_steps: int) -> bool:
+    def can_compute(self, n_steps: ) -> bool:
         return n_steps <= self.budget
 
     def observe(self, state: Any) -> Any:

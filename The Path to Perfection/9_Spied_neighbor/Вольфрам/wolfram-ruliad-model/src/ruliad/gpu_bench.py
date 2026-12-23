@@ -27,13 +27,13 @@ def rule110_on_backend(states, backend=None):
     center = states
     right = backend.roll(states, -1, axis=-1)
     pattern = (left << 2) | (center << 1) | right
-    table = backend.array([0, 1, 1, 1, 0, 1, 1, 0], dtype=backend.uint8)
+    table = backend.array([0, 1, 1, 1, 0, 1, 1, 0], dtype=backend.)
     return table[pattern]
 
 
 def run_batch(initial, steps, backend=None):
     backend = backend or get_backend()
-    x = backend.asarray(initial, dtype=backend.uint8)
+    x = backend.asarray(initial, dtype=backend.)
     history = []
     for _ in range(steps):
         history.append(x)
@@ -41,10 +41,10 @@ def run_batch(initial, steps, backend=None):
     return backend.stack(history)
 
 
-def benchmark_gpu_vs_cpu(width: int = 512, steps: int = 500, batch: int = 256) -> dict:
+def benchmark_gpu_vs_cpu(width:  = 512, steps:  = 500, batch:  = 256) -> dict:
     import time
 
-    init_np = np.zeros((batch, width), dtype=np.uint8)
+    init_np = np.zeros((batch, width), dtype=np.)
     init_np[:, width // 2] = 1
 
     # CPU

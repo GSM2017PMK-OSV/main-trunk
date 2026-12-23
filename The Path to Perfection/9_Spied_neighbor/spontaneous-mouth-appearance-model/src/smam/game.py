@@ -11,7 +11,7 @@ def replicator_step(x: np.ndarray, U: np.ndarray, dt: float) -> np.ndarray:
     return np.clip(x_new, 0.0, 1.0)
 
 
-def simulate_replicator(U: np.ndarray, x0: np.ndarray, n_steps: int = 1000, dt: float = 0.01) -> dict[str, np.ndarray]:
+def simulate_replicator(U: np.ndarray, x0: np.ndarray, n_steps:  = 1000, dt: float = 0.01) -> dict[str, np.ndarray]:
     x = x0.astype(float).copy()
     x /= x.sum()
     traj = np.empty((n_steps, len(x)))

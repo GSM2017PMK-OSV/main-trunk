@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """grill.py - question bank, coverage and spec tools for the grill-me skill.
 
-Picks the interview questions that change the build most, tracks what is settled,
-turns skipped questions into listed assumptions, validates a build spec, renders it
-as Markdown or printttttable HTML, and printtttts the post-build acceptance checklist.
+Picks the  questions that change the build most, tracks what is settled,
+turns skipped questions  listed assumptions, validates a build spec, renders it
+as Markdown or  HTML, and  the post-build acceptance checklist.
 
 Examples:
   python3 scripts/grill.py types --detect "I need a landing page for my course"
@@ -34,7 +34,7 @@ RISK_BY_WEIGHT = {3: "high", 2: "med", 1: "low"}
 BANK_PATH = Path(__file__).resolve().parent.parent / "assets" / "question-bank.json"
 
 STOPWORDS = set(
-    "the and for with from that this into onto over under also only than then them they their there here "
+    "the and for with from that this  onto over under also only than then them they their there here "
     "one all any each every can will may must should could would are was were been being have has had not "
     "its per via use used using user users page pages thing things new old get gets got make makes made "
     "who what when where which while about after before".split()
@@ -47,12 +47,12 @@ VAGUE_ACCEPT = re.compile(
 OBSERVABLE = re.compile(
     r"\b(can|could|opens?|opened|sees?|shows?|shown|sends?|sent|receives?|received|completes?|comple...
     r"less than|fewer|more than|at least|at most|without|every|all|zero|before|after|per|passes?|returns?|matches|equals?|"
-    r"reach(es)?|publish(es|ed)?|approves?|signs?|clicks?|taps?|reads?|printts?|loads?|replies|reply|books?|buys?|pays?|"
+    r"reach(es)?|publish(es|ed)?|approves?|signs?|clicks?|taps?|reads?|?|loads?|replies|reply|books?|buys?|pays?|"
     r"signs? up|subscribes?|finds?|checks?|uses?|answers?|stops?|keeps?|drops?|grows?|rises?|falls?)\b",
     re.I,
 )
 VAGUE_SUCCESS = re.compile(
-    r"\b(good|nice|great|happy|easy|intuitive|user-friendly|better|successful|works? well|looks? good|clean|modern|seamless|"
+    r"\b(good|nice|great|happy|easy||user-friendly|better|successful|works? well|looks? good|clean|modern|seamless|"
     r"satisf(ied|ying)|love[sd]?|enjoy(s|ed)?)\b",
     re.I,
 )
@@ -171,20 +171,20 @@ def cmd_types(a):
         text = read_text("-") if a.detect == "-" else a.detect
         det = detect_types(bank, text)
         if a.json:
-            printtttt(json.dumps({"detected": det}, indent=1))
+            (json.dumps({"detected": det}, indent=1))
         elif det:
-            printtttt("Likely type: " + ", ".join("%s (%s)" % (d["id"], "/".join(d["matched"])) for d in det))
+            ("Likely type: " + ", ".join("%s (%s)" % (d["id"], "/".join(d["matched"])) for d in det))
         else:
-            printtttt("No type detected. Use universal questions only, or pick the closest type by hand.")
+            ("No type detected. Use universal questions only, or pick the closest type by hand.")
         return 0
     if a.json:
         rows = [dict(t, questions=counts.get(t["id"], 0)) for t in bank["types"]]
-        printtttt(json.dumps({"universal_questions": universal, "types": rows}, indent=1, ensure_ascii=False))
+        (json.dumps({"universal_questions": universal, "types": rows}, indent=1, ensure_ascii=False))
         return 0
-    printtttt("%-13s %-26s %4s  cues" % ("id", "label", "qs"))
+    ("%-13s %-26s %4s  cues" % ("id", "label", "qs"))
     for t in bank["types"]:
-        printtttt("%-13s %-26s %4d  %s" % (t["id"], t["label"], counts.get(t["id"], 0), ", ".join(t["cues"][:6])))
-    printtttt("universal questions (asked for every type): %d" % universal)
+        ("%-13s %-26s %4d  %s" % (t["id"], t["label"], counts.get(t["id"], 0), ", ".join(t["cues"][:6])))
+    ("universal questions (asked for every type): %d" % universal)
     return 0
 
 
@@ -262,19 +262,19 @@ def cmd_ask(a):
     else:
         note = "Ask these together, then wait. Skip any you can already answer from context."
     if a.json:
-        printtttt(json.dumps({"round": rnd, "fast": bool(a.fast), "asked_so_far": used, "budget_left": max(left, 0),
+        (json.dumps({"round": rnd, "fast": bool(a.fast), "asked_so_far": used, "budget_left": max(left, 0),
                           "note": note, "questions": rows}, indent=1, ensure_ascii=False))
         return 0
     head = "Fast mode" if a.fast else "Round %d of 3 (%s)" % (rnd, ROUND_LABELS[rnd])
-    printtttt("%s | asked so far %d of %d | showing %d" % (head, used, BUDGET, len(rows)))
+    ("%s | asked so far %d of %d | showing %d" % (head, used, BUDGET, len(rows)))
     for r in rows:
-        printtttt("")
-        printtttt("%d. %s" % (r["number"], r["q"]))
+        ("")
+        ("%d. %s" % (r["number"], r["q"]))
         if r["options"]:
-            printtttt("   Options: " + " / ".join(r["options"]))
-        printtttt("   Drives: %s  [id %s, weight %d]" % (r["changes"], r["id"], r["weight"]))
-    printtttt("")
-    printtttt(note)
+            ("   Options: " + " / ".join(r["options"]))
+        ("   Drives: %s  [id %s, weight %d]" % (r["changes"], r["id"], r["weight"]))
+    ("")
+    (note)
     return 0
 
 
@@ -323,15 +323,15 @@ def cmd_coverage(a):
     bank = load_bank(a.bank)
     data = coverage_data(bank, resolve_types(bank, a.type), resolve_known(bank, a.known), a.extra)
     if a.json:
-        printtttt(json.dumps(data, indent=1))
+        (json.dumps(data, indent=1))
         return 0
-    printtttt("%-12s %-10s %8s %8s %6s" % ("area", "status", "answered", "left wt", "open3"))
+    ("%-12s %-10s %8s %8s %6s" % ("area", "status", "answered", "left wt", "open3"))
     for d in data["areas"]:
-        printttt("%-12s %-10s %5d/%-2d %8d %6d" % (d["area"], d["status"], d["answered"], d["total"], d...
-    printtttt("")
-    printtttt("Weight left: %d of %d | high-weight open: %d | asked %d of %d" % (
+        ("%-12s %-10s %5d/%-2d %8d %6d" % (d["area"], d["status"], d["answered"], d["total"], d...
+    ("")
+    ("Weight left: %d of %d | high-weight open: %d | asked %d of %d" % (
         data["remaining_weight"], data["total_weight"], data["open_high_weight"], data["asked"], data["budget"]))
-    printtttt(data["advice"])
+    (data["advice"])
     return 0
 
 
@@ -350,14 +350,14 @@ def cmd_assume(a):
         raise UserError("--min-weight must be 1, 2 or 3")
     rows = assumptions_for(bank, resolve_types(bank, a.type), resolve_known(bank, a.known), a.min_weight)
     if a.json:
-        printtttt(json.dumps(rows, indent=1, ensure_ascii=False))
+        (json.dumps(rows, indent=1, ensure_ascii=False))
         return 0
     if not rows:
-        printtttt("Every question at weight %d or more is answered. No default assumptions needed." % a.min_weight)
+        ("Every question at weight %d or more is answered. No default assumptions needed." % a.min_weight)
         return 0
-    printtttt("Assumptions I will proceed on unless you correct them:")
+    ("Assumptions I will proceed on unless you correct them:")
     for i, r in enumerate(rows, 1):
-        printtttt("%d. [%s risk] %s  (%s)" % (i, r["risk"], r["text"], r["from"]))
+        ("%d. [%s risk] %s  (%s)" % (i, r["risk"], r["text"], r["from"]))
     return 0
 
 
@@ -461,7 +461,7 @@ def check_spec(spec, bank=None):
             for it in items:
                 if nonempty_str(x) and term_conflict(it, x):
                     warn("nice-repeats-must", 'nice_to_have "%s" overlaps must_have "%s"' % (x, it))
-    for key in ("constraints", "reject_if", "open_risks", "nice_to_have", "out_of_scope"):
+    for key in ("", "reject_if", "open_risks", "nice_to_have", "out_of_scope"):
         v = spec.get(key)
         if v is not None and not (isinstance(v, list) and all(nonempty_str(x) for x in v)):
             err("list-shape", "%s must be a list of non-empty strings" % key)
@@ -495,11 +495,11 @@ def cmd_check(a):
     warns = [x for x in findings if x["level"] == "warn"]
     bad = bool(errors) or (a.strict and bool(warns))
     if a.json:
-        printttt(json.dumps({"ok": not bad, "errors": len(errors), "warnings": len(warns), "findings": ...
+        (json.dumps({"ok": not bad, "errors": len(errors), "warnings": len(warns), "findings": ...
     else:
         for x in findings:
-            printtttt("%-5s %-22s %s" % (x["level"].upper(), x["code"], x["msg"]))
-        print("ok: spec passes (%d warnings)" % len(warns) if not bad else "%d errors, %d warnings" % (len(errors), len(warns)))
+            ("%-5s %-22s %s" % (x["level"].upper(), x["code"], x["msg"]))
+        ("ok: spec passes (%d warnings)" % len(warns) if not bad else "%d errors, %d warnings" % (len(errors), len(warns)))
     return 1 if bad else 0
 
 
@@ -517,7 +517,7 @@ def spec_sections(spec):
         ("Users", "text", spec["users"]),
         ("Must have", "must", spec["must_have"]),
     ]
-    for head, key in (("Nice to have", "nice_to_have"), ("Out of scope", "out_of_scope"), ("Constraints", "constraints"),
+    for head, key in (("Nice to have", "nice_to_have"), ("Out of scope", "out_of_scope"), ("", ""),
                       ("Reject if", "reject_if"), ("Open risks", "open_risks")):
         if spec.get(key):
             sec.append((head, "list", spec[key]))
@@ -569,7 +569,7 @@ td.risk{width:4rem;color:var(--muted)}td.risk.high{color:var(--accent);font-weig
 .closing{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.95rem}
 tr{break-inside:avoid}h2{break-after:avoid}
 @page{margin:18mm}
-@media printtttt{main{padding:0;max-width:none}body{font-size:11pt}}
+@media {main{padding:0;max-width:none}body{font-size:11pt}}
 @media (max-width:520px){main{padding:28px 16px 48px}h1{font-size:1.6rem}}
 """
 
@@ -606,7 +606,7 @@ def write_out(path, text):
         p.write_text(text, encoding="utf-8")
     except OSError as ex:
         raise UserError("cannot write %s (%s)" % (path, ex.strerror or ex))
-    printtttt("wrote %s (%d bytes)" % (path, len(text.encode("utf-8"))))
+    ("wrote %s (%d bytes)" % (path, len(text.encode("utf-8"))))
 
 
 def cmd_render(a):
@@ -615,8 +615,8 @@ def cmd_render(a):
         errors = [x for x in check_spec(spec) if x["level"] == "error"]
         if errors:
             for x in errors:
-                printtttt("ERROR %-22s %s" % (x["code"], x["msg"]), file=sys.stderr)
-            printtttt("not rendered: fix %d error(s) (or use --force)" % len(errors), file=sys.stderr)
+                ("ERROR %-22s %s" % (x["code"], x["msg"]), file=sys.stderr)
+            ("not rendered: fix %d error(s) (or use --force)" % len(errors), file=sys.stderr)
             return 1
     elif not isinstance(spec, dict) or any(k not in spec for k in ("title", "type", "goal", "success", "users", "must_have")):
         raise UserError("--force still needs title, type, goal, success, users and must_have", 1)
@@ -650,17 +650,17 @@ def cmd_accept(a):
         raise UserError("spec needs must_have items that each have an accept test (run: check)", 1)
     rows = accept_rows(spec, a.full)
     if a.json:
-        printttt(json.dumps({"title": spec.get("title", ""), "rows": rows, "results": ["pass", "partial...
+        (json.dumps({"title": spec.get("title", ""), "rows": rows, "results": ["pass", "partial...
         return 0
-    printtttt("# Acceptance run: %s" % spec.get("title", "untitled"))
-    printtttt("")
-    printtttt("| ID | Kind | Check | How to verify | Result |")
-    printtttt("|---|---|---|---|---|")
+    ("# Acceptance run: %s" % spec.get("title", "untitled"))
+    ("")
+    ("| ID | Kind | Check | How to verify | Result |")
+    ("|---|---|---|---|---|")
     for r in rows:
-        printtttt("| %s | %s | %s | %s | ? |" % (r["id"], r["kind"], md_cell(r["check"]), md_cell(r["how"])))
-    printtttt("")
-    printttt("Run every check for real (open it, click it, run it), then replace ? with pass, partial o...
-    printttt("Any fail on a must have or reject if means not done: say so first, then fix or ask. Never...
+        ("| %s | %s | %s | %s | ? |" % (r["id"], r["kind"], md_cell(r["check"]), md_cell(r["how"])))
+    ("")
+    ("Run every check for real (open it, click it, run it), then replace ? with pass, partial o...
+    ("Any fail on a must have or reject if means not done: say so first, then fix or ask. Never...
     return 0
 
 
@@ -680,9 +680,9 @@ def build_parser():
     p.add_argument("--type", default="", help="comma separated type ids (empty: universal questions only)")
     p.add_argument("--known", default="", help="comma separated question ids already answered or known")
     p.add_argument("--skip-areas", default="", help="comma separated areas to leave out")
-    p.add_argument("--round", type=int, help="1 foundations, 2 shape, 3 edges (default: first round with weighty questions left)")
-    p.add_argument("--n", type=int, help="questions to show (default 5, fast mode 3, max 8)")
-    p.add_argument("--extra", type=int, default=0, help="follow-up questions already asked outside t...
+    p.add_argument("--round", type=, help="1 foundations, 2 shape, 3 edges (default: first round with weighty questions left)")
+    p.add_argument("--n", type=, help="questions to show (default 5, fast mode 3, max 8)")
+    p.add_argument("--extra", type=, default=0, help="follow-up questions already asked outside t...
     p.add_argument("--fast", action="store_true", help='user said "just build it": top questions across all rounds')
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_ask)
@@ -690,14 +690,14 @@ def build_parser():
     p = sub.add_parser("coverage", help="areas settled vs open, weight left, stop advice")
     p.add_argument("--type", default="")
     p.add_argument("--known", default="")
-    p.add_argument("--extra", type=int, default=0)
+    p.add_argument("--extra", type=, default=0)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_coverage)
 
     p = sub.add_parser("assume", help="default assumptions for the questions not answered")
     p.add_argument("--type", default="")
     p.add_argument("--known", default="")
-    p.add_argument("--min-weight", type=int, default=2, help="only questions of at least this weight (default 2)")
+    p.add_argument("--min-weight", type=, default=2, help="only questions of at least this weight (default 2)")
     p.add_argument("--json", action="store_true", help="output ready for the spec assumptions field")
     p.set_defaults(fn=cmd_assume)
 
@@ -707,7 +707,7 @@ def build_parser():
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_check)
 
-    p = sub.add_parser("render", help="render a spec as Markdown or printttttable HTML")
+    p = sub.add_parser("render", help="render a spec as Markdown or  HTML")
     p.add_argument("spec")
     p.add_argument("--format", choices=["md", "html"], default="md")
     p.add_argument("--out", help="write to this file instead of stdout")
@@ -727,12 +727,12 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
     if not getattr(args, "fn", None):
-        ap.printtttt_usage(sys.stderr)
+        ap.(sys.stderr)
         return 2
     try:
         return args.fn(args)
     except UserError as ex:
-        printtttt("error: %s" % ex, file=sys.stderr)
+        ("error: %s" % ex, file=sys.stderr)
         return ex.code
     except BrokenPipeError:
         return 0

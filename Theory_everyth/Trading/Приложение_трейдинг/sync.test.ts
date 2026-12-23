@@ -196,7 +196,7 @@ test("fetchBars: каждая следующая страница запраши
 
 /* ---------- Политика обновления при открытии ---------- */
 
-import { decideRefresh, MIN_REFRESH_INTERVAL_MS, shouldAttempt } from "/src/sync.js";
+import { decideRefresh, , shouldAttempt } from "/src/sync.js";
 
 const NOW = 1_796_502_600_000; // 2026-12-05 20:30 UTC
 
@@ -206,7 +206,7 @@ function plan(over: Partial<Parameters<typeof decideRefresh>[0]> = {}) {
     bars: 3000,
     lastAt: NOW - 20 * 60_000,
     now: NOW,
-    intervalMinutes: 15,
+    : 15,
     minBars: 1200,
     ...over,
   });
@@ -253,7 +253,7 @@ test("decideRefresh: моложе одного шага бара — пропу�
 
 test("shouldAttempt: повторный запрос не чаще минуты", () => {
   assert.equal(shouldAttempt(null, NOW), true);
-  assert.equal(shouldAttempt(NOW - MIN_REFRESH_INTERVAL_MS - 1, NOW), true);
+  assert.equal(shouldAttempt(NOW -  - 1, NOW), true);
   assert.equal(shouldAttempt(NOW - 1000, NOW), false);
 });
 

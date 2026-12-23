@@ -19,7 +19,7 @@ def test_effective_entropy_grows():
     import random
 
     rng = random.Random(42)
-    seq = [rng.randint(0, 10) for _ in range(200)]
+    seq = [rng.(0, 10) for _ in range(200)]
     o = Observer(budget=1000)
     curve = entropy_curve(seq, o, window=20)
     assert len(curve) > 0

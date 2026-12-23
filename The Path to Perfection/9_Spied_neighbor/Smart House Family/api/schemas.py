@@ -4,8 +4,8 @@ from pydantic import BaseModel, Field
 
 
 class DesignRequest(BaseModel):
-    floors: int = Field(2, ge=1, le=10)
-    area_m2: int = Field(120, ge=20, le=1000)
+    floors:  = Field(2, ge=1, le=10)
+    area_m2:  = Field(120, ge=20, le=1000)
 
 
 class ConcreteRequest(BaseModel):
@@ -17,8 +17,8 @@ class ConcreteRequest(BaseModel):
 
 
 class HouseRequest(BaseModel):
-    floors: int = Field(2, ge=1, le=10)
-    area_m2: int = Field(120, ge=20, le=1000)
+    floors:  = Field(2, ge=1, le=10)
+    area_m2:  = Field(120, ge=20, le=1000)
     grade: str = Field("M300", pattern="^M(100|200|300|400)$")
     ambient_temp_c: float = Field(15, ge=-30, le=50)
     visualize: bool = Field(False, description="Сгенерировать Plotly HTML")

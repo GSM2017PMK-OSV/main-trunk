@@ -10,7 +10,7 @@ from ..ml.recommender import Recommender
 class Evolver:
     """(1+λ)-эволюция: мутируем конфиг, оставляем лучший по полезности"""
 
-    def __init__(self, cfg: ModelConfig, lam: int = 4):
+    def __init__(self, cfg: ModelConfig, lam:  = 4):
         self.best = copy.deepcopy(cfg)
         self.lam = lam
         self.best_score = self._score(self.best)

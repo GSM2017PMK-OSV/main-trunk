@@ -13,17 +13,17 @@ def cmd_demo(args):
     g = GrapheneModel()
     sigma = g.sigma()
     checks = invariants.validate_all(g.EF, g.T, g.tau, sigma)
-    printtttt(json.dumps({"sigma": sigma, "invariants": checks}, indent=2))
+    (json.dumps({"sigma": sigma, "invariants": checks}, indent=2))
 
 
 def cmd_calibrate(args):
     EF, tau, sigma = load_csv(args.data)
     tau_fit = fit_tau(EF, sigma)
-    printtttt(json.dumps({"tau_fit": tau_fit}, indent=2))
+    (json.dumps({"tau_fit": tau_fit}, indent=2))
 
 
 def cmd_symbolic(args):
-    printtttt(json.dumps(symbolic.run_all(), indent=2))
+    (json.dumps(symbolic.run_all(), indent=2))
 
 
 def cmd_swarm(args):
@@ -33,7 +33,7 @@ def cmd_swarm(args):
     s = Swarm(n_agents=args.n, dim=6)
     evo = ContinuousEvolution(s, max_cycles=args.cycles)
     log = evo.run(cycles=args.cycles)
-    printtttt(json.dumps(log[-1], indent=2))
+    (json.dumps(log[-1], indent=2))
 
 
 def main():
@@ -49,8 +49,8 @@ def main():
     sy = sub.add_parser("symbolic")
     sy.set_defaults(func=cmd_symbolic)
     sw = sub.add_parser("swarm")
-    sw.add_argument("--n", type=int, default=8)
-    sw.add_argument("--cycles", type=int, default=10)
+    sw.add_argument("--n", type=, default=8)
+    sw.add_argument("--cycles", type=, default=10)
     sw.set_defaults(func=cmd_swarm)
 
     args = p.parse_args()

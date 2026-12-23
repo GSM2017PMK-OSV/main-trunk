@@ -5,7 +5,7 @@ import torch.nn as nn
 
 
 class StrategyNet(nn.Module):
-    def __init__(self, in_dim: int = 6, hidden: int = 64):
+    def __init__(self, in_dim:  = 6, hidden:  = 64):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(in_dim, hidden),
@@ -23,7 +23,7 @@ class StrategyNet(nn.Module):
         return torch.tensor([[n, q, g, p_theta, V, L]], dtype=torch.float32)
 
 
-def train_synthetic(epochs: int = 200, lr: float = 1e-2):
+def train_synthetic(epochs:  = 200, lr: float = 1e-2):
     """Обучение на синтетике (демо)"""
     from ..config import ModelConfig
     from ..core.game import GameModel
@@ -32,9 +32,9 @@ def train_synthetic(epochs: int = 200, lr: float = 1e-2):
     opt = torch.optim.Adam(net.parameters(), lr=lr)
     loss_fn = nn.CrossEntropyLoss()
     for _ in range(epochs):
-        n = int(torch.randint(2, 12, (1,)))
+        n = (torch.(2, 12, (1,)))
         q = float(torch.rand(1) * 1e-2)
-        g = int(torch.randint(1, 50, (1,)))
+        g = (torch.(1, 50, (1,)))
         p_theta = float(torch.rand(1))
         cfg = ModelConfig(n=n, q=q, p_theta=p_theta)
         res = GameModel(cfg).decide()

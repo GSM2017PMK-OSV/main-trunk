@@ -19,7 +19,7 @@ services:
   death-star-shell:
     build: .
     image: death-star:latest
-    entrypoint: ["/bin/bash"]
+    : ["/bin/bash"]
     stdin_open: true
     tty: true
     profiles: ["shell"]

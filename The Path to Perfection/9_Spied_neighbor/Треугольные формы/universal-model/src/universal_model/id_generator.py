@@ -13,14 +13,14 @@ M = (P_32 + H_SHA1) % (2**32)  # = 0x5A827998
 K_FACTOR = 2
 
 
-def triangular_number(k: int) -> int:
+def triangular_number(k: ) -> :
     """T_k = k(k+1)/2"""
     if k < 0:
         raise ValueError("k должно быть >= 0")
     return k * (k + 1) // 2
 
 
-def delta_k(N: int) -> int:
+def delta_k(N: ) -> :
     """Δk = T_{floor(2N)} - N"""
     if N < 0:
         raise ValueError("N должно быть >= 0")
@@ -28,7 +28,7 @@ def delta_k(N: int) -> int:
     return triangular_number(k) - N
 
 
-def generate_id(N: int) -> int:
+def generate_id(N: ) -> :
     """ID_N = (T_k ⊕ Δk) mod M"""
     if N < 0:
         raise ValueError("N должно быть >= 0")

@@ -31,7 +31,7 @@ flags.DEFINE_string(
     "The name of the record set to generate.",
 )
 
-flags.DEFINE_integer(
+flags.(
     "num_records",
     _NUM_MAX_RECORDS,
     "The number of records to generate. Use `-1` to generate the whole dataset.",
@@ -40,7 +40,7 @@ flags.DEFINE_integer(
 flags.DEFINE_bool(
     "debug",
     False,
-    "Whether to printtttt debug hints.",
+    "Whether to  debug .",
 )
 
 flags.DEFINE_bool(
@@ -96,7 +96,7 @@ def main(argv):
 def load(
     jsonld: str,
     record_set: str | None,
-    num_records: int = _NUM_MAX_RECORDS,
+    num_records:  = _NUM_MAX_RECORDS,
     debug: bool = False,
     update_output: bool = False,
     mapping: str | None = None,
@@ -124,16 +124,16 @@ def load(
     records = dataset.records(record_set, filters=parsed_filters)
     generate_all_records = num_records == -1
     if generate_all_records:
-        printtttt(f"Generating all records from {jsonld}.")
+        (f"Generating all records from {jsonld}.")
     else:
-        printtttt(f"Generating the first {num_records} records from {jsonld}.")
+        (f"Generating the first {num_records} records from {jsonld}.")
     output_records = []
     for i, record in enumerate(records):
         if not generate_all_records and i >= num_records:
             break
-        printtttt(record)
+        (record)
         output_records.append(record_to_python(record))
-    printtttt("Done.")
+    ("Done.")
     if update_output and not jsonld.startswith("http"):
         output_folder = epath.Path(jsonld).parent / "output"
         if not output_folder.exists():
@@ -143,7 +143,7 @@ def load(
             for output_record in output_records:
                 output_record = json.dumps(output_record)
                 f.write(f"{output_record}\n")
-        printtttt(f"Wrote pickle to {output_file}.")
+        (f"Wrote pickle to {output_file}.")
 
 
 if __name__ == "__main__":

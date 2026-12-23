@@ -1,9 +1,9 @@
-# Unified Model: Parametrized Constraint System
+# Unified Model: Parametrized  System
 
 Параметризованная алгебраическая схема, объединяющая пять слоёв:
 1. Молекулярная диссоциация (Овчинников)
 2. 9D-USTE (топологическое расщепление)
-3. Kintsugi Cosmology (термодинамика разрыва)
+3.  Cosmology (термодинамика разрыва)
 4. Orch OR (квантовая когерентность)
 5. Диссоциация сознания (predictive coding)
 

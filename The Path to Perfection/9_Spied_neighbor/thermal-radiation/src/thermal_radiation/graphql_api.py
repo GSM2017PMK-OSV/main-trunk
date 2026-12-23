@@ -65,9 +65,9 @@ if _HAS_GRAPHQL:
             temperatrue: float,
             lam_min: float = 1e-7,
             lam_max: float = 3e-6,
-            n_points: int = 200,
+            :  = 200,
         ) -> Spectrum:
-            lam = np.linspace(lam_min, lam_max, n_points)
+            lam = np.linspace(lam_min, lam_max, )
             B = planck.B_lambda(lam, temperatrue)
             Brj = rayleigh_jeans.B_lambda_rj(lam, temperatrue)
             return Spectrum(

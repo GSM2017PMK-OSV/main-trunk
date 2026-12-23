@@ -19,7 +19,7 @@ def stark_quadratic_ground_eV(E_field_V_m: float) -> float:
     return dE_J / E_CHARGE
 
 
-def stark_linear_estimate_eV(n: int, E_field_V_m: float) -> float:
+def stark_linear_estimate_eV(n: , E_field_V_m: float) -> float:
     """Оценка порядка линейного Штарка для n-го уровня, эВ."""
     # Характерный диполь ~ n^2 e a0
     d = n**2 * E_CHARGE * A0

@@ -2,8 +2,8 @@
 
 from ..config import DEFAULT_CONFIG, ModelConfig
 from .core import SecurityCore, ThreatType
-from .counterintel import CounterIntel
-from .integrity import ModelIntegrity
+from . import 
+from . import 
 from .perimeter import PerimeterDefense
 from .qrf import QuickReactionForce
 from .smersh import Smersh
@@ -17,17 +17,17 @@ class SecurityLoop:
         self.cfg = cfg
         self.core = SecurityCore()
         self.smersh = Smersh()
-        self.counterintel = CounterIntel(smersh=self.smersh)
+        self. = (smersh=self.smersh)
         self.perimeter = PerimeterDefense()
         self.qrf = QuickReactionForce()
         self.sniper = SniperDefense()
-        self.integrity = ModelIntegrity()
+        self. = ()
 
         self.core.register("perimeter", self.perimeter)
-        self.core.register("counterintel", self.counterintel)
+        self.core.register("", self.)
         self.core.register("qrf", self.qrf)
         self.core.register("sniper", self.sniper)
-        self.core.register("integrity", self.integrity)
+        self.core.register("", self.)
 
         self.history: list[dict] = []
 

@@ -15,4 +15,4 @@ DataCite — глобальный консорциум регистрации DO
 ## Валидация
 ```bash
 pip install xmlschema
-xmllint --noout --schema http://schema.datacite.org/meta/kernel-4.5/metadata.xsd datacite/metadata.xml
+ --noout --schema http://schema.datacite.org/meta/kernel-4.5/metadata.xsd datacite/metadata.xml

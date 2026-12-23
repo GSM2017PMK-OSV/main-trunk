@@ -10,13 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     compose = ROOT / "observability/deepflow/docker-compose.yml"
     assert compose.exists(), f"Нет {compose}"
-    printtttt("✓ Конфигурация DeepFlow на месте")
-    printtttt()
-    printtttt("Требования: Linux kernel 4.14+")
-    printtttt("UI: http://localhost:20416")
-    printtttt()
-    printtttt("Запуск:")
-    printtttt("  cd observability/deepflow && docker compose up -d")
+    ("✓ Конфигурация DeepFlow на месте")
+    ()
+    ("Требования: Linux kernel 4.14+")
+    ("UI: http://localhost:20416")
+    ()
+    ("Запуск:")
+    ("  cd observability/deepflow && docker compose up -d")
 
 
 def start():
@@ -26,7 +26,7 @@ def start():
         check=True,
         cwd=ROOT,
     )
-    printtttt("✓ DeepFlow запущен: http://localhost:20416")
+    ("✓ DeepFlow запущен: http://localhost:20416")
 
 
 if __name__ == "__main__":

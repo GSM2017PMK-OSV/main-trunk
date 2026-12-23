@@ -27,10 +27,10 @@ class Aether(BaseModel):
     """Элемент «Эфир»: среда перехода с памятью и влечением"""
 
     symbol: str = "Ae"
-    atomic_number: int = 0  # в первых изданиях эфир шёл «нулевым»
+    atomic_number:  = 0  # в первых изданиях эфир шёл «нулевым»
     state: AetherState = AetherState.DORMANT
     excitation: float = Field(ge=0.0, le=1.0, default=0.0)
-    cycles_completed: int = Field(ge=0, default=0)
+    cycles_completed:  = Field(ge=0, default=0)
     craving: float = Field(ge=0.0, le=1.0, default=0.0)
 
     @property

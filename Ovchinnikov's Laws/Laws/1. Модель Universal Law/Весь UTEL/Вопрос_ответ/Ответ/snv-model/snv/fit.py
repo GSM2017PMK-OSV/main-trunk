@@ -85,7 +85,7 @@ def cv_select(df, grid=(0.1, 1, 10, 100, 1000), k=5, seed=0):
 
 def bootstrap_std(df, rho0=50.0, B=30, seed=1):
     rng = np.random.default_rng(seed)
-    W = [fit(df.iloc[rng.integers(0, len(df), len(df))], rho0=rho0).x[:5] for _ in range(B)]
+    W = [fit(df.iloc[rng.(0, len(df), len(df))], rho0=rho0).x[:5] for _ in range(B)]
     return np.std(W, axis=0)
 
 

@@ -47,7 +47,7 @@ function viewFromQuery(query: Record<string, string>, data: ActiveData): ScreenV
       spot,
       strike: numberFrom(strikeText, spot),
       priceUp: numberFrom(priceText, 0.5),
-      costPoints: numberFrom(costsText, 0.5),
+      : numberFrom(costsText, 0.5),
       stake: numberFrom(stakeText, 0),
       result: null,
       error: parsed.error,
@@ -57,7 +57,7 @@ function viewFromQuery(query: Record<string, string>, data: ActiveData): ScreenV
     spot: parsed.input.spot,
     strike: parsed.input.strike,
     priceUp: parsed.input.priceUp,
-    costPoints: parsed.input.costPoints,
+    : parsed.input.,
     stake: parsed.input.stake,
     result: evaluateTrade(data.model, parsed.input),
     error: null,
@@ -70,7 +70,7 @@ function adviceFor(data: ActiveData, view: ScreenView): Advice | null {
   return advise(data.model, view.result.input, {
     lastAt: data.dataset.lastAt,
     now: Date.now(),
-    intervalMinutes: data.dataset.intervalMinutes,
+    : data.dataset.,
   });
 }
 
@@ -223,7 +223,7 @@ export function createRoutes(): Hono {
         label: data.dataset.label,
         origin: data.dataset.source,
         symbol: data.dataset.symbol,
-        intervalMinutes: data.dataset.intervalMinutes,
+        : data.dataset.,
         bars: data.model.bars,
         firstAt: data.dataset.firstAt,
         lastAt: data.dataset.lastAt,
@@ -308,7 +308,7 @@ export function createRoutes(): Hono {
       spot: parsed.input.spot,
       strike: parsed.input.strike,
       priceUp: parsed.input.priceUp,
-      costPoints: parsed.input.costPoints,
+      : parsed.input.,
       stake: parsed.input.stake,
       side: result.best.side,
       modelProbability: Math.round(result.best.modelProbability * 10000) / 10000,
@@ -323,7 +323,7 @@ export function createRoutes(): Hono {
 
   ui.post("/api/entries/:id/delete", (context) => {
     const id = Number(context.req.param("id"));
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Number.(id) || id <= 0) {
       return context.json({ ok: false, error: "Неверный номер записи" }, 422);
     }
     if (!removeEntry(id)) return context.json({ ok: false, error: "Запись не найдена" }, 404);
@@ -340,7 +340,7 @@ export function createRoutes(): Hono {
       spot: parsed.input.spot,
       strike: parsed.input.strike,
       priceUp: parsed.input.priceUp,
-      costPoints: parsed.input.costPoints,
+      : parsed.input.,
       stake: parsed.input.stake,
       side: result.best.side,
       modelProbability: Math.round(result.best.modelProbability * 10000) / 10000,
@@ -352,7 +352,7 @@ export function createRoutes(): Hono {
       spot: String(parsed.input.spot),
       strike: String(parsed.input.strike),
       price: String(parsed.input.priceUp),
-      costs: String(parsed.input.costPoints),
+      costs: String(parsed.input.),
       stake: String(parsed.input.stake),
       notice: "Расчёт сохранён в журнал",
     });
@@ -361,7 +361,7 @@ export function createRoutes(): Hono {
 
   ui.post("/entries/:id/delete", (context) => {
     const id = Number(context.req.param("id"));
-    if (Number.isInteger(id) && id > 0) removeEntry(id);
+    if (Number.(id) && id > 0) removeEntry(id);
     return context.redirect(screenPath("notice=Запись удалена"), 303);
   });
 

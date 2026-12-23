@@ -74,13 +74,13 @@ def run_mc_transfer(
 
     absorbed = np.zeros(n_photons, dtype=bool)
     escaped = np.zeros(n_photons, dtype=bool)
-    scattered_count = np.zeros(n_photons, dtype=int)
+    scattered_count = np.zeros(n_photons, dtype=)
 
     for step in range(n_steps):
         active = (~absorbed) & (~escaped)
         if not np.any(active):
             break
-        n_active = int(np.sum(active))
+        n_active = (np.sum(active))
         free = np.array([sample_free_path(kappa, sigma, rng) for _ in range(n_active)])
         positions[active] += directions[active] * free[:, None]
 
@@ -110,8 +110,8 @@ def run_mc_transfer(
         "escaped": escaped,
         "scattered_count": scattered_count,
         "n_photons": n_photons,
-        "n_escaped": int(np.sum(escaped)),
-        "n_absorbed": int(np.sum(absorbed)),
+        "n_escaped": (np.sum(escaped)),
+        "n_absorbed": (np.sum(absorbed)),
         "mean_scatterings": float(np.mean(scattered_count)),
     }
 

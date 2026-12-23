@@ -142,7 +142,7 @@ function seedFresh(count = 1500): void {
     venue: "okx-spot",
     label: "OKX BTC-USDT, 15m",
     symbol: "BTC-USDT",
-    intervalMinutes: 15,
+    : 15,
     bars,
     source: "тестовая свежая серия",
   });

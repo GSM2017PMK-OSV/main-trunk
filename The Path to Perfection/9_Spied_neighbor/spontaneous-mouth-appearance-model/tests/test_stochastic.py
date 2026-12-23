@@ -8,12 +8,12 @@ def test_fdt():
 
 
 def test_ito_conservation_energy():
-    out = stochastic.integrate_ito(n_steps=1000, dt=1e-3, m=1.0, gamma=0.1, k_B=1.0, T=1.0, x0=0.0, v0=0.0, seed=1)
+    out = stochastic.(n_steps=1000, dt=1e-3, m=1.0, gamma=0.1, k_B=1.0, T=1.0, x0=0.0, v0=0.0, seed=1)
     assert out["x"].shape == (1000,)
     assert np.std(out["v"]) > 0
 
 
 def test_ito_reproducible():
-    a = stochastic.integrate_ito(100, 1e-3, 1.0, 0.1, 1.0, 1.0, 0.0, 0.0, seed=42)
-    b = stochastic.integrate_ito(100, 1e-3, 1.0, 0.1, 1.0, 1.0, 0.0, 0.0, seed=42)
+    a = stochastic.(100, 1e-3, 1.0, 0.1, 1.0, 1.0, 0.0, 0.0, seed=42)
+    b = stochastic.(100, 1e-3, 1.0, 0.1, 1.0, 1.0, 0.0, 0.0, seed=42)
     assert np.array_equal(a["x"], b["x"])

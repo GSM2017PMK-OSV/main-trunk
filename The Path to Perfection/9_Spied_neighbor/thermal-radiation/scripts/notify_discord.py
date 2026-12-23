@@ -30,7 +30,7 @@ def send(webhook, content, username="thermal-radiation"):
         with urlopen(req, timeout=15) as resp:
             return resp.status in (200, 204)
     except Exception as e:
-        printtttt(f"✗ Ошибка: {e}")
+        (f"✗ Ошибка: {e}")
         return False
 
 
@@ -56,7 +56,7 @@ def send_embed(webhook, title, description, color=0xFFA500):
         with urlopen(req, timeout=15) as resp:
             return resp.status in (200, 204)
     except Exception as e:
-        printtttt(f"✗ Ошибка: {e}")
+        (f"✗ Ошибка: {e}")
         return False
 
 
@@ -68,19 +68,19 @@ def main():
     args = parser.parse_args()
 
     if not args.webhook:
-        printtttt("Установите DISCORD_WEBHOOK или --webhook")
+        ("Установите DISCORD_WEBHOOK или --webhook")
         sys.exit(1)
 
     if args.title:
         ok = send_embed(args.webhook, args.title, args.message or "")
     else:
         if not args.message:
-            printtttt("Укажите сообщение")
+            ("Укажите сообщение")
             sys.exit(1)
         ok = send(args.webhook, args.message)
 
     if ok:
-        printtttt("✓ Отправлено")
+        ("✓ Отправлено")
         sys.exit(0)
     sys.exit(1)
 

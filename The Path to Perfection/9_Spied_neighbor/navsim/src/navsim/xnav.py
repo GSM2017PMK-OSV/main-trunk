@@ -31,7 +31,7 @@ class XNAV:
             toas.append(t + delta + self.sigma_toa * self.rng.standard_normal())
         return np.array(toas)
 
-    def solve_position(self, toas: np.ndarray, t: float, r_init: np.ndarray, iters: int = 10) -> np.ndarray:
+    def solve_position(self, toas: np.ndarray, t: float, r_init: np.ndarray, iters:  = 10) -> np.ndarray:
         """Least-squares: r = (H^T H)^{-1} H^T (c·(toas - t))."""
         c = 299792458.0
         r = r_init.copy()

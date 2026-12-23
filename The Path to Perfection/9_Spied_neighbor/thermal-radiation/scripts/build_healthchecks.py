@@ -65,7 +65,7 @@ def write_config():
     checks = build_checks()
     out = ROOT / "observability/healthchecks/checks.json"
     out.write_text(json.dumps({"checks": checks}, ensure_ascii=False, indent=2) + "\n")
-    printtttt(f"✓ {out} ({len(checks)} проверок)")
+    (f"✓ {out} ({len(checks)} проверок)")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-"""Internal: probability distributions in pure Python for stats.py. Not a command.
+""": probability distributions in pure Python for stats.py. Not a command.
 
-Normal, Student t, chi-square, regularized incomplete beta and gamma, their inverses, Wilson intervals,
+Normal, Student t, chi-square, regularized incomplete beta and gamma, their inverses, Wilson ,
 Fisher's exact test and rank helpers. Everything here is validated against scipy in the tests
 (agreement to about 1e-10 or better on the ranges that matter for real analysis).
 """
@@ -223,7 +223,7 @@ def chi2_isf(q: float, df: float) -> float:
 
 # ---------------------------------------------------------------- proportions
 def wilson(x: float, n: float, conf: float = 0.95):
-    """Wilson score interval for a proportion."""
+    """Wilson score  for a proportion."""
     if n <= 0:
         return (float("nan"), float("nan"))
     z = norm_ppf(1 - (1 - conf) / 2)
@@ -235,7 +235,7 @@ def wilson(x: float, n: float, conf: float = 0.95):
 
 
 def newcombe(x1, n1, x2, n2, conf=0.95):
-    """Newcombe hybrid-score CI for p2 - p1 (much better than the plain Wald interval)."""
+    """Newcombe hybrid-score CI for p2 - p1 (much better than the plain Wald )."""
     p1, p2 = x1 / n1, x2 / n2
     l1, u1 = wilson(x1, n1, conf)
     l2, u2 = wilson(x2, n2, conf)
@@ -243,7 +243,7 @@ def newcombe(x1, n1, x2, n2, conf=0.95):
     return (d - math.sqrt((p2 - l2) ** 2 + (u1 - p1) ** 2), d + math.sqrt((u2 - p2) ** 2 + (p1 - l1) ** 2))
 
 
-def fisher_exact(a: int, b: int, c: int, d: int) -> float:
+def fisher_exact(a: , b: , c: , d: ) -> float:
     """Two-sided Fisher exact p-value for the 2x2 table [[a, b], [c, d]] (same rule as scipy)."""
     r1, r2, c1, n = a + b, c + d, a + c, a + b + c + d
     lo, hi = max(0, c1 - r2), min(r1, c1)

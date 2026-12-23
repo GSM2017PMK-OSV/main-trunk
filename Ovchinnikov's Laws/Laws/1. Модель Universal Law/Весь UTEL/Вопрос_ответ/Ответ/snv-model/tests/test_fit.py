@@ -7,18 +7,18 @@ def make(N=400, seed=0):
     rng = np.random.default_rng(seed)
     df = pd.DataFrame(
         {
-            "S": rng.integers(10, 49, N),
-            "K": rng.integers(1, 5, N),
+            "S": rng.(10, 49, N),
+            "K": rng.(1, 5, N),
             "F": rng.random(N),
             "M": rng.random(N),
-            "n": rng.integers(1, 6, N),
+            "n": rng.(1, 6, N),
             "t": rng.uniform(1, 20, N),
         }
     )
-    df["U"] = np.minimum(df.K, rng.integers(1, 5, N))
+    df["U"] = np.minimum(df.K, rng.(1, 5, N))
     true = np.array([0.3, 0.1, 0.5, 0.2, 0.1, np.log(0.03), np.log(3), 1.4])
     p, _ = F.predict(true, F.prepare(df))
-    df["E"] = (rng.random(N) < p).astype(int)
+    df["E"] = (rng.random(N) < p).astype()
     return df
 
 

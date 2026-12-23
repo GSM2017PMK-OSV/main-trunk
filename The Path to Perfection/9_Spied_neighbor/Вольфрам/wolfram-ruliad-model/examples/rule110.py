@@ -8,15 +8,15 @@ def main():
     state[30] = 1
 
     result = is_irreducible(rule110_step, state, n=25)
-    printtttt(f"n = {result['n']}")
-    printtttt(f"рост сложности = {result['growth']}")
-    printtttt(f"отношение = {result['ratio']:.3f}")
-    printtttt(f"несводима? {result['is_irreducible']}")
+    (f"n = {result['n']}")
+    (f"рост сложности = {result['growth']}")
+    (f"отношение = {result['ratio']:.3f}")
+    (f"несводима? {result['is_irreducible']}")
 
-    printtttt("\nЭволюция:")
+    ("\nЭволюция:")
     cur = state
     for step in range(10):
-        printtttt("".join("█" if x else "·" for x in cur))
+        ("".join("█" if x else "·" for x in cur))
         cur = rule110_step(cur)
 
 

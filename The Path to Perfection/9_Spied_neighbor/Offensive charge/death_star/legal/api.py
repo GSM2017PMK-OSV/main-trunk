@@ -98,7 +98,7 @@ def get_defcon():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "defcon": int(_defcon.state.level)}
+    return {"status": "ok", "defcon": (_defcon.state.level)}
 
 
 # --- регистрация прав ---
@@ -165,17 +165,17 @@ def audit_verify(audit=Depends(get_audit)):
 
 # --- DEFCON ---
 @app.post("/defcon/escalate")
-def defcon_escalate(reason: str, to: int | None = None):
+def defcon_escalate(reason: str, to:  | None = None):
     to_enum = DEFCON(to) if to else None
     lvl = _defcon.escalate(reason, to_enum)
-    return {"defcon": int(lvl), "actions": _defcon.state.actions[-1]}
+    return {"defcon": (lvl), "actions": _defcon.state.actions[-1]}
 
 
 @app.post("/defcon/deescalate")
-def defcon_deescalate(to: int | None = None):
+def defcon_deescalate(to:  | None = None):
     to_enum = DEFCON(to) if to else None
     lvl = _defcon.deescalate(to_enum)
-    return {"defcon": int(lvl)}
+    return {"defcon": (lvl)}
 
 
 # --- страж ---
@@ -191,4 +191,4 @@ def guardian_authorize(
 
 @app.get("/")
 def root():
-    return {"name": "Death Star Legal API", "docs": "/docs", "defcon": int(_defcon.state.level)}
+    return {"name": "Death Star Legal API", "docs": "/docs", "defcon": (_defcon.state.level)}

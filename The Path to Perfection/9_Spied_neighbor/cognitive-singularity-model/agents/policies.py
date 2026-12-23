@@ -7,7 +7,7 @@ from agents.env import ACTIONS
 class HeuristicPolicy:
     """Если ξ мало — структурировать. Если Λ мало — делегировать/фокусировать."""
 
-    def act(self, obs, env) -> int:
+    def act(self, obs, env) -> :
         K_n, R_n, xi, lam_tanh = obs
         p = env.p
         lam = (p.kappa / p.mu) * (p.C_max + p.beta * p.P0) / p.S_crit
@@ -27,5 +27,5 @@ class RandomPolicy:
     def __init__(self, seed=0):
         self.rng = np.random.default_rng(seed)
 
-    def act(self, obs, env) -> int:
-        return int(self.rng.integers(len(ACTIONS)))
+    def act(self, obs, env) -> :
+        return (self.rng.(len(ACTIONS)))
