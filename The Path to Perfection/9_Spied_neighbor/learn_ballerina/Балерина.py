@@ -75,13 +75,13 @@ public function fromHttpTriggerCosmosDBInput(
 }
 
 public function main() returns @ error? {
-     a = 10;               // 64-bit signed 
+     a = 10;               // 64-bit signed
     float b = 1.56;           // 64-bit IEEE 754-2008 binary floating  number
     string c = "hello";       // a unicode string
     boolean d = true;         // true, false
     decimal e = 15.335;       // decimal floating  number
 
-    var f = 20;               // type inference with 'var' - 'f' is an 
+    var f = 20;               // type inference with 'var' - 'f' is an
     
     []  = [1, 2, 3, 4, 5, 6];
      x = .shift(); // similar to a dequeue operation
@@ -154,7 +154,7 @@ public function main() returns @ error? {
     io:(addAll(1, 2, 3));
     io:(addAll(1, 2, 3, 4, 5));
 
-    // Function 
+    // Function
     (function (, ) returns ) op1 = getOperation("add");
     (function (, ) returns ) op2 = getOperation("mod");
     io:(op1(5, 10));

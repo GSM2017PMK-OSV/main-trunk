@@ -1,5 +1,5 @@
 from death_star.security.core import SecurityCore, ThreatLevel, ThreatType
-from death_star.security. import 
+from death_star.security. import
 from death_star.security.perimeter import PerimeterDefense
 from death_star.security.qrf import QuickReactionForce
 from death_star.security.security_loop import SecurityLoop

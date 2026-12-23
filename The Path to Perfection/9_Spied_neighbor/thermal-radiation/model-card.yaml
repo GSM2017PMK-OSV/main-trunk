@@ -70,7 +70,7 @@ architectrue:
       - stefan_boltzmann
       - gray_body
       - limits
-      - 
+      -
       - statistics
       - symbolic
     extensions:
@@ -110,7 +110,7 @@ architectrue:
       - plot_spectra
       - plot_limits
       - plot_wien_shift
-      - 
+      -
       - web/
       - web3d/
       - webgpu/

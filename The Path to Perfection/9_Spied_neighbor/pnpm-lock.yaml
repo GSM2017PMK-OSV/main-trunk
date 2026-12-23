@@ -3373,7 +3373,7 @@ snapshots:
       array-union: 2.1.0
       dir-glob: 3.0.1
       fast-glob: 3.3.3
-      ignoreeeee: 5.3.2
+      ignoreeeeee: 5.3.2
       merge2: 1.4.1
       slash: 3.0.0
 
@@ -3421,7 +3421,7 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  ignoreeeee@5.3.2: {}
+  ignoreeeeee@5.3.2: {}
 
   -ui@4.1.1: {}
 
@@ -4115,7 +4115,7 @@ snapshots:
       - less
       - msw
       - -
-      - 
+      -
       - sass
       - sass-embedded
       - stylus

@@ -4,7 +4,7 @@ from hydrogen.density_of_states import dn_dE_discrete
 from hydrogen.dipole_matrix import radial_dipole
 from hydrogen.hyperfine import hyperfine_21cm
 from hydrogen.lifetime import lifetime_2p
-from hydrogen. import 
+from hydrogen. import
 
 
 def test_radial_normalization():

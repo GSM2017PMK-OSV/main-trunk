@@ -1,7 +1,7 @@
 """Интегральные характеристики излучения."""
 
 import numpy as np
-from scipy import 
+from scipy import
 
 from . import planck
 from .constants import c, h, k, sigma

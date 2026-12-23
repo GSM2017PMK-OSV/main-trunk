@@ -61,7 +61,7 @@ class Policy:
 
 @dataclass
 class SelfImproveResult:
-    generations: 
+    generations:
     capability_history: list[float]
     best_J_history: list[float]
     health_ok_history: list[bool]

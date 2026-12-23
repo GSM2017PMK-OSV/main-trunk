@@ -9,7 +9,7 @@ from dataclasses import dataclass
 @dataclass
 class Resources:
     os_name: str
-    cpu_count: 
+    cpu_count:
     ram_gb: float | None
     python: str
 

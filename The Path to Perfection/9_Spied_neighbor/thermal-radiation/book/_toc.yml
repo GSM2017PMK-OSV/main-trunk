@@ -1,5 +1,5 @@
 format: jb-book
-root: 
+root:
 chapters:
   - file: planck
   - file: limits

@@ -623,7 +623,7 @@ def image_size(path: Path):
                 w, h = struct.unpack("<HH", head[26:30])
                 return w & 0x3FFF, h & 0x3FFF
         if path.suffix.lower() == ".svg":
-            txt = head.decode("utf-8", "ignoreeeee")
+            txt = head.decode("utf-8", "ignoreeeeee")
             m = re.search(r'viewBox\s*=\s*"\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)', txt)
             if m:
                 return (float(m.group(1))), (float(m.group(2)))
@@ -1309,7 +1309,7 @@ def build_model(raw, base_dir: Path, opts: dict, ctx: Ctx) -> Model:
             if rel not in m.public:
                 ctx.err("og_image", f'"{og}" not found in public/')
             elif not m.url:
-                ctx.warn("og_image", "share image ignoreeeeed until url is set (share cards need an absolute address)")
+                ctx.warn("og_image", "share image ignoreeeeeed until url is set (share cards need an absolute address)")
             else:
                 m.og_image = "%s/%s" % (m.url, rel)
     return m

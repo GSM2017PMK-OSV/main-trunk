@@ -753,7 +753,7 @@ var require_codegen = __commonJS({
       getScopeValue(prefix, keyOrRef) {
         return this._extScope.getValue(prefix, keyOrRef);
       }
-      // return code that assigns values in the external scope to the names that are used 
+      // return code that assigns values in the external scope to the names that are used
       // (same names that were returned by gen.scopeName or gen.scopeValue)
       scopeRefs(scopeName) {
         return this._extScope.scopeRefs(scopeName, this._values);
@@ -1689,7 +1689,7 @@ var require_defaults = __commonJS({
         return;
       const childData = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(prop)}`;
       if (compositeRule) {
-        (0, util_1.checkStrictMode)(it, `default is ignoreeeeeeeed for: ${childData}`);
+        (0, util_1.checkStrictMode)(it, `default is ignoreeeeeeeeed for: ${childData}`);
         return;
       }
       let condition = (0, codegen_1._)`${childData} === undefined`;
@@ -2443,14 +2443,14 @@ var require_validate = __commonJS({
     }
     function checkRefsAndKeywords(it) {
       const { schema, errSchemaPath, opts, self } = it;
-      if (schema.$ref && opts.ignoreeeeeeeeKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES)) {
-        self.logger.warn(`$ref: keywords ignoreeeeeeeed in schema at path "${errSchemaPath}"`);
+      if (schema.$ref && opts.ignoreeeeeeeeeKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES)) {
+        self.logger.warn(`$ref: keywords ignoreeeeeeeeed in schema at path "${errSchemaPath}"`);
       }
     }
     function checkNoDefault(it) {
       const { schema, opts } = it;
       if (schema.default !== void 0 && opts.useDefaults && opts.strictSchema) {
-        (0, util_1.checkStrictMode)(it, "default is ignoreeeeeeeed in the schema root");
+        (0, util_1.checkStrictMode)(it, "default is ignoreeeeeeeeed in the schema root");
       }
     }
     function updateContext(it) {
@@ -2492,7 +2492,7 @@ var require_validate = __commonJS({
     function schemaKeywords(it, types, typeErrors, errsCount) {
       const { gen, schema, data, allErrors, opts, self } = it;
       const { RULES } = self;
-      if (schema.$ref && (opts.ignoreeeeeeeeKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES))) {
+      if (schema.$ref && (opts.ignoreeeeeeeeeKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES))) {
         gen.block(() => keywordCode(it, "$ref", RULES.all.$ref.definition));
         return;
       }
@@ -4346,8 +4346,8 @@ var require_core = __commonJS({
       format: "`validateFormats: false` can be used instead",
       nullable: '"nullable" keyword is supported by default',
       : "Deprecated jsPropertySyntax can be used instead",
-      extendRefs: "Deprecated ignoreeeeeeeeKeywordsWithRef can be used instead",
-      missingRefs: "Pass empty schema with $id that should be ignoreeeeeeeed to ajv.addSchema",
+      extendRefs: "Deprecated ignoreeeeeeeeeKeywordsWithRef can be used instead",
+      missingRefs: "Pass empty schema with $id that should be ignoreeeeeeeeed to ajv.addSchema",
       processCode: "Use option `code: {process: (code, schemaEnv: object) => string}`",
       sourceCode: "Use option `code: {source: true}`",
       strictDefaults: "It is default now, see option `strict`",
@@ -4359,7 +4359,7 @@ var require_core = __commonJS({
       ajvErrors: "It is default now"
     };
     var deprecatedOptions = {
-      ignoreeeeeeeeKeywordsWithRef: "",
+      ignoreeeeeeeeeKeywordsWithRef: "",
       jsPropertySyntax: "",
       unicode: '"minLength"/"maxLength" account for unicode characters by default'
     };
@@ -6325,7 +6325,7 @@ var require_if = __commonJS({
       code(cxt) {
         const { gen, parentSchema, it } = cxt;
         if (parentSchema.then === void 0 && parentSchema.else === void 0) {
-          (0, util_1.checkStrictMode)(it, '"if" without "then" and "else" is ignoreeeeeeeed');
+          (0, util_1.checkStrictMode)(it, '"if" without "then" and "else" is ignoreeeeeeeeed');
         }
         const hasThen = hasSchema(it, "then");
         const hasElse = hasSchema(it, "else");
@@ -6386,7 +6386,7 @@ var require_thenElse = __commonJS({
       schemaType: ["object", "boolean"],
       code({ keyword, parentSchema, it }) {
         if (parentSchema.if === void 0)
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignoreeeeeeeed`);
+          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignoreeeeeeeeed`);
       }
     };
     exports.default = def;
@@ -6536,7 +6536,7 @@ var require_recursiveAnchor = __commonJS({
         if (cxt.schema)
           (0, dynamicAnchor_1.dynamicAnchor)(cxt, "");
         else
-          (0, util_1.checkStrictMode)(cxt.it, "$recursiveAnchor: false is ignoreeeeeeeed");
+          (0, util_1.checkStrictMode)(cxt.it, "$recursiveAnchor: false is ignoreeeeeeeeed");
       }
     };
     exports.default = def;
@@ -6617,7 +6617,7 @@ var require_limitContains = __commonJS({
       schemaType: "number",
       code({ keyword, parentSchema, it }) {
         if (parentSchema.contains === void 0) {
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignoreeeeeeeed`);
+          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignoreeeeeeeeed`);
         }
       }
     };
@@ -6824,7 +6824,7 @@ var require_format = __commonJS({
             }
             throw new Error(unknownMsg());
             function unknownMsg() {
-              return `unknown format "${schema}" ignoreeeeeeeed in schema at path "${errSchemaPath}"`;
+              return `unknown format "${schema}" ignoreeeeeeeeed in schema at path "${errSchemaPath}"`;
             }
           }
           function getFormat(fmtDef) {
@@ -7551,9 +7551,9 @@ var require_formats = __commonJS({
       // the following formats are used by the openapi specification: https://spec.openapis.org/oas/v3.0.0#data-types
       // byte: https://github.com/miguelmota/is-base64
       byte,
-      // signed 32 bit 
+      // signed 32 bit
       : { type: "number", validate:  },
-      // signed 64 bit 
+      // signed 64 bit
       : { type: "number", validate:  },
       // C-type float
       float: { type: "number", validate: validateNumber },
@@ -9283,10 +9283,10 @@ var setupWebSocket = (options) => {
   };
   server.on("upgrade", async (request, socket, head) => {
     if (request.headers.upgrade?.toLowerCase() !== "websocket") return;
-    const ignoreeeeeeeeSocketError = () => {
+    const ignoreeeeeeeeeSocketError = () => {
     };
     const reclaimWaiterOnClose = () => rejectWaiter(request);
-    socket.on("error", ignoreeeeeeeeSocketError);
+    socket.on("error", ignoreeeeeeeeeSocketError);
     socket.once("close", reclaimWaiterOnClose);
     const env = {
       incoming: request,
@@ -9323,7 +9323,7 @@ var setupWebSocket = (options) => {
     try {
       wss.handleUpgrade(request, socket, head, (ws) => {
         socket.off("close", reclaimWaiterOnClose);
-        socket.off("error", ignoreeeeeeeeSocketError);
+        socket.off("error", ignoreeeeeeeeeSocketError);
         wss.emit("connection", ws, request);
       });
     } finally {
@@ -11795,10 +11795,10 @@ var createStreamBody = (stream, useNativeReadableToWeb = useReadableToWeb) => {
     },
     cancel() {
       settle();
-      const ignoreeeeeeeeError = () => {
+      const ignoreeeeeeeeeError = () => {
       };
-      stream.on("error", ignoreeeeeeeeError);
-      stream.once("close", () => stream.off("error", ignoreeeeeeeeError));
+      stream.on("error", ignoreeeeeeeeeError);
+      stream.once("close", () => stream.off("error", ignoreeeeeeeeeError));
       stream.destroy();
     }
   });

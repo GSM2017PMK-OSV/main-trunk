@@ -132,7 +132,7 @@ What to look at:
    `songmap prof A B` and add `"line_fixes": {"L14": [null, 65.56]}` to the book (null keeps the measured edge).
 3. Write the shots: which lines each sings, what she does in each, the first frame, the camera. One line per take for
    anything sung fast; two lines in 9-10 s for verses. Write a still for each first frame in `stills` and make them
-   (`frames make --dry-run`, then with a cap; a low-quality draft first if you like). Build,  and board until 
+   (`frames make --dry-run`, then with a cap; a low-quality draft first if you like). Build,  and board until
    is clean and the board looks right.
 4. Run a dry run, then the takes with a cap. Sync, check, and look at every flagged phrase.
 5. Cut, audit, sheets, flash. Fix only what the review flagged: a new take (`picks`), a nudge, or hand knots.

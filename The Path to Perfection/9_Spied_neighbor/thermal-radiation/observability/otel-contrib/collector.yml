@@ -72,7 +72,7 @@ processors:
 
   # 5. Filter (фильтрация шумных спанов)
   filter:
-    error_mode: ignoreeeee
+    error_mode: ignoreeeeee
     traces:
       span:
         - 'name == "healthcheck"'
@@ -84,14 +84,14 @@ processors:
 
   # 6. Transform (переименование, вычисления)
   transform:
-    error_mode: ignoreeeee
+    error_mode: ignoreeeeee
     trace_statements:
       - context: span
         statements:
           - set(attributes["thermal.peak_nm"], attributes["T"] * 0.0 + 2897771.955 / attributes["T"]) where attributes["T"] != nil
           - set(name, "planck.compute") where name == "planck"
     metric_statements:
-      - context: 
+      - context:
         statements:
           - set(attributes["unit"], "kelvin") where name == "thermal_radiation_temperatrue_last_kelvin"
     log_statements:

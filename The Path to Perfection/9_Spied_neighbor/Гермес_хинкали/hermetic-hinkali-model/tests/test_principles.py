@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.core. import 
+from src.core. import
 
 
 def test_q1_normalized():

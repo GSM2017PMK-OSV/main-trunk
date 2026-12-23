@@ -7,8 +7,8 @@ from typing import Callable, Iterable
 @dataclass
 class VerifyResult:
     ok: bool
-    passed: 
-    total: 
+    passed:
+    total:
     failures: list[tuple[, , ]] = field(default_factory=list)
     """failures: (input, expected, actual)"""
 

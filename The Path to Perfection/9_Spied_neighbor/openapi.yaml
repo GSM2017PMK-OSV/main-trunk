@@ -570,7 +570,7 @@ components:
                     example: 8080
                     type: number
                     description: Открываемый порт.
-                    format: 
+                    format:
         AdditionalPortMappingResponse:
             type: object
             properties:
@@ -582,7 +582,7 @@ components:
                     example: 8080
                     type: number
                     description: Открываемый порт.
-                    format: 
+                    format:
                 url:
                     example: my-app-8080.forwarded.containers.cloud.ru
                     type: string
@@ -675,7 +675,7 @@ components:
                     example: 8000
                     type: number
                     description: Порт контейнера.
-                    format: 
+                    format:
                 env:
                     type: array
                     items:
@@ -758,7 +758,7 @@ components:
                     example: 8000
                     type: number
                     description: Порт контейнера.
-                    format: 
+                    format:
         ContainerIngress:
             type: object
             properties:
@@ -792,21 +792,21 @@ components:
                 execProbe:
                     $ref: '#/components/schemas/ContainerExecProbe'
                 initialDelaySeconds:
-                    type: 
+                    type:
                     description: Задержка перед первым зондированием.
-                    format: 
+                    format:
                 periodSeconds:
-                    type: 
+                    type:
                     description: Период зондирования.
-                    format: 
+                    format:
                 timeoutSeconds:
-                    type: 
+                    type:
                     description: Таймаут зондирования.
-                    format: 
+                    format:
                 failureThreshold:
-                    type: 
+                    type:
                     description: Порог отказов.
-                    format: 
+                    format:
         ContainerLog:
             type: object
             properties:
@@ -851,9 +851,9 @@ components:
                     example: 8080
                     maximum: !!float 65535
                     minimum: !!float 1
-                    type: 
+                    type:
                     description: Порт приложения, на котором предоставляются метрики в формате Prometheus.
-                    format: 
+                    format:
                 path:
                     example: /metrics
                     type: string
@@ -866,25 +866,25 @@ components:
                 execProbe:
                     $ref: '#/components/schemas/ContainerExecProbe'
                 initialDelaySeconds:
-                    type: 
+                    type:
                     description: Задержка перед первым зондированием.
-                    format: 
+                    format:
                 periodSeconds:
-                    type: 
+                    type:
                     description: Период зондирования.
-                    format: 
+                    format:
                 timeoutSeconds:
-                    type: 
+                    type:
                     description: Таймаут зондирования.
-                    format: 
+                    format:
                 successThreshold:
-                    type: 
+                    type:
                     description: Порог успешности.
-                    format: 
+                    format:
                 failureThreshold:
-                    type: 
+                    type:
                     description: Порог отказов.
-                    format: 
+                    format:
         ContainerResources:
             type: object
             properties:
@@ -903,9 +903,9 @@ components:
             properties:
                 count:
                     example: 0
-                    type: 
+                    type:
                     description: Запрос GPU.
-                    format: 
+                    format:
                 sku:
                     example: gpu_a100.
                     type: string
@@ -971,14 +971,14 @@ components:
             properties:
                 minInstanceCount:
                     example: 0
-                    type: 
+                    type:
                     description: Минимальное количество экземпляров.
-                    format: 
+                    format:
                 maxInstanceCount:
                     example: 1
-                    type: 
+                    type:
                     description: Максимальное количество экземпляров.
-                    format: 
+                    format:
                 rule:
                     $ref: '#/components/schemas/ContainerScalingRule'
         ContainerScalingRule:
@@ -992,8 +992,8 @@ components:
                     example: {"soft": 100, "hard": 0}
                     type: string
                     additionalProperties:
-                        type: 
-                        format: 
+                        type:
+                        format:
                     description: Настройки масштабирования.
         ContainerSystemLog:
             type: object
@@ -1319,7 +1319,7 @@ components:
                     example: 2222
                     type: number
                     description: Порт для SSH-соединения.
-                    format: 
+                    format:
                 authorizedKeysPath:
                     example: /etc/ssh/authorized_keys
                     type: string
@@ -1337,9 +1337,9 @@ components:
             type: object
             properties:
                 code:
-                    type: 
+                    type:
                     description: Код ошибки, который соответсвует значению из списка google.rpc.Code.
-                    format: 
+                    format:
                 message:
                     type: string
                     description: Сообщение для разработчика на английском языке. Сообщение для польз...
@@ -1390,9 +1390,9 @@ components:
             type: object
             properties:
                 statusCode:
-                    type: 
+                    type:
                     description: Код статуса HTTP.
-                    format: 
+                    format:
                 headers:
                     type: object
                     additionalProperties:

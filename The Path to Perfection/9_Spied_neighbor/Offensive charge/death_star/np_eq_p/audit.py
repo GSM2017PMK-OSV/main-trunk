@@ -11,10 +11,10 @@ from pathlib import Path
 class PolyAuditEntry:
     ts: float
     task: str
-    n: 
+    n:
     completed: bool
     reason: str
-    degree: 
+    degree:
     depends_on: str | None
     prev: str
     hash: str = ""

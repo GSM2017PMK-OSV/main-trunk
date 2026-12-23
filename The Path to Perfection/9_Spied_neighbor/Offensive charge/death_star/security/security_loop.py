@@ -2,8 +2,8 @@
 
 from ..config import DEFAULT_CONFIG, ModelConfig
 from .core import SecurityCore, ThreatType
-from . import 
-from . import 
+from . import
+from . import
 from .perimeter import PerimeterDefense
 from .qrf import QuickReactionForce
 from .smersh import Smersh

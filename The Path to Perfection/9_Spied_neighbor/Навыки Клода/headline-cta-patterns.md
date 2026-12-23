@@ -109,8 +109,8 @@ hesitation. Only claim what's true:
 - "No credit card required": kills the forgot-to-cancel fear
 - "Set up in 10 minutes": kills the effort objection (use the real number)
 - "Cancel anytime" / "30-day money-back guarantee": kills the lock-in fear
-- "Join 2,400 agencies": borrowed courage at the decision 
-- "You'll get X immediately after": kills the what-happens-next 
+- "Join 2,400 agencies": borrowed courage at the decision
+- "You'll get X immediately after": kills the what-happens-next
 
 Failure mode: stacking all five as decoration. Pick the two to three that
 answer this page's actual objections: triggers that don't match a real

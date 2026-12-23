@@ -1,4 +1,4 @@
-Fairy-Tale 
+Fairy-Tale
 ====================
 
 WHAT IS IN HERE
@@ -11,7 +11,7 @@ WHAT IS IN HERE
       The same asset as a three.js module, with every knob still live.
 
   index.html
-      A complete working page: double-click it. It needs an 
+      A complete working page: double-click it. It needs an
       connection the first time, for three.js from unpkg.com.
       It carries a copy of fairy-tale--c225d8.mjs inside it, because browsers refuse
       ES modules on file:// URLs. Serve the folder instead:

@@ -9,7 +9,7 @@ from pathlib import Path
 
 @dataclass
 class Block:
-    index: 
+    index:
     timestamp: float
     data: dict
     prev_hash: str

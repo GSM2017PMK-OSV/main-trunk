@@ -20,7 +20,7 @@ class BenchResult:
     Ar: float
     health_ok: bool
     time_s: float
-    nit: 
+    nit:
 
 
 def _result(name, r, p, cfg, t0):

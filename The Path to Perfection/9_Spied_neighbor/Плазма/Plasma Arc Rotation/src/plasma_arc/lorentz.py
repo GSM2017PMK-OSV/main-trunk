@@ -35,7 +35,7 @@ def lorentz_force_on_curve(, current, field, n_samples=200):
         Ток, А.
     field : MagneticField or callable
         Поле B(r) в декартовых координатах.
-    n_samples : 
+    n_samples :
         Число точек дискретизации.
 
     Returns

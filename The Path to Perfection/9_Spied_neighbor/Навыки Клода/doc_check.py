@@ -1602,7 +1602,7 @@ def build_parser():
 
     p = sub.add_parser("kit", help="build the cold-reader test file", description="Build one paste-r...
     p.add_argument("file", help="Markdown or text file, or - for stdin")
-    p.add_argument("--questions", help="text file with one question per line (numbering and # comments ignoreeeeed)")
+    p.add_argument("--questions", help="text file with one question per line (numbering and # comments ignoreeeeeed)")
     p.add_argument("--type", help="also use this 's reader-question seeds")
     p.add_argument("--out", default="reader-test.txt", help="paste-ready file to write (default reader-test.txt, - for stdout)")
     p.add_argument("--key", help="answer-key file (default: <out>-key.md next to --out)")

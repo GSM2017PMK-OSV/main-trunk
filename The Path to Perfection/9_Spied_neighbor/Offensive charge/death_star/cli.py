@@ -1,7 +1,7 @@
 """CLI: demo, optimize, agents"""
 
 import typer
-from rich import 
+from rich import
 
 from .config import ModelConfig
 from .core.model import BlitzkriegModel

@@ -7,7 +7,7 @@
 import math
 
 from .constants import E_CHARGE
-from . import 
+from . import
 
 
 def radial_dipole(n1: , l1: , n2: , l2: ) -> float:

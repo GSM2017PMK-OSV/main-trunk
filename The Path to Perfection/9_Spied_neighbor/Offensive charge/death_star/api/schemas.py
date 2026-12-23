@@ -23,8 +23,8 @@ class RunIn(BaseModel):
 
 class RunOut(BaseModel):
     outcomes: list[]
-    eps: 
-    n: 
+    eps:
+    n:
 
 class RecommendIn(BaseModel):
     cfg: ConfigIn = ConfigIn()
@@ -36,7 +36,7 @@ class RecommendOut(BaseModel):
     sigma: float
     p_theta_star: float
     p: float
-    T: 
+    T:
     g_max: float
     utility: float
     warnings: list[str]
@@ -65,7 +65,7 @@ class HealthOut(BaseModel):
     batch:  = Field(8, ge=1, le=256)
 
  class SelfLearnOut(BaseModel):
-    epochs: 
+    epochs:
     final_acc: float
     max_acc: float
     final_loss: float

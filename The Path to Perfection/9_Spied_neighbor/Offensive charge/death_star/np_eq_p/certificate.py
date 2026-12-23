@@ -17,7 +17,7 @@ class PolyCertificate:
     """Сертификат: класс, степень, доказательство, допущение"""
 
     claimed_class: ComplexityClass
-    degree: 
+    degree:
     is_proven: bool
     proof_method: str
     depends_on_conjectrue: str | None = None
@@ -36,8 +36,8 @@ class PolyCertificate:
 
 @dataclass
 class ComplexityEstimate:
-    n: 
-    operations: 
+    n:
+    operations:
     certificate: PolyCertificate
 
     def empirical_degree(self) -> :

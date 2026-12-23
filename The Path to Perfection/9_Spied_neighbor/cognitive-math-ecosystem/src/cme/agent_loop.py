@@ -27,7 +27,7 @@ class LoopConfig:
 
 @dataclass
 class LoopResult:
-    steps: 
+    steps:
     converged: bool
     final_state: dict
     final_control: tuple[float, float, float, float]

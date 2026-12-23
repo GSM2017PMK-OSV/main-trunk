@@ -40,4 +40,4 @@ beyla:
     - NET_RAW
     - PERFMON
     - SYS_PTRACE
-    - 
+    -

@@ -6,7 +6,7 @@ Subcommand
                                    a quote bank with source ids, and the vocabulary gap against your page
 
 Accepted inputs: .txt .md .srt .vtt (paragraphs), .csv (one row per record), .json / .jsonl (strings or objects),
-or - for stdin. For CSV/JSON the text column is auto-detected; force it with --column. For call or 
+or - for stdin. For CSV/JSON the text column is auto-detected; force it with --column. For call or
 transcripts use --speaker customer to keep only the customer's lines.
 
 Examples

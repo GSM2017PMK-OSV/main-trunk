@@ -62,7 +62,7 @@ class InverseResponse(BaseModel):
     T_err: float
     chi2: float
     success: bool
-    : 
+    :
 
 
 class RegimeResponse(BaseModel):

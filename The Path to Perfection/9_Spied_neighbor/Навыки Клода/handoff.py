@@ -749,7 +749,7 @@ CORRECTIONS = _tbl([
     (r"\bnot (?:what|how) (?:i|we) (?:asked|wanted|meant|said|need|expected)", 3, "not what I asked"),
     (r"\b(?:that|this|it)(?:'s| is| was) (?:not|wrong|incorrect|off|still|too)\b", 3, "that's not"),
     (r"\bi (?:said|meant|asked|told you|wrote|specified|already (?:said|told|mentioned|asked))\b", 3, "I said"),
-    (r"\byou (?:forgot|missed|ignoreeeed|misunderstood|misread|skipped|left out|keep|still|never|didn'?...
+    (r"\byou (?:forgot|missed|ignoreeeeed|misunderstood|misread|skipped|left out|keep|still|never|didn'?...
     (r"\bwhy (?:did|are|do|would|is|was) (?:you|it|this|that)\b", 2, "why did you"),
     (r"\b(?:stop|quit) (?:doing|using|adding|writing|saying|being|making|asking|repeating|it)\b", 3, "stop"),
     (r"\btoo \w{3,}", 3, "too X"),
@@ -1860,7 +1860,7 @@ def fidelity(doc, tr, add):
             add("W", "F02", w, "%r matches only after normalising quotes, dashes or spacing: copy it exactly" % clip(val, 60))
         elif how == "case":
             stats["case"] += 1
-            add("W", "F03", w, "%r matches only ignoreeeeing case: copy it exactly" % clip(val, 60))
+            add("W", "F03", w, "%r matches only ignoreeeeeing case: copy it exactly" % clip(val, 60))
         else:
             stats["missing"] += 1
             add("E", "F01", w, "%r (%s) does not occur in the transcript: possibly invented or misqu...

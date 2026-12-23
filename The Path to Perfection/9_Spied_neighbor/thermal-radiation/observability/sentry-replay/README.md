@@ -12,7 +12,7 @@ pip install sentry-sdk[fastapi]
 
 ```python
 import sentry_sdk
-from sentry_sdk..fastapi import 
+from sentry_sdk..fastapi import
 
 sentry_sdk.init(
     dsn=os.environ["SENTRY_DSN"],

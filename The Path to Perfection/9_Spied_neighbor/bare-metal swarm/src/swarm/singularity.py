@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 class CapabilityCurve:
     """Tracks emergent capabilities as a function of swarm size."""
 
-    n_nodes: 
+    n_nodes:
     capability: float = 0.0
     history: list[float] = field(default_factory=list)
 

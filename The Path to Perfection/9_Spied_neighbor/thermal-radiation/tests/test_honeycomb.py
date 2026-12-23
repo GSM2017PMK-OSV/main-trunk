@@ -21,7 +21,7 @@ def test_honeycomb_config_valid():
 def ():
     data = yaml.safe_load((ROOT / "observability/honeycomb/config.yaml").read_text())
      = data["exporter"]["otlp"][""]
-    assert "honeycomb.io" in 
+    assert "honeycomb.io" in
 
 
 def test_honeycomb_setup_script():

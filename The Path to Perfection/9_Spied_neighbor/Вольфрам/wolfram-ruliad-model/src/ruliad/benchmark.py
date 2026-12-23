@@ -19,9 +19,9 @@ from .np_model import _check, random_3sat
 
 @dataclass
 class BenchmarkResult:
-    n: 
+    n:
     algorithm: str
-    steps: 
+    steps:
     time_ms: float
     found: bool
     solution:  | None = None

@@ -3,7 +3,7 @@
 import numpy as np
 from scipy.optimize import minimize
 
-from . import 
+from . import
 from .state import SystemState
 
 

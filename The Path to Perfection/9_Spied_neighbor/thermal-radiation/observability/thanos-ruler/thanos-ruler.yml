@@ -17,7 +17,7 @@ rule:
 alertmanager:
   - http://alertmanager:9093
 
-# Evaluation 
+# Evaluation
 : 30s
 
 # Alert label drop

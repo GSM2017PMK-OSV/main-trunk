@@ -246,7 +246,7 @@ class SineDriver:
 
     @staticmethod
     def list_devices():
-        """Every output device, so the drive can be  at the 
+        """Every output device, so the drive can be  at the
         directly instead of whatever happens to be the system default."""
         if not HAVE_AUDIO:
             return []
@@ -1382,7 +1382,7 @@ class RigProfile:
     def suggest_next(self, avoid=None, explore=0.6, known_conf=0.8):
         """Acquisition: pick the frequency maximising predicted score plus an
         exploration bonus where the model is unsure. Frequencies already well
-        measured (confidence ≥ known_conf) are skipped — re-testing a known 
+        measured (confidence ≥ known_conf) are skipped — re-testing a known
         wastes a measurement — which forces the loop to cover the whole band and
         find every resonance, not camp on the first. Empty model → sweep."""
         lo, hi = self.band
@@ -1454,7 +1454,7 @@ class RigProfile:
 #
 # Predict, test, refine. Picks a frequency (exploit high score / explore the
 # unknown), seeds the amplitude finder near the model's predicted resonant amp so
-# it locks fast, lets the finder measure the real standing wave, records it 
+# it locks fast, lets the finder measure the real standing wave, records it
 # the RigProfile (sharpening the model), holds it a moment so the music plays,
 # then moves on. Over time it maps the dish's whole resonance manifold.
 
@@ -1795,7 +1795,7 @@ class AmplitudeController:
             # amplitude across the sweep, then returns to it.
             if self.peak_seek:
                 # Track the best score, but only where a real pattern exists
-                # above the lock floor (ignoreeeee  low-amp onsets).
+                # above the lock floor (ignoreeeeee  low-amp onsets).
                 if pattern_present and self.current_amp >= self.amp_lock_min:
                     self._pattern_seen = True
                     if score > self._seek_best_score:

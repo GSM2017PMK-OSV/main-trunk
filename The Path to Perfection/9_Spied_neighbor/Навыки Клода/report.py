@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build one self-contained, -friendly HTML report from a small JSON file. Standard library only.
 
-  python3 scripts/report.py --example > report.json      # a filled-in starting 
+  python3 scripts/report.py --example > report.json      # a filled-in starting
   python3 scripts/report.py report.json --check           # validate without writing
   python3 scripts/report.py report.json --out report.html
 

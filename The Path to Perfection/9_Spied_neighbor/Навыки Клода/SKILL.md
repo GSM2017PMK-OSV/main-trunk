@@ -44,7 +44,7 @@ nothing to install. Run commands from this folder, like `python3 scripts/profile
    definition differs, use theirs and say so.
 4. **Analyze with the scripts, not by hand.**
    - Why did it change? `python3 scripts/drivers.py FILE --metric revenue --date order_date --a 2026-07 --b 2026-08`.
-     Ratios (conversion: `--ratio orders,sessions`; average order value: `--ratio revenue,count`) split the change exactly 
+     Ratios (conversion: `--ratio orders,sessions`; average order value: `--ratio revenue,count`) split the change exactly
      rate (segments got better or worse) and mix (traffic moved between segments). `--auto` compares the latest
      complete period with the one before. It ranks dimensions, drills  the top segment and runs a HISTORY
      CHECK ("within normal wobble" or not).

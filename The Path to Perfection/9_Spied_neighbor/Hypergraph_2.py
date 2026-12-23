@@ -1474,7 +1474,7 @@ class DishFlow:
 
     def __init__(self, patches=12, edge=0.85):
         self.p = (patches)
-        self.edge = float(edge)      # inside the meniscus and the wall's 
+        self.edge = float(edge)      # inside the meniscus and the wall's
         self.dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
         self.prev = None
         self._mask = None
@@ -1527,7 +1527,7 @@ class ResonanceReservoir:
     2. Nothing reads the state out. The answer is in the SHAPE of the state's
        trajectory, which is where the three regimes already differ:
 
-           flat dish      state sits still            -> fixed 
+           flat dish      state sits still            -> fixed
            standing wave  state moves, and returns    -> closed orbit
            chaos          state moves, never returns  -> wanders
 
@@ -1560,7 +1560,7 @@ class ResonanceReservoir:
         # frame stay low-contrast.
         self._scale = None
         self.scale_floor = float(scale_floor)
-        self.theiler = (theiler)   # ignoreeeee neighbours this recent: adjacent
+        self.theiler = (theiler)   # ignoreeeeee neighbours this recent: adjacent
                                       # frames are trivially close and would
                                       # read as recurrence on any input at all
 
@@ -3379,7 +3379,7 @@ def render_surface_panel(view, w, h):
             self._mrow[name] = fr
 
         def _slider(name, label, lo, hi, res, init):
-            # Master is `outer`, not a row, so visibility can pack it 
+            # Master is `outer`, not a row, so visibility can pack it
             # either row (tk only allows in_= a master or its descendant).
             fr = tk.Frame(outer, bg=BG)
             tk.Label(fr, text=label, **LBL).pack(side="left", padx=(0, 2))
@@ -4666,7 +4666,7 @@ def run(args):
                 scan_next = None   # restart the sweep next time it is enabled
                 scan_started = None
 
-            # Check for frequency change from UI. Ignoreeeee a re-trigger at the
+            # Check for frequency change from UI. Ignoreeeeee a re-trigger at the
             # SAME frequency once we've locked — that's almost always a stray
             # Return keypress or a double-click, and restarting silently drops
             # the lock and rides past the resonance we already found.
@@ -4675,7 +4675,7 @@ def run(args):
                 new_freq = state["freq"]
                 same_freq = abs(new_freq - controller_freq) < 0.05
                 if settled() and same_freq and not state.get("force_relock"):
-                    (f"  >>> Ignoreeeeing re-trigger at {new_freq:.1f}Hz — already "
+                    (f"  >>> Ignoreeeeeing re-trigger at {new_freq:.1f}Hz — already "
                           f"locked at amp={controller.best_amp:.3f}. Change the "
                           f"frequency or press Relock to search again. <<<")
                 else:
@@ -4773,7 +4773,7 @@ def run(args):
             # Follow the Water-leads toggle. Only harmony mode has a harmonic
             # preference to choose modes with, and turning it off must hand the
             # carrier back as a single tone or the finder would inherit a chord.
-            # While the learner drives, the water cannot lead: the 
+            # While the learner drives, the water cannot lead: the
             # below would stop the learner's amplitude reaching the driver,
             # and with the conductor's chords also off nothing would set it
             # -- the drive froze and every frequency read NOT FOUND.
@@ -5457,7 +5457,7 @@ def run(args):
                 if not second.active:
                     hg_mem.observe(state["freq"], amp, scorer.score,
                                    stats.get("delaunay", {}), stats.get("n1", 0))
-                # Offered every frame; the tuner ignoreeeees it unless it is inside
+                # Offered every frame; the tuner ignoreeeeees it unless it is inside
                 # a sampling window, so settle frames never reach a class.
                 if tuner is not None:
                     tuner.sample(stats)
@@ -6175,7 +6175,7 @@ def main():
                    help="harmony mode: how much the morphological codex steers\n"
                         "the harmony, 0..1 (default 0.4). The codex is a census\n"
                         "of the dish's FORMS: what each one has sounded like,\n"
-                        "and what tends to follow it. 0 = ignoreeeee it (it still\n"
+                        "and what tends to follow it. 0 = ignoreeeeee it (it still\n"
                         "records). See --codex-file.")
     m.add_argument("--codex-file", type=str, default=None,
                    help="Where the codex is kept (default\n"
@@ -6301,7 +6301,7 @@ def main():
                         "is the average tempo, not a floor.")
     m.add_argument("--midi-responsiveness", type=float, default=0.6,
                    help="How hard mesh regularity swings harmonic tension,\n"
-                        "0..1 (default 0.6; 0 = ignoreeeee the water).")
+                        "0..1 (default 0.6; 0 = ignoreeeeee the water).")
     m.add_argument("--midi-scale", type=str, default="minor_pentatonic",
                    choices=sorted(HypergraphVoicer.SCALES.keys()),
                    help="Scale the notes are quantized to (default\n"

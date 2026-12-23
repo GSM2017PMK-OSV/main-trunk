@@ -12,7 +12,7 @@ class SolveResult:
     valid: bool
     gate: GateResult
     certificate: PolyCertificate
-    operations: 
+    operations:
 
 
 class PolySolver:

@@ -37,7 +37,7 @@ class SwarmConfig:
 class Node:
     """A single bare-metal node."""
 
-    id: 
+    id:
     tokens_per_sec: float = 0.0
     temp_c: float = 40.0
     errors:  = 0

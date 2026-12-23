@@ -58,11 +58,11 @@ Index of this file:
 // Clang/GCC warnings with -Weverything
 #if defined(__clang__)
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wold-style-cast"         // warning : use of old-style cast      ...
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wglobal-constructors"    // warning : declaration requires a glob...
 #pragma clang diagnostic ignored "-Wsign-conversion"        // warning : implicit conversion changes signedness             //
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wcomma")
 #pragma clang diagnostic ignored "-Wcomma"                  // warning : possible misuse of comma operator here             //
@@ -105,9 +105,9 @@ namespace IMGUI_STB_NAMESPACE
 
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeed "-Wmissing-prototypes"
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeed "-Wimplicit-fallthrough"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeed "-Wmissing-prototypes"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeed "-Wimplicit-fallthrough"
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wcast-qual"              // warning : cast from 'const xxxx *' to...
 #endif
 
@@ -2693,7 +2693,7 @@ const char* ImFont::CalcWordWrapPositionA(float scale, const char* text, const c
             inside_word = !(c == '' || c == ',' || c == ';' || c == '!' || c == '?' || c == '\"');
         }
 
-        // We ignoreeeeeeeeeeeeeeeeeeeeeee blank width at the end of the line (they can be skipped)
+        // We ignoreeeeeeeeeeeeeeeeeeeeeeee blank width at the end of the line (they can be skipped)
         if (line_width + word_width > wrap_width)
         {
             // Words that cannot possibly fit within an entire line will be cut anywhere.

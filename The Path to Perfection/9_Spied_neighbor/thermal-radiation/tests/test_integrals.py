@@ -1,5 +1,5 @@
 import numpy as np
-from thermal_radiation import 
+from thermal_radiation import
 
 
 def test_fraction_totals_to_one():

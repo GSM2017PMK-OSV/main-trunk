@@ -7,8 +7,8 @@ import os
 
 try:
     import sentry_sdk
-    from sentry_sdk..fastapi import 
-    from sentry_sdk..starlette import 
+    from sentry_sdk..fastapi import
+    from sentry_sdk..starlette import
 
     _HAS_SENTRY = True
 except ImportError:  # pragma: no cover

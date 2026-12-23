@@ -1,7 +1,7 @@
 """DEFCON: уровни правовой защиты (1–5)"""
 
 from dataclasses import dataclass, field
-from enum import 
+from enum import
 
 
 class DEFCON():

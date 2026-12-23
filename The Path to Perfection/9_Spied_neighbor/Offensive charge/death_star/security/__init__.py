@@ -1,6 +1,6 @@
 from .core import SecurityCore
-from . import 
-from . import 
+from . import
+from . import
 from .perimeter import PerimeterDefense
 from .qrf import QuickReactionForce
 from .security_loop import SecurityLoop

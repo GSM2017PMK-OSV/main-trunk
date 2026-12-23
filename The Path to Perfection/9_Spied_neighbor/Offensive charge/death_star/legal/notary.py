@@ -13,7 +13,7 @@ class NotaryRecord:
     record_id: str
     sha256: str
     timestamp: float
-    chain_index: 
+    chain_index:
     chain_hash: str
     chain: str  # "local" | "public"
     tx_ref: str = ""  # ссылка на публичную транзакцию (если есть)

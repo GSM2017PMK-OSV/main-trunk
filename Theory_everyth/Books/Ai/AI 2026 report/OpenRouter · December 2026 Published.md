@@ -4,7 +4,7 @@ OpenRouter · December 2026. Published December 2026. Data through 2026-11-30.
 
 For agents: every figure's chart data is at https://openrouter.ai/state-of-ai-2026.json. Reading gui...
 
-## Part I: 
+## Part I:
 
 It's trite to say there are decades where nothing happens and weeks where decades happen.
 
