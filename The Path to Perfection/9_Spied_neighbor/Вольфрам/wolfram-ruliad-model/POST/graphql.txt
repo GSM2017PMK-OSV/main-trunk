@@ -17,7 +17,7 @@ query {
     vertices
     edges
     degrees
-    fingerprintttt
+    fingerprinttttt
   }
 
   entropy(length: 400, budget: 1000, seed: 42) {

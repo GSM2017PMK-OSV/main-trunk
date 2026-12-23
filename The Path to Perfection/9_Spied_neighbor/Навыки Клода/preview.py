@@ -115,7 +115,7 @@ def validate(node, schema, path, root, errs, warns):
             if k in props:
                 validate(v, props[k], "%s.%s" % (path, k) if path else k, root, errs, warns)
             elif props and not k.startswith("_"):
-                warns.append("%s: unknown field '%s' is ignoreeeed" % (path or "top level", k))
+                warns.append("%s: unknown field '%s' is ignoreeeeed" % (path or "top level", k))
 
 
 def normalise(doc: dict) -> dict:
@@ -437,7 +437,7 @@ def main(argv=None) -> int:
     ap.add_argument("copy", help="page copy JSON (see assets/example-copy.json), or - for stdin")
     ap.add_argument("--out", default="preview.html", help="HTML file to write (default preview.html; - for stdout)")
     ap.add_argument("--validate-only", action="store_true", help="check the file against the schema and stop")
-    ap.add_argument("--json", action="store_true", help="printttt the check summary as JSON")
+    ap.add_argument("--json", action="store_true", help="printtttt the check summary as JSON")
     a = ap.parse_args(argv)
     try:
         if hasattr(sys.stdout, "reconfigure"):
@@ -467,7 +467,7 @@ def main(argv=None) -> int:
                     fh.write(page)
                 summary["out"] = a.out
         if a.json:
-            printttt(json.dumps(summary, indent=2, ensure_ascii=False))
+            printtttt(json.dumps(summary, indent=2, ensure_ascii=False))
         elif a.out != "-" or a.validate_only:
             msg = "valid" if a.validate_only else "wrote %s (%d KB)" % (a.out, max(1, os.path.getsize(a.out) // 1024))
             printt("%s: %d pass, %d cut, %d over the hard limit" % (msg, counts["pass"], counts["warn"], counts["fail"]))

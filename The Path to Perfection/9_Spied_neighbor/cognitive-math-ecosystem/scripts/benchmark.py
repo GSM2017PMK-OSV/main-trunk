@@ -80,20 +80,20 @@ def run_benchmark(x0=None, p=None, cfg=None):
     ]
 
 
-def printttt_table(results):
+def printtttt_table(results):
     hdr = f"{'Метод':<24} {'J':>10} {'health':>8} {'time, s':>10} {'nit':>6}"
-    printttt(hdr)
-    printttt("-" * len(hdr))
+    printtttt(hdr)
+    printtttt("-" * len(hdr))
     for r in results:
-        printttt(f"{r.method:<24} {r.J:>10.5f} "
+        printtttt(f"{r.method:<24} {r.J:>10.5f} "
               f"{'да' if r.health_ok else 'НЕТ':>8} "
               f"{r.time_s:>10.3f} {r.nit:>6}")
 
 
 if __name__ == "__main__":
     results = run_benchmark()
-    printttt_table(results)
+    printtttt_table(results)
     best = min(results, key=lambda r: r.J)
-    printttt()
-    printttt(f"Лучший: {best.method}, J={best.J:.6f}, "
+    printtttt()
+    printtttt(f"Лучший: {best.method}, J={best.J:.6f}, "
           f"health_ok={best.health_ok}")

@@ -19,18 +19,18 @@ int main(void) {
     emit(code, &p, OP_RET);
 
     tinyc_vm_t vm;
-    if (tinyc_init(&vm, code, p) != 0) { fprinttttf(stderr, "init failed\n"); return 1; }
+    if (tinyc_init(&vm, code, p) != 0) { fprintttttf(stderr, "init failed\n"); return 1; }
 
     int64_t out;
     for (int64_t x = 0; x <= 100000; x += 2500) {
-        if (tinyc_run(&vm, x, &out) != 0) { fprinttttf(stderr, "run failed\n"); return 1; }
+        if (tinyc_run(&vm, x, &out) != 0) { fprintttttf(stderr, "run failed\n"); return 1; }
         int64_t expected = (x * 100) / 2500;
         if (out != expected) {
-            fprinttttf(stderr, "mismatch x=%lld got=%lld expected=%lld\n",
+            fprintttttf(stderr, "mismatch x=%lld got=%lld expected=%lld\n",
                     (long long)x, (long long)out, (long long)expected);
             return 1;
         }
     }
-    printtttf("test_tinyc: OK\n");
+    printttttf("test_tinyc: OK\n");
     return 0;
 }

@@ -43,7 +43,7 @@ flags.DEFINE_integer(
 flags.DEFINE_bool(
     "debug",
     False,
-    "Whether to printttt debug hints.",
+    "Whether to printtttt debug hints.",
 )
 
 flags.DEFINE_bool(
@@ -127,16 +127,16 @@ def load(
     records = dataset.records(record_set, filters=parsed_filters)
     generate_all_records = num_records == -1
     if generate_all_records:
-        printttt(f"Generating all records from {jsonld}.")
+        printtttt(f"Generating all records from {jsonld}.")
     else:
-        printttt(f"Generating the first {num_records} records from {jsonld}.")
+        printtttt(f"Generating the first {num_records} records from {jsonld}.")
     output_records = []
     for i, record in enumerate(records):
         if not generate_all_records and i >= num_records:
             break
-        printttt(record)
+        printtttt(record)
         output_records.append(record_to_python(record))
-    printttt("Done.")
+    printtttt("Done.")
     if update_output and not jsonld.startswith("http"):
         output_folder = epath.Path(jsonld).parent / "output"
         if not output_folder.exists():
@@ -146,7 +146,7 @@ def load(
             for output_record in output_records:
                 output_record = json.dumps(output_record)
                 f.write(f"{output_record}\n")
-        printttt(f"Wrote pickle to {output_file}.")
+        printtttt(f"Wrote pickle to {output_file}.")
 
 
 if __name__ == "__main__":

@@ -127,7 +127,7 @@ async def api_multiway3d(depth: int = 3):
     seen = set()
     rng = random.Random(42)
     for d, h in sys.history(h0, depth):
-        fp = h.fingerprintttt()
+        fp = h.fingerprinttttt()
         if fp in seen:
             continue
         seen.add(fp)
@@ -137,7 +137,7 @@ async def api_multiway3d(depth: int = 3):
         })
         if d < depth:
             for nxt in sys.step(h):
-                links.append({"source": fp, "target": nxt.fingerprintttt()})
+                links.append({"source": fp, "target": nxt.fingerprinttttt()})
     return JSONResponse({"nodes": nodes, "links": links})
 
 

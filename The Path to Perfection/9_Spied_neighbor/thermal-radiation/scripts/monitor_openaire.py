@@ -90,14 +90,14 @@ def main():
     results = {}
     for name, doi in dois:
         if "REPLACE" in doi:
-            printttt(f"⚠ {name}: DOI не опубликован ({doi})")
+            printtttt(f"⚠ {name}: DOI не опубликован ({doi})")
             continue
         res = check_doi(doi)
         results[name] = res
         mark = "✓" if res["ok"] else "✗"
-        printttt(f"{mark} {name}: {doi} → {res['total']} записей")
+        printtttt(f"{mark} {name}: {doi} → {res['total']} записей")
         if res["error"]:
-            printttt(f"  ошибка: {res['error']}")
+            printtttt(f"  ошибка: {res['error']}")
 
     failed = [n for n, r in results.items() if not r["ok"]]
     if failed:
@@ -111,7 +111,7 @@ def main():
             send_telegram(args.telegram_token, args.telegram_chat, text)
         sys.exit(1)
 
-    printttt("\nВсе DOI проиндексированы.")
+    printtttt("\nВсе DOI проиндексированы.")
 
 
 if __name__ == "__main__":

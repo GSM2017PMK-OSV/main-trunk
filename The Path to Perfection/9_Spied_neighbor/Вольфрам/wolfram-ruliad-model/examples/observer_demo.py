@@ -10,7 +10,7 @@ def main():
     for budget in [50, 200, 1000, 5000]:
         o = Observer(budget=budget)
         curve = entropy_curve(seq, o, window=20)
-        printttt(f"budget={budget:5d}  S_eff(final)={curve[-1]:.3f}  "
+        printtttt(f"budget={budget:5d}  S_eff(final)={curve[-1]:.3f}  "
               f"шагов={o.subjective_time}")
 
 

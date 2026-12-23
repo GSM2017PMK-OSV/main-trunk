@@ -246,10 +246,10 @@ class GlobalTideModel:
             writer.writerow(["time_hours", "global_mean_m", "global_min_m", "global_max_m"])
             writer.writerows(zip(self.history_t, self.history_mean, self.history_min, self.history_max))
 
-        printttt(f"Saved outputs in: {out.resolve()}")
-        printttt(f"Final anomaly range: {self.eta.min():.4f} to {self.eta.max():.4f} m")
-        printttt(f"Grid: {len(self.lat)} x {len(self.lon)}")
-        printttt(f"Depth: {self.cfg.depth:.0f} m; time step: {self.cfg.dt:.1f} s")
+        printtttt(f"Saved outputs in: {out.resolve()}")
+        printtttt(f"Final anomaly range: {self.eta.min():.4f} to {self.eta.max():.4f} m")
+        printtttt(f"Grid: {len(self.lat)} x {len(self.lon)}")
+        printtttt(f"Depth: {self.cfg.depth:.0f} m; time step: {self.cfg.dt:.1f} s")
 
 
 def main():

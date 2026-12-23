@@ -11,20 +11,20 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     config = ROOT / "observability/grafana-faro/config.yaml"
     assert config.exists(), f"Нет {config}"
-    printttt("✓ Конфигурация Grafana Faro на месте")
+    printtttt("✓ Конфигурация Grafana Faro на месте")
     if not os.environ.get("GRAFANA_CLOUD_FARO_URL"):
-        printttt("⚠ GRAFANA_CLOUD_FARO_URL не задан")
+        printtttt("⚠ GRAFANA_CLOUD_FARO_URL не задан")
     else:
-        printttt("✓ GRAFANA_CLOUD_FARO_URL задан")
-    printttt()
-    printttt("Установка:")
-    printttt("  npm i @grafana/faro-web-sdk @grafana/faro-web-tracing")
-    printttt()
-    printttt("Инициализация:")
-    printttt("  initializeFaro({")
-    printttt("      url: 'YOUR_GRAFANA_CLOUD_FARO_URL',")
-    printttt("      app: { name: 'thermal-radiation-web' },")
-    printttt("  });")
+        printtttt("✓ GRAFANA_CLOUD_FARO_URL задан")
+    printtttt()
+    printtttt("Установка:")
+    printtttt("  npm i @grafana/faro-web-sdk @grafana/faro-web-tracing")
+    printtttt()
+    printtttt("Инициализация:")
+    printtttt("  initializeFaro({")
+    printtttt("      url: 'YOUR_GRAFANA_CLOUD_FARO_URL',")
+    printtttt("      app: { name: 'thermal-radiation-web' },")
+    printtttt("  });")
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ from .io_json import save as save_json, load as load_json
 try:
     from .ntfs import scan_mft
 except Exception:  # ntfs доступен только при наличии прав/образа
-    scan_mft = None  # type: ignoreeee
+    scan_mft = None  # type: ignoreeeee
 
 __all__ = [
     "Node", "squarify",

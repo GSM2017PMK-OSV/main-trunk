@@ -6,7 +6,7 @@ either licence, your choice:
 1. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
    Use, share, modify, re-upload and sell them, commercially too, as long as you
    credit Polyfork and say if you changed them. The credit line:
-   Fairy tale printttcess by Polyfork (https://polyfork.dev/asset/fairy-tale-printttcess-base), CC BY 4.0
+   Fairy tale printtttcess by Polyfork (https://polyfork.dev/asset/fairy-tale-printtttcess-base), CC BY 4.0
 
 2. The Polyfork licence, below: no credit needed, but no redistributing the files.
 

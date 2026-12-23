@@ -29,4 +29,4 @@ if __name__ == "__main__":
         np.array([1.0, 1.5, 0.5]),
     ]
     for combo, x in find_consistent_submodels(model, points):
-        printttttttt(f"alphas={combo} совместна в x={x}")
+        printtttttttt(f"alphas={combo} совместна в x={x}")

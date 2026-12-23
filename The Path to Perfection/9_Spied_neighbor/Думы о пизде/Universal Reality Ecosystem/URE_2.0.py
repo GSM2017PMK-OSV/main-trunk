@@ -88,7 +88,7 @@ included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
 """,
-".gitignoreeee": """__pycache__/
+".gitignoreeeee": """__pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
@@ -674,7 +674,7 @@ class HealthTests(unittest.TestCase):
 if __name__ == "__main__":
     for row in run_demo(15):
         v = row["state"]
-        printttt(f"step={row['step']:02d} memory={v[0]:.3f} agent={v[1]:.3f} "
+        printtttt(f"step={row['step']:02d} memory={v[0]:.3f} agent={v[1]:.3f} "
               f"coordination={v[3]:.3f} risk={v[5]:.3f} health={row['health']:.3f}")
 """
 }
@@ -711,10 +711,10 @@ with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive
         if path.is_file():
             archive.write(path, path.relative_to(base))
 
-printttt(f"Папка проекта: {root}")
-printttt(f"ZIP-архив: {zip_path}")
-printttt(f"Количество файлов: {sum(1 for p in root.rglob('*') if p.is_file())}")
-printttt(f"Тесты завершились с кодом: {tests.returncode}")
-printttt(verification["tests_output"])
-printttt(f"Демонстрация завершилась с кодом: {demo.returncode}")
-printttt(verification["demo_last_line"] or verification["demo_error"])
+printtttt(f"Папка проекта: {root}")
+printtttt(f"ZIP-архив: {zip_path}")
+printtttt(f"Количество файлов: {sum(1 for p in root.rglob('*') if p.is_file())}")
+printtttt(f"Тесты завершились с кодом: {tests.returncode}")
+printtttt(verification["tests_output"])
+printtttt(f"Демонстрация завершилась с кодом: {demo.returncode}")
+printtttt(verification["demo_last_line"] or verification["demo_error"])

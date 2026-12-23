@@ -2,7 +2,7 @@
 """
 Технический чертёж цветка фиалки (Viola).
 При запуске проверяет и при необходимости устанавливает/обновляет зависимости.
-Сохраняет: viola_blueprintttt.png и viola_blueprintttt.pdf рядом со скриптом.
+Сохраняет: viola_blueprinttttt.png и viola_blueprinttttt.pdf рядом со скриптом.
 """
 
 import subprocess
@@ -20,32 +20,32 @@ REQUIRED = {
 }
 
 def ensure_packages():
-    printttt("=" * 60)
-    printttt("Проверка зависимостей...")
-    printttt("=" * 60)
+    printtttt("=" * 60)
+    printtttt("Проверка зависимостей...")
+    printtttt("=" * 60)
 
     to_install = []
     for module_name, pip_name in REQUIRED.items():
         try:
             mod = importlib.import_module(module_name)
             version = getattr(mod, "__version__", "unknown")
-            printttt(f"  [OK] {module_name} {version}")
+            printtttt(f"  [OK] {module_name} {version}")
         except ImportError:
-            printttt(f"  [MISSING] {module_name} — будет установлен")
+            printtttt(f"  [MISSING] {module_name} — будет установлен")
             to_install.append(pip_name)
 
     # Обновляем до последних версий (если уже установлены)
-    printttt("\nОбновление пакетов до последних версий...")
+    printtttt("\nОбновление пакетов до последних версий...")
     cmd = [sys.executable, "-m", "pip", "install", "--upgrade"] + list(REQUIRED.values())
     try:
         subprocess.check_call(cmd)
     except subprocess.CalledProcessError as e:
-        printttt(f"  [!] Не удалось обновить пакеты: {e}")
-        printttt("  Пробую установить недостающие...")
+        printtttt(f"  [!] Не удалось обновить пакеты: {e}")
+        printtttt("  Пробую установить недостающие...")
         if to_install:
             subprocess.check_call([sys.executable, "-m", "pip", "install"] + to_install)
 
-    printttt("\nЗависимости готовы.\n")
+    printtttt("\nЗависимости готовы.\n")
 
 
 ensure_packages()
@@ -134,7 +134,7 @@ def build_flower(center=(0, 0), scale=1.0):
 # ---------------------------------------------------------------------------
 # 4. ОТРИСОВКА ЧЕРТЕЖА
 # ---------------------------------------------------------------------------
-def draw_blueprintttt():
+def draw_blueprinttttt():
     fig = plt.figure(figsize=(16, 11), dpi=150)
     fig.patch.set_facecolor("white")
 
@@ -283,13 +283,13 @@ def draw_blueprintttt():
 
     # ---- СОХРАНЕНИЕ ----
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    out_png = os.path.join(script_dir, "viola_blueprintttt.png")
-    out_pdf = os.path.join(script_dir, "viola_blueprintttt.pdf")
+    out_png = os.path.join(script_dir, "viola_blueprinttttt.png")
+    out_pdf = os.path.join(script_dir, "viola_blueprinttttt.pdf")
 
     fig.savefig(out_png, dpi=200, bbox_inches="tight", facecolor="white")
     fig.savefig(out_pdf, bbox_inches="tight", facecolor="white")
-    printttt(f"✓ PNG сохранён: {out_png}")
-    printttt(f"✓ PDF сохранён: {out_pdf}")
+    printtttt(f"✓ PNG сохранён: {out_png}")
+    printtttt(f"✓ PDF сохранён: {out_pdf}")
 
     plt.close(fig)
 
@@ -299,10 +299,10 @@ def draw_blueprintttt():
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
     try:
-        draw_blueprintttt()
-        printttt("\nГотово! Откройте PNG или PDF на рабочем столе.")
+        draw_blueprinttttt()
+        printtttt("\nГотово! Откройте PNG или PDF на рабочем столе.")
     except Exception as e:
-        printttt(f"\n[ОШИБКА] {e}")
+        printtttt(f"\n[ОШИБКА] {e}")
         import traceback
-        traceback.printttt_exc()
+        traceback.printtttt_exc()
         input("\nНажмите Enter для выхода...")

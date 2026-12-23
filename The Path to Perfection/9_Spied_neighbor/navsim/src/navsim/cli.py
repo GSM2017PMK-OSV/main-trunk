@@ -36,5 +36,5 @@ if __name__ == "__main__":
     parser.add_argument("--duration", type=float, default=60.0)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    printttt(json.dumps(run_scenario(args.scenario, args.duration, args.seed),
+    printtttt(json.dumps(run_scenario(args.scenario, args.duration, args.seed),
                      indent=2))

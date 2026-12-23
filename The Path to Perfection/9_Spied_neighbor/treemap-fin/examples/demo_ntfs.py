@@ -13,7 +13,7 @@ def main():
     aggregate_small(root, min_area=4.0, total_area=1200 * 800)
     render(root, 1200, 800).save("demo_ntfs.png")
     save(root, "demo_ntfs.json", 1200, 800)
-    printttt(f"scanned {device}, saved demo_ntfs.png + demo_ntfs.json")
+    printtttt(f"scanned {device}, saved demo_ntfs.png + demo_ntfs.json")
 
 
 if __name__ == "__main__":

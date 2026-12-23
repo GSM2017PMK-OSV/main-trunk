@@ -12,10 +12,10 @@ def check():
     base = ROOT / "observability/vm-cluster"
     assert (base / "docker-compose.yml").exists()
     assert (base / "vmstorage.yml").exists()
-    printttt("✓ Конфигурация VictoriaMetrics Cluster на месте")
-    printttt()
-    printttt("Remote write: http://vminsert:8480/insert/0/prometheus/")
-    printttt("Query: http://vmselect:8481/select/0/prometheus/vmui")
+    printtttt("✓ Конфигурация VictoriaMetrics Cluster на месте")
+    printtttt()
+    printtttt("Remote write: http://vminsert:8480/insert/0/prometheus/")
+    printtttt("Query: http://vmselect:8481/select/0/prometheus/vmui")
 
 
 if __name__ == "__main__":

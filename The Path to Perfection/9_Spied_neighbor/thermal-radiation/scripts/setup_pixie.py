@@ -10,19 +10,19 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     deploy = ROOT / "observability/pixie/deploy.sh"
     assert deploy.exists(), f"Нет {deploy}"
-    printttt("✓ Конфигурация Pixie на месте")
-    printttt()
-    printttt("Требования:")
-    printttt("  - Kubernetes cluster")
-    printttt("  - privileged access для vizier-pem pods")
-    printttt("  - OLM (опционально)")
-    printttt()
-    printttt("Деплой:")
-    printttt("  cd observability/pixie && bash deploy.sh")
-    printttt()
-    printttt("Использование:")
-    printttt("  px live px/http_data")
-    printttt("  px live px/service_stats")
+    printtttt("✓ Конфигурация Pixie на месте")
+    printtttt()
+    printtttt("Требования:")
+    printtttt("  - Kubernetes cluster")
+    printtttt("  - privileged access для vizier-pem pods")
+    printtttt("  - OLM (опционально)")
+    printtttt()
+    printtttt("Деплой:")
+    printtttt("  cd observability/pixie && bash deploy.sh")
+    printtttt()
+    printtttt("Использование:")
+    printtttt("  px live px/http_data")
+    printtttt("  px live px/service_stats")
 
 
 if __name__ == "__main__":

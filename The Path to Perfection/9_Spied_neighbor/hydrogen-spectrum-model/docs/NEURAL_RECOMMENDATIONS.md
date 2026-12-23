@@ -74,7 +74,7 @@ verifiable reward:
 ```
 loop:
   1. propose_extension()      # новая гипотеза (напр. тонкая структура)
-  2. derive_from_first_printttciples()
+  2. derive_from_first_printtttciples()
   3. add_test_with_ground_truth()   # verifiable
   4. run_ci()                 # pytest + demo
   5. if pass and improves_coverage:

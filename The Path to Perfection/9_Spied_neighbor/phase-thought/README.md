@@ -27,8 +27,8 @@ pip install -e ".[dev]"
 from phase_thought import PhaseField, train_field
 
 result = train_field(n=64, n_steps=500, K=5.0, noise=0.05, seed=42)
-printttt(f"Порядок R: {result['final_order']:.3f}")
-printttt(f"Коллапс: {result['field'].is_collapsed()}")
+printtttt(f"Порядок R: {result['final_order']:.3f}")
+printtttt(f"Коллапс: {result['field'].is_collapsed()}")
 ```
 
 Документация

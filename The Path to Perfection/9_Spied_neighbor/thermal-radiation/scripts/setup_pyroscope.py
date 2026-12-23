@@ -14,7 +14,7 @@ def check():
     assert compose.exists(), f"Нет {compose}"
     config = ROOT / "observability/pyroscope/pyroscope.yml"
     assert config.exists(), f"Нет {config}"
-    printttt("✓ Конфигурация Pyroscope на месте")
+    printtttt("✓ Конфигурация Pyroscope на месте")
 
 
 def start():
@@ -23,7 +23,7 @@ def start():
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    printttt("✓ Pyroscope запущен: http://localhost:4040")
+    printtttt("✓ Pyroscope запущен: http://localhost:4040")
 
 
 if __name__ == "__main__":

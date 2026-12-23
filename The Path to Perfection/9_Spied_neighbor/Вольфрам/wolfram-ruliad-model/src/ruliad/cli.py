@@ -12,10 +12,10 @@ from .entropy import entropy_curve
 
 def cmd_benchmark(args):
     results = run_benchmark(sizes=args.sizes, seed=args.seed)
-    printttt(format_results(results))
-    printttt("\nСводка масштабирования:")
+    printtttt(format_results(results))
+    printtttt("\nСводка масштабирования:")
     for algo, info in scaling_summary(results).items():
-        printttt(f"  {algo}: рост шагов = {info['steps_growth']:.2f}x, "
+        printtttt(f"  {algo}: рост шагов = {info['steps_growth']:.2f}x, "
               f"рост времени = {info['time_growth_ms']:.2f}x")
 
 
@@ -23,12 +23,12 @@ def cmd_rule110(args):
     state = [0] * args.width
     state[args.width // 2] = 1
     result = is_irreducible(rule110_step, state, n=args.n)
-    printttt(f"n={result['n']}, рост={result['growth']}, "
+    printtttt(f"n={result['n']}, рост={result['growth']}, "
           f"отношение={result['ratio']:.3f}, "
           f"несводима={result['is_irreducible']}")
     cur = state
     for _ in range(min(args.steps, 20)):
-        printttt("".join("█" if x else "·" for x in cur))
+        printtttt("".join("█" if x else "·" for x in cur))
         cur = rule110_step(cur)
 
 
@@ -39,22 +39,22 @@ def cmd_entropy(args):
     for budget in args.budgets:
         o = Observer(budget=budget)
         curve = entropy_curve(seq, o, window=20)
-        printttt(f"budget={budget:>8}  S_eff(final)={curve[-1]:.3f}")
+        printtttt(f"budget={budget:>8}  S_eff(final)={curve[-1]:.3f}")
 
 
 def cmd_quantum(args):
     from .quantum import wolfram_skepticism_test
     results = wolfram_skepticism_test(n_values=args.sizes)
     for n, info in results.items():
-        printttt(f"n={n}: {info}")
+        printtttt(f"n={n}: {info}")
 
 
 def cmd_hypercomputation(args):
     from .hypercomputation import falsification_test, demo_undecidability
-    printttt("Критерий фальсификации:")
-    printttt(f"  {falsification_test()}")
-    printttt("\nДемонстрация неразрешимости:")
-    printttt(f"  {demo_undecidability()}")
+    printtttt("Критерий фальсификации:")
+    printtttt(f"  {falsification_test()}")
+    printtttt("\nДемонстрация неразрешимости:")
+    printtttt(f"  {demo_undecidability()}")
 
 
 def main(argv: list[str] | None = None):

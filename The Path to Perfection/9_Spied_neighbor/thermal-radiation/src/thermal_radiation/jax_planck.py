@@ -51,7 +51,7 @@ def benchmark(n_points=1_000_000, T=5778.0):
     t0 = time.perf_counter()
     _ = planck.B_nu(nu_np, T)
     t_np = time.perf_counter() - t0
-    printttt(f"NumPy: {t_np:.4f} с")
+    printtttt(f"NumPy: {t_np:.4f} с")
 
     if _HAS_JAX:
         nu_jx = jnp.logspace(9, 15, n_points)
@@ -59,6 +59,6 @@ def benchmark(n_points=1_000_000, T=5778.0):
         t0 = time.perf_counter()
         B_nu_jax(nu_jx, T).block_until_ready()
         t_jx = time.perf_counter() - t0
-        printttt(f"JAX:   {t_jx:.4f} с  (ускорение ×{t_np / t_jx:.2f})")
+        printtttt(f"JAX:   {t_jx:.4f} с  (ускорение ×{t_np / t_jx:.2f})")
     else:
-        printttt("JAX не установлен.")
+        printtttt("JAX не установлен.")

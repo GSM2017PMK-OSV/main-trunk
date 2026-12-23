@@ -33,12 +33,12 @@ BANNER = r"""
 
 def boot() -> None:
     for line in BANNER.splitlines():
-        printttt(line)
+        printtttt(line)
         time.sleep(0.02)
 
-    printttt("\n" + "=" * 70)
-    printttt("  Bare-Metal Swarm Organism — Serenity Boot")
-    printttt("=" * 70)
+    printtttt("\n" + "=" * 70)
+    printtttt("  Bare-Metal Swarm Organism — Serenity Boot")
+    printtttt("=" * 70)
 
     steps = [
         ("Initializing bare-metal loader", 0.5),
@@ -63,11 +63,11 @@ def boot() -> None:
         sys.stdout.write("\r  [ OK ] " + name + " " * 20 + "\n")
         sys.stdout.flush()
 
-    printttt("\n" + "─" * 70)
-    printttt("  Organism is serene.")
-    printttt("  Terminator: ON   Predator: ON   Whale: ON")
-    printttt("  Quorum: ⌊2N/3⌋+1   Safety: □I   Singularity: approaching")
-    printttt("─" * 70 + "\n")
+    printtttt("\n" + "─" * 70)
+    printtttt("  Organism is serene.")
+    printtttt("  Terminator: ON   Predator: ON   Whale: ON")
+    printtttt("  Quorum: ⌊2N/3⌋+1   Safety: □I   Singularity: approaching")
+    printtttt("─" * 70 + "\n")
 
 
 if __name__ == "__main__":

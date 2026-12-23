@@ -13,15 +13,15 @@ def check():
     base = ROOT / "observability/alertmanager"
     assert (base / "docker-compose.yml").exists()
     assert (base / "alertmanager.yml").exists()
-    printttt("✓ Конфигурация Alertmanager на месте")
-    printttt()
+    printtttt("✓ Конфигурация Alertmanager на месте")
+    printtttt()
     for var in ["SLACK_WEBHOOK", "PAGERDUTY_SERVICE_KEY", "PAGERDUTY_SLO_KEY"]:
         if not os.environ.get(var):
-            printttt(f"⚠ {var} не задан")
+            printtttt(f"⚠ {var} не задан")
         else:
-            printttt(f"✓ {var} задан")
-    printttt()
-    printttt("UI: http://localhost:9093")
+            printtttt(f"✓ {var} задан")
+    printtttt()
+    printtttt("UI: http://localhost:9093")
 
 
 if __name__ == "__main__":

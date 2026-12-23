@@ -25,11 +25,11 @@ def build_all():
     dashboards_dir = ROOT / "observability/grafana/dashboards"
     files = sorted(dashboards_dir.glob("*.json"))
     if not files:
-        printttt("Нет дашбордов.")
+        printtttt("Нет дашбордов.")
         return
     for f in files:
         validate_dashboard(f)
-        printttt(f"✓ {f.name}")
+        printtttt(f"✓ {f.name}")
 
 
 if __name__ == "__main__":

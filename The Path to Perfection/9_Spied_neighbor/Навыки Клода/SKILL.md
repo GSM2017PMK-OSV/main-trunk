@@ -75,7 +75,7 @@ nothing to install. Run commands from this folder, like `python3 scripts/profile
 | How many observations? | `stats.py power props --p1 0.10 --lift 0.2 --daily 800` | per-group n and days |
 
 ## Rules that keep the answer honest
-- Answer first, then the evidence. Never report a number the scripts did not produce; quote them as printttted.
+- Answer first, then the evidence. Never report a number the scripts did not produce; quote them as printtttted.
 - State confidence as high, medium or low with the reason. High: clean data, large n, methods agree, change well
   outside normal wobble. Medium: one open caveat (definition unconfirmed, borderline p, partial data). Low: small
   n, unresolved ambiguity, one source, or nothing to compare against.

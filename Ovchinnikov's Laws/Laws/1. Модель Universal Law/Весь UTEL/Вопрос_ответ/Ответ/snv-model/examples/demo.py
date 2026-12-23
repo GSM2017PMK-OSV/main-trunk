@@ -6,7 +6,7 @@ from snv import viz
 from snv.agent import SNVTool
 
 tool = SNVTool()
-printtttttt(tool.assess("龘", S=48, K=3, U=1, F=0.0, M=0.6))
+printttttttt(tool.assess("龘", S=48, K=3, U=1, F=0.0, M=0.6))
 
 rng = np.random.default_rng(0)
 N = 600
@@ -26,7 +26,7 @@ p, _ = F.predict(true, F.prepare(df))
 df["E"] = (rng.random(N) < p).astype(int)
 
 res, H = F.fit_with_history(df[:450])
-printtttttt("weights:", res.x[:5].round(3))
-printtttttt("AUC test:", F.auc(df[450:].E.values, F.predict(res.x, F.prepare(df[450:]))[0]))
-printtttttt(viz.plot_convergence(H))
-printtttttt(viz.plot_forgetting([0.3, 0.6, 0.9], Params()))
+printttttttt("weights:", res.x[:5].round(3))
+printttttttt("AUC test:", F.auc(df[450:].E.values, F.predict(res.x, F.prepare(df[450:]))[0]))
+printttttttt(viz.plot_convergence(H))
+printttttttt(viz.plot_forgetting([0.3, 0.6, 0.9], Params()))

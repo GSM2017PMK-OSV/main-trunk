@@ -11,11 +11,11 @@ def check():
     base = ROOT / "observability/victoriametrics"
     assert (base / "docker-compose.yml").exists()
     assert (base / "vm.yml").exists()
-    printttt("✓ Конфигурация VictoriaMetrics на месте")
-    printttt()
-    printttt("UI: http://localhost:8428/vmui")
-    printttt("Remote write: http://localhost:8428/api/v1/write")
-    printttt("Retention: 12 месяцев")
+    printtttt("✓ Конфигурация VictoriaMetrics на месте")
+    printtttt()
+    printtttt("UI: http://localhost:8428/vmui")
+    printtttt("Remote write: http://localhost:8428/api/v1/write")
+    printtttt("Retention: 12 месяцев")
 
 
 if __name__ == "__main__":

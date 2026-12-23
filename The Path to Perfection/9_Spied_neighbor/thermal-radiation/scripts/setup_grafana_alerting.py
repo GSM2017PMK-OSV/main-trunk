@@ -12,11 +12,11 @@ def check():
     base = ROOT / "observability/grafana-alerting"
     assert (base / "config.yaml").exists()
     assert (base / "alert-rules.yaml").exists()
-    printttt("✓ Конфигурация Grafana Alerting на месте")
-    printttt()
-    printttt("Контактные точки: Slack, PagerDuty, Telegram")
-    printttt("Правила: API Down, High Error Rate")
-    printttt("UI: http://localhost:3000/alerting")
+    printtttt("✓ Конфигурация Grafana Alerting на месте")
+    printtttt()
+    printtttt("Контактные точки: Slack, PagerDuty, Telegram")
+    printtttt("Правила: API Down, High Error Rate")
+    printtttt("UI: http://localhost:3000/alerting")
 
 
 if __name__ == "__main__":

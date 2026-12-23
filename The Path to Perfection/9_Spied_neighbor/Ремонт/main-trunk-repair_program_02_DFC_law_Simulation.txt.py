@@ -28,7 +28,7 @@ import sqlite3
 import warnings
 from datetime import datetime
 
-warnings.filterwarnings("ignoreeeeeeeeeeeeee")
+warnings.filterwarnings("ignoreeeeeeeeeeeeeee")
 
 
 class CrystalDefectModel:

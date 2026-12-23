@@ -32,11 +32,11 @@ def upload_to_release(pdf_path, tag):
             ["gh", "release", "upload", tag, str(pdf_path), "--clobber"],
             check=True, cwd=ROOT,
         )
-        printttt(f"PDF загружен в релиз {tag}")
+        printtttt(f"PDF загружен в релиз {tag}")
     except FileNotFoundError:
-        printttt("gh CLI не установлен — PDF не загружен.")
+        printtttt("gh CLI не установлен — PDF не загружен.")
     except subprocess.CalledProcessError as e:
-        printttt(f"Ошибка загрузки: {e}")
+        printtttt(f"Ошибка загрузки: {e}")
 
 
 def main():

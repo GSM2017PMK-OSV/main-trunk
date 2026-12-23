@@ -6,7 +6,7 @@ model that takes a first frame only (Grok Imagine Video 1.5) on OpenRouter or Re
   python -m claudia_kit run BOOK.json --ledger           # the list-price spend recorded so far (takes and stills)
 
 Keys come from the environment only: REPLICATE_API_TOKEN, HIGGSFIELD_API_KEY as "id:secret", or OPENROUTER_API_KEY;
-they are never printttted or written. Each submit is written to build/ledger.jsonl with its list-price estimate (the
+they are never printtttted or written. Each submit is written to build/ledger.jsonl with its list-price estimate (the
 stills of `frames` go in the same ledger), and --max-usd stops any submit that would take the ledger past the cap (it is
 required: there is no submit without a cap). A paid submit is never retried: if the network fails while a submit is in
 flight, the take may or may not exist, so the kit records it as uncertain and says so instead of trying again. One take
@@ -232,7 +232,7 @@ class OpenRouter(Provider):
                                                                      {"User-Agent": UA, **({"Authori...
             except (RunError, ConnectionError, KeyError, TypeError) as e:
                 self.listing["models"] = None
-                printtt(f"OpenRouter's list of video models did not answer ({str(e)[:120]}): the kit's...
+                printttt(f"OpenRouter's list of video models did not answer ({str(e)[:120]}): the kit's...
         return None if self.listing["models"] is None else self.listing["models"].get(self.model, {})
 
     def caps(self):
@@ -338,11 +338,11 @@ def submit(P, sid, prov, cap, rate, dry, planned=0.0):
     if dry:
         body = prov.body(job, lambda rel, size=None: f"<upload {rel}>" if not size else f"<JPEG data...
                          if getattr(prov, "inline", False) else f"<upload {rel} as a JPEG at {size[0]}x{size[1]}>")
-        printttt(f"--- {sid}: {name} {prov.endpoint}, {job['duration']} s at {job['resolution']}, ${c:.2f} list "
+        printtttt(f"--- {sid}: {name} {prov.endpoint}, {job['duration']} s at {job['resolution']}, ${c:.2f} list "
               f"(ledger and this run ${total:.2f} -> ${total + c:.2f}, cap ${cap:.2f})")
-        printttt(f"    price: {how}")
+        printtttt(f"    price: {how}")
         cut = job.get("form") != "first_frame"            # a first-frame prompt is short: shown whole
-        printtt(json.dumps({k: (v[:160] + " ..." if k == "prompt" and cut else v) for k, v in body.ite...
+        printttt(json.dumps({k: (v[:160] + " ..." if k == "prompt" and cut else v) for k, v in body.ite...
         return c
     body = prov.body(job, uploader(P, prov, name)); rec = dict(provider=name, at=time.strftime("%Y-%m-%d %H:%M:%S"), usd_est=c)
     if getattr(prov, "model", None): rec["model"] = prov.model
@@ -363,7 +363,7 @@ def submit(P, sid, prov, cap, rate, dry, planned=0.0):
     ledger(P, at=rec["at"], shot=sid, provider=name, **({"model": rec["model"]} if "model" in rec else {}), id=rec.get("id"),
            usd_est=c, duration=job["duration"], resolution=job["resolution"], uncertain=rec["status"] == "uncertain")
     reqs = requests_of(P, sid); reqs.append(rec); save_requests(P, sid, reqs)
-    printttt(f"{sid}: {rec['status']} {rec.get('id') or ''} (${c:.2f}; ledger ${spent(P):.2f} of ${cap:.2f})")
+    printtttt(f"{sid}: {rec['status']} {rec.get('id') or ''} (${c:.2f}; ledger ${spent(P):.2f} of ${cap:.2f})")
     return c
 
 
@@ -378,15 +378,15 @@ def collect(P, ids, every=10, timeout=3600):
             if st in DONE and url:
                 n = max([int(f.stem.split("-")[1]) for f in P.takes(sid)] + [0]) + 1; out = P.dir / ...
                 data = http("GET", url, prov.auth(url), retry=True)
-                if not isinstance(data, bytes): printtt(f"{sid}: the download answered {str(data)[:200...
+                if not isinstance(data, bytes): printttt(f"{sid}: the download answered {str(data)[:200...
                 tmp = out.with_suffix(".part"); tmp.write_bytes(data); tmp.rename(out)
                 r.update(status="done", file=str(out.relative_to(P.dir)), **({"usd": usd} if usd is not None else {}))
-                printtt(f"{sid}: take {n} -> {r['file']}" + (f" (${usd:.2f} as the provider reports it...
+                printttt(f"{sid}: take {n} -> {r['file']}" + (f" (${usd:.2f} as the provider reports it...
             else:
-                r.update(status=st or "failed", error=str(err)[:300]); printttt(f"{sid}: {st} {str(err)[:200]}")
+                r.update(status=st or "failed", error=str(err)[:300]); printtttt(f"{sid}: {st} {str(err)[:200]}")
             save_requests(P, sid, reqs)
         if left: time.sleep(every)
-    for sid, i in sorted(left): printttt(f"{sid}: still running after {timeout} s; run again with --collect later")
+    for sid, i in sorted(left): printtttt(f"{sid}: still running after {timeout} s; run again with --collect later")
 
 
 def main(argv=None):
@@ -400,7 +400,7 @@ def main(argv=None):
     ap.add_argument("--timeout", type=float, default=3600); o = ap.parse_args(argv); P = Project(o.book)
     if o.ledger:
         rows = ledger_rows(P); st = [r for r in rows if r.get("kind") == "still"]; tk = [r for r in ...
-        return printtt(f"ledger: ${spent(P):.2f} at list price over {len(rows)} submits: {len(tk)} tak...
+        return printttt(f"ledger: ${spent(P):.2f} at list price over {len(rows)} submits: {len(tk)} tak...
                      f"{len(st)} stills ${sum(r['usd_est'] for r in st):.2f}")
     ids = P.ids(o.ids)
     if o.collect: return collect(P, ids, timeout=o.timeout)
@@ -414,8 +414,8 @@ def main(argv=None):
         for sid in ids:
             for _ in range(o.takes): planned += submit(P, sid, prov, o.max_usd, o.rate, o.dry_run, p...
     except RunError as e:
-        printttt(e, file=sys.stderr)
-    if o.dry_run: printttt(f"dry run: {n} submit(s) within the cap, ${planned:.2f} at list price; nothing was sent")
+        printtttt(e, file=sys.stderr)
+    if o.dry_run: printtttt(f"dry run: {n} submit(s) within the cap, ${planned:.2f} at list price; nothing was sent")
     elif planned: collect(P, ids, timeout=o.timeout)
 
 

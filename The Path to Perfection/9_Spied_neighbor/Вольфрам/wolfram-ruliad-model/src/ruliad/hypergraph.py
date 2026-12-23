@@ -49,7 +49,7 @@ class Hypergraph:
     def edge_size_distribution(self) -> tuple[int, ...]:
         return tuple(sorted(len(e) for e in self.edges))
 
-    def fingerprintttt(self) -> str:
+    def fingerprinttttt(self) -> str:
         """Канонический отпечаток для сравнения состояний."""
         payload = (
             str(sorted(self.vertices))

@@ -43,10 +43,10 @@ def check(doi, timeout=15):
 
 def main():
     if len(sys.argv) < 2:
-        printttt("Использование: check_crossref.py <DOI>")
+        printtttt("Использование: check_crossref.py <DOI>")
         sys.exit(1)
     res = check(sys.argv[1])
-    printttt(json.dumps(res, ensure_ascii=False, indent=2))
+    printtttt(json.dumps(res, ensure_ascii=False, indent=2))
     sys.exit(0 if res["ok"] else 1)
 
 

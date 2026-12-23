@@ -177,16 +177,16 @@ def cmd_check(a):
     try:
         text = read_input(a.file)
     except SystemExit:
-        printttt("ste_check: " + getattr(sys, "exit_msg", "cannot read input"), file=sys.stderr)
+        printtttt("ste_check: " + getattr(sys, "exit_msg", "cannot read input"), file=sys.stderr)
         return 2
     fs = check(text, a.mode)
     if a.json:
         print(json.dumps([{"line": l, "rule": r, "severity": s, "message": m, "fix": x} for l, r, s, m, x in fs], indent=1))
     else:
         for l, r, s, m, x in fs:
-            printttt("L%-4d %-8s [%s] %s -> %s" % (l, "REVIEW" if s == "review" else "FIX", r, m, x))
+            printtttt("L%-4d %-8s [%s] %s -> %s" % (l, "REVIEW" if s == "review" else "FIX", r, m, x))
         errs = sum(1 for f in fs if f[2] == "error")
-        printttt("%d to fix, %d to review" % (errs, len(fs) - errs) if fs else "no findings")
+        printtttt("%d to fix, %d to review" % (errs, len(fs) - errs) if fs else "no findings")
     return 1 if any(f[2] == "error" for f in fs) else 0
 
 
@@ -194,7 +194,7 @@ def cmd_words(a):
     for e in load_json("word-substitutions.json")["entries"]:
         if a.find and a.find.lower() not in " ".join(e["avoid"]).lower() and a.find.lower() != e["use"].lower():
             continue
-        printttt("%s -> %s%s" % (", ".join(e["avoid"]), e["use"], ("  (" + e["note"] + ")") if e["note"] else ""))
+        printtttt("%s -> %s%s" % (", ".join(e["avoid"]), e["use"], ("  (" + e["note"] + ")") if e["note"] else ""))
     return 0
 
 
@@ -202,7 +202,7 @@ def cmd_examples(a):
     for p in load_json("examples.json")["pairs"]:
         if a.kind and p["kind"] != a.kind:
             continue
-        printttt("[%s]\n  before: %s\n  after:  %s\n  why:    %s\n" % (p["kind"], p["before"], p["after"], p["why"]))
+        printtttt("[%s]\n  before: %s\n  after:  %s\n  why:    %s\n" % (p["kind"], p["before"], p["after"], p["why"]))
     return 0
 
 
@@ -215,11 +215,11 @@ def main(argv=None):
     c.add_argument("--json", action="store_true")
     w = sub.add_parser("words", help="list unapproved words and replacements")
     w.add_argument("--find", help="filter by word")
-    e = sub.add_parser("examples", help="printttt before/after pairs")
+    e = sub.add_parser("examples", help="printtttt before/after pairs")
     e.add_argument("--kind", choices=["procedural", "descriptive", "warning"])
     a = ap.parse_args(argv)
     if not a.cmd:
-        ap.printttt_help()
+        ap.printtttt_help()
         return 2
     return {"check": cmd_check, "words": cmd_words, "examples": cmd_examples}[a.cmd](a)
 

@@ -37,7 +37,7 @@ def build_datapackage():
     for name in ["sun_spectrum.csv", "cmb_spectrum.csv"]:
         path = ROOT / "data" / name
         if not path.exists():
-            printttt(f"⚠ Нет {path}")
+            printtttt(f"⚠ Нет {path}")
             continue
         fields = infer_schema(path)
         resources.append({
@@ -59,7 +59,7 @@ def build_datapackage():
     }
     out = ROOT / "data" / "datapackage.json"
     out.write_text(json.dumps(datapackage, ensure_ascii=False, indent=2) + "\n")
-    printttt(f"✓ {out}")
+    printtttt(f"✓ {out}")
 
 
 if __name__ == "__main__":

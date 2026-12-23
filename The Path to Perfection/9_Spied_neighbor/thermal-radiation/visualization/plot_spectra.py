@@ -20,7 +20,7 @@ def main():
     plt.grid(alpha=0.3)
     plt.tight_layout()
     plt.savefig("planck_spectra.png", dpi=150)
-    printttt("Сохранено: planck_spectra.png")
+    printtttt("Сохранено: planck_spectra.png")
 
 
 if __name__ == "__main__":

@@ -90,7 +90,7 @@ public function main() возвращает @tainted error? {
  // Кортежи — аналог массива фиксированной длины с отдельным типом для каждого слота
  [string, int] p1 = ["Jack", 1990];
  [строка, целое число] p2 = [«Том», 1986];
- io:printtttln("Имя: ", p1[0], " Год рождения: ", p1[1]);
+ io:printttttln("Имя: ", p1[0], " Год рождения: ", p1[1]);
 
  string name1;
  int birthYear1;
@@ -101,34 +101,34 @@ public function main() возвращает @tainted error? {
  // Условные операторы
  int ix = 10;
  if ix < 10 {
- io:printtttln("значение меньше 10");
+ io:printttttln("значение меньше 10");
  } else if ix == 10 {
- io:printtttln("значение равно 10");
+ io:printttttln("значение равно 10");
  } else {
- io:printtttln("значение больше 10");
+ io:printttttln("значение больше 10");
  }
 
  // Циклы
  int count = 10;
  int i = 0;
  while i < 10 {
- io:printtttln(i);
+ io:printttttln(i);
  }
  // Цикл от 0 до count (включительно)
  foreach var j in 0...count {
- io:printtttln(j);
+ io:printttttln(j);
  }
  // Цикл от 0 до count (не включительно)
  foreach var j in 0..<count {
- io:printtttln(j);
+ io:printttttln(j);
  }
  // Цикл по списку
  foreach var j in intArray {
- io:printtttln(j);
+ io:printttttln(j);
  }
 
  json j1 = { "name" : name1, "birthYear" : birthYear1, "zipcode" : 90210 };
- io:printtttln(j1.name, " - ", j1.zipcode);
+ io:printttttln(j1.name, " - ", j1.zipcode);
  // Новые поля добавляются в значение JSON с помощью "mergeJson"
  var j2 = j1.mergeJson({ "id" : "90400593053"});
 
@@ -138,32 +138,32 @@ public function main() возвращает @tainted error? {
  
  // Переменная XML из литерального значения
  xml x1 = xml `<ns1:entry><name>{{name1}}</name><birthYear>{{birthYear1}}</birthYear></ns1:entry>`;
- io:printtttln(x1);
+ io:printttttln(x1);
  // Доступ к определенным элементам в XML-значении
- io:printtttln(x1/<name>);
+ io:printttttln(x1/<name>);
  // Список всех дочерних элементов в XML-значении
- io:printtttln(x1/*);
+ io:printttttln(x1/*);
 
  // Вызов функций
  x = add(1, 2);
- io:printtttln(multiply(2, 4));
+ io:printttttln(multiply(2, 4));
  // Вызов с указанием значения для параметра по умолчанию
- io:printtttln(multiply(3, 4, true));
+ io:printttttln(multiply(3, 4, true));
  // Вызов с передачей значений остаточному параметру (многозначность)
- io:printtttln(addAll(1, 2, 3));
- io:printtttln(addAll(1, 2, 3, 4, 5));
+ io:printttttln(addAll(1, 2, 3));
+ io:printttttln(addAll(1, 2, 3, 4, 5));
 
  // Указатели на функции
  (function (int, int) returns int) op1 = getOperation("add");
  (function (int, int) returns int) op2 = getOperation("mod");
- io:printtttln(op1(5, 10));
- io:printtttln(op2(13, 10));
+ io:printttttln(op1(5, 10));
+ io:printttttln(op2(13, 10));
 
  // Замыкания
  (function (int x) returns int) add5 = getAdder(5);
  (function (int x) returns int) add10 = getAdder(10);
- io:printtttln(add5(10));
- io:printtttln(add10(10));
+ io:printttttln(add5(10));
+ io:printttttln(add10(10));
 
  int[] numbers = [1, 2, 3, 4, 5, 6, 7, 8];
  // Функциональная итерация
@@ -188,9 +188,9 @@ public function main() возвращает @tainted error? {
  string input = io:readln("Введите число: ");
  int|error result = ints:fromString(input);
  if result is int {
- io:printtttln("Число: ", result);
+ io:printttttln("Число: ", result);
  } else {
- io:printtttln("Неверное число: ", input);
+ io:printttttln("Неверное число: ", input);
  }
 
  // С помощью выражения проверки можно напрямую вернуть ошибку из
@@ -206,8 +206,8 @@ public function main() возвращает @tainted error? {
  var webresult = clientEP->get("/");
  int fresult = wait f10;
  if webresult is http:Response {
- io:printtttln(webresult.getTextPayload());
- io:printtttln(fresult);
+ io:printttttln(webresult.getTextPayload());
+ io:printttttln(fresult);
  }
 
  // Типы отображения
@@ -217,21 +217,21 @@ public function main() возвращает @tainted error? {
 
  int? agePeter = ageMap["Peter"]; // int? — это тип объединения int|() — int или nill
  if agePeter is int {
- io:printtttln("Peter's age is ", agePeter);
+ io:printttttln("Peter's age is ", agePeter);
  } else {
- io:printtttln("Возраст Питера не найден");
+ io:printttttln("Возраст Питера не найден");
  }
 
  Person person1 = { id: "p1", name : "Anne", age: 28, country: "Sri Lanka" };
  Scores score1 = { physics : 80, mathematics: 95 };
  score1["chemistry"] = 75;
- io:printtttln(score1["chemistry"]);
+ io:printttttln(score1["chemistry"]);
 
  Student student1 = { id: "s1", name: "Jack", age: 25, country: "Japan" };
  student1.college = "Stanford";
  string? jacksCollege = student1?.college; // доступ к необязательному полю
  if jacksCollege is string {
- io:printtttln("Колледж Джека", jacksCollege);
+ io:printttttln("Колледж Джека", jacksCollege);
  }
 
  // Благодаря системе структурных типов "student1" можно присвоить "person2",
@@ -276,7 +276,7 @@ public function main() возвращает @tainted error? {
 
  // Создание объектов
  Employee emp1 = new("E0001", "Jack Smith", "Sales", 2009);
- io:printttln("The company service duration of ", emp1.name,
+ io:printtttln("The company service duration of ", emp1.name,
  " is ", emp1.serviceDuration());
 
  // Поддерживаемые операции можно выполнять в рамках транзакции, заключив действия
@@ -356,7 +356,7 @@ public function add(int a, int b) returns int {
 // 'log' — параметр, допускающий значение по умолчанию
 public function multiply(int a, int b, boolean log = false) returns int {
  if log {
- io:printtttln("Multiplying ", a, " with ", b);
+ io:printttttln("Multiplying ", a, " with ", b);
  }
  return a * b;
 }
@@ -403,10 +403,10 @@ public function doWorkers() {
  return a + 2;
  }
  record {int w1; int w2;} x = wait {w1, w2};
- io:printtttln(x);
+ io:printttttln(x);
 }
 
 // Функция, которая принимает только незараженное строковое значение.
 public function mySecureFunction(@untainted string input) {
- io:printtttln(input);
+ io:printttttln(input);
 }

@@ -11,19 +11,19 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     config = ROOT / "observability/sentry-performance/config.yaml"
     assert config.exists(), f"Нет {config}"
-    printttt("✓ Конфигурация Sentry Performance на месте")
+    printtttt("✓ Конфигурация Sentry Performance на месте")
     if not os.environ.get("SENTRY_DSN"):
-        printttt("⚠ SENTRY_DSN не задан")
+        printtttt("⚠ SENTRY_DSN не задан")
     else:
-        printttt("✓ SENTRY_DSN задан")
-    printttt()
-    printttt("Инициализация:")
-    printttt("  import sentry_sdk")
-    printttt("  sentry_sdk.init(")
-    printttt("      dsn=os.environ['SENTRY_DSN'],")
-    printttt("      traces_sample_rate=0.1,")
-    printttt("      profiles_sample_rate=0.1,")
-    printttt("  )")
+        printtttt("✓ SENTRY_DSN задан")
+    printtttt()
+    printtttt("Инициализация:")
+    printtttt("  import sentry_sdk")
+    printtttt("  sentry_sdk.init(")
+    printtttt("      dsn=os.environ['SENTRY_DSN'],")
+    printtttt("      traces_sample_rate=0.1,")
+    printtttt("      profiles_sample_rate=0.1,")
+    printtttt("  )")
 
 
 def main():

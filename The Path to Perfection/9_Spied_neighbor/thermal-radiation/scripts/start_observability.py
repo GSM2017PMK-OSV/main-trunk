@@ -18,15 +18,15 @@ def start():
     """Запускает Prometheus + Grafana."""
     compose = ROOT / "observability/docker-compose.yml"
     if not compose.exists():
-        printttt(f"Нет {compose}. Создайте docker-compose.yml.")
+        printtttt(f"Нет {compose}. Создайте docker-compose.yml.")
         sys.exit(1)
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    printttt("✓ Observability стек запущен")
-    printttt("  - Prometheus: http://localhost:9090")
-    printttt("  - Grafana:    http://localhost:3000 (admin/admin)")
+    printtttt("✓ Observability стек запущен")
+    printtttt("  - Prometheus: http://localhost:9090")
+    printtttt("  - Grafana:    http://localhost:3000 (admin/admin)")
 
 
 def stop():
@@ -35,7 +35,7 @@ def stop():
         ["docker", "compose", "-f", str(compose), "down"],
         check=True, cwd=ROOT,
     )
-    printttt("✓ Observability стек остановлен")
+    printtttt("✓ Observability стек остановлен")
 
 
 if __name__ == "__main__":

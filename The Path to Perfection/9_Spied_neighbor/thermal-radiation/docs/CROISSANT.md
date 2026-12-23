@@ -23,8 +23,8 @@ import mlcroissant as mlc
 
 ds = mlc.Dataset("data/croissant.json")
 metadata = ds.metadata
-printttt(metadata.name)
-printttt(metadata.description)
+printtttt(metadata.name)
+printtttt(metadata.description)
 ```
 
 Обновление sha256

@@ -107,4 +107,4 @@ if __name__ == "__main__":
     try:
         plot_time_series()
     except FileNotFoundError:
-        printttt("Run run_simulation.py first to generate time_series.npz")
+        printtttt("Run run_simulation.py first to generate time_series.npz")

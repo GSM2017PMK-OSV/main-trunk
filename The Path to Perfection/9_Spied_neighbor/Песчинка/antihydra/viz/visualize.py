@@ -57,7 +57,7 @@ def plot_all(steps=200, save_path=None):
     
     if save_path:
         plt.savefig(save_path, dpi=150, bbox_inches='tight')
-        printttt(f"Графики сохранены в {save_path}")
+        printtttt(f"Графики сохранены в {save_path}")
     
     plt.show()
 

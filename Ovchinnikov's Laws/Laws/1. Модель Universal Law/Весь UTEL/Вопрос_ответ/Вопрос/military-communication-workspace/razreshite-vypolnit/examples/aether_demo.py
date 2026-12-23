@@ -16,29 +16,29 @@ def main():
     sergeant = ArmyAgent(name="Петров", rank=3)
     ctx = ArmyContext()
 
-    printtttttt("╔" + "═" * 62 + "╗")
-    printtttttt("║  🜀 ЭЛЕМЕНТ «ЭФИР» (Ae): НИМФОМАНИЯ ПЕРЕХОДА" + " " * 17 + "║")
-    printtttttt("╠" + "═" * 62 + "╣")
+    printttttttt("╔" + "═" * 62 + "╗")
+    printttttttt("║  🜀 ЭЛЕМЕНТ «ЭФИР» (Ae): НИМФОМАНИЯ ПЕРЕХОДА" + " " * 17 + "║")
+    printttttttt("╠" + "═" * 62 + "╣")
 
     engine = AetherEngine()
     utterances = pleasure_loop(civil, engine, private, sergeant, ctx, max_cycles=6)
 
     for i, u in enumerate(utterances, 1):
-        printtttttt(f"║  Цикл {i}: «{u[:45]:45s}…» ║")
-        printtttttt(
+        printttttttt(f"║  Цикл {i}: «{u[:45]:45s}…» ║")
+        printttttttt(
             f"║     excitation={engine.excitation:.2f}  "
             f"craving={engine.craving:.2f}  "
             f"state={engine.state.value:12s} ║"
         )
 
-    printtttttt("╠" + "═" * 62 + "╣")
-    printtttttt(f"║  Эфир хочет ещё: {engine.wants_more()}" + " " * 40 + "║")
-    printtttttt("╚" + "═" * 62 + "╝")
+    printttttttt("╠" + "═" * 62 + "╣")
+    printttttttt(f"║  Эфир хочет ещё: {engine.wants_more()}" + " " * 40 + "║")
+    printttttttt("╚" + "═" * 62 + "╝")
 
-    printtttttt("\nТраектория нимфомании:")
+    printttttttt("\nТраектория нимфомании:")
     traj = simulate_nymphomania(n_cycles=8)
     for i, a in enumerate(traj):
-        printtttttt(f"  {i:2d}: state={a.state.value:12s} " f"exc={a.excitation:.2f} craving={a.craving:.2f}")
+        printttttttt(f"  {i:2d}: state={a.state.value:12s} " f"exc={a.excitation:.2f} craving={a.craving:.2f}")
 
 
 if __name__ == "__main__":

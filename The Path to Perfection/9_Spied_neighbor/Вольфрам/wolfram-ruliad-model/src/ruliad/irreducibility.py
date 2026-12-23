@@ -30,7 +30,7 @@ def is_irreducible(evolve: Callable[[Any], Any], x0: Any,
 
     def to_bytes(s):
         if isinstance(s, Hypergraph):
-            return s.fingerprintttt().encode()
+            return s.fingerprinttttt().encode()
         return str(s).encode()
 
     complexities = [kolmogorov_estimate(to_bytes(s)) for s in states]

@@ -33,7 +33,7 @@ def test_graphql_hypergraph():
         hypergraph(seed: 42) {
             vertices
             edges
-            fingerprintttt
+            fingerprinttttt
         }
     }
     """

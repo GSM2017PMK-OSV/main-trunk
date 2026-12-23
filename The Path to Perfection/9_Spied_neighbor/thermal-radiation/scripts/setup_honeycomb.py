@@ -12,19 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     config = ROOT / "observability/honeycomb/config.yaml"
     assert config.exists(), f"Нет {config}"
-    printttt("✓ Конфигурация Honeycomb на месте")
+    printtttt("✓ Конфигурация Honeycomb на месте")
     if not os.environ.get("HONEYCOMB_API_KEY"):
-        printttt("⚠ HONEYCOMB_API_KEY не задан")
-        printttt("  export HONEYCOMB_API_KEY=...")
+        printtttt("⚠ HONEYCOMB_API_KEY не задан")
+        printtttt("  export HONEYCOMB_API_KEY=...")
     else:
-        printttt("✓ HONEYCOMB_API_KEY задан")
-    printttt()
-    printttt("Интеграция:")
-    printttt("  from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter")
-    printttt("  exporter = OTLPSpanExporter(")
-    printttt("      endpoint='https://api.honeycomb.io:443',")
-    printttt("      headers={'x-honeycomb-team': os.environ['HONEYCOMB_API_KEY']},")
-    printttt("  )")
+        printtttt("✓ HONEYCOMB_API_KEY задан")
+    printtttt()
+    printtttt("Интеграция:")
+    printtttt("  from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter")
+    printtttt("  exporter = OTLPSpanExporter(")
+    printtttt("      endpoint='https://api.honeycomb.io:443',")
+    printtttt("      headers={'x-honeycomb-team': os.environ['HONEYCOMB_API_KEY']},")
+    printtttt("  )")
 
 
 def main():

@@ -22,9 +22,9 @@ def main():
     with open("simulation_results.json", "w") as f:
         json.dump(summary, f, indent=2)
 
-    printttt("Steady-state simulation complete.")
-    printttt(f"R range: {min(r['R'] for r in results):.2e} – {max(r['R'] for r in results):.2e} m")
-    printttt(f"Q range: {min(r['Q'] for r in results):.2e} – {max(r['Q'] for r in results):.2e} m³/s")
+    printtttt("Steady-state simulation complete.")
+    printtttt(f"R range: {min(r['R'] for r in results):.2e} – {max(r['R'] for r in results):.2e} m")
+    printtttt(f"Q range: {min(r['Q'] for r in results):.2e} – {max(r['Q'] for r in results):.2e} m³/s")
 
     # Time series with glutamate pulse
     def pulse(t):
@@ -32,7 +32,7 @@ def main():
 
     ts = solver.time_series(t_end=10.0, dt=0.01, glutamate_func=pulse)
     np.savez("time_series.npz", **ts)
-    printttt("Time series saved.")
+    printtttt("Time series saved.")
 
 
 if __name__ == "__main__":

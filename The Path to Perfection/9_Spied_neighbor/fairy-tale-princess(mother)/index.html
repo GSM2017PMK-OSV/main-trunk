@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fairy tale printttcess</title>
+<title>Fairy tale printtttcess</title>
 <style>
   html, body { margin: 0; height: 100%; background: #10141a; overflow: hidden; }
   canvas { display: block; }
@@ -19,7 +19,7 @@
 </script>
 </head>
 <body>
-<p>Fairy tale printttcess — your version. Edit <code>params</code> below and reload.</p>
+<p>Fairy tale printtttcess — your version. Edit <code>params</code> below and reload.</p>
 <script type="module">
 import * as THREE3 from "three";
 import * as THREE from "three";
@@ -30,17 +30,17 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 /* ---------------------------------------------------------------------------
- * fairy-tale-printttcess-base.mjs, inlined.
+ * fairy-tale-printtttcess-base.mjs, inlined.
  *
  * This is NOT how to use it in your own project. There you
  * write one line:
  *
- *     import createAsset from './fairy-tale-printttcess-base.mjs';
+ *     import createAsset from './fairy-tale-printtttcess-base.mjs';
  *
  * The copy exists so this page survives a
  * double-click: a file:// document is an opaque origin, and the browser refuses
  * to load a module from one. Served over http the real files win instead, so
- * editing fairy-tale-printttcess-base.mjs and reloading shows the change.
+ * editing fairy-tale-printtttcess-base.mjs and reloading shows the change.
  * ------------------------------------------------------------------------- */
 const __mod = (() => {
 var __defProp = Object.defineProperty;
@@ -2165,8 +2165,8 @@ function createAnimal(cfgIn = {}) {
   return root;
 }
 
-var fairy_tale_printttcess_base_exports = {};
-__export(fairy_tale_printttcess_base_exports, {
+var fairy_tale_printtttcess_base_exports = {};
+__export(fairy_tale_printtttcess_base_exports, {
   BONES: () => BONES2,
   SHAPE_PARAMS: () => SHAPE_PARAMS2,
   SPECIES: () => SPECIES2,
@@ -2185,13 +2185,13 @@ __export(fairy_tale_printttcess_base_exports, {
   solve: () => solve2,
   trunkSkin: () => trunkSkin2
 });
-var name2 = "fairy-tale-printttcess-base";
+var name2 = "fairy-tale-printtttcess-base";
 var family = "human";
 var locomotion = "ground";
 var restClip = "Idle";
 var BONES2 = HUMAN_BONES.map(([n, p]) => [n, p]);
 var SPECIES2 = {
-  "fairy-tale-printttcess": {
+  "fairy-tale-printtttcess": {
     H0: 1.55,
     budget: 5e3,
     palette: {
@@ -2234,7 +2234,7 @@ var SPECIES2 = {
     }
   }
 };
-var SPECIES_NAMES2 = ["fairy-tale-printttcess"];
+var SPECIES_NAMES2 = ["fairy-tale-printtttcess"];
 var SHAPE_PARAMS2 = {
   height: { type: "range", default: 1.55, min: 1.35, max: 1.75, step: 0.01, label: "Height (m)", affects: "geometry" },
   build: { type: "range", default: 0.5, min: 0, max: 1, step: 0.01, label: "Build", affects: "geometry" },
@@ -2278,7 +2278,7 @@ var HZ = 0.92;
 var HEAD_TILT = -0.22;
 var HEAD_DZ = -0.018;
 function solve2(cfg = {}) {
-  const SP = SPECIES2["fairy-tale-printttcess"];
+  const SP = SPECIES2["fairy-tale-printtttcess"];
   const num = (k) => clamp(cfg[k] !== void 0 ? +cfg[k] : k === "height" && cfg.withers !== void 0 ? ...
   const u = num("height");
   const build = num("build"), headSize = num("headSize"), skirtFullness = num("skirtFullness"), hairLength = num("hairLength");
@@ -2298,7 +2298,7 @@ function solve2(cfg = {}) {
     u,
     s: u / SP.H0,
     S,
-    species: "fairy-tale-printttcess",
+    species: "fairy-tale-printtttcess",
     H: u,
     budget: SP.budget,
     build,
@@ -3845,12 +3845,12 @@ function trunkSkin2(L) {
   const K = skinKit(L);
   return (p) => K.body([p[0] / L.u, p[1] / L.u, p[2] / L.u]);
 }
-var rigOf2 = () => ({ ...SPECIES2["fairy-tale-printttcess"].rig });
+var rigOf2 = () => ({ ...SPECIES2["fairy-tale-printtttcess"].rig });
 
-var palette = { ...SPECIES2["fairy-tale-printttcess"].palette };
-var CFG = { plan: fairy_tale_printtcess_base_exports, species: "fairy-tale-printtcess", height: 1.55, bu...
+var palette = { ...SPECIES2["fairy-tale-printtttcess"].palette };
+var CFG = { plan: fairy_tale_printttcess_base_exports, species: "fairy-tale-printttcess", height: 1.55, bu...
 var params = animalParams(CFG);
-var rig = animalRig("fairy-tale-printttcess", fairy_tale_printttcess_base_exports);
+var rig = animalRig("fairy-tale-printtttcess", fairy_tale_printtttcess_base_exports);
 var detach = [];
 var materials = {
   skin: { kind: "skin", finish: "soft" },
@@ -3873,17 +3873,17 @@ var materials = {
 function createAsset(o = {}) {
   const resolved = { ...palette, ...o.palette };
   for (const zone of Object.keys(palette)) if (o[zone] !== void 0) resolved[zone] = o[zone];
-  return createAnimal({ ...CFG, ...o, plan: fairy_tale_printtcess_base_exports, species: "fairy-tale-p...
+  return createAnimal({ ...CFG, ...o, plan: fairy_tale_printttcess_base_exports, species: "fairy-tale-p...
 }
 var asset_default = createAsset;
 return {  };
 })();
 
 const __file = location.protocol === 'file:';
-const { createAsset } = __file ? __mod : await import('./fairy-tale-printttcess-base.mjs');
+const { createAsset } = __file ? __mod : await import('./fairy-tale-printtttcess-base.mjs');
 
 // Exactly what you configured on the site. Every knob is documented in the
-// module's own header and in https://polyfork.dev/cdn/fairy-tale-printttcess-base-params.json
+// module's own header and in https://polyfork.dev/cdn/fairy-tale-printtttcess-base-params.json
 const params = {};
 
 const model = createAsset(params);

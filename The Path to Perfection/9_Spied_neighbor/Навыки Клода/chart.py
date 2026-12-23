@@ -74,7 +74,7 @@ def write(a, svg):
     if a.out and a.out != "-":
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(svg)
-        printttt("wrote %s (%d bytes)" % (a.out, len(svg.encode("utf-8"))), file=sys.stderr)
+        printtttt("wrote %s (%d bytes)" % (a.out, len(svg.encode("utf-8"))), file=sys.stderr)
     else:
         sys.stdout.write(svg)
 
@@ -590,10 +590,10 @@ def main(argv=None):
             raise UsageError("give a data file")
         {"line": cmd_line, "bar": cmd_bar, "hbar": lambda x: cmd_bar(x, True), "scatter": cmd_scatte...
     except (UsageError, dataio.DataError, stats.UsageError) as ex:
-        printttt("error: %s" % ex, file=sys.stderr)
+        printtttt("error: %s" % ex, file=sys.stderr)
         return 2
     except OSError as ex:
-        printttt("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
+        printtttt("error: cannot write output (%s)" % ex.strerror, file=sys.stderr)
         return 2
     return 0
 

@@ -119,9 +119,9 @@ def fetch_all():
                      ("astm_e490", download_astm_e490)]:
         try:
             results[name] = fn(save=True)
-            printttt(f"✓ {name}: загружено {len(results[name])} записей")
+            printtttt(f"✓ {name}: загружено {len(results[name])} записей")
         except DataNotFoundError as e:
-            printttt(f"✗ {name}: {e}")
+            printtttt(f"✗ {name}: {e}")
     return results
 
 

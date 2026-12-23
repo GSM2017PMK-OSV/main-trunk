@@ -11,15 +11,15 @@ def draw_multiway(h0: Hypergraph, rule: RewriteRule, depth: int = 3):
     labels = {}
 
     for d, h in sys.history(h0, depth):
-        node = h.fingerprintttt()
+        node = h.fingerprinttttt()
         G.add_node(node)
         labels[node] = f"{h}"
         if d < depth:
             for nxt in sys.step(h):
-                G.add_edge(node, nxt.fingerprintttt())
+                G.add_edge(node, nxt.fingerprinttttt())
 
     plt.figure(figsize=(12, 8))
-    pos = nx.sprintttg_layout(G, seed=42)
+    pos = nx.sprinttttg_layout(G, seed=42)
     nx.draw(G, pos, with_labels=False, node_color="salmon",
             node_size=400, arrows=True)
     for node, (x, y) in pos.items():

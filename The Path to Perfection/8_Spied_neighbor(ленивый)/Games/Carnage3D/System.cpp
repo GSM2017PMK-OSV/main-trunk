@@ -55,7 +55,7 @@ void System::Execute(const SysStartupParameters& sysStartupParams)
     const long MinFPS = 20;
     const long MaxFrameDelta = Timespan::MillisecondsPerSecond / MinFPS;
 
-    mIgnoreeeeeeeeeeeeeeeeeeeeeeInputs = true; // don't dispatch input events until initialization completed
+    mIgnoreeeeeeeeeeeeeeeeeeeeeeeInputs = true; // don't dispatch input events until initialization completed
     mStartupParams = sysStartupParams;
     Initialize();
 
@@ -87,9 +87,9 @@ void System::Execute(const SysStartupParameters& sysStartupParams)
         gCarnageGame.UpdateFrame(deltaTime);
         gRenderManager.RenderFrame();
         previousFrameTimestamp = currentTimestamp;
-        if (mIgnoreeeeeeeeeeeeeeeeeeeeeeInputs) // ingore inputs at very first frame
+        if (mIgnoreeeeeeeeeeeeeeeeeeeeeeeInputs) // ingore inputs at very first frame
         {
-            mIgnoreeeeeeeeeeeeeeeeeeeeeeInputs = false;
+            mIgnoreeeeeeeeeeeeeeeeeeeeeeeInputs = false;
         }
     }
 
@@ -175,7 +175,7 @@ void System::QuitRequest()
 
 void System::HandleEvent(MouseButtonInputEvent& inputEvent)
 {
-    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeInputs)
+    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeeInputs)
         return;
 
     gInputs.HandleEvent(inputEvent);
@@ -185,7 +185,7 @@ void System::HandleEvent(MouseButtonInputEvent& inputEvent)
 
 void System::HandleEvent(MouseMovedInputEvent& inputEvent)
 {
-    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeInputs)
+    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeeInputs)
         return;
 
     gInputs.HandleEvent(inputEvent);
@@ -195,7 +195,7 @@ void System::HandleEvent(MouseMovedInputEvent& inputEvent)
 
 void System::HandleEvent(MouseScrollInputEvent& inputEvent)
 {
-    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeInputs)
+    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeeInputs)
         return;
 
     gInputs.HandleEvent(inputEvent);
@@ -205,7 +205,7 @@ void System::HandleEvent(MouseScrollInputEvent& inputEvent)
 
 void System::HandleEvent(KeyInputEvent& inputEvent)
 {
-    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeInputs)
+    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeeInputs)
         return;
 
     gInputs.HandleEvent(inputEvent);
@@ -215,7 +215,7 @@ void System::HandleEvent(KeyInputEvent& inputEvent)
 
 void System::HandleEvent(KeyCharEvent& inputEvent)
 {
-    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeInputs)
+    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeeInputs)
         return;
 
     gInputs.HandleEvent(inputEvent);
@@ -225,7 +225,7 @@ void System::HandleEvent(KeyCharEvent& inputEvent)
 
 void System::HandleEvent(GamepadInputEvent& inputEvent)
 {
-    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeInputs)
+    if (mIgnoreeeeeeeeeeeeeeeeeeeeeeeInputs)
         return;
 
     gInputs.HandleEvent(inputEvent);

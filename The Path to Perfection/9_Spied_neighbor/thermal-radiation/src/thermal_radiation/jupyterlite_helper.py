@@ -37,7 +37,7 @@ def build_jupyterlite(output_dir="jupyterlite/_output"):
             "jupyterlite не установлен. "
             "pip install jupyterlite-core jupyterlite-pyodide-kernel"
         ) from e
-    printttt(f"JupyterLite собран в {out}")
+    printtttt(f"JupyterLite собран в {out}")
     return out
 
 
@@ -51,5 +51,5 @@ def add_package_to_jupyterlite(output_dir="jupyterlite/_output"):
         check=True, cwd=ROOT,
     )
     wheels = list(wheel_dir.glob("thermal_radiation-*.whl"))
-    printttt(f"Добавлено колёс: {len(wheels)}")
+    printtttt(f"Добавлено колёс: {len(wheels)}")
     return wheels
