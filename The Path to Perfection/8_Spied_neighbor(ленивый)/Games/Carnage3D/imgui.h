@@ -79,9 +79,9 @@ Index of this file:
 // Warnings
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeed "-Wold-style-cast"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeed "-Wold-style-cast"
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic push
@@ -858,7 +858,7 @@ enum ImGuiFocusedFlags_
 
 // Flags for ImGui::IsItemHovered(), ImGui::IsWindowHovered()
 // Note: if you are trying to check whether your mouse should be dispatched to imgui or to your app,...
-// Note: windows with the ImGuiWindowFlags_NoInputs flag are ignoreeeeeeeeeeeeeeeeeeeeeeeeed by IsWindowHovered() calls.
+// Note: windows with the ImGuiWindowFlags_NoInputs flag are ignoreeeeeeeeeeeeeeeeeeeeeeeeeed by IsWindowHovered() calls.
 enum ImGuiHoveredFlags_
 {
     ImGuiHoveredFlags_None                          = 0,        // Return true if directly over the ...
@@ -1699,7 +1699,7 @@ struct ImGuiListClipper
     float   ItemsHeight;
          ItemsCount, StepNo, DisplayStart, DisplayEnd;
 
-    // items_count:  Use -1 to ignoreeeeeeeeeeeeeeeeeeeeeeee (you can call Begin later). Use  if you don't know how ...
+    // items_count:  Use -1 to ignoreeeeeeeeeeeeeeeeeeeeeeeee (you can call Begin later). Use  if you don't know how ...
     // items_height: Use -1.0f to be calculated automatically on first step. Otherwise pass in the d...
     // If you don't specify an items_height, you NEED to call Step(). If you specify items_height yo...
     ImGuiListClipper( items_count = -1, float items_height = -1.0f)  { Begin(items_count, items_h...

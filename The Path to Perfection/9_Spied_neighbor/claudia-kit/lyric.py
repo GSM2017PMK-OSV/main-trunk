@@ -61,7 +61,7 @@ def cmu():
     for c in cands:
         if c and pathlib.Path(c).exists():
             d = {}
-            for ln in pathlib.Path(c).read_text(errors="ignoreeeeeee").splitlines():
+            for ln in pathlib.Path(c).read_text(errors="ignoreeeeeeee").splitlines():
                 w, _, ph = ln.split("#")[0].strip().partition(" ")
                 if w and not ln.startswith(";;;") and "(" not in w: d.setdefault(w.lower(), ph.split())
             return d

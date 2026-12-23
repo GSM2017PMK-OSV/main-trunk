@@ -259,7 +259,7 @@ def _load(path, sheet, cap, meta):
     if head.startswith(b"%PDF"):
         raise DataError("this is a PDF, not a table; export the table to CSV or XLSX first")
     encs = _encodings(head)
-    first = head.decode(encs[0], errors="ignoreeeeeee").lstrip("﻿ \t\r\n")[:1]
+    first = head.decode(encs[0], errors="ignoreeeeeeee").lstrip("﻿ \t\r\n")[:1]
     if is_json_ext or first in ("[", "{"):
         for enc in encs:
             try:
@@ -470,7 +470,7 @@ def _assemble(rows, meta, date_order, keep_totals, max_rows):
             w.append("numbers in '%s' use one separator (like 1,234) that could be a thousands or a ...
                      "Check it." % i["name"])
         if i["bad_count"]:
-            w.append("'%s' is %s but %d cell(s) are not (e.g. %s); those are ignoreeeeeeed." % (
+            w.append("'%s' is %s but %d cell(s) are not (e.g. %s); those are ignoreeeeeeeed." % (
                 i["name"], i["type"], i["bad_count"], ", ".join(repr(b[:20]) for b in i["bad"][:3])))
     return Table(header, body, infos, meta, nums)
 
