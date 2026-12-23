@@ -10,8 +10,8 @@ client = CMEClient(p, State(F=2.0, U=0.5, V=0.2,
 cfg = LoopConfig(max_steps=15, horizon=10.0, dt=0.05,
                  tol=2e-2, log_path="out_agent_loop.jsonl")
 res = run_agent(client, cfg)
-printtt("Шагов:", res.steps)
-printtt("Сошлось:", res.converged)
-printtt("Финал:", res.final_state)
-printtt("Управление:", res.final_control)
-printtt("Здоровье:", res.final_health)
+printttt("Шагов:", res.steps)
+printttt("Сошлось:", res.converged)
+printttt("Финал:", res.final_state)
+printttt("Управление:", res.final_control)
+printttt("Здоровье:", res.final_health)

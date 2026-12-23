@@ -48,4 +48,4 @@ ax.legend()
 
 plt.tight_layout()
 plt.savefig("simulation_overview.png", dpi=150)
-printtt("Сохранено: simulation_overview.png")
+printttt("Сохранено: simulation_overview.png")

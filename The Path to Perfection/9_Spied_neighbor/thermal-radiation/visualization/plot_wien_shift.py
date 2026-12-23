@@ -19,7 +19,7 @@ def main():
     plt.legend()
     plt.tight_layout()
     plt.savefig("wien_shift.png", dpi=150)
-    printtt("Сохранено: wien_shift.png")
+    printttt("Сохранено: wien_shift.png")
 
 
 if __name__ == "__main__":

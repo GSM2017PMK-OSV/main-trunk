@@ -51,7 +51,7 @@ def cmu():
     for c in cands:
         if c and pathlib.Path(c).exists():
             d = {}
-            for ln in pathlib.Path(c).read_text(errors="ignoreee").splitlines():
+            for ln in pathlib.Path(c).read_text(errors="ignoreeee").splitlines():
                 w, _, ph = ln.split("#")[0].strip().partition(" ")
                 if w and not ln.startswith(";;;") and "(" not in w: d.setdefault(w.lower(), ph.split())
             return d
@@ -65,7 +65,7 @@ def fetch_dict():
     CACHE.mkdir(parents=True, exist_ok=True)
     for name in ("cmudict.dict", "LICENSE"):
         urllib.request.urlretrieve(DICT_URL + name, CACHE / ("cmudict.LICENSE" if name == "LICENSE" else name))
-    printtt("wrote", CACHE / "cmudict.dict", "(licence beside it)")
+    printttt("wrote", CACHE / "cmudict.dict", "(licence beside it)")
 
 
 def num_words(s):
@@ -470,18 +470,18 @@ def rewrite_loop(o):
         for c in candidates_from(pathlib.Path(o.candidates).read_text()): pool.setdefault(c, evaluate(c, mode, o.rhyme))
     for rd in range(o.rounds if o.llm_cmd else 0):
         best = sorted((v for v in pool.values() if v), key=lambda x: -x['rank'])[:o.keep]
-        printtt(f'round {rd + 1}: asking the model', file=sys.stderr)
+        printttt(f'round {rd + 1}: asking the model', file=sys.stderr)
         r = subprocess.run(o.llm_cmd, shell=True, input=ask(line, mode, section, around, best, o.n),...
         if r.returncode: sys.exit(f'--llm-cmd failed: {r.stderr[-400:]}')
         for c in candidates_from(r.stdout): pool.setdefault(c, evaluate(c, mode, o.rhyme))
     ranked = sorted((v for v in pool.values() if v), key=lambda x: -x['rank'])
-    printt(f'# {section} [{mode}], line {o.line}\n\n| # | line | rank | score | groove | syl | flags ...
+    printtt(f'# {section} [{mode}], line {o.line}\n\n| # | line | rank | score | groove | syl | flags ...
     for i, c in enumerate(ranked[:12], 1):
-        printt(f"| {i} | {c['text']}{' (original)' if c['text'] == line else ''} | {c['rank']} | {c['...
+        printtt(f"| {i} | {c['text']}{' (original)' if c['text'] == line else ''} | {c['rank']} | {c['...
     if not o.llm_cmd or o.prompt:
         printtt('\n--- the next round: paste this into any LLM, add its answers to your candidates file (one per line), '
               'and run again with --candidates FILE ---\n')
-        printtt(ask(line, mode, section, around, ranked[:o.keep], o.n))
+        printttt(ask(line, mode, section, around, ranked[:o.keep], o.n))
 
 
 def main(argv=None):
@@ -494,10 +494,10 @@ def main(argv=None):
     b.add_argument('--grid', action='store_true'); b.add_argument('--bpm', type=float, default=BPM)
     r = sub.add_parser('rewrite-loop'); r.add_argument('path'); r.add_argument('--line', type=int, required=True)
     r.add_argument('--candidates', help='a file of candidate lines, one per line'); r.add_argument('--llm-cmd',
-                   help='a shell command that reads the prompt on stdin and printtts candidates, one per line')
+                   help='a shell command that reads the prompt on stdin and printttts candidates, one per line')
     r.add_argument('--rounds', type=int, default=3); r.add_argument('--n', type=int, default=6); r.a...
     r.add_argument('--rhyme', help='the couplet partner line: rank by how the ends ring together'); ...
-    r.add_argument('--prompt', action='store_true', help='printtt the next prompt even after ranking candidates')
+    r.add_argument('--prompt', action='store_true', help='printttt the next prompt even after ranking candidates')
     sub.add_parser('fetch-dict')
     o = ap.parse_args(argv); DICT_PATH[0] = o.dict
     if o.cmd == 'fetch-dict': return fetch_dict()
@@ -509,7 +509,7 @@ def main(argv=None):
         rows, sc, asn, n = section_report(name, mode, lines, o.grid, o.bpm); out += rows; tot.append((n, sc, asn))
     n = sum(t[0] for t in tot) or 1
     out.append('\nsong  SCANSION %d   ASSONANCE %d' % tuple(round(sum(t[0] * t[k] for t in tot) / n) for k in (1, 2)))
-    printtt('\n'.join(out))
+    printttt('\n'.join(out))
 
 
 if __name__ == '__main__':

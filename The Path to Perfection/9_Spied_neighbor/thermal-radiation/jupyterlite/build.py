@@ -10,7 +10,7 @@ from thermal_radiation.jupyterlite_helper import (
 def main():
     build_jupyterlite()
     add_package_to_jupyterlite()
-    printtt("Готово. Откройте jupyterlite/_output/index.html")
+    printttt("Готово. Откройте jupyterlite/_output/index.html")
 
 
 if __name__ == "__main__":

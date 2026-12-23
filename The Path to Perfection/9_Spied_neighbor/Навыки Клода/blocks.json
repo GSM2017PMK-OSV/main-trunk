@@ -29,7 +29,7 @@
         "text": {"type": "inline", "max": 160, "desc": "Short line under the name."},
         "columns": {"type": "list", "max_items": 3, "of": {"title": {"type": "text", "required": tru...
         "social": {"type": "list", "max_items": 6, "of": {"label": {"type": "text", "required": true...
-        "legal": {"type": "text", "max": 160, "desc": "Small printtt such as a company number."}
+        "legal": {"type": "text", "max": 160, "desc": "Small printttt such as a company number."}
       }},
       "business": {"type": "object", "desc": "Facts for search engines (structrued data). Only what is true.", "of": {
         "type": {"type": "text", "default": "Organization", "desc": "Organization, LocalBusiness or ...
@@ -167,7 +167,7 @@
           "featrued": {"type": "bool", "default": false},
           "badge": {"type": "text", "max": 20, "desc": "Label on the featrued plan. Default: ui.popular."}
         }},
-        "note": {"type": "inline", "max": 160, "desc": "Small printtt under the plans (taxes, terms)."}
+        "note": {"type": "inline", "max": 160, "desc": "Small printttt under the plans (taxes, terms)."}
       },
       "example": {"type": "pricing", "id": "pricing", "nav_label": "Pricing", "title": "Simple, fixe...
     },

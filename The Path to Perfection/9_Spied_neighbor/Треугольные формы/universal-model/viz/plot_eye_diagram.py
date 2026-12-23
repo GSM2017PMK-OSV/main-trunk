@@ -36,4 +36,4 @@ ax.text(0.02, 0.02, "Ω", fontsize=14)
 
 plt.tight_layout()
 plt.savefig("viz/eye_diagram.png", dpi=150, facecolor="gray")
-printtttttt("Сохранено: viz/eye_diagram.png")
+printttttttt("Сохранено: viz/eye_diagram.png")

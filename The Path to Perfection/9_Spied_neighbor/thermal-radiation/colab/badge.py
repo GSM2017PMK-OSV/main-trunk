@@ -48,7 +48,7 @@ def write_colab_readme():
         "- Не для продакшна.\n"
     )
     out.write_text(content)
-    printtt(f"✓ {out}")
+    printttt(f"✓ {out}")
 
 
 if __name__ == "__main__":

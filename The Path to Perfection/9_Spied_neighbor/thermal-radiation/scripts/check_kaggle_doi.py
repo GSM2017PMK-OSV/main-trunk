@@ -48,7 +48,7 @@ def main():
     }
     for name, res in results.items():
         mark = "✓" if res["ok"] else "✗"
-        printtt(f"{mark} {name}: {res}")
+        printttt(f"{mark} {name}: {res}")
     ok = all(r["ok"] for r in results.values())
     sys.exit(0 if ok else 1)
 

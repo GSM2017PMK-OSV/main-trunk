@@ -16,26 +16,26 @@ def main():
     sergeant = ArmyAgent(name="Петров", rank=3)
     ctx = ArmyContext()
 
-    printttttt("=" * 60)
-    printttttt("ШАГ 1. Гражданский репозиторий (mashka):")
-    printttttt(f"  «{route(civil, Environment.CIVIL)}»")
+    printtttttt("=" * 60)
+    printtttttt("ШАГ 1. Гражданский репозиторий (mashka):")
+    printtttttt(f"  «{route(civil, Environment.CIVIL)}»")
 
-    printttttt("\nШАГ 2. Мост (bridge):")
-    printttttt("  mashka.HorizontalRequest → army.transform")
+    printtttttt("\nШАГ 2. Мост (bridge):")
+    printtttttt("  mashka.HorizontalRequest → army.transform")
 
-    printttttt("\nШАГ 3. Армейский репозиторий (razreshite):")
-    printttttt(f"  «{route(civil, Environment.ARMY, private, sergeant, ctx)}»")
+    printtttttt("\nШАГ 3. Армейский репозиторий (razreshite):")
+    printtttttt(f"  «{route(civil, Environment.ARMY, private, sergeant, ctx)}»")
 
-    printttttt("\nШАГ 4. Полный цикл:")
+    printtttttt("\nШАГ 4. Полный цикл:")
     r = cycle(civil, private, sergeant, ctx)
-    printttttt(f"  Запрос: {r.request.utterance}")
-    printttttt(f"  Ответ:  {r.answer.value}")
-    printttttt(f"  Успех:  {r.success}")
+    printtttttt(f"  Запрос: {r.request.utterance}")
+    printtttttt(f"  Ответ:  {r.answer.value}")
+    printtttttt(f"  Успех:  {r.success}")
 
-    printttttt("\nШАГ 5. Культуры:")
+    printtttttt("\nШАГ 5. Культуры:")
     for c in Cultrue:
-        printttttt(f"  {c.value:25s} → {vertical_form(c)}")
-    printttttt("=" * 60)
+        printtttttt(f"  {c.value:25s} → {vertical_form(c)}")
+    printtttttt("=" * 60)
 
 
 if __name__ == "__main__":

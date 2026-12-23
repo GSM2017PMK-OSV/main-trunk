@@ -23,26 +23,26 @@ def check(doi, timeout=30):
         with urlopen(url, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except HTTPError as e:
-        printtt(f"✗ HTTP {e.code}: {e.reason}")
+        printttt(f"✗ HTTP {e.code}: {e.reason}")
         return False
     except Exception as e:
-        printtt(f"✗ Ошибка: {e}")
+        printttt(f"✗ Ошибка: {e}")
         return False
 
     total = data.get("total", 0)
     if total > 0:
-        printtt(f"✓ DOI {doi} найден в OpenAIRE Graph (записей: {total})")
+        printttt(f"✓ DOI {doi} найден в OpenAIRE Graph (записей: {total})")
         for item in data.get("results", [])[:3]:
             title = item.get("mainTitle", "—")
-            printtt(f"  • {title}")
+            printttt(f"  • {title}")
         return True
-    printtt(f"✗ DOI {doi} не найден в OpenAIRE Graph")
+    printttt(f"✗ DOI {doi} не найден в OpenAIRE Graph")
     return False
 
 
 def main():
     if len(sys.argv) < 2:
-        printtt("Использование: python scripts/check_openaire_index.py <DOI>")
+        printttt("Использование: python scripts/check_openaire_index.py <DOI>")
         sys.exit(1)
     ok = check(sys.argv[1])
     sys.exit(0 if ok else 1)

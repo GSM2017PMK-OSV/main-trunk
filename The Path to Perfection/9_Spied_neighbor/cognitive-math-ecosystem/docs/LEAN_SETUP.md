@@ -27,7 +27,7 @@ Linux:
     ./elan-init
 
 ## Mathlib (опционально)
-    printttf 'leanprover/lean4:stable\n' > lean-toolchain
+    printtttf 'leanprover/lean4:stable\n' > lean-toolchain
     cat > lakefile.toml << 'EOF'
     name = "cme"
     defaultTargets = ["CME"]

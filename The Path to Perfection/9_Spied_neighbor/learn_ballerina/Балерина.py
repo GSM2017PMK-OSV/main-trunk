@@ -90,7 +90,7 @@ public function main() returns @tainted error? {
     // Tuples - similar to a fixed length array with a distinct type for each slot
     [string, int] p1 = ["Jack", 1990];
     [string, int] p2 = ["Tom", 1986];
-    io:printttln("Name: ", p1[0], " Birth Year: ", p1[1]);
+    io:printtttln("Name: ", p1[0], " Birth Year: ", p1[1]);
 
     string name1;
     int birthYear1;
@@ -101,34 +101,34 @@ public function main() returns @tainted error? {
     // If statements
     int ix = 10;
     if ix < 10 {
-        io:printttln("value is less than 10");
+        io:printtttln("value is less than 10");
     } else if ix == 10 {
-        io:printttln("value equals to 10");
+        io:printtttln("value equals to 10");
     } else {
-        io:printttln("value is greater than 10");
+        io:printtttln("value is greater than 10");
     }
 
     // Loops
     int count = 10;
     int i = 0;
     while i < 10 {
-        io:printttln(i);
+        io:printtttln(i);
     }
     // Loop from 0 to count (inclusive)
     foreach var j in 0...count {
-        io:printttln(j);
+        io:printtttln(j);
     }
     // Loop from 0 to count (non-inclusive)
     foreach var j in 0..<count {
-        io:printttln(j);
+        io:printtttln(j);
     }
     // Loop a list
     foreach var j in intArray {
-        io:printttln(j);
+        io:printtttln(j);
     }
 
     json j1 = { "name" : name1, "birthYear" : birthYear1, "zipcode" : 90210 };
-    io:printttln(j1.name, " - ", j1.zipcode);
+    io:printtttln(j1.name, " - ", j1.zipcode);
     // New fields are added to a JSON value through "mergeJson"
     var j2 = j1.mergeJson({ "id" : "90400593053"});
 
@@ -138,32 +138,32 @@ public function main() returns @tainted error? {
     
     // XML variable from a literal value
     xml x1 = xml `<ns1:entry><name>{{name1}}</name><birthYear>{{birthYear1}}</birthYear></ns1:entry>`;
-    io:printttln(x1);
+    io:printtttln(x1);
     // Access specific elements in the XML value
-    io:printttln(x1/<name>);
+    io:printtttln(x1/<name>);
     // List all child items in the XML value
-    io:printttln(x1/*);
+    io:printtttln(x1/*);
 
     // Function invocations
     x = add(1, 2);
-    io:printttln(multiply(2, 4));
+    io:printtttln(multiply(2, 4));
     // Invocation providing value for the defaultable parameter
-    io:printttln(multiply(3, 4, true));
+    io:printtttln(multiply(3, 4, true));
     // Invocation with values to a rest parameter (multi-valued)
-    io:printttln(addAll(1, 2, 3));
-    io:printttln(addAll(1, 2, 3, 4, 5));
+    io:printtttln(addAll(1, 2, 3));
+    io:printtttln(addAll(1, 2, 3, 4, 5));
 
     // Function pointers
     (function (int, int) returns int) op1 = getOperation("add");
     (function (int, int) returns int) op2 = getOperation("mod");
-    io:printttln(op1(5, 10));
-    io:printttln(op2(13, 10));
+    io:printtttln(op1(5, 10));
+    io:printtttln(op2(13, 10));
 
     // Closures
     (function (int x) returns int) add5 = getAdder(5);
     (function (int x) returns int) add10 = getAdder(10);
-    io:printttln(add5(10));
-    io:printttln(add10(10));
+    io:printtttln(add5(10));
+    io:printtttln(add10(10));
 
     int[] numbers = [1, 2, 3, 4, 5, 6, 7, 8];
     // Functional iteration
@@ -188,9 +188,9 @@ public function main() returns @tainted error? {
     string input = io:readln("Enter number: ");
     int|error result = ints:fromString(input);
     if result is int {
-        io:printttln("Number: ", result);
+        io:printtttln("Number: ", result);
     } else {
-        io:printttln("Invalid number: ", input);
+        io:printtttln("Invalid number: ", input);
     }
 
     // A check expression can be used to directly return the error from
@@ -206,8 +206,8 @@ public function main() returns @tainted error? {
     var webresult = clientEP->get("/");
     int fresult = wait f10;
     if webresult is http:Response {
-        io:printttln(webresult.getTextPayload());
-        io:printttln(fresult);
+        io:printtttln(webresult.getTextPayload());
+        io:printtttln(fresult);
     }
 
     // Mapping types
@@ -217,21 +217,21 @@ public function main() returns @tainted error? {
 
     int? agePeter = ageMap["Peter"]; // int? is the union type int|() - int or nill
     if agePeter is int {
-        io:printttln("Peter's age is ", agePeter);
+        io:printtttln("Peter's age is ", agePeter);
     } else {
-        io:printttln("Peter's age is not found");
+        io:printtttln("Peter's age is not found");
     }
 
     Person person1 = { id: "p1", name : "Anne", age: 28, country: "Sri Lanka" };
     Scores score1 = { physics : 80, mathematics: 95 };
     score1["chemistry"] = 75;
-    io:printttln(score1["chemistry"]);
+    io:printtttln(score1["chemistry"]);
 
     Student student1 = { id: "s1", name: "Jack", age: 25, country: "Japan" };
     student1.college = "Stanford";
     string? jacksCollege = student1?.college; // optional field access
     if jacksCollege is string {
-        io:printttln("Jack's college is ", jacksCollege);
+        io:printtttln("Jack's college is ", jacksCollege);
     }
 
     // Due to the structural type system, "student1" can be assigned to "person2",
@@ -278,7 +278,7 @@ public function main() returns @tainted error? {
 
     // Instantiating objects
     Employee emp1 = new("E0001", "Jack Smith", "Sales", 2009);
-    io:printtln("The company service duration of ", emp1.name,
+    io:printttln("The company service duration of ", emp1.name,
                " is ", emp1.serviceDuration());
 
     // Supported operations can be executed in a transaction by enclosing the actions
@@ -358,7 +358,7 @@ public function add(int a, int b) returns int {
 // 'log' is a defaultable parameter
 public function multiply(int a, int b, boolean log = false) returns int {
     if log {
-        io:printttln("Multiplying ", a, " with ", b);
+        io:printtttln("Multiplying ", a, " with ", b);
     }
     return a * b;
 }
@@ -405,10 +405,10 @@ public function doWorkers() {
         return a + 2;
     }
     record {int w1; int w2;} x = wait {w1, w2};
-    io:printttln(x);
+    io:printtttln(x);
 }
 
 // A function which takes in only an untainted string value.
 public function mySecureFunction(@untainted string input) {
-    io:printttln(input);
+    io:printtttln(input);
 }

@@ -31,13 +31,13 @@ def changelog_has_version(version):
 def main():
     version = get_version()
     if not version:
-        printtt("Не найдена версия в __init__.py")
+        printttt("Не найдена версия в __init__.py")
         sys.exit(1)
     if not changelog_has_version(version):
-        printtt(f"⚠ CHANGELOG не содержит раздел [{version}]")
-        printtt("Добавьте запись перед релизом.")
+        printttt(f"⚠ CHANGELOG не содержит раздел [{version}]")
+        printttt("Добавьте запись перед релизом.")
         sys.exit(1)
-    printtt(f"✓ CHANGELOG синхронизирован с v{version}")
+    printttt(f"✓ CHANGELOG синхронизирован с v{version}")
 
 
 if __name__ == "__main__":

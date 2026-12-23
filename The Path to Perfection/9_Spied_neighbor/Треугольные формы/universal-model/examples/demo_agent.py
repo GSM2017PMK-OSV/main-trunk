@@ -3,12 +3,12 @@ from universal_model.agent.son_agent import SonAgent
 
 for N in [1, 10, 40, 100]:
     agent = SonAgent(N=N)
-    printtttttt(f"\n=== N={N} ===")
+    printttttttt(f"\n=== N={N} ===")
     for k, v in agent.compute().items():
-        printtttttt(f"  {k}: {v}")
-    printtttttt("  Рекомендация:", agent.recommend())
+        printttttttt(f"  {k}: {v}")
+    printttttttt("  Рекомендация:", agent.recommend())
 
-printtttttt("\n=== Железо ===")
+printttttttt("\n=== Железо ===")
 hw = DaughterHardware()
-printtttttt(hw.report())
-printtttttt(hw.check())
+printttttttt(hw.report())
+printttttttt(hw.check())

@@ -16,11 +16,11 @@ def main():
     final_state, history = simulate(model, initial, weather)
     for item in history:
         d = item["diagnostics"]
-        printtt(f"day {item['step'] + 1}: total={d['total_storage_after_mm']:.3f} mm, "
+        printttt(f"day {item['step'] + 1}: total={d['total_storage_after_mm']:.3f} mm, "
               f"balance residual={d['mass_balance_residual_mm']:.3e} mm")
-    printtt("Final reservoirs:")
+    printttt("Final reservoirs:")
     for name, value in final_state.as_dict().items():
-        printtt(f"  {name:14s}: {value:10.3f} mm")
+        printttt(f"  {name:14s}: {value:10.3f} mm")
 
 if __name__ == "__main__":
     main()

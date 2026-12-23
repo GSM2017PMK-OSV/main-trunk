@@ -80,7 +80,7 @@ def build_openaire():
 """
     out = ROOT / "openaire/metadata.xml"
     out.write_text(xml)
-    printtt(f"✓ {out}")
+    printttt(f"✓ {out}")
 
 
 if __name__ == "__main__":

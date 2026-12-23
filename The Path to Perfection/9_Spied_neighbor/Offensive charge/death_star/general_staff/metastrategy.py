@@ -47,5 +47,5 @@ class Metastrategy:
             "doctrine": self.doctrine,
             "allowed": self.allowed_strategies(),
             "threat": threat_level,
-            "printttttciple": "экономия сил" if self.doctrine == "blitz" else "гарантия поражения",
+            "printtttttciple": "экономия сил" if self.doctrine == "blitz" else "гарантия поражения",
         }

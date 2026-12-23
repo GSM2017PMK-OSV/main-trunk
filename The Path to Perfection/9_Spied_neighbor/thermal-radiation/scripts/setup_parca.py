@@ -14,13 +14,13 @@ def check():
     assert compose.exists(), f"Нет {compose}"
     config = ROOT / "observability/parca/parca.yml"
     assert config.exists(), f"Нет {config}"
-    printtt("✓ Конфигурация Parca на месте")
-    printtt()
-    printtt("Требования: Linux kernel 5.3+ with BTF")
-    printtt("UI: http://localhost:7070")
-    printtt()
-    printtt("Запуск:")
-    printtt("  cd observability/parca && docker compose up -d")
+    printttt("✓ Конфигурация Parca на месте")
+    printttt()
+    printttt("Требования: Linux kernel 5.3+ with BTF")
+    printttt("UI: http://localhost:7070")
+    printttt()
+    printttt("Запуск:")
+    printttt("  cd observability/parca && docker compose up -d")
 
 
 def start():
@@ -29,7 +29,7 @@ def start():
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    printtt("✓ Parca запущен: http://localhost:7070")
+    printttt("✓ Parca запущен: http://localhost:7070")
 
 
 if __name__ == "__main__":

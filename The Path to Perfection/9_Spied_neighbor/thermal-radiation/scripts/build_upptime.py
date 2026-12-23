@@ -53,7 +53,7 @@ def build_upptime_config():
 
     out = ROOT / ".upptimerc.yml"
     out.write_text("\n".join(lines) + "\n")
-    printtt(f"✓ {out}")
+    printttt(f"✓ {out}")
 
 
 if __name__ == "__main__":

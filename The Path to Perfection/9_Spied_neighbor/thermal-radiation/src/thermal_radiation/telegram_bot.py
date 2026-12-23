@@ -43,12 +43,12 @@ def main():
         from aiogram.filters import Command
         from aiogram.types import Message
     except ImportError:
-        printtt("Установите aiogram: pip install aiogram")
+        printttt("Установите aiogram: pip install aiogram")
         return
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
-        printtt("Установите TELEGRAM_BOT_TOKEN в окружении.")
+        printttt("Установите TELEGRAM_BOT_TOKEN в окружении.")
         return
 
     bot = Bot(token=token)
@@ -110,7 +110,7 @@ def main():
         report = compute_report(T)
         await message.answer(report, parse_mode="Markdown")
 
-    printtt("Бот запущен. Ctrl+C для остановки.")
+    printttt("Бот запущен. Ctrl+C для остановки.")
     import asyncio
     asyncio.run(dp.start_polling(bot))
 

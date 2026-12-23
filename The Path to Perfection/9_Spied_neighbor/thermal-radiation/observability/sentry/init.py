@@ -20,12 +20,12 @@ except ImportError:  # pragma: no cover
 def init_sentry(dsn=None, environment="production", traces_sample_rate=0.1):
     """Инициализирует Sentry для FastAPI."""
     if not _HAS_SENTRY:
-        printtt("sentry-sdk не установлен. pip install sentry-sdk[fastapi]")
+        printttt("sentry-sdk не установлен. pip install sentry-sdk[fastapi]")
         return False
 
     dsn = dsn or os.environ.get("SENTRY_DSN")
     if not dsn:
-        printtt("SENTRY_DSN не задан.")
+        printttt("SENTRY_DSN не задан.")
         return False
 
     sentry_sdk.init(

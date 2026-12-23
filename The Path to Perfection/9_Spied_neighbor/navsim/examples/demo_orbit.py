@@ -41,7 +41,7 @@ for k, alt in enumerate(altitudes):
 phases = [p for p, _ in traj]
 for phase_name in ["underwater", "surface", "ascent", "orbit"]:
     count = phases.count(phase_name)
-    printtt(f"{phase_name:12s}: {count:5d} шагов")
+    printttt(f"{phase_name:12s}: {count:5d} шагов")
 
 # Визуализация фаз
 fig, ax = plt.subplots(figsize=(8, 4))

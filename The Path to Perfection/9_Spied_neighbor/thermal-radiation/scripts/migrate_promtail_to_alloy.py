@@ -13,7 +13,7 @@ def convert():
     promtail = ROOT / "observability/loki/promtail.yml"
     output = ROOT / "observability/alloy/config.alloy"
     if not promtail.exists():
-        printtt(f"Нет {promtail}")
+        printttt(f"Нет {promtail}")
         sys.exit(1)
     output.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -24,12 +24,12 @@ def convert():
              str(promtail)],
             check=True, cwd=ROOT,
         )
-        printtt(f"✓ Конвертировано: {output}")
+        printttt(f"✓ Конвертировано: {output}")
     except FileNotFoundError:
-        printtt("alloy не установлен. Скачайте: https://grafana.com/docs/alloy/")
+        printttt("alloy не установлен. Скачайте: https://grafana.com/docs/alloy/")
         sys.exit(1)
     except subprocess.CalledProcessError as e:
-        printtt(f"✗ Ошибка: {e}")
+        printttt(f"✗ Ошибка: {e}")
         sys.exit(1)
 
 

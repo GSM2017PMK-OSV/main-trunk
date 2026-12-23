@@ -35,7 +35,7 @@ def update_yaml(doi):
     try:
         import yaml
     except ImportError:
-        printtt("pyyaml не установлен — YAML пропущен.")
+        printttt("pyyaml не установлен — YAML пропущен.")
         return
     path = ROOT / "model-card.yaml"
     if not path.exists():
@@ -77,11 +77,11 @@ def update_model_card_md(doi):
 
 def main():
     if len(sys.argv) < 2:
-        printtt("Использование: python scripts/update_doi.py <DOI>")
+        printttt("Использование: python scripts/update_doi.py <DOI>")
         sys.exit(1)
     doi = sys.argv[1]
     if not doi.startswith("10."):
-        printtt(f"Некорректный DOI: {doi}")
+        printttt(f"Некорректный DOI: {doi}")
         sys.exit(1)
 
     old = update_json(doi)
@@ -89,7 +89,7 @@ def main():
     update_cff(doi)
     update_readme(doi)
     update_model_card_md(doi)
-    printtt(f"DOI обновлён: {old} → {doi}")
+    printttt(f"DOI обновлён: {old} → {doi}")
 
 
 if __name__ == "__main__":

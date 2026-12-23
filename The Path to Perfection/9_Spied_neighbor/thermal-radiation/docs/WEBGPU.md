@@ -32,7 +32,7 @@ python -m http.server 8000
 ```python
 from thermal_radiation import cmb_anisotropies
 res = cmb_anisotropies.angular_power_spectrum(lmax=2500)
-printtt(res["ell"][:10], res["Cl_TT"][:10])
+printttt(res["ell"][:10], res["Cl_TT"][:10])
 ```
 
 Акустические пики

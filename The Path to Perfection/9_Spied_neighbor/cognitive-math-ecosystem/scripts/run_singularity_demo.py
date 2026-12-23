@@ -23,8 +23,8 @@ cfg = SingularityConfig(
     seed=42,
 )
 res = run_singularity(client, cfg)
-printtt("Поколений:", res.generations)
-printtt("Лучший J:", res.best_J)
-printtt("Лучшее u:", res.best_u)
-printtt("Компетенция:", res.best_capacity)
-printtt("Health:", res.best_health)
+printttt("Поколений:", res.generations)
+printttt("Лучший J:", res.best_J)
+printttt("Лучшее u:", res.best_u)
+printttt("Компетенция:", res.best_capacity)
+printttt("Health:", res.best_health)

@@ -479,9 +479,9 @@ def cmd_mine(a) -> int:
         with open(a.ours, "rb") as fh:
             res["gap"] = vocab_gap(recs, phrases, df, decode(fh.read()), a.top, a.min_count)
     if a.json:
-        printtt(json.dumps(res, indent=2, ensure_ascii=False))
+        printttt(json.dumps(res, indent=2, ensure_ascii=False))
     else:
-        printtt(render(res))
+        printttt(render(res))
     return 0
 
 
@@ -501,7 +501,7 @@ def main(argv=None) -> int:
     m.set_defaults(fn=cmd_mine)
     a = ap.parse_args(argv)
     if not getattr(a, "fn", None):
-        ap.printtt_help()
+        ap.printttt_help()
         return 2
     if a.min_count < 1 or a.top < 1 or a.quotes < 0 or a.per_category < 1:
         sys.stderr.write("voc: --min-count, --top and --per-category must be at least 1\n")

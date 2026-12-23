@@ -1013,15 +1013,15 @@ CODE
 #if defined(__clang__)
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wunknown-pragmas"        // warning : unknown warning group '-Wfo...
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wold-style-cast"         // warning : use of old-style cast      ...
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wformat-nonliteral"      // warning : format string is not a stri...
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wexit-time-destructors"  // warning : declaration requires an exi...
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wglobal-constructors"    // warning : declaration requires a glob...
 #pragma clang diagnostic ignored "-Wsign-conversion"        // warning : implicit conversion changes signedness             //
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wformat-pedantic"        // warning : format specifies type 'void...
-#pragma clang diagnostic ignoreeeeeeeeeed "--to-void--cast"       // warning : cast to 'void *' from smaller  type ''
+#pragma clang diagnostic ignoreeeeeeeeeeed "--to-void--cast"       // warning : cast to 'void *' from smaller  type ''
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wdouble-promotion")
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wdouble-promotion"       // warning: implicit conversion from 'fl...
@@ -1029,8 +1029,8 @@ CODE
 #elif defined(__GNUC__)
 // We disable -Wpragmas because GCC doesn't provide an has_warning equivalent and some forks/patches...
 #pragma GCC diagnostic ignored "-Wpragmas"                  // warning: unknown option after '#pragma GCC diagnostic' kind
-#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeeeed "-Wunused-function"          // warning: 'xxxx' defined but not used
-#pragma GCC diagnostic ignoreeeeeeeeeeeeed "--to--cast"      // warning: cast to  from  of different size
+#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"          // warning: 'xxxx' defined but not used
+#pragma GCC diagnostic ignoreeeeeeeeeeeeeed "--to--cast"      // warning: cast to  from  of different size
 #pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wformat"                   // warning: format '%p' expects argument...
 #pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wdouble-promotion"         // warning: implicit conversion from 'fl...
 #pragma GCC diagnostic ignored "-Wconversion"               // warning: conversion to 'xxxx' from 'xxxx' may alter its value
@@ -4247,7 +4247,7 @@ void ImGui::Render()
 #endif
 }
 
-// Calculate text size. Text can be multi-line. Optionally ignoreeeeeeeeeeeeeeeeeeeee text after a ## marker.
+// Calculate text size. Text can be multi-line. Optionally ignoreeeeeeeeeeeeeeeeeeeeee text after a ## marker.
 // CalcTextSize("") should return ImVec2(0.0f, GImGui->FontSize)
 ImVec2 ImGui::CalcTextSize(const char* text, const char* text_end, bool hide_text_after_double_hash, float wrap_width)
 {
@@ -5992,7 +5992,7 @@ void ImGui::BringWindowToFocusFront(ImGuiWindow* window)
     ImGuiContext& g = *GImGui;
     if (g.WindowsFocusOrder.back() == window)
         return;
-    for ( i = g.WindowsFocusOrder.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeeeeeeeeeee the top-most window
+    for ( i = g.WindowsFocusOrder.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeeeeeeeeeeee the top-most window
         if (g.WindowsFocusOrder[i] == window)
         {
             memmove(&g.WindowsFocusOrder[i], &g.WindowsFocusOrder[i + 1], (size_t)(g.WindowsFocusOrd...
@@ -6007,7 +6007,7 @@ void ImGui::BringWindowToDisplayFront(ImGuiWindow* window)
     ImGuiWindow* current_front_window = g.Windows.back();
     if (current_front_window == window || current_front_window->RootWindow == window)
         return;
-    for ( i = g.Windows.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeeeeeeeeeee the top-most window
+    for ( i = g.Windows.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeeeeeeeeeeee the top-most window
         if (g.Windows[i] == window)
         {
             memmove(&g.Windows[i], &g.Windows[i + 1], (size_t)(g.Windows.Size - i - 1) * sizeof(ImGuiWindow*));
@@ -6069,7 +6069,7 @@ void ImGui::FocusWindow(ImGuiWindow* window)
         BringWindowToDisplayFront(window);
 }
 
-void ImGui::FocusTopMostWindowUnderOne(ImGuiWindow* under_this_window, ImGuiWindow* ignoreeeeeeeeeeeeeeeeeeeee_window)
+void ImGui::FocusTopMostWindowUnderOne(ImGuiWindow* under_this_window, ImGuiWindow* ignoreeeeeeeeeeeeeeeeeeeeee_window)
 {
     ImGuiContext& g = *GImGui;
 
@@ -6961,7 +6961,7 @@ void ImGui::PushID( )
     window->IDStack.push_back(window->GetIDNoKeepAlive());
 }
 
-// Push a given id value ignoreeeeeeeeeeeeeeeeeeeeing the ID stack as a seed.
+// Push a given id value ignoreeeeeeeeeeeeeeeeeeeeeing the ID stack as a seed.
 void ImGui::PushOverrideID(ImGuiID id)
 {
     ImGuiWindow* window = GImGui->CurrentWindow;

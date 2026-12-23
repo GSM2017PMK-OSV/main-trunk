@@ -12,15 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     config = ROOT / "observability/grafana-cloud/config.yaml"
     assert config.exists(), f"Нет {config}"
-    printtt("✓ Конфигурация Grafana Cloud на месте")
+    printttt("✓ Конфигурация Grafana Cloud на месте")
     for var in ["GRAFANA_CLOUD_USER", "GRAFANA_CLOUD_API_KEY"]:
         if not os.environ.get(var):
-            printtt(f"⚠ {var} не задан")
+            printttt(f"⚠ {var} не задан")
         else:
-            printtt(f"✓ {var} задан")
-    printtt()
-    printtt("Документация: https://grafana.com/docs/grafana-cloud/")
-    printtt("Stack: https://grafana.com/orgs/<your-org>/stacks")
+            printttt(f"✓ {var} задан")
+    printttt()
+    printttt("Документация: https://grafana.com/docs/grafana-cloud/")
+    printttt("Stack: https://grafana.com/orgs/<your-org>/stacks")
 
 
 def main():

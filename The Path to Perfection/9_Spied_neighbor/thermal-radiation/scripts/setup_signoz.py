@@ -14,7 +14,7 @@ def check():
     assert compose.exists(), f"Нет {compose}"
     collector = ROOT / "observability/signoz/otel-collector.yml"
     assert collector.exists(), f"Нет {collector}"
-    printtt("✓ Конфигурация SigNoz на месте")
+    printttt("✓ Конфигурация SigNoz на месте")
     return True
 
 
@@ -24,9 +24,9 @@ def start():
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    printtt("✓ SigNoz запущен")
-    printtt("  UI: http://localhost:3301")
-    printtt("  OTLP: http://localhost:4317")
+    printttt("✓ SigNoz запущен")
+    printttt("  UI: http://localhost:3301")
+    printttt("  OTLP: http://localhost:4317")
 
 
 def stop():
@@ -35,7 +35,7 @@ def stop():
         ["docker", "compose", "-f", str(compose), "down"],
         check=True, cwd=ROOT,
     )
-    printtt("✓ SigNoz остановлен")
+    printttt("✓ SigNoz остановлен")
 
 
 def main():

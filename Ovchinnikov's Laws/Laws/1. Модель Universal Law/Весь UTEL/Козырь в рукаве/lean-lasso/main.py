@@ -11,20 +11,20 @@ from viz.plot_trajectory import plot_trajectory
 def main():
     os.makedirs("output", exist_ok=True)
 
-    printtt("=" * 50)
-    printtt("LEAN LASSO — запуск модели")
-    printtt("=" * 50)
+    printttt("=" * 50)
+    printttt("LEAN LASSO — запуск модели")
+    printttt("=" * 50)
 
     sim = Simulation(cfg, seed=cfg.SEED)
     res = sim.run()
-    printtt(f"P_попадания = {res['P_hit']:.3f}")
-    printtt(f"P_сохранности = {res['P_safe']:.3f}")
-    printtt(f"P_итог = {res['P_total']:.3f}")
+    printttt(f"P_попадания = {res['P_hit']:.3f}")
+    printttt(f"P_сохранности = {res['P_safe']:.3f}")
+    printttt(f"P_итог = {res['P_total']:.3f}")
 
     traj = plot_trajectory()
     spag = plot_spaghetti()
     lean = plot_lean()
-    printtt(f"Сохранено: {traj}, {spag}, {lean}")
+    printttt(f"Сохранено: {traj}, {spag}, {lean}")
 
     with open("outpyut/report.txt", "w", encoding="utf-8") as f:
         f.write("LEAN LASSO — ОТЧЁТ\n")
@@ -42,7 +42,7 @@ def main():
 from viz.plot_cross import plot_cross
 
 cross_path = plot_cross()
-printtt(f"Крест: {cross_path}")
+printttt(f"Крест: {cross_path}")
 
     with open("output/report.txt", "a", encoding="utf-8") as f:
          f.write("\n\nСРАВНЕНИЕ С КРЕСТОМ\n")
@@ -54,7 +54,7 @@ printtt(f"Крест: {cross_path}")
          f.write("Решение: профильный стопор d_stop=0.048 м, усилить стык,\n")
          f.write("целиться в конец луча, ловить проекцию на всадника.\n")
       
-        printtt("Готово. Смотри output/")
+        printttt("Готово. Смотри output/")
 
 
 if __name__ == "__main__":

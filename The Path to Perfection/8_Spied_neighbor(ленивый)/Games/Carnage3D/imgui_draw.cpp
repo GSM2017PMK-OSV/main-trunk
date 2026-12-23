@@ -58,11 +58,11 @@ Index of this file:
 // Clang/GCC warnings with -Weverything
 #if defined(__clang__)
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wold-style-cast"         // warning : use of old-style cast      ...
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wglobal-constructors"    // warning : declaration requires a glob...
 #pragma clang diagnostic ignored "-Wsign-conversion"        // warning : implicit conversion changes signedness             //
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wcomma")
 #pragma clang diagnostic ignored "-Wcomma"                  // warning : possible misuse of comma operator here             //
@@ -75,7 +75,7 @@ Index of this file:
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic ignored "-Wpragmas"                  // warning: unknown option after '#pragma GCC diagnostic' kind
-#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeeeed "-Wunused-function"          // warning: 'xxxx' defined but not used
+#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"          // warning: 'xxxx' defined but not used
 #pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wdouble-promotion"         // warning: implicit conversion from 'fl...
 #pragma GCC diagnostic ignored "-Wconversion"               // warning: conversion to 'xxxx' from 'xxxx' may alter its value
 #pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wstack-protector"          // warning: stack protector not protecti...
@@ -105,9 +105,9 @@ namespace IMGUI_STB_NAMESPACE
 
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeed "-Wunused-function"
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeed "-Wmissing-prototypes"
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeed "-Wimplicit-fallthrough"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeed "-Wmissing-prototypes"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeed "-Wimplicit-fallthrough"
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wcast-qual"              // warning : cast from 'const xxxx *' to...
 #endif
 
@@ -2693,7 +2693,7 @@ const char* ImFont::CalcWordWrapPositionA(float scale, const char* text, const c
             inside_word = !(c == '' || c == ',' || c == ';' || c == '!' || c == '?' || c == '\"');
         }
 
-        // We ignoreeeeeeeeeeeeeeeeeeeee blank width at the end of the line (they can be skipped)
+        // We ignoreeeeeeeeeeeeeeeeeeeeee blank width at the end of the line (they can be skipped)
         if (line_width + word_width > wrap_width)
         {
             // Words that cannot possibly fit within an entire line will be cut anywhere.

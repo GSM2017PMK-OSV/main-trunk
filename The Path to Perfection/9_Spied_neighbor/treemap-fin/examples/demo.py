@@ -23,7 +23,7 @@ def main():
     aggregate_small(root, min_area=4.0, total_area=1200 * 800)
     img = render(root, 1200, 800, use_cushion=True)
     img.save("demo.png")
-    printtt("saved demo.png")
+    printttt("saved demo.png")
 
 
 if __name__ == "__main__":

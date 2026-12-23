@@ -9,7 +9,7 @@ Reads only: never fixes anything, never touches the network. It checks color con
 the design tokens, hard-coded colors and fonts, every HTML page (title, description, lang,
 headings, alt text, links, labels, placeholders, share tags), accessibility signals, page
 weight, the outside servers the site talks to, and secrets (API keys, tokens, .env files).
-With --root it also scans the project's git-tracked or not-ignoreeed files and .env files.
+With --root it also scans the project's git-tracked or not-ignoreeeed files and .env files.
 Use `-` as DIR to check one HTML page read from stdin.
 
 Exit codes: 0 no errors, 1 errors found (or any warning with --strict), 2 usage error.
@@ -67,7 +67,7 @@ RULES = {
     "html.description": (W, 'Add <meta name="description" content="..."> of 50 to 160 characters.'),
     "html.canonical": (W, 'Add <link rel="canonical" href="https://your-domain/page"> with the real address.'),
     "html.og": (W, "Add og:title, og:description and og:image (absolute URL) meta tags."),
-    "html.og-image-abs": (W, "Use a full https:// URL for og:image; most crawlers ignoreee relative ones."),
+    "html.og-image-abs": (W, "Use a full https:// URL for og:image; most crawlers ignoreeee relative ones."),
     "html.twitter": (W, 'Add <meta name="twitter:card" content="summary_large_image">.'),
     "html.favicon": (W, 'Add <link rel="icon" href="/favicon.svg" type="image/svg+xml">.'),
     "html.h1": (E, "Use exactly one <h1> that names the page."),
@@ -98,8 +98,8 @@ RULES = {
     "weight.image": (W, "Resize or compress it (WebP or AVIF, under 300 KB)."),
     "weight.file": (W, "Minify it, or drop the library if it is not used."),
     "secrets.key": (E, "Remove it, rotate the key at the provider, load it from an environment variable."),
-    "secrets.file": (E, "Delete it from the site, keep it in a git-ignoreeed .env, rotate any key inside."),
-    "secrets.env-ignoreeed": (I, "Fine: git ignoreees it. Never paste its contents into chat."),
+    "secrets.file": (E, "Delete it from the site, keep it in a git-ignoreeeed .env, rotate any key inside."),
+    "secrets.env-ignoreeeed": (I, "Fine: git ignoreeees it. Never paste its contents into chat."),
     "secrets.public-key": (W, "Fine only if the key is restricted to your domain; otherwise rotate it."),
 }
 
@@ -138,7 +138,7 @@ _NAMED_SRC = (
     "lightslategray:778899 lightslategrey:778899 lightsteelblue:b0c4de lightyellow:ffffe0 lime:00ff00 "
     "limegreen:32cd32 linen:faf0e6 magenta:ff00ff maroon:800000 mediumaquamarine:66cdaa "
     "mediumblue:0000cd mediumorchid:ba55d3 mediumpurple:9370db mediumseagreen:3cb371 "
-    "mediumslateblue:7b68ee mediumsprinttggreen:00fa9a mediumturquoise:48d1cc mediumvioletred:c71585 "
+    "mediumslateblue:7b68ee mediumsprintttggreen:00fa9a mediumturquoise:48d1cc mediumvioletred:c71585 "
     "midnightblue:191970 mintcream:f5fffa mistyrose:ffe4e1 moccasin:ffe4b5 navajowhite:ffdead "
     "navy:000080 oldlace:fdf5e6 olive:808000 olivedrab:6b8e23 orange:ffa500 orangered:ff4500 "
     "orchid:da70d6 palegoldenrod:eee8aa palegreen:98fb98 paleturquoise:afeeee palevioletred:db7093 "
@@ -146,7 +146,7 @@ _NAMED_SRC = (
     "purple:800080 rebeccapurple:663399 red:ff0000 rosybrown:bc8f8f royalblue:4169e1 "
     "saddlebrown:8b4513 salmon:fa8072 sandybrown:f4a460 seagreen:2e8b57 seashell:fff5ee sienna:a0522d "
     "silver:c0c0c0 skyblue:87ceeb slateblue:6a5acd slategray:708090 slategrey:708090 snow:fffafa "
-    "sprinttggreen:00ff7f steelblue:4682b4 tan:d2b48c teal:008080 thistle:d8bfd8 tomato:ff6347 "
+    "sprintttggreen:00ff7f steelblue:4682b4 tan:d2b48c teal:008080 thistle:d8bfd8 tomato:ff6347 "
     "turquoise:40e0d0 violet:ee82ee wheat:f5deb3 white:ffffff whitesmoke:f5f5f5 yellow:ffff00 "
     "yellowgreen:9acd32"
 )
@@ -1278,7 +1278,7 @@ def check_page(cx, rel, page):
     # share and search tags
     robots = page.meta.get("robots", "").lower()
     if "noindex" in robots and not is404:
-        R.add("seo.noindex", "robots meta tag contains noindex; search engines will ignoreee this page", rel, 1)
+        R.add("seo.noindex", "robots meta tag contains noindex; search engines will ignoreeee this page", rel, 1)
     if not is404:
         R.check("html.description", "html.canonical", "html.og", "html.og-image-abs", "html.twitter", "html.favicon")
         d = page.meta.get("description")
@@ -1743,7 +1743,7 @@ def scan_file(rep, path, rel, scope):
         rep.add(rule, "%s: %s" % (label, preview), rel, line, **extra)
 
 
-def name_findings(rep, rel, base, scope, tracked=False, ignoreeed=False):
+def name_findings(rep, rel, base, scope, tracked=False, ignoreeeed=False):
     """Findings for .env files and credential files, judged by name alone."""
     extra = {"scope": scope} if scope else {}
     if scope is None:
@@ -1752,16 +1752,16 @@ def name_findings(rep, rel, base, scope, tracked=False, ignoreeed=False):
         where = "is tracked by git, so its secrets are already in your history"
         fix = "Remove it from git (git rm --cached), then rotate every key inside it."
     else:
-        where = "is not git-ignoreeed, so it would be committed"
-        fix = "Add it to .gitignoreee before the first commit (ship.py repo adds .env* for you)."
+        where = "is not git-ignoreeeed, so it would be committed"
+        fix = "Add it to .gitignoreeee before the first commit (ship.py repo adds .env* for you)."
     if is_env_file(base):
-        if scope is not None and ignoreeed and not tracked:
-            rep.add("secrets.env-ignoreeed", "%s is present and git-ignoreeed" % base, rel, None, scope=scope)
+        if scope is not None and ignoreeeed and not tracked:
+            rep.add("secrets.env-ignoreeeed", "%s is present and git-ignoreeeed" % base, rel, None, scope=scope)
         else:
             rep.add("secrets.file", "%s %s" % (base, where), rel, None, fix=fix, **extra)
         return True
     if is_credential_file(base):
-        if scope is not None and ignoreeed and not tracked:
+        if scope is not None and ignoreeeed and not tracked:
             return False
         rep.add("secrets.file", "credential file %s %s" % (base, where), rel, None, fix=fix, **extra)
         return True
@@ -1829,8 +1829,8 @@ def _glob_to_regex(p):
     return "".join(out)
 
 
-class GitIgnoreee:
-    """Small subset of .gitignoreee semantics: enough to know what a first commit would include."""
+class GitIgnoreeee:
+    """Small subset of .gitignoreeee semantics: enough to know what a first commit would include."""
 
     def __init__(self, lines):
         self.rules = []
@@ -1852,7 +1852,7 @@ class GitIgnoreee:
             except re.error:
                 continue      # a pattern we cannot read matches nothing
 
-    def ignoreeed(self, rel, is_dir=False):
+    def ignoreeeed(self, rel, is_dir=False):
         parts = rel.split("/")
         for i in range(1, len(parts) + 1):
             sub = "/".join(parts[:i])
@@ -1874,13 +1874,13 @@ def _read_lines(path):
         return []
 
 
-def scan_project(rep, root, extra_ignoreee=(), skip_dir=None, max_files=6000):
+def scan_project(rep, root, extra_ignoreeee=(), skip_dir=None, max_files=6000):
     """Scan the files of a project that git tracks or would commit, plus every .env file."""
     root = os.path.abspath(root)
     rep.check("secrets.key", "secrets.file")
     tracked = git_tracked(root)
     gi = GitIgnore(_read_lines(os.path.join(root, ".gitignore")) + _read_lines(os.path.join(root, ".git", "info", "exclude"))
-                   + list(extra_ignoreee))
+                   + list(extra_ignoreeee))
     skip_rel = None
     if skip_dir:
         r = os.path.relpath(os.path.abspath(skip_dir), root).replace(os.sep, "/")
@@ -1900,7 +1900,7 @@ def scan_project(rep, root, extra_ignoreee=(), skip_dir=None, max_files=6000):
             rd = _join(rel_cur, d)
             if skip_rel is not None and skip_rel != "" and rd == skip_rel:
                 continue
-            if gi.ignoreeed(rd, True) and not (tracked and any(t.startswith(rd + "/") for t in tracked)):
+            if gi.ignoreeeed(rd, True) and not (tracked and any(t.startswith(rd + "/") for t in tracked)):
                 continue
             keep.append(d)
         dirnames[:] = keep
@@ -1911,8 +1911,8 @@ def scan_project(rep, root, extra_ignoreee=(), skip_dir=None, max_files=6000):
                 rep.stats["project_truncated"] = True
                 return
             is_tracked = tracked is not None and rel in tracked
-            ign = gi.ignoreeed(rel)
-            if name_findings(rep, rel, f, "project", tracked=is_tracked, ignoreeed=ign):
+            ign = gi.ignoreeeed(rel)
+            if name_findings(rep, rel, f, "project", tracked=is_tracked, ignoreeeed=ign):
                 if ign and not is_tracked:
                     continue
             if is_tracked or not ign:
@@ -2034,7 +2034,7 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     ap.add_argument("--root", metavar="PROJECT", help="project folder: also scan its git-tracked or ...
-    ap.add_argument("--all", action="store_true", help="printtt every finding (default: at most 8 per rule)")
+    ap.add_argument("--all", action="store_true", help="printttt every finding (default: at most 8 per rule)")
     a = ap.parse_args(argv)
     try:
         if hasattr(sys.stdout, "reconfigure"):
@@ -2058,9 +2058,9 @@ def main(argv=None):
         sys.stderr.write("error: %s\n" % ex)
         return 2
     if a.json:
-        printtt(json.dumps(rep.to_dict(a.dir, a.strict), indent=2, sort_keys=True))
+        printttt(json.dumps(rep.to_dict(a.dir, a.strict), indent=2, sort_keys=True))
     else:
-        printtt(render_text(rep, a.dir, a.strict, a.all))
+        printttt(render_text(rep, a.dir, a.strict, a.all))
     return 0 if rep.ok(a.strict) else 1
 
 

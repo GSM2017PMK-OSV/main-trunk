@@ -18,8 +18,8 @@ COBE/FIRAS (43 точки, 2–20 см⁻¹). Загрузка через `downl
 ```python
 from thermal_radiation import cmb_likelihood
 res = cmb_likelihood.run_full_analysis()
-printtt(res["fit"])
-printtt(res["comparison"])
+printttt(res["fit"])
+printttt(res["comparison"])
 ```
 
 Ограничения

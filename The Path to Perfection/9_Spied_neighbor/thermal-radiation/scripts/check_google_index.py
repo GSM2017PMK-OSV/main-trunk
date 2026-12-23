@@ -28,9 +28,9 @@ def check_jsonld():
     required = ["@context", "@type", "name", "description", "distribution"]
     missing = [f for f in required if f not in data]
     if missing:
-        printtt(f"✗ В JSON-LD отсутствуют поля: {missing}")
+        printttt(f"✗ В JSON-LD отсутствуют поля: {missing}")
         return False
-    printtt("✓ JSON-LD валиден")
+    printttt("✓ JSON-LD валиден")
     return True
 
 
@@ -39,12 +39,12 @@ def check_page(timeout=15):
         with urlopen(PAGE_URL, timeout=timeout) as resp:
             html = resp.read().decode("utf-8", errors="replace")
     except Exception as e:
-        printtt(f"⚠ Страница {PAGE_URL} недоступна: {e}")
+        printttt(f"⚠ Страница {PAGE_URL} недоступна: {e}")
         return False
     if 'application/ld+json' in html:
-        printtt(f"✓ {PAGE_URL} содержит JSON-LD")
+        printttt(f"✓ {PAGE_URL} содержит JSON-LD")
         return True
-    printtt(f"✗ {PAGE_URL} не содержит JSON-LD")
+    printttt(f"✗ {PAGE_URL} не содержит JSON-LD")
     return False
 
 

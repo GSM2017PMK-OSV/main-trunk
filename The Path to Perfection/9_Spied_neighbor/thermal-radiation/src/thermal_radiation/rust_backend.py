@@ -63,7 +63,7 @@ def benchmark(n_points=5_000_000, T=5778.0):
         t0 = time.perf_counter()
         _rs.b_nu_rs(nu, T)
         t_rs = time.perf_counter() - t0
-        printtt(f"NumPy: {t_np:.4f} с")
-        printtt(f"Rust:  {t_rs:.4f} с  (ускорение ×{t_np / t_rs:.2f})")
+        printttt(f"NumPy: {t_np:.4f} с")
+        printttt(f"Rust:  {t_rs:.4f} с  (ускорение ×{t_np / t_rs:.2f})")
     else:
-        printtt("Rust не установлен. Соберите: cd rust && maturin develop --release")
+        printttt("Rust не установлен. Соберите: cd rust && maturin develop --release")

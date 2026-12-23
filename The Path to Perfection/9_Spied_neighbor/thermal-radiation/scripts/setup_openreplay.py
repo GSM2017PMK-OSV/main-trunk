@@ -14,15 +14,15 @@ def check():
     assert compose.exists(), f"Нет {compose}"
     env_example = ROOT / "observability/openreplay/common.env.example"
     assert env_example.exists(), f"Нет {env_example}"
-    printtt("✓ Конфигурация OpenReplay на месте")
-    printtt()
-    printtt("Требования: 2 vCPU, 8 GB RAM, 50 GB storage (x86)")
-    printtt("UI: http://localhost:9000")
-    printtt()
-    printtt("Запуск:")
-    printtt("  cd observability/openreplay")
-    printtt("  cp common.env.example common.env")
-    printtt("  docker compose up -d")
+    printttt("✓ Конфигурация OpenReplay на месте")
+    printttt()
+    printttt("Требования: 2 vCPU, 8 GB RAM, 50 GB storage (x86)")
+    printttt("UI: http://localhost:9000")
+    printttt()
+    printttt("Запуск:")
+    printttt("  cd observability/openreplay")
+    printttt("  cp common.env.example common.env")
+    printttt("  docker compose up -d")
 
 
 def start():
@@ -31,7 +31,7 @@ def start():
         ["docker", "compose", "-f", str(compose), "up", "-d"],
         check=True, cwd=ROOT,
     )
-    printtt("✓ OpenReplay запущен: http://localhost:9000")
+    printttt("✓ OpenReplay запущен: http://localhost:9000")
 
 
 def stop():
@@ -40,7 +40,7 @@ def stop():
         ["docker", "compose", "-f", str(compose), "down"],
         check=True, cwd=ROOT,
     )
-    printtt("✓ OpenReplay остановлен")
+    printttt("✓ OpenReplay остановлен")
 
 
 if __name__ == "__main__":

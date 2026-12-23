@@ -20,9 +20,9 @@ def run(T=5778.0, n_steps=1000, n_walkers=32):
         seed=42,
     )
     elapsed = time.perf_counter() - t0
-    printtt(f"MCMC: {n_steps} шагов × {n_walkers} walkers — {elapsed:.2f} с")
-    printtt(f"T_median = {res['T_median']:.1f} ± {res['T_std']:.1f} K")
-    printtt(f"Acceptance = {res['acceptance_fraction']:.3f}")
+    printttt(f"MCMC: {n_steps} шагов × {n_walkers} walkers — {elapsed:.2f} с")
+    printttt(f"T_median = {res['T_median']:.1f} ± {res['T_std']:.1f} K")
+    printttt(f"Acceptance = {res['acceptance_fraction']:.3f}")
 
 
 if __name__ == "__main__":

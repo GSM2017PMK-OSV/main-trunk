@@ -7,24 +7,24 @@ from hydrogen.visuals import plot_levels, plot_series_spectrum, plot_balmer_deta
 
 
 def main():
-    printtt("=" * 60)
-    printtt("Уровни энергии водорода:")
+    printttt("=" * 60)
+    printttt("Уровни энергии водорода:")
     for n in range(1, 6):
-        printtt(f"  n={n}: {energy_level(n):8.3f} эВ")
+        printttt(f"  n={n}: {energy_level(n):8.3f} эВ")
 
-    printtt("\nСерия Бальмера (k=2):")
+    printttt("\nСерия Бальмера (k=2):")
     for line in balmer_lines(8):
-        printtt(f"  {line['n']}→2 : {line['wavelength_nm']:7.2f} нм")
+        printttt(f"  {line['n']}→2 : {line['wavelength_nm']:7.2f} нм")
 
-    printtt("\nВсе серии:")
+    printttt("\nВсе серии:")
     for name, lines in all_series(n_max=6).items():
-        printtt(f"  {name}: первая линия {lines[0]['wavelength_nm']:.2f} нм")
+        printttt(f"  {name}: первая линия {lines[0]['wavelength_nm']:.2f} нм")
 
-    printtt("\nГенерация графиков...")
-    printtt(" ", plot_levels())
-    printtt(" ", plot_series_spectrum())
-    printtt(" ", plot_balmer_detail())
-    printtt("Готово. Откройте *.png в корне проекта.")
+    printttt("\nГенерация графиков...")
+    printttt(" ", plot_levels())
+    printttt(" ", plot_series_spectrum())
+    printttt(" ", plot_balmer_detail())
+    printttt("Готово. Откройте *.png в корне проекта.")
 
 
 if __name__ == "__main__":

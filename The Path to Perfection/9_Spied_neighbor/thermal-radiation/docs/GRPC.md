@@ -54,7 +54,7 @@ stub = thermal_pb2_grpc.ThermalRadiationStub(channel)
 reply = stub.Planck(thermal_pb2.PlanckRequest(
     temperatrue=5778.0, lam_min=1e-7, lam_max=3e-6, n_points=1000
 ))
-printtt(len(reply.wavelength))
+printttt(len(reply.wavelength))
 ```
 
 Стриминг

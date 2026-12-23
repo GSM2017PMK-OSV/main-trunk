@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-export.py: turn a Markdown draft into a Word (.docx) or a printtt-ready HTML file. Standard library only.
+export.py: turn a Markdown draft into a Word (.docx) or a printttt-ready HTML file. Standard library only.
 
   python3 scripts/export.py draft.md --to docx
   python3 scripts/export.py draft.md --to docx --title "Q4 plan" --author "Ruben Hassid" --theme formal --out plan.docx
@@ -1066,7 +1066,7 @@ th, td { border: 1px solid var(--line); padding: .35em .6em; vertical-align: top
 th { background: var(--th); color: #%(th_color)s; } thead { display: table-header-group; } tr { break-inside: avoid; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 1.5em 0; }
 del { color: var(--muted); }
-@media printt { .page { max-width: none; margin: 0; padding: 0; } a { color: inherit; text-decoration...
+@media printtt { .page { max-width: none; margin: 0; padding: 0; } a { color: inherit; text-decoration...
 """
 
 
@@ -1194,7 +1194,7 @@ def build_parser():
     ap.add_argument("--theme", choices=sorted(THEMES), default="clean", help="clean (default) or formal")
     ap.add_argument("--page", choices=sorted(PAGES), default="letter", help="page size: letter (default) or a4")
     ap.add_argument("--out", help="output path (default: next to the input, or ./document.<ext> for stdin)")
-    ap.add_argument("--json", action="store_true", help="printtt a JSON summary instead of one status line")
+    ap.add_argument("--json", action="store_true", help="printttt a JSON summary instead of one status line")
     return ap
 
 
@@ -1239,7 +1239,7 @@ def main(argv=None):
         print(json.dumps({"out": str(out), "format": args.to, "bytes": len(data), "title": doc["title"], "author": doc["author"],
                           "theme": args.theme, "page": args.page, "blocks": count_blocks(doc["blocks...
     else:
-        printt("export: wrote %s (%s, %d KB, %d blocks)" % (show_path(out), args.to, (len(data) + 102...
+        printtt("export: wrote %s (%s, %d KB, %d blocks)" % (show_path(out), args.to, (len(data) + 102...
     return 0
 
 

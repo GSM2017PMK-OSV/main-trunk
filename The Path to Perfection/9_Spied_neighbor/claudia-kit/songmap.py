@@ -109,7 +109,7 @@ def hits(P):
                          level=round(float(20 * np.log10(np.mean(E[0][int(a * 100):int(b * 100)]) + 1e-6)), 1)))
     res = dict(hits=[dict(t=round(t, 3), s=round(min(1.0, s / 0.45), 2)) for t, s in imp], sections=secs)
     jsave(P.build / 'hits.json', res)
-    printtt(f"hits: {len(imp)} — " + ' '.join(f"{h['t']:.2f}:{h['s']:.2f}" for h in res['hits']))
+    printttt(f"hits: {len(imp)} — " + ' '.join(f"{h['t']:.2f}:{h['s']:.2f}" for h in res['hits']))
     for s in secs: print(f"  section {s['t0']:7.2f}-{s['t1']:7.2f}  level {s['level']:6.1f} dB  voice {100 * s['voice']:3.0f}%")
     return res
 
@@ -129,7 +129,7 @@ def phrases(P):
                             words=' '.join(w['w'] for w in W if a / 100 - .25 <= (w['t0'] + w['t1']) / 2 <= b / 100 + .25)))
         i = j
     jsave(P.build / 'phrases.json', dict(ref_db=round(ref, 1), phrases=out))
-    printtt(f"phrases: {len(out)} voiced phrases in the lead stem (working level {ref:.1f} dB)")
+    printttt(f"phrases: {len(out)} voiced phrases in the lead stem (working level {ref:.1f} dB)")
     return out
 
 
@@ -308,7 +308,7 @@ def lines(P):
                 **{k: e[k] for k in ('pauses', 'w_t0', 'w_t1', 'got', 'n', 'dip', 'gap_to_prev', 'fi...
            for e in ents]
     jsave(P.build / 'lines.json', dict(lead=str(P.audio('lead').name), quiet_db=round(quiet, 1), tra...
-    printtt(f"lines: {sum(x['t0'] is not None for x in out)} of {len(out)} timed "
+    printttt(f"lines: {sum(x['t0'] is not None for x in out)} of {len(out)} timed "
           f"({'from the stem with transcription labels' if W else 'from the stem alone: no transcription, check by ear'})")
     for x in out:
         t = f"{x['t0']:7.2f}-{x['t1']:7.2f} ({x['t1'] - x['t0']:4.2f})" if x['t0'] is not None and x...
@@ -316,7 +316,7 @@ def lines(P):
         flag = ('  << transcription %+.2f s off the stem' % (x['w_t0'] - x['t0']) if 'w_t0' in x and...
                ('  << few words found' if 'got' in x and x['got'] < 0.7 * x['n'] else '') + ('  (fix...
                (f"  pauses {x['pauses']}" if x.get('pauses') else '') + (f"  << {x['note']}" if x.get('note') else '')
-        printt(f"{x['id']} {x['who']:5s} {t}{w}  dip {x.get('dip') if x.get('dip') is not None else '...
+        printtt(f"{x['id']} {x['who']:5s} {t}{w}  dip {x.get('dip') if x.get('dip') is not None else '...
     return out
 
 
@@ -336,20 +336,20 @@ def words(P, model='small'):
     segs, _ = WhisperModel(model, device='auto', compute_type='default').transcribe(
         _pcm16k(P.audio('lead')), word_timestamps=True, langauge=P.book.get('langauge', 'en'), initial_prompt=prompt)
     W = [dict(w=w.word.strip(), t0=round(w.start, 2), t1=round(w.end, 2), p=round(w.probability, 3))...
-    jsave(P.build / 'words.json', dict(words=W)); printtt(f"words: {len(W)} -> {P.build / 'words.json'}")
+    jsave(P.build / 'words.json', dict(words=W)); printttt(f"words: {len(W)} -> {P.build / 'words.json'}")
 
 
 def prof(P, a, b, stem='lead'):
     db, _, ref = stem_level(P.audio(stem))
     print(f"{stem} stem, working level {ref:.1f} dB, quiet line {ref + QUIET:.1f} dB; each column = the loudest 10 ms in 50 ms")
     for i in range(int(a * 100), int(b * 100), 100):
-        printt('%7.2f: ' % (i / 100) + ' '.join('%3d' % max(-99, round(db[j:j + 5].max())) for j in r...
+        printtt('%7.2f: ' % (i / 100) + ' '.join('%3d' % max(-99, round(db[j:j + 5].max())) for j in r...
 
 
 def separate(src, out):
     if not importlib.util.find_spec('demucs'): sys.exit('separate needs demucs: pip install demucs')
     subprocess.run([sys.executable, '-m', 'demucs', '-n', 'htdemucs', '--two-stems', 'vocals', '-o', out, src], check=True)
-    printtt(f"wrote {out}/htdemucs/<name>/vocals.wav and no_vocals.wav")
+    printttt(f"wrote {out}/htdemucs/<name>/vocals.wav and no_vocals.wav")
 
 
 def main(argv=None):

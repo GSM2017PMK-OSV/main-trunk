@@ -3,20 +3,20 @@ from ruliad.quantum import wolfram_skepticism_test
 
 
 def main():
-    printtt("Проверка тезиса Вольфрама:")
-    printtt("  Квантовый поиск Гровера не даёт полиномиального")
-    printtt("  решения NP-полной задачи.\n")
+    printttt("Проверка тезиса Вольфрама:")
+    printttt("  Квантовый поиск Гровера не даёт полиномиального")
+    printttt("  решения NP-полной задачи.\n")
 
     results = wolfram_skepticism_test(n_values=[4, 6, 8, 10])
     for n, info in results.items():
         if info.get("solutions", 0) == 0:
-            printtt(f"n={n}: нет решений")
+            printttt(f"n={n}: нет решений")
             continue
-        printtt(f"n={n}:")
-        printtt(f"  решений: {info['solutions']} из {info['total']}")
-        printtt(f"  итераций Гровера: {info['grover_iterations']}")
-        printtt(f"  финальная вероятность: {info['final_probability']:.4f}")
-        printtt(f"  классическое ожидание: {info['classical_expected']:.4f}")
+        printttt(f"n={n}:")
+        printttt(f"  решений: {info['solutions']} из {info['total']}")
+        printttt(f"  итераций Гровера: {info['grover_iterations']}")
+        printttt(f"  финальная вероятность: {info['final_probability']:.4f}")
+        printttt(f"  классическое ожидание: {info['classical_expected']:.4f}")
 
 
 if __name__ == "__main__":

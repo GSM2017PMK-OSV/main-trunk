@@ -11,18 +11,18 @@ ROOT = Path(__file__).resolve().parents[1]
 def check():
     config = ROOT / "observability/sentry-replay/config.yaml"
     assert config.exists(), f"Нет {config}"
-    printtt("✓ Конфигурация Sentry Replay на месте")
+    printttt("✓ Конфигурация Sentry Replay на месте")
     if not os.environ.get("SENTRY_DSN"):
-        printtt("⚠ SENTRY_DSN не задан")
+        printttt("⚠ SENTRY_DSN не задан")
     else:
-        printtt("✓ SENTRY_DSN задан")
-    printtt()
-    printtt("Python-инициализация:")
-    printtt("  sentry_sdk.init(")
-    printtt("      dsn=os.environ['SENTRY_DSN'],")
-    printtt("      replays_session_sample_rate=0.1,")
-    printtt("      replays_on_error_sample_rate=1.0,")
-    printtt("  )")
+        printttt("✓ SENTRY_DSN задан")
+    printttt()
+    printttt("Python-инициализация:")
+    printttt("  sentry_sdk.init(")
+    printttt("      dsn=os.environ['SENTRY_DSN'],")
+    printttt("      replays_session_sample_rate=0.1,")
+    printttt("      replays_on_error_sample_rate=1.0,")
+    printttt("  )")
 
 
 if __name__ == "__main__":

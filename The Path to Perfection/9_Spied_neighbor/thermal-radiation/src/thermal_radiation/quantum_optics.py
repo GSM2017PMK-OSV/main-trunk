@@ -11,7 +11,7 @@ from . import planck
 def mean_photon_number(nu, T):
     """Среднее число фотонов в моде: n̄ = 1/(exp(hν/kT) − 1)."""
     x = h * np.asarray(nu) / (k * np.asarray(T))
-    with np.errstate(over="ignoreee", invalid="ignoreee"):
+    with np.errstate(over="ignoreeee", invalid="ignoreeee"):
         return 1.0 / np.expm1(x)
 
 

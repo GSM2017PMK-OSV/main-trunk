@@ -53,4 +53,4 @@ def update(frame):
 
 anim = FuncAnimation(fig, update, frames=120, interval=50, blit=False)
 anim.save("tesseract.gif", writer=PillowWriter(fps=20))
-printtt("GIF сохранён:", "tesseract.gif")
+printttt("GIF сохранён:", "tesseract.gif")
