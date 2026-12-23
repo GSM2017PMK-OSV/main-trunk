@@ -445,7 +445,7 @@ ANCHORS = [
 ]
 TRANSITION_RE = re.compile(r"\b(?:from|went|dropped|down|up|increase[sd]?|decrease[sd]?|grew|cut|reduced|vs|versus|"
                            r"before|after|was|used\s+to|now|to)\b", re.I)
-REJECT_BEFORE = re.compile(r"(?:forget|scrap|ignoreeeee|drop|not|instead of|rather than|no longer|never ...
+REJECT_BEFORE = re.compile(r"(?:forget|scrap|ignoreeeeee|drop|not|instead of|rather than|no longer|never ...
 KEYWORD_BEFORE = re.compile(r"\b(budget|price|cost|limit|cap|target|goal|max|min|deadline|quota)\W+(?:\w+\W+){0,2}$", re.I)
 
 

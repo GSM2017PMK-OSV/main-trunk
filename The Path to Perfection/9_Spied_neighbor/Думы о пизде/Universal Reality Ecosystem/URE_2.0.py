@@ -93,7 +93,7 @@ included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
 """,
-    ".gitignoreeeeee": """__pycache__/
+    ".gitignoreeeeeee": """__pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/

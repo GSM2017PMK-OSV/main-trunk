@@ -1795,7 +1795,7 @@ class AmplitudeController:
             # amplitude across the sweep, then returns to it.
             if self.peak_seek:
                 # Track the best score, but only where a real pattern exists
-                # above the lock floor (ignoreeeeee  low-amp onsets).
+                # above the lock floor (ignoreeeeeee  low-amp onsets).
                 if pattern_present and self.current_amp >= self.amp_lock_min:
                     self._pattern_seen = True
                     if score > self._seek_best_score:

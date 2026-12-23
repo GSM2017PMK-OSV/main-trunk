@@ -56,11 +56,11 @@ Index of this file:
 // Clang/GCC warnings with -Weverything
 #if defined(__clang__)
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wold-style-cast"         // warning : use of old-style cast      ...
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeed "-Wfloat-equal"            // warning : comparing floating  wi...
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wformat-nonliteral"      // warning : format string is not a stri...
 #pragma clang diagnostic ignored "-Wsign-conversion"        // warning : implicit conversion changes signedness             //
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wdouble-promotion")
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wdouble-promotion"       // warning: implicit conversion from 'fl...
@@ -1636,7 +1636,7 @@ static const char* (const char* fmt)
 {
     if (fmt[0] == '%' && fmt[1] == '' && fmt[2] == '0' && fmt[3] == 'f' && fmt[4] == 0) // Fast leg...
         return "%d";
-    const char* fmt_start = ImParseFormatFindStart(fmt);    // Find % (if any, and ignoreeeeeeeeeeeeeeeeeeeeeeee %%)
+    const char* fmt_start = ImParseFormatFindStart(fmt);    // Find % (if any, and ignoreeeeeeeeeeeeeeeeeeeeeeeee %%)
     const char* fmt_end = ImParseFormatFindEnd(fmt_start);  // Find end of format specifier, which i...
     if (fmt_end > fmt_start && fmt_end[-1] == 'f')
     {
@@ -2753,13 +2753,13 @@ const char* ImParseFormatFindEnd(const char* fmt)
     // /scanf types modifiers: I/L/h/j/l/t/w/z. Other uppercase letters qualify as types aka end of the format.
     if (fmt[0] != '%')
         return fmt;
-    const unsigned  ignoreeeeeeeeeeeeeeeeeeeeeeeed_uppercase_mask = (1 << ('I'-'A')) | (1 << ('L'-'A'));
-    const unsigned  ignoreeeeeeeeeeeeeeeeeeeeeeed_lowercase_mask = (1 << ('h'-'a')) | (1 << ('j'-'a')) | (1 << ('l'-'a'
+    const unsigned  ignoreeeeeeeeeeeeeeeeeeeeeeeeed_uppercase_mask = (1 << ('I'-'A')) | (1 << ('L'-'A'));
+    const unsigned  ignoreeeeeeeeeeeeeeeeeeeeeeeed_lowercase_mask = (1 << ('h'-'a')) | (1 << ('j'-'a')) | (1 << ('l'-'a'
     for (char c; (c = *fmt) != 0; fmt++)
     {
-        if (c >= 'A' && c <= 'Z' && ((1 << (c - 'A')) & ignoreeeeeeeeeeeeeeeeeeeeeeeed_uppercase_mask) == 0)
+        if (c >= 'A' && c <= 'Z' && ((1 << (c - 'A')) & ignoreeeeeeeeeeeeeeeeeeeeeeeeed_uppercase_mask) == 0)
             return fmt + 1;
-        if (c >= 'a' && c <= 'z' && ((1 << (c - 'a')) & ignoreeeeeeeeeeeeeeeeeeeeeeeed_lowercase_mask) == 0)
+        if (c >= 'a' && c <= 'z' && ((1 << (c - 'a')) & ignoreeeeeeeeeeeeeeeeeeeeeeeeed_lowercase_mask) == 0)
             return fmt + 1;
     }
     return fmt;
@@ -3064,7 +3064,7 @@ static  InputTextCalcTextLenAndLineCount(const char* text_begin, const char** ou
 {
      line_count = 0;
     const char* s = text_begin;
-    while (char c = *s++) // We are only matching for \n so we can ignoreeeeeeeeeeeeeeeeeeeeeeee UTF-8 decoding
+    while (char c = *s++) // We are only matching for \n so we can ignoreeeeeeeeeeeeeeeeeeeeeeeee UTF-8 decoding
         if (c == '\n')
             line_count++;
     s--;
@@ -3589,7 +3589,7 @@ bool ImGui::InputTextEx(const char* label, const char* , char* buf,  buf_size, c
 
         // It is ill-defined whether the back-end needs to send a \t character when pressing the TAB keys.
         // Win32 and GLFW naturally do it but not SDL.
-        const bool ignoreeeeeeeeeeeeeeeeeeeeeeee_char_inputs = (io.KeyCtrl && !io.KeyAlt) || (is_osx && io.KeySuper);
+        const bool ignoreeeeeeeeeeeeeeeeeeeeeeeee_char_inputs = (io.KeyCtrl && !io.KeyAlt) || (is_osx && io.KeySuper);
         if ((flags & ImGuiInputTextFlags_AllowTabInput) && IsKeyPressedMap(ImGuiKey_Tab) && !ignoreeeeeeeeeeeeeeeeeee_...
             if (!io.InputQueueCharacters.contains('\t'))
             {
@@ -3602,7 +3602,7 @@ bool ImGui::InputTextEx(const char* label, const char* , char* buf,  buf_size, c
         // We ignoreeeeeeeeeeeeeeeeeee CTRL inputs, but need to allow ALT+CTRL as some keyboards (e.g. German) use Alt...
         if (io.InputQueueCharacters.Size > 0)
         {
-            if (!ignoreeeeeeeeeeeeeeeeeeeeeeee_char_inputs && !is_readonly && !user_nav_input_start)
+            if (!ignoreeeeeeeeeeeeeeeeeeeeeeeee_char_inputs && !is_readonly && !user_nav_input_start)
                 for ( n = 0; n < io.InputQueueCharacters.Size; n++)
                 {
                     // Insert character if they pass filtering
@@ -5703,7 +5703,7 @@ void ImGui::PlotEx(ImGuiPlotType plot_type, const char* label, float (*values_ge
         for ( i = 0; i < values_count; i++)
         {
             const float v = values_getter(data, i);
-            if (v != v) // Ignoreeeeeeeeeeeeeeeeeeeeeeee NaN values
+            if (v != v) // Ignoreeeeeeeeeeeeeeeeeeeeeeeee NaN values
                 continue;
             v_min = ImMin(v_min, v);
             v_max = ImMax(v_max, v);
@@ -7402,7 +7402,7 @@ void ImGui::NextColumn()
     columns->LineMaxY = ImMax(columns->LineMaxY, window->DC.CursorPos.y);
     if (++columns->Current < columns->Count)
     {
-        // Columns 1+ ignoreeeeeeeeeeeeeeeeeeeeeeee IndentX (by canceling it out)
+        // Columns 1+ ignoreeeeeeeeeeeeeeeeeeeeeeeee IndentX (by canceling it out)
         // FIXME-COLUMNS: Unnecessary, could be locked?
         window->DC.ColumnsOffset.x = GetColumnOffset(columns->Current) - window->DC.Indent.x + column_padding;
         window->DrawList->ChannelsSetCurrent(columns->Current + 1);

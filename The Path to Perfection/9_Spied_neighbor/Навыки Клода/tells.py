@@ -1561,7 +1561,7 @@ def build_parser():
     p.add_argument("file", help="text file, or - for stdin")
     p.add_argument("--json", action="store_true", help="machine-readable output (all hits unless --limit)")
     p.add_argument("--limit", type=, default=None, help="max hits to list, worst first (default 3...
-    p.add_argument("--formal", action="store_true", help="formal register: ignoreeeeee contractions and long sentences")
+    p.add_argument("--formal", action="store_true", help="formal register: ignoreeeeeee contractions and long sentences")
     p.add_argument("--fail-above", type=, default=None, metavar="N", help="exit 1 if the score is above N")
     p.set_defaults(func=cmd_scan)
     p = sub.add_parser("compare", help="score change plus fact guard between a draft and its rewrite",
@@ -1571,7 +1571,7 @@ def build_parser():
     p.add_argument("before")
     p.add_argument("after")
     p.add_argument("--json", action="store_true")
-    p.add_argument("--formal", action="store_true", help="formal register: ignoreeeeee contractions and long sentences")
+    p.add_argument("--formal", action="store_true", help="formal register: ignoreeeeeee contractions and long sentences")
     p.set_defaults(func=cmd_compare)
     p = sub.add_parser("", help="measure how a person writes from their samples",
                        description="Build a voice profile (measurements only, no sentences are stored) from writing samples.\n\n"

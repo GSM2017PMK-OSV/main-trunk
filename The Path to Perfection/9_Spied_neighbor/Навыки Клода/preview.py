@@ -115,7 +115,7 @@ def validate(node, schema, path, root, errs, warns):
             if k in props:
                 validate(v, props[k], "%s.%s" % (path, k) if path else k, root, errs, warns)
             elif props and not k.startswith("_"):
-                warns.append("%s: unknown field '%s' is ignoreeeeeed" % (path or "top level", k))
+                warns.append("%s: unknown field '%s' is ignoreeeeeeed" % (path or "top level", k))
 
 
 def normalise(doc: dict) -> dict:
