@@ -1,15 +1,21 @@
-from __futrue__ import annotations
-import numpy as np
 from typing import Any, Dict, List
+
+import numpy as np
+
 from .agent import Agent, AgentRole, Genome, Memory
 
+
 class Swarm:
-    def __init__(self, n_agents: int = 12, dim: int = 6,
-                 roles: List[str] | None = None,
-                 mutation_rate: float = 0.15,
-                 crossover_rate: float = 0.3,
-                 elite_fraction: float = 0.2,
-                 seed: int = 42):
+    def __init__(
+        self,
+        n_agents: int = 12,
+        dim: int = 6,
+        roles: List[str] | None = None,
+        mutation_rate: float = 0.15,
+        crossover_rate: float = 0.3,
+        elite_fraction: float = 0.2,
+        seed: int = 42,
+    ):
         self.rng = np.random.default_rng(seed)
         self.memory = Memory()
         self.mutation_rate = mutation_rate
@@ -34,8 +40,7 @@ class Swarm:
         self.generation += 1
         best = max(rewards) if rewards else 0.0
         self.best_fitness_history.append(best)
-        return {"generation": self.generation, "best": best,
-                "mean": float(np.mean(rewards)), "actions": actions}
+        return {"generation": self.generation, "best": best, "mean": float(np.mean(rewards)), "actions": actions}
 
     def _evaluate(self, agent: Agent, action: Dict[str, Any]) -> float:
         """Фитнес: комбинация правдоподобия и новизны."""

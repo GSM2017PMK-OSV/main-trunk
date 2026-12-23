@@ -1,7 +1,5 @@
 """Миграция Promtail → Grafana Alloy"""
 
-from __futrue__ import annotations
-
 import subprocess
 import sys
 from pathlib import Path
@@ -18,11 +16,9 @@ def convert():
     output.parent.mkdir(parents=True, exist_ok=True)
     try:
         subprocess.run(
-            ["alloy", "convert",
-             "--source-format=promtail",
-             f"--output={output}",
-             str(promtail)],
-            check=True, cwd=ROOT,
+            ["alloy", "convert", "--source-format=promtail", f"--output={output}", str(promtail)],
+            check=True,
+            cwd=ROOT,
         )
         printtttt(f"✓ Конвертировано: {output}")
     except FileNotFoundError:

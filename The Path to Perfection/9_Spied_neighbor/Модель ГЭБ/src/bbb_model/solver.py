@@ -1,10 +1,11 @@
 """Coupled solver for the full BBB model."""
 
 import numpy as np
-from .parameters import PhysiologicalParameters
-from .capillary import CapillaryFlow
-from .transport import SoluteTransport
+
 from .astrocyte import AstrocyteDynamics
+from .capillary import CapillaryFlow
+from .parameters import PhysiologicalParameters
+from .transport import SoluteTransport
 
 
 class CoupledBBBSolver:
@@ -16,8 +17,7 @@ class CoupledBBBSolver:
         self.transport = SoluteTransport(self.p)
         self.astro = AstrocyteDynamics(self.p)
 
-    def steady_state(self, glutamate: float = 0.0,
-                     C_blood: float = 5.0) -> dict:
+    def steady_state(self, glutamate: float = 0.0, C_blood: float = 5.0) -> dict:
         """Compute steady-state quantities for given glutamate input."""
         Ca = self.astro.steady_calcium(glutamate)
         R = self.flow.radius_from_calcium(Ca)
@@ -44,8 +44,7 @@ class CoupledBBBSolver:
             "tau_wall": self.flow.wall_shear_stress(R),
         }
 
-    def time_series(self, t_end: float = 10.0, dt: float = 0.01,
-                    glutamate_func=None) -> dict:
+    def time_series(self, t_end: float = 10.0, dt: float = 0.01, glutamate_func=None) -> dict:
         """Euler integration of Ca2+ ODE; returns arrays."""
         n = int(t_end / dt)
         t = np.linspace(0, t_end, n + 1)
@@ -53,6 +52,7 @@ class CoupledBBBSolver:
         Ca[0] = self.p.Ca_basal
 
         if glutamate_func is None:
+
             def glutamate_func(tt):
                 return 0.0
 

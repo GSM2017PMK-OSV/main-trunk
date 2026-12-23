@@ -1,7 +1,7 @@
 import pytest
-from hydrogen.zeeman import zeeman_normal_eV, zeeman_anomalous_eV, MU_B
 from hydrogen.constants import E_CHARGE
 from hydrogen.stark import stark_quadratic_ground_eV
+from hydrogen.zeeman import MU_B, zeeman_normal_eV
 
 
 def test_zeeman_mu_b():

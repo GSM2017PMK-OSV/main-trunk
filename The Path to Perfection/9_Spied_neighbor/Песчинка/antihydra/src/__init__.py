@@ -1,9 +1,10 @@
 """
 Единая Модель Дискретной Топологической Динамики (ЕМДТД)
 """
-from .model import AntihydraModel
-from .invariant import archimedes_invariant
+
 from .group_theory import RubikGroup
+from .invariant import archimedes_invariant
+from .model import AntihydraModel
 from .topology import APP_Topology
 
 __all__ = [

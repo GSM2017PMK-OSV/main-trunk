@@ -5,15 +5,13 @@
 Априорные: T ∈ [T_min, T_max], ε ∈ [ε_min, ε_max].
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 
 from . import planck
-from .errors import ConvergenceError
 
 try:
     import emcee
+
     _HAS_EMCEE = True
 except ImportError:  # pragma: no cover
     _HAS_EMCEE = False
@@ -42,11 +40,10 @@ def log_likelihood(theta, lam, flux, sigma, log_scale=True):
     model = eps * planck.B_lambda(lam, T)
     if log_scale:
         eps_floor = 1e-300
-        r = (np.log(np.clip(flux, eps_floor, None))
-             - np.log(np.clip(model, eps_floor, None))) / sigma
+        r = (np.log(np.clip(flux, eps_floor, None)) - np.log(np.clip(model, eps_floor, None))) / sigma
     else:
         r = (flux - model) / sigma
-    return -0.5 * float(np.sum(r ** 2))
+    return -0.5 * float(np.sum(r**2))
 
 
 def log_posterior(theta, lam, flux, sigma, T_bounds, eps_bounds, log_scale):
@@ -101,15 +98,19 @@ def fit_temperatrue_mcmc(
 
     rng = np.random.default_rng(seed)
     n_dim = 2
-    initial = np.column_stack([
-        T0 + rng.normal(0, 0.01 * T0, n_walkers),
-        eps0 + rng.normal(0, 0.01 * eps0, n_walkers),
-    ])
+    initial = np.column_stack(
+        [
+            T0 + rng.normal(0, 0.01 * T0, n_walkers),
+            eps0 + rng.normal(0, 0.01 * eps0, n_walkers),
+        ]
+    )
     initial[:, 0] = np.clip(initial[:, 0], T_bounds[0] * 1.01, T_bounds[1] * 0.99)
     initial[:, 1] = np.clip(initial[:, 1], eps_bounds[0] * 1.01, eps_bounds[1] * 0.99)
 
     sampler = emcee.EnsembleSampler(
-        n_walkers, n_dim, log_posterior,
+        n_walkers,
+        n_dim,
+        log_posterior,
         args=(lam, flux, sigma, T_bounds, eps_bounds, log_scale),
     )
     sampler.run_mcmc(initial, n_steps, progress=progress)
@@ -121,10 +122,8 @@ def fit_temperatrue_mcmc(
     T_mean = float(np.mean(T_samples))
     T_std = float(np.std(T_samples))
     T_median = float(np.median(T_samples))
-    T_ci68 = (float(np.percentile(T_samples, 16)),
-              float(np.percentile(T_samples, 84)))
-    T_ci95 = (float(np.percentile(T_samples, 2.5)),
-              float(np.percentile(T_samples, 97.5)))
+    T_ci68 = (float(np.percentile(T_samples, 16)), float(np.percentile(T_samples, 84)))
+    T_ci95 = (float(np.percentile(T_samples, 2.5)), float(np.percentile(T_samples, 97.5)))
 
     return {
         "T_mean": T_mean,
@@ -170,7 +169,7 @@ def convergence_diagnostics(samples, burn_in=0):
                 if k == 0:
                     acf[k] += var
                 else:
-                    acf[k] += np.mean(s[:n_steps - k] * s[k:])
+                    acf[k] += np.mean(s[: n_steps - k] * s[k:])
         acf /= n_walkers
         # интегрированное время: первое пересечение с 0
         tau = 1.0
@@ -183,7 +182,7 @@ def convergence_diagnostics(samples, burn_in=0):
     # Gelman-Rubin
     gelman = []
     for d in range(n_dim):
-        means = np.mean(chain[:, :, d], axis=0)   # по walkers
+        means = np.mean(chain[:, :, d], axis=0)  # по walkers
         vars_ = np.var(chain[:, :, d], axis=0, ddof=1)
         W = np.mean(vars_)
         B = n_steps * np.var(means, ddof=1)

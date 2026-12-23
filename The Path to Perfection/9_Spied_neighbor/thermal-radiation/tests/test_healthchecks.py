@@ -13,9 +13,7 @@ def test_healthchecks_config():
 
 
 def test_checks_have_schedule():
-    data = json.loads(
-        (ROOT / "observability/healthchecks/checks.json").read_text()
-    )
+    data = json.loads((ROOT / "observability/healthchecks/checks.json").read_text())
     for check in data["checks"]:
         assert "schedule" in check
         assert "timeout" in check

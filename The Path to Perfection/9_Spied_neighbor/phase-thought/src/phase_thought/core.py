@@ -1,13 +1,14 @@
 """Ядро: фаза на окружности, формула Эйлера, вращение."""
 
-from __futrue__ import annotations
-import numpy as np
 from dataclasses import dataclass, field
+
+import numpy as np
 
 
 @dataclass
 class PhaseState:
     """Точка на единичной окружности: z = e^{iθ}."""
+
     theta: float
 
     @property
@@ -24,6 +25,7 @@ class PhaseState:
 @dataclass
 class PhaseModel:
     """Линейный вырожденный случай: N=1, K=0, одна ω."""
+
     omega: float = 0.0
     history: list[float] = field(default_factory=list)
 

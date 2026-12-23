@@ -12,9 +12,7 @@ def test_coroot_compose_exists():
 
 
 def test_coroot_compose_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/coroot/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/coroot/docker-compose.yml").read_text())
     assert "services" in data
     for svc in ["coroot", "node-agent", "cluster-agent"]:
         assert svc in data["services"]

@@ -4,6 +4,7 @@ All series — Лайман (k=1), Бальмер (k=2), Пашен (k=3),
 Брэккет (k=4), Пфунд (k=5), Хамфри (k=6) — порождены
 одной формулой; k задаёт нижний уровень.
 """
+
 from .constants import R_H
 
 # Именованные серии
@@ -49,20 +50,21 @@ def series_lines(k: int, n_max: int = 20) -> list[dict]:
         raise ValueError("n_max must be > k")
     out = []
     for n in range(k + 1, n_max + 1):
-        out.append({
-            "series": SERIES.get(k, f"k={k}"),
-            "k": k,
-            "n": n,
-            "wavelength_nm": wavelength_nm(k, n),
-            "wavenumber": wavenumber(k, n),
-        })
+        out.append(
+            {
+                "series": SERIES.get(k, f"k={k}"),
+                "k": k,
+                "n": n,
+                "wavelength_nm": wavelength_nm(k, n),
+                "wavenumber": wavenumber(k, n),
+            }
+        )
     return out
 
 
 def all_series(n_max: int = 12, k_max: int = 6) -> dict:
     """Полная система серий: {имя: [линии]}."""
-    return {SERIES.get(k, f"k={k}"): series_lines(k, n_max)
-            for k in range(1, k_max + 1)}
+    return {SERIES.get(k, f"k={k}"): series_lines(k, n_max) for k in range(1, k_max + 1)}
 
 
 # Частные удобные обёртки

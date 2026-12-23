@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Генерация Colab-ссылок и бейджей для ноутбуков."""
 
-from __futrue__ import annotations
-
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,9 +34,7 @@ def generate_readme_block():
 def write_colab_readme():
     out = ROOT / "colab" / "README.md"
     content = (
-        "# Google Colab\n\n"
-        + generate_readme_block()
-        + "\n\n## Установка в Colab\n\n"
+        "# Google Colab\n\n" + generate_readme_block() + "\n\n## Установка в Colab\n\n"
         "```python\n"
         "!pip install thermal-radiation\n"
         "```\n\n"

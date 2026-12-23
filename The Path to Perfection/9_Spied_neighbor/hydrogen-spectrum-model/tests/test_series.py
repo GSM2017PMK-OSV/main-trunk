@@ -1,5 +1,5 @@
 import pytest
-from hydrogen import wavelength_nm, wavenumber, series_lines, all_series, R_H
+from hydrogen import R_H, all_series, series_lines, wavelength_nm, wavenumber
 
 
 def test_balmer_halpha():
@@ -18,7 +18,7 @@ def test_paschen_alpha():
 
 
 def test_wavenumber_formula():
-    assert wavenumber(2, 3) == pytest.approx(R_H * (1/4 - 1/9), rel=1e-12)
+    assert wavenumber(2, 3) == pytest.approx(R_H * (1 / 4 - 1 / 9), rel=1e-12)
 
 
 def test_limit_convergence():

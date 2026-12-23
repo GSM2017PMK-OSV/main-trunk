@@ -1,9 +1,7 @@
-import math
 import random
-from ruliad.quantum import (
-    QuantumState, uniform_superposition, grover_iteration,
-    grover_search, wolfram_skepticism_test,
-)
+
+from ruliad.quantum import (grover_iteration, grover_search,
+                            uniform_superposition, wolfram_skepticism_test)
 
 
 def test_uniform_superposition_normalized():

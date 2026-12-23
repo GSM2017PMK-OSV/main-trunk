@@ -6,8 +6,6 @@
 - предельные переходы Планк → Рэлей—Джинс и Планк → Вин.
 """
 
-from __futrue__ import annotations
-
 import sympy as sp
 
 
@@ -17,20 +15,18 @@ def derive_stefan_boltzmann():
     ∫₀^∞ x³/(e^x − 1) dx = π⁴/15.
     """
     x = sp.symbols("x", positive=True)
-    integral = sp.integrate(x ** 3 / (sp.exp(x) - 1), (x, 0, sp.oo))
+    integral = sp.integrate(x**3 / (sp.exp(x) - 1), (x, 0, sp.oo))
     # integral = π⁴/15
     h, k, c = sp.symbols("h k c", positive=True)
     # u(ν) = (8πhν³/c³)/(e^{hν/kT} − 1); после замены x = hν/kT:
     # u_total = (8π/c³)(kT/h)⁴ ∫ x³/(e^x−1) dx · h
     # M = (c/4) u_total = σ T⁴
-    sigma_expr = sp.simplify(
-        (c / 4) * (8 * sp.pi / c ** 3) * (k / h) ** 4 * h * integral
-    )
+    sigma_expr = sp.simplify((c / 4) * (8 * sp.pi / c**3) * (k / h) ** 4 * h * integral)
     return {
         "integral": integral,
         "sigma": sigma_expr,
-        "expected": 2 * sp.pi ** 5 * k ** 4 / (15 * h ** 3 * c ** 2),
-        "match": sp.simplify(sigma_expr - 2 * sp.pi ** 5 * k ** 4 / (15 * h ** 3 * c ** 2)) == 0,
+        "expected": 2 * sp.pi**5 * k**4 / (15 * h**3 * c**2),
+        "match": sp.simplify(sigma_expr - 2 * sp.pi**5 * k**4 / (15 * h**3 * c**2)) == 0,
     }
 
 
@@ -41,7 +37,7 @@ def derive_wien_shift():
     Решается численно: x_max ≈ 4.965114231744276.
     """
     x = sp.symbols("x", positive=True)
-    f = x ** 3 / (sp.exp(x) - 1)
+    f = x**3 / (sp.exp(x) - 1)
     df = sp.diff(f, x)
     # Упрощаем: числитель = 0
     numer = sp.simplify(sp.together(df).as_numer_denom()[0])
@@ -60,8 +56,8 @@ def limit_rayleigh_jeans():
     Планк → Рэлей—Джинс при hν ≪ kT.
     """
     x = sp.symbols("x", positive=True)
-    planck_factor = x ** 3 / (sp.exp(x) - 1)
-    rj_factor = x ** 2
+    planck_factor = x**3 / (sp.exp(x) - 1)
+    rj_factor = x**2
     ratio = sp.limit(planck_factor / rj_factor, x, 0)
     return {"limit": ratio, "ok": ratio == 1}
 
@@ -72,8 +68,8 @@ def limit_wien():
     Планк → Вин при hν ≫ kT.
     """
     x = sp.symbols("x", positive=True)
-    planck_factor = x ** 3 / (sp.exp(x) - 1)
-    wien_factor = x ** 3 * sp.exp(-x)
+    planck_factor = x**3 / (sp.exp(x) - 1)
+    wien_factor = x**3 * sp.exp(-x)
     ratio = sp.limit(planck_factor / wien_factor, x, sp.oo)
     return {"limit": ratio, "ok": ratio == 1}
 

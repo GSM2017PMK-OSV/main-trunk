@@ -12,18 +12,14 @@ def test_alertmanager_exists():
 
 
 def test_alertmanager_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/alertmanager/alertmanager.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/alertmanager/alertmanager.yml").read_text())
     assert "route" in data
     assert "receivers" in data
     assert "inhibit_rules" in data
 
 
 def test_alertmanager_receivers():
-    data = yaml.safe_load(
-        (ROOT / "observability/alertmanager/alertmanager.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/alertmanager/alertmanager.yml").read_text())
     names = [r["name"] for r in data["receivers"]]
     for expected in ["default", "critical", "warning", "info", "slo"]:
         assert expected in names

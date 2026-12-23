@@ -1,9 +1,8 @@
 """Мост к Rust-расширению (если установлено)."""
 
-from __futrue__ import annotations
-
 try:
     import ruliad_rs
+
     RUST_AVAILABLE = True
 except ImportError:
     RUST_AVAILABLE = False
@@ -17,12 +16,13 @@ def run_rule110_rust(initial: np.ndarray, steps: int) -> np.ndarray:
     if RUST_AVAILABLE:
         return np.asarray(ruliad_rs.run_rule110_batch(initial, steps))
     from .accelerated import run_rule110_batch
+
     return run_rule110_batch(initial, steps)
 
 
-def benchmark_rust_vs_python(width: int = 512, steps: int = 500,
-                             batch: int = 256) -> dict:
+def benchmark_rust_vs_python(width: int = 512, steps: int = 500, batch: int = 256) -> dict:
     import time
+
     from .accelerated import run_rule110_batch as np_run
 
     init = np.zeros((batch, width), dtype=np.uint8)
@@ -33,8 +33,11 @@ def benchmark_rust_vs_python(width: int = 512, steps: int = 500,
     t_np = time.perf_counter() - t0
 
     result = {
-        "width": width, "steps": steps, "batch": batch,
-        "numpy_sec": t_np, "rust_available": RUST_AVAILABLE,
+        "width": width,
+        "steps": steps,
+        "batch": batch,
+        "numpy_sec": t_np,
+        "rust_available": RUST_AVAILABLE,
     }
 
     if RUST_AVAILABLE:

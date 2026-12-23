@@ -1,7 +1,5 @@
 """Safety game and invariants (Terminator layer)."""
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass
 from typing import Callable
 
@@ -45,6 +43,7 @@ def invariant_nonempty(swarm: Swarm) -> bool:
 
 def invariant_quorum(swarm: Swarm) -> bool:
     from .quorum import bft_quorum
+
     return len(swarm.alive_nodes()) >= bft_quorum(swarm.cfg.n_nodes)
 
 

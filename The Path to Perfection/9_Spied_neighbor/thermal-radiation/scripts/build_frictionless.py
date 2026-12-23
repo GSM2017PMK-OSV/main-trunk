@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Генерирует data/datapackage.json из реальных CSV."""
 
-from __futrue__ import annotations
-
 import csv
 import json
 from pathlib import Path
@@ -40,14 +38,16 @@ def build_datapackage():
             printtttt(f"⚠ Нет {path}")
             continue
         fields = infer_schema(path)
-        resources.append({
-            "name": name.replace(".csv", ""),
-            "path": name,
-            "format": "csv",
-            "mediatype": "text/csv",
-            "encoding": "utf-8",
-            "schema": {"fields": fields},
-        })
+        resources.append(
+            {
+                "name": name.replace(".csv", ""),
+                "path": name,
+                "format": "csv",
+                "mediatype": "text/csv",
+                "encoding": "utf-8",
+                "schema": {"fields": fields},
+            }
+        )
 
     datapackage = {
         "name": "thermal-radiation-datasets",

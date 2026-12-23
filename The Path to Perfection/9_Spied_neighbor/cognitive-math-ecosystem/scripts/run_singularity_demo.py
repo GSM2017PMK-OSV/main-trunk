@@ -1,15 +1,15 @@
 """Демо сингулярного развития (self-improving loop)."""
+
 import logging
-from cme import Params, State, CMEClient, lnK
+
+from cme import CMEClient, Params, State, lnK
 from cme.optimizer import OptimizerConfig
 from cme.singularity import SingularityConfig, run_singularity
 
-logging.basicConfig(level=logging.INFO,
-                    format="%(asctime)s %(name)s %(levelname)s %(message)s")
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
 p = Params()
-client = CMEClient(p, State(F=2.0, U=0.5, V=0.2,
-                             H=0.3 * lnK(p), S=0.2))
+client = CMEClient(p, State(F=2.0, U=0.5, V=0.2, H=0.3 * lnK(p), S=0.2))
 
 cfg = SingularityConfig(
     generations=8,

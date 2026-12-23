@@ -1,7 +1,7 @@
 """Plot BBB model results."""
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from bbb_model import CoupledBBBSolver
 
 

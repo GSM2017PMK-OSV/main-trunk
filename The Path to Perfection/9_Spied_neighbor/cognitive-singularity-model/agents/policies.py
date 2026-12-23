@@ -3,6 +3,7 @@
 import numpy as np
 from agents.env import ACTIONS
 
+
 class HeuristicPolicy:
     """Если ξ мало — структурировать. Если Λ мало — делегировать/фокусировать."""
 
@@ -20,6 +21,7 @@ class HeuristicPolicy:
         if p.C_max < 12.0:
             return ACTIONS.index("expand")
         return ACTIONS.index("wait")
+
 
 class RandomPolicy:
     def __init__(self, seed=0):

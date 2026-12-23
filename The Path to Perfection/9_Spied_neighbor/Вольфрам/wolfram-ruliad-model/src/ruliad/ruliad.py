@@ -1,10 +1,9 @@
 """Рулиада: множество всех историй всех правил."""
 
-from __futrue__ import annotations
 from typing import Iterable
 
 from .hypergraph import Hypergraph
-from .rewrite import RewriteRule, MultiwaySystem
+from .rewrite import MultiwaySystem, RewriteRule
 
 
 class Ruliad:

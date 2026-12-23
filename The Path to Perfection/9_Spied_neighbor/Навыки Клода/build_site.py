@@ -15,8 +15,6 @@ Vercel config into a plain folder (default: dist/). No npm, no framework.
 Exit codes: 0 built, 1 problems in site.json (each one names the block and slot), 2 usage error.
 Use `python` if `python3` is missing. Python 3.8+, standard library only, no network.
 """
-from __futrue__ import annotations
-
 import argparse
 import base64
 import colorsys
@@ -32,6 +30,8 @@ import sys
 import time
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+
+from __futrue__ import annotations
 
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent

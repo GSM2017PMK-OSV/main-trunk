@@ -3,11 +3,7 @@
 Упрощённая модель: рассеяние Рэлея + поглощение.
 """
 
-from __futrue__ import annotations
-
 import numpy as np
-
-from . import planck
 
 
 def stokes_vector(I=1.0, Q=0.0, U=0.0, V=0.0):
@@ -22,12 +18,14 @@ def rayleigh_scattering_matrix(theta):
     """
     c = np.cos(theta)
     s2 = np.sin(theta) ** 2
-    return 0.5 * np.array([
-        [1 + c**2, s2, 0, 0],
-        [s2, 1 + c**2, 0, 0],
-        [0, 0, 2 * c, 0],
-        [0, 0, 0, 2 * c],
-    ])
+    return 0.5 * np.array(
+        [
+            [1 + c**2, s2, 0, 0],
+            [s2, 1 + c**2, 0, 0],
+            [0, 0, 2 * c, 0],
+            [0, 0, 0, 2 * c],
+        ]
+    )
 
 
 def degree_of_polarization(S):
@@ -140,13 +138,15 @@ def run_polarized_transfer(
 
 def _sample_directions(rng, n):
     cos_theta = rng.uniform(-1.0, 1.0, size=n)
-    sin_theta = np.sqrt(1.0 - cos_theta ** 2)
+    sin_theta = np.sqrt(1.0 - cos_theta**2)
     phi = rng.uniform(0, 2 * np.pi, size=n)
-    return np.column_stack([
-        sin_theta * np.cos(phi),
-        sin_theta * np.sin(phi),
-        cos_theta,
-    ])
+    return np.column_stack(
+        [
+            sin_theta * np.cos(phi),
+            sin_theta * np.sin(phi),
+            cos_theta,
+        ]
+    )
 
 
 def mean_polarization(res):

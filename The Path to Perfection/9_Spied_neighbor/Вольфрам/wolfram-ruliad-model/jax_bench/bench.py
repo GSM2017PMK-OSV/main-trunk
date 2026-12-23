@@ -12,11 +12,10 @@ JAX автоматически выбирает бэкенд:
     pip install "jax[tpu]"
 """
 
-from __futrue__ import annotations
-
 try:
     import jax
     import jax.numpy as jnp
+
     JAX_AVAILABLE = True
 except ImportError:
     JAX_AVAILABLE = False
@@ -24,6 +23,7 @@ except ImportError:
     jnp = None
 
 import time
+
 import numpy as np
 
 
@@ -54,10 +54,7 @@ def run_batch_jax(initial, steps: int):
 
         hist = jnp.zeros((n, *x.shape), dtype=x.dtype)
         (final_hist, _), _ = jax.lax.scan(
-            lambda carry, _: (
-                (carry[0].at[0].set(carry[1]), step(carry[1])),
-                None
-            ),
+            lambda carry, _: ((carry[0].at[0].set(carry[1]), step(carry[1])), None),
             (hist, x),
             None,
             length=n,
@@ -79,8 +76,7 @@ def backend_info() -> dict:
     }
 
 
-def benchmark_jax(width: int = 512, steps: int = 500,
-                  batch: int = 256) -> dict:
+def benchmark_jax(width: int = 512, steps: int = 500, batch: int = 256) -> dict:
     if not JAX_AVAILABLE:
         return {"available": False}
 
@@ -99,17 +95,18 @@ def benchmark_jax(width: int = 512, steps: int = 500,
     return {
         "available": True,
         "backend": jax.default_backend(),
-        "width": width, "steps": steps, "batch": batch,
+        "width": width,
+        "steps": steps,
+        "batch": batch,
         "jax_sec": t_jax,
         "history_shape": tuple(result.shape),
     }
 
 
-def benchmark_all_backends(width: int = 512, steps: int = 500,
-                           batch: int = 256) -> dict:
+def benchmark_all_backends(width: int = 512, steps: int = 500, batch: int = 256) -> dict:
     """Сравнение: numpy, JAX, Rust (если есть)."""
     from ruliad.accelerated import run_rule110_batch as np_run
-    from ruliad.rust_bridge import run_rule110_rust, RUST_AVAILABLE
+    from ruliad.rust_bridge import RUST_AVAILABLE, run_rule110_rust
 
     init = np.zeros((batch, width), dtype=np.uint8)
     init[:, width // 2] = 1

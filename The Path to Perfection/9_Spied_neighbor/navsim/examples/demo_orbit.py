@@ -1,12 +1,12 @@
 """Демо: вода → поверхность → орбита."""
-import numpy as np
+
 import matplotlib.pyplot as plt
-from navsim import Config, EKF, IMU, RTK, DVL
-from navsim.orbit import kepler_to_rv, propagate_j2, MU_EARTH
+import numpy as np
+from navsim import DVL, IMU, RTK, Config
 from navsim.gnss_space import SpaceGNSS
+from navsim.orbit import kepler_to_rv
 from navsim.sttracker import StarTracker
-from navsim.transition import TransitionManager, Phase
-from navsim.frames import euler_to_rot
+from navsim.transition import TransitionManager
 
 cfg = Config()
 rng = np.random.default_rng(cfg.seed)

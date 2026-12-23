@@ -3,12 +3,9 @@
 import json
 from typing import Any, Mapping
 
-from absl import app
-from absl import flags
-from absl import logging
-from etils import epath
-
 import mlcroissant as mlc
+from absl import app, flags, logging
+from etils import epath
 from mlcroissant._src.tests.records import record_to_python
 
 _NUM_MAX_RECORDS = 10

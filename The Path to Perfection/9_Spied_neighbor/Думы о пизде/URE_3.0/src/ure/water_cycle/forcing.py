@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True)
 class WeatherForcing:
     precipitation_mm_day: float

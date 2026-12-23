@@ -1,14 +1,23 @@
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from typing import Any
 from uuid import uuid4
 
 ROLES = {"FATHER", "MOTHER", "SON", "DAUGHTER", "SYSTEM"}
 MESSAGE_TYPES = {
-    "GOAL", "OBSERVATION", "TASK_PROPOSAL", "APPROVAL_REQUEST",
-    "APPROVAL_GRANTED", "EXECUTE", "RESULT", "TELEMETRY",
-    "AUDIT_EVENT", "ERROR", "STOP"
+    "GOAL",
+    "OBSERVATION",
+    "TASK_PROPOSAL",
+    "APPROVAL_REQUEST",
+    "APPROVAL_GRANTED",
+    "EXECUTE",
+    "RESULT",
+    "TELEMETRY",
+    "AUDIT_EVENT",
+    "ERROR",
+    "STOP",
 }
+
 
 @dataclass
 class Message:

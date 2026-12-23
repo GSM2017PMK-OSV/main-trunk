@@ -11,16 +11,15 @@
     capability_{k+1} = capability_k + alpha * improvement_k
     improvement_k = max_{pi in mutations} score(pi)
 """
-from __futrue__ import annotations
-from dataclasses import dataclass, field, asdict
+
+from dataclasses import asdict, dataclass, field
 from typing import Any
+
 import numpy as np
 
-from .potential import Params, lnK
-from .model import State, simulate, const_control
 from .analysis import equilibrium, health_conditions
-from .optimizer import OptimizerConfig
-from .singularity import SingularityConfig, critical_gain
+from .model import State, const_control, simulate
+from .potential import Params, lnK
 
 
 @dataclass
@@ -39,8 +38,9 @@ class SelfImproveConfig:
 @dataclass
 class Policy:
     """Линейная политика: u = clip(w @ obs_featrues + b)."""
-    w: np.ndarray            # (4, d_featrues)
-    b: np.ndarray            # (4,)
+
+    w: np.ndarray  # (4, d_featrues)
+    b: np.ndarray  # (4,)
     capability: float = 1.0
 
     def act(self, featrues: np.ndarray) -> tuple[float, float, float, float]:
@@ -70,21 +70,29 @@ class SelfImproveResult:
     config: dict = field(default_factory=dict)
 
 
-def _featrues(state: State, A: float, L: float, Ad: float, Ar: float,
-              p: Params) -> np.ndarray:
+def _featrues(state: State, A: float, L: float, Ad: float, Ar: float, p: Params) -> np.ndarray:
     eq = equilibrium(A, L, Ad, Ar, p)
-    return np.array([
-        state.F, state.U, state.V, state.H, state.S,
-        eq["V"], eq["H"], eq["S"],
-        np.log1p(A), L, np.log1p(Ad), np.log1p(Ar),
-    ], dtype=float)
+    return np.array(
+        [
+            state.F,
+            state.U,
+            state.V,
+            state.H,
+            state.S,
+            eq["V"],
+            eq["H"],
+            eq["S"],
+            np.log1p(A),
+            L,
+            np.log1p(Ad),
+            np.log1p(Ar),
+        ],
+        dtype=float,
+    )
 
 
-def _score_policy(policy: Policy, x0: np.ndarray, p: Params,
-                  cfg: SelfImproveConfig) -> tuple[float, bool]:
-    feats = np.array([x0[0], x0[1], x0[2], x0[3], x0[4],
-                      0.6, 0.5 * lnK(p), 0.1,
-                      0.0, 1.0, 0.0, 0.0])
+def _score_policy(policy: Policy, x0: np.ndarray, p: Params, cfg: SelfImproveConfig) -> tuple[float, bool]:
+    feats = np.array([x0[0], x0[1], x0[2], x0[3], x0[4], 0.6, 0.5 * lnK(p), 0.1, 0.0, 1.0, 0.0, 0.0])
     u = policy.act(feats)
     A, L, Ad, Ar = u
     ctrl = const_control(A, L, Ad, Ar)
@@ -101,8 +109,7 @@ def _score_policy(policy: Policy, x0: np.ndarray, p: Params,
     return j, ok, improvement
 
 
-def run(p: Params | None = None, cfg: SelfImproveConfig | None = None,
-        **overrides) -> dict[str, Any]:
+def run(p: Params | None = None, cfg: SelfImproveConfig | None = None, **overrides) -> dict[str, Any]:
     p = p or Params()
     cfg = cfg or SelfImproveConfig()
     for k, v in overrides.items():
@@ -135,9 +142,10 @@ def run(p: Params | None = None, cfg: SelfImproveConfig | None = None,
         scored.sort(key=lambda x: x[0])
 
         best_j, best_ok, best_improvement, best_pol = scored[0]
-        cap = min(cfg.capability_cap,
-                  (cap_history[-1] if cap_history else cfg.initial_capability)
-                  * (1.0 + 0.2 * best_improvement))
+        cap = min(
+            cfg.capability_cap,
+            (cap_history[-1] if cap_history else cfg.initial_capability) * (1.0 + 0.2 * best_improvement),
+        )
         cap_history.append(cap)
         best_J_history.append(float(best_j))
         health_ok_history.append(bool(best_ok))
@@ -171,9 +179,7 @@ def run(p: Params | None = None, cfg: SelfImproveConfig | None = None,
         "capability_history": cap_history,
         "best_J_history": best_J_history,
         "health_ok_history": health_ok_history,
-        "final_policy": {"w": best_pol.w.tolist(),
-                         "b": best_pol.b.tolist(),
-                         "capability": best_pol.capability},
+        "final_policy": {"w": best_pol.w.tolist(), "b": best_pol.b.tolist(), "capability": best_pol.capability},
         "singularity_phase": phase,
         "config": asdict(cfg),
         "result": SelfImproveResult(
@@ -181,8 +187,7 @@ def run(p: Params | None = None, cfg: SelfImproveConfig | None = None,
             capability_history=cap_history,
             best_J_history=best_J_history,
             health_ok_history=health_ok_history,
-            final_policy={"w": best_pol.w.tolist(),
-                          "b": best_pol.b.tolist()},
+            final_policy={"w": best_pol.w.tolist(), "b": best_pol.b.tolist()},
             singularity_phase=phase,
             config=asdict(cfg),
         ),

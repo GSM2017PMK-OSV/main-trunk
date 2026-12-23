@@ -1,18 +1,23 @@
 """Полный цикл заливки бетона: подготовка → замес → заливка → утрамбовка → выравнивание → высыхание"""
 
-from .ingredients import build_kit
-from .mixing import ConcreteMixer
 from .compaction import Compaction
-from .leveling import Leveling
 from .curing import Curing
+from .ingredients import build_kit
+from .leveling import Leveling
+from .mixing import ConcreteMixer
 
 
 class ConcretePouring:
     """Полный цикл работ с бетоном."""
 
-    def __init__(self, volume_m3: float, ambient_temp_c: float = 15,
-                 grade: str = "M300", mixer_method: str = "бетономешалка",
-                 compaction_method: str = "вибратор"):
+    def __init__(
+        self,
+        volume_m3: float,
+        ambient_temp_c: float = 15,
+        grade: str = "M300",
+        mixer_method: str = "бетономешалка",
+        compaction_method: str = "вибратор",
+    ):
         self.volume_m3 = volume_m3
         self.ambient_temp_c = ambient_temp_c
         self.grade = grade

@@ -1,7 +1,7 @@
 """Обучение: настройка K и шума. Отец отпускает руль."""
 
-from __futrue__ import annotations
 import numpy as np
+
 from .field import PhaseField
 
 
@@ -24,7 +24,7 @@ def train_field(
     return {
         "history": history,
         "final_order": float(orders[-1]),
-        "mean_order": float(np.mean(orders[n_steps // 2:])),
+        "mean_order": float(np.mean(orders[n_steps // 2 :])),
         "field": fld,
     }
 

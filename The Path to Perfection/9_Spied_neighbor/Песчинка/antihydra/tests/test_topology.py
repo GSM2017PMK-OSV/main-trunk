@@ -1,8 +1,9 @@
 """
 Тесты для топологии АПП.
 """
-import pytest
+
 from src.topology import APP_Topology
+
 
 def test_anomaly_computation():
     """Проверка вычисления аномальности."""
@@ -10,11 +11,13 @@ def test_anomaly_computation():
     epsilon = topo.compute_anomaly(anomaly_count=10, total_count=100)
     assert epsilon == 0.1
 
+
 def test_kuhn_operator_trigger():
     """Проверка срабатывания Кун-оператора."""
     topo = APP_Topology(epsilon_crit=0.15)
     assert topo.apply_kuhn_operator(0.2) == True
     assert topo.apply_kuhn_operator(0.1) == False
+
 
 def test_topological_breakthrough():
     """Проверка топологического прорыва."""

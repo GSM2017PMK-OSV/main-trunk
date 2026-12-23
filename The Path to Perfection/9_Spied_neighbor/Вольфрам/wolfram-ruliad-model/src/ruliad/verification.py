@@ -9,17 +9,16 @@
 4. Обратимость микроэволюции.
 """
 
-from __futrue__ import annotations
-from typing import Any
-
 try:
     import z3
+
     Z3_AVAILABLE = True
 except ImportError:
     Z3_AVAILABLE = False
 
 try:
     import sympy as sp
+
     SYMPY_AVAILABLE = True
 except ImportError:
     SYMPY_AVAILABLE = False
@@ -55,17 +54,12 @@ def verify_causal_invariance_z3(depth: int = 2) -> dict:
 def verify_hypergraph_invariants(h) -> dict:
     """Проверка инвариантов гиперграфа."""
     checks = {
-        "vertices_match_edges": all(
-            all(v in h.vertices for v in e) for e in h.edges
-        ),
+        "vertices_match_edges": all(all(v in h.vertices for v in e) for e in h.edges),
         "no_empty_edges": all(len(e) > 0 for e in h.edges),
         "degree_sum_equals_2x_edges_for_graph": (
-            sum(h.degree(v) for v in h.vertices) == 2 * len(h.edges)
-            if all(len(e) == 2 for e in h.edges) else None
+            sum(h.degree(v) for v in h.vertices) == 2 * len(h.edges) if all(len(e) == 2 for e in h.edges) else None
         ),
-        "fingerprinttttt_stable": (
-            h.fingerprinttttt() == h.fingerprinttttt()
-        ),
+        "fingerprinttttt_stable": (h.fingerprinttttt() == h.fingerprinttttt()),
     }
     return {
         "checks": checks,
@@ -78,9 +72,7 @@ def verify_observer_consistency(observer) -> dict:
     return {
         "budget_positive": observer.budget > 0,
         "subjective_time_nonneg": observer.subjective_time >= 0,
-        "history_len_matches_time": (
-            len(observer.history) == observer.subjective_time
-        ),
+        "history_len_matches_time": (len(observer.history) == observer.subjective_time),
         "can_compute_zero": observer.can_compute(0),
         "cannot_compute_huge": not observer.can_compute(observer.budget * 10),
     }
@@ -89,10 +81,11 @@ def verify_observer_consistency(observer) -> dict:
 def verify_entropy_monotonic(seq: list, observer) -> dict:
     """Проверка: эффективная энтропия не убывает (в среднем)."""
     from .entropy import entropy_curve
+
     curve = entropy_curve(seq, observer, window=20)
     if len(curve) < 2:
         return {"status": "too_short"}
-    diffs = [curve[i+1] - curve[i] for i in range(len(curve)-1)]
+    diffs = [curve[i + 1] - curve[i] for i in range(len(curve) - 1)]
     positive = sum(1 for d in diffs if d >= 0)
     return {
         "status": "ok" if positive > len(diffs) * 0.5 else "violation",
@@ -110,8 +103,8 @@ def verify_sympy_p_vs_np_demo() -> dict:
         return {"status": "skipped", "reason": "sympy not installed"}
 
     n = sp.Symbol("n", positive=True, real=True)
-    det = 2 ** n
-    grover = sp.sqrt(2 ** n)
+    det = 2**n
+    grover = sp.sqrt(2**n)
     ratio = det / grover  # = sqrt(2^n) = 2^(n/2)
     limit = sp.limit(ratio, n, sp.oo)
 

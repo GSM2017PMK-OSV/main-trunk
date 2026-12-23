@@ -1,10 +1,8 @@
-import pytest
 import numpy as np
-
-from ruliad.rust_bridge import (
-    RUST_AVAILABLE, run_rule110_rust, benchmark_rust_vs_python,
-)
+import pytest
 from ruliad.accelerated import run_rule110_batch
+from ruliad.rust_bridge import (RUST_AVAILABLE, benchmark_rust_vs_python,
+                                run_rule110_rust)
 
 
 @pytest.mark.skipif(not RUST_AVAILABLE, reason="ruliad_rs not installed")

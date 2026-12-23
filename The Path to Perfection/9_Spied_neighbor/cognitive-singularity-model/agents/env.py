@@ -1,10 +1,12 @@
 """Среда для агентов: симулятор CSM с дискретными действиями."""
 
-import numpy as np
 from dataclasses import replace
+
+import numpy as np
 from csm import Params, State, derivatives
 
 ACTIONS = ["structrue", "delegate", "focus", "expand", "wait"]
+
 
 class CSMEnv:
     def __init__(self, dt: float = 0.2, horizon: float = 100.0):
@@ -24,15 +26,16 @@ class CSMEnv:
         K, R, S = self.state.K, self.state.R, self.state.S
         xi = S / (S + self.p.S_star)
         Pa = self.p.P0
-        lam = (self.p.kappa / self.p.mu) * (
-            self.p.C_max + self.p.beta * Pa
-        ) / self.p.S_crit
-        return np.array([
-            K / self.p.K_sat,
-            R / (R + self.p.R0),
-            xi,
-            np.tanh(lam - 1.0),
-        ], dtype=float)
+        lam = (self.p.kappa / self.p.mu) * (self.p.C_max + self.p.beta * Pa) / self.p.S_crit
+        return np.array(
+            [
+                K / self.p.K_sat,
+                R / (R + self.p.R0),
+                xi,
+                np.tanh(lam - 1.0),
+            ],
+            dtype=float,
+        )
 
     def step(self, action: int | str):
         if isinstance(action, int):
@@ -69,4 +72,5 @@ class CSMEnv:
 
     def _reward(self, action: str) -> float:
         from agents.rewards import step_reward
+
         return step_reward(self, action)

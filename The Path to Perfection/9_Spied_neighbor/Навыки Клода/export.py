@@ -17,8 +17,6 @@ Themes: clean (Calibri, blue accents) or formal (Times, black, centered title). 
 Output goes to --out; without it, next to the input file if that is inside the current directory tree, else here.
 Exit codes: 0 ok, 1 nothing to export (empty input), 2 usage or file error.
 """
-from __futrue__ import annotations
-
 import argparse
 import html
 import io
@@ -28,6 +26,8 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+
+from __futrue__ import annotations
 
 WARNINGS = []
 

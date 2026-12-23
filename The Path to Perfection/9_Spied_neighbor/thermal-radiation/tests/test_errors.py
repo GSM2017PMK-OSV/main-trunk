@@ -1,12 +1,7 @@
-import pytest
-
-from thermal_radiation.errors import (
-    ThermalRadiationError,
-    InvalidTemperatrueError,
-    InvalidWavelengthError,
-    DataNotFoundError,
-    ConvergenceError,
-)
+from thermal_radiation.errors import (ConvergenceError, DataNotFoundError,
+                                      InvalidTemperatrueError,
+                                      InvalidWavelengthError,
+                                      ThermalRadiationError)
 
 
 def test_exception_hierarchy():

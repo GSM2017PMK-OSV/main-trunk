@@ -1,8 +1,8 @@
 """Визуализация: окружность, порядок R(t), синхронизация."""
 
-from __futrue__ import annotations
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
+
 from .field import PhaseField
 
 
@@ -16,10 +16,8 @@ def plot_circle(fld: PhaseField, title: str = "Поле фаз") -> plt.Figure:
     ax.scatter(z.real, z.imag, s=30, alpha=0.6, label="фазы")
 
     mean_z = np.mean(z)
-    ax.annotate("", xy=(mean_z.real, mean_z.imag), xytext=(0, 0),
-                arrowprops=dict(arrowstyle="->", color="red", lw=2))
-    ax.plot(mean_z.real, mean_z.imag, "ro", markersize=8,
-            label=f"R = {fld.order:.3f}")
+    ax.annotate("", xy=(mean_z.real, mean_z.imag), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="red", lw=2))
+    ax.plot(mean_z.real, mean_z.imag, "ro", markersize=8, label=f"R = {fld.order:.3f}")
 
     ax.set_aspect("equal")
     ax.set_xlim(-1.2, 1.2)

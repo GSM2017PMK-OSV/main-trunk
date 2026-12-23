@@ -31,8 +31,6 @@ ephemerides, then validate against tide-gauge observations or a model such as
 FES / TPXO.
 """
 
-from __futrue__ import annotations
-
 import argparse
 import csv
 from dataclasses import dataclass

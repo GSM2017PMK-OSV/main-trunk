@@ -12,17 +12,13 @@ def test_thanos_ruler_exists():
 
 
 def test_thanos_ruler_compose_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/thanos-ruler/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/thanos-ruler/docker-compose.yml").read_text())
     assert "services" in data
     assert "thanos-ruler" in data["services"]
 
 
 def test_thanos_ruler_rules():
-    data = yaml.safe_load(
-        (ROOT / "observability/thanos-ruler/rules/thermal-radiation.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/thanos-ruler/rules/thermal-radiation.yaml").read_text())
     assert "groups" in data
     rules = data["groups"][0]["rules"]
     assert len(rules) >= 5

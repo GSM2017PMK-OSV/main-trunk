@@ -1,4 +1,5 @@
-from navsim.transition import TransitionManager, Phase
+from navsim.transition import Phase, TransitionManager
+
 
 def test_phases():
     tm = TransitionManager()
@@ -10,6 +11,7 @@ def test_phases():
     assert tm.phase == Phase.ASCENT
     tm.update(400000.0, 0.1)
     assert tm.phase == Phase.ORBIT
+
 
 def test_sensor_availability():
     tm = TransitionManager()

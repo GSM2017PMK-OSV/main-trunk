@@ -6,12 +6,11 @@
     pip install thermal-radiation-rs
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 
 try:
     import thermal_radiation_rs as _rs
+
     _HAS_RS = True
 except ImportError:  # pragma: no cover
     _rs = None
@@ -46,12 +45,14 @@ def wien_shift(T):
     if _HAS_RS:
         return _rs.wien_shift_rs(float(T))
     from . import wien
+
     return wien.wien_shift(T)
 
 
 def benchmark(n_points=5_000_000, T=5778.0):
     """Сравнивает скорость NumPy и Rust."""
     import time
+
     nu = np.logspace(9, 15, n_points)
 
     t0 = time.perf_counter()

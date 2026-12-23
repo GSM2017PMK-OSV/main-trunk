@@ -1,23 +1,26 @@
 """Генерация Markdown-отчёта по результатам цикла AGI-агента."""
-from __futrue__ import annotations
+
 import os
-import numpy as np
+
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from .potential import Params, lnK
-from .model import simulate, const_control
 from .analysis import equilibrium, health_conditions, lyapunov_trace
+from .model import const_control, simulate
 from .optimizer import OptimizerConfig
+from .potential import Params, lnK
 
 
 def _ensure(dirpath: str) -> None:
     os.makedirs(dirpath, exist_ok=True)
 
 
-def _breakdown_J(x0: np.ndarray, u: tuple[float, float, float, float],
-                 p: Params, cfg: OptimizerConfig) -> dict[str, float]:
+def _breakdown_J(
+    x0: np.ndarray, u: tuple[float, float, float, float], p: Params, cfg: OptimizerConfig
+) -> dict[str, float]:
     A, L, Ad, Ar = u
     ctrl = const_control(A, L, Ad, Ar)
     t, xs, pots = simulate(x0, cfg.horizon, cfg.dt, ctrl, p)
@@ -30,14 +33,14 @@ def _breakdown_J(x0: np.ndarray, u: tuple[float, float, float, float],
         "penalty_V": float(cfg.w_V * max(0.0, cfg.V_min - eq["V"]) ** 2),
         "penalty_H": float(cfg.w_H * max(0.0, Hmin - eq["H"]) ** 2),
         "penalty_S": float(cfg.w_S * max(0.0, cfg.S_min - eq["S"]) ** 2),
-        "penalty_A": float(cfg.w_A * A ** 2),
+        "penalty_A": float(cfg.w_A * A**2),
         "penalty_L": float(cfg.w_L * (1.0 - L) ** 2),
     }
 
 
-def _plot_report_figures(x0: np.ndarray, u: tuple[float, float, float, float],
-                         p: Params, cfg: OptimizerConfig,
-                         outdir: str) -> dict[str, str]:
+def _plot_report_figures(
+    x0: np.ndarray, u: tuple[float, float, float, float], p: Params, cfg: OptimizerConfig, outdir: str
+) -> dict[str, str]:
     A, L, Ad, Ar = u
     ctrl = const_control(A, L, Ad, Ar)
     t, xs, pots = simulate(x0, cfg.horizon, cfg.dt, ctrl, p)
@@ -91,17 +94,20 @@ def _plot_report_figures(x0: np.ndarray, u: tuple[float, float, float, float],
     return paths
 
 
-def generate_report(x0: np.ndarray, u: tuple[float, float, float, float],
-                    p: Params, cfg: OptimizerConfig,
-                    history: list[dict] | None = None,
-                    outdir: str = "out/report") -> str:
+def generate_report(
+    x0: np.ndarray,
+    u: tuple[float, float, float, float],
+    p: Params,
+    cfg: OptimizerConfig,
+    history: list[dict] | None = None,
+    outdir: str = "out/report",
+) -> str:
     _ensure(outdir)
     A, L, Ad, Ar = u
     ctrl = const_control(A, L, Ad, Ar)
     t, xs, pots = simulate(x0, cfg.horizon, cfg.dt, ctrl, p)
     eq = equilibrium(A, L, Ad, Ar, p)
-    flags = health_conditions(A, L, Ad, Ar, p,
-                              Vmin=cfg.V_min, Hmin=cfg.H_min, Smin=cfg.S_min)
+    flags = health_conditions(A, L, Ad, Ar, p, Vmin=cfg.V_min, Hmin=cfg.H_min, Smin=cfg.S_min)
     ly = lyapunov_trace(t, pots)
     breakdown = _breakdown_J(x0, u, p, cfg)
     figs = _plot_report_figures(x0, u, p, cfg, outdir)
@@ -169,9 +175,7 @@ def generate_report(x0: np.ndarray, u: tuple[float, float, float, float],
     return md_path
 
 
-def generate_report_from_loop(result, p: Params,
-                              cfg: OptimizerConfig | None = None,
-                              outdir: str = "out/report") -> str:
+def generate_report_from_loop(result, p: Params, cfg: OptimizerConfig | None = None, outdir: str = "out/report") -> str:
     cfg = cfg or OptimizerConfig()
     st = result.final_state
     x0 = np.array([st["F"], st["U"], st["V"], st["H"], st["S"]])

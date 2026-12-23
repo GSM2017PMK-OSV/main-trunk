@@ -6,8 +6,6 @@
 - отслеживаются: поглощение, рассеяние, вылет.
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 
 from . import planck
@@ -25,13 +23,15 @@ def sample_free_path(kappa, sigma, rng):
 def sample_direction_isotropic(rng, n=1):
     """Изотропное направление (единичный вектор)."""
     cos_theta = rng.uniform(-1.0, 1.0, size=n)
-    sin_theta = np.sqrt(1.0 - cos_theta ** 2)
+    sin_theta = np.sqrt(1.0 - cos_theta**2)
     phi = rng.uniform(0, 2 * np.pi, size=n)
-    return np.column_stack([
-        sin_theta * np.cos(phi),
-        sin_theta * np.sin(phi),
-        cos_theta,
-    ])
+    return np.column_stack(
+        [
+            sin_theta * np.cos(phi),
+            sin_theta * np.sin(phi),
+            cos_theta,
+        ]
+    )
 
 
 def sample_planck_wavelength(T, rng, n=1):
@@ -81,9 +81,7 @@ def run_mc_transfer(
         if not np.any(active):
             break
         n_active = int(np.sum(active))
-        free = np.array([
-            sample_free_path(kappa, sigma, rng) for _ in range(n_active)
-        ])
+        free = np.array([sample_free_path(kappa, sigma, rng) for _ in range(n_active)])
         positions[active] += directions[active] * free[:, None]
 
         # проверка вылета
@@ -103,9 +101,7 @@ def run_mc_transfer(
             absorbed[remaining_idx[abs_mask]] = True
             scatter_idx = remaining_idx[~abs_mask]
             if len(scatter_idx) > 0:
-                directions[scatter_idx] = sample_direction_isotropic(
-                    rng, n=len(scatter_idx)
-                )
+                directions[scatter_idx] = sample_direction_isotropic(rng, n=len(scatter_idx))
                 scattered_count[scatter_idx] += 1
 
     return {
@@ -123,8 +119,10 @@ def run_mc_transfer(
 def escape_fraction(T_source=5778.0, n_photons=5000, kappa=1.0, sigma=0.5):
     """Доля вылетевших фотонов (эддингтоновское приближение)."""
     res = run_mc_transfer(
-        T_source=T_source, n_photons=n_photons,
-        kappa=kappa, sigma=sigma,
+        T_source=T_source,
+        n_photons=n_photons,
+        kappa=kappa,
+        sigma=sigma,
     )
     return res["n_escaped"] / res["n_photons"]
 

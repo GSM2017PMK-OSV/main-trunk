@@ -29,18 +29,12 @@ def test_openaire_identifier():
 def test_openaire_creators():
     tree = ET.parse(ROOT / "openaire/metadata.xml")
     root = tree.getroot()
-    creators = [
-        e for e in root.iter()
-        if e.tag.endswith("creatorName") and e.text
-    ]
+    creators = [e for e in root.iter() if e.tag.endswith("creatorName") and e.text]
     assert len(creators) >= 1
 
 
 def test_openaire_related_identifiers():
     tree = ET.parse(ROOT / "openaire/metadata.xml")
     root = tree.getroot()
-    related = [
-        e for e in root.iter()
-        if e.tag.endswith("relatedIdentifier") and e.text
-    ]
+    related = [e for e in root.iter() if e.tag.endswith("relatedIdentifier") and e.text]
     assert len(related) >= 1

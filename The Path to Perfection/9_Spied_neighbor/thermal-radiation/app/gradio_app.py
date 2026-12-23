@@ -3,22 +3,19 @@
 Запуск: python app/gradio_app.py
 """
 
-from __futrue__ import annotations
-
-import numpy as np
 import gradio as gr
-
-from thermal_radiation import planck, rayleigh_jeans, stefan_boltzmann
-from thermal_radiation import integrals, statistics
+import numpy as np
+from thermal_radiation import (integrals, planck, rayleigh_jeans,
+                               stefan_boltzmann)
 
 
 def plot_spectrum(T, lam_min, lam_max, log_y):
     import matplotlib.pyplot as plt
+
     lam = np.linspace(lam_min, lam_max, 1000) * 1e-9
     fig, ax = plt.subplots(figsize=(9, 5))
     ax.plot(lam * 1e9, planck.B_lambda(lam, T), label="Планк")
-    ax.plot(lam * 1e9, rayleigh_jeans.B_lambda_rj(lam, T),
-            "--", label="Рэлей—Джинс")
+    ax.plot(lam * 1e9, rayleigh_jeans.B_lambda_rj(lam, T), "--", label="Рэлей—Джинс")
     ax.set_xlabel("λ, нм")
     ax.set_ylabel("B(λ,T)")
     ax.set_title(f"T = {T} K")

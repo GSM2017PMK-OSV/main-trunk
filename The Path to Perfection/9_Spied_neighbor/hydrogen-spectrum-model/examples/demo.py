@@ -1,9 +1,8 @@
 """Демонстрация: печать серий и генерация PNG."""
-from hydrogen import (
-    energy_level, wavelength_nm, all_series,
-    balmer_lines,
-)
-from hydrogen.visuals import plot_levels, plot_series_spectrum, plot_balmer_detail
+
+from hydrogen import all_series, balmer_lines, energy_level
+from hydrogen.visuals import (plot_balmer_detail, plot_levels,
+                              plot_series_spectrum)
 
 
 def main():

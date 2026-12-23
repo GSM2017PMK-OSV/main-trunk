@@ -1,5 +1,7 @@
 import unittest
+
 from ure.water_cycle import WaterCycleModel, WaterState, WeatherForcing
+
 
 class WaterCycleTests(unittest.TestCase):
     def test_nonnegative_reservoirs_and_balance(self):
@@ -29,6 +31,7 @@ if __name__ == "__main__":
     unittest.main()from dataclasses import dataclass
 from math import exp
 from typing import Any
+
 
 @dataclass
 class MemoryRecord:

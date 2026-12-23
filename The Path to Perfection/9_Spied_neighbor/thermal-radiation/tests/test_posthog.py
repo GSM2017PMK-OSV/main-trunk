@@ -12,9 +12,7 @@ def test_posthog_compose_exists():
 
 
 def test_posthog_compose_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/posthog/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/posthog/docker-compose.yml").read_text())
     assert "services" in data
     assert "posthog" in data["services"]
     assert "postgres" in data["services"]

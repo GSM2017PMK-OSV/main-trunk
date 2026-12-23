@@ -1,8 +1,7 @@
 """Вычислительная несводимость: оценка колмогоровской сложности."""
 
-from __futrue__ import annotations
 import zlib
-from typing import Callable, Any
+from typing import Any, Callable
 
 from .hypergraph import Hypergraph
 
@@ -14,8 +13,7 @@ def kolmogorov_estimate(seq: bytes) -> int:
     return len(zlib.compress(seq, level=9))
 
 
-def is_irreducible(evolve: Callable[[Any], Any], x0: Any,
-                   n: int, threshold: float = 0.8) -> dict:
+def is_irreducible(evolve: Callable[[Any], Any], x0: Any, n: int, threshold: float = 0.8) -> dict:
     """
     Эмпирическая проверка несводимости.
 

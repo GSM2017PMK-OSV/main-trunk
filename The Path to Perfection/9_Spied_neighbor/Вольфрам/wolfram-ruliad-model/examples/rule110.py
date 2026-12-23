@@ -1,5 +1,6 @@
 """Демонстрация вычислительной несводимости на правиле 110."""
-from ruliad.irreducibility import rule110_step, is_irreducible
+
+from ruliad.irreducibility import is_irreducible, rule110_step
 
 
 def main():

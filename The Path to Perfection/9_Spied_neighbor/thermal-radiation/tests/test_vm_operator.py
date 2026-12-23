@@ -12,11 +12,7 @@ def test_vm_operator_exists():
 
 
 def test_vm_operator_valid():
-    docs = list(
-        yaml.safe_load_all(
-            (ROOT / "observability/vm-operator/vm-operator.yaml").read_text()
-        )
-    )
+    docs = list(yaml.safe_load_all((ROOT / "observability/vm-operator/vm-operator.yaml").read_text()))
     assert len(docs) >= 2
     assert any(d.get("kind") == "Deployment" for d in docs)
     assert any(d.get("kind") == "Namespace" for d in docs)

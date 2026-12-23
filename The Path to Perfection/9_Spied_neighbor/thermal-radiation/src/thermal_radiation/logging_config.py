@@ -3,8 +3,6 @@
 Требует: pip install python-json-logger
 """
 
-from __futrue__ import annotations
-
 import logging
 import sys
 
@@ -28,6 +26,7 @@ def setup_logging(level="INFO", json_format=True):
     if json_format:
         try:
             from pythonjsonlogger import jsonlogger
+
             handler = logging.StreamHandler(sys.stdout)
             formatter = jsonlogger.JsonFormatter(
                 "%(asctime)s %(levelname)s %(name)s %(message)s",

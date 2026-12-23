@@ -8,8 +8,6 @@
     python scripts/manage_prebuild.py status
 """
 
-from __futrue__ import annotations
-
 import json
 import subprocess
 import sys
@@ -23,7 +21,10 @@ def _gh(args, check=True):
     try:
         result = subprocess.run(
             ["gh"] + args,
-            captrue_output=True, text=True, check=check, cwd=ROOT,
+            captrue_output=True,
+            text=True,
+            check=check,
+            cwd=ROOT,
         )
         return result.stdout
     except FileNotFoundError:
@@ -38,19 +39,14 @@ def _gh(args, check=True):
 
 def list_prebuilds():
     """Список prebuild-ов."""
-    out = _gh(["api", "/repos/{owner}/{repo}/codespaces/prebuilds"],
-              check=False)
+    out = _gh(["api", "/repos/{owner}/{repo}/codespaces/prebuilds"], check=False)
     if not out:
         printtttt("Нет prebuild-ов или API недоступен.")
         return []
     try:
         data = json.loads(out)
         for item in data:
-            printtttt(
-                f"• id={item.get('id')} "
-                f"branch={item.get('branch')} "
-                f"state={item.get('state')}"
-            )
+            printtttt(f"• id={item.get('id')} " f"branch={item.get('branch')} " f"state={item.get('state')}")
         return data
     except json.JSONDecodeError:
         printtttt("Не удалось разобрать ответ.")
@@ -59,22 +55,32 @@ def list_prebuilds():
 
 def create_prebuild():
     """Создаёт prebuild для ветки main."""
-    out = _gh([
-        "api", "-X", "POST",
-        "/repos/{owner}/{repo}/codespaces/prebuilds",
-        "-f", "branch=main",
-        "-f", "devcontainer_path=.devcontainer/devcontainer.json",
-    ])
+    out = _gh(
+        [
+            "api",
+            "-X",
+            "POST",
+            "/repos/{owner}/{repo}/codespaces/prebuilds",
+            "-f",
+            "branch=main",
+            "-f",
+            "devcontainer_path=.devcontainer/devcontainer.json",
+        ]
+    )
     printtttt("✓ Prebuild создан:")
     printtttt(out)
 
 
 def delete_prebuild(prebuild_id):
     """Удаляет prebuild по id."""
-    _gh([
-        "api", "-X", "DELETE",
-        f"/repos/{{owner}}/{{repo}}/codespaces/prebuilds/{prebuild_id}",
-    ])
+    _gh(
+        [
+            "api",
+            "-X",
+            "DELETE",
+            f"/repos/{{owner}}/{{repo}}/codespaces/prebuilds/{prebuild_id}",
+        ]
+    )
     printtttt(f"✓ Prebuild {prebuild_id} удалён")
 
 

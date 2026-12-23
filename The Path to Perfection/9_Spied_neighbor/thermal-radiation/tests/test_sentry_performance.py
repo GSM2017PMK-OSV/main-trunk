@@ -12,9 +12,7 @@ def test_sentry_performance_config():
 
 
 def test_sentry_performance_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/sentry-performance/config.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/sentry-performance/config.yaml").read_text())
     assert "sentry" in data
     sentry = data["sentry"]
     assert "traces_sample_rate" in sentry
@@ -22,9 +20,7 @@ def test_sentry_performance_valid():
 
 
 def test_sentry_performance_alerts():
-    data = yaml.safe_load(
-        (ROOT / "observability/sentry-performance/config.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/sentry-performance/config.yaml").read_text())
     alerts = data["sentry"].get("alerts", [])
     assert len(alerts) >= 1
 

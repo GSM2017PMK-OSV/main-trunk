@@ -1,6 +1,5 @@
-from ruliad.irreducibility import (
-    kolmogorov_estimate, is_irreducible, rule110_step
-)
+from ruliad.irreducibility import (is_irreducible, kolmogorov_estimate,
+                                   rule110_step)
 
 
 def test_kolmogorov_empty():

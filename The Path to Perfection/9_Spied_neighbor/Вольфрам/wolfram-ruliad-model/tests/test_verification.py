@@ -1,12 +1,9 @@
 from ruliad import Hypergraph, Observer
-from ruliad.verification import (
-    verify_causal_invariance_z3,
-    verify_hypergraph_invariants,
-    verify_observer_consistency,
-    verify_entropy_monotonic,
-    verify_sympy_p_vs_np_demo,
-    verify_all,
-)
+from ruliad.verification import (verify_all, verify_causal_invariance_z3,
+                                 verify_entropy_monotonic,
+                                 verify_hypergraph_invariants,
+                                 verify_observer_consistency,
+                                 verify_sympy_p_vs_np_demo)
 
 
 def test_causal_invariance():
@@ -31,6 +28,7 @@ def test_observer_consistency():
 
 def test_entropy_monotonic():
     import random
+
     rng = random.Random(0)
     seq = [rng.randint(0, 10) for _ in range(300)]
     o = Observer(budget=1000)
@@ -45,6 +43,7 @@ def test_sympy_p_vs_np():
 
 def test_verify_all():
     import random
+
     h = Hypergraph.from_edges([(0, 1), (1, 2)])
     o = Observer(budget=1000)
     rng = random.Random(0)

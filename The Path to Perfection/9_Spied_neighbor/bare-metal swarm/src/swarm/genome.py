@@ -1,10 +1,7 @@
 """CRDT genome: Merkle-DAG, semilattice merge."""
 
-from __futrue__ import annotations
-
 import hashlib
 from dataclasses import dataclass, field
-from typing import Iterable
 
 
 @dataclass(frozen=True)

@@ -45,9 +45,7 @@ def test_datacite_resource_type():
 def test_datacite_schema_validation():
     """Валидация через xmlschema (если установлен)."""
     xmlschema = pytest.importorskip("xmlschema")
-    schema_url = (
-        "http://schema.datacite.org/meta/kernel-4.5/metadata.xsd"
-    )
+    schema_url = "http://schema.datacite.org/meta/kernel-4.5/metadata.xsd"
     try:
         schema = xmlschema.XMLSchema(schema_url)
         schema.validate(str(ROOT / "datacite/metadata.xml"))

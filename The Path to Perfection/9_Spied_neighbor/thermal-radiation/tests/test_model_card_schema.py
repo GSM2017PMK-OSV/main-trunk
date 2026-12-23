@@ -30,6 +30,7 @@ def test_constants_match_codata():
 def test_version_matches_package():
     """Версия карточки = версия пакета."""
     import thermal_radiation
+
     card = json.loads((ROOT / "model-card.json").read_text())
     assert card["version"] == thermal_radiation.__version__
 
@@ -38,8 +39,7 @@ def test_required_formulas_present():
     """Все обязательные формулы на месте."""
     card = json.loads((ROOT / "model-card.json").read_text())
     formulas = card["physics"]["formulas"]
-    for key in ["planck_nu", "planck_lambda", "wien_shift",
-                "rayleigh_jeans", "stefan_boltzmann"]:
+    for key in ["planck_nu", "planck_lambda", "wien_shift", "rayleigh_jeans", "stefan_boltzmann"]:
         assert key in formulas
         assert len(formulas[key]) > 10
 

@@ -1,5 +1,5 @@
-from __futrue__ import annotations
 from typing import List, Tuple
+
 from .model import Node
 
 Rect = Tuple[float, float, float, float]  # x, y, w, h
@@ -39,14 +39,16 @@ def _layout_row(row: List[Node], rect: Rect, horizontal: bool) -> List[Rect]:
         return out
 
 
-def _squarify_children(children: List[Node], rect: Rect, alpha: float = 0.7,
-                       prev_rank: dict[str, int] | None = None) -> List[Rect]:
+def _squarify_children(
+    children: List[Node], rect: Rect, alpha: float = 0.7, prev_rank: dict[str, int] | None = None
+) -> List[Rect]:
     """Жадный squarified с памятью (alpha=1 — чистый squarified)."""
     if not children:
         return []
     total = sum(c.weight for c in children) or 1.0
     # ключ сортировки: вес + память о прошлой позиции
     prev_rank = prev_rank or {}
+
     def key(n: Node):
         mem = prev_rank.get(n.name, 0)
         return -(alpha * n.weight / total + (1 - alpha) * mem)
@@ -92,8 +94,7 @@ def _squarify_children(children: List[Node], rect: Rect, alpha: float = 0.7,
     return rects
 
 
-def squarify(node: Node, rect: Rect, alpha: float = 0.7,
-             prev_rank: dict[str, int] | None = None) -> None:
+def squarify(node: Node, rect: Rect, alpha: float = 0.7, prev_rank: dict[str, int] | None = None) -> None:
     """Рекурсивно разложить дерево в прямоугольник rect."""
     x, y, w, h = rect
     node.x, node.y, node.w, node.h = rect

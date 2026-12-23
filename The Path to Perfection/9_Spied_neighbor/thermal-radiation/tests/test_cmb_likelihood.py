@@ -1,7 +1,5 @@
 import numpy as np
-import pytest
-
-from thermal_radiation import cmb_likelihood, planck
+from thermal_radiation import cmb_likelihood
 
 
 def test_fit_cmb_synthetic():

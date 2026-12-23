@@ -1,8 +1,5 @@
 from swarm.model import Swarm, SwarmConfig
-from swarm.safety import (
-    Invariant, safety_game_check,
-    invariant_nonempty, invariant_quorum,
-)
+from swarm.safety import Invariant, invariant_nonempty, safety_game_check
 
 
 def test_invariant_nonempty_holds():

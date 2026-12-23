@@ -21,9 +21,14 @@ model moves the silences), often 10-16% slower than the stem.
 Writes takes/<id>/take-N.sync.json (and take-N.mouth.json). The cut reads the map from there, plus any hand knots
 and nudges in the book.
 """
-import argparse, re, sys
+import argparse
+import re
+import sys
+
 import numpy as np
-from .common import Project, jload, jsave, level_db, load_audio, probe, need, ref_db
+
+from .common import (Project, jload, jsave, level_db, load_audio, need, probe,
+                     ref_db)
 
 SR, HOP, NFFT, NM = 16000, 160, 512, 40
 

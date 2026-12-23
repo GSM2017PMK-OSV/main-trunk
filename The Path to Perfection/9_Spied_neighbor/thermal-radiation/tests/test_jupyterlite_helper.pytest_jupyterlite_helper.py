@@ -1,5 +1,4 @@
 import pytest
-
 from thermal_radiation import jupyterlite_helper
 
 

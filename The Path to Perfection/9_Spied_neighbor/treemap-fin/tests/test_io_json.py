@@ -1,15 +1,19 @@
 import json
+
+from treemap.io_json import load, save
 from treemap.model import Node
 from treemap.squarified import squarify
-from treemap.io_json import save, load
 
 
 def _tree():
-    return Node("root", children=[
-        Node("a.mp4", 500, ".mp4"),
-        Node("b.jpg", 300, ".jpg"),
-        Node("c.txt", 200, ".txt"),
-    ])
+    return Node(
+        "root",
+        children=[
+            Node("a.mp4", 500, ".mp4"),
+            Node("b.jpg", 300, ".jpg"),
+            Node("c.txt", 200, ".txt"),
+        ],
+    )
 
 
 def test_roundtrip(tmp_path):

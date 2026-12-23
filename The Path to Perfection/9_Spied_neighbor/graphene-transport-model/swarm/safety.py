@@ -1,17 +1,16 @@
 """Безопасность роя: лимиты, расходимость, этика."""
+
 import numpy as np
 
+
 class SwarmSafety:
-    def __init__(self, max_param_abs: float = 1e3,
-                 max_fitness: float = 1e6,
-                 max_mutation_rate: float = 0.5):
+    def __init__(self, max_param_abs: float = 1e3, max_fitness: float = 1e6, max_mutation_rate: float = 0.5):
         self.max_param_abs = max_param_abs
         self.max_fitness = max_fitness
         self.max_mutation_rate = max_mutation_rate
 
     def sanitize_genome(self, params: np.ndarray) -> np.ndarray:
-        params = np.nan_to_num(params, nan=0.0, posinf=self.max_param_abs,
-                               neginf=-self.max_param_abs)
+        params = np.nan_to_num(params, nan=0.0, posinf=self.max_param_abs, neginf=-self.max_param_abs)
         return np.clip(params, -self.max_param_abs, self.max_param_abs)
 
     def check_fitness(self, fitness: float) -> float:

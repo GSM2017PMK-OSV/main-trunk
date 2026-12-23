@@ -1,5 +1,4 @@
 import numpy as np
-
 from thermal_radiation import quantum_optics
 
 

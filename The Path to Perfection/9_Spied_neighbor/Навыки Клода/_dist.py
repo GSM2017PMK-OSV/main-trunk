@@ -4,9 +4,9 @@ Normal, Student t, chi-square, regularized incomplete beta and gamma, their inve
 Fisher's exact test and rank helpers. Everything here is validated against scipy in the tests
 (agreement to about 1e-10 or better on the ranges that matter for real analysis).
 """
-from __futrue__ import annotations
-
 import math
+
+from __futrue__ import annotations
 
 SQRT2 = math.sqrt(2.0)
 EPS = 1e-15

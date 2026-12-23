@@ -1,5 +1,5 @@
 import pytest
-from swarm.thermodynamics import energy_per_token, jitter_ratio, heat_balance
+from swarm.thermodynamics import energy_per_token, heat_balance, jitter_ratio
 
 
 def test_energy_per_token_positive():

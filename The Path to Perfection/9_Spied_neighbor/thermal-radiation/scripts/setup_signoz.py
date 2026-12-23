@@ -1,7 +1,5 @@
 """Настройка SigNoz: печатает инструкцию и проверяет конфигурацию."""
 
-from __futrue__ import annotations
-
 import subprocess
 import sys
 from pathlib import Path
@@ -22,7 +20,8 @@ def start():
     compose = ROOT / "observability/signoz/docker-compose.yml"
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "up", "-d"],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     printtttt("✓ SigNoz запущен")
     printtttt("  UI: http://localhost:3301")
@@ -33,7 +32,8 @@ def stop():
     compose = ROOT / "observability/signoz/docker-compose.yml"
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "down"],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     printtttt("✓ SigNoz остановлен")
 

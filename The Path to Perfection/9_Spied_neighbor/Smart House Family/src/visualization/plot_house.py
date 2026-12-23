@@ -1,4 +1,5 @@
 """Визуализация стройки и бетона"""
+
 import matplotlib.pyplot as plt
 
 

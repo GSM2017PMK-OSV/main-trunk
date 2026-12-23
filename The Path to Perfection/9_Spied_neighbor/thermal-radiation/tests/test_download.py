@@ -1,5 +1,4 @@
 import pytest
-
 from thermal_radiation import download
 from thermal_radiation.errors import DataNotFoundError
 

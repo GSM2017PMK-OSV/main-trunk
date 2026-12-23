@@ -1,8 +1,11 @@
 """Разрешение целочисленных неоднозначностей (LAMBDA) и cycle-slip."""
+
 import numpy as np
+
 
 class AmbiguityResolver:
     """Упрощённый LAMBDA: Z-преобразование + поиск."""
+
     def __init__(self, n_amb: int):
         self.n_amb = n_amb
         self.N = np.zeros(n_amb, dtype=float)  # float ambiguities
@@ -30,15 +33,15 @@ class AmbiguityResolver:
         self.fixed = ratio > 3.0
         return N_int, ratio
 
-    def cycle_slip_detect(self, phase_prev: np.ndarray,
-                          phase_curr: np.ndarray,
-                          threshold: float = 0.05) -> np.ndarray:
+    def cycle_slip_detect(self, phase_prev: np.ndarray, phase_curr: np.ndarray, threshold: float = 0.05) -> np.ndarray:
         """Обнаружение cycle slip по разности фаз."""
         d = np.abs(phase_curr - phase_prev)
         return d > threshold
 
+
 class PhaseObservable:
     """Фазовая наблюдаемая: Φ = ρ/λ + N + ε."""
+
     def __init__(self, wavelength: float, sigma: float = 0.01, rng=None):
         self.wavelength = wavelength
         self.sigma = sigma
@@ -51,5 +54,4 @@ class PhaseObservable:
     def measure(self, rho_true: float) -> float:
         if self.N is None:
             self.N = 0.0
-        return (rho_true / self.wavelength + self.N
-                + self.sigma * self.rng.standard_normal())
+        return rho_true / self.wavelength + self.N + self.sigma * self.rng.standard_normal()

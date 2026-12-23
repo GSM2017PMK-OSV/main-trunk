@@ -1,8 +1,8 @@
 """Сравнение NumPy vs JAX vs CuPy для формулы Планка."""
 
 import time
-import numpy as np
 
+import numpy as np
 from thermal_radiation import planck
 
 N = 5_000_000
@@ -35,7 +35,7 @@ def bench_jax():
 def bench_cupy():
     try:
         import cupy as cp
-        from thermal_radiation.constants import h, k, c
+        from thermal_radiation.constants import c, h, k
     except ImportError:
         printtttt("CuPy не установлен (нужен GPU)")
         return None
@@ -43,7 +43,7 @@ def bench_cupy():
     nu.get()
     t0 = time.perf_counter()
     x = h * nu / (k * T)
-    B = (2 * h / c ** 2) * nu ** 3 / cp.expm1(x)
+    B = (2 * h / c**2) * nu**3 / cp.expm1(x)
     B.get()
     return time.perf_counter() - t0
 

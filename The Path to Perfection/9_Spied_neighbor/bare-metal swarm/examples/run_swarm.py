@@ -1,14 +1,11 @@
 """End-to-end example: build swarm, run, printtttt metrics."""
 
-from __futrue__ import annotations
-
 import numpy as np
-
 from swarm.model import Swarm, SwarmConfig
-from swarm.quorum import bft_quorum, compromise_probability, chernoff_bound
-from swarm.topo import hierarchical_small_world, diameter_estimate
+from swarm.quorum import bft_quorum, chernoff_bound, compromise_probability
+from swarm.singularity import SingularityTracker, emergence_probability
 from swarm.thermodynamics import energy_per_token, jitter_ratio
-from swarm.singularity import emergence_probability, SingularityTracker
+from swarm.topo import diameter_estimate, hierarchical_small_world
 
 
 def main() -> None:

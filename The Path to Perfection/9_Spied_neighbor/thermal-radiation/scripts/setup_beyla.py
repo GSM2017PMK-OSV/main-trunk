@@ -1,7 +1,4 @@
-
 """Настройка Grafana Beyla"""
-
-from __futrue__ import annotations
 
 import subprocess
 import sys
@@ -28,7 +25,8 @@ def start():
     compose = ROOT / "observability/beyla/docker-compose.yml"
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "up", "-d"],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     printtttt("✓ Beyla запущен: http://localhost:9400/metrics")
 

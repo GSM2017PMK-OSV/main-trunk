@@ -1,13 +1,12 @@
 """CLI для модели рулиады."""
 
-from __futrue__ import annotations
 import argparse
 import sys
 
-from .benchmark import run_benchmark, format_results, scaling_summary
-from .irreducibility import rule110_step, is_irreducible
-from .observer import Observer
+from .benchmark import format_results, run_benchmark, scaling_summary
 from .entropy import entropy_curve
+from .irreducibility import is_irreducible, rule110_step
+from .observer import Observer
 
 
 def cmd_benchmark(args):
@@ -15,17 +14,20 @@ def cmd_benchmark(args):
     printtttt(format_results(results))
     printtttt("\nСводка масштабирования:")
     for algo, info in scaling_summary(results).items():
-        printtttt(f"  {algo}: рост шагов = {info['steps_growth']:.2f}x, "
-              f"рост времени = {info['time_growth_ms']:.2f}x")
+        printtttt(
+            f"  {algo}: рост шагов = {info['steps_growth']:.2f}x, " f"рост времени = {info['time_growth_ms']:.2f}x"
+        )
 
 
 def cmd_rule110(args):
     state = [0] * args.width
     state[args.width // 2] = 1
     result = is_irreducible(rule110_step, state, n=args.n)
-    printtttt(f"n={result['n']}, рост={result['growth']}, "
-          f"отношение={result['ratio']:.3f}, "
-          f"несводима={result['is_irreducible']}")
+    printtttt(
+        f"n={result['n']}, рост={result['growth']}, "
+        f"отношение={result['ratio']:.3f}, "
+        f"несводима={result['is_irreducible']}"
+    )
     cur = state
     for _ in range(min(args.steps, 20)):
         printtttt("".join("█" if x else "·" for x in cur))
@@ -34,6 +36,7 @@ def cmd_rule110(args):
 
 def cmd_entropy(args):
     import random
+
     rng = random.Random(args.seed)
     seq = [rng.randint(0, 20) for _ in range(args.length)]
     for budget in args.budgets:
@@ -44,13 +47,15 @@ def cmd_entropy(args):
 
 def cmd_quantum(args):
     from .quantum import wolfram_skepticism_test
+
     results = wolfram_skepticism_test(n_values=args.sizes)
     for n, info in results.items():
         printtttt(f"n={n}: {info}")
 
 
 def cmd_hypercomputation(args):
-    from .hypercomputation import falsification_test, demo_undecidability
+    from .hypercomputation import demo_undecidability, falsification_test
+
     printtttt("Критерий фальсификации:")
     printtttt(f"  {falsification_test()}")
     printtttt("\nДемонстрация неразрешимости:")
@@ -77,8 +82,7 @@ def main(argv: list[str] | None = None):
 
     p = sub.add_parser("entropy", help="Эффективная энтропия")
     p.add_argument("--length", type=int, default=500)
-    p.add_argument("--budgets", type=int, nargs="+",
-                   default=[100, 500, 2000, 10000])
+    p.add_argument("--budgets", type=int, nargs="+", default=[100, 500, 2000, 10000])
     p.add_argument("--seed", type=int, default=42)
     p.set_defaults(func=cmd_entropy)
 

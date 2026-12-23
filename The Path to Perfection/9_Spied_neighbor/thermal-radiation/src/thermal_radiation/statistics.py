@@ -1,7 +1,5 @@
 """Квантовая (Бозе—Эйнштейна) vs классическая (Больцмана) статистика."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
 from .constants import h, k

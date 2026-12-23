@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Генерирует Grafana-дашборды из шаблонов."""
 
-from __futrue__ import annotations
-
 import json
 from pathlib import Path
 

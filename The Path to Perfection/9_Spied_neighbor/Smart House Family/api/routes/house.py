@@ -1,9 +1,10 @@
-import os
 from pathlib import Path
-from fastapi import APIRouter
+
 from api.schemas import HouseRequest
-from src.family import NeuralMama, AISon, LazyIron, FamilyOS
+from fastapi import APIRouter
+
 from src.construction.house_builder import HouseBuilder
+from src.family import AISon, FamilyOS, LazyIron, NeuralMama
 
 router = APIRouter(prefix="/house", tags=["house"])
 OUTPUT_DIR = Path("outputs")
@@ -30,8 +31,9 @@ def build_house(req: HouseRequest):
     }
 
     if req.visualize:
-        from src.visualization.plotly_dashboard import build_dashboard
         from src.visualization.plotly_3d_house import build_3d_house
+        from src.visualization.plotly_dashboard import build_dashboard
+
         dash_path = OUTPUT_DIR / f"dashboard_{req.floors}x{req.area_m2}.html"
         house_path = OUTPUT_DIR / f"house3d_{req.floors}x{req.area_m2}.html"
         build_dashboard(result, str(dash_path))

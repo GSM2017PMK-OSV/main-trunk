@@ -11,8 +11,14 @@
 The "voice" is a buzz shaped by each syllable's vowel and placed on the beat by the kit's own scansion model; the
 pictrues are flat colour cards. Nothing here looks or sounds like a film: it only exercises the method.
 """
-import json, pathlib, shutil, subprocess, sys
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
 import numpy as np
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from claudia_kit import lyric
 from claudia_kit.common import write_wav

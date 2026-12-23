@@ -1,13 +1,20 @@
 """Cognitive Singularity Model (CSM)."""
 
-from .parameters import Params, DEFAULT
-from .model import State, derivatives, regime
-from .integrator import simulate
 from .analysis import eta_series, lambda_of
-from .singularity import find_critical_time, critical_surface
+from .integrator import simulate
+from .model import State, derivatives, regime
+from .parameters import DEFAULT, Params
+from .singularity import critical_surface, find_critical_time
 
 __all__ = [
-    "Params", "DEFAULT", "State", "derivatives", "regime",
-    "simulate", "eta_series", "lambda_of",
-    "find_critical_time", "critical_surface",
+    "Params",
+    "DEFAULT",
+    "State",
+    "derivatives",
+    "regime",
+    "simulate",
+    "eta_series",
+    "lambda_of",
+    "find_critical_time",
+    "critical_surface",
 ]

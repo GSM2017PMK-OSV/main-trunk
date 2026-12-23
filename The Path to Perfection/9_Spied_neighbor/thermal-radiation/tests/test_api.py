@@ -2,9 +2,7 @@ import pytest
 
 fastapi = pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
 from thermal_radiation.api import app
-
 
 client = TestClient(app)
 
@@ -16,9 +14,15 @@ def test_root():
 
 
 def test_spectrum_endpoint():
-    r = client.post("/spectrum", json={
-        "T": 5778.0, "lam_min": 1e-7, "lam_max": 3e-6, "n_points": 100,
-    })
+    r = client.post(
+        "/spectrum",
+        json={
+            "T": 5778.0,
+            "lam_min": 1e-7,
+            "lam_max": 3e-6,
+            "n_points": 100,
+        },
+    )
     assert r.status_code == 200
     data = r.json()
     assert len(data["wavelength"]) == 100
@@ -41,6 +45,7 @@ def test_regime_endpoint():
 def test_inverse_endpoint():
     import numpy as np
     from thermal_radiation import planck
+
     lam = np.linspace(1e-7, 3e-6, 100).tolist()
     flux = planck.B_lambda(np.array(lam), 5778.0).tolist()
     r = client.post("/inverse", json={"wavelength": lam, "flux": flux})

@@ -12,18 +12,14 @@ def test_mimir_compose_exists():
 
 
 def test_mimir_config_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/mimir/mimir.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/mimir/mimir.yml").read_text())
     assert "server" in data
     assert data["server"]["http_listen_port"] == 9009
     assert "limits" in data
 
 
 def test_mimir_retention():
-    data = yaml.safe_load(
-        (ROOT / "observability/mimir/mimir.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/mimir/mimir.yml").read_text())
     assert "compactor_blocks_retention_period" in data["limits"]
 
 

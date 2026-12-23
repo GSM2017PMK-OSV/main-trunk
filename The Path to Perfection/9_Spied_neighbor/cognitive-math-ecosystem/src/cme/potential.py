@@ -1,7 +1,8 @@
 """Potential V(X; A, L) and its gradient. Single source of all equations."""
-from __futrue__ import annotations
-import numpy as np
+
 from dataclasses import dataclass
+
+import numpy as np
 
 
 @dataclass(frozen=True)
@@ -26,7 +27,7 @@ def lnK(p: Params) -> float:
 
 
 def phi(A: float, p: Params) -> float:
-    return (p.alpha * p.delta + p.beta * p.gamma) / (p.gamma ** 2) * A
+    return (p.alpha * p.delta + p.beta * p.gamma) / (p.gamma**2) * A
 
 
 def psi(Ad: float, Ar: float, p: Params) -> float:
@@ -38,8 +39,7 @@ def H_target(A: float, p: Params) -> float:
     return lnK(p) * p.sigma / (p.sigma + p.lam * A * lnK(p))
 
 
-def potential(X: np.ndarray, A: float, L: float, Ad: float, Ar: float,
-              p: Params) -> float:
+def potential(X: np.ndarray, A: float, L: float, Ad: float, Ar: float, p: Params) -> float:
     F, U, V, H, S = X
     return (
         0.5 * p.alpha * (F - U) ** 2
@@ -47,13 +47,12 @@ def potential(X: np.ndarray, A: float, L: float, Ad: float, Ar: float,
         + 0.5 * p.kappa * L * (1.0 - V) ** 2
         + 0.5 * p.lam * A * (lnK(p) - H) ** 2
         + 0.5 * p.mu * (S - psi(Ad, Ar, p)) ** 2
-        + 0.5 * p.rho * A * V ** 2
+        + 0.5 * p.rho * A * V**2
         + 0.5 * p.sigma * (H - H_target(A, p)) ** 2
     )
 
 
-def gradient(X: np.ndarray, A: float, L: float, Ad: float, Ar: float,
-             p: Params) -> np.ndarray:
+def gradient(X: np.ndarray, A: float, L: float, Ad: float, Ar: float, p: Params) -> np.ndarray:
     F, U, V, H, S = X
     gF = p.alpha * (F - U) + p.beta * (F - phi(A, p))
     gU = -p.alpha * (F - U)

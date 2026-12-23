@@ -15,8 +15,6 @@ Periods: 2026-08, 2026-Q3, 2026-H1, 2026, 2026-W32, 2026-08-05, 2026-08-01..2026
 (latest complete month, or week for short files, versus the one before).
 Exit codes: 0 ok, 2 usage or data problem (one line message).
 """
-from __futrue__ import annotations
-
 import argparse
 import bisect
 import calendar
@@ -29,6 +27,7 @@ from collections import defaultdict
 
 import _parse as P
 import dataio
+from __futrue__ import annotations
 
 SMALL_N = 30
 

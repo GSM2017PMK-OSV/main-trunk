@@ -1,9 +1,8 @@
 """Спектры Планка для разных температур + сравнение с классикой."""
 
-import numpy as np
 import matplotlib.pyplot as plt
-
-from thermal_radiation import planck, rayleigh_jeans, wien
+import numpy as np
+from thermal_radiation import planck
 
 
 def main():

@@ -1,9 +1,10 @@
 """Визуализация фазового перехода."""
 
-import numpy as np
 import matplotlib.pyplot as plt
-from csm import Params, simulate, lambda_of
+import numpy as np
+from csm import Params, lambda_of, simulate
 from csm.singularity import critical_surface
+
 
 def main():
     fig, axes = plt.subplots(2, 2, figsize=(12, 9))
@@ -17,8 +18,11 @@ def main():
     ]:
         tr = simulate(p, t_end=150.0, dt=0.1)
         ax.plot(tr.t, tr.eta, label=label)
-    ax.set_xlabel("t"); ax.set_ylabel("η = dU/dK")
-    ax.set_title("Доля усвоенного знания"); ax.legend(); ax.grid(True)
+    ax.set_xlabel("t")
+    ax.set_ylabel("η = dU/dK")
+    ax.set_title("Доля усвоенного знания")
+    ax.legend()
+    ax.grid(True)
 
     # 2. ξ(t) — структурная зрелость
     ax = axes[0, 1]
@@ -28,8 +32,11 @@ def main():
     ]:
         tr = simulate(p, t_end=150.0, dt=0.1)
         ax.plot(tr.t, tr.xi, label=label)
-    ax.set_xlabel("t"); ax.set_ylabel("ξ"); ax.set_title("Зрелость знания")
-    ax.legend(); ax.grid(True)
+    ax.set_xlabel("t")
+    ax.set_ylabel("ξ")
+    ax.set_title("Зрелость знания")
+    ax.legend()
+    ax.grid(True)
 
     # 3. Λ(t)
     ax = axes[1, 0]
@@ -42,8 +49,11 @@ def main():
         lam = np.array([lambda_of(ti, p) for ti in t])
         ax.plot(t, lam, label=label)
     ax.axhline(1.0, color="k", ls="--", label="Λ=1")
-    ax.set_xlabel("t"); ax.set_ylabel("Λ")
-    ax.set_title("Параметр порядка"); ax.legend(); ax.grid(True)
+    ax.set_xlabel("t")
+    ax.set_ylabel("Λ")
+    ax.set_title("Параметр порядка")
+    ax.legend()
+    ax.grid(True)
 
     # 4. Критическая поверхность Λ(κ, μ)
     ax = axes[1, 1]
@@ -53,7 +63,8 @@ def main():
     L = critical_surface(p, kg, mg)
     cs = ax.contourf(kg, mg, L.T, levels=30, cmap="viridis")
     ax.contour(kg, mg, L.T, levels=[1.0], colors="red", linewidths=2)
-    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
     ax.set_xlabel("κ (структурная работа)")
     ax.set_ylabel("μ (энтропия)")
     ax.set_title("Λ=1: граница фаз (красная)")
@@ -62,6 +73,7 @@ def main():
     plt.tight_layout()
     plt.savefig("phases.png", dpi=140)
     printtttt("Saved phases.png")
+
 
 if __name__ == "__main__":
     main()

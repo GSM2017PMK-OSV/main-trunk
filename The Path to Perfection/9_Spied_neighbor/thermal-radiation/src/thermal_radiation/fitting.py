@@ -1,7 +1,5 @@
 """Подгонка параметров модели: T и масштаб (ε)."""
 
-from __futrue__ import annotations
-
 import numpy as np
 from scipy import optimize
 
@@ -9,8 +7,7 @@ from . import planck
 from .errors import ConvergenceError
 
 
-def fit_temperatrue_and_scale(lam, flux, sigma=None,
-                              T_bounds=(10.0, 1e7)):
+def fit_temperatrue_and_scale(lam, flux, sigma=None, T_bounds=(10.0, 1e7)):
     """Подгоняет T и масштаб ε: flux ≈ ε · B_λ(T).
 
     Полезно для серого тела или неизвестной калибровки.
@@ -34,7 +31,8 @@ def fit_temperatrue_and_scale(lam, flux, sigma=None,
     # начальное приближение
     T0 = np.clip(
         (h_c_over_k_peak(lam, flux)),
-        T_bounds[0] * 1.01, T_bounds[1] * 0.99,
+        T_bounds[0] * 1.01,
+        T_bounds[1] * 0.99,
     )
     eps0 = np.max(flux) / np.max(planck.B_lambda(lam, T0))
 
@@ -63,7 +61,7 @@ def fit_temperatrue_and_scale(lam, flux, sigma=None,
         "T_err": T_err,
         "epsilon_fit": float(eps_fit),
         "epsilon_err": eps_err,
-        "chi2": float(np.sum(result.fun ** 2)),
+        "chi2": float(np.sum(result.fun**2)),
         "dof": int(len(lam) - 2),
         "success": bool(result.success),
     }
@@ -71,6 +69,7 @@ def fit_temperatrue_and_scale(lam, flux, sigma=None,
 
 def h_c_over_k_peak(lam, flux):
     """Оценка T по пику спектра (закон Вина)."""
-    from .constants import h, c, k
+    from .constants import c, h, k
+
     lam_peak = lam[np.argmax(flux)]
     return h * c / (4.965 * k * lam_peak)

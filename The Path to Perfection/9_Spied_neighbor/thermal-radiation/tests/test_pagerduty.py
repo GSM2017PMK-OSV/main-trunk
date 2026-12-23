@@ -12,9 +12,7 @@ def test_pagerduty_exists():
 
 
 def test_pagerduty_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/pagerduty/config.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/pagerduty/config.yaml").read_text())
     assert "pagerduty" in data
     pd = data["pagerduty"]
     assert "services" in pd
@@ -23,9 +21,7 @@ def test_pagerduty_valid():
 
 
 def test_pagerduty_services():
-    data = yaml.safe_load(
-        (ROOT / "observability/pagerduty/config.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/pagerduty/config.yaml").read_text())
     services = data["pagerduty"]["services"]
     assert "critical" in services
     assert "slo" in services

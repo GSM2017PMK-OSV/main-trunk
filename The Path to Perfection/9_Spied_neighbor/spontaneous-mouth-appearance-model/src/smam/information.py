@@ -1,5 +1,4 @@
 """Информационная теория."""
-from __futrue__ import annotations
 
 import numpy as np
 
@@ -19,6 +18,7 @@ def mutual_information(joint: np.ndarray) -> float:
 def kolmogorov_complexity_proxy(data: bytes) -> int:
     """Прокси: длина zlib-сжатия."""
     import zlib
+
     return len(zlib.compress(data))
 
 

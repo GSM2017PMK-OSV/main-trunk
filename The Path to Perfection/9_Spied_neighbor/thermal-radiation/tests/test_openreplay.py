@@ -12,9 +12,7 @@ def test_openreplay_compose_exists():
 
 
 def test_openreplay_compose_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/openreplay/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/openreplay/docker-compose.yml").read_text())
     assert "services" in data
     for svc in ["postgres", "clickhouse", "redis", "minio", "openreplay", "frontend"]:
         assert svc in data["services"], f"Нет сервиса {svc}"

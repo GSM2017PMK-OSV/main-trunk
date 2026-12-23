@@ -1,7 +1,5 @@
 """Thermodynamics: energy per token, bare-metal jitter."""
 
-from __futrue__ import annotations
-
 
 def energy_per_token(
     gpu_power_w: float,

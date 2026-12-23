@@ -1,5 +1,5 @@
 import pytest
-from swarm.smt_verify import verify_patch_smt, Z3_AVAILABLE
+from swarm.smt_verify import Z3_AVAILABLE, verify_patch_smt
 
 pytestmark = pytest.mark.skipif(not Z3_AVAILABLE, reason="z3-solver not installed")
 

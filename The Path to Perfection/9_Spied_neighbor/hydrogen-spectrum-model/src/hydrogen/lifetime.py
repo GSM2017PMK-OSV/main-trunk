@@ -3,14 +3,15 @@
 τ_n = 1 / Σ_{k<n} A_{nk}
 Точные значения — из радиальных интегралов + правила отбора.
 """
-from .dipole_matrix import dipole_matrix_element
-from .constants import HBAR, C_LIGHT, EPS0, E_I_EV, E_CHARGE
-from .series import wavenumber
+
 import math
 
+from .constants import C_LIGHT, EPS0, HBAR
+from .dipole_matrix import dipole_matrix_element
+from .series import wavenumber
 
-def einstein_A_exact(n: int, l: int, m: int,
-                     k: int, l_k: int, m_k: int) -> float:
+
+def einstein_A_exact(n: int, l: int, m: int, k: int, l_k: int, m_k: int) -> float:
     """Точный A_{nk}, с^-1 (дипольное приближение)."""
     d = dipole_matrix_element(n, l, m, k, l_k, m_k)
     if d == 0.0:
@@ -35,4 +36,4 @@ def lifetime_estimate_s(n: int) -> float:
     """Оценка времени жизни n-го уровня (радиационное)."""
     # Масштаб: τ_n ~ n^3 (растёт с n)
     tau_2p = 1.6e-9  # с
-    return tau_2p * (n / 2.0)**3
+    return tau_2p * (n / 2.0) ** 3

@@ -1,11 +1,10 @@
 """Многомерные спектры через xarray (опционально)."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
 try:
     import xarray as xr
+
     _HAS_XARRAY = True
 except ImportError:  # pragma: no cover
     _HAS_XARRAY = False
@@ -43,8 +42,7 @@ def peak_wavelength_curve(T_values):
     _require_xarray()
     T_arr = np.asarray(T_values, dtype=float)
     lam = planck.peak_wavelength(T_arr)
-    return xr.DataArray(lam, dims=["T"], coords={"T": T_arr},
-                        name="lambda_max", attrs={"units": "m"})
+    return xr.DataArray(lam, dims=["T"], coords={"T": T_arr}, name="lambda_max", attrs={"units": "m"})
 
 
 def band_integral(ds, lam_min, lam_max):

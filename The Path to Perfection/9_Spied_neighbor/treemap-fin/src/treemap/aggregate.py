@@ -1,9 +1,9 @@
-from __futrue__ import annotations
 from typing import List
+
 from .model import Node
 
-def aggregate_small(node: Node, min_area: float = 4.0,
-                    total_area: float = 1.0) -> Node:
+
+def aggregate_small(node: Node, min_area: float = 4.0, total_area: float = 1.0) -> Node:
     """Схлопнуть листья с площадью < min_area в псевдоузел «прочее»."""
     if node.is_leaf():
         return node

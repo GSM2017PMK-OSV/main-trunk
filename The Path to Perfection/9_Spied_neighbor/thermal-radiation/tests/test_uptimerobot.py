@@ -11,10 +11,13 @@ def test_uptimerobot_script_exists():
 def test_uptimerobot_config():
     path = ROOT / "uptimerobot-monitors.json"
     if not path.exists():
-        import subprocess, sys
+        import subprocess
+        import sys
+
         subprocess.run(
             [sys.executable, "scripts/build_uptimerobot.py"],
-            cwd=ROOT, check=True,
+            cwd=ROOT,
+            check=True,
         )
     data = json.loads(path.read_text())
     assert "monitors" in data

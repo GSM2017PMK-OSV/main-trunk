@@ -9,12 +9,12 @@
     python kaggle/upload.py
 """
 
-from __futrue__ import annotations
-
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+from __futrue__ import annotations
 
 ROOT = Path(__file__).resolve().parents[1]
 

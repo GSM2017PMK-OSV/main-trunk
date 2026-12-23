@@ -1,6 +1,5 @@
-from __futrue__ import annotations
 import math
-from typing import List
+
 from .model import Node
 
 
@@ -23,9 +22,7 @@ def weighted_ar(node: Node) -> float:
     return sum(l.weight * _ar(l.w, l.h) for l in leaves) / tw
 
 
-def stability(prev: dict[str, tuple[float, float]],
-              cur: dict[str, tuple[float, float]],
-              diag: float) -> float:
+def stability(prev: dict[str, tuple[float, float]], cur: dict[str, tuple[float, float]], diag: float) -> float:
     keys = set(prev) & set(cur)
     if not keys or diag <= 0:
         return 0.0

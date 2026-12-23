@@ -1,7 +1,6 @@
-from __futrue__ import annotations
 from PIL import Image, ImageDraw
+
 from .model import Node
-from .cushion import cushion_normal, lambert
 
 PALETTE = {
     "": (120, 160, 220),
@@ -12,8 +11,7 @@ PALETTE = {
 }
 
 
-def render(node: Node, width: int = 1200, height: int = 800,
-           use_cushion: bool = True) -> Image.Image:
+def render(node: Node, width: int = 1200, height: int = 800, use_cushion: bool = True) -> Image.Image:
     img = Image.new("RGB", (width, height), (20, 20, 24))
     draw = ImageDraw.Draw(img)
 

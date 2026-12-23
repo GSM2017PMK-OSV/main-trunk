@@ -15,9 +15,9 @@
   }
 }
 """
-from __futrue__ import annotations
+
 import json
-from typing import Optional
+
 from .model import Node
 
 
@@ -27,7 +27,10 @@ def to_dict(node: Node) -> dict:
         "weight": node.weight,
         "ext": node.ext,
         "depth": node.depth,
-        "x": node.x, "y": node.y, "w": node.w, "h": node.h,
+        "x": node.x,
+        "y": node.y,
+        "w": node.w,
+        "h": node.h,
         "children": [to_dict(c) for c in node.children],
     }
 

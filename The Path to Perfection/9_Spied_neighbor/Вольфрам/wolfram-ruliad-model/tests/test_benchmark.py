@@ -1,8 +1,6 @@
-from ruliad.benchmark import (
-    BenchmarkResult, deterministic_sat, nondeterministic_sat,
-    grover_sat, run_benchmark, format_results, scaling_summary,
-)
-from ruliad.np_model import random_3sat
+from ruliad.benchmark import (deterministic_sat, format_results, grover_sat,
+                              nondeterministic_sat, run_benchmark,
+                              scaling_summary)
 
 
 def test_deterministic_sat_finds_solution():

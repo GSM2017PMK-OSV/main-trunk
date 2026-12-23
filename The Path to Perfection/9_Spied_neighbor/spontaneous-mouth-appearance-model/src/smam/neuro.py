@@ -1,5 +1,4 @@
 """Нейронная популяция Вильсона–Коуэна + условие «не успели»."""
-from __futrue__ import annotations
 
 import numpy as np
 

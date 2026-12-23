@@ -6,8 +6,6 @@ HF поддерживает DOI-ссылки через поле `doi` в Datase
 2. Датасет доступен на HF Hub.
 """
 
-from __futrue__ import annotations
-
 import json
 import sys
 from pathlib import Path

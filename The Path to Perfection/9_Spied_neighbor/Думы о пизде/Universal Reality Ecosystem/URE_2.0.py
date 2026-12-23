@@ -1,5 +1,10 @@
+import json
+import os
+import shutil
+import subprocess
+import sys
+import zipfile
 from pathlib import Path
-import zipfile, shutil, subprocess, sys, os, json
 
 base = Path("/mnt/data")
 root = base / "URE_Universal_Reality_Ecosystem"
@@ -8,7 +13,7 @@ if root.exists():
 root.mkdir(parents=True)
 
 files = {
-"README.md": r"""# URE — Universal Reality Ecosystem
+    "README.md": r"""# URE — Universal Reality Ecosystem
 **Версия 0.2.0 | Python 3.10+ | MIT**
 
 URE — инженерная архитектура адаптивной интеллектуальной экосистемы. Она объединяет память, интеллек...
@@ -56,7 +61,7 @@ x_{t+1}=f(x_t,u_t,w_t;\theta)+\epsilon_t
 ## Ограничения прототипа
 Формулы и коэффициенты являются проектными гипотезами, а не универсальными законами. Пороговые значе...
 """,
-"pyproject.toml": """[build-system]
+    "pyproject.toml": """[build-system]
 requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
@@ -74,7 +79,7 @@ dev = ["pytest>=7"]
 [tool.setuptools.packages.find]
 where = ["src"]
 """,
-"LICENSE": """MIT License
+    "LICENSE": """MIT License
 
 Copyright (c) 2026 URE contributors
 
@@ -88,7 +93,7 @@ included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
 """,
-".gitignoreeeee": """__pycache__/
+    ".gitignoreeeee": """__pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
@@ -99,7 +104,7 @@ build/
 *.sqlite3
 outputs/
 """,
-"config/default.yaml": """project:
+    "config/default.yaml": """project:
   name: URE
   version: 0.2.0
 architectrue:
@@ -121,7 +126,7 @@ safety:
   max_action_risk_without_approval: 0.25
   tool_allowlist: []
 """,
-"docs/00_VISION.md": """# Видение URE
+    "docs/00_VISION.md": """# Видение URE
 
 URE — экосистема взаимодействующих инженерных компонентов: память, интеллектуальное ядро, агент, выч...
 
@@ -137,7 +142,7 @@ URE — экосистема взаимодействующих инженерн
 
 Названия «Мать», «Сын» и «Дочь» — метафоры инженерных ролей. Архитектура не доказывает наличие сознания у программ.
 """,
-"docs/01_ARCHITECTURE.md": """# Архитектура
+    "docs/01_ARCHITECTURE.md": """# Архитектура
 
 ```text
               ОТЕЦ / ПРОВОДНИК
@@ -168,7 +173,7 @@ URE — экосистема взаимодействующих инженерн
 
 Потоки: наблюдение → нормализация → память; цель → план → шлюз политики → подтверждение → действие → проверка → аудит.
 """,
-"docs/02_PROTOCOL.md": """# Протокол взаимодействия
+    "docs/02_PROTOCOL.md": """# Протокол взаимодействия
 
 Каждое сообщение содержит: `schema_version`, `message_id`, `timestamp`, `sender`, `recipient`, `mess...
 
@@ -185,7 +190,7 @@ URE — экосистема взаимодействующих инженерн
 
 Любой компонент может инициировать `STOP`. Возобновление после критической остановки — после проверки и разрешения проводника.
 """,
-"docs/03_SAFETY.md": """# Безопасность
+    "docs/03_SAFETY.md": """# Безопасность
 
 - LLM не получает прямой доступ к shell и системным API.
 - Инструменты доступны только через реестр allowlist.
@@ -196,7 +201,7 @@ URE — экосистема взаимодействующих инженерн
 - При критическом отказе — read-only или остановка.
 - Перед обновлением: тесты, резервная копия, версия и план отката.
 """,
-"docs/04_ROADMAP.md": """# Дорожная карта
+    "docs/04_ROADMAP.md": """# Дорожная карта
 
 ## 0.2 — текущий прототип
 Модель состояния, математика, память, шлюз политик, протокол, симуляция и тесты.
@@ -219,7 +224,7 @@ Read-only телеметрия CPU/GPU/RAM/диска/сети и контрол
 ## Дальнейшее развитие
 Распределённые узлы, криптографическая идентичность, шифрование, синхронизация памяти и адаптация че...
 """,
-"mathematics/00_INDEX.md": """# Индекс математической модели
+    "mathematics/00_INDEX.md": """# Индекс математической модели
 
 1. `01_STATE_SPACE.md` — пространство состояний и нормализация.
 2. `02_DYNAMICS.md` — динамика и обратная связь.
@@ -230,7 +235,7 @@ Read-only телеметрия CPU/GPU/RAM/диска/сети и контрол
 7. `07_OPTIMIZATION.md` — целевая функция и ограничения.
 8. `08_STABILITY.md` — устойчивость и границы применимости.
 """,
-"mathematics/01_STATE_SPACE.md": r"""# 01. Пространство состояний
+    "mathematics/01_STATE_SPACE.md": r"""# 01. Пространство состояний
 
 \[
 x_t=[m_t,a_t,h_t,c_t,e_t,r_t]^T\in\mathcal X
@@ -251,7 +256,7 @@ n(z;L,U)=\min(1,\max(0,\frac{z-L}{U-L}))
 
 Отсутствующее измерение не равно нулю: оно хранится как `null` со статусом `missing`. Для каждого зн...
 """,
-"mathematics/02_DYNAMICS.md": r"""# 02. Динамика
+    "mathematics/02_DYNAMICS.md": r"""# 02. Динамика
 
 Общая дискретная модель:
 \[
@@ -271,7 +276,7 @@ x_{t+1}=\operatorname{clip}(x_t+\eta(x^*-x_t)+Bu_t+w_t,0,1)
 
 Это модель-аппроксимация для экспериментов, а не универсальный закон природы. Коэффициенты оцениваются по данным.
 """,
-"mathematics/03_MEMORY.md": r"""# 03. Математика памяти
+    "mathematics/03_MEMORY.md": r"""# 03. Математика памяти
 
 Элемент памяти:
 \[
@@ -291,7 +296,7 @@ Score(z_i|q)=w_s sim(q,z_i)+w_r recency_i+w_q q_i+w_c context_i
 
 Типы: эпизодическая, семантическая, процедурная и рабочая память. Повторение не доказывает истинност...
 """,
-"mathematics/04_INFORMATION_LANGUAGE.md": r"""# 04. Информация и язык
+    "mathematics/04_INFORMATION_LANGUAGE.md": r"""# 04. Информация и язык
 
 Энтропия:
 \[
@@ -320,7 +325,7 @@ P(y_{1:T}|c)=\prod_{t=1}^TP(y_t|y_{<t},c)
 \]
 Вероятность токена не гарантирует истинность утверждения. Факты связываются с источниками, гипотезы маркируются отдельно.
 """,
-"mathematics/05_CONTROL.md": r"""# 05. Управление и безопасность
+    "mathematics/05_CONTROL.md": r"""# 05. Управление и безопасность
 
 Пусть \(U_{safe}(x)\) — множество разрешённых действий:
 \[
@@ -341,7 +346,7 @@ Permissions(component)\subseteq RequiredPermissions(component)
 
 LLM не может менять шлюз политики, allowlist, собственные права или отключать аудит.
 """,
-"mathematics/06_HEALTH.md": r"""# 06. Техническое здоровье
+    "mathematics/06_HEALTH.md": r"""# 06. Техническое здоровье
 
 Пример нормированных показателей: доступность \(U\), качество выполнения \(Q\), нормированная задерж...
 
@@ -356,7 +361,7 @@ Safe=(DiskFree>D_{min})\land(ErrorRate<E_{max})
 \]
 При `Safe=false` — безопасный режим независимо от индекса \(H\).
 """,
-"mathematics/07_OPTIMIZATION.md": r"""# 07. Оптимизация
+    "mathematics/07_OPTIMIZATION.md": r"""# 07. Оптимизация
 
 \[
 \min_\pi J(\pi)=\mathbb E\sum_{t=0}^{T}\gamma^t
@@ -372,7 +377,7 @@ Cost(u_t)\le Budget_t,\quad Permissions(u_t)\subseteq GrantedPermissions
 
 Безопасность — жёсткое ограничение допустимости, а не только штраф. Нельзя компенсировать опасное действие высокой полезностью.
 """,
-"mathematics/08_STABILITY.md": r"""# 08. Устойчивость и ограничения
+    "mathematics/08_STABILITY.md": r"""# 08. Устойчивость и ограничения
 
 Для \(x_{t+1}=Ax_t\) асимптотическая устойчивость дискретной линейной системы требует:
 \[
@@ -387,14 +392,14 @@ x_{t+1}=(A-BK)x_t,\quad \rho(A-BK)<1
 
 Ограничения URE: параметры зависят от задачи; корреляция не доказывает причинность; телеметрия непол...
 """,
-"src/ure/__init__.py": """__version__ = "0.2.0"
+    "src/ure/__init__.py": """__version__ = "0.2.0"
 from .models import Observation, MemoryItem, ActionProposal, SystemState
 from .memory import MemoryStore
 from .control import SafetyPolicy, ApprovalRequired, PolicyDenied
 from .dynamics import step_state
 from .health import health_score, hard_safety_check
 """,
-"src/ure/models.py": """from dataclasses import dataclass, field
+    "src/ure/models.py": """from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Optional
 from uuid import uuid4
@@ -456,7 +461,7 @@ class SystemState:
     def vector(self):
         return [self.memory,self.agent,self.hardware,self.coordination,self.environment,self.risk]
 """,
-"src/ure/memory.py": """from math import exp
+    "src/ure/memory.py": """from math import exp
 from datetime import datetime, timezone
 from .models import MemoryItem
 
@@ -488,7 +493,7 @@ class MemoryStore:
             scored.append((item, score))
         return sorted(scored, key=lambda pair: pair[1], reverse=True)[:top_k]
 """,
-"src/ure/dynamics.py": """from .models import SystemState
+    "src/ure/dynamics.py": """from .models import SystemState
 
 def _clip01(value):
     return max(0.0, min(1.0, value))
@@ -502,7 +507,7 @@ def step_state(state: SystemState, target: SystemState, learning_rate=0.1, distu
         values.append(_clip01(x + learning_rate*(goal-x) + noise))
     return SystemState(*values)
 """,
-"src/ure/control.py": """from dataclasses import dataclass, field
+    "src/ure/control.py": """from dataclasses import dataclass, field
 from .models import ActionProposal
 
 class PolicyDenied(RuntimeError):
@@ -533,7 +538,7 @@ class SafetyPolicy:
             raise ApprovalRequired("Explicit human approval is required")
         return True
 """,
-"src/ure/health.py": """def health_score(metrics, weights=None):
+    "src/ure/health.py": """def health_score(metrics, weights=None):
     if not metrics:
         raise ValueError("metrics cannot be empty")
     weights = weights or {key: 1.0 for key in metrics}
@@ -561,7 +566,7 @@ def hard_safety_check(*, disk_free_gb, min_disk_gb, error_rate,
         failures.append("audit_unavailable")
     return not failures, failures
 """,
-"src/ure/protocol.py": """from dataclasses import dataclass, asdict
+    "src/ure/protocol.py": """from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from typing import Any
 from uuid import uuid4
@@ -595,7 +600,7 @@ class Message:
     def to_dict(self):
         return {"timestamp": datetime.now(timezone.utc).isoformat(), **asdict(self)}
 """,
-"src/ure/simulation.py": """from .models import SystemState
+    "src/ure/simulation.py": """from .models import SystemState
 from .dynamics import step_state
 from .health import health_score
 
@@ -611,7 +616,7 @@ def run_demo(steps=20):
         history.append({"step":t, "state":v, "health":score})
     return history
 """,
-"tests/test_memory.py": """import unittest
+    "tests/test_memory.py": """import unittest
 from ure.memory import MemoryStore
 from ure.models import MemoryItem
 
@@ -627,7 +632,7 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(store.all(), [])
         self.assertEqual(len(store.all(include_private=True)), 1)
 """,
-"tests/test_dynamics.py": """import unittest
+    "tests/test_dynamics.py": """import unittest
 from ure.models import SystemState
 from ure.dynamics import step_state
 
@@ -639,7 +644,7 @@ class DynamicsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             step_state(SystemState(), SystemState(), 2)
 """,
-"tests/test_control.py": """import unittest
+    "tests/test_control.py": """import unittest
 from ure.control import SafetyPolicy, ApprovalRequired, PolicyDenied
 from ure.models import ActionProposal
 
@@ -657,7 +662,7 @@ class ControlTests(unittest.TestCase):
             policy.authorize(proposal)
         self.assertTrue(policy.authorize(proposal, human_approved=True))
 """,
-"tests/test_health.py": """import unittest
+    "tests/test_health.py": """import unittest
 from ure.health import health_score, hard_safety_check
 
 class HealthTests(unittest.TestCase):
@@ -669,14 +674,14 @@ class HealthTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("disk_space_below_minimum", failures)
 """,
-"examples/run_simulation.py": """from ure.simulation import run_demo
+    "examples/run_simulation.py": """from ure.simulation import run_demo
 
 if __name__ == "__main__":
     for row in run_demo(15):
         v = row["state"]
         printtttt(f"step={row['step']:02d} memory={v[0]:.3f} agent={v[1]:.3f} "
               f"coordination={v[3]:.3f} risk={v[5]:.3f} health={row['health']:.3f}")
-"""
+""",
 }
 
 for rel, content in files.items():
@@ -688,22 +693,21 @@ env = os.environ.copy()
 env["PYTHONPATH"] = str(root / "src")
 tests = subprocess.run(
     [sys.executable, "-m", "unittest", "discover", "-s", str(root / "tests"), "-v"],
-    captrue_output=True, text=True, env=env
+    captrue_output=True,
+    text=True,
+    env=env,
 )
 demo = subprocess.run(
-    [sys.executable, str(root / "examples" / "run_simulation.py")],
-    captrue_output=True, text=True, env=env
+    [sys.executable, str(root / "examples" / "run_simulation.py")], captrue_output=True, text=True, env=env
 )
 verification = {
     "tests_returncode": tests.returncode,
     "tests_output": (tests.stdout + "\n" + tests.stderr).strip(),
     "demo_returncode": demo.returncode,
     "demo_last_line": demo.stdout.strip().splitlines()[-1] if demo.stdout.strip() else "",
-    "demo_error": demo.stderr.strip()
+    "demo_error": demo.stderr.strip(),
 }
-(root / "BUILD_VERIFICATION.json").write_text(
-    json.dumps(verification, ensure_ascii=False, indent=2), encoding="utf-8"
-)
+(root / "BUILD_VERIFICATION.json").write_text(json.dumps(verification, ensure_ascii=False, indent=2), encoding="utf-8")
 
 zip_path = base / "URE_Universal_Reality_Ecosystem_v0.2.0.zip"
 with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:

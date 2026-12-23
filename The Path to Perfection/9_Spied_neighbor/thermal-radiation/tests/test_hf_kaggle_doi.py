@@ -32,7 +32,9 @@ def test_kaggle_metadata_has_citation():
 @pytest.mark.network
 def test_hf_hub_live():
     import sys
+
     sys.path.insert(0, str(ROOT / "scripts"))
     import check_hf_doi as chk
+
     res = chk.check_hf_hub()
     assert "repo" in res

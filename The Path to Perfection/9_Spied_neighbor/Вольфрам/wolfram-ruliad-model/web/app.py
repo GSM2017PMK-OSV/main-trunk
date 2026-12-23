@@ -2,28 +2,21 @@
 Web-демо: FastAPI + WebSocket + GraphQL + Auth + 3D.
 """
 
-from __futrue__ import annotations
 import random
 from pathlib import Path
 
-from fastapi import FastAPI, Request, WebSocket, Depends, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi.security import OAuth2PasswordRequestForm
-
-from ruliad import (
-    Hypergraph, RewriteRule, MultiwaySystem,
-    Observer, entropy_curve, is_irreducible,
-)
-from ruliad.irreducibility import rule110_step
+from ruliad import (Hypergraph, MultiwaySystem, Observer, RewriteRule,
+                    entropy_curve, is_irreducible)
 from ruliad.benchmark import run_benchmark
+from ruliad.irreducibility import rule110_step
 from ruliad.quantum import wolfram_skepticism_test
-
-from web.auth import (
-    register_user, verify_password, create_token,
-    get_current_user, require_user, require_admin, USERS,
-)
+from web.auth import (USERS, create_token, get_current_user, register_user,
+                      require_admin, require_user, verify_password)
 from web.graphql_api import graphql_router
 from web.ws import rule110_ws
 
@@ -41,6 +34,7 @@ app.add_websocket_route("/ws/rule110", rule110_ws)
 
 
 # ---------- Auth endpoints ----------
+
 
 @app.post("/auth/register")
 async def auth_register(username: str, password: str):
@@ -72,18 +66,27 @@ async def auth_admin(user=Depends(require_admin)):
 
 # ---------- Pages ----------
 
+
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request, user=Depends(get_current_user)):
-    return templates.TemplateResponse("index.html", {
-        "request": request, "user": user,
-    })
+    return templates.TemplateResponse(
+        "index.html",
+        {
+            "request": request,
+            "user": user,
+        },
+    )
 
 
 @app.get("/3d", response_class=HTMLResponse)
 async def page_3d(request: Request, user=Depends(get_current_user)):
-    return templates.TemplateResponse("3d.html", {
-        "request": request, "user": user,
-    })
+    return templates.TemplateResponse(
+        "3d.html",
+        {
+            "request": request,
+            "user": user,
+        },
+    )
 
 
 @app.get("/login", response_class=HTMLResponse)
@@ -92,6 +95,7 @@ async def page_login(request: Request):
 
 
 # ---------- REST API (существующие) ----------
+
 
 @app.get("/api/rule110")
 async def api_rule110(width: int = 80, steps: int = 60):
@@ -111,11 +115,13 @@ async def api_hypergraph(seed: int = 42):
     edges = [(i, (i + 1) % 8) for i in range(8)]
     edges.append((rng.randint(0, 7), rng.randint(0, 7)))
     h = Hypergraph.from_edges(edges)
-    return JSONResponse({
-        "vertices": sorted(h.vertices),
-        "edges": [sorted(e) for e in h.edges],
-        "degrees": {str(v): h.degree(v) for v in h.vertices},
-    })
+    return JSONResponse(
+        {
+            "vertices": sorted(h.vertices),
+            "edges": [sorted(e) for e in h.edges],
+            "degrees": {str(v): h.degree(v) for v in h.vertices},
+        }
+    )
 
 
 @app.get("/api/multiway3d")
@@ -131,10 +137,15 @@ async def api_multiway3d(depth: int = 3):
         if fp in seen:
             continue
         seen.add(fp)
-        nodes.append({
-            "id": fp, "depth": d, "size": len(h.edges),
-            "y": rng.random() * 10, "z": rng.random() * 10,
-        })
+        nodes.append(
+            {
+                "id": fp,
+                "depth": d,
+                "size": len(h.edges),
+                "y": rng.random() * 10,
+                "z": rng.random() * 10,
+            }
+        )
         if d < depth:
             for nxt in sys.step(h):
                 links.append({"source": fp, "target": nxt.fingerprinttttt()})
@@ -154,13 +165,14 @@ async def api_entropy(length: int = 400, budget: int = 1000, seed: int = 42):
 async def api_benchmark(sizes: str = "5,10,15"):
     ns = [int(x) for x in sizes.split(",")]
     results = run_benchmark(sizes=ns, seed=42)
-    return JSONResponse({
-        "results": [
-            {"n": r.n, "algorithm": r.algorithm, "steps": r.steps,
-             "time_ms": r.time_ms, "found": r.found}
-            for r in results
-        ]
-    })
+    return JSONResponse(
+        {
+            "results": [
+                {"n": r.n, "algorithm": r.algorithm, "steps": r.steps, "time_ms": r.time_ms, "found": r.found}
+                for r in results
+            ]
+        }
+    )
 
 
 @app.get("/api/quantum")
@@ -186,4 +198,5 @@ async def api_protected(user=Depends(require_user)):
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(app, host="0.0.0.0", port=8000)

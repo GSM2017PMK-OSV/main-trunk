@@ -1,11 +1,9 @@
-from __futrue__ import annotations
 import os
-from typing import Optional
+
 from .model import Node
 
 
-def scan_path(root_path: str, max_depth: int = 8,
-              follow_symlinks: bool = False) -> Node:
+def scan_path(root_path: str, max_depth: int = 8, follow_symlinks: bool = False) -> Node:
     """Обойти реальную ФС и построить дерево Node.
 
     - Симлинки не разворачиваются (защита от циклов).
@@ -34,8 +32,7 @@ def scan_path(root_path: str, max_depth: int = 8,
             for e in entries:
                 children.append(_scan(e.path, depth + 1))
             total = sum(c.total_weight() for c in children)
-            node = Node(name=name, weight=total, ext="dir", depth=depth,
-                        children=children)
+            node = Node(name=name, weight=total, ext="dir", depth=depth, children=children)
             return node
 
         # файл

@@ -12,9 +12,7 @@ def test_deepflow_compose_exists():
 
 
 def test_deepflow_compose_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/deepflow/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/deepflow/docker-compose.yml").read_text())
     assert "services" in data
     assert "deepflow-server" in data["services"]
     assert "deepflow-agent" in data["services"]

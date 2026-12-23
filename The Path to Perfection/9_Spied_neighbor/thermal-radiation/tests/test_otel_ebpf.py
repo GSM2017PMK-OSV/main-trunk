@@ -12,17 +12,13 @@ def test_otel_ebpf_instrumentation_exists():
 
 
 def test_otel_ebpf_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/otel-ebpf/instrumentation.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/otel-ebpf/instrumentation.yaml").read_text())
     assert data["kind"] == "Instrumentation"
     assert "spec" in data
 
 
 def test_otel_ebpf_has_go_and_python():
-    data = yaml.safe_load(
-        (ROOT / "observability/otel-ebpf/instrumentation.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/otel-ebpf/instrumentation.yaml").read_text())
     assert "go" in data["spec"]
     assert "python" in data["spec"]
 

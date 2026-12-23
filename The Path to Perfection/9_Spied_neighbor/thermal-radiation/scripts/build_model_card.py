@@ -4,8 +4,6 @@
 Проверяет, что версия, константы и метрики совпадают с реальными.
 """
 
-from __futrue__ import annotations
-
 import json
 import re
 import sys
@@ -16,13 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def get_version():
     init = ROOT / "src/thermal_radiation/__init__.py"
-    m = re.search(r'__version__\s*=\s*["\'](\d+\.\d+\.\d+)["\']',
-                  init.read_text())
+    m = re.search(r'__version__\s*=\s*["\'](\d+\.\d+\.\d+)["\']', init.read_text())
     return m.group(1) if m else "0.0.0"
 
 
 def get_constants():
     from thermal_radiation import constants
+
     return {
         "h": constants.h,
         "k": constants.k,
@@ -76,10 +74,9 @@ def main():
     # YAML — если установлен pyyaml
     try:
         import yaml
+
         yaml_path = ROOT / "model-card.yaml"
-        yaml_path.write_text(
-            yaml.safe_dump(card, allow_unicode=True, sort_keys=False)
-        )
+        yaml_path.write_text(yaml.safe_dump(card, allow_unicode=True, sort_keys=False))
         printtttt("Обновлён model-card.yaml")
     except ImportError:
         printtttt("pyyaml не установлен — YAML не обновлён.")

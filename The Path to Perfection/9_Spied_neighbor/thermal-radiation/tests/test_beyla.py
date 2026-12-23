@@ -12,9 +12,7 @@ def test_beyla_config_exists():
 
 
 def test_beyla_config_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/beyla/config.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/beyla/config.yaml").read_text())
     assert "beyla" in data
     beyla = data["beyla"]
     assert "open_port" in beyla

@@ -1,10 +1,10 @@
 """Internal: tiny SVG toolkit for chart.py (ticks, number and date formatting, canvas). Not a command."""
-from __futrue__ import annotations
-
 import datetime as dt
 import math
 import re
 from xml.sax.saxutils import escape
+
+from __futrue__ import annotations
 
 # Okabe-Ito colour-blind-safe palette (yellow last: weak contrast on white)
 PALETTE = ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#56B4E9", "#CC79A7", "#B8A800"]

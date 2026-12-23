@@ -2,9 +2,11 @@
 
 import numpy as np
 from scipy.optimize import brentq
-from .parameters import Params
+
 from .analysis import lambda_of
-from .integrator import Trajectory, simulate
+from .integrator import Trajectory
+from .parameters import Params
+
 
 def find_critical_time(
     p: Params,
@@ -20,6 +22,7 @@ def find_critical_time(
             return float(brentq(lambda x: lambda_of(x, p) - 1.0, t[i], t[i + 1]))
     return None
 
+
 def critical_surface(
     p: Params,
     kappa_grid: np.ndarray,
@@ -29,6 +32,7 @@ def critical_surface(
     KK, MM = np.meshgrid(kappa_grid, mu_grid, indexing="ij")
     Pa = p.P0
     return (KK / MM) * (p.C_max + p.beta * Pa) / p.S_crit
+
 
 def eta_at_critical(traj: Trajectory, t_crit: float) -> float:
     idx = int(np.argmin(np.abs(traj.t - t_crit)))

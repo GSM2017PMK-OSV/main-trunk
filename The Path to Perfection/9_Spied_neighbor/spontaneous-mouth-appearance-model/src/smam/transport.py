@@ -1,5 +1,4 @@
 """Уравнение переноса с дельта-источником."""
-from __futrue__ import annotations
 
 import numpy as np
 from scipy.special import erf
@@ -21,9 +20,7 @@ def gaussian_source(x: float, x0: float, t: float, t0: float, mass: float, sigma
     return float(mass * spatial * temporal)
 
 
-def solve_transport_1d(
-    rho0: np.ndarray, velocity: float, source: np.ndarray, dx: float, dt: float
-) -> np.ndarray:
+def solve_transport_1d(rho0: np.ndarray, velocity: float, source: np.ndarray, dx: float, dt: float) -> np.ndarray:
     """Явная схема переноса ∂ρ/∂t + v∂ρ/∂x = S."""
     rho = rho0.copy()
     cfl = abs(velocity) * dt / dx

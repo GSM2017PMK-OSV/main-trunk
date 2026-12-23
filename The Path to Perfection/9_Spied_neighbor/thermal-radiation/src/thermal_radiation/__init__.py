@@ -9,7 +9,7 @@ Modules:
     limits          — проверка принципа соответствия
 """
 
-from . import constants, planck, wien, rayleigh_jeans, stefan_boltzmann, limits
+from . import constants, limits, planck, rayleigh_jeans, stefan_boltzmann, wien
 
 __all__ = [
     "constants",

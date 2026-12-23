@@ -7,8 +7,6 @@
 API: https://api.openaire.eu/graph/v1/researchProducts?doi=<DOI>
 """
 
-from __futrue__ import annotations
-
 import json
 import sys
 from urllib.error import HTTPError

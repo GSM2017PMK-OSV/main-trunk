@@ -1,10 +1,13 @@
 from dataclasses import asdict
 from datetime import datetime, timezone
 from math import exp
+
 from .models import MemoryItem
+
 
 class MemoryStore:
     """Small in-memory prototype. Replace with encrypted persistent storage for production."""
+
     def __init__(self):
         self._items: dict[str, MemoryItem] = {}
 
@@ -16,8 +19,7 @@ class MemoryStore:
         return self._items.get(item_id)
 
     def all(self, include_private: bool = False) -> list[MemoryItem]:
-        return [x for x in self._items.values()
-                if include_private or x.access == "shared"]
+        return [x for x in self._items.values() if include_private or x.access == "shared"]
 
     @staticmethod
     def _age_days(timestamp: str, now: datetime) -> float:
@@ -26,8 +28,9 @@ class MemoryStore:
             dt = dt.replace(tzinfo=timezone.utc)
         return max(0.0, (now - dt).total_seconds() / 86400.0)
 
-    def retrieve(self, query: str, top_k: int = 5, decay: float = 0.01,
-                 include_private: bool = False) -> list[tuple[MemoryItem, float]]:
+    def retrieve(
+        self, query: str, top_k: int = 5, decay: float = 0.01, include_private: bool = False
+    ) -> list[tuple[MemoryItem, float]]:
         """Transparent lexical baseline; production should use vetted embeddings + ACL filtering."""
         if top_k <= 0:
             return []

@@ -1,5 +1,7 @@
 """Тесты бетонного модуля"""
+
 import pytest
+
 from src.construction.concrete_factory import ConcreteFactory
 from src.construction.concrete_pouring import ConcretePouring
 from src.construction.recipe_book import RECIPES

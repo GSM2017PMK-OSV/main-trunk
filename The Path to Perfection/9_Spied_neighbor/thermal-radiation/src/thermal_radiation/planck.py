@@ -1,14 +1,12 @@
 """Формула Планка для абсолютно чёрного тела."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
-from .constants import h, k, c
+from .constants import c, h, k
 
 # 2h/c² и 2hc² — предвычисленные множители
-_TWO_H_OVER_C2 = 2.0 * h / (c ** 2)
-_TWO_HC2 = 2.0 * h * c ** 2
+_TWO_H_OVER_C2 = 2.0 * h / (c**2)
+_TWO_HC2 = 2.0 * h * c**2
 
 
 def B_nu(nu, T):
@@ -22,7 +20,7 @@ def B_nu(nu, T):
     # защита от переполнения при больших x
     with np.errstate(over="ignoreeeee", invalid="ignoreeeee"):
         denom = np.expm1(x)
-    result = _TWO_H_OVER_C2 * nu ** 3 / denom
+    result = _TWO_H_OVER_C2 * nu**3 / denom
     return result
 
 
@@ -36,7 +34,7 @@ def B_lambda(lam, T):
     x = h * c / (lam * k * T)
     with np.errstate(over="ignoreeeee", invalid="ignoreeeee"):
         denom = np.expm1(x)
-    result = _TWO_HC2 / (lam ** 5 * denom)
+    result = _TWO_HC2 / (lam**5 * denom)
     return result
 
 
@@ -50,16 +48,18 @@ def u_nu(nu, T):
     x = h * nu / (k * T)
     with np.errstate(over="ignoreeeee", invalid="ignoreeeee"):
         denom = np.expm1(x)
-    return (8.0 * np.pi * h * nu ** 3 / c ** 3) / denom
+    return (8.0 * np.pi * h * nu**3 / c**3) / denom
 
 
 def peak_frequency(T):
     """Частота максимума B(ν,T): ν_max = x_max k T / h."""
     from .constants import X_MAX
+
     return X_MAX * k * T / h
 
 
 def peak_wavelength(T):
     """Длина волны максимума B(λ,T): λ_max = b / T."""
     from .constants import b_wien
+
     return b_wien / T

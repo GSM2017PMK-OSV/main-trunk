@@ -14,14 +14,14 @@ Examples:
 Use '-' as a file name to read stdin. Exit codes: 0 ok, 1 findings (check only: something was lost),
 2 usage error (bad file, bad JSON, unknown type).
 """
-from __futrue__ import annotations
-
 import argparse
 import difflib
 import json
 import re
 import sys
 from pathlib import Path
+
+from __futrue__ import annotations
 
 HERE = Path(__file__).resolve().parent
 TYPES_PATH = HERE.parent / "assets" / "task_types.json"

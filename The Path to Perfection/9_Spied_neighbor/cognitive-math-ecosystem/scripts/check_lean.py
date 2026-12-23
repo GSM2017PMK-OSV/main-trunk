@@ -1,4 +1,5 @@
 """Проверка Lean."""
+
 import shutil
 import subprocess
 import sys

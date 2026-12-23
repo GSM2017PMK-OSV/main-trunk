@@ -1,11 +1,11 @@
 """Equilibrium, health conditions, Lyapunov diagnostics."""
-from __futrue__ import annotations
+
 import numpy as np
-from .potential import Params, phi, psi, H_target
+
+from .potential import H_target, Params, phi, psi
 
 
-def equilibrium(A: float, L: float, Ad: float, Ar: float, p: Params
-                ) -> dict[str, float]:
+def equilibrium(A: float, L: float, Ad: float, Ar: float, p: Params) -> dict[str, float]:
     U = phi(A, p)
     V = p.kappa * L / (p.kappa * L + p.rho * A + 1e-12)
     H = H_target(A, p)
@@ -13,9 +13,9 @@ def equilibrium(A: float, L: float, Ad: float, Ar: float, p: Params
     return {"F": U, "U": U, "V": V, "H": H, "S": S}
 
 
-def health_conditions(A: float, L: float, Ad: float, Ar: float, p: Params,
-                      Vmin: float = 0.6, Hmin: float | None = None,
-                      Smin: float = 0.1) -> dict[str, bool]:
+def health_conditions(
+    A: float, L: float, Ad: float, Ar: float, p: Params, Vmin: float = 0.6, Hmin: float | None = None, Smin: float = 0.1
+) -> dict[str, bool]:
     Hmin = 0.5 * float(np.log(p.K)) if Hmin is None else Hmin
     eq = equilibrium(A, L, Ad, Ar, p)
     return {
@@ -29,8 +29,7 @@ def health_conditions(A: float, L: float, Ad: float, Ar: float, p: Params,
     }
 
 
-def lyapunov_trace(times: np.ndarray, pots: np.ndarray
-                   ) -> dict[str, float]:
+def lyapunov_trace(times: np.ndarray, pots: np.ndarray) -> dict[str, float]:
     diffs = np.diff(pots)
     return {
         "V_start": float(pots[0]),

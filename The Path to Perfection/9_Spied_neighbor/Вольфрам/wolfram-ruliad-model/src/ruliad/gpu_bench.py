@@ -4,10 +4,9 @@ GPU-ускорение бенчмарка через CuPy (опциональн�
 Если CuPy недоступен — падаем на numpy.
 """
 
-from __futrue__ import annotations
-
 try:
     import cupy as cp
+
     GPU_AVAILABLE = True
 except ImportError:
     GPU_AVAILABLE = False
@@ -42,8 +41,7 @@ def run_batch(initial, steps, backend=None):
     return backend.stack(history)
 
 
-def benchmark_gpu_vs_cpu(width: int = 512, steps: int = 500,
-                         batch: int = 256) -> dict:
+def benchmark_gpu_vs_cpu(width: int = 512, steps: int = 500, batch: int = 256) -> dict:
     import time
 
     init_np = np.zeros((batch, width), dtype=np.uint8)
@@ -82,5 +80,5 @@ def gpu_info() -> dict:
     return {
         "available": True,
         "name": props["name"].decode(),
-        "memory_gb": props["totalGlobalMem"] / (1024 ** 3),
+        "memory_gb": props["totalGlobalMem"] / (1024**3),
     }

@@ -1,10 +1,11 @@
 // Single-line comment
 
 // Import modules into the current source file
-import ballerina/io;
-import ballerina/time;
-import ballerina/http;
-import ballerinax/java.jdbc;
+import ballerina/http
+import ballerina/io
+import ballerina/time
+import ballerinax/java.jdbc
+
 import ballerina/lang.'int as ints;
 import ballerinax/awslambda;
 // Module alias "af" used in code in place of the full module name

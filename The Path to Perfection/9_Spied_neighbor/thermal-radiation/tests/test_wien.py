@@ -1,6 +1,5 @@
 import numpy as np
-
-from thermal_radiation import wien, planck
+from thermal_radiation import planck, wien
 
 
 def test_wien_shortwave_limit():

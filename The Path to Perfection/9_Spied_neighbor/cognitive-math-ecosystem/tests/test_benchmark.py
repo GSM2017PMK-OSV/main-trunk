@@ -1,6 +1,6 @@
 import numpy as np
-from cme.potential import Params, lnK
 from cme.optimizer import OptimizerConfig
+from cme.potential import Params, lnK
 
 
 def _x0(p):
@@ -9,6 +9,7 @@ def _x0(p):
 
 def test_benchmark_returns_all_methods():
     from scripts.benchmark import run_benchmark
+
     p = Params()
     cfg = OptimizerConfig(horizon=5.0, dt=0.05, max_iter=20)
     results = run_benchmark(x0=_x0(p), p=p, cfg=cfg)

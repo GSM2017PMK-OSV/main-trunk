@@ -1,7 +1,5 @@
 """Модель серого тела: ε(λ) — спектральная излучательная способность."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
 from . import planck
@@ -28,6 +26,7 @@ def B_lambda_gray(lam, T, epsilon=1.0):
 def energy_luminosity_gray(T, epsilon=1.0):
     """M_gray = ε σ T⁴ для серого тела с постоянной ε."""
     from .stefan_boltzmann import energy_luminosity
+
     return epsilon * energy_luminosity(T)
 
 

@@ -1,10 +1,8 @@
 import math
+
 import pytest
-from swarm.singularity import (
-    CapabilityCurve,
-    SingularityTracker,
-    emergence_probability,
-)
+from swarm.singularity import (CapabilityCurve, SingularityTracker,
+                               emergence_probability)
 
 
 def test_capability_curve_update():

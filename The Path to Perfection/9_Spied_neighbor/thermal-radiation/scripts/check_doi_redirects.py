@@ -11,8 +11,6 @@
 5. JupyterLite-ссылка доступна.
 """
 
-from __futrue__ import annotations
-
 import json
 import sys
 from pathlib import Path
@@ -52,20 +50,17 @@ def check_doi(doi):
 
 def check_binder(url):
     status, final = _head(url)
-    return {"url": url, "status": status, "final_url": final,
-            "ok": status in (200, 302)}
+    return {"url": url, "status": status, "final_url": final, "ok": status in (200, 302)}
 
 
 def check_colab(url):
     status, final = _head(url)
-    return {"url": url, "status": status, "final_url": final,
-            "ok": status in (200, 302)}
+    return {"url": url, "status": status, "final_url": final, "ok": status in (200, 302)}
 
 
 def check_jupyterlite(url):
     status, final = _head(url)
-    return {"url": url, "status": status, "final_url": final,
-            "ok": status == 200}
+    return {"url": url, "status": status, "final_url": final, "ok": status == 200}
 
 
 def main():
@@ -84,9 +79,7 @@ def main():
             "https://colab.research.google.com/github/your-org/"
             "thermal-radiation/blob/main/notebooks/01_thermal_radiation.ipynb"
         ),
-        "jupyterlite": check_jupyterlite(
-            "https://your-org.github.io/thermal-radiation/jupyterlite/"
-        ),
+        "jupyterlite": check_jupyterlite("https://your-org.github.io/thermal-radiation/jupyterlite/"),
     }
 
     for name, res in results.items():

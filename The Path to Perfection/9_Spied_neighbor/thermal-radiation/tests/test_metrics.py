@@ -25,6 +25,7 @@ def test_expose_app():
     """Проверяет интеграцию с FastAPI."""
     fastapi = pytest.importorskip("fastapi")
     from fastapi import FastAPI
+
     app = FastAPI()
     metrics.expose_app(app)
     client = fastapi.testclient.TestClient(app)

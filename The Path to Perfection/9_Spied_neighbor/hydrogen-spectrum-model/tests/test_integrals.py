@@ -1,10 +1,10 @@
 import pytest
-from hydrogen.radial_integrals import radial_integral, count_radial_nodes
-from hydrogen.dipole_matrix import radial_dipole
-from hydrogen.lifetime import lifetime_2p
-from hydrogen.hyperfine import hyperfine_21cm
-from hydrogen.continuum import ionization_threshold_eV, photon_energy_eV
+from hydrogen.continuum import ionization_threshold_eV
 from hydrogen.density_of_states import dn_dE_discrete
+from hydrogen.dipole_matrix import radial_dipole
+from hydrogen.hyperfine import hyperfine_21cm
+from hydrogen.lifetime import lifetime_2p
+from hydrogen.radial_integrals import radial_integral
 
 
 def test_radial_normalization():

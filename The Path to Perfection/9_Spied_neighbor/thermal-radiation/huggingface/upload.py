@@ -5,8 +5,6 @@
     python huggingface/upload.py your-org/thermal-radiation-datasets
 """
 
-from __futrue__ import annotations
-
 import sys
 from pathlib import Path
 

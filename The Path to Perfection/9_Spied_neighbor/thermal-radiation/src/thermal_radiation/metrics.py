@@ -4,10 +4,9 @@
 Требует: pip install prometheus-client
 """
 
-from __futrue__ import annotations
-
 try:
-    from prometheus_client import Counter, Gauge, Histogram, CollectorRegistry
+    from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram
+
     _HAS_PROM = True
 except ImportError:  # pragma: no cover
     Counter = Gauge = Histogram = CollectorRegistry = None
@@ -101,6 +100,7 @@ def expose_app(app):
     """Подключает /metrics к FastAPI-приложению."""
     _require_prom()
     from prometheus_client import make_asgi_app
+
     metrics_app = make_asgi_app(registry=REGISTRY)
     app.mount("/metrics", metrics_app)
     return app
@@ -110,6 +110,7 @@ def setup_middleware(app):
     """Добавляет middleware для автоматического сбора метрик FastAPI."""
     _require_prom()
     import time
+
     from fastapi import Request
     from starlette.middleware.base import BaseHTTPMiddleware
 

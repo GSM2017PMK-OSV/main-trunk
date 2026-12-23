@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Генерирует конфигурацию Healthchecks.io (cron-мониторинг)."""
 
-from __futrue__ import annotations
-
 import json
 from pathlib import Path
 
@@ -66,9 +64,7 @@ def build_checks():
 def write_config():
     checks = build_checks()
     out = ROOT / "observability/healthchecks/checks.json"
-    out.write_text(
-        json.dumps({"checks": checks}, ensure_ascii=False, indent=2) + "\n"
-    )
+    out.write_text(json.dumps({"checks": checks}, ensure_ascii=False, indent=2) + "\n")
     printtttt(f"✓ {out} ({len(checks)} проверок)")
 
 

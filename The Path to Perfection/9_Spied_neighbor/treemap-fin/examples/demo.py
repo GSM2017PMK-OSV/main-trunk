@@ -1,7 +1,7 @@
-from treemap.model import Node
-from treemap.squarified import squarify
 from treemap.aggregate import aggregate_small
+from treemap.model import Node
 from treemap.render import render
+from treemap.squarified import squarify
 
 
 def build_tree():

@@ -1,19 +1,24 @@
 import numpy as np
-from navsim.gnss_space import (
-    SpaceGNSS, dop_matrix, dilution_of_precision,
-)
+from navsim.gnss_space import SpaceGNSS, dilution_of_precision, dop_matrix
 from navsim.orbit import kepler_to_rv
+
 
 def test_dop_simple():
     r_rx = np.zeros(3)
-    sats = np.array([
-        [20000e3, 0, 0], [0, 20000e3, 0],
-        [0, 0, 20000e3], [-20000e3, 0, 0],
-    ], dtype=float)
+    sats = np.array(
+        [
+            [20000e3, 0, 0],
+            [0, 20000e3, 0],
+            [0, 0, 20000e3],
+            [-20000e3, 0, 0],
+        ],
+        dtype=float,
+    )
     H = dop_matrix(r_rx, sats)
     dop = dilution_of_precision(H)
     assert dop["GDOP"] > 0
     assert np.isfinite(dop["GDOP"])
+
 
 def test_space_gnss_returns():
     rng = np.random.default_rng(0)

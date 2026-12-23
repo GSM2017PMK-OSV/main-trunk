@@ -1,7 +1,6 @@
 import numpy as np
 import pytest
 from bbb_model.capillary import CapillaryFlow
-from bbb_model.parameters import PhysiologicalParameters
 
 
 @pytest.mark.unit

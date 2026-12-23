@@ -1,6 +1,6 @@
+from treemap.metrics import mean_ar, readability, weighted_ar
 from treemap.model import Node
 from treemap.squarified import squarify
-from treemap.metrics import mean_ar, weighted_ar, readability
 
 
 def test_ar_positive():

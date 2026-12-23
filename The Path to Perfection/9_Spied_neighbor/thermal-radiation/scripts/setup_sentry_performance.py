@@ -1,7 +1,5 @@
 """Настройка Sentry Performance: инструкция."""
 
-from __futrue__ import annotations
-
 import os
 from pathlib import Path
 

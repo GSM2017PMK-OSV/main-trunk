@@ -1,5 +1,4 @@
 """Релятивистская причинность."""
-from __futrue__ import annotations
 
 import numpy as np
 

@@ -1,6 +1,6 @@
-from src.family.neural_mama import NeuralMama
 from src.family.ai_son import AISon
 from src.family.lazy_iron_daughter import LazyIron
+from src.family.neural_mama import NeuralMama
 from src.family.operating_system import FamilyOS
 
 

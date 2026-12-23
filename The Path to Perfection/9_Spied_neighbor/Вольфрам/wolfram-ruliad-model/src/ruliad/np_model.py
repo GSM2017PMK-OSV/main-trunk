@@ -1,6 +1,5 @@
 """Эмпирическая модель P vs NP: детерминированный vs многопутевой поиск."""
 
-from __futrue__ import annotations
 import itertools
 import random
 
@@ -20,11 +19,7 @@ def nondet_sat(num_vars: int, clauses: list[tuple[int, ...]]) -> int:
 
 def _check(assignment, clauses) -> bool:
     for clause in clauses:
-        if not any(
-            (assignment[abs(lit) - 1] == 1) if lit > 0
-            else (assignment[abs(lit) - 1] == 0)
-            for lit in clause
-        ):
+        if not any((assignment[abs(lit) - 1] == 1) if lit > 0 else (assignment[abs(lit) - 1] == 0) for lit in clause):
             return False
     return True
 
@@ -33,8 +28,7 @@ def _to_int(assignment) -> int:
     return int("".join(map(str, assignment)), 2)
 
 
-def random_3sat(num_vars: int, num_clauses: int,
-                seed: int = 0) -> list[tuple[int, int, int]]:
+def random_3sat(num_vars: int, num_clauses: int, seed: int = 0) -> list[tuple[int, int, int]]:
     rng = random.Random(seed)
     clauses = []
     for _ in range(num_clauses):

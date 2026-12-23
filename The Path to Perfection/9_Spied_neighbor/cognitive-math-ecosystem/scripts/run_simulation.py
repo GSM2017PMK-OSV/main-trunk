@@ -1,9 +1,10 @@
 """Базовый прогон модели."""
+
 import numpy as np
 from cme import Params, simulate
+from cme.analysis import equilibrium, health_conditions, lyapunov_trace
 from cme.model import const_control
 from cme.potential import lnK
-from cme.analysis import equilibrium, health_conditions, lyapunov_trace
 
 p = Params()
 x0 = np.array([2.0, 0.5, 0.2, 0.3 * lnK(p), 0.2])

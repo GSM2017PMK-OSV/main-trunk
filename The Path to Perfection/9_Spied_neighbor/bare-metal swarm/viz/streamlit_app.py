@@ -1,13 +1,11 @@
 """Interactive dashboard for the swarm organism."""
 
-import streamlit as st
 import numpy as np
 import pandas as pd
-
+import streamlit as st
 from swarm.model import Swarm, SwarmConfig
 from swarm.quorum import bft_quorum, compromise_probability
 from swarm.singularity import SingularityTracker, emergence_probability
-
 
 st.set_page_config(page_title="Bare-Metal Swarm", layout="wide")
 st.title("🐋 Bare-Metal Swarm Organism")

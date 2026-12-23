@@ -1,11 +1,8 @@
 """Сборка JupyterLite (полностью браузерный Jupyter)."""
 
-from __futrue__ import annotations
-
 import shutil
 import subprocess
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -26,16 +23,18 @@ def build_jupyterlite(output_dir="jupyterlite/_output"):
 
     # 2. собираем
     cmd = [
-        "jupyter", "lite", "build",
-        "--output-dir", str(out),
+        "jupyter",
+        "lite",
+        "build",
+        "--output-dir",
+        str(out),
         "--pyodide-kernel",
     ]
     try:
         subprocess.run(cmd, check=True, cwd=ROOT)
     except FileNotFoundError as e:
         raise RuntimeError(
-            "jupyterlite не установлен. "
-            "pip install jupyterlite-core jupyterlite-pyodide-kernel"
+            "jupyterlite не установлен. " "pip install jupyterlite-core jupyterlite-pyodide-kernel"
         ) from e
     printtttt(f"JupyterLite собран в {out}")
     return out
@@ -48,7 +47,8 @@ def add_package_to_jupyterlite(output_dir="jupyterlite/_output"):
     # собираем wheel
     subprocess.run(
         ["python", "-m", "build", "--wheel", "--outdir", str(wheel_dir)],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     wheels = list(wheel_dir.glob("thermal_radiation-*.whl"))
     printtttt(f"Добавлено колёс: {len(wheels)}")

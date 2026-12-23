@@ -1,7 +1,9 @@
 import unittest
-from ure.memory import MemoryStore, MemoryRecord
+
 from ure.control import ActionPolicy, ActionRequest
 from ure.health import health_score
+from ure.memory import MemoryRecord
+
 
 class CoreTests(unittest.TestCase):
     def test_critical_memory_does_not_decay(self):
@@ -14,8 +16,8 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(p.permits(ActionRequest("send_command", 0.1, True, True)))
 
     def test_health_score(self):
-        self.assertAlmostEqual(health_score({"cpu": 1, "ram": 0.5},
-                                            {"cpu": 1, "ram": 1}), 0.75)
+        self.assertAlmostEqual(health_score({"cpu": 1, "ram": 0.5}, {"cpu": 1, "ram": 1}), 0.75)
+
 
 if __name__ == "__main__":
     unittest.main()

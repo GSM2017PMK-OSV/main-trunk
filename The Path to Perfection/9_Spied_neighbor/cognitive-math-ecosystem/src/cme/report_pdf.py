@@ -1,19 +1,21 @@
 """PDF-отчёт через matplotlib PdfPages."""
-from __futrue__ import annotations
+
 import os
 from datetime import datetime
 from typing import Any
-import numpy as np
+
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.table import Table
 
-from .potential import Params
-from .model import simulate, const_control
 from .analysis import equilibrium, health_conditions, lyapunov_trace
+from .model import const_control, simulate
 from .optimizer import OptimizerConfig
+from .potential import Params
 from .report import _breakdown_J
 
 
@@ -30,18 +32,15 @@ def _text_page(pdf: PdfPages, title: str, lines: list[str]) -> None:
     plt.close(fig)
 
 
-def _table_page(pdf: PdfPages, title: str,
-                rows: list[tuple[str, str]]) -> None:
+def _table_page(pdf: PdfPages, title: str, rows: list[tuple[str, str]]) -> None:
     fig = plt.figure(figsize=(8.27, 11.69))
     fig.text(0.08, 0.96, title, fontsize=14, weight="bold")
     ax = fig.add_axes([0.08, 0.55, 0.84, 0.35])
     ax.axis("off")
     tbl = Table(ax, bbox=[0, 0, 1, 1])
     h = 1 / (len(rows) + 1)
-    tbl.add_cell(0, 0, 0.5, h, text="Параметр", loc="center",
-                 facecolor="#eaeaea")
-    tbl.add_cell(0, 1, 0.5, h, text="Значение", loc="center",
-                 facecolor="#eaeaea")
+    tbl.add_cell(0, 0, 0.5, h, text="Параметр", loc="center", facecolor="#eaeaea")
+    tbl.add_cell(0, 1, 0.5, h, text="Значение", loc="center", facecolor="#eaeaea")
     for i, (k, v) in enumerate(rows, start=1):
         tbl.add_cell(i, 0, 0.5, h, text=str(k), loc="left")
         tbl.add_cell(i, 1, 0.5, h, text=str(v), loc="left")
@@ -50,12 +49,15 @@ def _table_page(pdf: PdfPages, title: str,
     plt.close(fig)
 
 
-def generate_pdf_report(x0: np.ndarray,
-                        u: tuple[float, float, float, float],
-                        p: Params, cfg: OptimizerConfig,
-                        history: list[dict] | None = None,
-                        outdir: str = "out/report",
-                        filename: str = "report.pdf") -> str:
+def generate_pdf_report(
+    x0: np.ndarray,
+    u: tuple[float, float, float, float],
+    p: Params,
+    cfg: OptimizerConfig,
+    history: list[dict] | None = None,
+    outdir: str = "out/report",
+    filename: str = "report.pdf",
+) -> str:
     os.makedirs(outdir, exist_ok=True)
     path = os.path.join(outdir, filename)
 
@@ -63,33 +65,39 @@ def generate_pdf_report(x0: np.ndarray,
     ctrl = const_control(A, L, Ad, Ar)
     t, xs, pots = simulate(x0, cfg.horizon, cfg.dt, ctrl, p)
     eq = equilibrium(A, L, Ad, Ar, p)
-    flags = health_conditions(A, L, Ad, Ar, p,
-                              Vmin=cfg.V_min, Hmin=cfg.H_min, Smin=cfg.S_min)
+    flags = health_conditions(A, L, Ad, Ar, p, Vmin=cfg.V_min, Hmin=cfg.H_min, Smin=cfg.S_min)
     ly = lyapunov_trace(t, pots)
     breakdown = _breakdown_J(x0, u, p, cfg)
 
     with PdfPages(path) as pdf:
-        _text_page(pdf, "Отчёт CME", [
-            f"Дата: {datetime.now():%Y-%m-%d %H:%M:%S}",
-            "",
-            "Управление:",
-            f"  A  = {A:.4f}",
-            f"  L  = {L:.4f}",
-            f"  Ad = {Ad:.4f}",
-            f"  Ar = {Ar:.4f}",
-            "",
-            "Равновесие:",
-            *[f"  {k} = {v:.4f}" for k, v in eq.items()],
-        ])
-        _table_page(pdf, "Флаги здоровья",
-                    [(k, "да" if v else "НЕТ") for k, v in flags.items()])
-        _table_page(pdf, "Ляпунов", [
-            ("V(0)", f"{ly['V_start']:.4f}"),
-            ("V(T)", f"{ly['V_end']:.4f}"),
-            ("Падение", f"{ly['V_drop']:.4f}"),
-            ("Макс. рост", f"{ly['max_increase']:.3e}"),
-            ("Монотонно", "да" if ly["monotone"] else "НЕТ"),
-        ])
+        _text_page(
+            pdf,
+            "Отчёт CME",
+            [
+                f"Дата: {datetime.now():%Y-%m-%d %H:%M:%S}",
+                "",
+                "Управление:",
+                f"  A  = {A:.4f}",
+                f"  L  = {L:.4f}",
+                f"  Ad = {Ad:.4f}",
+                f"  Ar = {Ar:.4f}",
+                "",
+                "Равновесие:",
+                *[f"  {k} = {v:.4f}" for k, v in eq.items()],
+            ],
+        )
+        _table_page(pdf, "Флаги здоровья", [(k, "да" if v else "НЕТ") for k, v in flags.items()])
+        _table_page(
+            pdf,
+            "Ляпунов",
+            [
+                ("V(0)", f"{ly['V_start']:.4f}"),
+                ("V(T)", f"{ly['V_end']:.4f}"),
+                ("Падение", f"{ly['V_drop']:.4f}"),
+                ("Макс. рост", f"{ly['max_increase']:.3e}"),
+                ("Монотонно", "да" if ly["monotone"] else "НЕТ"),
+            ],
+        )
         total = sum(breakdown.values())
         rows = [(k, f"{v:.6f}") for k, v in breakdown.items()]
         rows.append(("Итого", f"{total:.6f}"))
@@ -134,14 +142,12 @@ def generate_pdf_report(x0: np.ndarray,
     return path
 
 
-def generate_pdf_from_loop(result: Any, p: Params,
-                           cfg: OptimizerConfig | None = None,
-                           outdir: str = "out/report",
-                           filename: str = "report.pdf") -> str:
+def generate_pdf_from_loop(
+    result: Any, p: Params, cfg: OptimizerConfig | None = None, outdir: str = "out/report", filename: str = "report.pdf"
+) -> str:
     cfg = cfg or OptimizerConfig()
     st = result.final_state
     x0 = np.array([st["F"], st["U"], st["V"], st["H"], st["S"]])
     u = tuple(result.final_control)
     history = result.history if hasattr(result, "history") else None
-    return generate_pdf_report(x0, u, p, cfg, history=history,
-                               outdir=outdir, filename=filename)
+    return generate_pdf_report(x0, u, p, cfg, history=history, outdir=outdir, filename=filename)

@@ -25,18 +25,15 @@ def update_version(new_version: str):
     ]
     for f in files:
         text = f.read_text()
-        text = re.sub(r'version\s*=\s*["\']\d+\.\d+\.\d+["\']',
-                      f'version = "{new_version}"', text)
-        text = re.sub(r'__version__\s*=\s*["\']\d+\.\d+\.\d+["\']',
-                      f'__version__ = "{new_version}"', text)
+        text = re.sub(r'version\s*=\s*["\']\d+\.\d+\.\d+["\']', f'version = "{new_version}"', text)
+        text = re.sub(r'__version__\s*=\s*["\']\d+\.\d+\.\d+["\']', f'__version__ = "{new_version}"', text)
         f.write_text(text)
 
 
 def main():
     part = sys.argv[1] if len(sys.argv) > 1 else "patch"
     init = ROOT / "src/thermal_radiation/__init__.py"
-    m = re.search(r'__version__\s*=\s*["\'](\d+\.\d+\.\d+)["\']',
-                  init.read_text())
+    m = re.search(r'__version__\s*=\s*["\'](\d+\.\d+\.\d+)["\']', init.read_text())
     if not m:
         printtttt("Не найдена текущая версия")
         sys.exit(1)

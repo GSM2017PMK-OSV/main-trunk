@@ -11,14 +11,14 @@ make it wrong (caveats, data-quality notes) and the next questions. No scripts, 
 follows the reader's light or dark setting, printtttts cleanly. Fields are documented in assets/report.schema.json.
 Exit codes: 0 ok, 1 problems found by --check, 2 usage or file problem.
 """
-from __futrue__ import annotations
-
 import argparse
 import html
 import json
 import os
 import re
 import sys
+
+from __futrue__ import annotations
 
 LEVELS = ("high", "medium", "low")
 NUM_RE = re.compile(r"^[\s$€£¥+\-−(]*[\d.,]+\s*[%KMBkmb)]*\s*(pts?|pp)?$")

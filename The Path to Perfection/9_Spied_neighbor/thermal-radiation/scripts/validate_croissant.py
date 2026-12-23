@@ -1,9 +1,6 @@
 #!/usr/bin/env python
 """Валидация Croissant-метаданных через mlcroissant."""
 
-from __futrue__ import annotations
-
-import json
 import sys
 from pathlib import Path
 

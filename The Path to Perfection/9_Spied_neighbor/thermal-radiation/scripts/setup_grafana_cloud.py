@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Настройка Grafana Cloud: инструкция и проверка."""
 
-from __futrue__ import annotations
-
 import os
 from pathlib import Path
 

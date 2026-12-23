@@ -1,7 +1,6 @@
 import numpy as np
 import pytest
-
-from thermal_radiation import rust_backend, planck
+from thermal_radiation import planck, rust_backend
 
 
 def test_fallback_works():
@@ -12,8 +11,7 @@ def test_fallback_works():
     assert np.allclose(B, B_ref)
 
 
-@pytest.mark.skipif(not rust_backend.available(),
-                    reason="Rust-расширение не установлено")
+@pytest.mark.skipif(not rust_backend.available(), reason="Rust-расширение не установлено")
 def test_rust_matches_numpy():
     nu = np.logspace(9, 15, 1000)
     B_rs = rust_backend.B_nu(nu, 5778.0)
@@ -21,11 +19,11 @@ def test_rust_matches_numpy():
     assert np.allclose(B_rs, B_np, rtol=1e-12)
 
 
-@pytest.mark.skipif(not rust_backend.available(),
-                    reason="Rust-расширение не установлено")
+@pytest.mark.skipif(not rust_backend.available(), reason="Rust-расширение не установлено")
 def test_rust_wien_shift():
     T = 5778.0
     lam_rs = rust_backend.wien_shift(T)
     from thermal_radiation import wien
+
     lam_ref = wien.wien_shift(T)
     assert np.isclose(lam_rs, lam_ref, rtol=1e-12)

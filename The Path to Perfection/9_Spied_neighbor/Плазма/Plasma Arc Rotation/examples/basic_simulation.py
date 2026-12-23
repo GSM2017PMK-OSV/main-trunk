@@ -1,7 +1,7 @@
 """Базовый пример: симуляция вращения дуги и график ω(t)."""
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from plasma_arc import PlasmaArcModel, ToroidalMagnet
 
 magnet = ToroidalMagnet(moment=0.5, radius=0.02)

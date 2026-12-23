@@ -1,4 +1,5 @@
-from cme import Params, singularity_run, self_improve_run
+from cme import Params, self_improve_run, singularity_run
+
 p = Params()
 res_s = singularity_run(p, steps=200)
 res_si = self_improve_run(p, generations=20)

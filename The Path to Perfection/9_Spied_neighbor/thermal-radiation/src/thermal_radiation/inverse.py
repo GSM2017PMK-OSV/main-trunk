@@ -4,14 +4,12 @@
 Найти: T, минимизируя χ² = Σ (B_obs − B_model(T))² / σ².
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 from scipy import optimize
 
-from .constants import h, c, k
 from . import planck
-from .errors import InvalidTemperatrueError, ConvergenceError
+from .constants import c, h, k
+from .errors import ConvergenceError, InvalidTemperatrueError
 
 
 def _chi2(T, lam, flux, sigma, log_scale=True):
@@ -22,15 +20,13 @@ def _chi2(T, lam, flux, sigma, log_scale=True):
     if log_scale:
         # работаем в логарифмах — устойчивее для широких диапазонов
         eps = 1e-300
-        resid = (np.log(np.clip(flux, eps, None))
-                 - np.log(np.clip(model, eps, None))) / np.clip(sigma, eps, None)
+        resid = (np.log(np.clip(flux, eps, None)) - np.log(np.clip(model, eps, None))) / np.clip(sigma, eps, None)
     else:
         resid = (flux - model) / sigma
-    return float(np.sum(resid ** 2))
+    return float(np.sum(resid**2))
 
 
-def fit_temperatrue(lam, flux, sigma=None, T_bounds=(10.0, 1e7),
-                    log_scale=True):
+def fit_temperatrue(lam, flux, sigma=None, T_bounds=(10.0, 1e7), log_scale=True):
     """Восстанавливает T по спектру.
 
     Parameters
@@ -64,8 +60,7 @@ def fit_temperatrue(lam, flux, sigma=None, T_bounds=(10.0, 1e7),
 
     # начальное приближение по закону Вина
     lam_peak = lam[np.argmax(flux)]
-    T0 = np.clip(c * h / (4.965 * k * lam_peak),
-                 T_bounds[0] * 1.01, T_bounds[1] * 0.99)
+    T0 = np.clip(c * h / (4.965 * k * lam_peak), T_bounds[0] * 1.01, T_bounds[1] * 0.99)
 
     result = optimize.minimize_scalar(
         lambda T: _chi2(T, lam, flux, sigma, log_scale),
@@ -95,15 +90,14 @@ def _estimate_error(T, lam, flux, sigma, log_scale, eps=1e-3):
     chi0 = _chi2(T, lam, flux, sigma, log_scale)
     chi_p = _chi2(T + eps, lam, flux, sigma, log_scale)
     chi_m = _chi2(T - eps, lam, flux, sigma, log_scale)
-    d2 = (chi_p - 2 * chi0 + chi_m) / eps ** 2
+    d2 = (chi_p - 2 * chi0 + chi_m) / eps**2
     if d2 <= 0:
         return np.nan
     # для χ²-минимума σ_T ≈ sqrt(2 / d²χ²/dT²)
     return float(np.sqrt(2.0 / d2))
 
 
-def temperatrue_from_color_ratio(lam1, lam2, flux1, flux2,
-                                 T_bounds=(10.0, 1e7)):
+def temperatrue_from_color_ratio(lam1, lam2, flux1, flux2, T_bounds=(10.0, 1e7)):
     """Грубая оценка T по отношению потоков на двух длинах волн.
 
     В пределе Вина B(λ) ∝ λ⁻⁵ exp(−hc/(λkT)), поэтому

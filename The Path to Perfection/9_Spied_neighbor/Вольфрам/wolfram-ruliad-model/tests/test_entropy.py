@@ -1,7 +1,5 @@
+from ruliad.entropy import coarse_grain, entropy_curve, shannon_entropy
 from ruliad.observer import Observer
-from ruliad.entropy import (
-    shannon_entropy, coarse_grain, effective_entropy, entropy_curve
-)
 
 
 def test_shannon_entropy_constant():
@@ -19,6 +17,7 @@ def test_coarse_grain():
 
 def test_effective_entropy_grows():
     import random
+
     rng = random.Random(42)
     seq = [rng.randint(0, 10) for _ in range(200)]
     o = Observer(budget=1000)

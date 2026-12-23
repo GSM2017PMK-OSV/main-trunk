@@ -1,9 +1,8 @@
 """Core swarm model: node, state, dynamics."""
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass, field
 from typing import Optional
+
 import numpy as np
 
 
@@ -49,9 +48,7 @@ class Node:
 
     def memory_bound_tps(self, cfg: SwarmConfig) -> float:
         """Theoretical upper bound from memory bandwidth."""
-        return cfg.mem_bandwidth_gbps * 1e9 / (
-            2 * cfg.active_params * cfg.bytes_per_param
-        )
+        return cfg.mem_bandwidth_gbps * 1e9 / (2 * cfg.active_params * cfg.bytes_per_param)
 
 
 @dataclass

@@ -1,6 +1,6 @@
 import numpy as np
-import pytest
-from plasma_arc.magnetic_field import DipoleField, ToroidalField, ToroidalMagnet
+from plasma_arc.magnetic_field import (DipoleField, ToroidalField,
+                                       ToroidalMagnet)
 
 
 def test_dipole_far_field_decay():

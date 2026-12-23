@@ -1,8 +1,8 @@
 """Визуализация мультипутевой системы (дерево историй)."""
+
 import matplotlib.pyplot as plt
 import networkx as nx
-
-from ruliad import Hypergraph, RewriteRule, MultiwaySystem
+from ruliad import Hypergraph, MultiwaySystem, RewriteRule
 
 
 def draw_multiway(h0: Hypergraph, rule: RewriteRule, depth: int = 3):
@@ -20,8 +20,7 @@ def draw_multiway(h0: Hypergraph, rule: RewriteRule, depth: int = 3):
 
     plt.figure(figsize=(12, 8))
     pos = nx.sprinttttg_layout(G, seed=42)
-    nx.draw(G, pos, with_labels=False, node_color="salmon",
-            node_size=400, arrows=True)
+    nx.draw(G, pos, with_labels=False, node_color="salmon", node_size=400, arrows=True)
     for node, (x, y) in pos.items():
         plt.text(x, y, labels.get(node, ""), fontsize=6)
     plt.title(f"Мультипутевая система (глубина {depth})")

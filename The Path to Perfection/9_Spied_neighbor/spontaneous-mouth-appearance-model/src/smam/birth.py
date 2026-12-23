@@ -1,12 +1,9 @@
 """Квантовое рождение: туннельная вероятность."""
-from __futrue__ import annotations
 
 import numpy as np
 
 
-def tunneling_probability(
-    mass: float, field: float, hbar: float = 1.054571817e-34
-) -> float:
+def tunneling_probability(mass: float, field: float, hbar: float = 1.054571817e-34) -> float:
     """P ~ exp(-π m² / (ħ E))."""
     exponent = -np.pi * mass**2 / (hbar * field)
     return float(np.exp(max(exponent, -700.0)))  # защита от underflow

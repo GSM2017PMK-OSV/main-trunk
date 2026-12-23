@@ -24,7 +24,19 @@ model such as xai/grok-imagine-video-1.5, the first frame goes up through Replic
 size, as "image", with the prompt, duration, resolution and aspect ratio. Replicate publishes no price for Grok Imagine:
 give --rate, or the kit uses OpenRouter's list for the same model and says it is unconfirmed.
 """
-import argparse, base64, json, mimetypes, os, re, subprocess, sys, time, urllib.error, urllib.request, uuid
+import argparse
+import base64
+import json
+import mimetypes
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+import uuid
+
 from .common import Project, jload, jsave
 
 UA = "claudia-kit/0.2"

@@ -1,14 +1,14 @@
 import numpy as np
-import pytest
 from plasma_arc.magnetic_field import ToroidalMagnet
-from plasma_arc.rotation import PlasmaArcModel, drag_torque, arc_moment_of_inertia
+from plasma_arc.rotation import (PlasmaArcModel, arc_moment_of_inertia,
+                                 drag_torque)
 
 
 def test_drag_torque_monotonic():
     """Момент сопротивления растёт с omega."""
     R = 0.02
     vals = [drag_torque(w, R) for w in [0.0, 10.0, 100.0, 1000.0]]
-    assert all(vals[i] < vals[i+1] for i in range(len(vals)-1))
+    assert all(vals[i] < vals[i + 1] for i in range(len(vals) - 1))
 
 
 def test_drag_zero_at_rest():

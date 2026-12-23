@@ -1,5 +1,6 @@
 from fastapi import APIRouter
-from src.family import NeuralMama, AISon, LazyIron, FamilyOS
+
+from src.family import AISon, FamilyOS, LazyIron, NeuralMama
 
 router = APIRouter(prefix="/family", tags=["family"])
 

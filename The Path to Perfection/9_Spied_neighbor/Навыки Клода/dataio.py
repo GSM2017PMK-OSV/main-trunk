@@ -13,8 +13,6 @@ category, id, text), understands "1.234,56", "$1,200", "12%", "(500)", "N/A", "#
 DD/MM versus MM/DD ambiguity instead of guessing, and flags Total rows (they are left out of the rows).
 Exit codes: 0 ok, 2 file or usage problem (one line message).
 """
-from __futrue__ import annotations
-
 import argparse
 import csv
 import difflib
@@ -26,6 +24,7 @@ import sys
 from array import array
 
 import _parse as P
+from __futrue__ import annotations
 
 csv.field_size_limit(2 ** 31 - 1)
 MAX_BYTES = 250 * 1024 * 1024

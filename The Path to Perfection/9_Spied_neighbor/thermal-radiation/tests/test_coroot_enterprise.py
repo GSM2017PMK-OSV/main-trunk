@@ -12,17 +12,13 @@ def test_coroot_enterprise_compose():
 
 
 def test_coroot_enterprise_compose_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/coroot-enterprise/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/coroot-enterprise/docker-compose.yml").read_text())
     assert "services" in data
     assert "coroot" in data["services"]
 
 
 def test_coroot_enterprise_config():
-    data = yaml.safe_load(
-        (ROOT / "observability/coroot-enterprise/coroot.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/coroot-enterprise/coroot.yaml").read_text())
     assert "coroot" in data
     assert data["coroot"]["edition"] == "enterprise"
     assert data["coroot"]["ai"]["enabled"] is True

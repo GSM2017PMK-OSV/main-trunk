@@ -1,11 +1,7 @@
 """Космологическое красное смещение теплового спектра (CMB)."""
 
-from __futrue__ import annotations
-
-import numpy as np
-
-from .constants import k, h, c
 from . import planck
+from .constants import k
 
 # Температура CMB сегодня
 T_CMB_TODAY = 2.7255  # К

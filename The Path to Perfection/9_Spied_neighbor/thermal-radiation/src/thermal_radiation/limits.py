@@ -1,11 +1,9 @@
 """Проверка принципа соответствия: Планк → классика при hν ≪ kT."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
-from .constants import h, k
 from . import planck, rayleigh_jeans, wien
+from .constants import h, k
 
 
 def regime(nu, T):

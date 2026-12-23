@@ -1,22 +1,20 @@
-import os
-import numpy as np
-from cme.potential import Params, lnK
-from cme.model import State
 from cme.agents import CMEClient
-from cme.singularity import SingularityConfig, run_singularity
+from cme.model import State
 from cme.optimizer import OptimizerConfig
+from cme.potential import Params, lnK
+from cme.singularity import SingularityConfig, run_singularity
 
 
 def _client(p):
-    return CMEClient(p, State(F=2.0, U=0.5, V=0.2,
-                              H=0.3 * lnK(p), S=0.2))
+    return CMEClient(p, State(F=2.0, U=0.5, V=0.2, H=0.3 * lnK(p), S=0.2))
 
 
 def test_singularity_runs_and_returns_history():
     p = Params()
     c = _client(p)
     cfg = SingularityConfig(
-        generations=3, population=4,
+        generations=3,
+        population=4,
         optimizer=OptimizerConfig(horizon=5.0, dt=0.05, max_iter=15),
         seed=42,
     )
@@ -33,9 +31,11 @@ def test_singularity_logs_to_file(tmp_path):
     c = _client(p)
     log_path = tmp_path / "sing.jsonl"
     cfg = SingularityConfig(
-        generations=2, population=3,
+        generations=2,
+        population=3,
         optimizer=OptimizerConfig(horizon=5.0, dt=0.05, max_iter=10),
-        log_path=str(log_path), seed=1,
+        log_path=str(log_path),
+        seed=1,
     )
     run_singularity(c, cfg)
     assert log_path.exists()
@@ -47,7 +47,8 @@ def test_singularity_capacity_grows():
     p = Params()
     c = _client(p)
     cfg = SingularityConfig(
-        generations=3, population=4,
+        generations=3,
+        population=4,
         optimizer=OptimizerConfig(horizon=5.0, dt=0.05, max_iter=10),
         seed=7,
     )
@@ -59,7 +60,8 @@ def test_singularity_health_preserved():
     p = Params()
     c = _client(p)
     cfg = SingularityConfig(
-        generations=4, population=5,
+        generations=4,
+        population=5,
         optimizer=OptimizerConfig(horizon=5.0, dt=0.05, max_iter=15),
         seed=3,
     )

@@ -14,8 +14,6 @@ Use `-` as DIR to check one HTML page read from stdin.
 
 Exit codes: 0 no errors, 1 errors found (or any warning with --strict), 2 usage error.
 """
-from __futrue__ import annotations
-
 import argparse
 import base64
 import hashlib
@@ -29,6 +27,8 @@ import sys
 from collections import Counter
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
+
+from __futrue__ import annotations
 
 E, W, I = "error", "warning", "info"
 _RANK = {E: 0, W: 1, I: 2}

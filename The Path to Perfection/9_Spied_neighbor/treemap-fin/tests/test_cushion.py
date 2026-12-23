@@ -1,5 +1,6 @@
 import math
-from treemap.cushion import profile, cushion_normal, lambert
+
+from treemap.cushion import cushion_normal, lambert, profile
 
 
 def test_profile_edges_zero():

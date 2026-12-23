@@ -18,8 +18,6 @@ Exit codes: 0 ok, 1 findings (fit over the hard limit, score flags marked FIX), 
 Platform limits are a baseline: verify them in the platform's own preview before a large spend.
 No network. Standard library only.
 """
-from __futrue__ import annotations
-
 import argparse
 import json
 import math
@@ -28,6 +26,8 @@ import re
 import statistics
 import sys
 from pathlib import Path
+
+from __futrue__ import annotations
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"

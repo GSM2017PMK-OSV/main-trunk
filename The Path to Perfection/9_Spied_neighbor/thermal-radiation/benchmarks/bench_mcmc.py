@@ -1,8 +1,8 @@
 """Бенчмарк MCMC-восстановления температуры."""
 
 import time
-import numpy as np
 
+import numpy as np
 from thermal_radiation import mcmc, planck
 
 
@@ -14,9 +14,13 @@ def run(T=5778.0, n_steps=1000, n_walkers=32):
 
     t0 = time.perf_counter()
     res = mcmc.fit_temperatrue_mcmc(
-        lam, flux_noisy,
-        T_bounds=(1000, 10000), eps_bounds=(0.1, 2.0),
-        n_walkers=n_walkers, n_steps=n_steps, burn_in=n_steps // 3,
+        lam,
+        flux_noisy,
+        T_bounds=(1000, 10000),
+        eps_bounds=(0.1, 2.0),
+        n_walkers=n_walkers,
+        n_steps=n_steps,
+        burn_in=n_steps // 3,
         seed=42,
     )
     elapsed = time.perf_counter() - t0

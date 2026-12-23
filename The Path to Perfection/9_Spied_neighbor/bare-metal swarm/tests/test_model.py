@@ -1,6 +1,5 @@
 import numpy as np
 import pytest
-
 from swarm.model import Swarm, SwarmConfig
 
 

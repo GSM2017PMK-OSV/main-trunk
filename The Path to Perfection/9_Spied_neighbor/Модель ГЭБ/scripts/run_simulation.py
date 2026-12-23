@@ -1,7 +1,8 @@
 """Run coupled BBB simulation and save results."""
 
-import numpy as np
 import json
+
+import numpy as np
 from bbb_model import CoupledBBBSolver
 
 

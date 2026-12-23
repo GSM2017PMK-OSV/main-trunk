@@ -14,13 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def build_pdf(output="model-card.pdf"):
     try:
+        from reportlab.lib import colors
         from reportlab.lib.pagesizes import A4
         from reportlab.lib.styles import getSampleStyleSheet
         from reportlab.lib.units import cm
-        from reportlab.platypus import (
-            SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-        )
-        from reportlab.lib import colors
+        from reportlab.platypus import (Paragraph, SimpleDocTemplate, Spacer,
+                                        Table, TableStyle)
     except ImportError:
         raise RuntimeError("Установите reportlab: pip install reportlab")
 

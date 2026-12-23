@@ -14,10 +14,13 @@ def test_mcmc_recovers_temperatrue():
     flux_noisy = flux * (1.0 + rng.normal(0, 0.01, size=flux.shape))
 
     result = mcmc.fit_temperatrue_mcmc(
-        lam, flux_noisy,
+        lam,
+        flux_noisy,
         T_bounds=(1000, 10000),
         eps_bounds=(0.1, 2.0),
-        n_walkers=16, n_steps=800, burn_in=300,
+        n_walkers=16,
+        n_steps=800,
+        burn_in=300,
         seed=42,
     )
     assert abs(result["T_median"] - T_true) / T_true < 0.05

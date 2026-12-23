@@ -1,10 +1,8 @@
 """Визуализация всех уровней модели."""
-from __futrue__ import annotations
 
 import matplotlib.pyplot as plt
 import numpy as np
-
-from smam import acoustics, epidemiology, game, neuro, stochastic
+from smam import acoustics, game, neuro, stochastic
 from smam.config import ModelConfig
 
 cfg = ModelConfig()

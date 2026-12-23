@@ -1,7 +1,5 @@
 """Fitness, eviction, auction."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
 from .model import Node, SwarmConfig
@@ -21,7 +19,7 @@ def eviction_mask(nodes: list[Node], cfg: SwarmConfig) -> list[bool]:
     """Return True for nodes that should be evicted (fitness below threshold)."""
     mask = []
     for n in nodes:
-        hist = n.fitness_history[-cfg.evict_window:]
+        hist = n.fitness_history[-cfg.evict_window :]
         if len(hist) < cfg.evict_window:
             mask.append(False)
             continue

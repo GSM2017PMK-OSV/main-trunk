@@ -13,9 +13,7 @@ def test_betterstack_config():
 
 
 def test_monitors_have_url():
-    data = json.loads(
-        (ROOT / "observability/betterstack/monitors.json").read_text()
-    )
+    data = json.loads((ROOT / "observability/betterstack/monitors.json").read_text())
     for m in data["monitors"]:
         assert "url" in m
         assert m["url"].startswith("http")

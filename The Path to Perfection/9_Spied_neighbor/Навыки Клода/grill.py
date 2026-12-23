@@ -19,14 +19,14 @@ Examples:
 Exit codes: 0 ok, 1 findings or errors in the checked thing, 2 usage error.
 Use "-" as the spec path to read it from stdin. Standard library only.
 """
-from __futrue__ import annotations
-
 import argparse
 import html
 import json
 import re
 import sys
 from pathlib import Path
+
+from __futrue__ import annotations
 
 BUDGET = 15
 ROUND_LABELS = {1: "foundations", 2: "shape", 3: "edges"}

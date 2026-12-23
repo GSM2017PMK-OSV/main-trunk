@@ -1,5 +1,4 @@
 import numpy as np
-
 from thermal_radiation import stokes_transfer as st
 
 

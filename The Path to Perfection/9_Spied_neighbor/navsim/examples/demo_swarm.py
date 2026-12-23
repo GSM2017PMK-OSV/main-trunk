@@ -1,12 +1,11 @@
 """Демо роя: консенсус + формация."""
-import numpy as np
+
 import matplotlib.pyplot as plt
-from navsim import Config, EKF, IMU, RTK, DVL
-from navsim.swarm import (
-    Agent, consensus_ekf, formation_offsets,
-    comm_graph, laplacian, connectivity, neighbors_list,
-)
-from navsim.viz import plot_swarm, plot_trajectory
+import numpy as np
+from navsim import EKF, Config
+from navsim.swarm import (Agent, comm_graph, connectivity, consensus_ekf,
+                          formation_offsets, laplacian, neighbors_list)
+from navsim.viz import plot_swarm
 
 cfg = Config()
 rng = np.random.default_rng(cfg.seed)
@@ -28,9 +27,13 @@ histories = [[] for _ in range(n)]
 for k in range(len(t)):
     for agent in agents:
         # Простое управление к желаемой позиции формации
-        target = np.array([50*np.cos(0.1*t[k]) + agent.desired_offset[0],
-                           50*np.sin(0.1*t[k]) + agent.desired_offset[1],
-                           -20.0])
+        target = np.array(
+            [
+                50 * np.cos(0.1 * t[k]) + agent.desired_offset[0],
+                50 * np.sin(0.1 * t[k]) + agent.desired_offset[1],
+                -20.0,
+            ]
+        )
         v_des = 0.5 * (target - agent.r)
         accel_cmd = 0.5 * (v_des - agent.v)
 

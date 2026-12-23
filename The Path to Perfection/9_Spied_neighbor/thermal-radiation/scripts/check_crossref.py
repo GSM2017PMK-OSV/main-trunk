@@ -3,8 +3,6 @@
 API: https://api.crossref.org/works/<DOI>
 """
 
-from __futrue__ import annotations
-
 import json
 import sys
 from urllib.error import HTTPError
@@ -34,10 +32,7 @@ def check(doi, timeout=15):
         "type": msg.get("type"),
         "publisher": msg.get("publisher"),
         "year": (msg.get("issued", {}).get("date-parts") or [[None]])[0][0],
-        "authors": [
-            f"{a.get('given', '')} {a.get('family', '')}".strip()
-            for a in msg.get("author", [])[:5]
-        ],
+        "authors": [f"{a.get('given', '')} {a.get('family', '')}".strip() for a in msg.get("author", [])[:5]],
     }
 
 

@@ -7,8 +7,6 @@
     DISCORD_WEBHOOK=https://discord.com/api/webhooks/...
 """
 
-from __futrue__ import annotations
-
 import argparse
 import json
 import os
@@ -24,7 +22,8 @@ def send(webhook, content, username="thermal-radiation"):
     }
     data = json.dumps(payload).encode("utf-8")
     req = Request(
-        webhook, data=data,
+        webhook,
+        data=data,
         headers={"Content-Type": "application/json"},
     )
     try:
@@ -39,15 +38,18 @@ def send_embed(webhook, title, description, color=0xFFA500):
     """Отправляет embed-сообщение."""
     payload = {
         "username": "thermal-radiation",
-        "embeds": [{
-            "title": title,
-            "description": description,
-            "color": color,
-        }],
+        "embeds": [
+            {
+                "title": title,
+                "description": description,
+                "color": color,
+            }
+        ],
     }
     data = json.dumps(payload).encode("utf-8")
     req = Request(
-        webhook, data=data,
+        webhook,
+        data=data,
         headers={"Content-Type": "application/json"},
     )
     try:

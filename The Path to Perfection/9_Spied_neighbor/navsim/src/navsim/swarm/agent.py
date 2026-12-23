@@ -1,6 +1,9 @@
 """Агент роя."""
+
 import numpy as np
+
 from ..filter import EKF
+
 
 class Agent:
     def __init__(self, agent_id: int, ekf: EKF, position_offset: np.ndarray):

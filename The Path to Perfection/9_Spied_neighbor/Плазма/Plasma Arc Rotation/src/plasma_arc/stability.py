@@ -39,6 +39,5 @@ class StabilityCriteria:
         rho1 = rho2 = self.rho
         mu0 = 4e-7 * np.pi
         sigma = 1e3
-        omega2 = (rho1 * rho2 / (rho1 + rho2)**2) * (k * U)**2 \
-                 - sigma * k**3 / (rho1 + rho2)
+        omega2 = (rho1 * rho2 / (rho1 + rho2) ** 2) * (k * U) ** 2 - sigma * k**3 / (rho1 + rho2)
         return np.sqrt(max(omega2, 0.0))

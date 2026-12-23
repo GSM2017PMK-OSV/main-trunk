@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Генерирует конфигурацию Better Stack (альтернатива UptimeRobot)."""
 
-from __futrue__ import annotations
-
 import json
 from pathlib import Path
 
@@ -62,9 +60,7 @@ def build_monitors():
 def write_config():
     monitors = build_monitors()
     out = ROOT / "observability/betterstack/monitors.json"
-    out.write_text(
-        json.dumps({"monitors": monitors}, ensure_ascii=False, indent=2) + "\n"
-    )
+    out.write_text(json.dumps({"monitors": monitors}, ensure_ascii=False, indent=2) + "\n")
     printtttt(f"✓ {out} ({len(monitors)} мониторов)")
 
 

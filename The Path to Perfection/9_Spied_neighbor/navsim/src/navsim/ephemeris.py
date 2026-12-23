@@ -1,14 +1,17 @@
 """Эфемериды GNSS-созвездий (упрощённо, круговые орбиты)."""
+
 import numpy as np
-from .orbit import kepler_to_rv, MU_EARTH
+
+from .orbit import MU_EARTH, kepler_to_rv
 
 # Высоты и наклонения реальных созвездий
 CONSTELLATIONS = {
-    "GPS":     dict(alt=20200e3, inc=np.deg2rad(55.0), n_sats=24),
+    "GPS": dict(alt=20200e3, inc=np.deg2rad(55.0), n_sats=24),
     "GLONASS": dict(alt=19100e3, inc=np.deg2rad(64.8), n_sats=24),
     "Galileo": dict(alt=23222e3, inc=np.deg2rad(56.0), n_sats=24),
-    "BeiDou":  dict(alt=21528e3, inc=np.deg2rad(55.0), n_sats=24),
+    "BeiDou": dict(alt=21528e3, inc=np.deg2rad(55.0), n_sats=24),
 }
+
 
 def constellation_positions(name: str, t: float) -> np.ndarray:
     """Позиции спутников в ECI (n_sats, 3) на момент t (с)."""

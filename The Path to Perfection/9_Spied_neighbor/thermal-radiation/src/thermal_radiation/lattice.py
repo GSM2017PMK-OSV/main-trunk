@@ -1,10 +1,7 @@
 """Динамика решётки фотонов: квантовая оптика теплового поля."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
-from .constants import h, k
 from .quantum_optics import mean_photon_number, second_order_correlation
 
 
@@ -24,7 +21,7 @@ def empirical_g2(counts):
     counts = np.asarray(counts, dtype=float)
     mean = np.mean(counts)
     var = np.var(counts)
-    return 2.0 + (var - mean) / (mean ** 2) if mean > 0 else np.nan
+    return 2.0 + (var - mean) / (mean**2) if mean > 0 else np.nan
 
 
 def check_bunching(nu, T, size=50000, seed=42):
@@ -56,7 +53,7 @@ def thermal_state_density_matrix(nbar, n_max=20):
     """Матрица плотности одномодового теплового состояния."""
     diag = np.zeros(n_max)
     for n in range(n_max):
-        diag[n] = (nbar ** n) / ((1.0 + nbar) ** (n + 1))
+        diag[n] = (nbar**n) / ((1.0 + nbar) ** (n + 1))
     diag /= np.sum(diag)  # нормировка (обрезание)
     return np.diag(diag)
 
@@ -68,6 +65,6 @@ def purity(nbar):
 
 def von_neumann_entropy(nbar, n_max=200):
     """Энтропия фон Неймана теплового состояния (в натуральных единицах)."""
-    p = np.array([(nbar ** n) / ((1.0 + nbar) ** (n + 1)) for n in range(n_max)])
+    p = np.array([(nbar**n) / ((1.0 + nbar) ** (n + 1)) for n in range(n_max)])
     p = p[p > 0]
     return float(-np.sum(p * np.log(p)))

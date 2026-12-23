@@ -1,5 +1,6 @@
 """Discrete energy levels of hydrogen: E_n = -E_I / n^2."""
-from .constants import E_I_EV, A0
+
+from .constants import A0, E_I_EV
 
 
 def energy_level(n: int) -> float:

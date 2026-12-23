@@ -1,9 +1,10 @@
 """IMU: гироскоп + акселерометр с шумом и bias."""
+
 import numpy as np
 
+
 class IMU:
-    def __init__(self, sigma_gyro: float, sigma_accel: float,
-                 rng: np.random.Generator):
+    def __init__(self, sigma_gyro: float, sigma_accel: float, rng: np.random.Generator):
         self.sigma_gyro = sigma_gyro
         self.sigma_accel = sigma_accel
         self.rng = rng

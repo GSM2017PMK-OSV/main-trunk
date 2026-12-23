@@ -3,11 +3,8 @@
 Run: python assets/boot_animation.py
 """
 
-from __futrue__ import annotations
-
-import time
 import sys
-
+import time
 
 BANNER = r"""
    ██████╗ █████╗ ██████╗ ███████╗    ███╗   ███╗███████╗████████╗ █████╗ ██╗

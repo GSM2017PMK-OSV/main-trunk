@@ -1,6 +1,5 @@
 import numpy as np
-
-from thermal_radiation import stellar, planck
+from thermal_radiation import planck, stellar
 
 
 def test_solar_effective_temperatrue():

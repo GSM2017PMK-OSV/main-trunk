@@ -12,18 +12,14 @@ def test_thanos_agent_compose():
 
 
 def test_thanos_agent_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/thanos-agent/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/thanos-agent/docker-compose.yml").read_text())
     assert "services" in data
     for svc in ["thanos-receive", "prometheus-agent", "thanos-query", "minio"]:
         assert svc in data["services"]
 
 
 def test_thanos_agent_remote_write():
-    data = yaml.safe_load(
-        (ROOT / "observability/thanos-agent/prometheus-agent.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/thanos-agent/prometheus-agent.yml").read_text())
     assert "remote_write" in data
     rw = data["remote_write"][0]
     assert "thanos-receive" in rw["url"]

@@ -12,18 +12,14 @@ def test_thanos_qf_compose():
 
 
 def test_thanos_qf_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/thanos-query-frontend/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/thanos-query-frontend/docker-compose.yml").read_text())
     assert "services" in data
     assert "thanos-query-frontend" in data["services"]
     assert "thanos-query-cache" in data["services"]
 
 
 def test_thanos_qf_config():
-    data = yaml.safe_load(
-        (ROOT / "observability/thanos-query-frontend/thanos-query-frontend.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/thanos-query-frontend/thanos-query-frontend.yml").read_text())
     assert data["type"] == "INMEMORY"
     assert "split_queries" in data
 

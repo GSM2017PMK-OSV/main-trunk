@@ -1,8 +1,11 @@
 """Звёздный трекер: абсолютная ориентация в космосе."""
+
 import numpy as np
+
 
 class StarTracker:
     """Абсолютная ориентация по звёздам (без дрейфа)."""
+
     def __init__(self, sigma_arcsec: float = 5.0, rng=None):
         self.sigma_arcsec = sigma_arcsec
         self.rng = rng or np.random.default_rng(0)

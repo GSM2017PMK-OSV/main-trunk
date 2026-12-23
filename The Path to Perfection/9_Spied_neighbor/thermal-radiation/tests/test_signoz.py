@@ -12,18 +12,14 @@ def test_signoz_compose_exists():
 
 
 def test_signoz_compose_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/signoz/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/signoz/docker-compose.yml").read_text())
     assert "services" in data
     assert "signoz" in data["services"]
     assert "otel-collector" in data["services"]
 
 
 def test_signoz_collector_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/signoz/otel-collector.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/signoz/otel-collector.yml").read_text())
     assert "receivers" in data
     assert "exporters" in data
     assert "service" in data

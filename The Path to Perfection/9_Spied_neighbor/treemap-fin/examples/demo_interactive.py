@@ -1,22 +1,34 @@
-from treemap.model import Node
 from treemap.interactive import ViewState
+from treemap.model import Node
 
 
 def build_tree():
-    return Node("root", children=[
-        Node("media", children=[
-            Node("movie.mp4", 4_000_000, ".mp4"),
-            Node("clip.mp4", 1_200_000, ".mp4"),
-        ]),
-        Node("photos", children=[
-            Node("p1.jpg", 800_000, ".jpg"),
-            Node("p2.jpg", 600_000, ".jpg"),
-        ]),
-        Node("docs", children=[
-            Node("notes.txt", 20_000, ".txt"),
-            Node("readme.txt", 10_000, ".txt"),
-        ]),
-    ])
+    return Node(
+        "root",
+        children=[
+            Node(
+                "media",
+                children=[
+                    Node("movie.mp4", 4_000_000, ".mp4"),
+                    Node("clip.mp4", 1_200_000, ".mp4"),
+                ],
+            ),
+            Node(
+                "photos",
+                children=[
+                    Node("p1.jpg", 800_000, ".jpg"),
+                    Node("p2.jpg", 600_000, ".jpg"),
+                ],
+            ),
+            Node(
+                "docs",
+                children=[
+                    Node("notes.txt", 20_000, ".txt"),
+                    Node("readme.txt", 10_000, ".txt"),
+                ],
+            ),
+        ],
+    )
 
 
 def main():

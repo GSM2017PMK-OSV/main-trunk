@@ -1,6 +1,6 @@
 import pytest
 from hydrogen import R_H, wavelength_nm
-from hydrogen.constants import R_INF, M_E, M_P
+from hydrogen.constants import M_E, M_P, R_INF
 
 
 def test_reduced_mass_shift():

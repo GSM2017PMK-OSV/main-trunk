@@ -1,7 +1,7 @@
 """Визуализация гиперграфа (2-рёбра как граф)."""
+
 import matplotlib.pyplot as plt
 import networkx as nx
-
 from ruliad import Hypergraph
 
 
@@ -14,8 +14,7 @@ def draw(h: Hypergraph, title: str = "Hypergraph"):
             G.add_edge(verts[i], verts[i + 1])
 
     plt.figure(figsize=(8, 6))
-    nx.draw(G, with_labels=True, node_color="lightblue",
-            edge_color="gray", node_size=500)
+    nx.draw(G, with_labels=True, node_color="lightblue", edge_color="gray", node_size=500)
     plt.title(title)
     plt.tight_layout()
     plt.savefig("hypergraph.png", dpi=150)

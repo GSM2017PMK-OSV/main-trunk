@@ -1,5 +1,4 @@
 """Конфигурация модели (Pydantic)."""
-from __futrue__ import annotations
 
 from pydantic import BaseModel, Field
 
@@ -38,9 +37,7 @@ class ModelConfig(BaseModel):
     bits_created: float = Field(100.0, ge=0, description="Создано битов информации")
 
     # Игра
-    payoff_matrix: list[list[float]] = Field(
-        default_factory=lambda: [[1.0, -1.0], [-1.0, 0.5]]
-    )
+    payoff_matrix: list[list[float]] = Field(default_factory=lambda: [[1.0, -1.0], [-1.0, 0.5]])
 
     # Эпидемия
     beta: float = Field(0.3, gt=0, description="Скорость размножения")

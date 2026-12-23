@@ -1,7 +1,6 @@
 import pytest
-from ruliad.hypercomputation import (
-    TuringMachine, halting_oracle, falsification_test, demo_undecidability,
-)
+from ruliad.hypercomputation import (TuringMachine, demo_undecidability,
+                                     falsification_test, halting_oracle)
 
 
 def test_turing_machine_runs():
@@ -20,8 +19,12 @@ def test_turing_machine_runs():
 
 def test_halting_oracle_not_implemented():
     m = TuringMachine(
-        states={"q0"}, alphabet={"0", "_"},
-        transitions={}, start="q0", accept="q1", reject="q2",
+        states={"q0"},
+        alphabet={"0", "_"},
+        transitions={},
+        start="q0",
+        accept="q1",
+        reject="q2",
     )
     with pytest.raises(NotImplementedError):
         halting_oracle(m, ["0"])

@@ -1,13 +1,11 @@
 import matplotlib
+
 matplotlib.use("Agg")
 import numpy as np
 from phase_thought.field import PhaseField
 from phase_thought.training import train_field
-from phase_thought.visualization import (
-    plot_circle,
-    plot_order,
-    plot_synchronization,
-)
+from phase_thought.visualization import (plot_circle, plot_order,
+                                         plot_synchronization)
 
 
 def test_plot_circle():

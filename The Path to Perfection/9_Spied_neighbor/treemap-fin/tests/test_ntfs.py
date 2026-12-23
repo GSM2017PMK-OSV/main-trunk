@@ -1,4 +1,5 @@
 import os
+
 import pytest
 from treemap.ntfs import scan_mft
 

@@ -1,5 +1,12 @@
 """Shared helpers: audio through ffmpeg, levels, JSON, the project file (the shot book) and optional imports."""
-import importlib, json, pathlib, shutil, subprocess, sys, wave
+import importlib
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import wave
+
 import numpy as np
 
 FRAME = 0.01                        # every level and featrue in the kit is measured in 10 ms frames

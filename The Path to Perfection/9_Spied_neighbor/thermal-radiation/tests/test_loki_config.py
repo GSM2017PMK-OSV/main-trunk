@@ -12,9 +12,7 @@ def test_loki_config_exists():
 
 
 def test_loki_valid_yaml():
-    data = yaml.safe_load(
-        (ROOT / "observability/loki/loki.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/loki/loki.yml").read_text())
     assert "server" in data
     assert data["server"]["http_listen_port"] == 3100
 
@@ -24,9 +22,7 @@ def test_promtail_config_exists():
 
 
 def test_promtail_valid_yaml():
-    data = yaml.safe_load(
-        (ROOT / "observability/loki/promtail.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/loki/promtail.yml").read_text())
     assert "clients" in data
     assert "scrape_configs" in data
 

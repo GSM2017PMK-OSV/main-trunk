@@ -13,10 +13,17 @@ Writes beats.json, hits.json, phrases.json and lines.json into the build folder.
 Why the stem's level and not the transcription: a transcriber puts the first word after a pause early, by up to 2 s.
 Its words only say WHICH line is where; the lead stem's level says WHEN each line starts and ends.
 """
-import argparse, importlib.util, math, re, subprocess, sys
+import argparse
+import importlib.util
+import math
+import re
+import subprocess
+import sys
+
 import numpy as np
-from .common import Project, jload, jsave, level_db, load_audio, ref_db
+
 from . import lyric
+from .common import Project, jload, jsave, level_db, load_audio, ref_db
 
 QUIET, CORE, EDGE, WORD = -18.0, -8.0, -22.0, -6.0     # dB from the stem's working level: a pause, a voiced core,
                                                       # a voice's edge, a sung word

@@ -1,17 +1,23 @@
 """Mahalanobis gating: отбраковка выбросов."""
+
 import numpy as np
+
 
 def mahalanobis_distance(y: np.ndarray, S: np.ndarray) -> float:
     """d² = y^T S^{-1} y."""
     return float(y @ np.linalg.inv(S) @ y)
 
+
 def chi2_threshold(dof: int, confidence: float = 0.99) -> float:
     """Порог χ² для заданной доверительной вероятности."""
     from scipy.stats import chi2
+
     return float(chi2.ppf(confidence, dof))
+
 
 class GatedEKF:
     """Обёртка над EKF с gating."""
+
     def __init__(self, ekf, confidence: float = 0.99):
         self.ekf = ekf
         self.confidence = confidence

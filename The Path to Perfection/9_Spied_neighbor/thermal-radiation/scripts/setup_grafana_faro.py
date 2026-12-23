@@ -1,7 +1,5 @@
 """Настройка Grafana Faro"""
 
-from __futrue__ import annotations
-
 import os
 from pathlib import Path
 

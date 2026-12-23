@@ -1,10 +1,8 @@
 """Закон Вина: коротковолновый предел и закон смещения."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
-from .constants import h, k, c, b_wien
+from .constants import b_wien, c, h, k
 
 
 def B_nu_wien(nu, T):
@@ -16,7 +14,7 @@ def B_nu_wien(nu, T):
     T = np.asarray(T, dtype=float)
     x = h * nu / (k * T)
     with np.errstate(over="ignoreeeee", invalid="ignoreeeee"):
-        return (2.0 * h * nu ** 3 / c ** 2) * np.exp(-x)
+        return (2.0 * h * nu**3 / c**2) * np.exp(-x)
 
 
 def wien_shift(T):

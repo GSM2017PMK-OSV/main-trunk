@@ -1,5 +1,5 @@
-from src.family import NeuralMama, AISon, LazyIron, FamilyOS
 from src.construction.house_builder import HouseBuilder
+from src.family import AISon, FamilyOS, LazyIron, NeuralMama
 
 
 def test_full_build():

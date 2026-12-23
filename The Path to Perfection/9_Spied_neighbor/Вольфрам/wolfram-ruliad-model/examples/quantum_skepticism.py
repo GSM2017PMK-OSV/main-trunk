@@ -1,4 +1,5 @@
 """Демонстрация скепсиса Вольфрама к квантовым вычислениям."""
+
 from ruliad.quantum import wolfram_skepticism_test
 
 

@@ -3,9 +3,8 @@
 Линия 21 см: переход F=1 -> F=0 основного состояния.
 Частота: ν_21 = (8/3) α² g_p (m_e/m_p) c R_∞ / n³
 """
-from .constants import (
-    ALPHA, M_E, M_P, C_LIGHT, R_H, H_PLANCK,
-)
+
+from .constants import ALPHA, C_LIGHT, M_E, M_P, R_H
 
 G_P = 5.5856946893  # g-фактор протона
 

@@ -24,8 +24,8 @@ import sys
 from collections import Counter, defaultdict
 
 import _parse as P
-from _parse import norm_key
 import dataio
+from _parse import norm_key
 
 STRICT_NONNEG = re.compile(r"\b(units?|qty|quantity|count|counts|age|sessions?|orders?|clicks?|impressions?|visits?|users?|views?|"
                            r"duration|stock|inventory|weight|height|headcount|seats?|installs?|signups?|leads?)\b", re.I)

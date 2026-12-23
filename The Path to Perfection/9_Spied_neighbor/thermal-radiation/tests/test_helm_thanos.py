@@ -14,18 +14,14 @@ def test_helm_thanos_exists():
 
 
 def test_helm_thanos_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/helm/thanos/values.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/helm/thanos/values.yaml").read_text())
     assert "query" in data
     assert "store" in data
     assert "compactor" in data
 
 
 def test_helm_thanos_chart_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/helm/thanos/Chart.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/helm/thanos/Chart.yaml").read_text())
     assert data["apiVersion"] == "v2"
 
 

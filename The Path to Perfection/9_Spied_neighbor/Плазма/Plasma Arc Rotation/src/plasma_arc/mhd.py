@@ -52,7 +52,7 @@ class MHDFlow:
             f_phi = Jz * Br
             # eta * (1/r d/dr(r dv/dr) - v/r^2) + f_phi = 0
             dv_dr = dv
-            d2v_dr2 = (-f_phi / eta + dv / r - v / r**2)  # упрощённая форма
+            d2v_dr2 = -f_phi / eta + dv / r - v / r**2  # упрощённая форма
             return np.vstack([dv_dr, d2v_dr2])
 
         def bc(ya, yb):

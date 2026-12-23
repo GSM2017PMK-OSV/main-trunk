@@ -12,9 +12,7 @@ def test_opsgenie_exists():
 
 
 def test_opsgenie_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/opsgenie/config.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/opsgenie/config.yaml").read_text())
     assert "opsgenie" in data
     og = data["opsgenie"]
     assert "teams" in og
@@ -23,9 +21,7 @@ def test_opsgenie_valid():
 
 
 def test_opsgenie_integrations():
-    data = yaml.safe_load(
-        (ROOT / "observability/opsgenie/config.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/opsgenie/config.yaml").read_text())
     integrations = data["opsgenie"]["integrations"]
     types = [i["type"] for i in integrations]
     assert "Prometheus" in types

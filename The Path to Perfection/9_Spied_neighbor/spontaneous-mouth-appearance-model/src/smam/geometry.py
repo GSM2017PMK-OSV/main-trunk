@@ -1,5 +1,4 @@
 """Level-set геометрия ротовой полости."""
-from __futrue__ import annotations
 
 import numpy as np
 
@@ -14,9 +13,7 @@ def euler_characteristic(genus: int) -> int:
     return 1 - genus
 
 
-def evolve_level_set(
-    phi0: np.ndarray, boundary_speed: np.ndarray, dt: float, grad_phi: np.ndarray
-) -> np.ndarray:
+def evolve_level_set(phi0: np.ndarray, boundary_speed: np.ndarray, dt: float, grad_phi: np.ndarray) -> np.ndarray:
     """Шаг эволюции ∂Φ/∂t + u·∇Φ = 0 (явная схема)."""
     return phi0 - dt * boundary_speed * grad_phi
 

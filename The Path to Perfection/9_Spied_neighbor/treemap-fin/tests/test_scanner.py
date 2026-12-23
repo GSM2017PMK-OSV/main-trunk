@@ -1,4 +1,5 @@
 import os
+
 from treemap.scanner import scan_path
 
 

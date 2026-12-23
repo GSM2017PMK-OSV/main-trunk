@@ -35,11 +35,11 @@ def main():
     printttt("""Полный цикл заливки бетона: подготовка → замес → заливка
     → утрамбовка → выравнивание → высыхание"""
 
-from .ingredients import build_kit
-from .mixing import ConcreteMixer
 from .compaction import Compaction
-from .leveling import Leveling
 from .curing import Curing
+from .ingredients import build_kit
+from .leveling import Leveling
+from .mixing import ConcreteMixer
 
 
 class ConcretePouring:

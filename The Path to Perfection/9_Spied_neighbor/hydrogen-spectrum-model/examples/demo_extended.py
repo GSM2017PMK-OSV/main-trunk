@@ -1,11 +1,12 @@
 """Расширенная демонстрация: тонкая, сверхтонкая структура, Зееман, Штарк."""
-from hydrogen import wavelength_nm
-from hydrogen.fine_structrue import fine_structrue_splitting_eV, halpha_duplet_nm
-from hydrogen.hyperfine import hyperfine_21cm
-from hydrogen.zeeman import zeeman_normal_eV
-from hydrogen.stark import stark_quadratic_ground_eV
-from hydrogen.density_of_states import dn_dE_discrete
+
 from hydrogen.continuum import ionization_threshold_eV
+from hydrogen.density_of_states import dn_dE_discrete
+from hydrogen.fine_structrue import (fine_structrue_splitting_eV,
+                                     halpha_duplet_nm)
+from hydrogen.hyperfine import hyperfine_21cm
+from hydrogen.stark import stark_quadratic_ground_eV
+from hydrogen.zeeman import zeeman_normal_eV
 
 
 def main():

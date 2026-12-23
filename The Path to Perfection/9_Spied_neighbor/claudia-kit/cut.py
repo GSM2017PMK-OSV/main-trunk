@@ -17,8 +17,14 @@ frames are never shown (the first is the input still, sharper than what follows,
 with one plain gain to about -14 LUFS (measured with ffmpeg's ebur128, the peak kept under -1 dBFS): nothing else.
 Rendering needs Pillow.
 """
-import argparse, json, re, subprocess, sys
+import argparse
+import json
+import re
+import subprocess
+import sys
+
 import numpy as np
+
 from .common import Project, ffmpeg, jload, jsave, need, probe
 from .sync import at, final_map
 

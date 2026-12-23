@@ -1,16 +1,18 @@
-from __futrue__ import annotations
+from typing import Any, Dict, List
+
 import numpy as np
-from typing import Dict, Any, List
-from .swarm import Swarm
+
 from .singularity import SingularityMonitor
+from .swarm import Swarm
+
 
 class ContinuousEvolution:
     """
     Непрерывное сингулярное развитие роя:
     цикл step → monitor → adapt → repeat.
     """
-    def __init__(self, swarm: Swarm, monitor: SingularityMonitor | None = None,
-                 max_cycles: int = 1000):
+
+    def __init__(self, swarm: Swarm, monitor: SingularityMonitor | None = None, max_cycles: int = 1000):
         self.swarm = swarm
         self.monitor = monitor or SingularityMonitor()
         self.max_cycles = max_cycles
@@ -22,8 +24,9 @@ class ContinuousEvolution:
             res = self.swarm.step()
             novelty = float(np.std([a.genome.params for a in self.swarm.agents]))
             sig = self.monitor.update(res["best"], novelty)
-            self.log.append({"gen": res["generation"], "best": res["best"],
-                             "novelty": novelty, "singular": sig["singular"]})
+            self.log.append(
+                {"gen": res["generation"], "best": res["best"], "novelty": novelty, "singular": sig["singular"]}
+            )
             self._adapt(sig)
         return self.log
 

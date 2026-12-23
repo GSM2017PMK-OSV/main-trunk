@@ -12,12 +12,9 @@ def test_thanos_receive_compose():
 
 
 def test_thanos_receive_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/thanos-receive/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/thanos-receive/docker-compose.yml").read_text())
     assert "services" in data
-    for svc in ["thanos-receive-router", "thanos-receive", "thanos-query",
-                "thanos-compactor", "minio"]:
+    for svc in ["thanos-receive-router", "thanos-receive", "thanos-query", "thanos-compactor", "minio"]:
         assert svc in data["services"]
 
 

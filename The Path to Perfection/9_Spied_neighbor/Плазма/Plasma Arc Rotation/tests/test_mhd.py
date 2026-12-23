@@ -1,7 +1,6 @@
 import numpy as np
-import pytest
 from plasma_arc.mhd import HartmannFlow
-from plasma_arc.utils import magnetic_reynolds, hartmann_number, alfven_speed
+from plasma_arc.utils import alfven_speed, magnetic_reynolds
 
 
 def test_hartmann_zero_field_parabolic():

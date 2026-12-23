@@ -1,5 +1,4 @@
 """Термодинамика: энтропия, теплопроводность."""
-from __futrue__ import annotations
 
 import numpy as np
 
@@ -9,9 +8,7 @@ def entropy_production(p_tunnel: float, k_B: float = 1.380649e-23) -> float:
     return float(-k_B * np.log(max(p_tunnel, 1e-300)))
 
 
-def heat_equation_step(
-    T: np.ndarray, kappa: float, rho: float, cp: float, dx: float, dt: float
-) -> np.ndarray:
+def heat_equation_step(T: np.ndarray, kappa: float, rho: float, cp: float, dx: float, dt: float) -> np.ndarray:
     """Явный шаг: ρcp ∂T/∂t = κ ∂²T/∂x² + Q δ."""
     alpha = kappa / (rho * cp)
     cfl = alpha * dt / dx**2

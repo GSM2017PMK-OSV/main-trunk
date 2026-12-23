@@ -1,7 +1,5 @@
-import pytest
-
+from swarm.fitness import auction, eviction_mask, fitness
 from swarm.model import Node, SwarmConfig
-from swarm.fitness import fitness, eviction_mask, auction
 
 
 def test_fitness_positive_for_healthy_node():

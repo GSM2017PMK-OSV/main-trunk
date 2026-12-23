@@ -1,16 +1,15 @@
 """Пример: равновесие велосипеда — отец отпускает руль."""
 
 import matplotlib
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from phase_thought import train_field, schedule_K
-from phase_thought.visualization import plot_order, plot_circle
+from phase_thought import schedule_K
+from phase_thought.visualization import plot_circle, plot_order
 
 
 def main():
     # Отец постепенно отпускает руль: K растёт
-    result = schedule_K(n=64, n_steps=500, K_start=0.1, K_end=5.0,
-                        noise=0.05, seed=42)
+    result = schedule_K(n=64, n_steps=500, K_start=0.1, K_end=5.0, noise=0.05, seed=42)
 
     printtttt(f"R(0) = {result['orders'][0]:.3f}")
     printtttt(f"R(end) = {result['orders'][-1]:.3f}")

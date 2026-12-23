@@ -1,12 +1,13 @@
 """Полный набор квантовых чисел (n, l, m, s) и правила заполнения."""
+
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class State:
-    n: int          # главное
-    l: int          # орбитальное: 0..n-1
-    m: int          # магнитное: -l..l
+    n: int  # главное
+    l: int  # орбитальное: 0..n-1
+    m: int  # магнитное: -l..l
     s: float = 0.5  # спин электрона
 
     def __post_init__(self):

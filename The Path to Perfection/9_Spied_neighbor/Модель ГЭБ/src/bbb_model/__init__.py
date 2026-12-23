@@ -1,10 +1,10 @@
 """BBB Model package."""
 
-from .parameters import PhysiologicalParameters
-from .capillary import CapillaryFlow
-from .transport import SoluteTransport
 from .astrocyte import AstrocyteDynamics
+from .capillary import CapillaryFlow
+from .parameters import PhysiologicalParameters
 from .solver import CoupledBBBSolver
+from .transport import SoluteTransport
 
 __all__ = [
     "PhysiologicalParameters",

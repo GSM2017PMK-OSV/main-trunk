@@ -12,18 +12,14 @@ def test_honeycomb_config_exists():
 
 
 def test_honeycomb_config_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/honeycomb/config.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/honeycomb/config.yaml").read_text())
     assert "exporter" in data
     assert "attributes" in data
     assert "sampling" in data
 
 
 def test_honeycomb_endpoint():
-    data = yaml.safe_load(
-        (ROOT / "observability/honeycomb/config.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/honeycomb/config.yaml").read_text())
     endpoint = data["exporter"]["otlp"]["endpoint"]
     assert "honeycomb.io" in endpoint
 

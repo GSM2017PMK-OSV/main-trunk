@@ -49,7 +49,8 @@ def check_doi(doi):
 def send_slack(webhook, text):
     """Отправляет сообщение в Slack."""
     import json as _json
-    from urllib.request import Request, urlopen as _urlopen
+    from urllib.request import Request
+    from urllib.request import urlopen as _urlopen
     payload = _json.dumps({"text": text}).encode("utf-8")
     req = Request(webhook, data=payload,
                   headers={"Content-Type": "application/json"})
@@ -63,7 +64,8 @@ def send_slack(webhook, text):
 def send_telegram(token, chat_id, text):
     """Отправляет сообщение в Telegram."""
     import json as _json
-    from urllib.request import Request, urlopen as _urlopen
+    from urllib.request import Request
+    from urllib.request import urlopen as _urlopen
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = _json.dumps({"chat_id": chat_id, "text": text}).encode("utf-8")
     req = Request(url, data=payload,

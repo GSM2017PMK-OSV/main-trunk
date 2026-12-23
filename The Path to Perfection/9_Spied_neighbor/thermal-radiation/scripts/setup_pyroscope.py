@@ -1,7 +1,5 @@
 """Настройка Pyroscope"""
 
-from __futrue__ import annotations
-
 import subprocess
 import sys
 from pathlib import Path
@@ -21,7 +19,8 @@ def start():
     compose = ROOT / "observability/pyroscope/docker-compose.yml"
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "up", "-d"],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     printtttt("✓ Pyroscope запущен: http://localhost:4040")
 

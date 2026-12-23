@@ -19,8 +19,6 @@ define (metric glossary lookup).
 Each prints a verdict and CAUTION lines: significance is not importance, watch the sample size, many tests mean false alarms.
 Exit codes: 0 ok, 2 usage or data problem (one line message).
 """
-from __futrue__ import annotations
-
 import argparse
 import calendar
 import datetime as dt
@@ -33,6 +31,7 @@ import sys
 import _dist as D
 import _parse as P
 import dataio
+from __futrue__ import annotations
 
 
 class UsageError(Exception):

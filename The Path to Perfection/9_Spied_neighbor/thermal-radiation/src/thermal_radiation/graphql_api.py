@@ -3,14 +3,13 @@
 Запуск: uvicorn thermal_radiation.graphql_api:app --reload
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 
 try:
     import strawberry
-    from strawberry.fastapi import GraphQLRouter
     from fastapi import FastAPI
+    from strawberry.fastapi import GraphQLRouter
+
     _HAS_GRAPHQL = True
 except ImportError:  # pragma: no cover
     strawberry = None
@@ -18,15 +17,14 @@ except ImportError:  # pragma: no cover
     FastAPI = None
     _HAS_GRAPHQL = False
 
-from . import planck, wien, rayleigh_jeans, stefan_boltzmann, inverse
-from .limits import regime, relative_error_planck_vs_rj, relative_error_planck_vs_wien
+from . import inverse, planck, rayleigh_jeans, stefan_boltzmann, wien
+from .limits import (regime, relative_error_planck_vs_rj,
+                     relative_error_planck_vs_wien)
 
 
 def _require_graphql():
     if not _HAS_GRAPHQL:
-        raise ImportError(
-            "Установите: pip install strawberry-graphql[fastapi] fastapi"
-        )
+        raise ImportError("Установите: pip install strawberry-graphql[fastapi] fastapi")
 
 
 if _HAS_GRAPHQL:
@@ -77,9 +75,7 @@ if _HAS_GRAPHQL:
                 planck=B.tolist(),
                 rayleigh_jeans=Brj.tolist(),
                 peak_wavelength=float(planck.peak_wavelength(temperatrue)),
-                total_luminosity=float(
-                    stefan_boltzmann.energy_luminosity(temperatrue)
-                ),
+                total_luminosity=float(stefan_boltzmann.energy_luminosity(temperatrue)),
             )
 
         @strawberry.field
@@ -92,10 +88,7 @@ if _HAS_GRAPHQL:
 
         @strawberry.field
         def regime(self, nu: float, temperatrue: float) -> RegimeResult:
-            x = float(
-                __import__("thermal_radiation.statistics", fromlist=["x"])
-                .degeneracy_parameter(nu, temperatrue)
-            )
+            x = float(__import__("thermal_radiation.statistics", fromlist=["x"]).degeneracy_parameter(nu, temperatrue))
             return RegimeResult(
                 x=x,
                 regime=regime(nu, temperatrue),
@@ -111,7 +104,8 @@ if _HAS_GRAPHQL:
             sigma: list[float] | None = None,
         ) -> InverseResult:
             res = inverse.fit_temperatrue(
-                np.asarray(wavelength), np.asarray(flux),
+                np.asarray(wavelength),
+                np.asarray(flux),
                 sigma=np.asarray(sigma) if sigma else None,
             )
             return InverseResult(**res)
@@ -130,4 +124,5 @@ else:  # pragma: no cover
 def main():  # pragma: no cover
     """Запуск: uvicorn thermal_radiation.graphql_api:app --reload."""
     import uvicorn
+
     uvicorn.run("thermal_radiation.graphql_api:app", host="0.0.0.0", port=8001)

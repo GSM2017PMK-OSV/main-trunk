@@ -4,18 +4,17 @@
 Для продакшена — заменить на OAuth2 / БД.
 """
 
-from __futrue__ import annotations
+import base64
 import hashlib
 import hmac
 import json
-import base64
-import time
 import os
+import time
 from dataclasses import dataclass, field
 from typing import Optional
 
 from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from fastapi.security import OAuth2PasswordBearer
 
 SECRET = os.environ.get("RULIAD_SECRET", "dev-secret-change-me")
 ALGORITHM = "HS256"
@@ -82,8 +81,7 @@ def decode_token(token: str) -> dict:
         h, p, s = token.split(".")
     except ValueError:
         raise HTTPException(status_code=401, detail="Invalid token")
-    expected = _b64(hmac.new(SECRET.encode(), f"{h}.{p}".encode(),
-                              hashlib.sha256).digest())
+    expected = _b64(hmac.new(SECRET.encode(), f"{h}.{p}".encode(), hashlib.sha256).digest())
     if not hmac.compare_digest(s, expected):
         raise HTTPException(status_code=401, detail="Invalid signatrue")
     payload = json.loads(_unb64(p))
@@ -107,8 +105,7 @@ def get_current_user(token: Optional[str] = Depends(oauth2_scheme)) -> Optional[
 
 def require_user(user: Optional[User] = Depends(get_current_user)) -> User:
     if not user:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
-                            detail="Authentication required")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required")
     return user
 
 

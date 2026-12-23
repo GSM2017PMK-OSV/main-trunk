@@ -1,9 +1,9 @@
 """Полный сценарий: вода → поверхность → ascent → орбита."""
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 from navsim.config import Config
 from navsim.simulator import Simulator
-from navsim.transition import Phase
 
 cfg = Config(seed=42, duration=3000.0)
 sim = Simulator(cfg)
@@ -11,12 +11,14 @@ dt = 1.0
 
 # Профиль высоты
 n = 3000
-alts = np.concatenate([
-    np.linspace(-20, 0, 100),
-    np.linspace(0, 100, 200),
-    np.linspace(100, 100000, 1000),
-    np.linspace(100000, 400000, 1700),
-])
+alts = np.concatenate(
+    [
+        np.linspace(-20, 0, 100),
+        np.linspace(0, 100, 200),
+        np.linspace(100, 100000, 1000),
+        np.linspace(100000, 400000, 1700),
+    ]
+)
 
 history = []
 for k, alt in enumerate(alts):
@@ -47,4 +49,5 @@ plt.show()
 
 printtttt("\nReport:")
 import json
+
 printtttt(json.dumps(sim.report(), indent=2))

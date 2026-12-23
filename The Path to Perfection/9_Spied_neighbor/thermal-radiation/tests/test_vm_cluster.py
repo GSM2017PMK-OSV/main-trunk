@@ -12,12 +12,9 @@ def test_vm_cluster_compose():
 
 
 def test_vm_cluster_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/vm-cluster/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/vm-cluster/docker-compose.yml").read_text())
     assert "services" in data
-    for svc in ["vmstorage-1", "vmstorage-2", "vmstorage-3",
-                "vminsert", "vmselect", "vmagent"]:
+    for svc in ["vmstorage-1", "vmstorage-2", "vmstorage-3", "vminsert", "vmselect", "vmagent"]:
         assert svc in data["services"]
 
 

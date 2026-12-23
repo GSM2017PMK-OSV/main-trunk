@@ -1,11 +1,7 @@
 """AGI / Singularity contour: emergent capability tracking."""
 
-from __futrue__ import annotations
-
-from dataclasses import dataclass, field
 import math
-
-import numpy as np
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -56,5 +52,5 @@ def emergence_probability(
     """Simple superlinear emergence model: P ~ 1 - exp(-synergy * N^2)."""
     if n_nodes <= 0:
         return 0.0
-    exponent = synergy * (n_nodes ** 2) * capability_per_node
+    exponent = synergy * (n_nodes**2) * capability_per_node
     return 1.0 - math.exp(-exponent)

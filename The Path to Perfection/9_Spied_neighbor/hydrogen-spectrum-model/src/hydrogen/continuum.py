@@ -4,7 +4,9 @@
 σ_n(ν) ~ (2^9 π^2 / 3) α a0^2 (Ry/(hν))^3 · (1/n^? ) ...
 Здесь даётся характерная оценка и порог.
 """
-from .constants import E_I_EV, A0, ALPHA
+
+from .constants import A0, ALPHA, E_I_EV
+
 
 # Порог ионизации с n-го уровня (эВ)
 def ionization_threshold_eV(n: int = 1) -> float:

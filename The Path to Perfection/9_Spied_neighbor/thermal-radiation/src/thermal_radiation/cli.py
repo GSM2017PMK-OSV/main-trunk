@@ -1,10 +1,8 @@
 """CLI: thermal-radiation"""
 
-from __futrue__ import annotations
-
 import argparse
 
-from . import planck, stefan_boltzmann, limits
+from . import limits, planck, stefan_boltzmann
 
 
 def main():

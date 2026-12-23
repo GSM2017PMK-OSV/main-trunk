@@ -1,5 +1,4 @@
 import numpy as np
-
 from thermal_radiation import radiative_transfer as rt
 
 
@@ -25,8 +24,11 @@ def test_sample_planck_wavelength_positive():
 
 def test_run_mc_transfer_conservation():
     res = rt.run_mc_transfer(
-        T_source=5778.0, n_photons=500,
-        kappa=0.5, sigma=0.5, box_size=1.0,
+        T_source=5778.0,
+        n_photons=500,
+        kappa=0.5,
+        sigma=0.5,
+        box_size=1.0,
     )
     assert res["n_escaped"] + res["n_absorbed"] <= 500
     assert res["n_escaped"] > 0

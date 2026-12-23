@@ -1,5 +1,5 @@
 import numpy as np
-from cme.potential import Params, potential, gradient, phi, H_target, lnK
+from cme.potential import H_target, Params, gradient, lnK, phi, potential
 
 
 def test_potential_nonnegative():

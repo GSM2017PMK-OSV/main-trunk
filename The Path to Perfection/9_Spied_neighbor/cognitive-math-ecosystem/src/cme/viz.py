@@ -1,8 +1,10 @@
 """Visualization: trajectories, phase portraits, diagnostics."""
-from __futrue__ import annotations
+
 import os
-import numpy as np
+
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -11,11 +13,11 @@ def _ensure(path: str) -> None:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
 
 
-def plot_trajectories(times: np.ndarray, states: np.ndarray, pots: np.ndarray,
-                      out: str = "out/trajectories.png") -> str:
+def plot_trajectories(
+    times: np.ndarray, states: np.ndarray, pots: np.ndarray, out: str = "out/trajectories.png"
+) -> str:
     _ensure(out)
-    labels = ["Frontier F", "Understanding U", "Verified V",
-              "Diversity H", "Skill S"]
+    labels = ["Frontier F", "Understanding U", "Verified V", "Diversity H", "Skill S"]
     fig, axes = plt.subplots(2, 1, figsize=(9, 7), sharex=True)
     for j, lab in enumerate(labels):
         axes[0].plot(times, states[:, j], label=lab)
@@ -34,8 +36,7 @@ def plot_trajectories(times: np.ndarray, states: np.ndarray, pots: np.ndarray,
     return out
 
 
-def plot_phase_FU(times: np.ndarray, states: np.ndarray,
-                  out: str = "out/phase_FU.png") -> str:
+def plot_phase_FU(times: np.ndarray, states: np.ndarray, out: str = "out/phase_FU.png") -> str:
     _ensure(out)
     fig, ax = plt.subplots(figsize=(7, 6))
     ax.plot(states[:, 0], states[:, 1], lw=2)
@@ -52,8 +53,7 @@ def plot_phase_FU(times: np.ndarray, states: np.ndarray,
     return out
 
 
-def plot_gap(times: np.ndarray, states: np.ndarray,
-             out: str = "out/gap.png") -> str:
+def plot_gap(times: np.ndarray, states: np.ndarray, out: str = "out/gap.png") -> str:
     _ensure(out)
     D = states[:, 0] - states[:, 1]
     fig, ax = plt.subplots(figsize=(9, 4))

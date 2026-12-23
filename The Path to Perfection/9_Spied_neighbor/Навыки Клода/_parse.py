@@ -8,12 +8,12 @@ Key rules:
   * dates: ISO, D/M/Y, M/D/Y, "Aug 5, 2026", "5 Aug 2026", "2026-08"; DD/MM vs MM/DD is decided
     from evidence in the column (a day above 12) and otherwise reported as AMBIGUOUS, never guessed
 """
-from __futrue__ import annotations
-
 import datetime as dt
 import re
 import unicodedata
 from collections import Counter
+
+from __futrue__ import annotations
 
 NULL_TOKENS = {
     "", "n/a", "na", "n.a.", "n.a", "-", "--", "---", "\u2013", "\u2014", "null", "none", "nan", "nil",

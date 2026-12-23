@@ -1,9 +1,9 @@
 """Консенсус для роя."""
+
 import numpy as np
 
-def consensus_mean(values: list[np.ndarray],
-                   neighbors: list[list[int]],
-                   eps: float, iters: int) -> list[np.ndarray]:
+
+def consensus_mean(values: list[np.ndarray], neighbors: list[list[int]], eps: float, iters: int) -> list[np.ndarray]:
     """Дискретный средний консенсус по векторам состояния."""
     v = [x.copy() for x in values]
     for _ in range(iters):
@@ -15,6 +15,7 @@ def consensus_mean(values: list[np.ndarray],
             new_v.append(xi + eps * s)
         v = new_v
     return v
+
 
 def consensus_ekf(agents: list, iters: int = 3):
     """Консенсус по (x, P) агентов."""

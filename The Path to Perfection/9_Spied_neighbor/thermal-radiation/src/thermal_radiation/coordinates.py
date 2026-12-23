@@ -1,11 +1,10 @@
 """Интеграция с astropy.coordinates для наблюдений."""
 
-from __futrue__ import annotations
-
 try:
     from astropy import units as u
-    from astropy.coordinates import SkyCoord, EarthLocation, AltAz
+    from astropy.coordinates import AltAz, EarthLocation, SkyCoord
     from astropy.time import Time
+
     _HAS_ASTROPY = True
 except ImportError:  # pragma: no cover
     _HAS_ASTROPY = False
@@ -26,9 +25,7 @@ def altaz_at_observation(ra_deg, dec_deg, lat_deg, lon_deg, height_m, time_iso):
     """AltAz-координаты объекта в момент времени."""
     _require_astropy()
     target = target_skycoord(ra_deg, dec_deg)
-    location = EarthLocation(lat=lat_deg * u.deg,
-                             lon=lon_deg * u.deg,
-                             height=height_m * u.m)
+    location = EarthLocation(lat=lat_deg * u.deg, lon=lon_deg * u.deg, height=height_m * u.m)
     time = Time(time_iso, format="iso", scale="utc")
     altaz = target.transform_to(AltAz(obstime=time, location=location))
     return {

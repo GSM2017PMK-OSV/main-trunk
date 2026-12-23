@@ -1,9 +1,8 @@
 """Эпистемическая энтропия: второй закон как следствие ограниченности."""
 
-from __futrue__ import annotations
+import math
 from collections import Counter
 from typing import Iterable
-import math
 
 from .observer import Observer
 
@@ -23,8 +22,7 @@ def coarse_grain(states: Iterable, cells: int = 8) -> list[int]:
     if not states:
         return []
     step = max(1, len(states) // cells)
-    return [hash(tuple(states[i:i + step])) % cells
-            for i in range(0, len(states), step)]
+    return [hash(tuple(states[i : i + step])) % cells for i in range(0, len(states), step)]
 
 
 def effective_entropy(sequence: list, observer: Observer) -> float:
@@ -37,10 +35,9 @@ def effective_entropy(sequence: list, observer: Observer) -> float:
     return shannon_entropy(coarse)
 
 
-def entropy_curve(sequence: list, observer: Observer,
-                  window: int = 10) -> list[float]:
+def entropy_curve(sequence: list, observer: Observer, window: int = 10) -> list[float]:
     """Кривая роста эффективной энтропии."""
     result = []
     for i in range(window, len(sequence) + 1):
-        result.append(effective_entropy(sequence[i - window:i], observer))
+        result.append(effective_entropy(sequence[i - window : i], observer))
     return result

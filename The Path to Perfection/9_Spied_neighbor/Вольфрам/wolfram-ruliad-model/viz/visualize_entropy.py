@@ -1,7 +1,8 @@
 """Визуализация роста эффективной энтропии."""
-import random
-import matplotlib.pyplot as plt
 
+import random
+
+import matplotlib.pyplot as plt
 from ruliad import Observer, entropy_curve
 
 

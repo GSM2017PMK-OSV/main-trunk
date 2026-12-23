@@ -3,10 +3,11 @@
 Нормальный Зееман: ΔE = μ_B * B * m_l
 Аномальный (с учётом спина): ΔE = g_J μ_B B m_J
 """
-from .constants import E_CHARGE, M_E, HBAR
+
+from .constants import E_CHARGE, HBAR, M_E
 
 # Магнетон Бора
-MU_B = E_CHARGE * HBAR / (2 * M_E)   # Дж/Тл
+MU_B = E_CHARGE * HBAR / (2 * M_E)  # Дж/Тл
 
 
 def zeeman_normal_eV(m_l: int, B_T: float) -> float:

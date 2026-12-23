@@ -1,11 +1,19 @@
 """USBL и LBL."""
+
 import numpy as np
+
 
 class USBL:
     """Буй с известной позицией + гидрофонная решётка."""
-    def __init__(self, buoy_pos: np.ndarray, buoy_rot: np.ndarray,
-                 sigma_range: float, sigma_bearing: float,
-                 rng: np.random.Generator):
+
+    def __init__(
+        self,
+        buoy_pos: np.ndarray,
+        buoy_rot: np.ndarray,
+        sigma_range: float,
+        sigma_bearing: float,
+        rng: np.random.Generator,
+    ):
         self.buoy_pos = buoy_pos
         self.buoy_rot = buoy_rot
         self.sigma_range = sigma_range
@@ -23,18 +31,20 @@ class USBL:
         return (R_m, a_m, b_m), R_true
 
     def to_ned(self, R_m: float, a_m: float, b_m: float) -> np.ndarray:
-        d_local = R_m * np.array([
-            np.cos(a_m)*np.cos(b_m),
-            np.sin(a_m)*np.cos(b_m),
-            np.sin(b_m),
-        ])
+        d_local = R_m * np.array(
+            [
+                np.cos(a_m) * np.cos(b_m),
+                np.sin(a_m) * np.cos(b_m),
+                np.sin(b_m),
+            ]
+        )
         return self.buoy_pos + self.buoy_rot @ d_local
 
 
 class LBL:
     """Донные транспондеры с известными координатами."""
-    def __init__(self, beacons: np.ndarray, sigma_range: float,
-                 rng: np.random.Generator):
+
+    def __init__(self, beacons: np.ndarray, sigma_range: float, rng: np.random.Generator):
         self.beacons = beacons
         self.sigma_range = sigma_range
         self.rng = rng
@@ -45,8 +55,7 @@ class LBL:
         R = np.eye(len(ranges)) * self.sigma_range**2
         return z, R
 
-    def trilaterate(self, ranges: np.ndarray, init: np.ndarray,
-                    iters: int = 10) -> np.ndarray:
+    def trilaterate(self, ranges: np.ndarray, init: np.ndarray, iters: int = 10) -> np.ndarray:
         r = init.copy()
         for _ in range(iters):
             diff = r - self.beacons

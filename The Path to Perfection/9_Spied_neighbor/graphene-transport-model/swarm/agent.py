@@ -1,19 +1,22 @@
-from __futrue__ import annotations
-import numpy as np
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, List
 
+import numpy as np
+
+
 class AgentRole(str, Enum):
-    THEORIST = "theorist"       # выдвигает уравнения/гипотезы
-    SIMULATOR = "simulator"     # запускает модель
-    CRITIC = "critic"           # проверяет ограничения
-    EXPLORER = "explorer"       # исследует пространство параметров
-    INTEGRATOR = "integrator"   # объединяет результаты
+    THEORIST = "theorist"  # выдвигает уравнения/гипотезы
+    SIMULATOR = "simulator"  # запускает модель
+    CRITIC = "critic"  # проверяет ограничения
+    EXPLORER = "explorer"  # исследует пространство параметров
+    INTEGRATOR = "integrator"  # объединяет результаты
+
 
 @dataclass
 class Genome:
     """Вектор параметров агента (гены)."""
+
     params: np.ndarray
     fitness: float = 0.0
     age: int = 0
@@ -28,6 +31,7 @@ class Genome:
         mask = rng.random(self.params.shape) < 0.5
         child = np.where(mask, self.params, other.params)
         return Genome(params=child, fitness=0.0, age=0)
+
 
 @dataclass
 class Memory:
@@ -48,13 +52,14 @@ class Memory:
             return []
         weights = np.array([it.get("weight", 1.0) for it in self.items])
         weights = weights / weights.sum()
-        idx = rng.choice(len(self.items), size=min(k, len(self.items)),
-                         replace=False, p=weights)
+        idx = rng.choice(len(self.items), size=min(k, len(self.items)), replace=False, p=weights)
         return [self.items[i] for i in idx]
 
+
 class Agent:
-    def __init__(self, role: AgentRole, genome: Genome,
-                 memory: Memory | None = None, rng: np.random.Generator | None = None):
+    def __init__(
+        self, role: AgentRole, genome: Genome, memory: Memory | None = None, rng: np.random.Generator | None = None
+    ):
         self.role = role
         self.genome = genome
         self.memory = memory or Memory()
@@ -65,11 +70,9 @@ class Agent:
         """Действие агента зависит от роли."""
         p = self.genome.params
         if self.role == AgentRole.THEORIST:
-            return {"type": "hypothesis", "params": p.tolist(),
-                    "note": "propose new term"}
+            return {"type": "hypothesis", "params": p.tolist(), "note": "propose new term"}
         if self.role == AgentRole.SIMULATOR:
-            return {"type": "simulation", "params": p.tolist(),
-                    "result": float(np.sum(p**2))}
+            return {"type": "simulation", "params": p.tolist(), "result": float(np.sum(p**2))}
         if self.role == AgentRole.CRITIC:
             ok = bool(np.all(np.isfinite(p)) and np.all(np.abs(p) < 1e3))
             return {"type": "critique", "valid": ok}
@@ -82,5 +85,6 @@ class Agent:
     def update(self, reward: float) -> None:
         self.genome.fitness = reward
         self.history.append(reward)
-        self.memory.push({"role": self.role.value, "reward": reward,
-                          "params": self.genome.params.tolist(), "weight": 1.0})
+        self.memory.push(
+            {"role": self.role.value, "reward": reward, "params": self.genome.params.tolist(), "weight": 1.0}
+        )

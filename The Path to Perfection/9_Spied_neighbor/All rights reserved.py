@@ -48,9 +48,7 @@ class Processor:
         if "frames" in position:  # fNIRS: optodes in MNE's head frame
             frames = position["frames"]
             position["frames"] = {**frames, "head": [*frames.get("head", []), STUDY]}
-        return cls(
-            neuro, ns.extractors.BaseExtractor.model_validate(position).build(neuro)
-        )
+        return cls(neuro, ns.extractors.BaseExtractor.model_validate(position).build(neuro))
 
     def __call__(
         self,
@@ -93,9 +91,7 @@ class Processor:
                 starts = [0.0]
             if duration is None:
                 duration = event.duration
-            x = torch.stack(
-                [self.neuro(event, event.start + s, duration) for s in starts]
-            )
+            x = torch.stack([self.neuro(event, event.start + s, duration) for s in starts])
             inputs = {"x": x.float()}
             if self.positions is not None:
                 positions = self.positions(event, event.start, duration)
@@ -103,9 +99,7 @@ class Processor:
         return inputs
 
 
-def load_processor(
-    model: Size | str | Path, *, device: Device, revision: str | None = None
-) -> Processor:
+def load_processor(model: Size | str | Path, *, device: Device, revision: str | None = None) -> Processor:
     """The :class:`Processor` of the encoder that :func:`~.load_encoder` loads with the
     same arguments."""
     checkpoint, config = resolve(model, revision)
@@ -114,6 +108,4 @@ def load_processor(
     else:
         experiment = encoder.upgrade_config(encoder.read_config(config))
     tokenizers = experiment["brain_model_config"]["tokenizers"]
-    return Processor.from_tokenizer(
-        tokenizers[encoder.neuro_modality(tokenizers, device)]
-    )
+    return Processor.from_tokenizer(tokenizers[encoder.neuro_modality(tokenizers, device)])

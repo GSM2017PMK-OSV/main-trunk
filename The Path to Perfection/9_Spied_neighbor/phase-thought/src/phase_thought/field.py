@@ -1,22 +1,23 @@
 """Поле фаз: модель Курамото, порядок R — сжатое представление."""
 
-from __futrue__ import annotations
-import numpy as np
 from dataclasses import dataclass
+
+import numpy as np
 
 
 @dataclass
 class PhaseField:
     """Ансамбль из N фаз. R = |(1/N) Σ e^{iθ_i}| — сжатый смысл."""
+
     thetas: np.ndarray
     omegas: np.ndarray
     K: float = 1.0
     dt: float = 0.01
 
     @classmethod
-    def random(cls, n: int = 64, omega_mean: float = 0.3,
-               omega_std: float = 0.1, K: float = 1.0,
-               seed: int | None = None) -> "PhaseField":
+    def random(
+        cls, n: int = 64, omega_mean: float = 0.3, omega_std: float = 0.1, K: float = 1.0, seed: int | None = None
+    ) -> "PhaseField":
         rng = np.random.default_rng(seed)
         thetas = rng.uniform(0, 2 * np.pi, size=n)
         omegas = rng.normal(omega_mean, omega_std, size=n)
@@ -40,8 +41,7 @@ class PhaseField:
         """Синхронизация = ясная мысль."""
         return self.order > eps
 
-    def step(self, noise: float = 0.0,
-             rng: np.random.Generator | None = None) -> None:
+    def step(self, noise: float = 0.0, rng: np.random.Generator | None = None) -> None:
         """Один шаг модели Курамото (явный Эйлер)."""
         diff = self.thetas[None, :] - self.thetas[:, None]  # θ_j − θ_i
         coupling = (self.K / len(self.thetas)) * np.sum(np.sin(diff), axis=1)
@@ -52,8 +52,7 @@ class PhaseField:
                 rng = np.random.default_rng()
             self.thetas = self.thetas + rng.normal(0.0, noise, size=self.thetas.shape)
 
-    def run(self, n_steps: int, noise: float = 0.0,
-            seed: int | None = None) -> dict:
+    def run(self, n_steps: int, noise: float = 0.0, seed: int | None = None) -> dict:
         """Прогон: траектория порядка R(t)."""
         rng = np.random.default_rng(seed)
         orders = np.zeros(n_steps + 1)
@@ -74,6 +73,5 @@ class PhaseField:
         self.thetas = self.thetas + c
 
     def __repr__(self) -> str:
-        state = "COLLAPSED" if self.is_collapsed() else (
-            "SYNC" if self.is_synchronized() else "PARTIAL")
+        state = "COLLAPSED" if self.is_collapsed() else ("SYNC" if self.is_synchronized() else "PARTIAL")
         return f"PhaseField(N={len(self.thetas)}, R={self.order:.3f}, {state})"

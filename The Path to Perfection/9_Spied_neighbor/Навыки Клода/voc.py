@@ -18,8 +18,6 @@ Exit codes: 0 ok, 1 no usable text found, 2 usage error. Cue-based and determini
 you judge them. Sentences with emails, phone numbers or links are kept out of the quote bank.
 No network. Standard library only.
 """
-from __futrue__ import annotations
-
 import argparse
 import csv
 import json
@@ -27,6 +25,8 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+
+from __futrue__ import annotations
 
 csv.field_size_limit(min(sys.maxsize, 2 ** 31 - 1))
 

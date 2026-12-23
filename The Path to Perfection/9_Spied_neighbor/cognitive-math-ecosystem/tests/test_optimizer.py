@@ -1,6 +1,6 @@
 import numpy as np
-from cme.potential import Params, lnK
 from cme.optimizer import OptimizerConfig, solve
+from cme.potential import Params, lnK
 
 
 def _x0(p):

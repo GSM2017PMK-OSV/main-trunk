@@ -27,8 +27,7 @@ def test_dashboard_panels():
 
 def test_datasources_valid():
     import yaml
-    data = yaml.safe_load(
-        (ROOT / "observability/grafana/provisioning/datasources.yml").read_text()
-    )
+
+    data = yaml.safe_load((ROOT / "observability/grafana/provisioning/datasources.yml").read_text())
     assert "datasources" in data
     assert any(d["type"] == "prometheus" for d in data["datasources"])

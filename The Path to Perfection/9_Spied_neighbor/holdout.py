@@ -27,10 +27,8 @@ from exca import ConfDict
 from neuralbench import registry
 from neuralbench.data import Data
 
-from . import (
-    config_utils,
-    transforms,  # noqa: F401  (registers MarkTestStimuli)
-)
+from . import transforms  # noqa: F401  (registers MarkTestStimuli)
+from . import config_utils
 
 LOGGER = logging.getLogger(__name__)
 
@@ -237,14 +235,8 @@ _IN_OMNI: dict[str, dict[str, str]] = {
 #: ``numeric_ids``, ``key``, ``participants``, ``match`` and ``stems``.
 SIBLINGS: dict[tuple[str, str], tuple[dict[str, tp.Any], ...]] = {
     # HCP-YA: MEG and fMRI of the same participants (fMRI split by family)
-    **{
-        ("meg", name): tuple({"device": "fmri", "study": s} for s in _HCP_FMRI)
-        for name in _HCP_MEG
-    },
-    **{
-        ("fmri", name): tuple({"device": "meg", "study": s} for s in _HCP_MEG)
-        for name in _HCP_FMRI
-    },
+    **{("meg", name): tuple({"device": "fmri", "study": s} for s in _HCP_FMRI) for name in _HCP_MEG},
+    **{("fmri", name): tuple({"device": "meg", "study": s} for s in _HCP_MEG) for name in _HCP_FMRI},
     # NOD: the EEG, MEG and fMRI sessions of the same participants
     ("eeg", "Zhang2025LargeEeg"): (
         {"device": "meg", "study": "Zhang2025LargeMeg"},
@@ -285,9 +277,7 @@ SIBLINGS: dict[tuple[str, str], tuple[dict[str, tp.Any], ...]] = {
     ),
     ("meg", "Zhang2026LargeMeg"): _NOD_IN_HAD,
     # Rest-Hold-Move PD: its MEG is the target of iEEG meg_sensors (split by recording)
-    ("meg", "Rassoulou2024Exploring"): (
-        {"device": "ieeg", "study": "Rassoulou2024Exploring"},
-    ),
+    ("meg", "Rassoulou2024Exploring"): ({"device": "ieeg", "study": "Rassoulou2024Exploring"},),
     # Levy2026Noninvasive: the both-device persons' sentences; everyone's test sentences
     ("eeg", "Levy2026NoninvasiveEeg"): (
         {
@@ -333,9 +323,7 @@ SIBLINGS: dict[tuple[str, str], tuple[dict[str, tp.Any], ...]] = {
     ),
     # Shin2017 hBCI: simultaneous EEG and fNIRS (fNIRS IDs zero-padded)
     **{
-        ("eeg", name): (
-            {"device": "fnirs", "study": "Shin2017OpenFnirs", "numeric_ids": True},
-        )
+        ("eeg", name): ({"device": "fnirs", "study": "Shin2017OpenFnirs", "numeric_ids": True},)
         for name in ("Shin2017OpenA", "Shin2017OpenB")
     },
     # Motol SEEG: Kalinova's persons of attention_direction
@@ -451,10 +439,7 @@ SHARED_TEST_STIMULI: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {
 
 
 #: The segment settings of a NeuralBench task, with their defaults
-SEGMENTS = {
-    key: Data.model_fields[key].default
-    for key in ("start", "duration", "stride", "stride_drop_incomplete")
-}
+SEGMENTS = {key: Data.model_fields[key].default for key in ("start", "duration", "stride", "stride_drop_incomplete")}
 
 
 @functools.cache
@@ -486,9 +471,7 @@ def _study_source(data: tp.Mapping[str, tp.Any], study: str | None) -> dict[str,
     return next(s for s in sources if s["name"] == study)
 
 
-def split_steps(
-    data: tp.Mapping[str, tp.Any], study: str | None = None
-) -> dict[str, tp.Any]:
+def split_steps(data: tp.Mapping[str, tp.Any], study: str | None = None) -> dict[str, tp.Any]:
     """The steps of the NeuralBench task ``data`` (:func:`neuralbench_data`) that
     define its split, its ``split`` step included, after the source query of
     ``study`` (needed for a task pooling studies: the steps run on its events)."""
@@ -516,9 +499,7 @@ def _splits_participants(split: dict) -> bool:
     if split["name"] == "DeterministicSplit":  # by ex_name (Mai2024): test stimuli
         return split.get("split_by") == "subject"
     query = split.get("test_split_query") or ""
-    return split["name"] == "PredefinedSplit" and any(
-        c in query for c in PARTICIPANT_COLUMNS
-    )
+    return split["name"] == "PredefinedSplit" and any(c in query for c in PARTICIPANT_COLUMNS)
 
 
 def _by_participant(split: dict) -> bool:
@@ -560,9 +541,7 @@ def _by_trigger(label: str, mark: dict[str, tp.Any]) -> dict[str, dict[str, tp.A
     return {f"{label}_{t}": {**mark, "trigger": t} for t in mark["trigger"]}
 
 
-def task_source(
-    data: tp.Mapping[str, tp.Any], study: str | None = None
-) -> dict[str, tp.Any]:
+def task_source(data: tp.Mapping[str, tp.Any], study: str | None = None) -> dict[str, tp.Any]:
     """How the NeuralBench task ``data`` loads ``study`` (its only one by default):
     the settings of its source that differ from the study class's defaults (e.g.
     ``version``), but its name, path and ``query`` (a step of :func:`split_steps`)."""
@@ -571,14 +550,11 @@ def task_source(
     return {
         key: value
         for key, value in source.items()
-        if key not in ("path", "query", "infra")
-        and (key not in fields or value != fields[key].default)
+        if key not in ("path", "query", "infra") and (key not in fields or value != fields[key].default)
     }
 
 
-def sibling_steps(
-    device: str, name: str, windows: bool = False, offset: float = 0.0
-) -> dict[str, dict[str, tp.Any]]:
+def sibling_steps(device: str, name: str, windows: bool = False, offset: float = 0.0) -> dict[str, dict[str, tp.Any]]:
     """One ``MarkSiblingTest`` per NeuralBench dataset of the :data:`SIBLINGS` of study
     ``name`` (``device``), each running its task's split on the sibling's events. As
     ``mark_participants``, a split assigning participants on their own (by ID, by HCP
@@ -610,17 +586,13 @@ def sibling_steps(
                     **copy.deepcopy(options),
                 }
                 if label in steps and steps[label] != mark:
-                    msg = (
-                        f"Different participant splits or sources for sibling {sib_study}"
-                    )
+                    msg = f"Different participant splits or sources for sibling {sib_study}"
                     raise ValueError(f"{msg}: {steps[label]['steps']}, {split}")
                 steps[label] = mark
                 continue
             mark = _mark(data, sib_study, windows, offset)
             mark.update(name="MarkSiblingTest", **copy.deepcopy(options))
-            steps.update(
-                _by_trigger(f"mark_{sib_device}_{task}_{sib_study}{suffix}", mark)
-            )
+            steps.update(_by_trigger(f"mark_{sib_device}_{task}_{sib_study}{suffix}", mark))
     return steps
 
 
@@ -673,14 +645,10 @@ def neuralbench_test_steps(
         if _splits_participants(split):
             participant_splits.append(dict(split))
             continue
-        steps.update(
-            _by_trigger(f"mark_{task}_default", _mark(data, name, windows, offset))
-        )
+        steps.update(_by_trigger(f"mark_{task}_default", _mark(data, name, windows, offset)))
     if participant_splits:
         if any(split != participant_splits[0] for split in participant_splits):
-            raise ValueError(
-                f"Different participant splits for {name}: {participant_splits}"
-            )
+            raise ValueError(f"Different participant splits for {name}: {participant_splits}")
         steps["mark_participants"] = {
             "name": "MarkTestStimuli",
             "steps": {"split": participant_splits[0]},
@@ -734,14 +702,10 @@ def study_chain(
     cached = {"backend": "Cached", "folder": config_utils.CACHEDIR}
     path = config_utils.DATADIR if path is None else path
     chain: dict[str, tp.Any] = {
-        "study": config_utils.presets().study(
-            name, path=path, query=query, **study, infra=cached
-        )
+        "study": config_utils.presets().study(name, path=path, query=query, **study, infra=cached)
     }
     if holdout:
-        holdout_steps = neuralbench_test_steps(
-            device, name, windows=windows, offset=offset
-        )
+        holdout_steps = neuralbench_test_steps(device, name, windows=windows, offset=offset)
         for step in holdout_steps.values():
             if holdout_valid and step["name"] in MARKS:
                 step["holdout_valid"] = True

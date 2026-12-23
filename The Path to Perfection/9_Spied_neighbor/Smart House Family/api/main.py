@@ -1,21 +1,25 @@
 """FastAPI для Smart House Family"""
-from fastapi import FastAPI
-from fastapi.responses import RedirectResponse, HTMLResponse
-from fastapi.staticfiles import StaticFiles
+
 from pathlib import Path
 
-from api.routes import family, concrete, house
+from api.routes import concrete, family, house
 from api.schemas import HealthResponse
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(
     title="Smart House Family API",
     description="Семья нейросетей строит дом: проекты, бетон, полный цикл, визуализация.",
     version="1.0.0",
 )
+
+
 @app.get("/health/live", tags=["health"])
 def liveness():
     """Процесс жив — не проверяет зависимости."""
     return {"status": "alive", "ts": datetime.utcnow().isoformat()}
+
 
 @app.get("/health/ready", tags=["health"])
 def readiness():
@@ -24,10 +28,13 @@ def readiness():
     # Когда добавишь — проверяй здесь.
     return {"status": "ready", "ts": datetime.utcnow().isoformat()}
 
+
 # Старый /health оставь как алиас на /health/ready для совместимости
 @app.get("/health", include_in_schema=False)
 def health_legacy():
     return readiness()
+
+
 app.include_router(family.router)
 app.include_router(concrete.router)
 app.include_router(house.router)

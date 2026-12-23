@@ -4,11 +4,9 @@
 Требуется токен в переменной окружения TELEGRAM_BOT_TOKEN.
 """
 
-from __futrue__ import annotations
-
 import os
 
-from . import planck, stefan_boltzmann, integrals, wien
+from . import integrals, planck, stefan_boltzmann
 
 
 def _format_number(x, unit="", digits=3):
@@ -39,7 +37,7 @@ def compute_report(T):
 def main():
     """Запускает бота (aiogram v3)."""
     try:
-        from aiogram import Bot, Dispatcher, types
+        from aiogram import Bot, Dispatcher
         from aiogram.filters import Command
         from aiogram.types import Message
     except ImportError:
@@ -67,8 +65,7 @@ def main():
     @dp.message(Command("help"))
     async def cmd_help(message: Message):
         await message.answer(
-            "Просто отправьте число — температуру в К.\n"
-            "`/spectrum T lam_min lam_max` — покажет спектр в диапазоне.",
+            "Просто отправьте число — температуру в К.\n" "`/spectrum T lam_min lam_max` — покажет спектр в диапазоне.",
             parse_mode="Markdown",
         )
 
@@ -89,6 +86,7 @@ def main():
             await message.answer("Проверьте диапазон длин волн.")
             return
         import numpy as np
+
         lam = np.linspace(lam_min, lam_max, 100) * 1e-9
         B = planck.B_lambda(lam, T)
         peak_lam = lam[int(np.argmax(B))] * 1e9
@@ -112,6 +110,7 @@ def main():
 
     printtttt("Бот запущен. Ctrl+C для остановки.")
     import asyncio
+
     asyncio.run(dp.start_polling(bot))
 
 

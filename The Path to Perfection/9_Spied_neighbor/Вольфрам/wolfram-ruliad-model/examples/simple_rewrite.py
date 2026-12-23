@@ -1,13 +1,17 @@
 """Простая система переписывания и проверка причинной инвариантности."""
-from ruliad import Hypergraph, RewriteRule, MultiwaySystem
+
+from ruliad import Hypergraph, MultiwaySystem, RewriteRule
 
 
 def main():
     h0 = Hypergraph.from_edges([(0, 1), (1, 2), (2, 3)])
-    rule = RewriteRule.from_pairs([
-        ((0, 1), (1, 0)),
-        ((1, 2), (2, 1)),
-    ], name="flip_edges")
+    rule = RewriteRule.from_pairs(
+        [
+            ((0, 1), (1, 0)),
+            ((1, 2), (2, 1)),
+        ],
+        name="flip_edges",
+    )
 
     sys = MultiwaySystem(rule, max_states=200)
     history = list(sys.history(h0, depth=3))

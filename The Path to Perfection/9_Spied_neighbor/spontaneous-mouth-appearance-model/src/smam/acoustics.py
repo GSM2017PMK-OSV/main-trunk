@@ -1,5 +1,4 @@
 """Акустика: импульс давления «ебись»."""
-from __futrue__ import annotations
 
 import numpy as np
 

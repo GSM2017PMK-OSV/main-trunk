@@ -1,6 +1,7 @@
 """Poiseuille flow in a cerebral capillary."""
 
 import numpy as np
+
 from .parameters import PhysiologicalParameters
 
 

@@ -1,7 +1,5 @@
 import numpy as np
-import pytest
-
-from thermal_radiation import planck, stefan_boltzmann, constants
+from thermal_radiation import constants, planck, stefan_boltzmann
 
 
 def test_peak_wavelength_sun():

@@ -17,8 +17,6 @@ Examples
 Exit codes: 0 ok, 1 findings in the checked thing, 2 usage or input error.
 No network, standard library only. Files are written only by build, only under --out.
 """
-from __futrue__ import annotations
-
 import argparse
 import difflib
 import html
@@ -30,6 +28,8 @@ import sys
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
+
+from __futrue__ import annotations
 
 RECIPIENTS = ("ai", "human", "self")
 RECIPIENT_LABEL = {"ai": "for a new AI session", "human": "for a colleague", "self": "for futrue me"}

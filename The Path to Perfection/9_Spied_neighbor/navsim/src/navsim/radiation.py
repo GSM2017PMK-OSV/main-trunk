@@ -1,8 +1,11 @@
 """Радиационные пояса Van Allen: деградация электроники."""
+
 import numpy as np
+
 
 class RadiationModel:
     """Упрощённая модель: flux(alt, lat)."""
+
     def __init__(self):
         self.total_dose_rad = 0.0
         self.seu_count = 0
@@ -12,9 +15,9 @@ class RadiationModel:
         # внутренний пояс: 1000–6000 км
         # внешний: 13000–25000 км
         if 1000 < altitude_km < 6000:
-            return 1.0 * np.exp(-((altitude_km - 3000) / 1500)**2)
+            return 1.0 * np.exp(-(((altitude_km - 3000) / 1500) ** 2))
         if 13000 < altitude_km < 25000:
-            return 0.5 * np.exp(-((altitude_km - 19000) / 5000)**2)
+            return 0.5 * np.exp(-(((altitude_km - 19000) / 5000) ** 2))
         return 0.0
 
     def step(self, altitude_km: float, lat_deg: float, dt: float):

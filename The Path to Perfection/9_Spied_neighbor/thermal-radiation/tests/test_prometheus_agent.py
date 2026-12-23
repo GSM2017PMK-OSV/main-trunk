@@ -12,17 +12,13 @@ def test_prometheus_agent_config_exists():
 
 
 def test_prometheus_agent_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/prometheus-agent/prometheus.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/prometheus-agent/prometheus.yml").read_text())
     assert "remote_write" in data
     assert "scrape_configs" in data
 
 
 def test_prometheus_agent_has_queue():
-    data = yaml.safe_load(
-        (ROOT / "observability/prometheus-agent/prometheus.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/prometheus-agent/prometheus.yml").read_text())
     rw = data["remote_write"][0]
     assert "queue_config" in rw
 

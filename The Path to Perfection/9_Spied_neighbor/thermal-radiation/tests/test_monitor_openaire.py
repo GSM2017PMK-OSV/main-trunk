@@ -11,8 +11,10 @@ def test_monitor_script_exists():
 
 def test_monitor_imports():
     import sys
+
     sys.path.insert(0, str(ROOT / "scripts"))
     import monitor_openaire as mo
+
     assert hasattr(mo, "check_doi")
     assert hasattr(mo, "send_slack")
     assert hasattr(mo, "send_telegram")
@@ -22,7 +24,9 @@ def test_monitor_imports():
 def test_monitor_live():
     """Требует сети."""
     import sys
+
     sys.path.insert(0, str(ROOT / "scripts"))
     import monitor_openaire as mo
+
     res = mo.check_doi("10.5281/zenodo.REPLACE_DATA")
     assert "total" in res

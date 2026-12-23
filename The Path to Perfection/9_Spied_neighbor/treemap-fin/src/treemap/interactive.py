@@ -1,9 +1,9 @@
-from __futrue__ import annotations
-from typing import Optional, Callable
-from .model import Node
-from .squarified import squarify
+from typing import Callable, Optional
+
 from .aggregate import aggregate_small
+from .model import Node
 from .render import render
+from .squarified import squarify
 
 
 class ViewState:
@@ -43,11 +43,11 @@ class ViewState:
     def layout(self, alpha: float = 0.7) -> None:
         view = self._filtered_view()
         squarify(view, (0, 0, self.width, self.height), alpha=alpha)
-        aggregate_small(view, min_area=4.0,
-                        total_area=self.width * self.height)
+        aggregate_small(view, min_area=4.0, total_area=self.width * self.height)
 
     def _filtered_view(self) -> Node:
         """Вернуть копию дерева с применёнными фильтрами."""
+
         def _clone(n: Node) -> Node:
             if n.is_leaf():
                 keep = True
@@ -55,12 +55,13 @@ class ViewState:
                     keep = False
                 if n.weight < self.filter_min_weight:
                     keep = False
-                return Node(name=n.name, weight=n.weight if keep else 0.0,
-                            ext=n.ext, depth=n.depth)
+                return Node(name=n.name, weight=n.weight if keep else 0.0, ext=n.ext, depth=n.depth)
             kids = [_clone(c) for c in n.children]
             kids = [k for k in kids if k.weight > 0 or not k.is_leaf()]
-            return Node(name=n.name, weight=sum(k.total_weight() for k in kids),
-                        ext="dir", depth=n.depth, children=kids)
+            return Node(
+                name=n.name, weight=sum(k.total_weight() for k in kids), ext="dir", depth=n.depth, children=kids
+            )
+
         return _clone(self.current)
 
     # --- рендер ---
@@ -72,10 +73,12 @@ class ViewState:
     # --- поиск ---
     def search(self, predicate: Callable[[Node], bool]) -> list[Node]:
         out: list[Node] = []
+
         def _walk(n: Node):
             if n.is_leaf() and predicate(n):
                 out.append(n)
             for c in n.children:
                 _walk(c)
+
         _walk(self.current)
         return out

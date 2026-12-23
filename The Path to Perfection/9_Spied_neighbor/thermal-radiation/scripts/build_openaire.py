@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Генерирует OpenAIRE 4.0 XML из .zenodo.json."""
 
-from __futrue__ import annotations
-
 import json
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -21,23 +19,18 @@ def build_openaire():
     license_uri = "https://creativecommons.org/licenses/by/4.0/"
 
     subjects = "\n".join(
-        f"          <datacite:subject>{escape(k)}</datacite:subject>"
-        for k in zenodo.get("keywords", [])
+        f"          <datacite:subject>{escape(k)}</datacite:subject>" for k in zenodo.get("keywords", [])
     )
 
-    creators = "\n".join(
-        f"""          <datacite:creator>
+    creators = "\n".join(f"""          <datacite:creator>
             <datacite:creatorName nameType="Organizational">{escape(c['name'])}</datacite:creatorName>
-          </datacite:creator>"""
-        for c in zenodo.get("creators", [])
-    )
+          </datacite:creator>""" for c in zenodo.get("creators", []))
 
     related = "\n".join(
         f"""          <datacite:relatedIdentifier relatedIdentifierType="{'DOI' if r['scheme']=='doi' else 'URL'}"
                                          relationType="IsSupplementTo">
             {escape(r['identifier'])}
-          </datacite:relatedIdentifier>"""
-        for r in zenodo.get("related_identifiers", [])
+          </datacite:relatedIdentifier>""" for r in zenodo.get("related_identifiers", [])
     )
 
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>

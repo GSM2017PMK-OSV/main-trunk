@@ -3,11 +3,14 @@ from treemap.squarified import squarify
 
 
 def _mk():
-    root = Node("root", children=[
-        Node("a.mp4", 500, ".mp4"),
-        Node("b.jpg", 300, ".jpg"),
-        Node("c.txt", 200, ".txt"),
-    ])
+    root = Node(
+        "root",
+        children=[
+            Node("a.mp4", 500, ".mp4"),
+            Node("b.jpg", 300, ".jpg"),
+            Node("c.txt", 200, ".txt"),
+        ],
+    )
     return root
 
 

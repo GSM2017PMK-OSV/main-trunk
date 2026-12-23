@@ -1,13 +1,16 @@
-from treemap.model import Node
 from treemap.interactive import ViewState
+from treemap.model import Node
 
 
 def _tree():
-    return Node("root", children=[
-        Node("a.mp4", 500, ".mp4"),
-        Node("b.jpg", 300, ".jpg"),
-        Node("c.txt", 200, ".txt"),
-    ])
+    return Node(
+        "root",
+        children=[
+            Node("a.mp4", 500, ".mp4"),
+            Node("b.jpg", 300, ".jpg"),
+            Node("c.txt", 200, ".txt"),
+        ],
+    )
 
 
 def test_drill_down_zoom_out():

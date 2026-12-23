@@ -15,24 +15,18 @@ def test_prometheus_operator_exists():
 
 
 def test_prometheus_operator_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/prometheus-operator/prometheus.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/prometheus-operator/prometheus.yaml").read_text())
     assert data["kind"] == "Prometheus"
     assert data["apiVersion"] == "monitoring.coreos.com/v1"
 
 
 def test_servicemonitor_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/prometheus-operator/servicemonitor.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/prometheus-operator/servicemonitor.yaml").read_text())
     assert data["kind"] == "ServiceMonitor"
 
 
 def test_prometheusrule_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/prometheus-operator/prometheusrule.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/prometheus-operator/prometheusrule.yaml").read_text())
     assert data["kind"] == "PrometheusRule"
     assert "groups" in data["spec"]
 

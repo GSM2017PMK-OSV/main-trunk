@@ -1,11 +1,13 @@
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True)
 class ActionRequest:
     name: str
     risk: float
     has_external_effect: bool = False
     human_approved: bool = False
+
 
 @dataclass
 class ActionPolicy:

@@ -1,4 +1,3 @@
-import numpy as np
 import pytest
 from bbb_model.astrocyte import AstrocyteDynamics
 

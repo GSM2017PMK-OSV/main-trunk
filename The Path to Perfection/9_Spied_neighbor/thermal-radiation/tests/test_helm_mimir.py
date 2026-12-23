@@ -14,17 +14,13 @@ def test_helm_mimir_exists():
 
 
 def test_helm_mimir_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/helm/mimir/values.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/helm/mimir/values.yaml").read_text())
     assert "mimir" in data
     assert "defaults" in data
 
 
 def test_helm_mimir_chart_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/helm/mimir/Chart.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/helm/mimir/Chart.yaml").read_text())
     assert data["apiVersion"] == "v2"
     assert data["type"] == "application"
 

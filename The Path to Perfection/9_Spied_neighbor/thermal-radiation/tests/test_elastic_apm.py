@@ -12,17 +12,13 @@ def test_elastic_apm_config_exists():
 
 
 def test_elastic_apm_config_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/elastic-apm/apm-server.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/elastic-apm/apm-server.yml").read_text())
     assert "apm-server" in data
     assert "output.elasticsearch" in data
 
 
 def test_elastic_apm_port():
-    data = yaml.safe_load(
-        (ROOT / "observability/elastic-apm/apm-server.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/elastic-apm/apm-server.yml").read_text())
     host = data["apm-server"]["host"]
     assert "8200" in host
 

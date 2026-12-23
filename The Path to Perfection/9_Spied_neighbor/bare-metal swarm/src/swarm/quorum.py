@@ -1,7 +1,5 @@
 """BFT quorum and compromise probability."""
 
-from __futrue__ import annotations
-
 import math
 
 
@@ -22,7 +20,7 @@ def compromise_probability(n_nodes: int, p_compromise: float) -> float:
     # Sum of binomial tail
     total = 0.0
     for k in range(threshold, n_nodes + 1):
-        total += math.comb(n_nodes, k) * (p_compromise ** k) * ((1 - p_compromise) ** (n_nodes - k))
+        total += math.comb(n_nodes, k) * (p_compromise**k) * ((1 - p_compromise) ** (n_nodes - k))
     return total
 
 

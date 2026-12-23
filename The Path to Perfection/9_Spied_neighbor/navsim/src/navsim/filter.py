@@ -1,19 +1,32 @@
 """EKF 18 состояний: [r, v, θ, b_a, b_g, b_DVL]."""
+
 import numpy as np
-from .frames import euler_to_rot, rot_to_euler
+
+from .frames import euler_to_rot
+
 
 def skew(v: np.ndarray) -> np.ndarray:
-    return np.array([
-        [0, -v[2], v[1]],
-        [v[2], 0, -v[0]],
-        [-v[1], v[0], 0],
-    ])
+    return np.array(
+        [
+            [0, -v[2], v[1]],
+            [v[2], 0, -v[0]],
+            [-v[1], v[0], 0],
+        ]
+    )
+
 
 class EKF:
     N = 18
-    def __init__(self, x0: np.ndarray, P0: np.ndarray,
-                 sigma_gyro: float, sigma_accel: float,
-                 sigma_bias_g: float, sigma_bias_a: float):
+
+    def __init__(
+        self,
+        x0: np.ndarray,
+        P0: np.ndarray,
+        sigma_gyro: float,
+        sigma_accel: float,
+        sigma_bias_g: float,
+        sigma_bias_a: float,
+    ):
         self.x = x0.copy()
         self.P = P0.copy()
         self.sigma_gyro = sigma_gyro
@@ -67,8 +80,7 @@ class EKF:
         H[0:3, 0:3] = np.eye(3)
         self.update(r_ned, H, R)
 
-    def update_velocity(self, v_body: np.ndarray, R_body: np.ndarray,
-                        R_cov: np.ndarray):
+    def update_velocity(self, v_body: np.ndarray, R_body: np.ndarray, R_cov: np.ndarray):
         H = np.zeros((3, self.N))
         theta = self.x[6:9]
         R_bn = euler_to_rot(*theta)
@@ -76,8 +88,7 @@ class EKF:
         v_ned = R_bn @ v_body
         self.update(v_ned, H, R_cov)
 
-    def update_depth(self, depth: float, R_cov: np.ndarray,
-                     seafloor_z: float):
+    def update_depth(self, depth: float, R_cov: np.ndarray, seafloor_z: float):
         H = np.zeros((1, self.N))
         H[0, 2] = -1.0
         z = np.array([seafloor_z - depth])

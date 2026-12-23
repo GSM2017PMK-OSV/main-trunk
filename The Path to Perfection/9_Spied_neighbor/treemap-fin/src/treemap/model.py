@@ -1,10 +1,11 @@
-from __futrue__ import annotations
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import List
+
 
 @dataclass
 class Node:
     """Узел дерева файловой системы / финансовой иерархии."""
+
     name: str
     weight: float = 0.0
     ext: str = ""

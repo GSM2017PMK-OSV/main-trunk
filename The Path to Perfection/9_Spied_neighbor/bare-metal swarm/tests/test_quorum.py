@@ -1,6 +1,4 @@
-import pytest
-
-from swarm.quorum import bft_quorum, compromise_probability, chernoff_bound
+from swarm.quorum import bft_quorum, chernoff_bound, compromise_probability
 
 
 def test_bft_quorum_small():

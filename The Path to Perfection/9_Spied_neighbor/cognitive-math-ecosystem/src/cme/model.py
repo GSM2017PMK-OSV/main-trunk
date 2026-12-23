@@ -1,8 +1,10 @@
 """Gradient flow: zeta * dX/dt = -grad V(X; A, L). RK4 integrator."""
-from __futrue__ import annotations
-import numpy as np
+
 from dataclasses import dataclass
 from typing import Callable
+
+import numpy as np
+
 from .potential import Params, gradient, potential
 
 
@@ -20,15 +22,13 @@ class State:
 
     @staticmethod
     def from_array(x: np.ndarray, t: float = 0.0) -> "State":
-        return State(float(x[0]), float(x[1]), float(x[2]), float(x[3]),
-                     float(x[4]), t)
+        return State(float(x[0]), float(x[1]), float(x[2]), float(x[3]), float(x[4]), t)
 
 
 Control = Callable[[float], tuple[float, float, float, float]]
 
 
-def const_control(A: float, L: float, Ad: float | None = None,
-                  Ar: float | None = None) -> Control:
+def const_control(A: float, L: float, Ad: float | None = None, Ar: float | None = None) -> Control:
     Ad = A if Ad is None else Ad
     Ar = 0.0 if Ar is None else Ar
     return lambda t: (A, L, Ad, Ar)
@@ -39,8 +39,7 @@ def _rhs(x: np.ndarray, t: float, ctrl: Control, p: Params) -> np.ndarray:
     return -gradient(x, A, L, Ad, Ar, p) / p.zeta
 
 
-def step(x: np.ndarray, t: float, dt: float, ctrl: Control, p: Params
-         ) -> np.ndarray:
+def step(x: np.ndarray, t: float, dt: float, ctrl: Control, p: Params) -> np.ndarray:
     k1 = _rhs(x, t, ctrl, p)
     k2 = _rhs(x + 0.5 * dt * k1, t + 0.5 * dt, ctrl, p)
     k3 = _rhs(x + 0.5 * dt * k2, t + 0.5 * dt, ctrl, p)
@@ -48,8 +47,9 @@ def step(x: np.ndarray, t: float, dt: float, ctrl: Control, p: Params
     return x + (dt / 6.0) * (k1 + 2 * k2 + 2 * k3 + k4)
 
 
-def simulate(x0: np.ndarray, t_end: float, dt: float, ctrl: Control,
-             p: Params) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def simulate(
+    x0: np.ndarray, t_end: float, dt: float, ctrl: Control, p: Params
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     n = int(np.ceil(t_end / dt)) + 1
     times = np.zeros(n)
     states = np.zeros((n, 5))

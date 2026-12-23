@@ -9,8 +9,9 @@ def test_script_exists():
 
 def test_script_has_commands():
     import sys
+
     sys.path.insert(0, str(ROOT / "scripts"))
     import manage_prebuild as mp
-    for fn in ["list_prebuilds", "create_prebuild",
-               "delete_prebuild", "status"]:
+
+    for fn in ["list_prebuilds", "create_prebuild", "delete_prebuild", "status"]:
         assert hasattr(mp, fn), f"Нет {fn}"

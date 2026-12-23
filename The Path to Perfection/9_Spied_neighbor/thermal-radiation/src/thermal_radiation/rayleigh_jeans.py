@@ -1,24 +1,22 @@
 """Классический длинноволновый предел — закон Рэлея—Джинса."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
-from .constants import k, c
+from .constants import c, k
 
 
 def B_nu_rj(nu, T):
     """B(ν,T) ≈ 2ν²kT/c² (hν ≪ kT)."""
     nu = np.asarray(nu, dtype=float)
     T = np.asarray(T, dtype=float)
-    return 2.0 * nu ** 2 * k * T / c ** 2
+    return 2.0 * nu**2 * k * T / c**2
 
 
 def B_lambda_rj(lam, T):
     """B(λ,T) ≈ 2ckT/λ⁴ (hν ≪ kT)."""
     lam = np.asarray(lam, dtype=float)
     T = np.asarray(T, dtype=float)
-    return 2.0 * c * k * T / lam ** 4
+    return 2.0 * c * k * T / lam**4
 
 
 def divergence_note():
@@ -27,7 +25,4 @@ def divergence_note():
     ∫₀^∞ B_nu_rj(ν,T) dν расходится (∼ ∫ ν² dν → ∞).
     Именно это и есть ультрафиолетовая катастрофа.
     """
-    return (
-        "Интеграл ∫₀^∞ (2ν²kT/c²) dν расходится — "
-        "ультрафиолетовая катастрофа классической теории."
-    )
+    return "Интеграл ∫₀^∞ (2ν²kT/c²) dν расходится — " "ультрафиолетовая катастрофа классической теории."

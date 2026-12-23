@@ -9,8 +9,6 @@
     - gh CLI (опционально, для загрузки в релиз)
 """
 
-from __futrue__ import annotations
-
 import subprocess
 import sys
 from pathlib import Path
@@ -21,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def build_pdf(output="model-card.pdf"):
     sys.path.insert(0, str(ROOT / "scripts"))
     from build_pdf_card import build_pdf as _build
+
     _build(str(ROOT / output))
     return ROOT / output
 
@@ -30,7 +29,8 @@ def upload_to_release(pdf_path, tag):
     try:
         subprocess.run(
             ["gh", "release", "upload", tag, str(pdf_path), "--clobber"],
-            check=True, cwd=ROOT,
+            check=True,
+            cwd=ROOT,
         )
         printtttt(f"PDF загружен в релиз {tag}")
     except FileNotFoundError:

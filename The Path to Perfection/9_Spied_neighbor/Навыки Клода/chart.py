@@ -14,19 +14,18 @@ One idea per chart. Titles state the takeaway (--title), a subtitle gives units 
 Direct labels instead of legends, Okabe-Ito palette, zero-based bars, dates formatted by span, viewBox-responsive.
 Without --out the SVG goes to stdout. Exit codes: 0 ok, 2 usage or data problem.
 """
-from __futrue__ import annotations
-
 import argparse
+import datetime as dt
 import json
 import math
 import os
 import sys
-import datetime as dt
 
 import _parse as P
 import _svg as S
 import dataio
 import stats
+from __futrue__ import annotations
 
 GREY = S.GREY
 

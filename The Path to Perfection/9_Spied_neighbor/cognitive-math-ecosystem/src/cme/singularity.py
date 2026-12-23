@@ -14,25 +14,26 @@ C_cap — насыщение (физический предел).
 При g > g_crit = r / C_cap система проходит фазовый переход:
 C(t) -> C_cap экспоненциально быстро (сингулярность).
 """
-from __futrue__ import annotations
-import numpy as np
+
 from dataclasses import dataclass, field
 from typing import Any
 
-from .potential import Params, lnK
+import numpy as np
+
+from .potential import Params
 
 
 @dataclass
 class SingularityConfig:
     steps: int = 200
     dt: float = 0.1
-    recursion_gain: float = 0.05     # g
-    capability_cap: float = 100.0    # C_cap
-    intrinsic_rate: float = 0.05     # r
-    ai_coupling: float = 0.02        # eps
+    recursion_gain: float = 0.05  # g
+    capability_cap: float = 100.0  # C_cap
+    intrinsic_rate: float = 0.05  # r
+    ai_coupling: float = 0.02  # eps
     initial_C: float = 1.0
     initial_A: float = 0.5
-    phase_threshold: float = 0.5     # доля от C_cap для фиксации перехода
+    phase_threshold: float = 0.5  # доля от C_cap для фиксации перехода
 
 
 @dataclass
@@ -40,7 +41,7 @@ class SingularityResult:
     times: np.ndarray
     C: np.ndarray
     A: np.ndarray
-    phase: str                       # "linear" | "exponential" | "singular"
+    phase: str  # "linear" | "exponential" | "singular"
     transition_time: float | None
     final_capability: float
     growth_rate: float
@@ -50,8 +51,7 @@ class SingularityResult:
 def _rhs(state: np.ndarray, cfg: SingularityConfig) -> np.ndarray:
     C, A = state
     C_cap = cfg.capability_cap
-    dC = cfg.intrinsic_rate * C * (1.0 - C / C_cap) \
-        + cfg.recursion_gain * A * C
+    dC = cfg.intrinsic_rate * C * (1.0 - C / C_cap) + cfg.recursion_gain * A * C
     dA = cfg.ai_coupling * C
     return np.array([dC, dA], dtype=float)
 
@@ -64,8 +64,7 @@ def _rk4(state: np.ndarray, dt: float, cfg: SingularityConfig) -> np.ndarray:
     return state + (dt / 6.0) * (k1 + 2 * k2 + 2 * k3 + k4)
 
 
-def _classify_phase(C: np.ndarray, C_cap: float, threshold: float
-                    ) -> tuple[str, float | None]:
+def _classify_phase(C: np.ndarray, C_cap: float, threshold: float) -> tuple[str, float | None]:
     hit = np.where(C >= threshold * C_cap)[0]
     transition = float(hit[0]) if len(hit) else None
     if C[-1] >= 0.9 * C_cap:
@@ -80,8 +79,7 @@ def _classify_phase(C: np.ndarray, C_cap: float, threshold: float
     return "linear", transition
 
 
-def run(p: Params | None = None, cfg: SingularityConfig | None = None,
-        **overrides) -> dict[str, Any]:
+def run(p: Params | None = None, cfg: SingularityConfig | None = None, **overrides) -> dict[str, Any]:
     """Запустить модель сингулярного развития.
 
     Параметры можно переопределить через kwargs:
@@ -106,17 +104,20 @@ def run(p: Params | None = None, cfg: SingularityConfig | None = None,
         state[1] = min(state[1], 1e6)
         C[i], A[i] = state
 
-    phase, transition = _classify_phase(C, cfg.capability_cap,
-                                         cfg.phase_threshold)
+    phase, transition = _classify_phase(C, cfg.capability_cap, cfg.phase_threshold)
     growth = float((C[-1] - C[0]) / max(C[0], 1e-9))
 
     res = SingularityResult(
-        times=times, C=C, A=A, phase=phase,
+        times=times,
+        C=C,
+        A=A,
+        phase=phase,
         transition_time=(transition * cfg.dt if transition is not None else None),
         final_capability=float(C[-1]),
         growth_rate=growth,
         config={
-            "steps": cfg.steps, "dt": cfg.dt,
+            "steps": cfg.steps,
+            "dt": cfg.dt,
             "recursion_gain": cfg.recursion_gain,
             "capability_cap": cfg.capability_cap,
             "intrinsic_rate": cfg.intrinsic_rate,

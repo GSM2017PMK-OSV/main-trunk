@@ -3,16 +3,12 @@
 Запуск: streamlit run app/streamlit_app.py
 """
 
-from __futrue__ import annotations
-
 import numpy as np
-import streamlit as st
 import plotly.graph_objects as go
-
-from thermal_radiation import planck, wien, rayleigh_jeans, stefan_boltzmann
-from thermal_radiation import integrals, statistics
+import streamlit as st
+from thermal_radiation import (integrals, planck, rayleigh_jeans, statistics,
+                               stefan_boltzmann)
 from thermal_radiation.limits import regime, relative_error_planck_vs_rj
-
 
 st.set_page_config(page_title="Тепловое излучение", layout="wide")
 st.title("🔥 Тепловое излучение: Вин → Планк → квантовый предел")
@@ -36,8 +32,9 @@ B_rj = rayleigh_jeans.B_lambda_rj(lam, T)
 fig = go.Figure()
 fig.add_trace(go.Scatter(x=lam * 1e9, y=B_planck, mode="lines", name="Планк"))
 if show_limits:
-    fig.add_trace(go.Scatter(x=lam * 1e9, y=B_rj, mode="lines",
-                             name="Рэлей—Джинс", line=dict(dash="dash", color="red")))
+    fig.add_trace(
+        go.Scatter(x=lam * 1e9, y=B_rj, mode="lines", name="Рэлей—Джинс", line=dict(dash="dash", color="red"))
+    )
 fig.update_layout(
     title=f"Спектр абсолютно чёрного тела, T = {T} K",
     xaxis_title="λ, нм",
@@ -52,8 +49,7 @@ col1, col2, col3, col4 = st.columns(4)
 col1.metric("λ_max, нм", f"{planck.peak_wavelength(T) * 1e9:.1f}")
 col2.metric("ν_max, ТГц", f"{planck.peak_frequency(T) / 1e12:.1f}")
 col3.metric("M(T), МВт/м²", f"{stefan_boltzmann.energy_luminosity(T) / 1e6:.3f}")
-col4.metric("Средняя E фотона, эВ",
-            f"{integrals.mean_photon_energy(T) / 1.602176634e-19:.3f}")
+col4.metric("Средняя E фотона, эВ", f"{integrals.mean_photon_energy(T) / 1.602176634e-19:.3f}")
 
 # --- Режим ---
 st.subheader("Режим излучения")

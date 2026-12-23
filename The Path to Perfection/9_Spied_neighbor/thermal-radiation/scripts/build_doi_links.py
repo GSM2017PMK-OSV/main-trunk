@@ -4,8 +4,6 @@
 Формирует docs/DOI_LINKS.md с таблицей ссылок.
 """
 
-from __futrue__ import annotations
-
 import json
 from pathlib import Path
 
@@ -39,8 +37,7 @@ def build_links():
         "binder": {
             "doi_url": f"https://doi.org/{code_doi}",
             "mybinder": (
-                f"https://mybinder.org/v2/gh/{ORG}/{REPO}/main"
-                "?urlpath=lab/tree/notebooks/01_thermal_radiation.ipynb"
+                f"https://mybinder.org/v2/gh/{ORG}/{REPO}/main" "?urlpath=lab/tree/notebooks/01_thermal_radiation.ipynb"
             ),
             "badge": (
                 f"[![Binder](https://mybinder.org/badge_logo.svg)]"
@@ -77,29 +74,24 @@ def write_md():
         "",
         "## DOI",
         "",
-        f"- **Код:** [{links['code_doi']['doi']}]"
-        f"({links['code_doi']['url']})",
-        f"- **Данные:** [{links['data_doi']['doi']}]"
-        f"({links['data_doi']['url']})",
+        f"- **Код:** [{links['code_doi']['doi']}]" f"({links['code_doi']['url']})",
+        f"- **Данные:** [{links['data_doi']['doi']}]" f"({links['data_doi']['url']})",
         "",
         "## Binder",
         "",
-        f"- DOI: [{links['binder']['doi_url']}]"
-        f"({links['binder']['doi_url']})",
+        f"- DOI: [{links['binder']['doi_url']}]" f"({links['binder']['doi_url']})",
         f"- MyBinder: {links['binder']['mybinder']}",
         f"- Бейдж: {links['binder']['badge']}",
         "",
         "## Google Colab",
         "",
-        f"- DOI: [{links['colab']['doi_url']}]"
-        f"({links['colab']['doi_url']})",
+        f"- DOI: [{links['colab']['doi_url']}]" f"({links['colab']['doi_url']})",
         f"- Colab: {links['colab']['colab']}",
         f"- Бейдж: {links['colab']['badge']}",
         "",
         "## JupyterLite",
         "",
-        f"- DOI: [{links['jupyterlite']['doi_url']}]"
-        f"({links['jupyterlite']['doi_url']})",
+        f"- DOI: [{links['jupyterlite']['doi_url']}]" f"({links['jupyterlite']['doi_url']})",
         f"- URL: {links['jupyterlite']['url']}",
         "",
         "## Как это работает",

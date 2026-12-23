@@ -1,7 +1,5 @@
 import numpy as np
-import pytest
-
-from thermal_radiation import integrals, planck
+from thermal_radiation import integrals
 
 
 def test_fraction_totals_to_one():

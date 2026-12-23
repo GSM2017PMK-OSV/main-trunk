@@ -3,9 +3,11 @@
 Водородная специфика: радиальный интеграл от R_nl r R_n'l',
 угловой — от Y_lm * n̂ * Y_l'm'.
 """
+
 import math
+
+from .constants import E_CHARGE
 from .radial_integrals import radial_integral
-from .constants import A0, E_CHARGE
 
 
 def radial_dipole(n1: int, l1: int, n2: int, l2: int) -> float:
@@ -24,18 +26,17 @@ def angular_dipole_factor(l1: int, m1: int, l2: int, m2: int) -> float:
     """
     if l1 == l2 + 1 and m1 == m2:
         # l -> l-1, q=0
-        num = (l1**2 - m1**2)
-        den = (2*l1 + 1) * (2*l1 - 1)
+        num = l1**2 - m1**2
+        den = (2 * l1 + 1) * (2 * l1 - 1)
         return num / den if den else 0.0
     if l2 == l1 + 1 and m1 == m2:
-        num = (l2**2 - m2**2)
-        den = (2*l2 + 1) * (2*l2 - 1)
+        num = l2**2 - m2**2
+        den = (2 * l2 + 1) * (2 * l2 - 1)
         return num / den if den else 0.0
     return 0.0  # другие q считаем через Δm = ±1 аналогично
 
 
-def dipole_matrix_element(n1: int, l1: int, m1: int,
-                          n2: int, l2: int, m2: int) -> float:
+def dipole_matrix_element(n1: int, l1: int, m1: int, n2: int, l2: int, m2: int) -> float:
     """<n1 l1 m1 | e*r | n2 l2 m2> в Кл·м (грубо, z-компонента)."""
     if abs(l1 - l2) != 1:
         return 0.0

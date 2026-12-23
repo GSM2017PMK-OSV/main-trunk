@@ -1,9 +1,10 @@
 import sys
-from treemap.ntfs import scan_mft
-from treemap.squarified import squarify
+
 from treemap.aggregate import aggregate_small
-from treemap.render import render
 from treemap.io_json import save
+from treemap.ntfs import scan_mft
+from treemap.render import render
+from treemap.squarified import squarify
 
 
 def main():

@@ -1,9 +1,10 @@
 """Демо одиночного аппарата: IMU + RTK + DVL + эхолот + акустика."""
-import numpy as np
+
 import matplotlib.pyplot as plt
-from navsim import Config, EKF, IMU, RTK, DVL, EchoSounder, USBL, LBL
+import numpy as np
+from navsim import DVL, EKF, IMU, LBL, RTK, Config, EchoSounder
 from navsim.frames import euler_to_rot
-from navsim.viz import plot_trajectory, plot_errors
+from navsim.viz import plot_errors, plot_trajectory
 
 cfg = Config()
 rng = np.random.default_rng(cfg.seed)
@@ -18,19 +19,27 @@ rtk = RTK(cfg.sigma_rtk, rng)
 dvl = DVL(cfg.sigma_dvl, rng)
 echo = EchoSounder(cfg.sigma_echo, cfg.depth_seafloor, rng)
 
-beacons = np.array([
-    [100, 100, -50], [200, 100, -50],
-    [100, 200, -50], [200, 200, -50],
-], dtype=float)
+beacons = np.array(
+    [
+        [100, 100, -50],
+        [200, 100, -50],
+        [100, 200, -50],
+        [200, 200, -50],
+    ],
+    dtype=float,
+)
 lbl = LBL(beacons, cfg.sigma_lbl_range, rng)
 
 # Истинная траектория: круг в NED
 t = np.arange(0, cfg.duration, cfg.dt)
-r_true = np.stack([
-    50*np.cos(0.1*t),
-    50*np.sin(0.1*t),
-    -20 - 5*np.sin(0.05*t),
-], axis=1)
+r_true = np.stack(
+    [
+        50 * np.cos(0.1 * t),
+        50 * np.sin(0.1 * t),
+        -20 - 5 * np.sin(0.05 * t),
+    ],
+    axis=1,
+)
 
 omega_true = np.tile(np.array([0.0, 0.0, 0.1]), (len(t), 1))
 accel_true = np.zeros((len(t), 3))
@@ -49,8 +58,7 @@ for k in range(len(t)):
     # DVL каждые 50 шагов
     if k % 50 == 0:
         R_bn = euler_to_rot(*ekf.x[6:9])
-        v_body = R_bn.T @ np.array([-5*np.sin(0.1*t[k]),
-                                     5*np.cos(0.1*t[k]), 0.0])
+        v_body = R_bn.T @ np.array([-5 * np.sin(0.1 * t[k]), 5 * np.cos(0.1 * t[k]), 0.0])
         z, R = dvl.measure(v_body)
         ekf.update_velocity(z, R_bn, R)
 

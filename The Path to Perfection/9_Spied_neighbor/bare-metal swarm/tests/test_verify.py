@@ -1,4 +1,4 @@
-from swarm.verify import verify_patch, two_way_verify
+from swarm.verify import two_way_verify, verify_patch
 
 
 def test_verify_patch_ok():
@@ -9,7 +9,7 @@ def test_verify_patch_ok():
 
 
 def test_verify_patch_fail():
-    fn = lambda x: x // 2500          # забыли *100
+    fn = lambda x: x // 2500  # забыли *100
     r = verify_patch(fn, range(0, 10000, 100), lambda x: (x * 100) // 2500)
     assert not r.ok
     assert r.passed < r.total

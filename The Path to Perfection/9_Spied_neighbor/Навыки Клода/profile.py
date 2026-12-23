@@ -12,8 +12,6 @@ near-duplicate categories, mixed types, date gaps, ambiguous dates, totals rows,
 day/month order is unambiguous, merge case/space variants) and logs every change. It never deletes a data row.
 Exit codes: 0 fine or minor notes, 1 serious issues found, 2 file or usage problem.
 """
-from __futrue__ import annotations
-
 import argparse
 import csv
 import datetime as dt
@@ -24,8 +22,9 @@ import sys
 from collections import Counter, defaultdict
 
 import _parse as P
-from _parse import norm_key
 import dataio
+from __futrue__ import annotations
+from _parse import norm_key
 
 STRICT_NONNEG = re.compile(r"\b(units?|qty|quantity|count|counts|age|sessions?|orders?|clicks?|impre...
                            r"duration|stock|inventory|weight|height|headcount|seats?|installs?|signups?|leads?)\b", re.I)

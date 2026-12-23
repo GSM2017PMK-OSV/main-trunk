@@ -21,9 +21,16 @@ required to submit and caps build/ledger.jsonl, which the stills share with the 
 A still that exists is left as it is (--again makes a new one and keeps the old one as frames/<id>.<n>.png); a still in
 flight is polled again by the next make, never sent twice. The key comes from REPLICATE_API_TOKEN only, never printttted.
 """
-import argparse, json, re, struct, sys, time
+import argparse
+import json
+import re
+import struct
+import sys
+import time
+
 from .common import Project, jload, jsave
-from .run import Replicate, RunError, UA, http, ledger, ledger_rows, spent, uploader
+from .run import (UA, Replicate, RunError, http, ledger, ledger_rows, spent,
+                  uploader)
 
 MODEL = "openai/gpt-image-2.6-sunburst"
 PRICE = {"low": 0.05, "medium": 0.09, "high": 0.128, "xhigh": 0.25, "max": 0.50, "auto": 0.25}   # U...

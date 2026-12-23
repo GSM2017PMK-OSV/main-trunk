@@ -1,8 +1,7 @@
 import numpy as np
-from ruliad.accelerated import (
-    rule110_numpy, run_rule110_batch, is_irreducible_numpy,
-    benchmark_speed, CYTHON_AVAILABLE,
-)
+from ruliad.accelerated import (CYTHON_AVAILABLE, benchmark_speed,
+                                is_irreducible_numpy, rule110_numpy,
+                                run_rule110_batch)
 from ruliad.irreducibility import rule110_step
 
 

@@ -11,5 +11,6 @@
 
 Run any stage as `python -m claudia_kit <stage> --help`.
 """
+
 __version__ = "0.2.0"
 STAGES = ("lyric", "songmap", "frames", "shotbook", "run", "sync", "cut")

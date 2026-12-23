@@ -3,8 +3,6 @@
 Проверяет обязательные поля и корректность структуры.
 """
 
-from __futrue__ import annotations
-
 import json
 import sys
 from pathlib import Path
@@ -32,10 +30,7 @@ def validate(path):
         errors.append(f"@type должен быть 'Dataset', получено: {data.get('@type')}")
 
     if data.get("@context") != "https://schema.org/":
-        errors.append(
-            f"@context должен быть 'https://schema.org/', "
-            f"получено: {data.get('@context')}"
-        )
+        errors.append(f"@context должен быть 'https://schema.org/', " f"получено: {data.get('@context')}")
 
     # проверка distribution
     for i, dist in enumerate(data.get("distribution", [])):

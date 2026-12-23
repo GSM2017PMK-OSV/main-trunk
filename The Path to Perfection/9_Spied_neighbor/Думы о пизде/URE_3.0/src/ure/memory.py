@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from math import exp
 from typing import Any
 
+
 @dataclass
 class MemoryRecord:
     key: str
@@ -18,6 +19,7 @@ class MemoryRecord:
         age = max(0.0, now - self.timestamp)
         return self.quality * self.reliability * exp(-self.decay_rate * age)
 
+
 class MemoryStore:
     def __init__(self):
         self._records: dict[str, MemoryRecord] = {}
@@ -30,6 +32,5 @@ class MemoryStore:
 
     def relevant(self, now: float, threshold: float = 0.0) -> list[MemoryRecord]:
         return sorted(
-            (r for r in self._records.values() if r.score(now) >= threshold),
-            key=lambda r: r.score(now), reverse=True
+            (r for r in self._records.values() if r.score(now) >= threshold), key=lambda r: r.score(now), reverse=True
         )

@@ -1,9 +1,10 @@
-import numpy as np
-from src.model import GrapheneModel
-from src import invariants
-from swarm.swarm import Swarm
 from swarm.evolution import ContinuousEvolution
 from swarm.safety import SwarmSafety
+from swarm.swarm import Swarm
+
+from src import invariants
+from src.model import GrapheneModel
+
 
 def test_full_pipeline():
     g = GrapheneModel()

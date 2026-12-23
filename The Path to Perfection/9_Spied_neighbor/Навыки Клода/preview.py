@@ -17,14 +17,14 @@ Examples
 Exit codes: 0 ok, 1 the copy file breaks the schema or a badge is over a hard limit, 2 usage error.
 No network, no external assets in the HTML. Standard library only.
 """
-from __futrue__ import annotations
-
 import argparse
 import html
 import json
 import os
 import re
 import sys
+
+from __futrue__ import annotations
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import copy_check  # noqa: E402  (sibling module: limits and weak-CTA detection)

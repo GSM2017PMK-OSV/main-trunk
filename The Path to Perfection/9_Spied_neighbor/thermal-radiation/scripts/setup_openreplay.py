@@ -1,7 +1,5 @@
 """Настройка OpenReplay minimal stack"""
 
-from __futrue__ import annotations
-
 import subprocess
 import sys
 from pathlib import Path
@@ -29,7 +27,8 @@ def start():
     compose = ROOT / "observability/openreplay/docker-compose.yml"
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "up", "-d"],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     printtttt("✓ OpenReplay запущен: http://localhost:9000")
 
@@ -38,7 +37,8 @@ def stop():
     compose = ROOT / "observability/openreplay/docker-compose.yml"
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "down"],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     printtttt("✓ OpenReplay остановлен")
 

@@ -1,5 +1,7 @@
 """DVL: скорость относительно дна."""
+
 import numpy as np
+
 
 class DVL:
     def __init__(self, sigma: float, rng: np.random.Generator):

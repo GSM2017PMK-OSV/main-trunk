@@ -6,16 +6,16 @@
          opentelemetry-instrumentation-fastapi
 """
 
-from __futrue__ import annotations
-
 import os
 
 try:
     from opentelemetry import trace
+    from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import \
+        OTLPSpanExporter
+    from opentelemetry.sdk.resources import Resource
     from opentelemetry.sdk.trace import TracerProvider
     from opentelemetry.sdk.trace.export import BatchSpanProcessor
-    from opentelemetry.sdk.resources import Resource
-    from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
+
     _HAS_OTEL = True
 except ImportError:  # pragma: no cover
     trace = None
@@ -27,6 +27,7 @@ except ImportError:  # pragma: no cover
 
 try:
     from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+
     _HAS_FASTAPI_INSTR = True
 except ImportError:  # pragma: no cover
     FastAPIInstrumentor = None
@@ -56,14 +57,14 @@ def setup_tracing(
     environment : str
     """
     _require_otel()
-    endpoint = endpoint or os.environ.get(
-        "OTEL_EXPORTER_OTLP_ENDPOINT", "http://otel-collector:4317"
-    )
+    endpoint = endpoint or os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "http://otel-collector:4317")
 
-    resource = Resource.create({
-        "service.name": service_name,
-        "deployment.environment": environment,
-    })
+    resource = Resource.create(
+        {
+            "service.name": service_name,
+            "deployment.environment": environment,
+        }
+    )
     provider = TracerProvider(resource=resource)
     exporter = OTLPSpanExporter(endpoint=endpoint, insecure=True)
     provider.add_span_processor(BatchSpanProcessor(exporter))
@@ -74,9 +75,7 @@ def setup_tracing(
 def instrument_fastapi(app):
     """Инструментирует FastAPI-приложение."""
     if not _HAS_FASTAPI_INSTR:
-        raise ImportError(
-            "Установите: pip install opentelemetry-instrumentation-fastapi"
-        )
+        raise ImportError("Установите: pip install opentelemetry-instrumentation-fastapi")
     FastAPIInstrumentor.instrument_app(app)
     return app
 

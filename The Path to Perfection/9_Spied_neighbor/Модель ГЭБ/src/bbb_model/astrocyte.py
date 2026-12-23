@@ -1,6 +1,5 @@
 """Astrocyte dynamics: water flux via AQP4 and Ca2+ signalling."""
 
-import numpy as np
 from .parameters import PhysiologicalParameters
 
 
@@ -10,9 +9,7 @@ class AstrocyteDynamics:
     def __init__(self, params: PhysiologicalParameters):
         self.p = params
 
-    def starling_flux(self, dP: float, dPi: float,
-                      Lp: float | None = None,
-                      sigma: float | None = None) -> float:
+    def starling_flux(self, dP: float, dPi: float, Lp: float | None = None, sigma: float | None = None) -> float:
         """J_v = Lp (dP - sigma * dPi)."""
         if Lp is None:
             Lp = self.p.Lp_endothelium
@@ -20,8 +17,7 @@ class AstrocyteDynamics:
             sigma = self.p.sigma_albumin
         return Lp * (dP - sigma * dPi)
 
-    def aqp4_water_flux(self, dPi_osm: float,
-                        N: float | None = None) -> float:
+    def aqp4_water_flux(self, dPi_osm: float, N: float | None = None) -> float:
         """J_w = N * p_f * V_w * dPi_osm."""
         if N is None:
             N = self.p.N_AQP4

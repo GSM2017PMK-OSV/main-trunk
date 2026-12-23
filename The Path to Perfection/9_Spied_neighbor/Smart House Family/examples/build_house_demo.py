@@ -1,8 +1,8 @@
 """Демо: семья строит дом"""
-from src.family import NeuralMama, AISon, LazyIron, FamilyOS
+
 from src.construction.house_builder import HouseBuilder
-from src.construction.concrete_factory import ConcreteFactory
-from src.visualization.plot_house import plot_house, plot_concrete_breakdown
+from src.family import AISon, FamilyOS, LazyIron, NeuralMama
+from src.visualization.plot_house import plot_concrete_breakdown, plot_house
 
 
 def main():

@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Генерирует Loki-конфигурацию с нужными retention."""
 
-from __futrue__ import annotations
-
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,8 +23,8 @@ def build_config():
     printtttt("  http://localhost:3100/ready")
     printtttt()
     printtttt("Запрос в Grafana:")
-    printtttt("  {job=\"thermal-radiation\"}")
-    printtttt("  {job=\"thermal-radiation\"} |= \"error\"")
+    printtttt('  {job="thermal-radiation"}')
+    printtttt('  {job="thermal-radiation"} |= "error"')
 
 
 if __name__ == "__main__":

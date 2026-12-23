@@ -1,19 +1,9 @@
 """Сводная интегрированная система."""
-from __futrue__ import annotations
 
 from dataclasses import dataclass
 
-from . import (
-    acoustics,
-    birth,
-    epidemiology,
-    game,
-    geometry,
-    information,
-    neuro,
-    quantum,
-    thermal,
-)
+from . import (acoustics, birth, epidemiology, information, neuro, quantum,
+               thermal)
 
 
 @dataclass

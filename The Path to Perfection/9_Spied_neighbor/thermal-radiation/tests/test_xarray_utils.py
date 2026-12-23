@@ -3,7 +3,7 @@ import pytest
 
 xr = pytest.importorskip("xarray")
 
-from thermal_radiation import xarray_utils, planck
+from thermal_radiation import planck, xarray_utils
 
 
 def test_planck_dataset_shape():

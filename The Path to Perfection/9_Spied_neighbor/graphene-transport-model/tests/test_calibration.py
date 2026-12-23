@@ -1,10 +1,13 @@
 import numpy as np
-from src.calibration import load_csv, fit_tau
+
+from src.calibration import fit_tau, load_csv
 from src.conductivity import sigma_graphene
+
 
 def test_load_sample():
     EF, tau, sigma = load_csv("data/sample_conductivity.csv")
     assert len(EF) == len(sigma) > 0
+
 
 def test_fit_tau_recovers_order():
     EF, tau, sigma = load_csv("data/sample_conductivity.csv")

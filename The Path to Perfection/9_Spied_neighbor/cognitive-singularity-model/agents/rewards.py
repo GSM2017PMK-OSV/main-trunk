@@ -1,9 +1,7 @@
 """Функция награды."""
 
-from dataclasses import replace
+ACTION_COST = {"structrue": 0.02, "delegate": 0.01, "focus": 0.01, "expand": 0.03, "wait": 0.0}
 
-ACTION_COST = {"structrue": 0.02, "delegate": 0.01, "focus": 0.01,
-               "expand": 0.03, "wait": 0.0}
 
 def step_reward(env, action: str) -> float:
     p = env.p

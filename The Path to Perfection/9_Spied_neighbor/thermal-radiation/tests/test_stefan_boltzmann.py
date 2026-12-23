@@ -1,6 +1,5 @@
 import numpy as np
-
-from thermal_radiation import stefan_boltzmann, constants
+from thermal_radiation import constants, stefan_boltzmann
 
 
 def test_sigma_value():

@@ -1,6 +1,5 @@
 import pytest
-
-from swarm.topo import hierarchical_small_world, diameter_estimate
+from swarm.topo import diameter_estimate, hierarchical_small_world
 
 
 def test_topology_basic():

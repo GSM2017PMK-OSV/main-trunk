@@ -1,12 +1,9 @@
 """Static visualizations with matplotlib."""
 
-from __futrue__ import annotations
-
 import matplotlib.pyplot as plt
 import networkx as nx
-
-from swarm.topo import hierarchical_small_world
 from swarm.singularity import SingularityTracker
+from swarm.topo import hierarchical_small_world
 
 
 def plot_topology(n_nodes: int = 200, cluster_size: int = 10, long_link_prob: float = 0.05) -> None:

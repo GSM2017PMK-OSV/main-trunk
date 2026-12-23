@@ -1,5 +1,7 @@
 """RTK-GNSS: позиция ровера с см-точностью."""
+
 import numpy as np
+
 
 class RTK:
     def __init__(self, sigma: float, rng: np.random.Generator):

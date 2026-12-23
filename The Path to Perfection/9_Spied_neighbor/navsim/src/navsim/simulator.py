@@ -1,26 +1,29 @@
 """Единый Simulator: связывает все фазы, сенсоры, фильтр, рой."""
-import numpy as np
+
 from dataclasses import dataclass, field
+
+import numpy as np
+
+from .acoustic import LBL, USBL
+from .aero import AscentModel
 from .config import Config
-from .filter import EKF
-from .imu import IMU
-from .rtk import RTK
 from .dvl import DVL
 from .echo import EchoSounder
-from .acoustic import USBL, LBL
-from .gnss_space import SpaceGNSS
-from .gnss_ro import GNSSRO
-from .gnss_r import GNSSR
-from .sttracker import StarTracker
-from .xnav import XNAV
-from .transition import TransitionManager, Phase
-from .registry import sensors_for_phase
-from .gating import GatedEKF
-from .health import HealthMonitor
-from .aero import AscentModel
-from .radiation import RadiationModel
-from .orbit import propagate_j2, MU_EARTH
+from .filter import EKF
 from .frames import euler_to_rot
+from .gating import GatedEKF
+from .gnss_r import GNSSR
+from .gnss_ro import GNSSRO
+from .gnss_space import SpaceGNSS
+from .health import HealthMonitor
+from .imu import IMU
+from .radiation import RadiationModel
+from .registry import sensors_for_phase
+from .rtk import RTK
+from .sttracker import StarTracker
+from .transition import Phase, TransitionManager
+from .xnav import XNAV
+
 
 @dataclass
 class SimulatorState:
@@ -28,6 +31,7 @@ class SimulatorState:
     v_ned: np.ndarray = field(default_factory=lambda: np.zeros(3))
     theta: np.ndarray = field(default_factory=lambda: np.zeros(3))
     phase: Phase = Phase.UNDERWATER
+
 
 class Simulator:
     def __init__(self, cfg: Config):
@@ -49,16 +53,18 @@ class Simulator:
         self.dvl = DVL(cfg.sigma_dvl, self.rng)
         self.echo = EchoSounder(cfg.sigma_echo, cfg.depth_seafloor, self.rng)
         self.usbl = USBL(np.zeros(3), np.eye(3), 0.1, 0.01, self.rng)
-        self.lbl = LBL(np.array([[100.,100,-50],[200,100,-50],
-                                  [100,200,-50],[200,200,-50]]),
-                       cfg.sigma_lbl_range, self.rng)
+        self.lbl = LBL(
+            np.array([[100.0, 100, -50], [200, 100, -50], [100, 200, -50], [200, 200, -50]]),
+            cfg.sigma_lbl_range,
+            self.rng,
+        )
         self.gnss = SpaceGNSS(["GPS", "Galileo"], sigma_code=0.3, rng=self.rng)
         self.ro = GNSSRO(rng=self.rng)
         self.r = GNSSR(rng=self.rng)
         self.st = StarTracker(rng=self.rng)
         self.xnav = XNAV(rng=self.rng)
 
-        for s in ["imu","rtk","dvl","echo","usbl","lbl","gnss","sttracker"]:
+        for s in ["imu", "rtk", "dvl", "echo", "usbl", "lbl", "gnss", "sttracker"]:
             self.health.register(s)
 
     def step(self, omega_cmd: np.ndarray, accel_cmd: np.ndarray, dt: float):
@@ -126,11 +132,10 @@ class Simulator:
             R_meas = self.st.measure(R_bn)
             # ошибка ориентации
             dR = R_meas @ R_bn.T
-            theta_err = np.array([dR[2,1]-dR[1,2], dR[0,2]-dR[2,0], dR[1,0]-dR[0,1]]) / 2
+            theta_err = np.array([dR[2, 1] - dR[1, 2], dR[0, 2] - dR[2, 0], dR[1, 0] - dR[0, 1]]) / 2
             H_th = np.zeros((3, 18))
             H_th[0:3, 6:9] = np.eye(3)
-            self.gated.update_safe(self.state.theta + theta_err, H_th,
-                                   np.eye(3) * np.deg2rad(5/3600)**2)
+            self.gated.update_safe(self.state.theta + theta_err, H_th, np.eye(3) * np.deg2rad(5 / 3600) ** 2)
 
         return self.state
 

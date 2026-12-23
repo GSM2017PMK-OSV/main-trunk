@@ -1,5 +1,7 @@
 """Health monitor: отслеживание «здоровья» сенсоров."""
+
 import numpy as np
+
 
 class SensorHealth:
     def __init__(self, name: str, window: int = 100):
@@ -50,6 +52,4 @@ class HealthMonitor:
         return self.sensors.get(name, SensorHealth(name)).confidence
 
     def report(self) -> dict:
-        return {n: dict(status=s.status, conf=s.confidence,
-                        failures=s.failures)
-                for n, s in self.sensors.items()}
+        return {n: dict(status=s.status, conf=s.confidence, failures=s.failures) for n, s in self.sensors.items()}

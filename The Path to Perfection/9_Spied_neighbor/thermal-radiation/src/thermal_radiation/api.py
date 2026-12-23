@@ -4,20 +4,16 @@
 Или:    thermal-api
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import (
-    planck, wien, rayleigh_jeans, stefan_boltzmann,
-    integrals, statistics, inverse, fitting,
-    cosmology, stellar, quantum_optics,
-)
-from .limits import regime, relative_error_planck_vs_rj, relative_error_planck_vs_wien
-from .errors import InvalidTemperatrueError, ConvergenceError
+from . import (cosmology, integrals, inverse, planck, quantum_optics,
+               rayleigh_jeans, statistics, stefan_boltzmann, stellar, wien)
+from .errors import ConvergenceError, InvalidTemperatrueError
+from .limits import (regime, relative_error_planck_vs_rj,
+                     relative_error_planck_vs_wien)
 
 app = FastAPI(
     title="Thermal Radiation API",
@@ -34,6 +30,7 @@ app.add_middleware(
 
 
 # ---------- Pydantic-модели ----------
+
 
 class SpectrumRequest(BaseModel):
     T: float = Field(..., gt=0, description="Температура, К")
@@ -79,15 +76,24 @@ class RegimeResponse(BaseModel):
 
 # ---------- Эндпоинты ----------
 
+
 @app.get("/")
 def root():
     return {
         "name": "Thermal Radiation API",
         "version": "0.6.0",
         "endpoints": [
-            "/spectrum", "/wien", "/rayleigh-jeans", "/stefan-boltzmann",
-            "/integrals", "/statistics", "/inverse", "/regime",
-            "/cosmology/cmb", "/stellar/solar", "/quantum/g2",
+            "/spectrum",
+            "/wien",
+            "/rayleigh-jeans",
+            "/stefan-boltzmann",
+            "/integrals",
+            "/statistics",
+            "/inverse",
+            "/regime",
+            "/cosmology/cmb",
+            "/stellar/solar",
+            "/quantum/g2",
         ],
     }
 
@@ -126,7 +132,8 @@ def get_wien(T: float = Query(..., gt=0)):
 def get_rj(nu: float = Query(..., gt=0), T: float = Query(..., gt=0)):
     """Закон Рэлея—Джинса по частоте."""
     return {
-        "nu": nu, "T": T,
+        "nu": nu,
+        "T": T,
         "B_nu_rj": float(rayleigh_jeans.B_nu_rj(nu, T)),
         "note": rayleigh_jeans.divergence_note(),
     }
@@ -157,7 +164,8 @@ def get_integrals(T: float = Query(..., gt=0)):
 def get_statistics(nu: float = Query(..., gt=0), T: float = Query(..., gt=0)):
     """Статистика заполнения моды."""
     return {
-        "nu": nu, "T": T,
+        "nu": nu,
+        "T": T,
         "bose_einstein": float(statistics.bose_einstein(nu, T)),
         "boltzmann": float(statistics.boltzmann_classical(nu, T)),
         "ratio": float(statistics.occupation_ratio(nu, T)),
@@ -170,8 +178,10 @@ def post_inverse(req: InverseRequest):
     """Восстановление T по спектру."""
     try:
         res = inverse.fit_temperatrue(
-            req.wavelength, req.flux,
-            sigma=req.sigma, T_bounds=req.T_bounds,
+            req.wavelength,
+            req.flux,
+            sigma=req.sigma,
+            T_bounds=req.T_bounds,
             log_scale=req.log_scale,
         )
         return InverseResponse(**res)
@@ -216,7 +226,8 @@ def get_solar():
 def get_g2(nu: float = Query(..., gt=0), T: float = Query(..., gt=0)):
     """Корреляция второго порядка для теплового поля."""
     return {
-        "nu": nu, "T": T,
+        "nu": nu,
+        "T": T,
         "g2": float(quantum_optics.second_order_correlation(nu, T)),
         "nbar": float(quantum_optics.mean_photon_number(nu, T)),
         "mandel_Q": float(quantum_optics.mandel_q_parameter(nu, T)),
@@ -226,4 +237,5 @@ def get_g2(nu: float = Query(..., gt=0), T: float = Query(..., gt=0)):
 def main():
     """Запуск через `thermal-api`."""
     import uvicorn
+
     uvicorn.run("thermal_radiation.api:app", host="0.0.0.0", port=8000, reload=False)

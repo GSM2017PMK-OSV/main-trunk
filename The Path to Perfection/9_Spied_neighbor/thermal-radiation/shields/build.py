@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Генерирует shields.io endpoint JSON-файлы для версии и DOI."""
 
-from __futrue__ import annotations
-
 import json
 import re
 from pathlib import Path
@@ -12,8 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def get_version():
     init = ROOT / "src/thermal_radiation/__init__.py"
-    m = re.search(r'__version__\s*=\s*["\'](\d+\.\d+\.\d+)["\']',
-                  init.read_text())
+    m = re.search(r'__version__\s*=\s*["\'](\d+\.\d+\.\d+)["\']', init.read_text())
     return m.group(1) if m else "0.0.0"
 
 

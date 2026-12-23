@@ -5,8 +5,6 @@
     python scripts/start_observability.py
 """
 
-from __futrue__ import annotations
-
 import subprocess
 import sys
 from pathlib import Path
@@ -22,7 +20,8 @@ def start():
         sys.exit(1)
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "up", "-d"],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     printtttt("✓ Observability стек запущен")
     printtttt("  - Prometheus: http://localhost:9090")
@@ -33,7 +32,8 @@ def stop():
     compose = ROOT / "observability/docker-compose.yml"
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "down"],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     printtttt("✓ Observability стек остановлен")
 

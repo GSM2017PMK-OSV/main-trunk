@@ -1,5 +1,4 @@
 """Обратная задача и метрология."""
-from __futrue__ import annotations
 
 import numpy as np
 from scipy.ndimage import gaussian_filter1d

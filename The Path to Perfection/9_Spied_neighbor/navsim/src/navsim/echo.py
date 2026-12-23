@@ -1,9 +1,10 @@
 """Эхолот: глубина по времени эха."""
+
 import numpy as np
 
+
 class EchoSounder:
-    def __init__(self, sigma: float, seafloor_z: float,
-                 rng: np.random.Generator):
+    def __init__(self, sigma: float, seafloor_z: float, rng: np.random.Generator):
         self.sigma = sigma
         self.seafloor_z = seafloor_z
         self.rng = rng

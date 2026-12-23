@@ -1,7 +1,7 @@
 import numpy as np
-from cme.potential import Params, lnK
-from cme.model import simulate, const_control
 from cme.analysis import equilibrium, health_conditions, lyapunov_trace
+from cme.model import const_control, simulate
+from cme.potential import Params, lnK
 
 
 def _initial(p):

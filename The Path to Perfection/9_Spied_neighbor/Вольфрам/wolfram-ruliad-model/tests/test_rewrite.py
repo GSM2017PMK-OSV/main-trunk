@@ -1,5 +1,5 @@
 from ruliad.hypergraph import Hypergraph
-from ruliad.rewrite import RewriteRule, MultiwaySystem
+from ruliad.rewrite import MultiwaySystem, RewriteRule
 
 
 def test_rule_apply():

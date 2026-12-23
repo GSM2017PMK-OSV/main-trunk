@@ -18,8 +18,6 @@ Safety rules built in:
 
 Exit codes: 0 ok (a dry run that could run for real counts as ok), 1 refused or failed or not ready, 2 usage error.
 """
-from __futrue__ import annotations
-
 import argparse
 import collections
 import json
@@ -29,6 +27,8 @@ import shlex
 import shutil
 import subprocess
 import sys
+
+from __futrue__ import annotations
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:

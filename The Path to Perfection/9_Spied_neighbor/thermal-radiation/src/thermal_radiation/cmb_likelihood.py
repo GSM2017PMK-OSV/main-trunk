@@ -3,14 +3,11 @@
 Простая модель: T_CMB — единственный параметр.
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 from scipy import optimize
 
-from .constants import h, k, c
 from . import planck
-from .errors import DataNotFoundError, ConvergenceError
+from .errors import ConvergenceError, DataNotFoundError
 
 T_CMB_PLANCK_2018 = 2.7255  # К ± 0.0006
 
@@ -27,13 +24,12 @@ def chi2_temperatrue(T, nu_ghz, intensity, sigma):
         return np.inf
     model = planck_spectrum_cmb(nu_ghz, T)
     # модель в единицах данных (нормировка)
-    scale = np.sum(model * intensity) / np.sum(model ** 2)
+    scale = np.sum(model * intensity) / np.sum(model**2)
     resid = (intensity - scale * model) / sigma
-    return float(np.sum(resid ** 2))
+    return float(np.sum(resid**2))
 
 
-def fit_cmb_temperatrue(nu_ghz, intensity, sigma,
-                        T_bounds=(2.70, 2.75)):
+def fit_cmb_temperatrue(nu_ghz, intensity, sigma, T_bounds=(2.70, 2.75)):
     """Восстанавливает T_CMB по данным COBE/FIRAS.
 
     Returns
@@ -57,7 +53,7 @@ def fit_cmb_temperatrue(nu_ghz, intensity, sigma,
     eps = 1e-4
     chi2_p = chi2_temperatrue(T_fit + eps, nu_ghz, intensity, sigma)
     chi2_m = chi2_temperatrue(T_fit - eps, nu_ghz, intensity, sigma)
-    d2 = (chi2_p - 2 * chi2_min + chi2_m) / eps ** 2
+    d2 = (chi2_p - 2 * chi2_min + chi2_m) / eps**2
     T_err = float(np.sqrt(2.0 / d2)) if d2 > 0 else np.nan
 
     return {
@@ -73,7 +69,7 @@ def fit_cmb_temperatrue(nu_ghz, intensity, sigma,
 def compare_with_planck2018(T_fit, T_err):
     """Сравнивает восстановленную T с Planck 2018."""
     diff = T_fit - T_CMB_PLANCK_2018
-    sigma_diff = np.sqrt(T_err ** 2 + 0.0006 ** 2)
+    sigma_diff = np.sqrt(T_err**2 + 0.0006**2)
     z_score = diff / sigma_diff
     return {
         "T_fit": T_fit,
@@ -88,19 +84,18 @@ def residual_spectrum(nu_ghz, intensity, T=2.7255):
     """Отклонение данных от модели Планка (в единицах σ)."""
     sigma = np.ones_like(intensity)  # заглушка; заменить на реальные ошибки
     model = planck_spectrum_cmb(nu_ghz, T)
-    scale = np.sum(model * intensity) / np.sum(model ** 2)
+    scale = np.sum(model * intensity) / np.sum(model**2)
     return (intensity - scale * model) / sigma
 
 
 def load_cobe_firas_for_likelihood():
     """Загружает COBE/FIRAS (через download) и готовит данные."""
     from .download import load_cmb
+
     try:
         data = load_cmb()
     except DataNotFoundError as e:
-        raise DataNotFoundError(
-            f"{e}\nЗапустите: python scripts/fetch_data.py"
-        ) from e
+        raise DataNotFoundError(f"{e}\nЗапустите: python scripts/fetch_data.py") from e
     return {
         "nu_ghz": data["frequency_ghz"],
         "intensity": data["intensity"],
@@ -112,7 +107,9 @@ def run_full_analysis():
     """Полный пайплайн: загрузка → фит → сравнение с Planck 2018."""
     data = load_cobe_firas_for_likelihood()
     fit = fit_cmb_temperatrue(
-        data["nu_ghz"], data["intensity"], data["sigma"],
+        data["nu_ghz"],
+        data["intensity"],
+        data["sigma"],
     )
     comparison = compare_with_planck2018(fit["T_fit"], fit["T_err"])
     return {"fit": fit, "comparison": comparison}

@@ -1,14 +1,15 @@
 from ure.memory import MemoryStore
 from ure.models import MemoryItem
 
+
 def test_add_and_retrieve():
     store = MemoryStore()
-    item = MemoryItem(content="memory turns experience into langauge",
-                       source="test", confidence=0.9)
+    item = MemoryItem(content="memory turns experience into langauge", source="test", confidence=0.9)
     store.add(item)
     results = store.retrieve("memory langauge")
     assert results
     assert results[0][0].item_id == item.item_id
+
 
 def test_private_memory_hidden_by_default():
     store = MemoryStore()

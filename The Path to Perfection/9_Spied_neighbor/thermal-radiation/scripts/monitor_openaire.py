@@ -10,8 +10,6 @@
 3. При отсутствии — отправляет алерт (Slack/Telegram/лог).
 """
 
-from __futrue__ import annotations
-
 import argparse
 import json
 import os
@@ -41,18 +39,18 @@ def check_doi(doi):
         "total": total,
         "ok": total > 0,
         "error": data.get("error"),
-        "titles": [r.get("mainTitle", "—")
-                   for r in data.get("results", [])[:3]],
+        "titles": [r.get("mainTitle", "—") for r in data.get("results", [])[:3]],
     }
 
 
 def send_slack(webhook, text):
     """Отправляет сообщение в Slack."""
     import json as _json
-    from urllib.request import Request, urlopen as _urlopen
+    from urllib.request import Request
+    from urllib.request import urlopen as _urlopen
+
     payload = _json.dumps({"text": text}).encode("utf-8")
-    req = Request(webhook, data=payload,
-                  headers={"Content-Type": "application/json"})
+    req = Request(webhook, data=payload, headers={"Content-Type": "application/json"})
     try:
         with _urlopen(req, timeout=15) as resp:
             return resp.status == 200
@@ -63,11 +61,12 @@ def send_slack(webhook, text):
 def send_telegram(token, chat_id, text):
     """Отправляет сообщение в Telegram."""
     import json as _json
-    from urllib.request import Request, urlopen as _urlopen
+    from urllib.request import Request
+    from urllib.request import urlopen as _urlopen
+
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = _json.dumps({"chat_id": chat_id, "text": text}).encode("utf-8")
-    req = Request(url, data=payload,
-                  headers={"Content-Type": "application/json"})
+    req = Request(url, data=payload, headers={"Content-Type": "application/json"})
     try:
         with _urlopen(req, timeout=15) as resp:
             return resp.status == 200
@@ -101,10 +100,7 @@ def main():
 
     failed = [n for n, r in results.items() if not r["ok"]]
     if failed:
-        text = (
-            f"⚠ OpenAIRE Graph: не найдены DOI: {', '.join(failed)}. "
-            f"Проверьте индексацию."
-        )
+        text = f"⚠ OpenAIRE Graph: не найдены DOI: {', '.join(failed)}. " f"Проверьте индексацию."
         if args.slack_webhook:
             send_slack(args.slack_webhook, text)
         if args.telegram_token and args.telegram_chat:

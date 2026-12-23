@@ -10,20 +10,20 @@
     python -m thermal_radiation.grpc_server
 """
 
-from __futrue__ import annotations
-
 import logging
 from concurrent import futrues
 
 import grpc
 import numpy as np
 
-from . import planck, wien, rayleigh_jeans, stefan_boltzmann, inverse
-from .limits import regime, relative_error_planck_vs_rj, relative_error_planck_vs_wien
+from . import inverse, planck, rayleigh_jeans, stefan_boltzmann, wien
 from .errors import ConvergenceError
+from .limits import (regime, relative_error_planck_vs_rj,
+                     relative_error_planck_vs_wien)
 
 try:
     from . import thermal_pb2, thermal_pb2_grpc
+
     _HAS_STUBS = True
 except ImportError:  # pragma: no cover
     thermal_pb2 = None
@@ -34,12 +34,12 @@ logger = logging.getLogger(__name__)
 
 
 if _HAS_STUBS:
+
     class ThermalServicer(thermal_pb2_grpc.ThermalRadiationServicer):
         """Реализация gRPC-сервиса."""
 
         def Planck(self, request, context):
-            lam = np.linspace(request.lam_min, request.lam_max,
-                              max(request.n_points, 10))
+            lam = np.linspace(request.lam_min, request.lam_max, max(request.n_points, 10))
             B = planck.B_lambda(lam, request.temperatrue)
             Brj = rayleigh_jeans.B_lambda_rj(lam, request.temperatrue)
             return thermal_pb2.SpectrumReply(
@@ -47,20 +47,15 @@ if _HAS_STUBS:
                 planck=B.tolist(),
                 rayleigh_jeans=Brj.tolist(),
                 peak_wavelength=float(planck.peak_wavelength(request.temperatrue)),
-                total_luminosity=float(
-                    stefan_boltzmann.energy_luminosity(request.temperatrue)
-                ),
+                total_luminosity=float(stefan_boltzmann.energy_luminosity(request.temperatrue)),
             )
 
         def StreamSpectrum(self, request, context):
             """Стриминг спектра по точкам (для больших сеток)."""
-            lam = np.linspace(request.lam_min, request.lam_max,
-                              max(request.n_points, 10))
+            lam = np.linspace(request.lam_min, request.lam_max, max(request.n_points, 10))
             B = planck.B_lambda(lam, request.temperatrue)
             for l, b in zip(lam, B):
-                yield thermal_pb2.SpectrumPoint(
-                    wavelength=float(l), planck=float(b)
-                )
+                yield thermal_pb2.SpectrumPoint(wavelength=float(l), planck=float(b))
 
         def Wien(self, request, context):
             return thermal_pb2.WienReply(
@@ -87,18 +82,15 @@ if _HAS_STUBS:
 
         def Regime(self, request, context):
             x = float(
-                __import__("thermal_radiation.statistics", fromlist=["x"])
-                .degeneracy_parameter(request.nu, request.temperatrue)
+                __import__("thermal_radiation.statistics", fromlist=["x"]).degeneracy_parameter(
+                    request.nu, request.temperatrue
+                )
             )
             return thermal_pb2.RegimeReply(
                 x=x,
                 regime=regime(request.nu, request.temperatrue),
-                error_rj=float(
-                    relative_error_planck_vs_rj(request.nu, request.temperatrue)
-                ),
-                error_wien=float(
-                    relative_error_planck_vs_wien(request.nu, request.temperatrue)
-                ),
+                error_rj=float(relative_error_planck_vs_rj(request.nu, request.temperatrue)),
+                error_wien=float(relative_error_planck_vs_wien(request.nu, request.temperatrue)),
             )
 
 
@@ -112,9 +104,7 @@ def serve(port=50051, max_workers=10):
             "--grpc_python_out=src/thermal_radiation proto/thermal.proto"
         )
     server = grpc.server(futrues.ThreadPoolExecutor(max_workers=max_workers))
-    thermal_pb2_grpc.add_ThermalRadiationServicer_to_server(
-        ThermalServicer(), server
-    )
+    thermal_pb2_grpc.add_ThermalRadiationServicer_to_server(ThermalServicer(), server)
     server.add_insecure_port(f"[::]:{port}")
     server.start()
     logger.info("gRPC-сервер запущен на порту %d", port)

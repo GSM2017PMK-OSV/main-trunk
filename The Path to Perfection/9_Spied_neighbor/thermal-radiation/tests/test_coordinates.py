@@ -22,8 +22,11 @@ def test_atmospheric_transmission():
 
 def test_altaz_observation():
     res = coordinates.altaz_at_observation(
-        ra_deg=83.633, dec_deg=22.014,
-        lat_deg=51.477, lon_deg=0.0, height_m=0.0,
+        ra_deg=83.633,
+        dec_deg=22.014,
+        lat_deg=51.477,
+        lon_deg=0.0,
+        height_m=0.0,
         time_iso="2025-01-01T00:00:00",
     )
     assert -90 <= res["alt_deg"] <= 90

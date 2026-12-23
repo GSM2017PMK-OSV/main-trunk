@@ -1,12 +1,8 @@
 """WebSocket: live-обновление rule 110."""
 
-from __futrue__ import annotations
 import asyncio
-import json
-import random
 
 from fastapi import WebSocket, WebSocketDisconnect
-
 from ruliad.irreducibility import rule110_step
 
 
@@ -35,10 +31,12 @@ async def rule110_ws(websocket: WebSocket):
 
     try:
         while True:
-            await websocket.send_json({
-                "type": "frame",
-                "state": session.state,
-            })
+            await websocket.send_json(
+                {
+                    "type": "frame",
+                    "state": session.state,
+                }
+            )
             session.step()
             await asyncio.sleep(delay)
     except WebSocketDisconnect:

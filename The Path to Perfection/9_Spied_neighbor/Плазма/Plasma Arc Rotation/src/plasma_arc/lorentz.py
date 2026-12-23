@@ -1,15 +1,17 @@
 """Сила и момент Лоренца, действующие на плазменный шнур."""
 
-import numpy as np
 from dataclasses import dataclass
+
+import numpy as np
 
 
 @dataclass
 class LorentzForce:
     """Результат расчёта силы Лоренца."""
-    F_total: np.ndarray       # полная сила (3D)
-    F_azimuthal: float        # азимутальная компонента
-    M_z: float                # момент относительно оси z
+
+    F_total: np.ndarray  # полная сила (3D)
+    F_azimuthal: float  # азимутальная компонента
+    M_z: float  # момент относительно оси z
 
 
 def azimuthal_force_density(J_r, J_z, B_r, B_z):

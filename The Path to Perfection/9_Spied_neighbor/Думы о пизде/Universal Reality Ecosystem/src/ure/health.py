@@ -14,9 +14,16 @@ def health_score(metrics: dict[str, float], weights: dict[str, float] | None = N
         raise ValueError("sum of weights must be positive")
     return sum(metrics[k] * weights[k] for k in metrics) / total
 
-def hard_safety_check(*, disk_free_gb: float, min_disk_gb: float,
-                      error_rate: float, max_error_rate: float,
-                      auth_valid: bool, audit_available: bool) -> tuple[bool, list[str]]:
+
+def hard_safety_check(
+    *,
+    disk_free_gb: float,
+    min_disk_gb: float,
+    error_rate: float,
+    max_error_rate: float,
+    auth_valid: bool,
+    audit_available: bool,
+) -> tuple[bool, list[str]]:
     failures = []
     if disk_free_gb <= min_disk_gb:
         failures.append("disk_space_below_minimum")

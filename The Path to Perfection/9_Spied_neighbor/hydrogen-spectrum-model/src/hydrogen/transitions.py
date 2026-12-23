@@ -2,8 +2,10 @@
 
 Водород: <n l m|r|n' l' m'> != 0  <=>  Δl = ±1.
 """
+
 import math
-from .constants import E_CHARGE, EPS0, HBAR, C_LIGHT, M_E, E_I_EV
+
+from .constants import C_LIGHT, E_CHARGE, EPS0, HBAR
 from .series import wavenumber
 
 

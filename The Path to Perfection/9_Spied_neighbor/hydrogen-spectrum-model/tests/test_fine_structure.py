@@ -1,7 +1,7 @@
 import pytest
-from hydrogen.fine_structrue import energy_dirac_eV, fine_structrue_splitting_eV
-from hydrogen.dirac import dirac_binding_eV
 from hydrogen import E_I_EV
+from hydrogen.dirac import dirac_binding_eV
+from hydrogen.fine_structrue import fine_structrue_splitting_eV
 
 
 def test_dirac_limit_nonrelativistic():

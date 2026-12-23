@@ -1,9 +1,9 @@
 """Визуализация: уровни + серии + спектр."""
+
 import matplotlib.pyplot as plt
-import numpy as np
-from .constants import E_I_EV
+
 from .levels import energy_level
-from .series import series_lines, series_limit_nm, SERIES
+from .series import series_limit_nm, series_lines
 
 
 def plot_levels(n_max: int = 6, path: str = "levels.png"):
@@ -35,8 +35,7 @@ def plot_series_spectrum(k_max: int = 6, n_max: int = 12, path: str = "spectrum.
             lam = line["wavelength_nm"]
             if lam < 4000:  # обрезка для наглядности
                 ax.axvline(lam, color=colors[idx % len(colors)], alpha=0.7, lw=1)
-        ax.axvline(series_limit_nm(k), color=colors[idx % len(colors)],
-                   ls=":", lw=0.8, alpha=0.6)
+        ax.axvline(series_limit_nm(k), color=colors[idx % len(colors)], ls=":", lw=0.8, alpha=0.6)
     ax.set_xlabel("Длина волны, нм")
     ax.set_yticks([])
     ax.set_title("Линейчатый спектр: все серии (Лайман … Хамфри)")
@@ -54,10 +53,8 @@ def plot_balmer_detail(n_max: int = 12, path: str = "balmer.png"):
         lam = line["wavelength_nm"]
         color = _visible_color(lam)
         ax.axvline(lam, color=color, lw=2.5)
-        ax.text(lam, 1.05, f"{line['n']}→2", rotation=90,
-                fontsize=7, ha="center", va="bottom", color=color)
-    ax.axvline(series_limit_nm(2), color="black", ls="--", lw=1,
-               label=f"предел 364.6 нм")
+        ax.text(lam, 1.05, f"{line['n']}→2", rotation=90, fontsize=7, ha="center", va="bottom", color=color)
+    ax.axvline(series_limit_nm(2), color="black", ls="--", lw=1, label=f"предел 364.6 нм")
     ax.set_xlim(360, 700)
     ax.set_ylim(0, 1.3)
     ax.set_xlabel("Длина волны, нм")

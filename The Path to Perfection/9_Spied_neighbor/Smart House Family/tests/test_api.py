@@ -1,7 +1,7 @@
 """Тесты FastAPI через TestClient"""
-import pytest
-from fastapi.testclient import TestClient
+
 from api.main import app
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 
@@ -47,25 +47,25 @@ def test_full_cycle():
     r = client.post("/concrete/full-cycle", json={"volume_m3": 5, "grade": "M200"})
     assert r.status_code == 200
     body = r.json()
-    for key in ["prepare", "ingredients", "mixing", "pour",
-                "compaction", "leveling", "curing"]:
+    for key in ["prepare", "ingredients", "mixing", "pour", "compaction", "leveling", "curing"]:
         assert key in body
 
 
 def test_build_house_no_viz():
-    r = client.post("/house/build",
-                    json={"floors": 2, "area_m2": 100, "grade": "M300",
-                          "ambient_temp_c": 20, "visualize": False})
+    r = client.post(
+        "/house/build", json={"floors": 2, "area_m2": 100, "grade": "M300", "ambient_temp_c": 20, "visualize": False}
+    )
     assert r.status_code == 200
     assert r.json()["summary"]["concrete_m3"] > 0
 
 
 def test_build_house_with_viz(tmp_path, monkeypatch):
     import api.routes.house as house_mod
+
     monkeypatch.setattr(house_mod, "OUTPUT_DIR", tmp_path)
-    r = client.post("/house/build",
-                    json={"floors": 1, "area_m2": 50, "grade": "M200",
-                          "ambient_temp_c": 20, "visualize": True})
+    r = client.post(
+        "/house/build", json={"floors": 1, "area_m2": 50, "grade": "M200", "ambient_temp_c": 20, "visualize": True}
+    )
     assert r.status_code == 200
     body = r.json()
     assert "visualizations" in body

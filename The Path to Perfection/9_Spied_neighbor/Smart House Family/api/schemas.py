@@ -1,6 +1,6 @@
 """Pydantic-модели для запросов и ответов API."""
+
 from pydantic import BaseModel, Field
-from typing import Optional
 
 
 class DesignRequest(BaseModel):

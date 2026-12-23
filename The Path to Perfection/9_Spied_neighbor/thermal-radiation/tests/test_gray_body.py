@@ -1,6 +1,5 @@
 import numpy as np
 import pytest
-
 from thermal_radiation import gray_body, planck
 
 

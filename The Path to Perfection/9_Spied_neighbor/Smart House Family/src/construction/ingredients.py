@@ -17,7 +17,9 @@ class Ingredient:
 class Cement(Ingredient):
     def __init__(self, quantity_kg: float, brand: str = "M500"):
         super().__init__(
-            name=f"Цемент {brand}", unit="кг", quantity=quantity_kg,
+            name=f"Цемент {brand}",
+            unit="кг",
+            quantity=quantity_kg,
             quality_notes="Сухой, без комков, свежий (не старше 3 мес).",
         )
         self.brand = brand
@@ -26,7 +28,9 @@ class Cement(Ingredient):
 class Sand(Ingredient):
     def __init__(self, quantity_kg: float, kind: str = "речной"):
         super().__init__(
-            name=f"Песок {kind}", unit="кг", quantity=quantity_kg,
+            name=f"Песок {kind}",
+            unit="кг",
+            quantity=quantity_kg,
             quality_notes="Чистый, без глины, фракция 1.5–2.5 мм.",
         )
         self.kind = kind
@@ -35,7 +39,9 @@ class Sand(Ingredient):
 class Gravel(Ingredient):
     def __init__(self, quantity_kg: float, fraction_mm: str = "5-20"):
         super().__init__(
-            name=f"Щебень фракция {fraction_mm} мм", unit="кг", quantity=quantity_kg,
+            name=f"Щебень фракция {fraction_mm} мм",
+            unit="кг",
+            quantity=quantity_kg,
             quality_notes="Гранитный или гравийный, без пыли, промытый.",
         )
         self.fraction_mm = fraction_mm
@@ -44,7 +50,9 @@ class Gravel(Ingredient):
 class Water(Ingredient):
     def __init__(self, quantity_l: float):
         super().__init__(
-            name="Вода", unit="л", quantity=quantity_l,
+            name="Вода",
+            unit="л",
+            quantity=quantity_l,
             quality_notes="Питьевая, без масел и органики, +15…+20 °C.",
         )
 
@@ -52,7 +60,9 @@ class Water(Ingredient):
 class Plasticizer(Ingredient):
     def __init__(self, quantity_l: float):
         super().__init__(
-            name="Пластификатор", unit="л", quantity=quantity_l,
+            name="Пластификатор",
+            unit="л",
+            quantity=quantity_l,
             quality_notes="Улучшает текучесть, дозировка по инструкции.",
         )
 
@@ -60,8 +70,9 @@ class Plasticizer(Ingredient):
 class IngredientKit:
     """Комплект ингредиентов на замес."""
 
-    def __init__(self, cement: Cement, sand: Sand, gravel: Gravel,
-                 water: Water, plasticizer: Plasticizer | None = None):
+    def __init__(
+        self, cement: Cement, sand: Sand, gravel: Gravel, water: Water, plasticizer: Plasticizer | None = None
+    ):
         self.cement = cement
         self.sand = sand
         self.gravel = gravel
@@ -84,13 +95,13 @@ class IngredientKit:
             f"{self.sand.name}: {self.sand.quality_notes}",
             f"{self.gravel.name}: {self.gravel.quality_notes}",
             f"{self.water.name}: {self.water.quality_notes}",
-        ] + ([f"{self.plasticizer.name}: {self.plasticizer.quality_notes}"]
-             if self.plasticizer else [])
+        ] + ([f"{self.plasticizer.name}: {self.plasticizer.quality_notes}"] if self.plasticizer else [])
 
 
 def build_kit(volume_m3: float, grade: str = "M300") -> IngredientKit:
     """Собирает комплект ингредиентов под объём."""
     from .recipe_book import RECIPES
+
     r = RECIPES[grade]
     cement_kg = r["cement_per_m3"] * volume_m3
     sand_kg = cement_kg * r["sand"] / r["cement"]

@@ -1,9 +1,12 @@
 """Численное интегрирование единой модели."""
 
 from dataclasses import dataclass
+
 import numpy as np
+
 from .model import State, derivatives
-from .parameters import Params, DEFAULT
+from .parameters import DEFAULT, Params
+
 
 @dataclass
 class Trajectory:
@@ -23,6 +26,7 @@ class Trajectory:
     @property
     def xi(self) -> np.ndarray:
         return self.S / (self.S + 1.0)
+
 
 def simulate(
     p: Params = DEFAULT,
@@ -53,8 +57,7 @@ def simulate(
         X[i + 1] = x + (dt / 6.0) * (k1 + 2 * k2 + 2 * k3 + k4)
 
     from .model import P_ai
+
     Pa = np.array([P_ai(ti, p) for ti in t])
 
-    return Trajectory(
-        t=t, K=X[:, 0], U=X[:, 1], R=X[:, 2], S=X[:, 3], P_ai=Pa
-    )
+    return Trajectory(t=t, K=X[:, 0], U=X[:, 1], R=X[:, 2], S=X[:, 3], P_ai=Pa)

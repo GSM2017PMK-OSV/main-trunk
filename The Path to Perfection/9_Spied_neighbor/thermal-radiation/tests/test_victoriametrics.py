@@ -12,17 +12,13 @@ def test_vm_compose_exists():
 
 
 def test_vm_compose_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/victoriametrics/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/victoriametrics/docker-compose.yml").read_text())
     assert "services" in data
     assert "victoriametrics" in data["services"]
 
 
 def test_vm_config_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/victoriametrics/vm.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/victoriametrics/vm.yml").read_text())
     assert "storage" in data
     assert "http" in data
 

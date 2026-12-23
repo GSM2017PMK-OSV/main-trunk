@@ -3,14 +3,13 @@
 Требует: pip install sentry-sdk[fastapi]
 """
 
-from __futrue__ import annotations
-
 import os
 
 try:
     import sentry_sdk
     from sentry_sdk.integrations.fastapi import FastApiIntegration
     from sentry_sdk.integrations.starlette import StarletteIntegration
+
     _HAS_SENTRY = True
 except ImportError:  # pragma: no cover
     sentry_sdk = None

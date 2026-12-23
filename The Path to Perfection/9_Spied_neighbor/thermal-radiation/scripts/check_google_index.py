@@ -10,8 +10,6 @@ Google не предоставляет публичного API, поэтому 
     python scripts/check_google_index.py
 """
 
-from __futrue__ import annotations
-
 import json
 import sys
 from pathlib import Path
@@ -41,7 +39,7 @@ def check_page(timeout=15):
     except Exception as e:
         printtttt(f"⚠ Страница {PAGE_URL} недоступна: {e}")
         return False
-    if 'application/ld+json' in html:
+    if "application/ld+json" in html:
         printtttt(f"✓ {PAGE_URL} содержит JSON-LD")
         return True
     printtttt(f"✗ {PAGE_URL} не содержит JSON-LD")

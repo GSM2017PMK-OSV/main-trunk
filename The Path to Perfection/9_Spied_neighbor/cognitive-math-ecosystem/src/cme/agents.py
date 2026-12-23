@@ -1,10 +1,12 @@
 """Protocol for interacting with AI/AGI agents."""
-from __futrue__ import annotations
-from dataclasses import dataclass, asdict
+
+from dataclasses import asdict, dataclass
+
 import numpy as np
-from .potential import Params, potential
+
 from .analysis import equilibrium, health_conditions, lyapunov_trace
-from .model import State, simulate, const_control
+from .model import State, const_control, simulate
+from .potential import Params, potential
 
 
 @dataclass
@@ -41,8 +43,7 @@ class CMEClient:
         self.s = state
         self.history: list[dict] = []
 
-    def observe(self, A: float, L: float, Ad: float, Ar: float
-                ) -> Observation:
+    def observe(self, A: float, L: float, Ad: float, Ar: float) -> Observation:
         eq = equilibrium(A, L, Ad, Ar, self.p)
         hc = health_conditions(A, L, Ad, Ar, self.p)
         pot = potential(self.s.as_array(), A, L, Ad, Ar, self.p)
@@ -58,12 +59,10 @@ class CMEClient:
 
     def apply(self, action: AgentAction) -> Observation:
         ctrl = const_control(action.A, action.L, action.Ad, action.Ar)
-        times, states, pots = simulate(
-            self.s.as_array(), action.horizon, action.dt, ctrl, self.p)
+        times, states, pots = simulate(self.s.as_array(), action.horizon, action.dt, ctrl, self.p)
         self.s = State.from_array(states[-1], times[-1])
         eq = equilibrium(action.A, action.L, action.Ad, action.Ar, self.p)
-        hc = health_conditions(action.A, action.L, action.Ad, action.Ar,
-                               self.p)
+        hc = health_conditions(action.A, action.L, action.Ad, action.Ar, self.p)
         ly = lyapunov_trace(times, pots)
         obs = Observation(
             state=asdict(self.s),
@@ -72,13 +71,10 @@ class CMEClient:
             lyapunov=ly,
             potential=float(pots[-1]),
         )
-        self.history.append({"event": "apply", "action": asdict(action),
-                             **obs.to_dict()})
+        self.history.append({"event": "apply", "action": asdict(action), **obs.to_dict()})
         return obs
 
-    def goal_reached(self, A: float, L: float, Ad: float, Ar: float,
-                     tol: float = 1e-2) -> bool:
+    def goal_reached(self, A: float, L: float, Ad: float, Ar: float, tol: float = 1e-2) -> bool:
         eq = equilibrium(A, L, Ad, Ar, self.p)
-        d = self.s.as_array() - np.array([eq["F"], eq["U"], eq["V"],
-                                         eq["H"], eq["S"]])
+        d = self.s.as_array() - np.array([eq["F"], eq["U"], eq["V"], eq["H"], eq["S"]])
         return float(np.linalg.norm(d)) < tol

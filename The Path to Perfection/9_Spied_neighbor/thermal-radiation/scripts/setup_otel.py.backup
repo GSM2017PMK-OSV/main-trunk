@@ -3,8 +3,6 @@
 
 from __future__ import annotations
 
-import os
-
 
 def setup_in_app():
     """Печатает инструкцию по интеграции."""

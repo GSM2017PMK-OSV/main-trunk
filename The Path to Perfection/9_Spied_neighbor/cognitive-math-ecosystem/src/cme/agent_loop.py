@@ -1,15 +1,15 @@
 """Цикл взаимодействия AGI-агента с моделью CME."""
-from __futrue__ import annotations
+
 import json
 import logging
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from typing import Callable
-import numpy as np
 
-from .model import State
+from .agents import AgentAction, CMEClient, Observation
 from .analysis import health_conditions
-from .agents import CMEClient, AgentAction, Observation
-from .optimizer import OptimizerConfig, solve as solve_control
+from .model import State
+from .optimizer import OptimizerConfig
+from .optimizer import solve as solve_control
 
 log = logging.getLogger("cme.agent_loop")
 
@@ -55,10 +55,11 @@ def _log(log_path: str | None, record: dict) -> None:
         f.write(json.dumps(record, ensure_ascii=False, default=float) + "\n")
 
 
-def run(client: CMEClient, cfg: LoopConfig | None = None,
-        external_agent: Callable[[Observation, CMEClient],
-                                 tuple[float, float, float, float] | None] | None = None
-        ) -> LoopResult:
+def run(
+    client: CMEClient,
+    cfg: LoopConfig | None = None,
+    external_agent: Callable[[Observation, CMEClient], tuple[float, float, float, float] | None] | None = None,
+) -> LoopResult:
     cfg = cfg or LoopConfig()
     history: list[dict] = []
     u = (0.5, 1.0, 0.4, 0.1)
@@ -86,16 +87,23 @@ def run(client: CMEClient, cfg: LoopConfig | None = None,
                 log.warning("optimizer returned unhealthy u: %s", res["health"])
 
         prev_state = client.s
-        new_obs = client.apply(AgentAction(
-            A=u_proposed[0], L=u_proposed[1],
-            Ad=u_proposed[2], Ar=u_proposed[3],
-            horizon=cfg.horizon, dt=cfg.dt,
-        ))
+        new_obs = client.apply(
+            AgentAction(
+                A=u_proposed[0],
+                L=u_proposed[1],
+                Ad=u_proposed[2],
+                Ar=u_proposed[3],
+                horizon=cfg.horizon,
+                dt=cfg.dt,
+            )
+        )
 
         ok, reasons = _invariants_ok(new_obs)
         record2 = {
-            "step": step, "u_proposed": list(u_proposed),
-            "invariants_ok": ok, "reasons": reasons,
+            "step": step,
+            "u_proposed": list(u_proposed),
+            "invariants_ok": ok,
+            "reasons": reasons,
             "obs_after": new_obs.to_dict(),
         }
         _log(cfg.log_path, record2)

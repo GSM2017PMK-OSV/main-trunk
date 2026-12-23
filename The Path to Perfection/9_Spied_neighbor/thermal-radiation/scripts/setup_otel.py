@@ -1,10 +1,6 @@
 #!/usr/bin/env python
 """Устанавливает OpenTelemetry-инструментацию в приложение."""
 
-from __futrue__ import annotations
-
-import os
-
 
 def setup_in_app():
     """Печатает инструкцию по интеграции."""

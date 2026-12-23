@@ -25,9 +25,16 @@ gets a short plain-prose prompt (what she does in each whole second, the words s
 line, her look as in the first frame), no reference sheet and no audio. Its window still sets the take's length and
 where it sits on the song, but no sound is sent, so its takes are placed by her lips (sync).
 """
-import argparse, math, re, sys, textwrap
+import argparse
+import math
+import re
+import sys
+import textwrap
+
 import numpy as np
-from .common import Project, jload, jsave, level_db, load_audio, ref_db, write_wav
+
+from .common import (Project, jload, jsave, level_db, load_audio, ref_db,
+                     write_wav)
 
 POLICY = ("The soundtrack is @Audio1 itself, copied sample for sample with the same timing, pitch and level; do not re-sing or "
           "re-generate it, and add no music, other voices or sound effects.")

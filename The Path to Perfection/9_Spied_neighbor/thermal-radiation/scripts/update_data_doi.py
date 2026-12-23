@@ -4,8 +4,6 @@
     python scripts/update_data_doi.py 10.5281/zenodo.1234567
 """
 
-from __futrue__ import annotations
-
 import json
 import re
 import sys
@@ -52,10 +50,7 @@ def update_datapackage(doi):
 def update_croissant(doi):
     path = ROOT / "data/croissant.json"
     data = json.loads(path.read_text())
-    data["citeAs"] = (
-        f"thermal-radiation contributors (2025). "
-        f"thermal-radiation-datasets. https://doi.org/{doi}"
-    )
+    data["citeAs"] = f"thermal-radiation contributors (2025). " f"thermal-radiation-datasets. https://doi.org/{doi}"
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
@@ -68,15 +63,14 @@ def update_readme(doi):
         f"(https://doi.org/{doi})"
     )
     if "Data DOI" in text:
-        text = re.sub(
-            r'\[!\[Data DOI\]\([^)]+\)\]\([^)]+\)', badge, text
-        )
+        text = re.sub(r"\[!\[Data DOI\]\([^)]+\)\]\([^)]+\)", badge, text)
     else:
         # добавляем после бейджа DOI
         text = re.sub(
-            r'(\[!\[DOI\]\([^)]+\)\]\([^)]+\))',
-            r'\1\n' + badge,
-            text, count=1,
+            r"(\[!\[DOI\]\([^)]+\)\]\([^)]+\))",
+            r"\1\n" + badge,
+            text,
+            count=1,
         )
     path.write_text(text)
 

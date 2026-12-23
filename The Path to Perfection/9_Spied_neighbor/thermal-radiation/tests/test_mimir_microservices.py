@@ -12,12 +12,18 @@ def test_mimir_microservices_compose():
 
 
 def test_mimir_microservices_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/mimir-microservices/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/mimir-microservices/docker-compose.yml").read_text())
     assert "services" in data
-    for svc in ["distributor", "ingester", "querier", "query-frontend",
-                "store-gateway", "compactor", "ruler", "gateway"]:
+    for svc in [
+        "distributor",
+        "ingester",
+        "querier",
+        "query-frontend",
+        "store-gateway",
+        "compactor",
+        "ruler",
+        "gateway",
+    ]:
         assert svc in data["services"]
 
 

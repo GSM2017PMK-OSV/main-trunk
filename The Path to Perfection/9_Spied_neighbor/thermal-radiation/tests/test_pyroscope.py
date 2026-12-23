@@ -12,9 +12,7 @@ def test_pyroscope_compose_exists():
 
 
 def test_pyroscope_config_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/pyroscope/pyroscope.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/pyroscope/pyroscope.yml").read_text())
     assert "server" in data
     assert data["server"]["http_listen_port"] == 4040
     assert "storage" in data

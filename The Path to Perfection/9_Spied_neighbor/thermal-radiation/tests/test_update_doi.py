@@ -1,8 +1,5 @@
 import json
-import subprocess
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,6 +13,7 @@ def test_update_doi_json(tmp_path, monkeypatch):
 
     # импортируем и вызываем функцию напрямую
     import sys
+
     sys.path.insert(0, str(ROOT / "scripts"))
     import update_doi as upd
 

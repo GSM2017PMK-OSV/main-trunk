@@ -8,7 +8,6 @@
 Модуль позволяет эмпирически проверить это на малых n.
 """
 
-from __futrue__ import annotations
 import math
 import random
 from dataclasses import dataclass, field
@@ -18,6 +17,7 @@ from typing import Callable
 @dataclass
 class QuantumState:
     """Суперпозиция базисных состояний |x> с амплитудами."""
+
     amplitudes: dict[int, complex] = field(default_factory=dict)
 
     def __post_init__(self):
@@ -40,18 +40,16 @@ class QuantumState:
         return max(self.amplitudes, key=lambda k: abs(self.amplitudes[k]))
 
     def probability_of(self, predicate: Callable[[int], bool]) -> float:
-        return sum(abs(a) ** 2 for k, a in self.amplitudes.items()
-                   if predicate(k))
+        return sum(abs(a) ** 2 for k, a in self.amplitudes.items() if predicate(k))
 
     def entropy(self) -> float:
         """Энтропия фон Неймана (в битах)."""
-        return -sum(abs(a) ** 2 * math.log2(abs(a) ** 2)
-                    for a in self.amplitudes.values() if abs(a) > 1e-12)
+        return -sum(abs(a) ** 2 * math.log2(abs(a) ** 2) for a in self.amplitudes.values() if abs(a) > 1e-12)
 
 
 def uniform_superposition(n: int) -> QuantumState:
     """Равномерная суперпозиция по 2^n базисным состояниям."""
-    size = 2 ** n
+    size = 2**n
     amp = 1.0 / math.sqrt(size)
     return QuantumState({x: complex(amp, 0) for x in range(size)})
 
@@ -72,8 +70,7 @@ def grover_iteration(state: QuantumState, marked: set[int]) -> QuantumState:
     return QuantumState(diffused)
 
 
-def grover_search(n: int, marked: set[int],
-                  iterations: int | None = None) -> dict:
+def grover_search(n: int, marked: set[int], iterations: int | None = None) -> dict:
     """
     Симуляция поиска Гровера.
 
@@ -81,7 +78,7 @@ def grover_search(n: int, marked: set[int],
     и число измерений до первого попадания (эмпирически).
     """
     state = uniform_superposition(n)
-    size = 2 ** n
+    size = 2**n
     if iterations is None:
         iterations = int(math.pi / 4 * math.sqrt(size))
 
@@ -109,14 +106,14 @@ def wolfram_skepticism_test(n_values: list[int] = (4, 6, 8)) -> dict:
     Сравниваем: вероятность найти решение за k итераций Гровера
     vs классический перебор.
     """
-    from .np_model import random_3sat, _check
+    from .np_model import _check, random_3sat
 
     results = {}
     for n in n_values:
         clauses = random_3sat(n, n * 4, seed=n)
         # находим все решения классически
         marked = set()
-        for x in range(2 ** n):
+        for x in range(2**n):
             assignment = [(x >> (n - 1 - i)) & 1 for i in range(n)]
             if _check(assignment, clauses):
                 marked.add(x)
@@ -128,9 +125,9 @@ def wolfram_skepticism_test(n_values: list[int] = (4, 6, 8)) -> dict:
         grover = grover_search(n, marked)
         results[n] = {
             "solutions": len(marked),
-            "total": 2 ** n,
+            "total": 2**n,
             "grover_iterations": grover["iterations"],
             "final_probability": grover["final_probability"],
-            "classical_expected": len(marked) / (2 ** n),
+            "classical_expected": len(marked) / (2**n),
         }
     return results

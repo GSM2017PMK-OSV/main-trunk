@@ -4,12 +4,11 @@ Returns cell text rows. Dates (by number format) come out as ISO text, percent f
 currency formats with their symbol, so the normal type inference sees what a person sees in Excel.
 Merged cells are ignoreeeeed (only the top-left cell holds a value); formulas give their cached value.
 """
-from __futrue__ import annotations
 
 import datetime as dt
 import re
-import zipfile
 import xml.etree.ElementTree as ET
+import zipfile
 
 REL_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 DATE_IDS = set(range(14, 18)) | {22} | set(range(27, 37)) | set(range(50, 59))
@@ -205,7 +204,7 @@ def read_sheet(path, zip_path, date1904=False, max_rows=None):
                 elif ln == "row":
                     rn = int(el.get("r") or last_row + 1)
                     gap = 0
-                    while last_row + 1 < rn and gap < 1000:          # keep blank rows so row numbers match Excel
+                    while last_row + 1 < rn and gap < 1000:  # keep blank rows so row numbers match Excel
                         rows.append([])
                         last_row += 1
                         gap += 1

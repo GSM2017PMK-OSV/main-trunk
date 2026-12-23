@@ -9,7 +9,9 @@ def test_discord_script_exists():
 
 def test_discord_functions():
     import sys
+
     sys.path.insert(0, str(ROOT / "scripts"))
     import notify_discord as nd
+
     assert hasattr(nd, "send")
     assert hasattr(nd, "send_embed")

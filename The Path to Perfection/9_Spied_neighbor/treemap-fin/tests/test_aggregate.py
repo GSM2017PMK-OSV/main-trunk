@@ -1,6 +1,6 @@
+from treemap.aggregate import aggregate_small
 from treemap.model import Node
 from treemap.squarified import squarify
-from treemap.aggregate import aggregate_small
 
 
 def test_small_collapsed():

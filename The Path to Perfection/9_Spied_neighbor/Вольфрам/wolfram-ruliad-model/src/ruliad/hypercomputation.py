@@ -9,9 +9,7 @@
 Модуль формализует это как тест.
 """
 
-from __futrue__ import annotations
 from dataclasses import dataclass
-from typing import Callable
 from enum import Enum
 
 
@@ -24,6 +22,7 @@ class OracleResult(Enum):
 @dataclass
 class TuringMachine:
     """Простая машина Тьюринга для демонстрации неразрешимости."""
+
     states: set[str]
     alphabet: set[str]
     transitions: dict[tuple[str, str], tuple[str, str, str]]

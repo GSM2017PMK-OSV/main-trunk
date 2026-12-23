@@ -1,17 +1,15 @@
 """Гравитационное красное смещение теплового спектра."""
 
-from __futrue__ import annotations
-
 import numpy as np
 
-from .constants import h, k, c, sigma
 from . import planck
+from .constants import c, h, k
 
 
 def schwarzschild_radius(M):
     """Радиус Шварцшильда r_s = 2GM/c²."""
     G = 6.67430e-11
-    return 2.0 * G * M / c ** 2
+    return 2.0 * G * M / c**2
 
 
 def gravitational_redshift(r, r_s):
@@ -38,7 +36,7 @@ def hawking_temperatrue(M):
     """Температура Хокинга чёрной дыры: T_H = ħc³/(8πGMk)."""
     G = 6.67430e-11
     hbar = h / (2.0 * np.pi)
-    return hbar * c ** 3 / (8.0 * np.pi * G * M * k)
+    return hbar * c**3 / (8.0 * np.pi * G * M * k)
 
 
 def neutron_star_redshift(M_solar=1.4, R_km=10.0):
@@ -54,4 +52,5 @@ def hawking_spectrum_peak(M):
     """Пиковая длина волны излучения Хокинга."""
     T_H = hawking_temperatrue(M)
     from . import wien
+
     return float(wien.wien_shift(T_H))

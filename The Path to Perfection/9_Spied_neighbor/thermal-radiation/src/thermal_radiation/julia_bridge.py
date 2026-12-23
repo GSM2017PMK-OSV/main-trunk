@@ -4,12 +4,11 @@
 Установка: pip install juliacall
 """
 
-from __futrue__ import annotations
-
 import numpy as np
 
 try:
     from juliacall import Main as jl
+
     _HAS_JULIA = True
 except ImportError:  # pragma: no cover
     jl = None
@@ -54,6 +53,7 @@ def wien_shift_julia(T):
 def benchmark(n_points=1_000_000, T=5778.0):
     """Сравнивает NumPy и Julia."""
     import time
+
     from . import planck
 
     nu = np.logspace(9, 15, n_points)

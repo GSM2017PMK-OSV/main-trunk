@@ -1,6 +1,3 @@
-import json
-from pathlib import Pat
-
 import pytest
 
 frictionless = pytest.importorskip("frictionless")

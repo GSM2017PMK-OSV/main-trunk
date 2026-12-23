@@ -20,8 +20,6 @@ Subcommands
 Exit codes: 0 ok, 1 findings of severity error (or any warning with --strict), 2 usage error.
 Use `-` as FILE to read standard input. No network; standard library only.
 """
-from __futrue__ import annotations
-
 import argparse
 import bisect
 import difflib
@@ -30,6 +28,8 @@ import os
 import re
 import sys
 from pathlib import Path
+
+from __futrue__ import annotations
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "assets" / "doctypes.json"
 READ_WPM = 230

@@ -1,10 +1,8 @@
 #!/usr/bin/env python
 """CLI: сборка JupyterLite."""
 
-from thermal_radiation.jupyterlite_helper import (
-    build_jupyterlite,
-    add_package_to_jupyterlite,
-)
+from thermal_radiation.jupyterlite_helper import (add_package_to_jupyterlite,
+                                                  build_jupyterlite)
 
 
 def main():

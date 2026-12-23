@@ -3,14 +3,11 @@
 Требует: pip install camb  (или pip install classy)
 """
 
-from __futrue__ import annotations
-
 import numpy as np
-
-from .constants import h, k, c
 
 try:
     import camb
+
     _HAS_CAMB = True
 except ImportError:  # pragma: no cover
     camb = None
@@ -19,10 +16,7 @@ except ImportError:  # pragma: no cover
 
 def _require_camb():
     if not _HAS_CAMB:
-        raise ImportError(
-            "Установите CAMB: pip install camb\n"
-            "Или CLASS: pip install classy"
-        )
+        raise ImportError("Установите CAMB: pip install camb\n" "Или CLASS: pip install classy")
 
 
 def angular_power_spectrum(
@@ -43,8 +37,12 @@ def angular_power_spectrum(
     _require_camb()
     pars = camb.CAMBparams()
     pars.set_cosmology(
-        H0=H0, ombh2=omega_b, omch2=omega_cdm,
-        mnu=0.06, omk=0, tau=0.054,
+        H0=H0,
+        ombh2=omega_b,
+        omch2=omega_cdm,
+        mnu=0.06,
+        omk=0,
+        tau=0.054,
     )
     pars.InitPower.set_params(As=As, ns=ns)
     pars.set_for_lmax(lmax, lens_potential_accuracy=1)
@@ -116,15 +114,14 @@ def transfer_function_k(k, k_eq=0.01):
         return 1.0
     num = np.log(1.0 + 2.34 * q)
     denom = 2.34 * q
-    poly = (1.0 + 3.89 * q + (16.1 * q) ** 2
-            + (5.46 * q) ** 3 + (6.71 * q) ** 4)
+    poly = 1.0 + 3.89 * q + (16.1 * q) ** 2 + (5.46 * q) ** 3 + (6.71 * q) ** 4
     return (num / denom) * poly ** (-0.25)
 
 
 def matter_power_spectrum(k, n_s=0.965, A=2.1e-9):
     """Линейный спектр мощности материи: P(k) ∝ k^{n_s} T(k)²."""
     T = transfer_function_k(k)
-    return A * k ** n_s * T ** 2
+    return A * k**n_s * T**2
 
 
 def recombination_temperatrue():

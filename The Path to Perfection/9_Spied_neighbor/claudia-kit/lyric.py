@@ -17,7 +17,17 @@ The model of a line:
 SCANSION = the setting score averaged with groove; ASSONANCE = 60% line ends + 40% echo. Both 0-100, per section and song.
 Syllable rates are those measured on one Suno take: about 3.3 syllables a second spoken, 2.9 sung, 3.0 chanted.
 """
-import argparse, functools, importlib.util, json, math, os, pathlib, re, subprocess, sys, urllib.request
+import argparse
+import functools
+import importlib.util
+import json
+import math
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import urllib.request
 
 BPM = 120.0
 CACHE = pathlib.Path(os.environ.get("XDG_CACHE_HOME") or pathlib.Path.home() / ".cache") / "claudia-kit"

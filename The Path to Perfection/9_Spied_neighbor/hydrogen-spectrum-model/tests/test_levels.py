@@ -1,5 +1,5 @@
 import pytest
-from hydrogen import energy_level, radius_n, level_l_degeneracy, E_I_EV
+from hydrogen import E_I_EV, energy_level, level_l_degeneracy, radius_n
 
 
 def test_ground_state_energy():

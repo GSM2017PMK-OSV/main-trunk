@@ -1,6 +1,6 @@
 from .agent import Agent, AgentRole
-from .swarm import Swarm
-from .singularity import SingularityMonitor
 from .evolution import ContinuousEvolution
+from .singularity import SingularityMonitor
+from .swarm import Swarm
 
 __all__ = ["Agent", "AgentRole", "Swarm", "SingularityMonitor", "ContinuousEvolution"]

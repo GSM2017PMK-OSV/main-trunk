@@ -17,11 +17,11 @@ Without --out the SVG goes to stdout. Exit codes: 0 ok, 2 usage or data problem.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import math
 import os
 import sys
-import datetime as dt
 
 import _parse as P
 import _svg as S

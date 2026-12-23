@@ -1,15 +1,16 @@
 """Автономный HTML-отчёт: всё в одном файле, картинки base64."""
-from __futrue__ import annotations
+
 import base64
 import os
 from datetime import datetime
 from typing import Any
+
 import numpy as np
 
-from .potential import Params, lnK
-from .model import simulate, const_control
 from .analysis import equilibrium, health_conditions, lyapunov_trace
+from .model import const_control, simulate
 from .optimizer import OptimizerConfig
+from .potential import Params
 from .report import _breakdown_J, _plot_report_figures
 
 _CSS = """
@@ -43,19 +44,21 @@ def _table(rows: list[tuple[str, Any]], header: tuple[str, str]) -> str:
     return f"<table>{h}{body}</table>"
 
 
-def generate_html_report(x0: np.ndarray,
-                         u: tuple[float, float, float, float],
-                         p: Params, cfg: OptimizerConfig,
-                         history: list[dict] | None = None,
-                         outdir: str = "out/report",
-                         filename: str = "report.html") -> str:
+def generate_html_report(
+    x0: np.ndarray,
+    u: tuple[float, float, float, float],
+    p: Params,
+    cfg: OptimizerConfig,
+    history: list[dict] | None = None,
+    outdir: str = "out/report",
+    filename: str = "report.html",
+) -> str:
     os.makedirs(outdir, exist_ok=True)
     A, L, Ad, Ar = u
     ctrl = const_control(A, L, Ad, Ar)
     t, xs, pots = simulate(x0, cfg.horizon, cfg.dt, ctrl, p)
     eq = equilibrium(A, L, Ad, Ar, p)
-    flags = health_conditions(A, L, Ad, Ar, p,
-                              Vmin=cfg.V_min, Hmin=cfg.H_min, Smin=cfg.S_min)
+    flags = health_conditions(A, L, Ad, Ar, p, Vmin=cfg.V_min, Hmin=cfg.H_min, Smin=cfg.S_min)
     ly = lyapunov_trace(t, pots)
     breakdown = _breakdown_J(x0, u, p, cfg)
     figs = _plot_report_figures(x0, u, p, cfg, outdir)
@@ -70,16 +73,20 @@ def generate_html_report(x0: np.ndarray,
     parts.append(f"<p class='meta'>Сгенерировано: {now}</p>")
 
     parts.append("<h2>Управление</h2>")
-    parts.append(_table([
-        ("A (мощность AI)", f"{A:.4f}"),
-        ("L (охват формализацией)", f"{L:.4f}"),
-        ("Ad (диалоговый AI)", f"{Ad:.4f}"),
-        ("Ar (рутинный AI)", f"{Ar:.4f}"),
-    ], ("Параметр", "Значение")))
+    parts.append(
+        _table(
+            [
+                ("A (мощность AI)", f"{A:.4f}"),
+                ("L (охват формализацией)", f"{L:.4f}"),
+                ("Ad (диалоговый AI)", f"{Ad:.4f}"),
+                ("Ar (рутинный AI)", f"{Ar:.4f}"),
+            ],
+            ("Параметр", "Значение"),
+        )
+    )
 
     parts.append("<h2>Равновесие X*(u)</h2>")
-    parts.append(_table([(k, f"{v:.4f}") for k, v in eq.items()],
-                        ("Переменная", "Значение")))
+    parts.append(_table([(k, f"{v:.4f}") for k, v in eq.items()], ("Переменная", "Значение")))
 
     parts.append("<h2>Флаги здоровья</h2>")
     rows = []
@@ -90,14 +97,18 @@ def generate_html_report(x0: np.ndarray,
     parts.append(_table(rows, ("Флаг", "Значение")))
 
     parts.append("<h2>Ляпунов</h2>")
-    parts.append(_table([
-        ("V(0)", f"{ly['V_start']:.4f}"),
-        ("V(T)", f"{ly['V_end']:.4f}"),
-        ("Падение", f"{ly['V_drop']:.4f}"),
-        ("Макс. рост", f"{ly['max_increase']:.3e}"),
-        ("Монотонно", "<span class='ok'>да</span>" if ly["monotone"]
-                      else "<span class='bad'>НЕТ</span>"),
-    ], ("Метрика", "Значение")))
+    parts.append(
+        _table(
+            [
+                ("V(0)", f"{ly['V_start']:.4f}"),
+                ("V(T)", f"{ly['V_end']:.4f}"),
+                ("Падение", f"{ly['V_drop']:.4f}"),
+                ("Макс. рост", f"{ly['max_increase']:.3e}"),
+                ("Монотонно", "<span class='ok'>да</span>" if ly["monotone"] else "<span class='bad'>НЕТ</span>"),
+            ],
+            ("Метрика", "Значение"),
+        )
+    )
 
     parts.append("<h2>Разложение J(u)</h2>")
     total = sum(breakdown.values())
@@ -122,16 +133,10 @@ def generate_html_report(x0: np.ndarray,
                 hok = all(rec["obs"].get("health", {}).values())
             if hok is None and "obs_after" in rec:
                 hok = all(rec["obs_after"].get("health", {}).values())
-            hok_html = ("<span class='ok'>да</span>" if hok
-                        else "<span class='bad'>НЕТ</span>"
-                        if hok is False else "-")
+            hok_html = "<span class='ok'>да</span>" if hok else "<span class='bad'>НЕТ</span>" if hok is False else "-"
             rows2.append((str(i), f"{ev}", str(uu), hok_html))
-        header = ("<tr><th>#</th><th>Событие</th><th>u</th>"
-                  "<th>health_ok</th></tr>")
-        body = "".join(
-            f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>"
-            for a, b, c, d in rows2
-        )
+        header = "<tr><th>#</th><th>Событие</th><th>u</th>" "<th>health_ok</th></tr>"
+        body = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows2)
         parts.append(f"<table>{header}{body}</table>")
 
     parts.append("</body></html>")
@@ -141,14 +146,16 @@ def generate_html_report(x0: np.ndarray,
     return path
 
 
-def generate_html_from_loop(result: Any, p: Params,
-                            cfg: OptimizerConfig | None = None,
-                            outdir: str = "out/report",
-                            filename: str = "report.html") -> str:
+def generate_html_from_loop(
+    result: Any,
+    p: Params,
+    cfg: OptimizerConfig | None = None,
+    outdir: str = "out/report",
+    filename: str = "report.html",
+) -> str:
     cfg = cfg or OptimizerConfig()
     st = result.final_state
     x0 = np.array([st["F"], st["U"], st["V"], st["H"], st["S"]])
     u = tuple(result.final_control)
     history = result.history if hasattr(result, "history") else None
-    return generate_html_report(x0, u, p, cfg, history=history,
-                                outdir=outdir, filename=filename)
+    return generate_html_report(x0, u, p, cfg, history=history, outdir=outdir, filename=filename)

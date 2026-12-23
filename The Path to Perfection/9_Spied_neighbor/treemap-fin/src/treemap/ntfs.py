@@ -17,10 +17,10 @@
 - alternate data streams;
 - восстановление удалённых записей.
 """
-from __futrue__ import annotations
+
 import os
 import struct
-from typing import Optional
+
 from .model import Node
 
 ATTR_FILE_NAME = 0x30
@@ -69,11 +69,11 @@ def _apply_fixups(record: bytearray, sector_size: int) -> bytearray:
     usa_count = struct.unpack_from("<H", record, 0x06)[0]
     if usa_count < 1:
         return record
-    usn = record[usa_offset:usa_offset + 2]
+    usn = record[usa_offset : usa_offset + 2]
     for i in range(1, usa_count):
         pos = i * sector_size - 2
         if pos + 2 <= len(record):
-            record[pos:pos + 2] = record[usa_offset + i * 2:usa_offset + i * 2 + 2]
+            record[pos : pos + 2] = record[usa_offset + i * 2 : usa_offset + i * 2 + 2]
     return record
 
 
@@ -96,7 +96,7 @@ def _parse_attrs(record: bytes, record_size: int) -> list[dict]:
         if non_resident == 0:
             value_len = struct.unpack_from("<I", record, pos + 16)[0]
             value_off = struct.unpack_from("<H", record, pos + 20)[0]
-            attr["value"] = record[pos + value_off:pos + value_off + value_len]
+            attr["value"] = record[pos + value_off : pos + value_off + value_len]
         else:
             real_size = struct.unpack_from("<Q", record, pos + 0x30)[0]
             attr["real_size"] = real_size
@@ -110,7 +110,7 @@ def _parse_file_name(value: bytes) -> dict:
         return {}
     parent_ref = struct.unpack_from("<Q", value, 0x00)[0] & 0x0000FFFFFFFFFFFF
     name_len = value[0x40]
-    name = value[0x42:0x42 + name_len * 2].decode("utf-16le", errors="replace")
+    name = value[0x42 : 0x42 + name_len * 2].decode("utf-16le", errors="replace")
     flags = struct.unpack_from("<I", value, 0x38)[0]
     return {"parent": parent_ref, "name": name, "flags": flags}
 
@@ -179,12 +179,12 @@ def scan_mft(device: str, max_depth: int = 8) -> Node:
             rec = records[rid]
             if depth >= max_depth or not rec["is_dir"]:
                 ext = os.path.splitext(rec["name"])[1].lower()
-                return Node(name=rec["name"], weight=rec["size"] or 0.0,
-                            ext=ext if not rec["is_dir"] else "dir", depth=depth)
+                return Node(
+                    name=rec["name"], weight=rec["size"] or 0.0, ext=ext if not rec["is_dir"] else "dir", depth=depth
+                )
             kids = [_build(c, depth + 1) for c in children_map.get(rid, [])]
             total = sum(k.total_weight() for k in kids)
-            return Node(name=rec["name"], weight=total, ext="dir",
-                        depth=depth, children=kids)
+            return Node(name=rec["name"], weight=total, ext="dir", depth=depth, children=kids)
 
         root_rec = records.get(5)
         if not root_rec:

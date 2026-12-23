@@ -12,8 +12,6 @@
     - docs/MODEL_CARD.md (DOI)
 """
 
-from __futrue__ import annotations
-
 import json
 import re
 import sys
@@ -48,8 +46,7 @@ def update_yaml(doi):
 def update_cff(doi):
     path = ROOT / "CITATION.cff"
     text = path.read_text()
-    text = re.sub(r'value:\s*["\']?10\.5281/zenodo\.\S+["\']?',
-                  f'value: "{doi}"', text)
+    text = re.sub(r'value:\s*["\']?10\.5281/zenodo\.\S+["\']?', f'value: "{doi}"', text)
     path.write_text(text)
 
 
@@ -58,9 +55,8 @@ def update_readme(doi):
     text = path.read_text()
     # заменяем бейдж и ссылку
     text = re.sub(
-        r'\[!\[DOI\]\(https://zenodo\.org/badge/DOI/[^)]+\)\]\([^)]+\)',
-        f'[![DOI](https://zenodo.org/badge/DOI/{doi}.svg)]'
-        f'(https://doi.org/{doi})',
+        r"\[!\[DOI\]\(https://zenodo\.org/badge/DOI/[^)]+\)\]\([^)]+\)",
+        f"[![DOI](https://zenodo.org/badge/DOI/{doi}.svg)]" f"(https://doi.org/{doi})",
         text,
     )
     path.write_text(text)
@@ -71,7 +67,7 @@ def update_model_card_md(doi):
     if not path.exists():
         return
     text = path.read_text()
-    text = re.sub(r'`10\.5281/zenodo\.\S+`', f'`{doi}`', text)
+    text = re.sub(r"`10\.5281/zenodo\.\S+`", f"`{doi}`", text)
     path.write_text(text)
 
 

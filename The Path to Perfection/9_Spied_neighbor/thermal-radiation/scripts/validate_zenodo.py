@@ -1,8 +1,6 @@
 #!/usr/bin/env python
 """Валидация .zenodo.json по JSON Schema."""
 
-from __futrue__ import annotations
-
 import json
 import sys
 from pathlib import Path

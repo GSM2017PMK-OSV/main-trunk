@@ -1,8 +1,5 @@
 """Загрузка и работа с реальными данными спектров."""
 
-from __futrue__ import annotations
-
-import os
 from pathlib import Path
 
 import numpy as np
@@ -13,9 +10,7 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 def _load_csv(name):
     path = DATA_DIR / name
     if not path.exists():
-        raise FileNotFoundError(
-            f"Нет файла {path}. Сгенерируйте его или положите в data/."
-        )
+        raise FileNotFoundError(f"Нет файла {path}. Сгенерируйте его или положите в data/.")
     return np.genfromtxt(path, delimiter=",", names=True)
 
 
@@ -38,6 +33,7 @@ def compare_with_planck(lam_nm, flux, T=5778.0):
     Возвращает относительное отклонение в окрестности пика.
     """
     from . import planck
+
     lam_m = np.asarray(lam_nm) * 1e-9
     model = planck.B_lambda(lam_m, T)
     model_norm = model / np.max(model)
@@ -48,6 +44,7 @@ def compare_with_planck(lam_nm, flux, T=5778.0):
 def generate_synthetic_sun():
     """Генерирует синтетический спектр Солнца (для тестов/демо)."""
     from . import planck
+
     lam_nm = np.linspace(200, 2000, 500)
     B = planck.B_lambda(lam_nm * 1e-9, 5778.0)
     return lam_nm, B

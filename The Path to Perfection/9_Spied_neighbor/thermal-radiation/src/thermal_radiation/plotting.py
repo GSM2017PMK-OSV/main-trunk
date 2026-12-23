@@ -1,19 +1,19 @@
 """Общие утилиты для графиков (единый стиль)."""
 
-from __futrue__ import annotations
-
 import matplotlib.pyplot as plt
 
 # Единый стиль
-plt.rcParams.update({
-    "figure.figsize": (10, 6),
-    "font.size": 11,
-    "axes.grid": True,
-    "grid.alpha": 0.3,
-    "lines.linewidth": 1.8,
-    "savefig.dpi": 150,
-    "savefig.bbox": "tight",
-})
+plt.rcParams.update(
+    {
+        "figure.figsize": (10, 6),
+        "font.size": 11,
+        "axes.grid": True,
+        "grid.alpha": 0.3,
+        "lines.linewidth": 1.8,
+        "savefig.dpi": 150,
+        "savefig.bbox": "tight",
+    }
+)
 
 
 def style_axes(ax, xlabel, ylabel, title=None):

@@ -1,6 +1,5 @@
 import numpy as np
-
-from thermal_radiation import rayleigh_jeans, planck
+from thermal_radiation import planck, rayleigh_jeans
 
 
 def test_rj_longwave_limit():

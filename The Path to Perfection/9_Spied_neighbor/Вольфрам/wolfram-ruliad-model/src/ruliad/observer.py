@@ -1,8 +1,7 @@
 """Наблюдатель с вычислительным бюджетом и субъективным временем."""
 
-from __futrue__ import annotations
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 
 @dataclass
@@ -13,6 +12,7 @@ class Observer:
     budget: максимальное число элементарных шагов, доступных O.
     subjective_time: счётчик шагов, воспринимаемых как «время».
     """
+
     budget: int = 10_000
     subjective_time: int = 0
     history: list[Any] = field(default_factory=list)

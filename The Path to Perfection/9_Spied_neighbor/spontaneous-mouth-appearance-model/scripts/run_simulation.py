@@ -1,4 +1,5 @@
 """Прогон сводной модели и вывод результатов."""
+
 from smam.config import ModelConfig
 from smam.integrate import run_full_model
 

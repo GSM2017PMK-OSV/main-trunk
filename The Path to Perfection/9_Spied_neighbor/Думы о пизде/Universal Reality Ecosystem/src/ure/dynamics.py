@@ -1,11 +1,13 @@
 from .models import SystemState
 
+
 def _clip01(value: float) -> float:
     return max(0.0, min(1.0, value))
 
-def step_state(state: SystemState, target: SystemState,
-               learning_rate: float = 0.1,
-               disturbance: float = 0.0) -> SystemState:
+
+def step_state(
+    state: SystemState, target: SystemState, learning_rate: float = 0.1, disturbance: float = 0.0
+) -> SystemState:
     """Illustrative bounded first-order model; not a universal physical law."""
     if not 0.0 <= learning_rate <= 1.0:
         raise ValueError("learning_rate must be in [0, 1]")

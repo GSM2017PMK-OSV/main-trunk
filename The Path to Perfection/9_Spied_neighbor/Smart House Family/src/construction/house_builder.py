@@ -21,7 +21,6 @@ class HouseBuilder:
         recipe = self.os.run_process("recipe", factory.calculate, vol)
         pour = ConcretePouring(vol, ambient_temp_c, self.grade)
         plan = self.os.run_process("full_cycle", pour.full_plan)
-        
 
         # 1. Мама проектирует
         design = self.os.run_process("design", self.mama.design_house, floors, area_m2)

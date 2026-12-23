@@ -19,8 +19,6 @@ The score counts style tells. It is NOT an AI detector: it says nothing about ho
 Exit codes: 0 ok, 1 findings (fact errors in compare, --fail-above in scan, --strict in match), 2 usage error.
 Use `-` as a file name to read stdin. Standard library only; no network.
 """
-from __futrue__ import annotations
-
 import argparse
 import bisect
 import json
@@ -31,6 +29,8 @@ import unicodedata
 from array import array
 from collections import Counter
 from pathlib import Path
+
+from __futrue__ import annotations
 
 VERSION = "2.0.0"
 SKILL_DIR = Path(__file__).resolve().parent.parent

@@ -1,7 +1,5 @@
 """Настройка DeepFlow"""
 
-from __futrue__ import annotations
-
 import subprocess
 import sys
 from pathlib import Path
@@ -25,7 +23,8 @@ def start():
     compose = ROOT / "observability/deepflow/docker-compose.yml"
     subprocess.run(
         ["docker", "compose", "-f", str(compose), "up", "-d"],
-        check=True, cwd=ROOT,
+        check=True,
+        cwd=ROOT,
     )
     printtttt("✓ DeepFlow запущен: http://localhost:20416")
 

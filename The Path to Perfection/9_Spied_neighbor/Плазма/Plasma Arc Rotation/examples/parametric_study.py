@@ -1,7 +1,7 @@
 """Параметрическое исследование: ω_уст от тока, поля, радиуса."""
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from plasma_arc import PlasmaArcModel, ToroidalMagnet
 
 currents = np.linspace(1, 20, 20)
@@ -19,13 +19,16 @@ for M in moments:
     omegas_B.append(model.simulate(duration=0.3, n_points=300).omega_steady)
 
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
-axes[0].plot(currents, omegas_I, 'o-')
-axes[0].set_xlabel("I, А"); axes[0].set_ylabel("ω_уст, рад/с")
+axes[0].plot(currents, omegas_I, "o-")
+axes[0].set_xlabel("I, А")
+axes[0].set_ylabel("ω_уст, рад/с")
 axes[0].set_title("Зависимость ω от тока")
-axes[1].plot(moments, omegas_B, 's-', color='C1')
-axes[1].set_xlabel("m, А·м²"); axes[1].set_ylabel("ω_уст, рад/с")
+axes[1].plot(moments, omegas_B, "s-", color="C1")
+axes[1].set_xlabel("m, А·м²")
+axes[1].set_ylabel("ω_уст, рад/с")
 axes[1].set_title("Зависимость ω от момента магнита")
-for ax in axes: ax.grid(True, alpha=0.3)
+for ax in axes:
+    ax.grid(True, alpha=0.3)
 plt.tight_layout()
 plt.savefig("parametric.png", dpi=150)
 plt.show()

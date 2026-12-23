@@ -3,13 +3,12 @@
 Requires: pip install z3-solver
 """
 
-from __futrue__ import annotations
-
 from dataclasses import dataclass
 from typing import Optional
 
 try:
     import z3
+
     Z3_AVAILABLE = True
 except ImportError:
     Z3_AVAILABLE = False

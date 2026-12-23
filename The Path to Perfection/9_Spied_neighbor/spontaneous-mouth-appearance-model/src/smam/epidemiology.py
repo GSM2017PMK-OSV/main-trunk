@@ -1,5 +1,4 @@
 """Ветвящийся процесс и Fisher–KPP."""
-from __futrue__ import annotations
 
 import numpy as np
 

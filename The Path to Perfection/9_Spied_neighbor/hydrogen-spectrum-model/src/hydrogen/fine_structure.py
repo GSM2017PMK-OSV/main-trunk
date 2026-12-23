@@ -3,7 +3,8 @@
 Точная формула Дирака (кулоновское поле):
 E_{nj} = -E_I/n² · [1 + (α²/n²)(n/(j+1/2) - 3/4)]^{-1}
 """
-from .constants import E_I_EV, ALPHA
+
+from .constants import ALPHA, E_I_EV
 
 
 def energy_dirac_eV(n: int, j: float) -> float:

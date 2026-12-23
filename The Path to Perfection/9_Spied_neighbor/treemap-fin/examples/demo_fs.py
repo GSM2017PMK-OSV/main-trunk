@@ -1,8 +1,9 @@
 import sys
-from treemap.scanner import scan_path
-from treemap.squarified import squarify
+
 from treemap.aggregate import aggregate_small
 from treemap.render import render
+from treemap.scanner import scan_path
+from treemap.squarified import squarify
 
 
 def main():

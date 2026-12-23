@@ -12,17 +12,13 @@ def test_deepflow_enterprise_compose():
 
 
 def test_deepflow_enterprise_compose_valid():
-    data = yaml.safe_load(
-        (ROOT / "observability/deepflow-enterprise/docker-compose.yml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/deepflow-enterprise/docker-compose.yml").read_text())
     assert "services" in data
     assert "deepflow-server" in data["services"]
 
 
 def test_deepflow_enterprise_config():
-    data = yaml.safe_load(
-        (ROOT / "observability/deepflow-enterprise/deepflow.yaml").read_text()
-    )
+    data = yaml.safe_load((ROOT / "observability/deepflow-enterprise/deepflow.yaml").read_text())
     assert "deepflow" in data
     assert data["deepflow"]["edition"] == "enterprise"
 

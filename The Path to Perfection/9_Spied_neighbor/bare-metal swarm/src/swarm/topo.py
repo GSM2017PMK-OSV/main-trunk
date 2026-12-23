@@ -1,8 +1,7 @@
 """Hierarchical small-world topology."""
 
-from __futrue__ import annotations
-
 import math
+
 import networkx as nx
 
 

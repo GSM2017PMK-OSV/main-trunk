@@ -1,9 +1,8 @@
 """Правило переписывания и мультипутевые системы (Аксиома 2)."""
 
-from __futrue__ import annotations
-from dataclasses import dataclass
-from typing import Callable, Iterable, Iterator
 from collections import deque
+from dataclasses import dataclass
+from typing import Iterable, Iterator
 
 from .hypergraph import Hypergraph
 
@@ -11,13 +10,13 @@ from .hypergraph import Hypergraph
 @dataclass(frozen=True)
 class RewriteRule:
     """Правило: (LHS-рёбра) -> (RHS-рёбра)."""
+
     lhs: frozenset[frozenset[int]]
     rhs: frozenset[frozenset[int]]
     name: str = "unnamed"
 
     @classmethod
-    def from_pairs(cls, pairs: Iterable[tuple[Iterable[int], Iterable[int]]],
-                   name: str = "unnamed") -> "RewriteRule":
+    def from_pairs(cls, pairs: Iterable[tuple[Iterable[int], Iterable[int]]], name: str = "unnamed") -> "RewriteRule":
         lhs = frozenset(frozenset(p[0]) for p in pairs)
         rhs = frozenset(frozenset(p[1]) for p in pairs)
         return cls(lhs, rhs, name)

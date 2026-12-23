@@ -1,6 +1,7 @@
 """Solute transport through the BBB: convection-diffusion-reaction."""
 
 import numpy as np
+
 from .parameters import PhysiologicalParameters
 
 
@@ -14,8 +15,7 @@ class SoluteTransport:
         """J = P (C_blood - C_end) [mol/(m²·s)]."""
         return self.p.P_glucose * (C_blood - C_end)
 
-    def tissue_profile(self, r: np.ndarray, C_wall: float,
-                       u_mean: float, R: float | None = None) -> np.ndarray:
+    def tissue_profile(self, r: np.ndarray, C_wall: float, u_mean: float, R: float | None = None) -> np.ndarray:
         """
         Simplified 1D steady diffusion with consumption:
         D d²C/dr² - u_mean dC/dr - k C = 0

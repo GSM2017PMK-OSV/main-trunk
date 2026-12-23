@@ -1,7 +1,7 @@
 """Демонстрация критерия фальсификации Вольфрама."""
-from ruliad.hypercomputation import (
-    falsification_test, demo_undecidability, halting_oracle,
-)
+
+from ruliad.hypercomputation import (demo_undecidability, falsification_test,
+                                     halting_oracle)
 
 
 def main():

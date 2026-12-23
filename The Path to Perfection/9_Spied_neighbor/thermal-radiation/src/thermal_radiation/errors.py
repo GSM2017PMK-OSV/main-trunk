@@ -1,7 +1,5 @@
 """Кастомные исключения пакета."""
 
-from __futrue__ import annotations
-
 
 class ThermalRadiationError(Exception):
     """Базовое исключение пакета."""
