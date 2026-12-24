@@ -2,7 +2,6 @@
 # Repositories: 27
 # Cloud Processed File
 
-
 import json
 # Source: ALCW-classical-physics-hypothesis/Simulation.txt
 # -*- coding: utf-8 -*-
@@ -30,9 +29,7 @@ from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import SVR
-
 warnings.filterwarnings('ignore')
-
 class ModelType(Enum):
     """Типы доступных ML моделей"""
     RANDOM_FOREST = "random_forest"
@@ -623,52 +620,30 @@ opt_result = model.optimize_parameters(target_lambda=10.0, target_theta=200.0)
 model.add_experimental_data(source="эксперимент", lambda_val=5.0, theta_val=250.0)
 model.visualize_2d_comparison()
 model.visualize_3d_surface()
-
-
 # Source: ALCW-classical-physics-hypothesis/AIAgentScratch-master/gitignore.txt
 .venv
-
 # Source: ALCW-classical-physics-hypothesis/AIAgentScratch-master/requirements.txt
 openai
 langgraph
 IPython
-
-import os
-import pickle
-import sqlite3
-import warnings
-from datetime import datetime
-
-import matplotlib.pyplot as plt
 # Source: DFC_law/Simulation.txt
-import numpy as np
-import pandas as pd
 import tensorflow as tf
 from matplotlib.animation import FuncAnimation
-from mpl_toolkits.mplot3d import Axes3D
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
-from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVR
 from tensorflow import keras
 from tensorflow.keras import layers
-
-warnings.filterwarnings('ignore')
-
 class CrystalDefectModel:
     """
     Универсальная модель дефектообразования в кристаллических решетках
     с интеграцией машинного обучения и прогнозирования
-    
     def __init__(self):
         # Физические константы
         self.h = 6.626e-34  # Постоянная Планка
         self.kb = 1.38e-23  # Постоянная Больцмана
-        
         # Параметры по умолчанию для графена
-        self.default_params = {
             'a': 2.46e-10,  # параметр решетки (м)
             'c': 3.35e-10,  # межслоевое расстояние (м)
             'E0': 3.0e-20,  # энергия связи C-C (Дж)
@@ -677,7 +652,6 @@ class CrystalDefectModel:
             'T0': 2000,      # характеристическая температура (K)
             'crit_2D': 0.5,  # критическое значение для 2D
             'crit_3D': 1.0   # критическое значение для 3D
-        }
         # Инициализация ML моделей
         self.init_ml_models()
         # Инициализация базы данных
@@ -696,7 +670,6 @@ class CrystalDefectModel:
             layers.Dense(64, activation='relu', input_shape=(7,)),
             layers.Dense(64, activation='relu'),
             layers.Dense(1)
-        ])
         model.compile(optimizer='adam', loss='mse')
         return model
     def init_database(self):
@@ -722,7 +695,6 @@ class CrystalDefectModel:
             Lambda_crit FLOAT,
             result TEXT,
             notes TEXT
-        )
         ''')
         # Таблица с прогнозами моделей
         CREATE TABLE IF NOT EXISTS predictions (
@@ -750,7 +722,6 @@ class CrystalDefectModel:
         ''', ('graphene', *self.default_params.values()))
         self.conn.commit()
     def calculate_lambda(self, t, f, E, n, d, T, material='graphene'):
-        """
         Расчет параметра уязвимости Λ по формуле:
         Λ = (t*f) * (d/a) * (E/E0) * ln(n+1) * exp(-T0/T)
         # Получаем параметры материала
@@ -766,7 +737,6 @@ class CrystalDefectModel:
         Расчет критического значения Λ_crit с температурной поправкой
         if dimension == '2D':
             crit_value = params['crit_2D']
-        else:
             crit_value = params['crit_3D']
         # Температурная поправка
         Lambda_crit = crit_value * (1 + 0.0023 * (T - 300))
@@ -828,7 +798,6 @@ class CrystalDefectModel:
         # Генерация синтетических данных
         X, y = self.generate_synthetic_data(n_samples)
         # Разделение на обучающую и тестовую выборки
-        X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=0.2, random_state=42)
         # Масштабирование данных
         self.scaler = StandardScaler()
@@ -880,7 +849,6 @@ class CrystalDefectModel:
             E0 = 3.0e-20  # фиксированное значение для простоты
             Y = 1.0e12    # фиксированное значение для простоты
             T0 = 2000     # фиксированное значение для простоты
-            
             # Расчет Λ
             tau = t[i] * f[i]
             d_norm = d[i] / a
@@ -935,7 +903,6 @@ class CrystalDefectModel:
         if not self.models_trained:
             print("Модели не обучены. Сначала выполните train_ml_models() или load_ml_models()")
             return None
-        # Подготовка входных данных
         X = np.array([[t, f, E, n, d, T, Kx]])
         if model_type == 'rf':
             # Random Forest
@@ -993,8 +960,6 @@ class CrystalDefectModel:
         ax2d.set_xlabel('X (м)')
         ax2d.set_ylabel('Y (м)')
         ax2d.grid(True)
-        plt.tight_layout()
-        plt.show()
     def animate_defect_formation(self, material='graphene', frames=50):
         Анимация процесса образования дефекта
         size = 5
@@ -1003,7 +968,6 @@ class CrystalDefectModel:
         defect_idx = len(positions) // 2
         defect_pos = positions[defect_idx].copy()
         fig = plt.figure(figsize=(10, 5))
-        ax = fig.add_subplot(111, projection='3d')
         # Инициализация графика
         scatter = ax.scatter(positions[:,0], positions[:,1], positions[:,2], 
                            c='blue', s=50)
@@ -1037,7 +1001,6 @@ class CrystalDefectModel:
                 'n': 50,
                 'd': 5e-10,
                 'T': 300
-            }
         # Генерируем значения параметра
         param_values = np.logspace(np.log10(param_range[0]), 
                                  np.log10(param_range[1]), 50)
@@ -1070,7 +1033,6 @@ class CrystalDefectModel:
         plt.xlabel(f'{param_name} ({self.get_param_unit(param_name)})')
         plt.ylabel('Λ')
         plt.title(f'Зависимость Λ и Λ_crit от {param_name}\nМатериал: {material}, {dimension}')
-        plt.legend()
         plt.grid(True, which="both", ls="--")
     def get_param_unit(self, param_name):
         """Получение единиц измерения для параметра"""
@@ -1116,7 +1078,6 @@ class CrystalDefectModel:
             ))
         print(f"Добавлено {len(data)} экспериментов в базу данных")
 # Пример использования
-if __name__ == "__main__":
     # Создаем экземпляр модели
     model = CrystalDefectModel()
     # Добавляем материал (пример)
@@ -1189,16 +1150,8 @@ if __name__ == "__main__":
     # ani = model.animate_defect_formation()
     # from IPython.display import HTML
     # HTML(ani.to_jshtml())
-
-
 # Source: DFC_law/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: DFC_law/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: docs/requirements.txt
 mkdocs==1.6.1
 mike==2.1.3
@@ -1206,11 +1159,9 @@ markdown==3.7
 mkdocs-material==9.7.6
 Jinja2==3.1.6
 defusedxml==0.7.1
-
 # Markdown extensions
 Pygments==2.18.0
 pymdown-extensions==10.11.2
-
 # MkDocs plugins
 mkdocs-exclude-search==0.6.6
 mkdocs-exclude==1.0.2
@@ -1221,8 +1172,6 @@ mkdocs-meta-descriptions-plugin==3.0.0
 mkdocs-monorepo-plugin==1.1.0
 mkdocs-redirects==1.2.1
 mkdocs-rss-plugin==1.15.0
-
-
 # Source: docs/tools/requirements.txt
 argh
 beautifulsoup4
@@ -1230,28 +1179,20 @@ emoji
 requests
 tqdm
 xmltodict
-
-
 # Source: docs/theme/assets/fonts/OFL.txt
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 Copyright 2015 The Roboto Mono Project Authors (https://github.com/googlefonts/robotomono)
-
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://scripts.sil.org/OFL
-
-
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
 PREAMBLE
 The goals of the Open Font License (OFL) are to stimulate worldwide
 development of collaborative font projects, to support the font creation
 efforts of academic and linguistic communities, and to provide a free and
 open framework in which fonts may be shared and improved in partnership
 with others.
-
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
 fonts, including any derivative works, can be bundled, embedded,
@@ -1260,63 +1201,50 @@ names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
 requirement for fonts to remain under this license does not apply
 to any document created using the fonts or their derivatives.
-
 DEFINITIONS
 "Font Software" refers to the set of files released by the Copyright
 Holder(s) under this license and clearly marked as such. This may
 include source files, build scripts and documentation.
-
 "Reserved Font Name" refers to any names specified as such after the
 copyright statement(s).
-
 "Original Version" refers to the collection of Font Software components as
 distributed by the Copyright Holder(s).
-
 "Modified Version" refers to any derivative made by adding to, deleting,
 or substituting -- in part or in whole -- any of the components of the
 Original Version, by changing formats or by porting the Font Software to a
 new environment.
-
 "Author" refers to any designer, engineer, programmer, technical
 writer or other person who contributed to the Font Software.
-
 PERMISSION & CONDITIONS
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of the Font Software, to use, study, copy, merge, embed, modify,
 redistribute, and sell modified and unmodified copies of the Font
 Software, subject to the following conditions:
-
 1) Neither the Font Software nor any of its individual components,
 in Original or Modified Versions, may be sold by itself.
-
 2) Original or Modified Versions of the Font Software may be bundled,
 redistributed and/or sold with any software, provided that each copy
 contains the above copyright notice and this license. These can be
 included either as stand-alone text files, human-readable headers or
 in the appropriate machine-readable metadata fields within text or
 binary files as long as those fields can be easily viewed by the user.
-
 3) No Modified Version of the Font Software may use the Reserved Font
 Name(s) unless explicit written permission is granted by the corresponding
 Copyright Holder. This restriction only applies to the primary font name as
 presented to the users.
-
 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
 Software shall not be used to promote, endorse or advertise any
 Modified Version, except to acknowledge the contribution(s) of the
 Copyright Holder(s) and the Author(s) or with their explicit written
 permission.
-
 5) The Font Software, modified or unmodified, in part or in whole,
 must be distributed entirely under this license, and must not be
 distributed under any other license. The requirement for fonts to
 remain under this license does not apply to any document created using
 the Font Software.
-
 TERMINATION
 This license becomes null and void if any of the above conditions are
 not met.
-
 DISCLAIMER
 THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
@@ -1327,8 +1255,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
-
 # Source: docs/.github/styles/config/vocabularies/Codacy/accept.txt
 Agentlinter
 aligncheck
@@ -1455,69 +1381,40 @@ resync
 autoconfig
 Oxlint
 Oxc
-
-import os
-import pickle
-import sqlite3
-import warnings
-from datetime import datetime
-
-import matplotlib.pyplot as plt
 # Source: ETCP_theory/Simulation.txt
-import numpy as np
-import pandas as pd
 import plotly.graph_objects as go
-from mpl_toolkits.mplot3d import Axes3D
 from plotly.subplots import make_subplots
 from scipy.interpolate import griddata
-from scipy.optimize import minimize
 from sklearn.decomposition import PCA
-from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.model_selection import GridSearchCV, train_test_split
-from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import MinMaxScaler, StandardScaler
-from sklearn.svm import SVR
 from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
 from tensorflow.keras.layers import LSTM, Dense, Dropout
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.optimizers import Adam
-
-warnings.filterwarnings('ignore')
-
 class QuantumPhysicsMLModel:
     def __init__(self, config=None):
-        """
         Инициализация комплексной модели квантовой физики с ML
-        
         Параметры:
             config (dict): Конфигурация модели (опционально)
         # Физические параметры по умолчанию
         self.physical_params = {
             'n': 6.0, 'm': 9.0, 'kappa': 1.0, 'gamma': 0.1,
             'alpha': 1/137, 'h_bar': 1.0545718e-34, 'c': 299792458
-        }
         # Параметры аномалий для визуализации
         self.anomaly_params = [
             {"exp_factor": -0.24, "freq": 4, "z_scale": 2, "color": "#FF00FF"},
             {"exp_factor": -0.24, "freq": 7, "z_scale": 3, "color": "#00FFFF"},
             {"exp_factor": -0.24, "freq": 8, "z_scale": 2, "color": "#FFFF00"},
             {"exp_factor": -0.24, "freq": 11, "z_scale": 3, "color": "#FF4500"}
-        ]
         # ML модели и инструменты
-        self.ml_models = {}
-        self.scalers = {}
         self.db_connection = None
         self.history = []
         self.visualization_cache = {}
         # Настройки из конфига
         if config:
             self._configure_model(config)
-            
         # Инициализация компонентов
         self._init_components()
-    
     def _configure_model(self, config):
         """Применение конфигурации модели"""
         if 'physical_params' in config:
@@ -1538,7 +1435,6 @@ class QuantumPhysicsMLModel:
             ('scaler', StandardScaler()),
             ('pca', PCA(n_components=2)),
             ('model', RandomForestRegressor(n_estimators=200, random_state=42))
-        ])
         # Gradient Boosting для силы
         self.ml_models['gb_force'] = Pipeline([
             ('scaler', MinMaxScaler()),
@@ -1556,8 +1452,6 @@ class QuantumPhysicsMLModel:
             optimizer=Adam(learning_rate=0.001),
             loss='mse',
             metrics=['mae']
-        )
-        return model
     # === Физические расчеты ===
     def calculate_omega(self, n=None, m=None):
         """Расчет параметра Ω по ПДКИ с улучшенной формулой"""
@@ -1599,7 +1493,6 @@ class QuantumPhysicsMLModel:
             'type': 'calculation',
             'calculation': calc_type,
             'parameters': params,
-            'result': result,
             'model_version': '1.0'
         self.history.append(log_entry)
         # Сохранение в БД, если подключена
@@ -1608,21 +1501,15 @@ class QuantumPhysicsMLModel:
     # === Работа с базой данных ===
     def connect_database(self, db_path='quantum_ml.db'):
         """Подключение к SQLite базе данных с расширенной схемой"""
-        try:
             self.db_connection = sqlite3.connect(db_path)
             self._init_database_schema()
             print(f"Успешное подключение к базе данных: {db_path}")
-            return True
-        except Exception as e:
             print(f"Ошибка подключения: {str(e)}")
-            return False
     def _init_database_schema(self):
         """Инициализация расширенной схемы базы данных"""
         cursor = self.db_connection.cursor()
         # Таблица параметров
-        cursor.execute('''
         CREATE TABLE IF NOT EXISTS parameters (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
             n REAL, m REAL, kappa REAL, gamma REAL,
             alpha REAL, h_bar REAL, c REAL,
             timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -1637,7 +1524,6 @@ class QuantumPhysicsMLModel:
             FOREIGN KEY (param_id) REFERENCES parameters (id)
         # Таблица ML моделей
         CREATE TABLE IF NOT EXISTS ml_models (
-            name TEXT UNIQUE,
             type TEXT,
             params TEXT,
             metrics TEXT,
@@ -1654,7 +1540,6 @@ class QuantumPhysicsMLModel:
         """Сохранение результатов в базу данных"""
             cursor = self.db_connection.cursor()
             # Сохраняем параметры
-            cursor.execute('''
             INSERT INTO parameters (n, m, kappa, gamma, alpha, h_bar, c)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             ''', (params.get('n', self.physical_params['n']),
@@ -1670,7 +1555,6 @@ class QuantumPhysicsMLModel:
                 'omega': None,
                 'force': None,
                 'probability': None
-            }
             if calc_type == 'omega':
                 result_data['omega'] = result
             elif calc_type == 'force':
@@ -1685,9 +1569,7 @@ class QuantumPhysicsMLModel:
             print(f"Ошибка сохранения в БД: {str(e)}")
     def save_ml_model_to_db(self, model_name):
         """Сохранение ML модели в базу данных"""
-        if model_name not in self.ml_models:
             print(f"Модель {model_name} не найдена")
-        model = self.ml_models[model_name]
             # Сериализация модели
             model_blob = pickle.dumps(model)
             # Параметры модели
@@ -1724,7 +1606,6 @@ class QuantumPhysicsMLModel:
             print(f"Модель {model_name} загружена из БД")
             return model
             print(f"Ошибка загрузки модели: {str(e)}")
-            return None
     # === Генерация данных ===
     def generate_dataset(self, n_range=(1, 20), m_range=(1, 20), num_points=1000):
         Генерация расширенного набора данных для обучения
@@ -1776,8 +1657,6 @@ class QuantumPhysicsMLModel:
         features = ['n', 'm', 'n_m_ratio', 'n_plus_m']
         X = df[features].values
         y = df[target].values
-        # Разделение данных
-        X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=test_size, random_state=42)
         # Имя модели
         model_name = f"{model_type}_{target}_{datetime.now().strftime('%Y%m%d_%H%M')}"
@@ -1785,7 +1664,6 @@ class QuantumPhysicsMLModel:
         if model_type == 'random_forest':
             model = self._train_random_forest(X_train, y_train, X_test, y_test, 
                                             model_name, optimize)
-        elif model_type == 'svm':
             model = self._train_svm(X_train, y_train, X_test, y_test, 
                                  model_name, optimize)
         elif model_type == 'neural_net':
@@ -1794,7 +1672,6 @@ class QuantumPhysicsMLModel:
         elif model_type == 'gradient_boosting':
             model = self._train_gradient_boosting(X_train, y_train, X_test, y_test, 
                                                 model_name, optimize)
-        else:
             raise ValueError(f"Неизвестный тип модели: {model_type}")
         # Сохранение модели
         self.ml_models[model_name] = model
@@ -1850,10 +1727,6 @@ class QuantumPhysicsMLModel:
     def _train_neural_net(self, X_train, y_train, X_test, y_test, 
                          model_name, optimize):
         """Обучение нейронной сети"""
-        # Масштабирование данных
-        scaler = StandardScaler()
-        X_train_scaled = scaler.fit_transform(X_train)
-        X_test_scaled = scaler.transform(X_test)
         # Создание модели
         model = self._build_keras_model(input_dim=X_train.shape[1])
         # Коллбэки
@@ -1888,7 +1761,6 @@ class QuantumPhysicsMLModel:
             m (float): Параметр m
             return_confidence (bool): Возвращать оценку достоверности
             Прогнозируемое значение (и оценку достоверности, если requested)
-        # Подготовка входных данных
         input_data = np.array([[n, m, n/m, n+m]])
         # Прогнозирование
         if isinstance(model, Sequential):  # Keras модель
@@ -1938,7 +1810,6 @@ class QuantumPhysicsMLModel:
                 prob_preds = [self.predict(name, n, m) for name in prob_models]
                 results['probability'] = np.mean(prob_preds)
         self._log_prediction(n, m, method, results)
-        return results
     def _log_prediction(self, n, m, method, results):
         """Логирование прогнозирования"""
             'type': 'prediction',
@@ -1956,9 +1827,7 @@ class QuantumPhysicsMLModel:
             bounds (tuple): Границы для n и m ((n_min, n_max), (m_min, m_max))
             method (str): Метод оптимизации ('ml' или 'theory')
             Оптимальные значения n и m
-        if bounds is None:
             bounds = ((1, 20), (1, 20))
-        def objective(params):
             n, m = params
             # Проверка границ
             if not (bounds[0][0] <= n <= bounds[0][1]) or \
@@ -1971,14 +1840,12 @@ class QuantumPhysicsMLModel:
                     return (self.calculate_force(n, m) - target_value)**2
                 elif target_type == 'probability':
                     return (self.calculate_probability(n, m) - target_value)**2
-            else:
                 prediction = self.predict_physical(n, m, method='ml')
                 if target_type in prediction:
                     return (prediction[target_type] - target_value)**2
             return np.inf
         # Начальное приближение (середина диапазона)
         x0 = [np.mean(bounds[0]), np.mean(bounds[1])]
-        # Оптимизация
         result = minimize(objective, x0, bounds=bounds, 
                          method='L-BFGS-B', 
                          options={'maxiter': 100})
@@ -2008,7 +1875,6 @@ class QuantumPhysicsMLModel:
     def visualize_quantum_anomalies(self, save_path=None):
         """Визуализация квантовых аномалий в 3D"""
         fig = plt.figure(figsize=(18, 12))
-        ax = fig.add_subplot(111, projection='3d')
         for i, params in enumerate(self.anomaly_params):
             # Генерация спирали
             t = np.linspace(0, 25, 1500 + i*300)
@@ -2041,12 +1907,10 @@ class QuantumPhysicsMLModel:
         # Квантовые флуктуации
         fx, fy, fz = np.random.normal(0, 0.5, 3000), np.random.normal(0, 0.5, 3000), np.random.uniform(0, 12, 3000)
         ax.scatter(fx, fy, fz, s=2, alpha=0.05, color="cyan")
-        plt.legend()
         # Сохранение
         if save_path:
             plt.savefig(save_path, dpi=300)
             print(f"Визуализация сохранена в {save_path}")
-        plt.show()
     def visualize_physical_laws(self, law='omega', n_range=(1, 10), m_range=(1, 10), 
                              resolution=50, use_ml=False):
         Визуализация физических законов в 3D
@@ -2123,7 +1987,6 @@ class QuantumPhysicsMLModel:
                     line=dict(color='red')
                 ),
                 row=1, col=1
-            )
         # Metrics (MAE)
         if 'mae' in history:
                     y=history['mae'],
@@ -2210,8 +2073,6 @@ class QuantumPhysicsMLModel:
         # Очистка моделей
         self.ml_models.clear()
         print("Модель завершила работу")
-# Пример использования
-if __name__ == "__main__":
     # Инициализация модели
     config = {
         'physical_params': {
@@ -2251,16 +2112,8 @@ if __name__ == "__main__":
     model.export_data('quantum_ml_export.csv')
     # Завершение работы
     model.close()
-
-
 # Source: ETCP_theory/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: ETCP_theory/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: glossary/wordlist.txt
 albertvolkman
 alibaba
@@ -2305,7 +2158,6 @@ cncf's
 codebase
 codebases
 codefences
-config
 cpu
 cri
 critic
@@ -2337,7 +2189,6 @@ dockerhub
 docstrings
 eBPF
 edumco
-emoji
 engineerbetter
 entrypoint
 ephemerality
@@ -2362,7 +2213,6 @@ hackable
 handoffs
 HAProxy
 highlight
-hostname
 html
 http
 https
@@ -2406,7 +2256,6 @@ mkdn
 mtls
 multitenancy
 multitenant
-namespace
 namespaces
 navbar
 Nginx
@@ -2514,12 +2363,9 @@ TCP/IP
 UDP
 HTTP/3
 CLI
-CLIs
 SDK
 SDKs
 CRDs
-
-
 # Source: glossary/layouts/home.llms.txt
 {{- /*
   llms.txt index (https://llmstxt.org/), one per language at the site root.
@@ -2527,7 +2373,6 @@ CRDs
   Markdown version of each page. Mirrors the sitemap's rule of publishing only
   pages whose status is Completed. URLs are absolute because llms.txt is copied
   and cached by tools that drop its source URL.
-
   Reference design: Docsy v0.17.0 theme/layouts/index.llms.txt (Apache-2.0),
   https://github.com/google/docsy/blob/v0.17.0/theme/layouts/index.llms.txt
   Docsy's index lists the home page, main menu, and doc sections. A glossary
@@ -2543,20 +2388,14 @@ CRDs
 {{- $terms = sort $terms "RelPermalink" -}}
 {{- $sections := slice -}}
 {{- range .Site.Sections -}}
-  {{- if eq (lower (strings.TrimSpace (printf "%v" (default "" .Params.status)))) "completed" -}}
     {{- $sections = $sections | append . -}}
-  {{- end -}}
-{{- end -}}
 {{- $sections = sort $sections "RelPermalink" -}}
 {{- $homeURL := .Permalink -}}
 {{- with .OutputFormats.Get "markdown" }}{{ $homeURL = .Permalink }}{{ end -}}
 # {{ .Site.Title | strings.TrimSpace }}
-
 > {{ .Site.Params.description | strings.TrimSpace | replaceRE `\s+` " " }}
-
 Every link below points to the Markdown version of a page; remove the trailing `index.md` for the HTML version.
 Definitions are licensed under CC BY 4.0.
-
 ## Terms
 {{ range $terms }}
 {{- $url := .Permalink }}
@@ -2570,30 +2409,19 @@ Definitions are licensed under CC BY 4.0.
 {{- with findRE `(?s)<p>.*?</p>` .Content 1 }}{{ $summary = index . 0 | plainify | htmlUnescape | strings.TrimSpace | replaceRE `\s+` " " | truncate 160 | htmlUnescape }}{{ end }}
 - [{{ .Title | strings.TrimSpace }}]({{ $url }}){{ with $summary }}: {{ . }}{{ end }}
 {{- end }}
-
 ## About this glossary
-
 - [{{ .Title | strings.TrimSpace }}]({{ $homeURL }})
 {{- range $sections }}
-{{- $url := .Permalink }}
-{{- with .OutputFormats.Get "markdown" }}{{ $url = .Permalink }}{{ end }}
 - [{{ .Title | strings.TrimSpace }}]({{ $url }})
-{{- end }}
 {{- $others := slice }}
 {{- range .Site.Sites }}{{ if ne .Language.Lang $.Site.Language.Lang }}{{ $others = $others | append . }}{{ end }}{{ end }}
 {{- with $others }}
-
 ## Optional
 {{ range . }}
 {{- $label := .Language.LanguageName }}
 {{- $title := .Title | strings.TrimSpace }}
 {{- with .Home.OutputFormats.Get "LLMS" }}
 - [{{ $label }}]({{ .Permalink }}): {{ $title }}
-{{- end }}
-{{- end }}
-{{- end }}
-
-
 # Source: glossary/content/es/.wordlist.txt
 accionables
 Add
@@ -2649,7 +2477,6 @@ CI
 cifrada
 CLA
 Client
-CLIs
 Cloud
 clúster
 clústeres
@@ -2679,7 +2506,6 @@ CRI
 CRM
 Daniel
 Datadog
-DBaaS
 declarativamente
 DEFINITION
 delivery
@@ -2687,7 +2513,6 @@ Deployment
 deployments
 Deprecated
 despliegue
-dev
 development
 DevOps
 DevSecOps
@@ -2696,7 +2521,6 @@ directly
 Docs
 draft
 Dropbox
-eBPF
 edit
 ej
 empoderen
@@ -2730,7 +2554,6 @@ gateway
 GB
 GCP
 Git
-GitHub
 GitOps
 glossary
 Gmail
@@ -2742,7 +2565,6 @@ Heroku
 hide
 hipervisor
 HTTP
-https
 IaaS
 IaC
 iamnoah
@@ -2753,11 +2575,9 @@ Initiative
 inmutable
 integration
 interface
-io
 issue
 issues
 Jason
-Jihoon
 jmo
 join
 Jones
@@ -2772,7 +2592,6 @@ layout
 Left
 License
 link
-localizations
 logs
 loop
 Mail
@@ -2780,7 +2599,6 @@ main
 maintainer
 markdown
 Martinez
-md
 menu
 Mercurial
 mesh
@@ -2799,8 +2617,6 @@ monitoreará
 monitoreo
 Morgan
 mTLS
-multitenancy
-multitenant
 NASDAQ
 Native
 needed
@@ -2829,7 +2645,6 @@ Política
 portable
 pr
 preestrenar
-prem
 premises
 Preview
 proactiva
@@ -2843,13 +2658,11 @@ PRs
 pull
 Quiceno
 Ramer
-RBAC
 RDS
 relevantes
 Reliability
 reprogramados
 request
-requests
 resiliencia
 Rodolfo
 Runtime
@@ -2857,13 +2670,11 @@ SaaS
 Salesforce
 SCE
 scripts
-SDK
 search
 Secure
 security
 Seokho
 Server
-Serverless
 service
 Shift
 sign
@@ -2873,7 +2684,6 @@ sobreescriba
 Sockets
 Spanish
 spell
-sre
 SSL
 stack
 Started
@@ -2887,7 +2697,6 @@ Subversion
 supercomputadoras
 system
 tags
-TCP
 technology
 TEMPLATE
 term
@@ -2904,7 +2713,6 @@ Transport
 triaging
 true
 trunk
-txt
 update
 URL
 Value
@@ -2917,40 +2725,24 @@ virtualizados
 VM
 vs
 weight
-wifi
 Word
-wordlist
 work
-www
 Yahoo
 YAML
 you
 your
-
-
 # Source: IceModelGUI/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 from matplotlib import cm
-import sqlite3
-import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
 from flask import Flask, jsonify, request
 import tkinter as tk
 from tkinter import ttk
 import joblib
-import json
-import os
-
 class IceCrystalModel:
-    def __init__(self):
         self.base_params = {
             'R': 2.76,       # Å (O-O distance)
             'k': 0.45,       # Å/rad (spiral step)
             'lambda_crit': 8.28,
             'P_crit': 31.0   # kbar
-        }
         self.ml_model = None
         self.db_conn = None
         self.init_db()
@@ -2959,21 +2751,16 @@ class IceCrystalModel:
         """Initialize SQLite database"""
         self.db_conn = sqlite3.connect('ice_phases.db')
         cursor = self.db_conn.cursor()
-        cursor.execute('''
             CREATE TABLE IF NOT EXISTS simulations (
                 id INTEGER PRIMARY KEY,
                 params TEXT,
                 results TEXT,
                 timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
-            )
-        ''')
-        self.db_conn.commit()
     def load_ml_model(self):
         """Load or train ML model"""
         model_path = 'ice_phase_predictor.joblib'
         if os.path.exists(model_path):
             self.ml_model = joblib.load(model_path)
-        else:
             # Generate synthetic training data if no model exists
             X = np.random.rand(100, 3) * np.array([50, 300, 10])  # P, T, angle
             y = X[:, 0] * 0.3 + X[:, 1] * 0.1 + np.random.normal(0, 5, 100)
@@ -2984,7 +2771,6 @@ class IceCrystalModel:
         """Run crystal simulation with given parameters"""
         if params is None:
             params = self.base_params.copy()
-        
         # Generate crystal structure
         phi = np.linspace(0, 8*np.pi, 1000)
         x = params['R'] * np.cos(phi)
@@ -3006,7 +2792,6 @@ class IceCrystalModel:
             'z_rot': z_rot.tolist(),
             'T': T.tolist()
         })))
-        return {
             'coordinates': np.column_stack((x_rot, y_rot, z_rot)),
             'temperature': T,
             'params': params
@@ -3015,8 +2800,6 @@ class IceCrystalModel:
         return self.ml_model.predict([[pressure, temp, angle]])[0]
     def visualize(self, results):
         """3D visualization of results"""
-        fig = plt.figure(figsize=(14, 10))
-        ax = fig.add_subplot(111, projection='3d')
         coords = results['coordinates']
         T = results['temperature']
         sc = ax.scatter(coords[:,0], coords[:,1], coords[:,2], c=T, cmap='plasma', s=10)
@@ -3025,14 +2808,12 @@ class IceCrystalModel:
         ax.set_ylabel('Y (Å)')
         ax.set_zlabel('Z (Å)')
         ax.set_title(f"Crystal Structure Simulation\n(P={results['params'].get('P_crit', 31)} kbar)")
-        plt.show()
 class IceModelGUI:
     def __init__(self, model):
         self.model = model
         self.root = tk.Tk()
         self.root.title("Ice Phase Model Controller")
         self.create_widgets()
-    
     def create_widgets(self):
         # Parameter controls
         ttk.Label(self.root, text="R (Å):").grid(row=0, column=0)
@@ -3069,7 +2850,6 @@ class IceModelGUI:
             self.p_var.get(),
             self.t_var.get(),
             211  # Fixed angle for prediction
-        )
         self.prediction_var.set(f"Predicted value: {prediction:.2f}")
 # REST API
 app = Flask(__name__)
@@ -3103,45 +2883,28 @@ def run_system():
     api_thread.start()
     # Run GUI main loop
     gui.root.mainloop()
-if __name__ == "__main__":
     run_system()
-
-
 # Source: IceModelGUI/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: IceModelGUI/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: learnxinyminutes-docs/LICENSE.txt
 Creative Commons Legal Code
-
 Attribution-ShareAlike 3.0 Unported
-
     CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
     LEGAL SERVICES. DISTRIBUTION OF THIS LICENSE DOES NOT CREATE AN
     ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
     INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
     REGARDING THE INFORMATION PROVIDED, AND DISCLAIMS LIABILITY FOR
     DAMAGES RESULTING FROM ITS USE.
-
-License
-
 THE WORK (AS DEFINED BELOW) IS PROVIDED UNDER THE TERMS OF THIS CREATIVE
 COMMONS PUBLIC LICENSE ("CCPL" OR "LICENSE"). THE WORK IS PROTECTED BY
 COPYRIGHT AND/OR OTHER APPLICABLE LAW. ANY USE OF THE WORK OTHER THAN AS
 AUTHORIZED UNDER THIS LICENSE OR COPYRIGHT LAW IS PROHIBITED.
-
 BY EXERCISING ANY RIGHTS TO THE WORK PROVIDED HERE, YOU ACCEPT AND AGREE
 TO BE BOUND BY THE TERMS OF THIS LICENSE. TO THE EXTENT THIS LICENSE MAY
 BE CONSIDERED TO BE A CONTRACT, THE LICENSOR GRANTS YOU THE RIGHTS
 CONTAINED HERE IN CONSIDERATION OF YOUR ACCEPTANCE OF SUCH TERMS AND
 CONDITIONS.
-
 1. Definitions
-
  a. "Adaptation" means a work based upon the Work, or upon the Work and
     other pre-existing works, such as a translation, adaptation,
     derivative work, arrangement of music or other alterations of a
@@ -3230,17 +2993,14 @@ CONDITIONS.
     fixation and reproducing fixations of the Work, including storage of a
     protected performance or phonogram in digital form or other electronic
     medium.
-
 2. Fair Dealing Rights. Nothing in this License is intended to reduce,
 limit, or restrict any uses free from copyright or rights arising from
 limitations or exceptions that are provided for in connection with the
 copyright protection under copyright law or other applicable laws.
-
 3. License Grant. Subject to the terms and conditions of this License,
 Licensor hereby grants You a worldwide, royalty-free, non-exclusive,
 perpetual (for the duration of the applicable copyright) license to
 exercise the rights in the Work as stated below:
-
  a. to Reproduce the Work, to incorporate the Work into one or more
     Collections, and to Reproduce the Work as incorporated in the
     Collections;
@@ -3254,14 +3014,12 @@ exercise the rights in the Work as stated below:
     in Collections; and,
  d. to Distribute and Publicly Perform Adaptations.
  e. For the avoidance of doubt:
-
      i. Non-waivable Compulsory License Schemes. In those jurisdictions in
         which the right to collect royalties through any statutory or
         compulsory licensing scheme cannot be waived, the Licensor
         reserves the exclusive right to collect such royalties for any
         exercise by You of the rights granted under this License;
     ii. Waivable Compulsory License Schemes. In those jurisdictions in
-        which the right to collect royalties through any statutory or
         compulsory licensing scheme can be waived, the Licensor waives the
         exclusive right to collect such royalties for any exercise by You
         of the rights granted under this License; and,
@@ -3270,16 +3028,13 @@ exercise the rights in the Work as stated below:
         Licensor is a member of a collecting society that administers
         voluntary licensing schemes, via that society, from any exercise
         by You of the rights granted under this License.
-
 The above rights may be exercised in all media and formats whether now
 known or hereafter devised. The above rights include the right to make
 such modifications as are technically necessary to exercise the rights in
 other media and formats. Subject to Section 8(f), all rights not expressly
 granted by Licensor are hereby reserved.
-
 4. Restrictions. The license granted in Section 3 above is expressly made
 subject to and limited by the following restrictions:
-
  a. You may Distribute or Publicly Perform the Work only under the terms
     of this License. You must include a copy of, or the Uniform Resource
     Identifier (URI) for, this License with every copy of the Work You
@@ -3376,9 +3131,7 @@ subject to and limited by the following restrictions:
     applicable national law, to enable You to reasonably exercise Your
     right under Section 3(b) of this License (right to make Adaptations)
     but not otherwise.
-
 5. Representations, Warranties and Disclaimer
-
 UNLESS OTHERWISE MUTUALLY AGREED TO BY THE PARTIES IN WRITING, LICENSOR
 OFFERS THE WORK AS-IS AND MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY
 KIND CONCERNING THE WORK, EXPRESS, IMPLIED, STATUTORY OR OTHERWISE,
@@ -3387,15 +3140,12 @@ FITNESS FOR A PARTICULAR PURPOSE, NONINFRINGEMENT, OR THE ABSENCE OF
 LATENT OR OTHER DEFECTS, ACCURACY, OR THE PRESENCE OF ABSENCE OF ERRORS,
 WHETHER OR NOT DISCOVERABLE. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION
 OF IMPLIED WARRANTIES, SO SUCH EXCLUSION MAY NOT APPLY TO YOU.
-
 6. Limitation on Liability. EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE
 LAW, IN NO EVENT WILL LICENSOR BE LIABLE TO YOU ON ANY LEGAL THEORY FOR
 ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE OR EXEMPLARY DAMAGES
 ARISING OUT OF THIS LICENSE OR THE USE OF THE WORK, EVEN IF LICENSOR HAS
 BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
 7. Termination
-
  a. This License and the rights granted hereunder will terminate
     automatically upon any breach by You of the terms of this License.
     Individuals or entities who have received Adaptations or Collections
@@ -3412,15 +3162,12 @@ BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
     required to be, granted under the terms of this License), and this
     License will continue in full force and effect unless terminated as
     stated above.
-
 8. Miscellaneous
-
  a. Each time You Distribute or Publicly Perform the Work or a Collection,
     the Licensor offers to the recipient a license to the Work on the same
     terms and conditions as the license granted to You under this License.
  b. Each time You Distribute or Publicly Perform an Adaptation, Licensor
     offers to the recipient a license to the original Work on the same
-    terms and conditions as the license granted to You under this License.
  c. If any provision of this License is invalid or unenforceable under
     applicable law, it shall not affect the validity or enforceability of
     the remainder of the terms of this License, and without further action
@@ -3451,10 +3198,7 @@ BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
     additional rights are deemed to be included in the License; this
     License is not intended to restrict the license of any rights under
     applicable law.
-
-
 Creative Commons Notice
-
     Creative Commons is not a party to this License, and makes no warranty
     whatsoever in connection with the Work. Creative Commons will not be
     liable to You or any party on any legal theory for any damages
@@ -3463,7 +3207,6 @@ Creative Commons Notice
     license. Notwithstanding the foregoing two (2) sentences, if Creative
     Commons has expressly identified itself as the Licensor hereunder, it
     shall have all rights and obligations of Licensor.
-
     Except for the limited purpose of indicating to the public that the
     Work is licensed under the CCPL, Creative Commons does not authorize
     the use by either party of the trademark "Creative Commons" or any
@@ -3473,15 +3216,10 @@ Creative Commons Notice
     guidelines, as may be published on its website or otherwise made
     available upon request from time to time. For the avoidance of doubt,
     this trademark restriction does not form part of the License.
-
     Creative Commons may be contacted at https://creativecommons.org/.
-
-
 # Source: learnxinyminutes-docs/lint/requirements.txt
 yamllint
 pyyaml
-
-
 # Source: math/preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026/verification/rows.txt
 0 7181518 05:-849651 07:-2958744 15:751659 16:-43084 17:-146216 32:720949 35:-127514
   42:222437 43:-262822 53:-117700 61:-55024 71:-166049
@@ -3503,8 +3241,6 @@ pyyaml
   64:1062416 65:11745 67:611312 72:-480776 73:20459 74:316925 76:37092
 7 1441784 07:3441286 08:-6097155 37:-1002399 47:-251321 58:1143225 66:-17397 71:-1007464
   73:-662286 76:-344621 78:-1115284
-
-
 # Source: math/preprints/A-counterexample-to-integer-degree-harmonic-dimension-comparison-September-25-2026/verification/counting-check-output.txt
 parameters: {'m': 15, 's': 8, 'k': 50000, 'q': '101/100', 'c': '147/1000', 'epsilon': '1/100', 'alpha_squared': '99853/100000'}
 degrees checked individually: 49964 50212
@@ -3515,12 +3251,8 @@ strict surplus= 5895695327978147822684719048311498859195231499531297860
 ratio= 1.0001260310380293
 exact count proves (3): True
 seconds= 3.369108321145177
-
-
 # Source: math/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/verification/requirements.txt
 python-flint==0.9.0
-
-
 # Source: math/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026/verification/certificate-output.txt
 41 40
 [1, 6, 22, 32, 32, 4, 37, 27, 19, 9, 26, 6, 32, 4, 4, 4, 33, 2, 12, 24, 36]
@@ -3531,12 +3263,8 @@ python-flint==0.9.0
 139 9
 [1, 40, 61, 0, 51, 49, 50, 50, 107, 89, 57, 84, 54, 20, 40, 37, 60, 126, 44, 44, 97]
 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 20, 1]
-
-
 # Source: math/preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/verification/requirements.txt
 sympy==1.14.0
-
-
 # Source: math/preprints/Snaky-in-21-Maker-moves-September-25-2026/verification/certificate.txt
 6 14 4:100 5:101
 7 05 6:001 6:405
@@ -4260,41 +3988,11 @@ sympy==1.14.0
 725 78 459:46C 579:7B9 581:6BC 654:44B 661:033 677:6AC 682:7CB 694:42D 696:022 698:6BC 709:022 710:043 715:32C 717:7DC 718:022 724:6CF
 726 87 459:136 579:46B 581:133 654:144 661:5C3 677:33A 682:44C 694:122 696:5D2 698:33B 709:5D2 710:5C4 715:032 717:43D 718:5D2 724:5F2
 727 88 648:043 648:134 648:33C 648:44D 708:100 708:2G0 708:40G 708:7GG 712:033 712:133 712:2D3 712:33D 712:43D 712:5D3 712:6DD 712:7DD 713:2D3 713:33D 713:43D 713:5D3 725:011 725:111 725:2F1 725:31F 725:41F 725:5F1 725:6FF 725:7FF 726:111 726:2F1 726:41F 726:6FF
-
-
 # Source: math/preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/verification/requirements.txt
 # Exact polynomial algebra and formal differentiation. Other principal checks
 # use only Python's standard library. Optional diagnostics are not run.
-sympy==1.14.0
-
-
 # Source: math/preprints/Uniform-Stability-of-the-Spherical-Laughlin-Gap-October-5-2026/verification/rows.txt
-0 7181518 05:-849651 07:-2958744 15:751659 16:-43084 17:-146216 32:720949 35:-127514
-  42:222437 43:-262822 53:-117700 61:-55024 71:-166049
-1 -112991 05:142772 06:-142342 07:527055 08:50742 16:197917 18:-18343 24:5764 27:-21183
-  32:75832 35:-6115 45:2660 53:-9455 61:-27091 63:-3494 71:479 72:-15331
-1 -4247311 05:-12207250 06:-14064191 07:-14063663 08:-15662679 16:483831 18:3987214
-  24:-814558 27:888887 32:966462 35:145978 45:-171722 53:34350 61:389319 63:97603
-  71:412447 72:-53786
-2 3438746 14:6689266 15:6620205 16:6625065 17:4969272 18:4878238 27:-1387380 36:-586188
-  37:344087 42:-1120634 45:-318530 46:559169 55:157455 61:1207103 63:211617 64:33240
-  71:577001 73:-142578
-5 -98645 05:-2719776 08:-8519913 14:-949523 17:-1952105 18:-1562606 28:-8919966 32:248826
-  35:-1017623 37:3656005 38:-2081871 42:-33163 43:-305905 46:35677 47:-1320749
-  48:-1040378 53:502094 55:1060633 58:-998003 61:-113617 63:184919 64:209239 65:-68198
-  67:-266297 72:-606696 73:-563620 74:437345 76:-432189
-5 -3160276 05:-1698129 08:10575875 14:-252576 17:-8002616 18:22592844 28:7370640
-  32:289294 35:1400647 37:1987740 38:4030699 42:-1731401 43:-1034062 46:-1106371
-  47:-1257051 48:1461735 53:1408149 55:1136847 58:1878501 61:-2838516 63:-734099
-  64:1062416 65:11745 67:611312 72:-480776 73:20459 74:316925 76:37092
-7 1441784 07:3441286 08:-6097155 37:-1002399 47:-251321 58:1143225 66:-17397 71:-1007464
-  73:-662286 76:-344621 78:-1115284
-
-
 # Source: math/preprints/Universal-optimality-of-the-triangular-lattice-September-23-2026/verification/requirements.txt
-python-flint==0.9.0
-
-
 # Source: math/preprints/Cycle-clique-Ramsey-numbers-September-25-2026/verification/data/expected-output.txt
 5 0 4 3
 6 0 8 6
@@ -4309,8 +4007,6 @@ python-flint==0.9.0
 15 0 597 4
 16 0 468 0
 17 0 878 1
-
-
 # Source: math/preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/verification/data/profile_tables.txt
 ```
 5   26797227 21421001 5128970 9234452 692060 4904060 -868991 3430822 -1620202 2642536 -1572003 1611382 -790463 573913 -196263 125941 -28650 17140
@@ -4330,9 +4026,6 @@ python-flint==0.9.0
 800   114390772 63949520 33959789 20265973 11129205 6354835 3302519 1693517 778655 305292 118236
 827   126357200 73807375 40646383 25693312 14417512 9123323 4734690 2955541 1274070 786030 225052 144665
 840   140455073 85610577 50361189 33435466 20391097 13705759 8022488 5381807 2815510 1892888 793925 548406 137909 116217
-```
-
-```
 1000s_1   P   E   J  V_lo V_hi    base
 5         1   0   0    3    4      7
 17        1   0   0    2    3      7
@@ -4351,39 +4044,26 @@ python-flint==0.9.0
 800       1   5   0    1    0    191
 827       1   6   0    1    1    177
 840       1   6   0    1    1    176
-```
-
-
 # Source: math/preprints/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026/verification/data/requirements.txt
 mpmath==1.3.0
-
-
 # Source: math/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026/verification/checks/README.txt
 EXACT SIGN VERIFICATION
-
 Run from the verification/ directory. Requirements: Python 3 with its standard
 library, a C++17 compiler providing GCC-compatible bits/stdc++.h, and Boost
 multiprecision headers. The C++ code requires at least 32-bit int and 64-bit
 long long. Keep C++ and Python assertions enabled.
-
 Complete checks:
-
   mkdir -p artifacts
   g++ -std=c++17 -O3 -UNDEBUG checks/certificate.cpp -o artifacts/certificate
   ./artifacts/certificate
   ./artifacts/certificate b
   python3 checks/small_polynomials.py
-
 Success requires every command to exit with status 0. The two C++ runs write
 progress to stderr and end with these lines, respectively:
-
   done 4479 19 lp=2074 lt=166
   done 1935 20 lp=871 lt=97
-
 LIGHTWEIGHT CHECK
-
   python3 checks/verify.py
-
 This requires g++ with UndefinedBehaviorSanitizer. It checks the scalar
 polynomials and safety harness, validates the source extracted from
 checks/certificate-source.txt, and validates checks/full-runs.json against the recorded
@@ -4391,8 +4071,6 @@ checks/logs/paper-mode-a.log and paper-mode-b.log. It does not repeat the full
 C++ traversals. Success is exit status 0 with a receipt at
 artifacts/checks/verification.json; generated binaries and logs are written
 under artifacts/checks/.
-
-
 # Source: math/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026/verification/checks/certificate-source.txt
     #include<bits/stdc++.h>
     #include<boost/multiprecision/cpp_int.hpp>
@@ -4428,7 +4106,6 @@ under artifacts/checks/.
      // b smaller
      for(int j=0;j<S(n);j++)for(int k=0;k<S(n);k++){RR B=b(j,k);if(B==0)continue;for(int i=0;i<S(m);i++){
        RR*z=&c(w[i*S(n)+j],0); for(int h=0;h<S(m);h++) z[w[h*S(n)+k]]+=a(i,h)*B;
-     }}
      c.den=a.den*b.den;return c;
     }
     P operator*(RR r,P a){for(auto&x:a.b)x*=r;return a;}
@@ -4436,7 +4113,6 @@ under artifacts/checks/.
     P lift(P a,int d){while(a.d<d)a=a*ones(1);return a;}
     P operator+(P a,P const&b){if(a.d<b.d)a=lift(a,b.d); if(b.d<a.d)return a+lift(b,a.d);RR g=gcdB(a.den,b.den), r=a.den/g,h=b.den/g;for(int i=0;i<a.b.size();i++)a.b[i]=a.b[i]*h+b.b[i]*r;a.den*=h;return a;}
     P operator-(P a,P const&b){return a+(R(-1)*b);}
-    
     using shape=array<V,4>;// stores scaled vertex coordinates
     shape start(){shape m={};for(int i=0;i<4;i++)for(int j=0;j<=i;j++)m[i][j]=12*(1<<24)/(i+1);return m;}
     const int had[3][4]={{1,1,-1,-1},{1,-1,1,-1},{1,-1,-1,1}};
@@ -4448,7 +4124,6 @@ under artifacts/checks/.
      P u=x[0]*x[1]*x[2];
      P a=x[0]*x[0],b=x[1]*x[1],c=x[2]*x[2],t=a+b+c,s=t*t,p=a*b+a*c+b*c;
      return {ones(0),t,u,s,p,u*t,s*t,p*t,u*u};
-    }
     P dot(vector<R>&c,vector<P>&x,P&z){
      int i=c.size()-1;while(!c[i])i--;
      // efficiently 
@@ -4456,10 +4131,8 @@ under artifacts/checks/.
      for(int j=0;j<=i;j++){if(c[j]){
      P r=x[j];while(r.d<d)r=r*z;sum=sum+c[j]*r;}}
      return divi(sum,1000);
-    }
     struct dat{shape a,b; P K; vector<P>N;vector<P>D;P t;
     int k;
-    };
     int mode=0;P operator*(P a,R r){return r*a;} // move earlier
     // subdivide coefficients homogeneous actual
     P sub(P const&o,bool y,int i,int j){//replace vertex i by midpoint i,j. new poly o(old) old variable w_i=w_i'/2 and w_j=w_j'+w_i'/2
@@ -4470,9 +4143,7 @@ under artifacts/checks/.
      int H=id(d,q);if(!y){RR*x=&r(H,0);for(int n=0;n<S(d);n++)x[n]+=c*o(u,n);}
      else for(int n=0;n<S(d);n++) r(n,H)+=c*o(n,u);
      c=(c*q[j])/(2*(b+1));q[i]++;q[j]--;
-     }}
      r.den=o.den*(1<<d); return r;
-    }
     // initialization Taylor lower
     static dat make(){
      shape a=start();
@@ -4504,14 +4175,11 @@ under artifacts/checks/.
      r.t=r.t+up*q-divi(m*z,2);
      }while(next_permutation(idx.begin(),idx.end()));
      return r;
-    }
     dat sub(dat const&a,bool y,int i,int j){
      dat r={a.a,a.b,sub(a.K,y,i,j),{},{},a.t.b.empty()?a.t:sub(a.t,y,i,j),a.k};
      V&b=y?r.b[i]:r.a[i];for(int h=0;h<4;h++)b[h]=(b[h]+(y?r.b[j][h]:r.a[j][h]))/2;
      for(int n=0;n<a.N.size();n++){r.N.push_back(sub(a.N[n],y,i,j));r.D.push_back(sub(a.D[n],y,i,j));} return r;
-    }
     int nodes=0,lp=0,lt=0,depth=0;
-    
     using Mat=vector<vector<R>>;
     map<pair<int,int>,Mat> T;
     Mat const&ev(int x,int y){ if(T.count({x,y}))return T[{x,y}]; 
@@ -4558,13 +4226,10 @@ under artifacts/checks/.
      RR big=o.den;
      for(int i=0;i<o.b.size();i++)if(o.b[i]<0){assert(w.b[i]>0);
      RR a=-o.b[i]*fac,v=w.b[i]*big;if(a>c*v)c=(a+v-1)/v;
-     }
      cost+=c;F=F+f;
-     }
      P bound=ones(0);bound.den=Budget;bound=cost*bound;
      auto K=r.K+F-bound;
      return *min_element(K.b.begin(),K.b.end())>=0;
-    }
     bool uniform(shape const&a){for(auto&v:a)if(v[3]==3*(1<<24))return true;return false;}
     bool goodT(P const&t){return *min_element(t.b.begin(),t.b.end())>=0;}
     void run(dat r,int d){
@@ -4577,50 +4242,33 @@ under artifacts/checks/.
      using Z=tuple<R,bool,int,int>;Z z(-1,false,-1,-1);
      for(bool y:{false,true}) for(int i=0;i<4;i++)for(int j=0;j<i;j++){shape&a=y?r.b:r.a;R w=0;for(int u=0;u<4;u++)w+=(a[i][u]-a[j][u])*(a[i][u]-a[j][u]);if(a[i][3]==3*(1<<24)||a[j][3]==3*(1<<24))w*=16;z=max(z,Z(w,y,i,j));}
      auto [w,y,i,j]=z;run(sub(r,y,j,i),d+1);run(sub(r,y,i,j),d+1);
-    }
     int main(int argc,char**argv){init();mode=argc>1;run(make(),0);cerr<<"done "<<nodes<<" "<<depth<<" lp="<<lp<<" lt="<<lt<<"\n";}
-
-
 # Source: math/preprints/Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026/verification/data/certificate-record.txt
 ## Current verification: October 2, 2026
-
 The unchanged computation was compiled and executed anew from the preserved baseline snapshot, with output in a fresh directory outside that snapshot. The current article contains the same four computation source files, with exactly the SHA-256 hashes listed in the historical source table below. No numerical specification, executable source, assertion, precision or mesh parameter changed in the editorial revision.
-
 The documented wrapper was invoked with isolated Python and a fresh `--output-dir`. Its actual receipt records the interval `2026-10-02T19:31:30.067520+00:00` through `2026-10-02T19:32:49.857686+00:00`, compilation exit 0, certificate exit 0, wrapper exit 0, `stage_validation.passed: true`, `terminal_OK: true`, and matching before/after source hashes. The observed outer command also exited 0. Compilation produced an empty log. The wrapper's elapsed time was 79.7876 seconds; the child's full-certificate timer was 72.598 seconds. The entire log was inspected: all six stages completed in order, all three expected mesh markers were present, and all 22 numerical pairs exactly reproduce the saved rows below.
-
 | Newly generated item | SHA-256 |
 | --- | --- |
 | Compiled `certificate` | `6f79604c1b7cdaf4583f5c1d91eab32db6c9892e0088baf177e1cbbdaf545693` |
 | `run.log` | `eb3545b0c92f2d33cd1bf016335e59998b5d32d4b11842698f143e7cb21a2bdd` |
 | `run-receipt.json` | `48c6d2838c64a204e25e72b0c3e29d187f9f50ebe83b6c18244df566b2875051` |
 | Empty `compile.log` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-
 The raw executable, logs and receipt are retained with the revision delivery as `evidence/certificate-baseline-run`; they are not embedded in this README. This is a fresh run of the baseline computation, not a second run from the revised source directory. The receipt binds the computation only, not the TeX article.
-
 The wrapper records Python 3.12.13, g++ 13.3.0 (Ubuntu `13.3.0-6ubuntu2~24.04.1`), and the platform `Linux-5.15.0-1118-azure-x86_64-with-glibc2.39`. The binary header reports Boost `1_83`, `BP=144`, `M=38` and `OMP_MAX_THREADS=32`; the wrapper sets `OMP_NUM_THREADS=32`. A separate pre-run observation found CPU affinity and effective cpuset `0-63` and quota `6100000/100000`. These observations do not establish dedicated cores or the actual team size in each region. Active assertions follow from the conforming compile without `NDEBUG`, which the source rejects; no separate runtime assertion or integer-width probe was performed. The runtime and source-custody assumptions stated in the historical record remain necessary, but its selected executable/library hashes and CPU quota are not asserted to describe this new run.
-
 | Current formula source | SHA-256 |
-| --- | --- |
 | `build/sections/04-calibration.tex` | `3a432cdeffb306087a7e24dbf0135b7fff36770e9a5c89126fc89a77913b88ce` |
 | `build/sections/05-tails.tex` | `d9793ed1ece39363a2407a83aac00e908f19d2dfa087ff162596a164850a63ce` |
 | `build/sections/06-computation.tex` | `fa15ff08f64cd539300d3bef2ea4a5c753cf971e37975f8f056755d4ec76e381` |
 | `build/sections/08-scientific-support.tex` | `adf0f7905596f53d7fc9b261c4be556a7212d05dfbdb21346d5b22dc4ebc19e0` |
-
 | Computation source | SHA-256 |
-| --- | --- |
 | `computation/certificate.cpp` | `53d46bba38d671690b07b9893ea08feb5bdcea8039280c609be783f9e66a3bb2` |
 | `computation/core.hpp` | `c7f76596cde648ae35707a242406a6b02d6b41bad6b19123aeca3aaec47dced3` |
 | `computation/grids.hpp` | `4640e0a32eb20071800d408fc2b7b47269cdfcecfa99c862940c7afbbdaaa50b` |
 | `computation/run-certificate.py` | `cbef4f4c082102a826e4b92c298c94fdfe3b5ff6622702b6226478142e1c7075` |
-
 The conclusions assume conforming Python and imports, compiler and subtools, standard library, Boost, OpenMP, operating system, filesystem, hardware, and I/O. The before/after source hashes are point observations under quiescent source custody, not locks or a continuous immutability guarantee. The `2^144` denominator concerns arbitrary-precision integer endpoints, not the width of native `int`. The assertion and ABI inferences stated above remain assumptions of this fixed-source run, not direct runtime probes or a general-purpose portability claim.
-
 ### Saved output rows
-
 For an internal interval `[u/Q,v/Q]`, `coarse_list` prints `(floor(u*10000000/Q), ceil(v*10000000/Q))`. Dividing the printed integers by `10000000` gives an outward display interval. The `10^-7` scale comes from the code and is documented here; it is not stated in the log. The following tables preserve all four log labels, their index order, and all 22 saved pairs. Assertions use the uncoarsened endpoints.
-
 Label: `lambda,mu,K,bcon,f0(l),slope,f(l)`
-
 | Index | Operand | Saved pair | Projection in the article |
 | --- | --- | --- | --- |
 | 0 | `lambda` | `(-67300312, -67300275)` | `[-6.7300312,-6.7300275]` |
@@ -4630,51 +4278,31 @@ Label: `lambda,mu,K,bcon,f0(l),slope,f(l)`
 | 4 | `f0(l)` | `(-12135966, -12135965)` | `[-1.2135966,-1.2135965]` |
 | 5 | `slope = -pi*B(l)-lambda/2` | `(774490, 774509)` | `[.0774490,.0774509]` |
 | 6 | `f(l)` | `(44755, 44772)` | `[.0044755,.0044772]` |
-
 The article places `f(l)` before the slope, so the binding is by operand and label, not by table position.
-
 Label: `bounds:`; return order `G,Gd,Gs,Gdd,Gss`.
-
-| Index | Operand | Saved pair | Projection in the article |
-| --- | --- | --- | --- |
 | 0 | `G` | `(-417514, 5279383)` | Reported `G` hull, not `L_1` |
 | 1 | `Gd` | `(-74636170, 13847721)` | `L_1 <= 7.4636170` |
 | 2 | `Gs` | `(-25091315, 18991156)` | `L_2 <= 2.5091315` |
 | 3 | `Gdd` | `(-1403742153, 1437890461)` | `L_3 <= 143.7890461` |
 | 4 | `Gss` | `(-3151489689, 2934165113)` | `L_4 <= 315.1489689` |
-
 These four derivative projections take the largest absolute endpoint of the appropriate hull. They are not separate executable comparisons to the displayed thresholds.
-
 Label: `gmin,drneg,factor,er_drop,gmin-factor,drneg+er_drop+K`
-
 | Index | Operand | Saved pair | Use |
-| --- | --- | --- | --- |
 | 0 | `gmin` | `(134, 162)` | Unadjusted `2*g-K` candidate-minimum enclosure |
 | 1 | `drneg` | `(24879, 24882)` | Negative-part midpoint enclosure |
 | 2 | `factor` | `(0, 15)` | Primitive quadrature and interpolation allowance |
 | 3 | `er_drop` | `(0, 5343)` | Negative-part Lipschitz allowance |
 | 4 | `gmin-factor` | `(120, 162)` | `m_*-E_0-E_I >= .0000120` |
 | 5 | `drneg+er_drop+K` | `(-9944, -4585)` | Negative-assertion left side `<= -.0004585` |
-
 The two final expressions are formed at full `Q` precision and only then rounded. They must not be reconstructed from separately rounded operands: `134-15=119`, whereas the directly rounded final lower endpoint is `120`. The outer row is printed before its final assertion, so the row alone does not attest that assertion; later terminal normal completion with active assertions is required.
-
 Label: `hess hulls`
-
-| Index | Operand | Saved pair | Projection in the article |
-| --- | --- | --- | --- |
 | 0 | `g_dd` | `(10529222, 18021395)` | `g_dd >= 1.0529222` |
 | 1 | `g_dx` | `(335897, 1510293)` | Reported hull; no required positivity sign |
 | 2 | `g_xx` | `(128335, 864224)` | `g_xx >= .0128335` |
 | 3 | Per-cell determinant | `(86252, 1342330)` | `det Hess(g) >= .0086252` |
-
 Each determinant is enclosed on its own selected rectangle before the resulting ranges are combined. The last row is not the determinant of the three global entry hulls.
-
-
 # Source: math/preprints/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026/verification/certificates/checks/requirements-numerics.txt
 # Optional only: rigorous certificate scripts use the Python standard library.
-mpmath==1.3.0
-
-
 # Source: math/preprints/Snaky-in-21-Maker-moves-September-25-2026/verification/supporting/prior-35/certificate.txt
 6 0a03
 7 4a34 6a54
@@ -5286,735 +4914,8 @@ mpmath==1.3.0
 613 607f54 503d14 592h13 592f53 607h14 612e14 612a54
 614 608b75 543d56 370g34 392h34 610d56 600a64 613a64
 615 602h64 614b43 533f64 590h64 611g34 587d34 601f64 406b64 591d34 586d34 584f64 406d34
-
-
 # Source: math/preprints/Snaky-in-21-Maker-moves-September-25-2026/verification/supporting/route21/certificate.txt
-6 14 4:100 5:101
-7 05 6:001 6:405
-8 41 6:101 6:301
-9 15 6:011 6:615
-10 14 5:714 8:101
-11 11 0:305 5:304
-12 15 7:616 8:102 9:626
-13 15 7:211 8:102 9:626
-14 15 7:616 8:102 9:001
-15 14 0:100 0:715
-16 04 4:304 6
-17 14 6:010 16:211
-18 14 4:714 8:101
-19 01 5:714 18:001
-20 14 0:715 6:010
-21 04 5:304 6
-22 03 0:305 5:304
-23 04 0:305 5:304
-24 41 4:641 6:101
-25 30 2:324 5:401
-26 41 6:101 7:301
-27 04 5:304 16:001
-28 12 5:314 5:714
-29 04 0:305 6
-30 02 0:304 5:100
-31 15 8:102 8:305
-32 30 0:324 5:401
-33 15 7:211 8:305 9:221
-34 03 5:101 5:304
-35 32 1:734 5:001
-36 14 2:100 2:714
-37 14 5:714 6:010
-38 32 0:734 5:001
-39 13 5:714 8:101
-40 13 5:111 5:714
-41 14 6:210 24:101
-42 13 5:714 24:101
-43 14 0:715 3:714
-44 14 0:100 43:001
-45 33 5:002 23:230
-46 31 5:402 45
-47 42 7:102 9:303 46:010
-48 14 5:714 24:101
-49 41 6:301 9:100
-50 12 5:714 8:101
-51 14 0:715 3:100
-52 14 0:100 51:001
-53 01 0:100 51:001
-54 02 0:100 51:001
-55 34 5:003 53:020
-56 34 5:003 53:636
-57 34 52:103 53:636
-58 43 2:002 52:030
-59 32 28:542 31:020 58:001
-60 03 0:242 52:210
-61 13 0:100 51:001
-62 15 6:415 6:615
-63 14 16:211 24:101 62:405
-64 02 0:100 43:001
-65 15 20:002 20:405
-66 14 0:715 5:314
-67 11 8:101 32:304
-68 02 0:716 1:100
-69 31 5:402 15:230
-70 13 2:714 3:100
-71 21 0:241 10:220
-72 32 20:101 29:302 46
-73 23 0:643 52:010
-74 13 30 30:210 36 36:210
-75 04 20:002 23:615
-76 14 4:714 5:314
-77 21 3:001 5:314
-78 30 5:401 77:540
-79 34 8:121 78:744
-80 13 5:314 5:714
-81 32 5:001 42:020
-82 43 52:030 64:102
-83 14 5:314 5:714
-84 15 6:615 17:002
-85 25 15:626 65:417 72:305
-86 12 2:715 78:744
-87 42 11:030 35:744
-88 34 52:103 53:020
-89 14 4:714 7:010
-90 41 6:301 37:110
-91 14 4:714 16:011
-92 33 5:002 69
-93 41 6:101 21:311
-94 03 0:304 5:100
-95 15 19:002 19:407 49:103 49:306
-96 30 4:530 5:401
-97 12 5:714 24:101
-98 02 5:304 16:001
-99 32 5:403 44:230
-100 41 2:402 10:240
-101 03 0:100 51:001
-102 13 0:715 5:314
-103 04 6 11
-104 14 10:002 10:406 52:212 52:616
-105 03 5:101 11
-106 11 4:714 7:010
-107 12 3:714 18:001
-108 11 15:010 102:303
-109 23 5:403 44:230
-110 34 12:240 28:542 58:001 100:001
-111 43 17:112 55:240
-112 23 34:303 44:010
-113 13 0:100 23:002
-114 34 5:003 14:020
-115 32 5:403 114
-116 43 7:103 9:102 115:240
-117 43 7:303 9:304 115:240
-118 43 7:303 9:102 115:010
-119 23 5:403 114
-120 23 44:303 52:303 116
-121 30 1:324 5:401
-122 24 8:111 46:304
-123 41 4:241 4:641
-124 21 5:314 123:101
-125 12 5:714 124
-126 12 5:714 123:101
-127 15 7:416 24:102 124:001
-128 15 9:406 16:212 124:001
-129 12 0:715 3:714
-130 14 3:100 129
-131 13 0:242 15
-132 13 5:242 131:010
-133 11 5:642 132
-134 42 16:112 24:413 133:250
-135 25 7:021 9:636 133:101
-136 24 21:221 37:011 133:305
-137 42 7:102 9:303 133:250
-138 14 3:100 3:714
-139 13 0:100 138:001
-140 13 0:100 43:001
-141 14 53 53:616 76:102
-142 12 5:643 141:010
-143 41 6:101 11:301
-144 32 46 103:302 143:001
-145 32 5:001 10:020
-146 21 5:001 5:314
-147 32 5:001 39:020
-148 14 4:714 21:011
-149 13 5:714 124
-150 12 5:714 7:010
-151 42 21:031 35:744
-152 23 5:413 99:240
-153 14 4:714 5:243
-154 13 0:715 3:714
-155 42 7:302 9:101 46:010
-156 31 2:324 5:401
-157 40 4:401 156:010
-158 04 6:001 6:405
-159 31 23:101 66:010
-160 12 5:714 11:415
-161 43 6:103 142
-162 43 6:303 142
-163 02 3:100 129
-164 33 0:643 55
-165 43 44:030 64:102
-166 33 14:240 28:542 58:001 100:001
-167 32 5:001 152:305
-168 22 5:642 131:010
-169 14 1:100 1:716
-170 12 2:242 3:714
-171 43 6:303 26:414 116:010
-172 43 142 142:656
-173 43 142 142:250
-174 35 116:102 117:306 135:011 135:657 173:306 173:562
-175 15 7:211 32:102 60:406
-176 22 0:242 60:240
-177 11 0:642 23
-178 11 5:642 177:010
-179 13 5:242 178
-180 42 16:112 24:413 179:250
-181 42 7:102 9:303 179:250
-182 25 7:426 9:011 179:101
-183 42 5:012 178:250
-184 23 99:240 179:655
-185 14 5:101 113
-186 11 6:615 185:010
-187 06 6:002 7:002 185:407
-188 25 8:112 26:532 133:306 186:417 187:020
-189 15 8:102 26:102 62:406 186:627 187:210
-190 25 8:112 26:112 179:306 186:637 187:220
-191 01 5:714 89:001
-192 15 9:001 9:626 186 187:010 191:001
-193 15 7:616 26:522 191:001
-194 14 4:714 9:220
-195 14 5:714 7:010
-196 30 5:401 143:010
-197 41 6:301 8:010 26:010 196
-198 15 0:716 6:415
-199 11 0:510 198
-200 13 3:100 3:714
-201 30 5:401 146:540
-202 32 5:001 27:230
-203 13 5:314 202:101
-204 23 52:416 203:102
-205 15 6:415 23:212
-206 11 0:510 205
-207 31 5:401 77:540
-208 40 4:401 207:010
-209 14 0:715 138:614
-210 00 1:714 4:641
-211 35 7:636 8:122 151:001
-212 14 5:714 76:001
-213 14 53:220 53:416 212:304
-214 34 5:003 213:416
-215 31 5:402 11:230
-216 43 52:030 54:102
-217 24 21:221 37:011 179:305
-218 12 0:714 83:404
-219 11 4:714 11:615
-220 31 0:241 5:324
-221 13 5:520 220:404
-222 21 5:521 220
-223 30 5:401 6:030
-224 31 5:001 5:734
-225 15 6:615 26:522
-226 41 4:241 32:010
-227 14 0:100 53:220
-228 32 52:303 227:010
-229 33 5:002 215
-230 42 7:302 9:101 229:010
-231 43 8:012 55:240
-232 14 5:714 26:521
-233 41 6:101 27:311
-234 21 5:314 148:221
-235 21 5:314 226:101
-236 15 6:615 32:102
-237 01 0:642 10
-238 24 0:725 133:305
-239 31 11:635 25:744
-240 23 0:643 52:230
-241 21 5:314 91:221
-242 42 5:242 69:010
-243 22 10:221 242
-244 14 5:243 5:714
-245 14 5:314 32:101
-246 14 5:714 25:101
-247 34 11:030 35:744
-248 25 44:626 47:306 127:011
-249 42 17:241 35:744
-250 12 0:510 195
-251 42 4:001 224:010
-252 24 55:406 56:406 91:112
-253 43 6:303 18:112 252
-254 15 11:211 75 103:615
-255 32 5:403 254:020
-256 34 5:003 255
-257 43 7:103 9:304 256:010
-258 33 8:002 161:406 162:406 256
-259 24 15:011 159:405
-260 30 5:401 208:540
-261 13 3:100 129
-262 11 15:010 66:303
-263 34 7:030 9:240 78:541
-264 14 8:101 201:304
-265 14 4:714 93:101
-266 06 6:002 16:003 113:407
-267 25 8:112 17:012 75:010 179:306 266:220
-268 14 7:616 8:102 9:626
-269 15 7:416 21:212
-270 42 70:742 106:101 122:110 269:101
-271 23 5:403 52:230
-272 21 5:001 39:020
-273 33 2:003 206:030
-274 32 13:020 44:303 83:542
-275 42 16:312 24:011 179:250
-276 24 44:626 52:626 155:306 275:102
-277 13 0:252 69:240
-278 42 6:302 277
-279 43 6:303 141:010
-280 12 3:714 6:012
-281 13 2:243 3:100
-282 32 20:303 29:102 92
-283 22 1:002 282:020
-284 13 8:103 17:003 19:407 75:001
-285 43 6:103 26:012 117:010
-286 42 35:744 253:561
-287 16 169:616 230:552
-288 15 54:305 68
-289 12 22 28:405 126:625
-290 21 5:241 203
-291 34 7:230 25:541
-292 43 6:103 19:102 214
-293 43 17:112 56:240
-294 33 10:102 48:102 165:306
-295 31 34:551 180:560
-296 23 0:725 132:305
-297 53 9:764 142:010 162:426
-298 53 7:763 142:010 161:426
-299 35 12:427 165:002 264:242
-300 25 44:626 52:626 128:011 155:306
-301 33 23:303 55
-302 53 6:753 214:416
-303 34 55:416 234:304
-304 14 7:211 8:102 9:626
-305 13 5:714 124:405
-306 41 18:241 207:744
-307 42 5:642 131:010
-308 15 44:616 52:616 63:002 158:616
-309 43 19:102 19:304 115:240
-310 13 5:714 76:001
-311 31 4:401 (41 5:411 6:101)
-312 21 5:314 311:402
-313 30 5:401 312:540
-314 41 6:301 8:010 17:110 (30 5:401 20:110)
-315 14 5:714 314:101
-316 12 8:305 314:102
-317 35 44:104 60:242 316:020
-318 13 10:406 52:212 52:616 315:002
-319 34 52:305 318:020
-320 35 5:004 316:020
-321 33 5:404 320
-322 44 7:304 9:103 321:010
-323 24 11:754 320:240
-324 13 60:406 237:002 307:002 316:220
-325 34 5:244 321:010
-326 24 3:644 321:020
-327 44 32:013 321:240
-328 34 7:104 9:305 321:010
-329 14 10:406 52:212 52:616 315:002
-330 34 7:304 9:103 321:010
-331 34 5:003 (32 5:403 (35 20:022 29:635))
-332 43 9:102 11:103 331:240
-333 14 3:714 (02 0:715 3:100)
-334 15 101:001 101:616 333:002 333:615
-335 33 52:102 334:230
-336 14 6:010 18:001 (23 5:110 (15 4:715 37:222))
-337 12 7:416 143:305 336:002
-338 24 44:626 47:306 337:010
-339 42 35:744 336:241
-340 06 139:212 148:406 (16 5:513 91:003)
-341 44 53:764 57:562 340:020
-342 31 5:402 (34 11:230 78:541)
-343 33 5:002 342
-344 13 5:242 343:010
-345 42 8:011 11:102 344
-346 23 0:643 342:405
-347 13 20 29:210 (03 5:510 (23 5:110 94:303))
-348 31 5:001 (30 5:401 311:120)
-349 35 12:241 165:002 216:406 (43 10:242 54:304)
-350 40 4:401 (41 1:334 5:411)
-351 31 5:001 350
-352 42 4:001 351:010
-353 46 95:659 352:102
-354 30 5:401 (32 5:001 70:230)
-355 34 8:121 354:744
-356 35 7:436 8:122 (23 21:232 121:745)
-357 23 5:530 (43 5:130 (13 4:643 (14 3:100 5:243)))
-358 24 5:111 357:304
-359 14 10:406 52:212 52:616 (16 5:716 9:222)
-360 24 22:220 347:101 (23 5:724 45:304)
-361 31 15:230 57:100 360:111
-362 13 2:003 (14 2:644 53:616)
-363 44 44:031 362
-364 44 52:031 362
-365 16 6:012 (03 5:716 (04 0:510 0:717))
-366 11 6:615 365:220
-367 15 8:102 9:626 366
-368 45 14:437 31:437 181:562 189:031 257:572 355:416 367:657
-369 16 7:617 19:002 187:618 (17 6:213 8:104 365:002)
-370 41 6:301 (12 16:111 210)
-371 41 6:101 8:010 370:010 (51 6:311 (22 210:010 (32 0:261 5:001)))
-372 42 96:304 (44 81:101 351:010)
-373 14 5:314 372
-374 42 4:001 (41 1:744 5:011)
-375 31 5:401 374
-376 30 5:401 (24 2:324 77:540)
-377 14 7:210 9 376:101
-378 31 5:402 (33 5:002 18:020)
-379 32 21:302 37:101 378
-380 32 5:001 (30 5:401 379:110)
-381 31 5:001 (40 4:401 (41 0:334 5:411))
-382 14 22:210 381:541
-383 31 5:402 (33 5:002 219:425)
-384 33 8:121 383:754
-385 33 115:101 383:754
-386 31 5:402 (33 5:002 (34 5:531 11:230))
-387 42 200:101 376:110 386:100
-388 24 11:220 387:001
-389 04 6 21:001 27:001 (13 5:100 23:001)
-390 17 11:213 17:004 389:617
-391 24 5:111 (21 5:314 (31 0:241 36:424))
-392 33 0:643 391
-393 14 11:010 20:001 391:405
-394 14 17:001 241 392
-395 33 5:002 (31 5:402 217:010)
-396 26 7:222 9:232 395:306
-397 33 8:002 161 162 395:001
-398 33 171 197:002 197:404 285 395:001
-399 25 12:011 135:001 181:102 396 396:408
-400 32 5:642 395:010
-401 24 3:644 397:427
-402 31 38:304 (24 0:530 5:111)
-403 15 86 (25 4:531 381:542)
-404 24 5:111 (21 5:314 (31 0:241 354))
-405 14 0:715 404
-406 14 199 199:406 405:001 405:405
-407 14 7:010 8:101 9:220 (04 5:511 404:405)
-408 15 44:616 127:001 407:406
-409 14 44:616 127:001 407:406
-410 15 10:002 12:221 12:407 407:406
-411 15 15:616 65:407 407:406
-412 21 5:314 (31 0:241 358)
-413 24 5:111 (23 5:724 45:101)
-414 14 0:315 413
-415 32 2:402 414:250
-416 33 5:002 (31 5:402 239:405)
-417 32 0:242 416
-418 30 5:401 (32 5:001 (33 8:120 25:540 41:020 (22 5:002 29:230)))
-419 21 5:314 418:101
-420 31 0:241 418
-421 14 8:101 11:010 419
-422 22 0:002 (42 69:010 413:551)
-423 23 383:415 (12 5:643 244)
-424 34 7:030 25:541 (42 2:403 11:030)
-425 43 2:643 (32 2:002 44:030)
-426 24 11:220 (33 0:653 221:241)
-427 21 5:314 (24 5:111 (04 5:511 (01 5:714 (31 17:302 357:304 (42 4:001 (41 5:011 (43 70:304 226:010))) (30 52:301 (23 2:324 (33 0:243 2:530)))))))
-428 14 7:010 8:101 9:220 427:405
-429 34 7:230 8:121 9:020 (43 2:002 46:551)
-430 35 14:427 31:427 58:002 100:406 429:002
-431 44 160:754 243:250 429:011
-432 40 4:401 (41 5:411 146:550)
-433 34 86 432:541
-434 32 80:551 (51 1:412 10:250) (44 8:551 41:031 253:111 256:571 336:031)
-435 42 130:313 140:303 183:405 (34 52:103 76:542 (32 0:403 212:241) (35 76:242 130:435 (32 5:335 11:231)))
-436 35 10:022 47:316 52:636 435:562
-437 34 10:022 47:316 52:636 435:562
-438 43 10:764 47:665 436:020
-439 33 5:404 (32 251:745 432:745 (42 2:642 5:335) (21 4:735 (31 5:734 (41 5:334 5:241))))
-440 01 18:001 (11 5:714 439:754)
-441 33 28:102 58:241 440
-442 33 40:754 149:754 440
-443 21 5:314 (01 5:714 (31 4:001 (40 4:401 (24 5:111 (41 5:411 (33 5:540 (53 3:253 5:140)))))))
-444 14 7:010 8:101 9:220 443:405
-445 30 5:401 (33 20:020 29:230 221:010)
-446 23 5:316 (24 0:317 72:405)
-447 24 5:111 (23 0:110 445:101)
-448 13 56:646 447:102
-449 43 10:314 27:113 48:314 63:314 448
-450 34 0:654 448:407
-451 14 11:210 (23 0:643 402)
-452 44 52:764 317:020 (64 5:664 55:031)
-453 32 5:001 (30 5:401 (33 21:230 37:020 354:540))
-454 13 5:111 453:304
-455 11 8 16:101 24:402 453
-456 24 5:111 453:304
-457 14 7:010 8:101 9:220 456:405
-458 14 7:010 9 62 456
-459 16 12:222 13:222 33:628 189:222 192:408 369:221 457:003 458:407
-460 14 13:001 14:221 33:001 457:406 458:002
-461 33 28:541 100 429 457:020
-462 15 13:221 14:627 31:407 189:221 367:407 428:406 457:002
-463 45 147:102 167:102 (26 4:112 348:103) 353 460:438
-464 12 15:211 (22 0:242 (11 0:510 11:010)) (15 29:212 38:305)
-465 32 25:304 (45 39:031 42:031 (04 5:511 (24 5:111 (34 4:404 4:004))))
-466 14 7:210 8:101 9 465
-467 46 31:658 398:114 444:657 466:657
-468 34 28:103 126:103 126:305 (35 54:305 (33 71:646 71:242 73:646 73:242) (33 71:242 73:646 426:656 (36 8:123 17:243 75:241 266:031 447:022)))
-469 32 78:304 (23 101:303 314:521)
-470 33 319:010 335:417 (23 54:636 78:646) (36 56:418 (23 2:736 78:646))
-471 33 5:002 (34 11:230 354:541)
-472 43 5:012 471:240
-473 11 5:642 472
-474 42 7:102 8:011 9:303 473:250
-475 25 13:417 14:637 31:417 396:408 474:102
-476 35 12:021 12:241 12:427 264:242 474:316
-477 42 7:102 9:101 62:101 473
-478 22 5:642 472
-479 35 14:647 31:427 181:112 367:427 (32 8:745 386:552) 435:562 474:112
-480 33 13:427 14:427 192:241 298:101 435:766 474:756 477:552
-481 24 13:011 14:231 33:011 457:416 477:102
-482 22 7:102 24:011 124:101 472
-483 25 13:011 14:231 33:011 458:012 474:306
-484 45 81:102 204:408 (32 (22 5:315 96:305) (44 18:032 33:437 130:645) (42 39:031 268:250 (22 5:315 223:305))) (24 314:522 (44 58:012 168:656 357:645))
-485 43 313:305 469:001 (45 81:102 204:408 353 481:428) (45 81:102 167:102 (44 14:251 189:031 192:251 193:251 457:032 477:326) (24 166:011 314:522)) 484
-486 43 19:102 84:102 314:012 (12 5:643 (42 5:413 (14 5:243 156:304)))
-487 23 5:530 486
-488 46 95:659 (26 4:112 (16 5:113 34:306)) (44 7:042 9:252 357:013)
-489 38 313:254 470:41A (56 5:025 (57 10:044 44:658 63:044 486:328)) (58 81:024 167:024 481:586 488:104)
-490 57 321:023 321:42B 485:106 485:308 489:002 489:40C
-491 33 44:240 270:011 (53 60:324 60:764 83:434 106:112) (53 60:324 70:753 345:425)
-492 12 78:744 (13 0:715 (23 0:643 32:541))
-493 33 87 197:541 492
-494 33 7:030 87 286 492
-495 24 10:012 52:222 52:626 (22 5:522 221:405)
-496 11 5:304 (12 0:305 30:101)
-497 03 5:101 496
-498 43 114:111 496:240
-499 21 15:220 (43 1:643 347:011) (33 43:102 52:020)
-500 12 0:715 (11 5:511 146)
-501 13 2:243 500
-502 43 7:103 69:415 (24 11:103 53:426)
-503 23 0:403 502
-504 31 32:744 (35 6:031 18:022 (23 0:736 56:101))
-505 41 6:301 (42 5:011 350:010) (42 5:011 (43 5:744 6:041))
-506 15 44:416 67:001 (12 7:416 32:305)
-507 34 44:103 274 506:240 (35 33:647 44:636 47:316)
-508 43 12:102 13:102 14:102 297 298 474:415 507:010
-509 43 12:304 127:102 128:102 474:011 507:010
-510 43 10:314 (14 0:253 138:543) 507:010
-511 14 15:615 (34 13:240 14:240 240:001 (44 2:644 44:031) (24 0:644 (35 7:031 9:241 221:012)))
-512 43 74:113 108:001 (33 69:241 416:011) (44 30:314 59:417 511:011 (45 (34 0:654 5:014) (36 18:436 382:012)))
-513 14 7:210 9 (04 5:511 439:551)
-514 32 34:752 149:551 513
-515 21 2:724 (31 0:641 78)
-516 43 52:030 (23 3:643 83:644) 515:101
-517 44 74:314 (34 0:654 404:103) (43 30:113 59:010 346:416 (45 14:657 79:416 367:437 513:252 516:012)) (43 36:314 59:417 346:416 (45 14:437 58:012 79:416 429:012))
-518 46 61:032 89:646 183:112 (36 5:133 (37 6:233 213:564 278:114))
-519 35 10:022 47:316 52:636 518:260
-520 45 10:326 317:669 519:262
-521 21 5:314 (24 5:111 (23 45:101 45:304))
-522 42 8:011 11:102 (13 5:242 416:010)
-523 35 14:021 122:012 136:416 367:241 522:756
-524 35 88:306 213:102 254:021 522:756
-525 30 5:401 (32 5:001 (33 21:230 37:020 78:540))
-526 31 0:241 525
-527 22 206:010 (25 23:222 198:416) 405:415 (25 7:021 23:222 (33 392:416 417:011 420:012 521:011 522:405 526:012))
-528 07 61:213 (13 4:513 49:726) (17 5:514 446:001)
-529 56 12:262 181:133 189:262 369:261 474:133 528:040 (53 133:337 (66 5:153 (46 5:553 (75 (36 4:666 4:436) (73 38:346 351:447)))) 505:766)
-530 24 72:405 360:405 499:001 (22 23:625 (32 51:303 (25 5:325 20:012)))
-531 14 0:100 530
-532 23 44:022 52:022 134:306 (26 19:232 84:232 314:533 521:417)
-533 43 11:303 279:010 (34 53:020 55:416 392:754)
-534 25 44:426 52:426 388:305 (36 139:022 (26 5:123 177:103) (35 0:122 239:756))
-535 35 345:407 421:306 522:407 530:418 532 533:002 534:408
-536 35 14:241 88:766 213:562 534:306
-537 43 74:113 108:001 (33 45:645 418:012) (45 166:011 464:417 (25 15:626 425:012) (44 13:251 30:314 (36 139:242 382:012 (35 0:542 (25 0:122 23:222)))))
-538 56 459:041 (57 190:033 190:273 258:585 273:419 415:014 507:124) (46 2:416 512:439) (54 136:437 (57 7:053 9:263 354:564) (46 2:416 15:253) (57 8:144 505:767)) (46 2:416 517:032) (57 116:328 180:574 258:585 273:419 275:134 415:014 518:282) (46 2:416 527:439) 529:001 535:43A (46 2:416 537:439)
-539 19 6:015 (05 5:718 (25 4:319 (21 (34 5:734 (35 5:405 6:435)) (34 5:734 (35 5:405 (42 1:001 153:242))) (11 5:001 (12 0:241 2:715)) (41 83:020 281:541))))
-540 43 44:436 (23 237:112 281:543) (06 16:216 (45 170:003 (44 164:315 199:437 283:001)))
-541 18 6:214 (19 6:015 (04 4:718 (25 4:319 (35 0:645 (34 6:435 86 (43 170:001 (42 0:336 35:744)))))))
-542 13 3:715 (21 5:734 (42 1:001 (43 29:031 (52 0:662 1:413))))
-543 29 8:116 280:013 (45 433:012 (57 261:043 370:116) (2A 6:226 (16 4:72A (37 16:027 (57 1:657 (55 154:043 170:013))))) (2A 6:226 539:012) 540:010 541:012 (46 7:042 86:012 542:012)) (38 278:106 (25 3:727 5:125))
-544 34 23:425 (43 15:553 259:102 (53 0:263 62:764))
-545 13 27:416 52:012 284:629 (16 19:222 84:222 314:523 419:407)
-546 16 10:223 44:417 63:223 (13 19:407 19:627 62:407 (23 5:316 (26 5:113 (06 5:513 (36 25:407 27:306 37:105)))))
-547 14 19 314:521 (15 6:615 17:222) (24 5:111 525:304)
-548 17 10:224 52:418 189:003 547:408
-549 13 10:626 52:012 63:406 547:002
-550 56 390:306 544:583 545:66A 546:261 548:260
-551 64 52:335 523:031 (63 10:456 44:262 63:456 (66 19:052 84:052 314:153 (56 5:563 (25 1:025 (53 5:766 (73 5:366 (43 25:272 (33 6:773 78:242) (33 4:023 6:753))))))))
-552 86 188:144 258:063 326:43A 543:308 (77 544:144 545:46B 546:062 (56 3:276 389:156) 548:061) 551:021
-553 76 107:337 163:337 538:021 552 (54 433:327 (56 3:276 (55 10:667 52:657 52:053 (57 3:437 5:757))) (67 2:437 (74 54:273 158:324 (64 6:774 145:043))) (56 3:276 (43 54:657 247:327)))
-554 14 5:101 (13 0:100 515:003)
-555 33 13:647 14:241 31:021 230:756 367:021 428:022 (22 61:636 194:022 224:001)
-556 24 3:644 (54 115:427 171:427 197:425 197:023 285:427)
-557 46 110:013 119:013 430:012 461:014 555:011 (47 13:659 28:757 58:418) (36 5:416 (43 42:437 152:112 (22 (15 2:316 5:646) (33 11:303 41:112 (34 1:736 392:754)))))
-558 32 8:001 16:102 24:403 (31 5:402 471)
-559 61 8:432 236:570 (40 0:334 17:130) (34 5:334 (50 244:560 (64 35:030 (44 5:131 (23 1:664 (13 0:643 0:003))))))
-560 54 67:315 228:021 373:425 435:427 531:031 (31 5:131 (65 153:765 (41 5:334 (51 44:561 52:561 (52 44:121 156:435))))) (53 227:031 245:765 274:427) 559:405
-561 27 154:013 319:40A 335:003 (24 1:727 57:002)
-562 33 52:304 506:647 (35 13:241 14:021 33:241 122:012 388:416)
-563 35 134:407 180:407 258:418 435:408 507:002 (45 18:114 (24 0:655 (26 0:727 393:417)) (44 5:415 (34 0:405 (36 15:437 (33 11:637 38:746))))) 561 562:001
-564 44 119:111 497:240 498 (54 12:113 12:315 79:121 135:112 182:316 (55 44:124 (24 5:024 453:253) (56 67:262 134:573 180:573 327:797 504:022 558:574 (57 16:254 235:668 (45 0:758 (25 102:564 (35 5:025 55:252) (24 5:254 342:252))))) 560:111 563:103))
-565 52 140:313 (53 5:423 179:011) (13 4:413 142)
-566 35 116:102 116:306 172:102 172:306 182:011 565:561
-567 45 27:436 44:032 560:001 563:020 (55 67:316 134:427 180:427 327:669 504:112 558:437 (65 16:335 235:776 (44 0:675 (42 94:435 102:436 (43 5:142 92:765)))))
-568 44 110:111 497:240 (43 255:571 496:240) (54 79:121 189:315 518:307 (35 52:564 (64 24:435 77:325) (33 3:335 (36 8:543 387:253 (37 6:033 132:553) (37 6:233 124:243)))) 565:417 567:101)
-569 55 287:102 322:429 457:124 (65 8:034 (53 68:102 (66 5:035 54:052)) (63 169:763 202:436)) (53 68:102 495:030) (65 9:326 (63 99:032 169:763) (46 11:125 288:102))
-570 43 150:437 283:001 (45 5:543 446:439) (23 1:003 (53 20:324 29:123 331:020))
-571 44 250:437 569:001 (47 2:747 (56 287:103 288:103 345:024 457:125)) (45 0:747 (43 5:543 446:439)) (45 0:747 (43 5:543 283:001)) 570 (23 1:003 (45 0:747 (43 7:447 (53 5:346 29:123) 446:439)))
-572 46 97:307 98:106 (26 5:246 78:417) 571
-573 36 384:002 385:002 493:002 494:002 (35 8:123 115:103 197:543 286:002 339:002) (35 7:032 8:123 9:242 473:317) (35 8:123 403:002 487:003 492:002) (35 87:002 487:003) (17 107:003 572) (35 9:242 249:002 383:756 403:002)
-574 45 184:252 384:102 385:102 493:102 494:102 (32 130:112 (33 43:112 64:646) (42 5:012 (44 5:745 223:011)) (44 18:032 61:646 (42 5:745 236:656)))
-575 54 257:021 326 (24 3:644 8:023) (64 (24 3:644 6:324) 554:574) (64 280:103 554:574)
-576 43 5:674 (42 52:041 246:655 (45 (55 0:284 5:142) (32 5:745 87:305)) (32 87:305 215:010))
-577 43 5:012 (33 0:002 (31 15:030 393:240))
-578 43 26:012 49:414 117:010 577:001
-579 34 118:001 137:406 172:001 173:001 181:406 435:407 507:001 578:001 578:407
-580 42 24:011 49:413 194:111 577
-581 46 188:022 188:262 258:574 309:777 578:113 578:573
-582 46 184:317 423:317 572:010 (45 133:122 (56 5:143 160:317)) (36 12:307 14:307 109:113 424:113) (45 383:766 432:553)
-583 76 401:032 552:40C 556:032 575:032 (56 3:676 (86 8:457 321:45A (96 6:156 576:42A) (96 6:356 576:42A))) 579:45A (68 184:275 423:275 (58 7:128 86:125 542:125) 572:105 (67 48:275 109:035 246:275)) 582:104
-584 21 5:001 (34 39:020 (41 4:241 121:010) (12 0:241 203))
-585 13 5:242 (11 5:642 (41 5:412 (14 11:010 358:101)))
-586 42 8:011 179 585
-587 25 12:011 12:231 12:417 12:637 586:102 586:306
-588 43 42:102 289:303 291:010 586:120
-589 42 7:102 8:011 9:303 585:250
-590 23 52:010 588
-591 46 42:105 430:012 (36 5:646 265:115) (44 12:438 13:438 14:438 289:306 435:317) (44 13:032 356:012 (43 109:416 157:756 (35 17:436 80:756)) 586:123 (43 8:336 19:252 271:416))
-592 14 22:405 36:614 150 (15 1:101 158:416)
-593 43 2:002 (45 36:032 105:031 250:436 592:436)
-594 64 53:784 (55 5:553 91:043) (26 272:563 290:767 (23 1:023 (25 7:627 208:113 (12 4:726 (51 375:315 (55 5:553 (52 5:151 6:455)))))) (23 1:023 268:011) 593:573)
-595 65 4:024 (64 5:034 (63 5:434 (62 8:775 (21 5:001 (51 4:765 (50 3:764 (41 4:411 5:421)))) (42 2:001 208:775) (52 5:765 (42 5:662 153:131)) (42 2:001 157:775))))
-596 44 197:415 (42 2:001 (45 2:745 5:014)) (42 2:001 (43 0:745 5:414)) (54 6:314 595 (42 2:001 82:121))
-597 55 272:112 290:316 593:102 (54 13:667 109:022 291:022) (54 (52 7:456 (42 5:755 5:252)) (42 140:656 (52 5:252 (61 4:422 4:355))) 596:112)
-598 35 (36 5:134 (45 0:338 (55 5:265 133:273))) (36 5:134 (45 0:338 (55 5:265 133:677))) 584:124 591:42A 594:281 (36 5:134 (45 0:338 (55 5:265 413:326))) 597:012
-599 43 107:304 163:304 401:407 (34 2:404 (35 10:242 27:032 48:242 63:242 (32 9:646 251:745 (45 5:132 (25 5:532 (55 8:024 17:124 41:124 (56 5:025 64:042) (65 6:325 16:335 (44 0:675 44:042))))))))
-600 32 23:635 (35 20:022 55:305)
-601 43 247:001 (44 (35 29:032 35:745) 499:112 501:001) (44 406:436 499:112 (24 3:244 (63 1:263 (42 15:435 (52 66:031 94:132)))) 600:417 (24 3:244 72:022)) (44 406:436 501:001)
-602 67 553:001 (68 59:43B 497:328 (58 320:034 496:328) 555:033) (77 107:338 163:338 556:43B (68 2:438 545:45C)) 557:022 564:124 568:124 573:308 574:42A 583:40D 598:40C 599:034 (68 119:035 497:328 498:124 (55 (65 157:034 383:263) (66 18:055 381:778) (57 64:054 500:328) 601:318))
-603 15 13:221 14:627 31:407 189:221 367:407 457:002 (12 7:416 8:305 9:626 427:406)
-604 32 5:403 (34 5:003 267:010)
-605 43 12:102 135:101 182:305 474:011 (13 115:240 585:001 604:010)
-606 33 28:102 168:001 (34 53:436 240:241)
-607 43 13:657 211:417 (42 8:335 383:562) (46 7:647 8:553 (12 352:756 (25 25:553 42:626))) (46 197:553 363:012 371:553 606:252)
-608 46 13:438 31:438 355:417 364:012 434:003 (12 (53 18:253 375:756) (25 28:756 42:626) (25 42:626 58:013))
-609 31 (21 5:314 48:302) (33 25:101 54:030)
-610 15 19:001 197:522 225:001 609:406
-611 25 27:223 47:307 (23 7:427 17:013 93:316)
-612 14 36:614 50 54 (15 (12 6:011 6:211) (02 0:716 3:101) (12 4:715 6:011))
-613 25 104:010 329:220 409:418 612:012 612:416 612:626
-614 55 68:104 558:437 (53 276:438 (24 1:004 425:426) 611:439 (43 68:304 495:438) (43 68:304 (44 66:436 66:032)) (43 68:304 612:446))
-615 45 362:001 614 (55 116:262 134:427 180:427 435:428 558:437 561:020 (46 43:033 57:428 (64 139:325 148:564 (65 5:435 (44 0:675 (43 11:447 20:436 402:032))))))
-616 33 345:001 421:102 522:001 530:010 533:406 534 (25 11:021 (26 6:022 123:533) 521:011)
-617 43 14:657 136:426 332:776 616:021
-618 55 398:123 434:012 610:261 (56 7:052 8:143 9:262 (34 25:766 (35 53:637 378:133))) (56 7:052 8:143 9:262 604:123) (56 9:262 171:123 577:337 609:667) (56 9:262 256:583 577:337) 615:020 (44 80:563 111:122 616:031 (34 5:024 (64 4:664 113:114)))
-619 43 8:012 26:012 49:012 115:010 292:010 (22 56:240 253:010)
-620 45 57:563 57:767 293:563 293:767 (33 17:646 37:646 233:543)
-621 24 206:103 238:552 414:755 417:646 (23 15:754 159:112 164:646) (14 0:404 133:406)
-622 44 57:766 (36 41:243 56:766) (22 61:636 (36 4:736 41:243) (32 5:735 11:436)) (45 23:436 621:271)
-623 56 467:69B 602:103 603:263 605:584 607:69B 608:69B (55 188:273 444:044 606:449 610:449) 618:6AA (55 137:778 181:778 363:689 474:778 606:449) (58 12:264 188:274 211:284 (59 9:44A 151:285 186:264 187:254 (47 27:256 35:349)) 619:125 (55 179:339 371:348 443:449) 620:282) (58 12:044 322:115 369:44B 435:125 (55 179:339 197:348 465:044) 622:68B)
-624 34 54:104 545:020 (33 10:646 52:032 82:406 (43 64:304 315:242))
-625 32 50:303 125:303 454:551 455:011 (33 54:303 294:561 449:100 (34 10:241 82:001 (31 56:764 73:240)))
-626 56 323:262 430:022 592:766 (45 317:429 (25 5:025 38:656) 519:022) (46 11:316 336:125 (25 5:656 412:115))
-627 54 34:774 478:022 (44 5:434 472:272) (56 (55 0:357 (53 38:766 205:667)) (55 0:357 (53 38:766 179:337)) (57 50:263 97:263 98:053 454:448 455:144 624:5A3) 626:101 (55 0:357 (53 38:766 413:042)) (66 59:593 105:262 323:327 603:125))
-628 33 126:102 270:415 (32 36:743 53:030) (34 34:754 464:240) (23 5:643 265:314)
-629 35 190:251 295:272 364:261 518 628:427
-630 46 368:283 368:68A (48 12:034 13:65A 355:679 356:67A 434:285 435:575 441:43A) 467:68B 627:013 (45 13:033 112:034 363:679 364:679) (45 112:034 181:564 181:328 295:688 466:034) 629:41A (45 112:034 257:318 398:777 (57 10:658 34:337) 628:033)
-631 35 44:436 52:436 63:242 (42 43:435 51:435 (32 45:755 418:122))
-632 33 50:304 125:304 454:552 455:012 (34 54:304 294:562 (35 10:242 52:436 82:002 (32 92:315 378:112)) 631)
-633 44 47:666 144:656 (56 27:253 52:657 144:336 (53 8:143 93:346))
-634 55 438:001 452:001 587:438 612:765 633
-635 23 14:417 33:637 181:306 589:306 (26 7:222 9:012 395:103)
-636 34 125:305 454:553 (45 399:428 408:031 475:428 509:112 587:021 (35 22:755 108:657 512:021) 635:429 (46 10:033 44:647 63:033 117:317) (54 332:021 474:426 522:022 (35 1:415 (55 85:031 164:032 262:427)) (64 7:324 11:124 331:261))) (54 118:021 188:112 188:316 192:113 193:113 396:582)
-637 42 21:112 41:313 48:313 (43 5:012 (33 0:002 (44 15:645 44:113)))
-638 33 57:406 136:305 217:305 530:010 (34 15:103 85:417) 637:001
-639 34 50:103 125:103 478:002 482:002 (33 54:103 638:102 (35 71:242 73:646 (36 21:033 37:243 62:647) 451:646) (35 71:242 73:646 435:562 451:646))
-640 45 10:032 47:326 52:646 (36 61:242 89:436 183:562 (46 5:543 (26 44:316 260:553 (56 5:143 90:025))))
-641 23 52:303 144:011 (34 14:020 44:103 60:241)
-642 35 299:001 349:001 476:001 587:011 587:418 612:305 641:002
-643 35 299:408 349:408 476:408 587:011 587:418 612:104 641:407
-644 64 120:677 338:316 437:317 611:306 613:113 634:010 (65 104:114 359:114 452:011 476:438 479:031 (55 10:574 317:031 640:428)) 642:030 643:030
-645 64 120:677 276:316 338:316 437:317 611:306 634:010 642:030 643:030 (54 44:574 52:574 128:325 144:666) (65 104:114 359:114 438:418 452:011 476:438 479:031)
-646 44 361:011 361:561 411:103 600:571 621:307 (42 15:241 72:122 262:765)
-647 54 399:786 408:315 410:315 480:591 546:103 587:316 635:796 646:111 (55 600:582 600:428 621:111 (65 15:775 65:584 282:667))
-648 44 174:011 475:021 480:010 480:270 483:428 566:011 587:021 587:428 605:112 635:020 644 647
-649 44 52:315 523:011 (43 10:436 44:242 63:436 (46 19:032 84:032 314:133 (36 5:543 (33 5:746 (26 15:555 (34 5:533 (23 5:736 (13 0:003 78:242))))))))
-650 55 13:114 14:114 257:428 435:428 507:022 649:41A (54 52:325 545:260)
-651 36 (35 55:563 56:766) (35 20:243 29:033 46:553) (43 85:775 94:243)
-652 43 0:253 (25 10:232 558:103 (44 222:305 (45 36:114 44:646 (35 0:655 245:252))))
-653 24 53:304 53:563 652:010 (44 206:103 301:021 405:553)
-654 44 248:102 300:102 436:101 449:417 509:011 510:417 653:307 (45 53:031 53:647 651:678 (46 0:747 502:317))
-655 33 10:426 52:232 435:766 (36 179:552 314:123 344:757)
-656 66 508:033 508:439 605:033 605:439 644:5A2 645:5A2 647:5A2 650:021 650:42B (55 248:679 300:679 436:689 449:328 510:328 (54 117:123 134:337 180:337 337:669 341:689 435:327 558:336) (45 1:025 651:112) (45 1:025 652:439)) 654:593
-657 43 50:112 125:112 478:011 482:011 (44 510:111 631:010 653:110 (24 54:314 79:251) (42 54:112 71:251 345:121) (54 85:582 85:437 411:447 537:582 (34 15:324 65:113 (64 20:133 29:334 (63 5:434 445:435)))))
-658 23 27:626 52:222 284:419 (26 314:113 378:306)
-659 34 5:405 658:010
-660 35 13:574 137:263 332:668 (65 9:326 (75 6:575 18:144) 659:030 (75 6:575 252:032))
-661 46 13:032 14:252 33:032 116:113 (43 9:657 115:776 302:777 303:777)
-662 44 52:315 658:020 (15 5:415 141:242)
-663 45 134:417 180:417 435:418 507:012 558:427 562:419 580:013 662
-664 65 134:437 180:437 309:272 435:438 558:447 580:033 662:020
-665 45 459:031 588:317 (47 70:647 106:033 269:033 322:104) (47 70:647 257:574 435:574) (35 40:647 517:104 (34 5:736 (37 4:737 93:544)))
-666 23 5:530 (43 5:130 (13 4:643 314:012))
-667 34 7:030 9:240 666:001
-668 34 7:230 9:020 666:001
-669 64 188:448 590:273 668:437 (67 19:273 197:154 225:273 (45 25:777 (57 5:564 (47 48:576 (46 0:748 (56 0:676 66:777)) (37 5:437 36:034) (37 24:266 36:034)))))
-670 66 459:051 (55 40:776 125:124 660:111) 661:42A (55 40:776 125:124 663:113) (56 270:034 588:273 638:449 (76 106:135 219:135 530:459) (55 40:776 98:325 512:449)) (55 40:776 125:124 617:021) (64 13:458 31:458 355:437 356:438 434:023 435:133 441:678) (55 40:776 125:124 535:44A) 665:102 (64 188:042 188:448 441:678 442:678 514:273 667:437) (64 13:272 514:273 590:273 668:437 (55 125:124 136:447)) 669
-671 33 28:102 126:102 126:304 (34 22:754 464:240)
-672 22 34:302 305:101 (21 22:010 22:101)
-673 44 (14 30:013 74:314) (34 0:654 (14 38:243 (45 5:014 260:013))) (45 188:022 190:668 230:767 263:013 306:418) (34 0:654 (14 38:243 145:013)) (14 30:013 (45 263:417 271:417 424:417 (43 8:336 19:032 25:756) (34 5:014 10:033)))
-674 24 34:222 149:012 673
-675 76 459:061 618:022 629:2A2 (77 12:283 356:043 364:043 367:283 671:689) (74 188:052 190:698 441:282 442:282 514:687 667:043) (73 304:468 672:687 (74 8:366 26:786 133:152 186:061 187:478) 674:317 (66 (74 5:573 179:592) (65 22:786 34:585 305:786))) (77 190:053 190:293 363:043 671:689) (65 34:585 97:336 535:45A) (73 328:337 330:337 384:447 672:687 674:317 (74 321:336 354:583))
-676 43 7:303 8:012 9:102 (24 55:646 380:012)
-677 33 13:647 14:427 33:647 589:316 676:102
-678 15 31:407 160:305 (26 18:626 (43 22:754 382:242))
-679 23 52:010 (33 0:403 222:551)
-680 33 0:653 (13 56:240 179:655)
-681 34 11:104 (46 44:647 52:647 (43 32:756 44:314 90:336) (43 17:033 32:756))
-682 44 408:438 410:438 475:668 509:317 510:777 587:428 646:678 (43 44:242 52:242 128:437 676:112) (64 422:272 450:428 503:677 642:030 (65 59:438 105:325 678:271 (66 13:272 14:678 79:437 679:273 (46 377:273 (67 7:063 9:273 386:584) 426:023 (56 0:676 222:124)))) 680:427 (65 430:031 431:022 592:775 678:271 (66 13:678 79:437 243:272 679:273) 681:429))
-683 35 50:104 150:104 (25 5:645 9:306) (25 5:645 604:012) 682:40A
-684 7A (87 118:45A 355:35A 434:35B 468:136 (97 8:468 115:46A 469:156 470:45C 485:348 489:44C) 491:79B) 623:30F (79 50:066 97:066 98:276 454:68B 455:587 624:126) 625:596 630:30E 632:5A6 636:5B6 639:136 (7B 174:44E 475:057 475:297 483:057 508:148 508:5A8 566:44E 587:057 587:297 635:45F 644:43F 645:43F 647:43F) 656:115 657:145 670:124 675:5C3 683:126 (87 257:054 (97 8:066 313:296) 434:35B 468:5B6 491:79B)
-685 55 67:316 175:776 228:022 435:428 531:032 (32 5:132 (64 96:122 (62 351:436 (21 4:735 (31 5:734 312:020)))))
-686 45 134:562 180:562 337:030 435:572 558:563 (54 43:123 57:572 340:030) (42 7:446 9:436 256:572)
-687 55 44:124 324:260 685:101 686:011
-688 15 0:101 (34 8:405 41:305 253:407 256:407 336:305)
-689 45 44:114 324:250 686:001 (46 67:252 175:658 228:113 373:553 435:573 688:104)
-690 34 21:123 56:656 (36 39:022 80:022 463:102)
-691 36 8:123 (45 27:436 277:317 278:113) (46 5:133 (45 0:132 (65 102:326 400:023 (66 30:336 59:439 462:052 (56 0:676 317:032))))) (37 6:233 8:124 690:102 (45 21:034 56:767 (65 39:124 80:124 (67 (26 5:533 35:124) 460:45A 488:022))))
-692 15 5:102 (34 110:002 119:002 399:418 430:001 461:003 475:418 (33 13:427 14:427 118:306 192:241 193:021 396:010 435:766) (44 2:405 509:417))
-693 78 147:044 339:788 692:125 (57 319:67A (58 28:044 409:127) (58 168:574 409:127 611:116) (35 6:575 26:264 214:272 (54 10:564 308:448)) (56 44:658 52:458 (54 233:274 314:767 314:347)))
-694 57 116:328 188:273 397:125 435:584 691:022 (46 390:44B 544:273 545:105 546:595 549:105) (54 7:458 26:347 142:788 693:30B)
-695 45 12:104 118:418 135:103 182:307 (46 44:115 324:251 686:002 (47 67:253 175:659 228:114 435:574 688:105 (15 5:015 (38 96:014 (14 5:645 (17 308:628 348:555 (16 11:013 75:222 103:417) (16 11:013 17:224 90:727)))))))
-696 54 12:668 322:797 369:261 435:787 622:021 (44 317:317 (57 5:757 197:564) 436:787 685:689)
-697 53 7:763 8:022 690 (34 21:123 56:656 (36 39:242 121:252 (56 151:766 460:585 (66 95:797 (52 16:753 374:022)))))
-698 46 12:032 182:668 188:022 619:573 620:010 622:011 687:101 697:112
-699 75 197:044 321:041 693:2B0 (48 147:274 249:338 692:595 (68 371:044 460:597 (78 95:7A9 112:144 (76 42:064 52:145)))) (64 389:345 545:050 546:459 549:050 (63 10:676 48:676 134:346 (74 5:445 259:457)))
-700 45 204:408 (25 39:104 52:012) 460:030 (26 61:012 348:103 (25 0:112 (35 5:645 197:416))) (46 304:658 (44 7:242 8:336 9:437) (25 40:104 52:012))
-701 77 12:338 322:283 435:044 697:69A 699:012 (5A (58 10:348 39:266) 683:5A6 (58 52:587 325:116) (47 8:276 463:126) (48 18:348 348:276) 700:126 (58 10:348 (59 5:35A 9:046) (59 5:35A 372:046)))
-702 43 22:303 400:001 (42 30:112 108 (11 15:010 40:101) 511:010)
-703 43 13:657 369:250 (33 195:032 (53 3:253 27:042) (23 0:253 52:426) (32 0:746 101:426)) 516:416 (42 7:446 9:656 (32 5:745 (52 5:345 (22 11:562 103:122 157:251)))) (46 9:657 49:553 186:031 (53 18:253 77:252))
-704 44 22:104 400:406 (45 30:315 (46 28:554 58:013 306:012) 703 (43 516:416 (55 2:655 52:042) (55 2:655 10:656) (46 25:553 78:756)))
-705 54 422:262 450:418 503:667 642:020 680:417 (55 59:428 105:315 323:261 (56 14:668 79:427 181:133 189:262 367:448 474:133)) (55 323:261 430:021 431:012 592:765 681:419 (56 79:427 243:262 518:281 (44 52:657 242:262)))
-706 44 512:786 517:316 527:786 537:786 (34 15:124 65:315 (73 261:334 (64 4:434 9:123) (53 154:334 159:436) (75 22:335 152:282 166:041))) (53 417:775 420:765 526:765 532:306 (33 318:103 334:774 379:335) (34 66:765 238:766 394:325)) (75 22:335 74:345 325:439 (74 30:144 59:041 296:336 603:061))
-707 56 459:041 535:43A 617:011 660:101 663:103 (57 116:328 134:574 180:574 337:042 435:584 558:575 662:103) (54 14:668 33:448 322:317 (57 7:053 9:263 380:564)) (54 136:437 267:032 322:317 322:593 (57 7:053 8:144 9:263 485:449)) (54 13:448 14:668 332:787 (57 9:263 115:124 302:583 303:583)) (57 12:263 13:263 118:584 369:66A 435:584 528:041 689:113) (46 537:584 537:439 702:574 702:438 704:104 704:031) 705:42A 706:40A
-708 78 459:5C7 475:5B6 587:34A 603:147 605:055 650:6BD 684:011 (68 117:055 137:296 181:296 257:295 435:295 (77 57:295 88:295 111:295 213:055 (58 7:598 234:147 241:597) (76 44:275 52:075 (79 7:275 9:065 92:596))) (98 7:358 186:5B7 292:69B)) (98 12:359 135:5B6 181:066 435:46B 565:45B 687:2C4 689:054) 694:7DD 695:053 696:5D3 698:134 701:2D1 (98 12:157 12:359 12:5B7 12:7B9 490:051 490:2B1) 707:2C3
-709 57 14:263 116:584 181:574 (66 524:593 536:799 545:7A7 655:5A3 664:41B (54 11:458 253:787 (45 53:125 56:327 392:043)) (54 11:458 521:448 (53 6:457 89:666)))
-710 36 13:022 14:242 117:103 (33 7:437 115:306 (32 6:032 196:326) 577:112)
-711 66 120:273 338:114 437:113 611:104 613:317 634:41A 642:43A 643:43A (65 104:316 359:316 452:419 476:032 479:439 520:290)
-712 56 174:429 508:123 508:583 566:429 605:123 605:583 647:41A 650:102 650:5A2 (54 116:327 297:328 435:583 435:123 649:7A8 (64 44:457 545:5A3 655:7A7)) 661:291 710:021 711:010
-713 56 508:123 508:583 605:123 605:583 645:41A 647:41A 650:102 650:5A2 654:429 654:689 711:010
-714 33 15:232 88:306 (36 41:023 55:306)
-715 56 523:429 532:103 536:689 545:66A 655:42A 664:101 (35 44:125 52:125 134:263 (44 53:658 53:042 111:022 394:124)) (46 361:273 408:585 621:789 714:103 (75 22:135 74:145 325:031 (76 30:346 110:043 296:134 511:043)))
-716 75 9:134 49:446 142:032 (64 55:042 659:270)
-717 66 192:125 192:787 550:2A1 550:40B 578:033 578:679 622:113 622:799 716:001 716:6AB
-718 75 120:688 276:327 338:327 437:328 611:317 642:041 643:041 (65 44:585 52:585 155:687 341:328) (76 452:022 520:2A0 587:459 612:786 633:021) (76 329:5A5 452:022 462:469 (66 52:346 52:786 232:145 232:585) (74 12:468 12:688 12:062 377:283 (73 8:366 229:593)) (66 315:585 317:042 640:439))
-719 33 318:230 334:427 (36 53:022 53:638 209:637 (46 53:105 53:766 209:756 (47 1:133 (48 0:749 (45 45:328 343:565 (38 5:545 412:034)))))) (34 65:021 301:103 417:755) (34 15:232 65:021 72:113)
-720 76 54:786 64:786 (35 10:766 180:263 200:135) (75 40:134 310:134 (57 0:758 (77 12:283 13:283 369:68A 474:154 (67 52:274 315:146) (74 197:787 201:584))))
-721 54 14:261 176:426 216:022 218:123 (56 7:457 8:563 (24 25:766 (36 22:232 (46 5:553 (26 5:426 208:657)))))
-722 44 13:251 176:416 (46 8:553 9:437 366:658 (34 17:033 32:756)) (54 2:654 345:122) (34 0:654 307:252) (34 0:654 267:021)
-723 55 328:011 330:011 (45 46:657 321:021) (24 53:638 53:022 310:114) (57 (37 44:638 52:638 180:554 (34 9:648 90:327 99:564)) (56 82:024 176:428 218:125 369:66A) (37 44:638 52:638 180:554 (34 145:124 314:327)) (56 13:263 192:449 369:66A 435:124 474:134 477:338) 721:002 722:012)
-724 68 523:595 524:595 677:115 (48 57:035 111:275 390:5A7 397:045) (78 188:136 188:33A 258:055 (48 19:587 19:789 395:046) (48 19:587 231:275 279:045) (69 53:66B 637:046)) 719:7AA (47 53:788 53:127 720:7AC 720:103) (67 512:044 600:32A 621:69B 702:136 714:283) (48 88:035 231:275 267:586 (78 7:338 9:137 604:045)) 723:68D
-725 78 459:46C 579:7B9 581:6BC 654:44B 661:033 677:6AC 682:7CB 694:42D 696:022 698:6BC 709:022 710:043 715:32C 717:7DC 718:022 724:6CF
-726 87 459:136 579:46B 581:133 654:144 661:5C3 677:33A 682:44C 694:122 696:5D2 698:33B 709:5D2 710:5C4 715:032 717:43D 718:5D2 724:5F2
-727 88 648:043 648:134 648:33C 648:44D 708:100 708:2G0 708:40G 708:7GG 712:033 712:133 712:2D3 712:33D 712:43D 712:5D3 712:6DD 712:7DD 713:2D3 713:33D 713:43D 713:5D3 725:011 725:111 725:2F1 725:31F 725:41F 725:5F1 725:6FF 725:7FF 726:111 726:2F1 726:41F 726:6FF
-
-
 # Source: math/preprints/Snaky-in-21-Maker-moves-September-25-2026/verification/supporting/route25/certificate-display.txt
-
 # 6
 [6] 193 233
 [7] 165 272
@@ -8066,11 +6967,7 @@ mpmath==1.3.0
 [2013] 789 316 789 516 789 518 914 417 914 405
 [2014] 871 301 871 311 914 601 914 611 923 810 925 801 927 300 937 701 938 401 938 411 938 405 354 241 251
 [2015] 927 400 927 401 927 402 927 405 938 500 938 502 938 504 938 506 939 600 939 601 939 602 939 605 939 800 939 801 939 802 939 803 939 804 939 805 939 806 939 807 240 241 242 243 244 245 246 247
-
-
 # Source: math/preprints/Snaky-in-21-Maker-moves-September-25-2026/verification/supporting/route25/certificate.txt
-
-# 6
 193233
 165272
 167264
@@ -8084,7 +6981,6 @@ mpmath==1.3.0
 740633269
 236256
 740632740604
-740633269
 740633740637
 740637572364264
 207740632
@@ -8110,7 +7006,6 @@ mpmath==1.3.0
 743429542442268
 228069
 196280
-224264
 192264
 166740633
 215265
@@ -8120,8 +7015,6 @@ mpmath==1.3.0
 205264
 033741032
 741106265
-033252
-# 56
 034741538
 236037
 741826344281
@@ -8172,11 +7065,8 @@ mpmath==1.3.0
 564458265
 740634744733
 740633747345
-# 106
 236117
 742024477388280
-233280
-237280
 207272
 746024748240749416750320247
 741806742025742806
@@ -8190,13 +7080,10 @@ mpmath==1.3.0
 238240
 234153
 190264
-233280
 235264
 233261
 235248
 741524289
-234256
-238240
 232741124
 752002364272
 742804744733
@@ -8207,23 +7094,17 @@ mpmath==1.3.0
 029280
 030741130
 741126345264
-236242
 137044
 742200272
 167205
 741124741106273
 740716667488267
 145095
-236242
-232280
 233264
-741524289
-238240
 740721743724268
 029743532
 232055
 340279
-# 156
 740600379
 742518364264
 224063
@@ -8238,22 +7119,17 @@ mpmath==1.3.0
 743502287
 743538248
 236276
-232280
 740725742024744736272
 237002
 031256
 239248
 741530248
-236276
-232280
 741826742826245
 238743700
 740725744736242
 740729744732342
 744206756432756524757127546367265
 741530754839
-236276
-232280
 206272
 749910750020240
 746024750225758224250
@@ -8267,14 +7143,12 @@ mpmath==1.3.0
 740632282
 740634742025272
 025749024
-233280
 740632741824244
 741806751424564246
 232747540
 007283
 742127276
 217215
-# 206
 030248
 233247
 007248
@@ -8318,14 +7192,11 @@ mpmath==1.3.0
 743503388265
 746533764040272
 030749024
-238240
 234248
-224264
 006246
 743522750200
 007762706
 764740464347265
-# 256
 741100741130763308248
 205007
 764249284
@@ -8361,7 +7232,6 @@ mpmath==1.3.0
 768102768216379262
 749017756640
 766838241
-234256
 237754617
 372263
 112750224
@@ -8376,14 +7246,12 @@ mpmath==1.3.0
 221223
 456340243
 741522769216
-# 306
 217741516
 770032456363257
 741530750647
 236284
 232288
 024763420
-232288
 740604749018
 757924757928546346281
 012248
@@ -8395,9 +7263,7 @@ mpmath==1.3.0
 749145757929
 015264
 749142771204
-014264
 749140771341
-012248
 769945770745771501771839772029668469241
 213755524
 213755624
@@ -8421,31 +7287,24 @@ mpmath==1.3.0
 209276
 774027463264
 233741033
-209276
 764225264
 748124750206581289
 073764248
 006280
 749017765740
-# 356
 001256
 775024472263
 748124750206775149281
 750225773740775240280
 002750640
 233288
-239240
-237280
 741524742025252
 749327750125266
 211228
 196272
 184264
-236272
-236243
 232296
 002288
-239240
 229248
 153135
 775900776534373267
@@ -8468,8 +7327,6 @@ mpmath==1.3.0
 233253
 741524749640252
 743502256
-026264
-232250
 238754400
 742829342242
 740606759634
@@ -8477,15 +7334,11 @@ mpmath==1.3.0
 742917751217759016778516779120460257
 205745741
 006258
-232288
-# 406
-002296
 757232774624
 055296
 187167
 237277
 236251
-006280
 780641691283
 035113
 745302257
@@ -8508,7 +7361,6 @@ mpmath==1.3.0
 743502341277
 005073
 746934241
-007245
 741124750225280
 233764356
 774620288
@@ -8529,13 +7381,8 @@ mpmath==1.3.0
 007757905
 749018749620
 784938678578478375257
-# 456
 186190
 045248
-233288
-235272
-233253
-002296
 237296
 740604007
 749640368280
@@ -8543,8 +7390,6 @@ mpmath==1.3.0
 749640749620
 743506360260
 761624764140
-232258
-002280
 749641782929280
 743502745401241
 783219785513786725264259
@@ -8575,21 +7420,17 @@ mpmath==1.3.0
 755222773011784622240
 234207
 750133246
-055296
 006288
 749645782925280
 764118247
 766928787225280
-# 506
 756116772916773008784619264
 750607778140
 033762732
 748124770132376246
 095749029
-235264
 239241
 005244
-234256
 206250
 750225790940246
 741036750136241
@@ -8605,12 +7446,9 @@ mpmath==1.3.0
 740632740724759804
 749030749608
 742025749532757412366272
-232272
-014264
 753437770116792544
 766421792632388268
 236750703
-232288
 215273
 213015
 680365277
@@ -8631,28 +7469,16 @@ mpmath==1.3.0
 094257
 608496288
 233304
-# 556
-237296
-743536786344264
 227785864
 215753535
 763821377273
-237296
-233296
 749640786340268
 094782232
-236243
-002296
-237280
-233288
 749640786340260
 745745782900
-232258
 743533749641288
 786444793824794624795724796344584277
-001240
 002754948
-237288
 740633749021
 771340360281
 003256
@@ -8661,14 +7487,12 @@ mpmath==1.3.0
 231741828
 744122348248
 185748316
-236242
 010256
 216356
 766417660380264
 042276
 046304
 025296
-233296
 740604749640
 757224364284
 015272
@@ -8678,11 +7502,9 @@ mpmath==1.3.0
 472384277
 745324750133
 748130356276
-006280
 008248
 009750108
 750224265
-# 606
 745304750204264
 746809798000548260
 186740609
@@ -8717,14 +7539,10 @@ mpmath==1.3.0
 787402488
 794810802740803240480380280
 136761632
-102256
 792140801320476261
 233756632
 749017296
 743532289
-238240
-234248
-741825742024742829242
 741824742826751643
 740638759900
 741927742025757905760024244
@@ -8733,11 +7551,8 @@ mpmath==1.3.0
 804717660456444272
 232749924
 741523258
-# 656
 770416770617456254
 750206768222778024
-102256
-082242
 213791140
 222743716
 753434380245
@@ -8755,8 +7570,6 @@ mpmath==1.3.0
 025750124
 743803806929364269
 234755016
-238240
-741825742024742829242
 744703751502
 742025742806280
 742906762018768220807519457260
@@ -8769,22 +7582,18 @@ mpmath==1.3.0
 219456
 806110808124808320461359273
 749124763424
-232288
 749142244
 741009750109270
 746803805924664242
 746824800424806716252
 227742232
-237277
 135750112
 799832800404383264
-236280
 740941741220750132
 742028742633750433380280
 228755932
 742502271
 762020788836441248
-# 706
 749024765709
 749910750020788600260
 750002763603548
@@ -8792,12 +7601,9 @@ mpmath==1.3.0
 740637742233
 741526749532245
 232264
-236264
 751425751429242
 751216760116780116789219245
 749640782906
-236256
-232280
 740637748429788225
 740633788321
 740633748429
@@ -8835,14 +7641,12 @@ mpmath==1.3.0
 744211745311748121749314
 102746824
 804136814332467360247
-# 756
 239797600
 741824742025742826252
 750214791816260
 236750210
 212258
 015748314
-236242
 211263
 213760217
 815820654371257
@@ -8852,10 +7656,6 @@ mpmath==1.3.0
 806120464348256
 090815800
 749026768939
-236276
-232280
-232250
-741825742024742829242
 742908742912249253
 742500744531
 741814742017742816
@@ -8870,7 +7670,6 @@ mpmath==1.3.0
 742025755407
 816928818032818136818236372246
 006779348
-048240
 741516750426260
 112272
 740624740612
@@ -8881,20 +7680,16 @@ mpmath==1.3.0
 234073
 216270
 794802819224564455264
-239240
 233276
 755445272
 228740633
 188264
-# 806
 749820257
 773443788318
 099261
 751631259
 236641
-232280
 820344820617442269
-741824742025742826252
 237776032
 209264
 232284
@@ -8903,9 +7698,6 @@ mpmath==1.3.0
 026756624
 740637742529288
 742024750437754832496280
-239240
-233280
-237272
 741824742025742826244
 805016805004818824821324821312256244
 751216751218751204751206768232768220
@@ -8920,24 +7712,14 @@ mpmath==1.3.0
 740725744736264
 742233748429364
 757240757236
-233304
-237288
-749640786340260
 765732785332260
 215749117
-235264
-239248
 741526742025280
-232272
-236272
 006272
 005779232
 741124753020276
-006280
 002809140
 785036823628823724824236672372276
-100248
-# 856
 096814700
 740725742024744736817332
 740729744732765002
@@ -8947,11 +7729,9 @@ mpmath==1.3.0
 757224765029
 007280
 757224757929
-007280
 750224473273
 007765005
 785035785135785332785420364272
-100248
 741825744732784333807632
 742918778024806624825912265
 742918784424806624825727825912
@@ -8964,16 +7744,11 @@ mpmath==1.3.0
 749926749914784012811114444254
 742237748425751640
 232267
-236280
-237249
 740604749532
 749835751424344274
 745300748130778028240
 216749034
 742237750640788229285
-232267
-236280
-237249
 741824742824761224244
 745304750204778026244
 811916827908828608252
@@ -8984,28 +7759,18 @@ mpmath==1.3.0
 567246
 819533580496292
 228029
-196280
-224264
 153115
 819711696372289
-# 906
 027145
 744125388269
 232273
-236280
 749835245
 030800416
 215829540
-224264
 744125454264
 744633264
 745300748130831000285
 236083
-002280
-237272
-233296
-239240
-741524749640252
 743502786616256
 034248
 748101828608831608260
@@ -9022,11 +7787,9 @@ mpmath==1.3.0
 740637741928564276
 207749833
 745318745306272260
-232264
 773441794156
 743506260
 765724778724268
-234248
 782926560
 743510765728264
 234244
@@ -9039,13 +7802,10 @@ mpmath==1.3.0
 815503827424568369269
 207740604
 764916271
-# 956
 223368
 806110808124346259
 740632755334
 741526741806272
-232264
-236264
 210256
 763817766517835724264
 743503786345811802
@@ -9063,16 +7823,12 @@ mpmath==1.3.0
 745304750204784426245
 786724814724823320825420836313836524565250
 236742508
-232280
 744631241
 745306750206778024272
-232272
 773446240
 742024742637750437757732272
 002752556
-237296
 235256
-239240
 741526742025272
 742029748430828408
 744219762019818809838404367249
@@ -9087,13 +7843,10 @@ mpmath==1.3.0
 762522456362262
 014776156
 743532800426253
-234256
 235245
 741826742025742824272
-# 1006
 235022
 013253
-236272
 742024242
 745324800425
 742904762016770204840524347264
@@ -9126,7 +7879,6 @@ mpmath==1.3.0
 740632380260
 022017
 027264
-235264
 751426560288
 742127751607
 126745324
@@ -9141,10 +7893,8 @@ mpmath==1.3.0
 770132770335805232
 766421844832376280
 210811316
-# 1056
 763821376268
 033741034
-014264
 742918762018792440288
 743506264
 766417814632842732272
@@ -9164,14 +7914,12 @@ mpmath==1.3.0
 740604740726
 749532779332272
 748530758029248
-006272
 749533753002
 741124745325
 748530341269
 741125741107546246
 236763532
 749016244
-234248
 740606749532
 749836751429342277
 745300750200758029241
@@ -9180,22 +7928,17 @@ mpmath==1.3.0
 742024750433824832372273
 741825742829823524
 232788524
-236264
 741829742825264
 804720823724848206848816664560256
 741524777149
-234256
-238240
 757927812133821232265
 740729743124744732
 740636759838
 740726742804272
 741804744733372
 751222791828648569368268
-# 1106
 740606749640
 799342829005282
-001240
 167833326
 228754325
 744126344281
@@ -9216,25 +7959,17 @@ mpmath==1.3.0
 758028778516789521827024268
 749018773405
 003280
-001256
 743506756740
 757233763412
 753647458348284
-236242
-232246
 740604742524
 741825742633372273
 742920852029852130243
 741825743124851833
 742918762016852027245
 215757220
-235272
-007296
 757237240
 743538753647272
-236280
-234244
-236272
 741825742024742829272
 742916762018852025247
 741216786309
@@ -9243,7 +7978,6 @@ mpmath==1.3.0
 806716837719839117843516846410847424849612850512851516851606852210852617853710853912546256
 086812019
 086812119
-# 1156
 014774608
 742025742127488388288
 749018256
@@ -9272,7 +8006,6 @@ mpmath==1.3.0
 102662
 469358258
 857530857608565
-100268
 806720843520847428849608853714853908857837477277
 222823508
 223742810
@@ -9280,7 +8013,6 @@ mpmath==1.3.0
 749926749914811126811114827616827604
 749835774620
 745300748130800036256
-008248
 746809540248
 740709742008744720757016
 223744717
@@ -9294,20 +8026,15 @@ mpmath==1.3.0
 742029742828356
 813316813620841620372264
 143248
-# 1206
 208815918
 100261
 858017859920472277
 741532755423
 741931742029760028804900248
 232741518
-236264
-741829742825264
 804828805008805224556251
 773021860614272
-103256
 029846628
-237280
 235244
 742025749534792724792834264
 014745324
@@ -9315,7 +8042,6 @@ mpmath==1.3.0
 745304750204813312813624
 746813352256
 770325801221859529264
-143260
 191740636
 203248
 232268
@@ -9326,8 +8052,6 @@ mpmath==1.3.0
 007022
 235280
 742024696601509309
-235244
-233296
 005272
 014789906
 198037
@@ -9337,15 +8061,12 @@ mpmath==1.3.0
 002304
 740637863925296
 205289
-009256
 207745741
 012272
 788318453264
-102256
 142750230
 750212364264
 741238861901
-# 1256
 748129778029788229788317264
 748125788225800529
 746809862110
@@ -9357,15 +8078,11 @@ mpmath==1.3.0
 741829742825840832
 746809450243
 746813800616465264
-770325832925832929264
-143240
 143360
 740725744736751640
 741536750133
 774644256
 748120788314463268
-773021860614272
-103256
 850120865325272
 858832859620860832861632862632865425866132866832866932272
 742921751221759020778516779116779916780121
@@ -9375,17 +8092,11 @@ mpmath==1.3.0
 143743908
 835124855317867724649465364264
 162745740
-224264
 754632283
 195280
 007102
 088272
-233288
 742025749532604296
-235245
-239240
-233280
-237272
 741824742025742826264
 740638759602
 742025742806264
@@ -9396,7 +8107,6 @@ mpmath==1.3.0
 751218813612859806273
 206753032
 745315750308256
-# 1306
 742024861206
 751216751218751204866407265
 745310745314833724833728
@@ -9412,10 +8122,6 @@ mpmath==1.3.0
 741107745411756332
 744211756521757116757811758016758120261
 782925804256
-239240
-237272
-741824742025742826244
-745304750204778026244
 745304748126840907841024
 746813348256
 801217816824859424859529256
@@ -9439,7 +8145,6 @@ mpmath==1.3.0
 746824753406472264
 870824870810264250260246
 237777340
-741824742025742826252
 745314750214756516260
 742910745314748116815720
 870920872716873503874016874109649361261
@@ -9447,17 +8152,14 @@ mpmath==1.3.0
 753425782426
 748129380285
 749125786332
-# 1356
 750225839906367281
 002272
 741102741128797916241
 742916757125757804784426806626
 202811732
-006246
 741210749224
 753024782921
 749013753024
-572476376276
 003772501
 741102741128343256
 741825742825761225789124
@@ -9477,18 +8179,13 @@ mpmath==1.3.0
 741825742825743102
 740637741928256
 742124742128743128264268
-142240
 142849200
 741530837937
 753022244
-232280
-236264
 741829742024742825264
 142244
 741825742829811324
-142240
 741825742024742829849902
-142240
 142804700
 788012834924873609875103877403878124878524878624879224564364264
 741928779728794724878216
@@ -9496,9 +8193,6 @@ mpmath==1.3.0
 742024743124264268
 800924805017805021456460260
 742237748425777148
-239240
-237272
-# 1406
 741826742025264
 751208751210751212751214248252
 112818002
@@ -9506,18 +8200,13 @@ mpmath==1.3.0
 745324816520
 237820520
 228251
-196272
 744632273
-239240
 218249
 218745109
 832917880208880924881028368268
 817706869908
 749033756624
 748425754832280
-236243
-233253
-237272
 741826742826264
 742908742910742912742914248252
 224821032
@@ -9537,7 +8226,6 @@ mpmath==1.3.0
 238789916
 747125280
 225034
-033272
 883916649457240
 238256
 740637280
@@ -9546,10 +8234,7 @@ mpmath==1.3.0
 221273
 750229272
 745306750206289
-234244
-236280
 742025742125834725884841281
-# 1456
 744535831104
 022741016
 029257
@@ -9570,7 +8255,6 @@ mpmath==1.3.0
 749418750322365245
 742205832416848012
 026832324
-232250
 742807751425442264
 751220759021759102760100762020807521641261
 741824742025742826882404
@@ -9600,25 +8284,20 @@ mpmath==1.3.0
 745324483
 086790824
 845024492342284
-# 1506
 002760502
 763828846233276
 805508822930478253
 770420770621792632805510
 748124788224792442
-102256
-082242
 757225771204
 014272
 015826432
 757224867116
-015272
 890802890932891232576477277
 142267
 096256
 835225879724889924264
 025750732
-233280
 221256
 122272
 223741820
@@ -9626,7 +8305,6 @@ mpmath==1.3.0
 830448468352281
 192273
 228288
-196280
 015033
 860035246
 233741013
@@ -9640,7 +8318,6 @@ mpmath==1.3.0
 801028801217832929859529573281
 026782224
 025275
-233280
 740725757906277
 842133871433874307284
 746825753407874233280
@@ -9650,59 +8327,41 @@ mpmath==1.3.0
 030774609
 740633742525288
 162763632
-224264
-# 1556
-192272
 749533837932860028580276
 047281
-236280
-232288
-239241
 211813423
 223829532
-211263
 211761323
 794822571371271
 760529766421793733268
 756637296
 029288
-225272
 193280
 046836732
 042304
 029304
 227288
 195248
-233288
-239240
 042819328
 745314748116280
 167756641
 224265
 193273
 588280
-237280
 742025750434896124897124897824274
 823727862004895126260
-096256
 820851861904
 740726751532
 744733751532
 751220778030456370270
-096256
 835016868225879624898824264
 232763440
 749645782925272
-236243
 025265
-233272
 741927742025760024804904264
 192892732
-228272
-742502271
 768728240
 741824742826752448
-# 1606
 822508900008900012372276
 762010770212822508822512847310869812
 818032368248
@@ -9714,8 +8373,6 @@ mpmath==1.3.0
 233764540
 740632740824744733280
 003757408
-232268
-236280
 740937742024750437577280
 748128762022241
 750125901312258
@@ -9724,8 +8381,6 @@ mpmath==1.3.0
 743416806917456356260
 153746826
 742500270
-236276
-232280
 752928840832242
 751221759121759217789220246
 218823508
@@ -9736,15 +8391,11 @@ mpmath==1.3.0
 789600867801903009642268
 100865617
 239804300
-237272
-741824742025742826244
 745304750204753226244
-100248
 145143
 789216247
 780212835016903728468264
 232826732
-236272
 749021272
 749018786320
 743502341256
@@ -9753,16 +8404,11 @@ mpmath==1.3.0
 766423788318865024
 237782925
 211272
-# 1656
-237272
-235244
 672244
 001264
 741828742828761228838716
 007272
 741124741106488264
-102256
-096256
 835225879724905224264
 759016760117780117807520878206
 220811216
@@ -9772,8 +8418,6 @@ mpmath==1.3.0
 905348905736
 820748848634288
 748130778030788230788320264
-102256
-096256
 835225879424903728264
 006783632
 743500765745
@@ -9788,28 +8432,19 @@ mpmath==1.3.0
 835125835225878524264
 749144793502
 002242
-741102741128797916241
-096252
 793502811732
-002242
 741102741128876616241
-096252
 835225879724664264
 748128813101872928
 096250
 748130791830812201
-096240
 835225879724464264
 232815032
-233253
 742829811832243
 748126759218759206245
-# 1706
-100248
 142817500
 835225903728368264
 749122793524
-232250
 741825742024742829264
 751216751204751206804717245
 770416906802242252
@@ -9855,7 +8490,6 @@ mpmath==1.3.0
 014805416
 766421770420808124280
 749640756607
-# 1756
 749022264
 766517472242
 207749016
@@ -9868,11 +8502,8 @@ mpmath==1.3.0
 775901776537777432806928277
 742918750206264
 757241763424
-232296
-237249
 006273
 745703757224
-007296
 836941288
 743506581260
 741106741535
@@ -9893,31 +8524,19 @@ mpmath==1.3.0
 871300912216912824913429464243
 870709870826912527912925565
 749125749113
-233288
-237272
 742826813026244
 763620790808790810256
 002804256
-237288
-239240
 740633812937
 740604812934
 741824452373272
-763620790808790810256
 859617859619919025919116919612254
 759021759023878221914421241
-# 1806
 742025749532765005792726792832
-232264
-236264
-741825742024742829264
 762018770204805016805004257245
 745318745306748124839240
 745325272
 225741524
-236242
-232280
-742024242
 770204873706873818667247
 870525870824921009259
 870524871106871304871607873910
@@ -9925,13 +8544,9 @@ mpmath==1.3.0
 748119791819248
 032789906
 753016262
-749016244
-234248
 741829742024742825242
 745311750211784421250
 236791440
-238240
-741825742024742829242
 748116751210751212751214253
 745312750212753218904012
 742025742826919404
@@ -9943,7 +8558,6 @@ mpmath==1.3.0
 006837932
 232281
 753022256
-236272
 741829742024742825272
 745302750202806628241
 748124751218751204815712
@@ -9957,7 +8571,6 @@ mpmath==1.3.0
 007786148
 924824295
 743533784840280
-# 1856
 785132907832272
 783219783220785524646247
 789318789516789518914217914205
@@ -9966,7 +8579,6 @@ mpmath==1.3.0
 787308854904871310876908924518924618548450258
 741010778109
 746324746806921524268
-006272
 765740786817
 743532907813280
 786840786817
@@ -9987,11 +8599,9 @@ mpmath==1.3.0
 814711814712846330640641
 740633750640751640
 228109
-196280
 232741520
 813424564364264
 237256
-235244
 741826742824264
 231448
 742500240
@@ -10008,7 +8618,6 @@ mpmath==1.3.0
 749142899504
 024272
 224754325
-# 1906
 746133763025372280
 741124741106264
 741125741107851132
@@ -10016,9 +8625,6 @@ mpmath==1.3.0
 763818830335
 029750108
 746134372270
-236280
-232288
-238240
 741529742024272
 847925848005920624245
 741525848532849037
@@ -10043,10 +8649,6 @@ mpmath==1.3.0
 745411745415351355246
 751216805016886805887707933217557256
 007824448
-232280
-002280
-749641782929280
-743502745401241
 783216785514786716787229256
 785506786724916224364353
 749832752002757928
@@ -10057,21 +8659,16 @@ mpmath==1.3.0
 224777048
 742502293
 788524788512849718878828246
-232268
 742825779706829428264
-# 1956
 762016900016914417247
 743506776312
 743506834040
 005848304
 743534919705
 576476376256
-234244
 741825812032841333242
 741530831747
-232288
 236288
-234244
 741525742024280
 742025774920
 742918859816375260
@@ -10083,9 +8680,6 @@ mpmath==1.3.0
 742917762021878216242
 742920762022878221879101
 763420763414
-232288
-026264
-232250
 742825743124246
 742921762017914416246
 742918762016807805914417
@@ -10110,7 +8704,6 @@ mpmath==1.3.0
 003264
 753403763831272
 822928890536650250
-# 2006
 015890040
 742904770204890316283
 770422939935940008248
@@ -10121,687 +8714,27 @@ mpmath==1.3.0
 789316789516789518914417914405
 871301871311914601914611923810925801927300937701938401938411938405354241251
 927400927401927402927405938500938502938504938506939600939601939602939605939800939801939802939803939804939805939806939807240241242243244245246247
-
-
 # Source: math/preprints/Snaky-in-21-Maker-moves-September-25-2026/verification/supporting/route35/certificate.txt
-6 0a03
-7 4a34 6a54
-8 0e83 6e34
-9 0e54 6e05
-10 2a23 2g24
-11 6e25 6g23
-12 0g54 0a03
-13 6g03 6e05
-14 0g54 3g14
-15 0g64 3g24
-16 3g34 0g74
-17 0g54 3a33
-18 3g24 3a43
-19 6e15 6a65
-20 6e05 6a55
-21 4g23 6a65
-22 0g75 3a54
-23 0g64 0a13
-24 0a03 17a54
-25 0a03 14a54
-26 0e64 6a65
-27 0g54 6e05
-28 6b45 0g64
-29 1e73 6d45
-30 0a13 14a64
-31 0a14 17a65
-32 0e83 6d45
-33 0a24 17a75
-34 6b45 1g54
-35 0a24 14a75
-36 0a34 17a85
-37 6d45 2e63
-38 3a33 16a24
-39 0a13 17a64
-40 3a43 16a34
-41 6d35 1e63
-42 0g64 6e15
-43 2e53 6d35
-44 4e15 7a45
-45 6e05 7a45
-46 6g03 7a45
-47 6d35 6c73
-48 6d45 6c83
-49 4h31 7b54
-50 6d35 7b54
-51 10c53 10a54 26c34 26a33
-52 0a03 0e73
-53 6e34 3b45
-54 22a23 3g14
-55 7e05 7a45
-56 7e05 7g03
-57 0g54 7a45
-58 0e54 7a45
-59 0g54 7e05
-60 6g13 49b64
-61 6a54 14b45
-62 6g03 53a15
-63 4d43 50a54
-64 6g34 49b85
-65 6g03 49b54
-66 6d45 53f64
-67 6b45 9c54
-68 6e05 44a54
-69 6d45 34a65
-70 4d43 41a54
-71 6b45 23c43
-72 0f38 8g54
-73 4d34 50a45
-74 2h43 53a33
-75 0a13 9a73
-76 0h57 14a75
-77 0f37 12a54
-78 6e34 52a54
-79 6b55 48a34
-80 0g64 13e24
-81 4d43 43a54
-82 6b45 36a13
-83 0h57 67c63
-84 6d45 67a64
-85 9a63 8e54
-86 0g54 67d15
-87 0f37 24c53
-88 0g64 67d25
-89 8d31 7b54
-90 31a33 54g03 54a54 31g24
-91 6d45 74f73
-92 6b45 33a23
-93 4d43 47a54
-94 6b45 27d36
-95 0f37 29a25
-96 6b55 70a35
-97 6g03 44a54
-98 6g23 44a74
-99 2b32 24a54
-100 0g54 48a14
-101 0h46 24a54
-102 6d45 25c63
-103 6d45 71a64
-104 6a54 75a34
-105 6f43 77a45
-106 6b45 36g54
-107 6g03 63b53
-108 4g13 63b53
-109 4g13 55a54
-110 6g13 63b63
-111 6h43 83a45
-112 4b54 93a35
-113 1g64 36g75
-114 6a65 67d25
-115 6c73 70h25
-116 0h46 24c54
-117 6b45 100a54
-118 4h31 61b54
-119 6g13 55a64
-120 4a45 58c54
-121 9d45 7b54
-122 6g33 105b45
-123 6g13 64c25
-124 6b45 31c54
-125 3a43 31c45
-126 6d45 46b57
-127 7a45 44c54
-128 9g15 57a65
-129 6e25 58b36
-130 6b45 60a54
-131 45d45 7b54
-132 6d45 89a56
-133 6h31 92a55
-134 6h30 82a54
-135 7a45 75e25 44a54
-136 6d37 102c33
-137 4b43 96a34
-138 27a54 10b47
-139 28b45 27a54
-140 6h32 82a56
-141 7a45 78c13
-142 72e23 32b43 55c54
-143 6g34 108a85
-144 7a45 104e15 55a54
-145 0f45 91a34
-146 36g54 24b45
-147 53a15 44c54
-148 7b54 46b45 94a53 97b45
-149 16b43 24c54
-150 4g13 126f25
-151 2b43 101c63
-152 6d45 73b74
-153 59e04 27a54
-154 7g43 104a75
-155 7b54 55d45
-156 11a24 98c24 33a23
-157 6d45 57b56
-158 66a34 45b45 46d45
-159 45d45 65b45 7d34
-160 63b83 32d43
-161 15b45 86a54
-162 7d34 127b45 63a35 157a33
-163 44c54 49b54 56e04
-164 6b45 110a54
-165 0h58 107a75
-166 2h45 107a64
-167 57a54 57e04
-168 6b55 152a34
-169 28d45 63b83
-170 4g13 127c54
-171 6a54 91a05
-172 63b53 55g04 64a13
-173 63b53 64g45 55g04
-174 58d45 57b45 84a34
-175 141a54 7c43 63b53
-176 63b53 64g45 55c54
-177 6b45 136d54
-178 37a34 68b45 46d45
-179 6g03 148f54
-180 7d34 63a35 155a45 132a33
-181 24d45 87c64 90a75
-182 12c73 139a74
-183 64c15 63d03 55c54
-184 34d42 35c54
-185 44d45 49a45 84a34
-186 7g03 141c54
-187 6e34 108d45
-188 6d45 112f74
-189 12a54 86e14
-190 46a54 85c33 111d43
-191 6e34 145a45
-192 64b31 103a34 55d45
-193 6g23 162b74
-194 0a03 146e25
-195 6g03 162b54
-196 6d45 187f64
-197 63d03 63b53
-198 7e05 131b54
-199 55b45 64d51 84a34
-200 103a34 64d51 55b45
-201 45d57 82a65
-202 150a54 7a45 108a54
-203 18g13 107a54 163a54
-204 2f42 166c53
-205 4b43 168a34
-206 28d45 135c84
-207 28d45 127a84
-208 7e05 127a54
-209 25a54 81f57
-210 58c54 57a54 117b45
-211 49f54 6g03
-212 6a54 188a05
-213 6a75 191a35
-214 7d34 108d45 95a52
-215 107b46 24a54
-216 7g03 155f54
-217 111b13 55e04 64a13
-218 0f37 182a24
-219 0f37 179c64
-220 56e04 63b53 144c54 154g54 155b54
-221 6g03 180f54
-222 6b45 158f54
-223 63b53 135c54 128a33 111d43 127a54
-224 6b45 212a63
-225 111h75 61e45
-226 10g03 203a54 33a23 193a24
-227 6b55 212a73
-228 82a65 68d57
-229 171a73 45b45 46d45
-230 10g34 193a55 203a85 33a54
-231 6d45 222a64
-232 24c54 107b46
-233 32d31 133a64
-234 180e45 37a34 129a53 63a35
-235 7d34 110a64 70a35
-236 38b45 122h34 181a23 30b43
-237 6d45 172a74
-238 6d45 178f74
-239 0e73 174e35
-240 6b45 237a24
-241 131b54 159b54 61a45
-242 6b45 190a54
-243 6a54 233a25
-244 99e25 99a45 11h33 173c54
-245 64a13 175e04 143g45 186g04
-246 64g45 175c54 186a54 143a13
-247 6e34 229a45
-248 186a74 143a33 175c74 64g65
-249 0h45 225b41
-250 6b45 238a24
-251 6c54 239e36
-252 111d43 154g54 144c54 63b53 155b54
-253 29d30 177b62
-254 96h45 108a85
-255 69a33 205a55 7d34
-256 0f45 231a34
-257 4b54 235a45
-258 6e34 227a45
-259 6e34 231b72
-260 0f46 231a35
-261 6d45 242a64
-262 0h57 213a34
-263 144g04 143a13 175a54 55g04
-264 6e34 250b74
-265 6g34 247a46
-266 6d35 242a54
-267 175e14 144c64 55c64 143e53
-268 6a54 251a42
-269 28d36 202a75
-270 63a37 6h32
-271 107c73 107d46
-272 1b31 249a45
-273 6b45 223a54
-274 6h31 240a55
-275 63b53 198e04 44c54
-276 7d34 177a54 63a35
-277 14d45 204c30 33b32
-278 63d33 162b84
-279 6d45 234f74
-280 184a15 116c43
-281 36e54 163c54 189a45
-282 56a54 64a13 55a54 265a13
-283 64a13 196b43 55c54
-284 45b45 224a54 46d45
-285 6d45 273a64
-286 6h30 261a34
-287 64a13 55a54 56a54 264e45
-288 130b42 96a14
-289 6b45 279a24
-290 67c52 231e55
-291 89d34 202a84 55e34
-292 39a34 219d34 79b43
-293 2h43 280a54
-294 63b53 196d13
-295 63b53 64c15 55a54 265e43
-296 107b45 209d34 65b45
-297 6e34 289b74
-298 24c73 24g33 107e34 195a74
-299 6e34 284a45
-300 64d51 240c51 55d45
-301 59a54 57a54 258e45
-302 125a53 162e36
-303 49e45 44b45 63a35 261a34
-304 55e34 202a84 131d34
-305 6b45 278a14
-306 4b43 288a64
-307 0h46 273a55
-308 6g34 299a46
-309 28g34 268b57
-310 6b45 281a53
-311 6d35 278a24
-312 9c54 272a45
-313 162e45 148f63
-314 6d45 305a64
-315 6a54 296a45
-316 6g34 306a58
-317 263c64 26d43 99a55
-318 64d51 63a35 261a34 55b45
-319 39c34 109e05 266b45 122e45
-320 19b43 267c64 115h43
-321 165b34 97a75 223d47
-322 96a14 205b52
-323 165g45 278a14 25b45
-324 6d45 298a34
-325 25a65 313b64 24c63
-326 63b53 255h04
-327 24c63 195e24 195a64 24g23
-328 49a45 44d45 285a34
-329 0h46 305a55
-330 63b53 268a45 144a54 154e54 155f54
-331 113a14 15a34 298e45 90c54
-332 67e34 289c51
-333 317a54 1f43
-334 67g32 289a55
-335 196d13 162b54
-336 25g23 199d24 65a64 304a24
-337 107d37 230c15
-338 241a64 275e24 107e24
-339 4b43 322a64
-340 25d36 300e46 24d36
-341 162f54 259e45 208c54 143a13
-342 210a52 88b43 260e43 290a43
-343 0f45 250a54
-344 7b54 108d45 262e52
-345 6a55 320e47
-346 60b43 255a14 276a14
-347 6g34 339a58
-348 312b55 114e34 139d45
-349 14b45 17b45 332a34
-350 24e25 107c64 271e55 215a55
-351 163a54 287e14 25e15
-352 214a45 91a34 63a35 344a45 180e45
-353 6e05 347a13
-354 138c54 114f43 312a55 182c24
-355 12c73 167a74 342a66
-356 24c63 24g23 211e24 179a64
-357 82g23 283a56
-358 6a54 346a46
-359 134a46 24h32 323a55
-360 155e45 7d34 337a52 228e52
-361 6e34 352a45
-362 4a34 345a43
-363 137b42 248a24
-364 63a35 314c31
-365 6b45 354a43
-366 6d45 357a62
-367 6c54 361e46
-368 6b45 366a24
-369 6a54 367e12
-370 199d14 286b54 24g13 319a53
-371 267g24 137b42
-372 40b43 333a24 120b33 161a42
-373 156c74 226e35 80a54 327a55 156g34
-374 65e34 335a74 24c73 163e34
-375 24d36 327g33
-376 162b54 285d13
-377 29d30 362a72
-378 295a54 176e14 183e14 172g14 294e14
-379 63a35 64b31 55d45 368a54
-380 101e25 271a25 223a54 192d14
-381 211g34 24a75 163e34 341a74
-382 124b53 2h43
-383 192d24 271a35 197a64 172a64 215e35
-384 173c64 282e24 220c64 246c64 263c64 183g24 295a64
-385 63b53 64c15 55a54 369e15
-386 217e14 172a54 173e14 217a54 294a54 294e14
-387 14b46 370a54
-388 6d45 374a34
-389 197f41 215h32 271d32 236a55 192g41
-390 372c50 167f41 12h31
-391 6f51 388a35
-392 24h31 107b45 236a55 364c41
-393 107d45 348a63 65d45 303a45
-394 226e14 226a54 327e34 327g33 226g13 226c53
-395 211e24 376a64 24c63 236d25
-396 107d45 365b73 303a45 65d45
-397 24d45 374a34 65f51
-398 257a13 363a54 130b42 177b42
-399 192g41 271d32 173b45 319b35 215h32
-400 283e24 252e24 176e24 197a64 283a64 245e24
-401 24h32 286a46 364c42 319b36
-402 29d30 384a54
-403 202b45 180a45 314e54 63a35 388a34
-404 82g23 388e46
-405 391a43 301a52 42b43
-406 295b45 172h41 245d45 197f41 236a55 176d45 364c41
-407 285a37 314g54
-408 357a52 229h24 223e24 223a64
-409 136g43 384a54 133e43 110d43
-410 0e54 405a37
-411 252a74 263a74 300d34 379b74 173a74 246a74
-412 0a03 403e36
-413 3h43 403a47
-414 374a25 199c42 185c42
-415 177b42 164b42 205b52 384a34 371a54
-416 176c54 385e14 197e14 295a54 245c54 220c54
-417 409a24 11b42 270e42
-418 68e13 62g13 147g13 413a42
-419 243a42 164b42 402a24 253a24 377a24
-420 29d30 415a64
-421 24g23 397b53 25g23 241e24
-422 45b37 106g23 419b66
-423 378e24 386a54 226d35 386e24 378a54
-424 55b45 394a64 216d45
-425 386a54 226b45 378e24 378a54 386e24
-426 300g41 252b45 397a34 291b41 328a45 319b35
-427 45b37 106g23 420b64
-428 26d43 416a54 244a54 329a43
-429 128a63 28d45
-430 277h13 338e34 336b43 375c43 277g31
-431 73e33 302b52 415a64 398a64
-432 42d43 428a54 274a43
-433 63a35 7d34 427a52 422a52
-434 418a45 263c54 295a54 176c54 116a43
-435 6e34 431a56
-436 51b54 60d43 274e43 428a54
-437 55h40 427a52 63a35 422a52
-438 0a13 432a46
-439 176c54 295a54 263c54 418a45 149a43
-440 6g13 435a25
-441 6g34 435a46
-442 63a35 7b54 433a45 201a32
-443 6a54 438a34
-444 194a53 160d41 142h41 236a55 353e12 412a53
-445 9e34 432a57
-446 4g43 438a65
-447 0a03 436e46
-448 9e13 436a36
-449 26d43 244a54 439a54 307a43
-450 6b55 440a64
-451 1f43 449a54
-452 24b57 451a38 25d37
-453 359a43 226h31 386e24 389b54 414e33
-454 58a63 436a36
-455 20c45 118d05 39c34
-456 308e43 64c15 63b53 55a54
-457 28h32 454a54
-458 130b42 177b42 450a14
-459 97c73 448a54 65c73
-460 183g14 173c54 295a54 282e14 246c54 263c54 220c54
-461 4b43 458a64
-462 452a32 86a54 328b54
-463 170a63 76b32 447a54
-464 63a35 224a54 315a73 306a55 358a73 461a55
-465 55d45 285a34 64b31
-466 395e34 360e26 417b54 325e34 324e35
-467 64h57 314g54 443b57
-468 6g34 464a47
-469 55f43 443b57 314g54
-470 6e34 468a42
-471 6f43 466a56
-472 6f50 466a63
-473 121f54 436a37 445e54
-474 463a65 70a35 83b53
-475 63b53 261b43 457a25 269c25
-476 0a13 473a53
-477 55b45 154h45 154d40 471c54
-478 25d45 165c45 190a74
-479 55a54 443a45 443e15
-480 108b45 4b54
-481 303b54 429c14 309b14 206c14 169c14 207c14
-482 6b45 218c43
-483 173b45 292h31 319b35 192g41 475b45
-484 25e15 107c54 349d15 163c54
-485 484a54 2d43
-486 2f42 485a53
-487 2d43 481a54
-488 0g64 247a25
-489 356b33 197e14 172g14
-490 64b31 471a51 470b51 111a31
-491 6d35 273a54
-492 62e34 107e34 487a66
-493 225a14 455a53 236b55 221a54
-494 297e45 268e15 162f54
-495 25g13 167e14 456e14
-496 25a75 107g34 163g34 494a74
-497 36c34 167a74 410a73
-498 14b46 298c24
-499 493a54 25b45 478a24
-500 1f36 351a54
-501 6e05 316a13
-502 215g23 232a43 192h14 173a54 271c23
-503 63a35 55h40 420b72 419b74
-504 381a34 310e45 159a56 351e34 496a34
-505 173b45 499a54 183b45 282b45
-506 99a45 200h14 318f54 173a54
-507 151a24 33d43 481a54
-508 6a54 393a15
-509 252a64 241e24 455a63 68c64
-510 6e34 508a74
-511 15b45 331a53 380e24
-512 62a54 107a54 507a46
-513 6e34 396a45
-514 57a54 443e15 510a15
-515 2g24 512b15
-516 329a43 244e24 10b45 506e24
-517 496a23 140a42 193b42
-518 9g34 514a74
-519 498a43 311e34 38b45 408a34
-520 254a23 200f64 271g53 215c53 252e24
-521 492e51 2h42
-522 176d46 338c33 252b46
-523 303b54 25e15 107c54 511e16
-524 504e53 504a33 180a45 180e45 261a34
-525 303b54 25e15 430a46 107c54
-526 359a43 416e24 327f43 489a54 399d24
-527 387e43 38d45 491a54 519a64
-528 414b35 386b46 502f43 226e15 359f34
-529 55e34 441a43 63d33 64g75
-530 456h42 336a55 283h42 271f55
-531 425a54 336d43 340g43 394b54 423a54 526a54 401e43 453a54
-532 504e53 6h30
-533 318e45 319h51 407e41 173d45 217b45
-534 434a46 12g13
-535 444a45 426a45 25a54 321e42
-536 307a43 244a54 26d43 534a52
-537 373c24 271d33 176b46 330b46
-538 63d33 470a45 64g75 55e34
-539 51b54 488d43 428a54 516a54
-540 334a43 51b54 88d43 536a54
-541 236a55 142h41 160d41 194a53 501e12 412a53
-542 6f50 442a45
-543 493d26 107c54 318f54
-544 263c74 9g34 451b83
-545 256a45 448a54 153a63 343a45
-546 64a43 482h43 443a75 64g75
-547 443a75 510e75 131d34
-548 426a45 541a45 25a54 321e42
-549 385a64 385e24 330a64 252g24 326a64 529a24
-550 424a46 172h42 215b55 456h42
-551 300g43 172h43 319d57 527e57 176f43
-552 443e15 64c15 504b33 404f23
-553 63a35 261e54 471a51 442a45 504a33 180a45
-554 30g54 96h45 474a45
-555 504f35 513a15 55a54 443e15 471b15
-556 34b42 549a34
-557 460a54 460e24 460c54 411e54 531a36 531e46 406f54
-558 180f54 443e15 513a15 442b54
-559 228e52 7d34 155e45 538f45
-560 517f54 416f43 359f34 356g34 483a46
-561 295a54 173c54 263g14 236b55 546e54 176c54 535a45
-562 6h30 559a45
-563 167a74 538a34 514a74 330e34 545a55
-564 560a43 421a34 401b34 340d34 509a34 528a43 423f43 425f43 336a34
-565 443e45 131d34 538a34 459a55 144e34
-566 314a34 180a45 442a45 466a63 504a33
-567 21b43 561a64 500e31
-568 538e64 547a24 275a64 565a24 330a64
-569 34d42 568e54
-570 569a25 2h43
-571 293a43 570a43 382a43 556e24
-572 564b66 465d34 385e34 364h34 499b65
-573 527c31 499e34 527g51 499a54 407e41 531h24 407a41
-574 497a24 539e46 355a24 390d24 544a24 462b45 563e54 540e46 518a24 495e24
-575 314e54 504e53 180e45 442e45 559a45
-576 495a54 544e54 462d35 540a36 355e54 539a36 497e54 390b54 563a24 518e54
-577 64h54 64b31 443b54 443h31
-578 574e45 2b43
-579 2b43 576e45
-580 2h42 579a33
-581 578e53 2f42
-582 40d43 446f53 523a70 480e53 567e54
-583 25f43 525a54 582a28 221d37
-584 263b45 236e35 548d34 295d45 577a45 173b45
-585 236c51 300e45 479b45 577a45 183d45 527g51
-586 465e45 558b45 385b45 379e45 524a45 469c45 467c45 527e55 553a45 552b45 555b45 564a64 583a52
-587 300c41 479b45 319d55 477g41 252d45 467c45
-588 3b33 586a45
-589 4b43 588a45
-590 295h43 173h43 577a47 490a47 217f43
-591 524a45 529b41 529d41 538b41 538d41 197f41
-592 588a45 108h30
-593 2h42 586a45
-594 30b43 476b43 588a45
-595 460e24 460c54 586b54 411e54 551b24 406f54 572a24
-596 385f42 592a56 330b46 529f46 385b46 330f42
-597 24g23 221a64 199d24 594b65
-598 594a56 456f42 254b32 554b32 465a46
-599 578e53 492a31 512e31 586e45 485a53 579e53
-600 448a45 278c14 592f53 403f54 146f43
-601 437g41 553a45 592a55 236e35 469e41
-602 553a47 467e43 592a57 437g43 236e37
-603 505b54 505f54 586f54 551h54 531g42 586b54 585b54 585f54 551d54 573b54 533f54 533b54
-604 597a34 375c43 597b43 375d34 350d43 350c34
-605 400f43 383g34 530e43 596b34 522c43 598a43 537d34 520b43 550e43
-606 123b43 274a43 605a64 119b43
-607 420d12 419d14 589a55 314a34 571b73
-608 486e45 515b45 580a45 521a45 581e45 593a45 599e45 606b62
-609 286e45 107d45 532e45 542a45 221d45 562e45 575e45 604b64
-610 221c54 286f54 107c54 472b54 566b54 532f54 542b54 609a26
-611 456c54 456e14 594h13 594b55
-612 589b55 589h03
-613 607f54 503d14 592h13 592f53 607h14 612e14 612a54
-614 608b75 543d56 370g34 392h34 610d56 600a64 613a64
-615 602h64 614b43 533f64 590h64 611g34 587d34 601f64 406b64 591d34 586d34 584f64 406d34
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/hits.txt
 hit 1 000000000000000000000000025
-hit 1 000000000000000000000000025
-hit 1 000000000000000000000000025
-hit 1 000000000000000000000000025
-hit 1 000000000000000000000070225
-hit 1 000000000000000000000070225
-hit 1 000000000000000000000070225
 hit 1 000000000000000000000070225
 hit 1 000000000000000000189750625
-hit 1 000000000000000000189750625
-hit 1 000000000000000000189750625
-hit 1 000000000000000000189750625
-hit 1 000000000000000512706121225
-hit 1 000000000000000512706121225
-hit 1 000000000000000512706121225
 hit 1 000000000000000512706121225
 hit 1 000000000000099612037019889
-hit 1 000000000000099612037019889
-hit 1 000000000000099612037019889
-hit 1 000000000000099612037019889
-hit 1 000000000001385331749802025
-hit 1 000000000001385331749802025
-hit 1 000000000001385331749802025
 hit 1 000000000001385331749802025
 hit 1 000000003743165875258953025
-hit 1 000000003743165875258953025
-hit 1 000010114032809617941274225
 hit 1 000010114032809617941274225
 hit 1 027328112908421802064005625
-hit 1 027328112908421802064005625
-hit 1 199517141378027966186621143359025
 hit 1 199517141378027966186621143359025
 hit 1 539095242162880600113350770354161025
-hit 1 539095242162880600113350770354161025
-hit 1 73840550964522899559001927225
 hit 1 73840550964522899559001927225
 hit 3 000000000000013837575261123
-hit 3 000000000000013837575261123
-hit 3 000000000000013837575261123
-hit 3 000000000000013837575261123
-hit 7 000000000000000000130576327
 hit 7 000000000000000000130576327
 hit 7 008905398244301708746029223
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/verify/pairs-raw.txt
 hit 1 0000000000000465124
-hit 1 0000000000000465124
-hit 1 0000000000000465124
-hit 1 0000000000000465124
-hit 1 0000000000000465124
 hit 1 1610006506595061124
 hit 1 5572961543154964861345352253124
-hit 1 0000000000000465124
-hit 1 1610006506595061124
-hit 1 5572961543154964861345352253124
-hit 1 2130548494946799848717665989136
-hit 1 2130548494946799848717665989136
-hit 1 0000000000000465124
-hit 1 1610006506595061124
-hit 1 5572961543154964861345352253124
-hit 1 0000000000000465124
-hit 1 1610006506595061124
-hit 1 5572961543154964861345352253124
-hit 1 2130548494946799848717665989136
 hit 1 2130548494946799848717665989136
 hit 2 0000000000000000288
 hit 2 0000000000000009800
@@ -10812,25 +8745,6 @@ hit 2 0000000013051463048
 hit 2 0000000443365544448
 hit 2 0000015061377048200
 hit 2 0000000000000000008
-hit 2 0000015061377048200
-hit 2 0000000000000000008
-hit 2 0000000000000000288
-hit 2 0000000000000009800
-hit 2 0000000000000332928
-hit 2 0000000000011309768
-hit 2 0000000000384199200
-hit 2 0000000013051463048
-hit 2 0000015061377048200
-hit 2 0000000443365544448
-hit 2 0000015061377048200
-hit 2 0000000000000000288
-hit 2 0000000000000009800
-hit 2 0000000000000332928
-hit 2 0000000000011309768
-hit 2 0000000000384199200
-hit 2 0000000013051463048
-hit 2 0000000443365544448
-hit 2 0000015061377048200
 hit 2 0000511643454094368
 hit 2 0017380816062160328
 hit 2 0590436102659356800
@@ -10844,89 +8758,28 @@ hit 2 30824219905435791458000435528
 hit 2 1047116096470464666346013655168
 hit 2 35571123060090362864306463840200
 hit 2 1208371067946601872720073756911648
-hit 2 0000000000000000008
-hit 2 0000000000000000008
-hit 2 0000000000000000288
-hit 2 0000000000000009800
-hit 2 0000000000000332928
-hit 2 0000000000011309768
-hit 2 0000000000384199200
-hit 2 0000000013051463048
-hit 2 0000000443365544448
-hit 2 0000015061377048200
-hit 2 0000511643454094368
-hit 2 0017380816062160328
-hit 2 0590436102659356800
-hit 2 20057446674355970888
-hit 2 681362750825443653408
-hit 2 23146276081390728245000
-hit 2 786292024016459316676608
-hit 2 26710782540478226038759688
-hit 2 907380314352243226001152800
-hit 2 30824219905435791458000435528
-hit 2 1047116096470464666346013655168
-hit 2 35571123060090362864306463840200
-hit 2 1208371067946601872720073756911648
-hit 2 0000015061377048200
-hit 2 0000015061377048200
-hit 3 0000000000001825200
-hit 3 0000013325427460800
-hit 3 0000000000001825200
-hit 3 0000013325427460800
-hit 3 0000000000001825200
-hit 3 0000013325427460800
-hit 3 97286307456665386800
-hit 3 710268068052224243856403200
 hit 3 0000000000001825200
 hit 3 0000013325427460800
 hit 3 97286307456665386800
 hit 3 710268068052224243856403200
 hit 5 0000000865363202000
-hit 5 0000000865363202000
-hit 5 0000000865363202000
 hit 5 2995413885506232668808000
-hit 5 0000000865363202000
-hit 5 2995413885506232668808000
-hit 6 0000000221322261600
-hit 6 0000000221322261600
-hit 6 0000000221322261600
-hit 6 195934173919840627286400
 hit 6 0000000221322261600
 hit 6 195934173919840627286400
 hit 10 0001558709801289000
 hit 10 9718304978537581699085289156000
-hit 10 0001558709801289000
-hit 10 9718304978537581699085289156000
 hit 46 1402766523033033600
-hit 46 1402766523033033600
-hit 6 0000000000000235224
-hit 6 0000000000000235224
-hit 6 0000000000000235224
-hit 6 0208241673295152024
-hit 6 184354072372621964859224505624
 hit 6 0000000000000235224
 hit 6 0208241673295152024
 hit 6 184354072372621964859224505624
 hit 14 117725514040791821024
-hit 14 117725514040791821024
-hit 46 0000000000592192224
-hit 46 0000000000592192224
-hit 46 0000000000592192224
-hit 46 3322829710916250618861165024
 hit 46 0000000000592192224
 hit 46 3322829710916250618861165024
 hit 21 9482766332091483269809558224
-hit 21 9482766332091483269809558224
-hit 430 0000008192480787000
 hit 430 0000008192480787000
 hit 1022 161461422688535037152
-
-
 # Source: math/preprints/The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026/verification/checks/original/certificate-inputs.txt
-
-
 Table I:
-
 ~~~
 f 000 172575762
 f 200 -265322011
@@ -11159,14 +9012,9 @@ K 200552500520131 -6581826
 K 000550550500512231 153898314
 K 000550551500511231 46595618
 K 000550552500520131 -6581826
-~~~
-
 Table II:
-
-~~~
 @ 0 none I
 001 12
-@ 0 none I
 002 184
 @ 1 none I
 000771700 -638806
@@ -11269,7 +9117,6 @@ Table II:
 000602550510 -261398 1630593 -956020
 001500512 -130602 5301163 0
 102500512 -5486646 0 0
-@ 2 sym I
 100750700710 386912 590109 2476735 909989
 300750700710 -324620 -1836020 1070522 -709211
 100750750700510 207036 867875 -1315712 -1562386
@@ -11320,7 +9167,6 @@ Table II:
 002551011 14258 -733558 -562699 359850
 002500512 -1418407 941987 1726713 -1244268
 002501511 598151 -558439 -599397 139693
-@ 2 anti I
 300771700510 -4701036 0
 100750750701510 -1924807 -3971273
 @ 2 sym B
@@ -11380,7 +9226,6 @@ Table II:
 000600550511 -1157549 1248692
 001500511 7658597 984973
 001500512 9501737 0
-@ 2 sym B
 100750700710 -430860 3401943
 100771700510 2216725 -501573
 100771750011 -324461 488844
@@ -11549,7 +9394,6 @@ Table II:
 102550500121 -3797108 0 0 0 0
 102500510521 407122 508125 -1070203 -734001 129444
 102501121 764808 -802563 -1980310 422533 -196982
-@ 3 sym I
 100700710720 763442 201492 207522
 300700710720 95273 -398706 -285657
 100750700710520 -178597 -610639 -380231
@@ -11582,7 +9426,6 @@ Table II:
 002501121 1111694 -645730 556437
 202501121 -793881 1173902 348366
 002550501121 -1007658 503344 -581407
-@ 3 hook I
 100750700710520 825602 -647783 -380956 627925
 100750750700121 -609729 889144 939275 -551336
 100771700121 553682 -757497 47709 76332
@@ -11672,7 +9515,6 @@ Table II:
 001501121 756147 333820 -1452866 -93607
 102500121 -3095117 0 0 0
 102501121 -2016691 -876281 -216593 -1560114
-@ 3 sym B
 100700710720 489692 598090
 300700710720 -395941 -186631
 100750700710520 156230 -1702877
@@ -11693,7 +9535,6 @@ Table II:
 002550500121 -1490277 -1501412
 002500510521 859145 -683392
 002501121 -259132 1352466
-@ 3 hook B
 100750700710520 -130387 1549320
 100771700510520 -325730 2482101
 100750750700121 509197 -841014
@@ -11742,313 +9583,6 @@ Table II:
 0020 -3913415 1476575 835966 -92637 -12106
 0011 -6055392 2242925 3499526 0 0
 0002 -3956252 1450146 834863 -93150 -20809
-~~~
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-~~~
 from collections import namedtuple,Counter,defaultdict
 from functools import lru_cache
 import itertools
@@ -12093,7 +9627,6 @@ q=make(1,(0,X,0),(X,X,1))
 g=make(0,g=1)
 w=make(0,w=1)
 z=make(0,z=1)
-@cache
 def times(t,h):
  # tensor product, distinguishing two three-tensor copies
  if any(X in edge[:2] for edge in t.e):
@@ -12102,14 +9635,10 @@ def times(t,h):
     def f(i):
         return i+t.r if i>=0 else (Y if i==X else i)
  else:
-    def f(i):
         return i+t.r if i>=0 else i
  fac,t=canonical(Term(t.r+h.r,t.g+h.g,t.w+h.w,t.z+h.z,t.sig+h.sig,t.e+tuple((f(i),f(j),k) for i,j,k in h.e)))
- assert fac==1
- return t
 def remove(e,*ids):
  return tuple(p for l,p in enumerate(e) if l not in ids)
-@cache
 def contract(t,i,j):
  assert i!=j and min(i,j)>=0 and max(i,j)<t.r
  pos={}
@@ -12124,11 +9653,9 @@ def contract(t,i,j):
  if u==v:
     e=remove(t.e,u)
     sig=sig+(k,)
- else:
     e=remove(t.e,u,v)+((a,b,k+l),)
  h=t._replace(sig=sig,r=t.r-2,e=tuple((f(i),f(j),k) for i,j,k in e))
  return canonical(h)
-@cache
 def _dot(t,n,i,j,pos):
  # contract matched intervals from right to left
  if pos==n:return 1,t
@@ -12136,10 +9663,8 @@ def _dot(t,n,i,j,pos):
  if a==0:return 0,None
  b,t=_dot(t,n,i,j-1,pos+1)
  return a*b,t
-@cache
 def dot(t,h,n,i=0,j=0):
  return _dot(times(t,h),n,i,j+t.r,0)
-@cache
 def inner(t,h):
  return dot(t,h,t.r)
 def dA(t):
@@ -12156,7 +9681,6 @@ def dA(t):
  d=t.degrees()[0]
  if d:yield -d,times(t,q)
 def dp(t):
- f=t.r
  c=t._replace(r=f+1)
  for l2,(i,j,k) in enumerate(c.e):
     if P not in (i,j):continue
@@ -12167,7 +9691,6 @@ def dp(t):
     yield -s,c._replace(g=t.g+1,z=t.z+1,e=base+((h,f,k),))
  if t.g:
     yield t.g,c._replace(g=t.g-1,z=t.z+1,e=c.e+((f,P,0),))
-@cache
 def grad(t):
  # derivative slot last
  assert not t.w and not t.z
@@ -12196,12 +9719,9 @@ class Poly(dict):
     return Poly(items=items)
  def op(s,h,f):
     if isinstance(h,Term):h=Poly(h)
-    items=[]
-    for t,c in s.items():
         for g,d in h.items():
             v,u=f(t,g)
             if v:items.append((v*c*d,u))
-    return Poly(items=items)
  def dot(s,h,*args):return s.op(h,inner if not args else lambda t,g:dot(t,g,*args))
  def times(s,h):return s.op(h,lambda t,g:(1,times(t,g)))
 def polys(key,t,a):
@@ -12236,21 +9756,16 @@ class SPoly(Poly):
  def __mul__(s,h):
     return SPoly(items=((v*y,plus(a,b)) for a,v in s.items() for b,y in h.items()))
 one=lambda:SPoly(base0())
-@cache
 def mul_sum(k):
  if k==0:return one()
  us=SPoly(items=((1,u) for u in units()))
  return mul_sum(k-1)*us
 def powmon(u,k):return tuple(k*j for j in u)
-@cache
 def sigma(k):
  if k==0:return one().scale(m)
  return mul_sum(k).scale((-1)**k).add(SPoly(items=((1,powmon(u,k)) for u in units())))
-@cache
 def Rp(k):
- if k==0:return one()
  return Rp(k-1)*sigma(2)
-@cache
 def coef(t):
  # boundary substitution as polynomial in four variables
  assert t.r==0 and not (t.g or t.w or t.z)
@@ -12261,7 +9776,6 @@ def coef(t):
  s=mul_sum(deg).scale((-1)**deg)
  for k in t.sig:s=s*sigma(k)
  return s
-@cache
 def hom_monom(u,d):
  k=sdeg(u); dif=d-k
  if dif<0: raise ValueError(d,k)
@@ -12280,7 +9794,6 @@ def permutations(r):
  return tuple(itertools.permutations(range(r)))
 def even(t):
  return (-1)**len([(a,b) for j,a in enumerate(t) for b in t[j+1:] if a>b])
-@cache
 def project(r,kind,n,t):
  u=Poly(t)
  def mulhook(v):
@@ -12313,7 +9826,6 @@ def Kpol(t,a):
  B0=h.add(perm_poly(h,(1,0,2))).add(perm_poly(h,(2,1,0))).add(Poly(times(times(p,p),p)))
  S=Poly() if t.g else Ku.dot(Poly(p).times(B0))
  return lc([(1,s) for s in (V1,V2,V3)]),S
-
 def decode(r,s):
  u=list(map(int,s))
  if r<0:
@@ -12332,8 +9844,6 @@ def readV(table):
     yield k,decode(r,term),int(c)
 def readB(table):
  rows=[];name=None
- for line in table.splitlines():
-    if not line.strip():continue
     s=line.split()
     if s[0]=='@':
         if rows:yield name,rows
@@ -12341,13 +9851,10 @@ def readB(table):
     else:
         rows.append((decode(r,s[0]),tuple(map(int,s[1:]))))
  if rows:yield name,rows
-
 Chi=Poly(I).add(Poly(times(g,g),-1)).add(Poly(make(0,(P,P,0)),-1))
-
 Modules={'I':Poly(I),'B':Chi}
 def gram(desc,t,u,d):
  r,kind,mode=desc
- if r<0:
     s=SPoly(plus(t,u))
     if mode=='H':s=s*mul_sum(1)
     return symhom(s,d)
@@ -12382,7 +9889,6 @@ def upperroot(x,D=100000):
  s=Fraction(x)*D*D
  n=isqrt(int(s))
  return Fraction(n+(n*n<s),D)
-@cache
 def bound2(t):
  pdeg=t.types()[1]
  ar=Fraction(m-1,m)
@@ -12421,7 +9927,6 @@ def check_table_term(t,r):
  assert c[X] in (0,3) and c[Y]==0
  return t.w+t.z+c[L]+nx
 def shapes(Vtable,Gtable):
- for k,t,c in readV(Vtable):
     assert check_table_term(t,t.r)==0
     if k=='P':assert t.g>0
  for d,rows in readB(Gtable):
@@ -12429,12 +9934,10 @@ def shapes(Vtable,Gtable):
     if r==-1:
        assert mode in ('I','H') and kind=='none'
        assert all(sum(t)<=2 for t,h in rows)
-    else:
        assert r>=0 and (kind in ('none','anti') or (r,kind) in [(2,'sym'),(3,'sym'),(3,'hook')])
        assert mode in Modules
        for t,h in rows:
            assert check_table_term(t,r)==int(mode in ('I','B'))
-
 def verify(Vtable,Gtable):
  shapes(Vtable,Gtable)
  dg=list(map(Fraction,('2/25','2/25','1/4','1')))
@@ -12447,9 +9950,6 @@ def verify(Vtable,Gtable):
  assert all(all(x*100000<=y for x,y in zip(r,s))
      and sum(y*h for y,h in zip(s,nu))<100000*d*v
      for r,s,d,v in zip(N,U,dg,nu))
-~~~
-
-
 # Source: math/preprints/The-periodic-spin-one-Haldane-gap-September-24-2026/verification/computations/source1/source-output.txt
 4 0 1298092848946206529211955779616040
 4 1 683496640248050713756440676071
@@ -12476,8 +9976,6 @@ def verify(Vtable,Gtable):
 632939/10000000 1055161/10000000
 375793/10000000 445941/10000000
 84513/10000000 27493/5000000
-
-
 # Source: math/preprints/The-periodic-spin-one-Haldane-gap-September-24-2026/verification/computations/source2/thermal-expected.txt
 93637037510293158533967385845216
 3629519998654831111446492683663
@@ -12488,4908 +9986,1030 @@ def verify(Vtable,Gtable):
 388818111664728958208623998490
 120458568770462253326886628639
 167487042402286114495695779656
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-2-524289-4194304-0-1.txt
 passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-0-40.txt
-hit 1 000000000000000000000000025
-hit 1 000000000000000000000000025
-hit 1 000000000000000000000070225
-hit 1 000000000000000000000000025
-hit 1 000000000000000000189750625
-hit 1 000000000001385331749802025
-hit 1 000010114032809617941274225
-hit 1 73840550964522899559001927225
-hit 1 539095242162880600113350770354161025
-hit 1 000000000000000000000070225
-hit 1 000000000000000512706121225
-hit 1 000000003743165875258953025
-hit 1 027328112908421802064005625
-hit 1 199517141378027966186621143359025
-hit 1 000000000000000000000000025
-hit 1 000000000000000000000070225
-hit 1 000000000000000512706121225
-hit 1 000000003743165875258953025
-hit 1 027328112908421802064005625
-hit 1 199517141378027966186621143359025
-hit 1 000000000000000000189750625
-hit 1 000000000001385331749802025
-hit 1 000010114032809617941274225
-hit 1 73840550964522899559001927225
-hit 1 539095242162880600113350770354161025
-hit 1 000000000000099612037019889
 passed 26
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-1-40.txt
-hit 1 000000000000099612037019889
 passed 1
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-10-40.txt
-hit 1 000000000000000512706121225
-passed 1
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-11-40.txt
-hit 1 000000000000099612037019889
-passed 1
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-12-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-13-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-14-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-15-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-16-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-17-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-18-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-19-40.txt
-hit 1 000000000000000512706121225
-hit 1 000000000001385331749802025
 passed 2
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-2-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-20-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-21-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-22-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-23-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-24-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-25-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-26-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-27-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-28-40.txt
-hit 1 000000000000099612037019889
-passed 1
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-29-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-3-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-30-40.txt
-hit 1 000000000001385331749802025
-passed 1
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-31-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-32-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-33-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-34-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-35-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-36-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-37-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-38-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-39-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-4-40.txt
-hit 1 000000000000000000000070225
-hit 1 000000000000000000189750625
-passed 2
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-5-40.txt
-hit 1 000000000000000000189750625
-passed 1
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-6-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-7-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-8-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-1-1-9-40.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-0-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-1-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-10-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-11-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-12-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-13-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-14-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-15-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-2-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-3-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-4-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-5-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-6-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-7-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-8-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-129-1024-9-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-0-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-1-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-10-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-11-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-12-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-13-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-14-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-15-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-2-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-3-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-4-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-5-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-6-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-7-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-8-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-17-128-9-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-0-16.txt
-hit 3 000000000000013837575261123
-hit 3 000000000000013837575261123
-hit 7 000000000000000000130576327
-hit 7 008905398244301708746029223
 passed 4
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-1-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-10-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-11-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-12-16.txt
-hit 3 000000000000013837575261123
-passed 1
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-13-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-14-16.txt
-hit 7 000000000000000000130576327
-passed 1
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-15-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-2-16.txt
-hit 3 000000000000013837575261123
-passed 1
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-3-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-4-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-5-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-6-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-7-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-8-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-3400-2-16-9-16.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-4-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-4-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1-4-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1001-1002-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1001-1004-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1003-1004-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1005-1006-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1005-1008-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1007-1008-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1009-1010-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1009-1012-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/101-102-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/101-104-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/101-104-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/101-104-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1011-1012-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1013-1014-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1013-1016-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1015-1016-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1017-1018-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1017-1020-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1019-1020-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1021-1022-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1021-1024-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1023-1024-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1025-1026-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1025-1028-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1027-1028-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1029-1030-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1029-1032-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/103-104-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1031-1032-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1033-1034-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1033-1036-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1035-1036-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1037-1038-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1037-1040-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1039-1040-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1041-1042-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1041-1044-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1043-1044-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1045-1046-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1045-1048-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1047-1048-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1049-1050-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1049-1052-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/105-106-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/105-108-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/105-108-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/105-108-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1051-1052-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1053-1054-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1053-1056-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1055-1056-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1057-1058-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1057-1060-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1059-1060-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1061-1062-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1061-1064-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1063-1064-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1065-1066-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1065-1068-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1067-1068-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1069-1070-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1069-1072-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/107-108-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1071-1072-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1073-1074-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1073-1076-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1075-1076-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1077-1078-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1077-1080-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1079-1080-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1081-1082-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1081-1084-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1083-1084-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1085-1086-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1085-1088-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1087-1088-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1089-1090-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1089-1092-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/109-110-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/109-112-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/109-112-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/109-112-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1091-1092-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1093-1094-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1093-1096-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1095-1096-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1097-1098-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1097-1100-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1099-1100-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/11-12-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1101-1102-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1101-1104-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1103-1104-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1105-1106-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1105-1108-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1107-1108-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1109-1110-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1109-1112-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/111-112-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1111-1112-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1113-1114-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1113-1116-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1115-1116-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1117-1118-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1117-1120-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1119-1120-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1121-1122-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1121-1124-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1123-1124-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1125-1126-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1125-1128-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1127-1128-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1129-1130-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1129-1132-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/113-114-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/113-116-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/113-116-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/113-116-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1131-1132-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1133-1134-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1133-1136-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1135-1136-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1137-1138-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1137-1140-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1139-1140-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1141-1142-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1141-1144-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1143-1144-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1145-1146-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1145-1148-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1147-1148-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1149-1150-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1149-1152-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/115-116-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1151-1152-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1153-1154-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1153-1156-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1155-1156-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1157-1158-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1157-1160-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1159-1160-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1161-1162-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1161-1164-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1163-1164-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1165-1166-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1165-1168-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1167-1168-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1169-1170-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1169-1172-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/117-118-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/117-120-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/117-120-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/117-120-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1171-1172-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1173-1174-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1173-1176-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1175-1176-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1177-1178-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1177-1180-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1179-1180-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1181-1182-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1181-1184-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1183-1184-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1185-1186-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1187-1188-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1189-1190-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/119-120-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1191-1192-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1193-1194-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1195-1196-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1197-1198-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1199-1200-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1201-1202-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1203-1204-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1205-1206-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1207-1208-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1209-1210-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/121-122-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/121-124-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/121-124-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/121-124-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1211-1212-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1213-1214-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1215-1216-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1217-1218-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1219-1220-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1221-1222-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1223-1224-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1225-1226-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1227-1228-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1229-1230-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/123-124-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1231-1232-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1233-1234-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1235-1236-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1237-1238-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1239-1240-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1241-1242-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1243-1244-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1245-1246-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1247-1248-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1249-1250-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/125-126-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/125-128-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/125-128-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/125-128-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1251-1252-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1253-1254-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1255-1256-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1257-1258-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1259-1260-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1261-1262-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1263-1264-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1265-1266-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1267-1268-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1269-1270-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/127-128-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1271-1272-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1273-1274-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1275-1276-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1277-1278-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1279-1280-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1281-1282-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1283-1284-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1285-1286-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1287-1288-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1289-1290-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/129-130-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/129-132-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/129-132-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/129-132-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1291-1292-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1293-1294-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1295-1296-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1297-1298-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1299-1300-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/13-14-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/13-16-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/13-16-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/13-16-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1301-1302-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1303-1304-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1305-1306-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1307-1308-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1309-1310-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/131-132-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1311-1312-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1313-1314-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1315-1316-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1317-1318-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1319-1320-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1321-1322-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1323-1324-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1325-1326-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1327-1328-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1329-1330-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/133-134-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/133-136-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/133-136-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/133-136-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1331-1332-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1333-1334-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1335-1336-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1337-1338-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1339-1340-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1341-1342-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1343-1344-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1345-1346-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1347-1348-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1349-1350-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/135-136-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1351-1352-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1353-1354-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1355-1356-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1357-1358-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1359-1360-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1361-1362-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1363-1364-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1365-1366-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1367-1368-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1369-1370-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/137-138-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/137-140-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/137-140-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/137-140-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1371-1372-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1373-1374-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1375-1376-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1377-1378-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1379-1380-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1381-1382-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1383-1384-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1385-1386-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1387-1388-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1389-1390-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/139-140-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1391-1392-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1393-1394-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1395-1396-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1397-1398-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1399-1400-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1401-1402-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1403-1404-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1405-1406-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1407-1408-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1409-1410-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/141-142-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/141-144-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/141-144-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/141-144-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1411-1412-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1413-1414-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1415-1416-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1417-1418-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1419-1420-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1421-1422-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1423-1424-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1425-1426-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1427-1428-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1429-1430-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/143-144-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1431-1432-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1433-1434-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1435-1436-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1437-1438-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1439-1440-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1441-1442-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1443-1444-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1445-1446-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1447-1448-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1449-1450-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/145-146-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/145-148-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/145-148-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/145-148-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1451-1452-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1453-1454-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1455-1456-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1457-1458-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1459-1460-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1461-1462-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1463-1464-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1465-1466-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1467-1468-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1469-1470-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/147-148-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1471-1472-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1473-1474-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1475-1476-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1477-1478-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1479-1480-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1481-1482-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1483-1484-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1485-1486-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1487-1488-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1489-1490-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/149-150-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/149-152-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/149-152-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1491-1492-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1493-1494-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1495-1496-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1497-1498-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1499-1500-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/15-16-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1501-1502-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1503-1504-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1505-1506-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1507-1508-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1509-1510-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/151-152-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1511-1512-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1513-1514-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1515-1516-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1517-1518-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1519-1520-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1521-1522-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1523-1524-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1525-1526-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1527-1528-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1529-1530-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/153-154-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/153-156-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/153-156-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1531-1532-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1533-1534-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1535-1536-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1537-1538-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1539-1540-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1541-1542-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1543-1544-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1545-1546-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1547-1548-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1549-1550-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/155-156-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1551-1552-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1553-1554-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1555-1556-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1557-1558-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1559-1560-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1561-1562-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1563-1564-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1565-1566-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1567-1568-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1569-1570-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/157-158-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/157-160-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/157-160-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1571-1572-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1573-1574-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1575-1576-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1577-1578-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1579-1580-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1581-1582-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1583-1584-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1585-1586-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1587-1588-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1589-1590-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/159-160-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1591-1592-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1593-1594-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1595-1596-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1597-1598-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1599-1600-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1601-1602-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1603-1604-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1605-1606-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1607-1608-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1609-1610-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/161-162-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/161-164-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/161-164-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1611-1612-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1613-1614-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1615-1616-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1617-1618-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1619-1620-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1621-1622-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1623-1624-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1625-1626-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1627-1628-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1629-1630-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/163-164-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1631-1632-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1633-1634-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1635-1636-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1637-1638-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1639-1640-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1641-1642-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1643-1644-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1645-1646-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1647-1648-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1649-1650-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/165-166-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/165-168-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/165-168-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1651-1652-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1653-1654-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1655-1656-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1657-1658-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1659-1660-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1661-1662-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1663-1664-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1665-1666-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1667-1668-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1669-1670-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/167-168-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1671-1672-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1673-1674-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1675-1676-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1677-1678-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1679-1680-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1681-1682-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1683-1684-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1685-1686-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1687-1688-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1689-1690-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/169-170-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/169-172-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/169-172-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1691-1692-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1693-1694-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1695-1696-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1697-1698-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1699-1700-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/17-18-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/17-20-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/17-20-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/17-20-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1701-1702-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1703-1704-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1705-1706-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1707-1708-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1709-1710-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/171-172-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1711-1712-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1713-1714-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1715-1716-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1717-1718-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1719-1720-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1721-1722-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1723-1724-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1725-1726-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1727-1728-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1729-1730-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/173-174-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/173-176-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/173-176-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1731-1732-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1733-1734-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1735-1736-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1737-1738-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1739-1740-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1741-1742-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1743-1744-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1745-1746-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1747-1748-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1749-1750-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/175-176-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1751-1752-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1753-1754-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1755-1756-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1757-1758-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1759-1760-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1761-1762-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1763-1764-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1765-1766-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1767-1768-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1769-1770-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/177-178-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/177-180-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/177-180-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1771-1772-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1773-1774-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1775-1776-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1777-1778-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1779-1780-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1781-1782-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1783-1784-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1785-1786-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1787-1788-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1789-1790-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/179-180-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1791-1792-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1793-1794-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1795-1796-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1797-1798-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1799-1800-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1801-1802-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1803-1804-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1805-1806-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1807-1808-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1809-1810-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/181-182-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/181-184-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/181-184-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1811-1812-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1813-1814-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1815-1816-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1817-1818-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1819-1820-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1821-1822-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1823-1824-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1825-1826-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1827-1828-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1829-1830-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/183-184-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1831-1832-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1833-1834-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1835-1836-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1837-1838-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1839-1840-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1841-1842-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1843-1844-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1845-1846-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1847-1848-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1849-1850-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/185-186-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/185-188-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/185-188-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1851-1852-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1853-1854-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1855-1856-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1857-1858-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1859-1860-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1861-1862-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1863-1864-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1865-1866-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1867-1868-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1869-1870-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/187-188-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1871-1872-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1873-1874-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1875-1876-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1877-1878-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1879-1880-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1881-1882-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1883-1884-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1885-1886-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1887-1888-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1889-1890-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/189-190-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/189-192-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/189-192-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1891-1892-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1893-1894-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1895-1896-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1897-1898-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1899-1900-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/19-20-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1901-1902-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1903-1904-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1905-1906-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1907-1908-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1909-1910-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/191-192-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1911-1912-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1913-1914-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1915-1916-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1917-1918-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1919-1920-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1921-1922-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1923-1924-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1925-1926-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1927-1928-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1929-1930-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/193-194-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/193-196-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/193-196-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1931-1932-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1933-1934-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1935-1936-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1937-1938-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1939-1940-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1941-1942-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1943-1944-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1945-1946-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1947-1948-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1949-1950-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/195-196-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1951-1952-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1953-1954-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1955-1956-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1957-1958-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1959-1960-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1961-1962-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1963-1964-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1965-1966-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1967-1968-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1969-1970-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/197-198-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/197-200-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/197-200-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1971-1972-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1973-1974-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1975-1976-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1977-1978-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1979-1980-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1981-1982-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1983-1984-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1985-1986-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1987-1988-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1989-1990-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/199-200-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1991-1992-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1993-1994-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1995-1996-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1997-1998-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/1999-2000-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2001-2002-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2003-2004-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2005-2006-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2007-2008-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2009-2010-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/201-202-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/201-204-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/201-204-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2011-2012-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2013-2014-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2015-2016-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2017-2018-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2019-2020-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2021-2022-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2023-2024-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2025-2026-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2027-2028-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2029-2030-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/203-204-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2031-2032-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2033-2034-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2035-2036-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2037-2038-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2039-2040-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2041-2042-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2043-2044-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2045-2046-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2047-2048-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2049-2050-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/205-206-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/205-208-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/205-208-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2051-2052-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2053-2054-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2055-2056-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2057-2058-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2059-2060-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2061-2062-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2063-2064-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2065-2066-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2067-2068-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2069-2070-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/207-208-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2071-2072-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2073-2074-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2075-2076-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2077-2078-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2079-2080-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2081-2082-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2083-2084-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2085-2086-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2087-2088-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2089-2090-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/209-210-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/209-212-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/209-212-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2091-2092-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2093-2094-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2095-2096-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2097-2098-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2099-2100-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/21-22-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/21-24-1025-8192-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/21-24-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/21-24-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2101-2102-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2103-2104-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2105-2106-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2107-2108-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2109-2110-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/211-212-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2111-2112-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2113-2114-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2115-2116-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2117-2118-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2119-2120-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2121-2122-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2123-2124-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2125-2126-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2127-2128-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2129-2130-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/213-214-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/213-216-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/213-216-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2131-2132-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2133-2134-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2135-2136-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2137-2138-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2139-2140-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2141-2142-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2143-2144-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2145-2146-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2147-2148-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2149-2150-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/215-216-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2151-2152-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2153-2154-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2155-2156-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2157-2158-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2159-2160-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2161-2162-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2163-2164-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2165-2166-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2167-2168-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2169-2170-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/217-218-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/217-220-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/217-220-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2171-2172-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2173-2174-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2175-2176-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2177-2178-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2179-2180-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2181-2182-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2183-2184-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2185-2186-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2187-2188-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2189-2190-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/219-220-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2191-2192-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2193-2194-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2195-2196-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2197-2198-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2199-2200-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2201-2202-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2203-2204-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2205-2206-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2207-2208-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2209-2210-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/221-222-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/221-224-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/221-224-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2211-2212-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2213-2214-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2215-2216-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2217-2218-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2219-2220-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2221-2222-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2223-2224-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2225-2226-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2227-2228-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2229-2230-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/223-224-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2231-2232-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2233-2234-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2235-2236-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2237-2238-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2239-2240-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2241-2242-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2243-2244-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2245-2246-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2247-2248-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2249-2250-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/225-226-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/225-228-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/225-228-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2251-2252-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2253-2254-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2255-2256-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2257-2258-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2259-2260-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2261-2262-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2263-2264-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2265-2266-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2267-2268-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2269-2270-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/227-228-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2271-2272-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2273-2274-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2275-2276-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2277-2278-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2279-2280-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2281-2282-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2283-2284-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2285-2286-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2287-2288-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2289-2290-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/229-230-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/229-232-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/229-232-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2291-2292-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2293-2294-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2295-2296-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2297-2298-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2299-2300-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/23-24-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2301-2302-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2303-2304-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2305-2306-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2307-2308-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2309-2310-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/231-232-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2311-2312-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2313-2314-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2315-2316-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2317-2318-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2319-2320-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2321-2322-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2323-2324-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2325-2326-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2327-2328-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2329-2330-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/233-234-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/233-236-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/233-236-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2331-2332-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2333-2334-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2335-2336-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2337-2338-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2339-2340-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2341-2342-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2343-2344-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2345-2346-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2347-2348-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2349-2350-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/235-236-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2351-2352-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2353-2354-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2355-2356-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2357-2358-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2359-2360-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2361-2362-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2363-2364-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2365-2366-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2367-2368-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2369-2370-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/237-238-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/237-240-65537-524288-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/237-240-8193-65536-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2371-2372-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2373-2374-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2375-2376-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2377-2378-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2379-2380-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2381-2382-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2383-2384-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2385-2386-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2387-2388-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/logs/2389-2390-524289-4194304-0-1.txt
-passed 0
-
-
 # Source: math/preprints/The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026/verification/checks/original/checks/exact-table-I.txt
-f 000 172575762
-f 200 -265322011
-f 400 301491831
-f 600 -44526835
-f 800 14565793
-f 000550 -54772531
-f 200550 219932290
-f 400550 52506144
-f 600550 9630205
-f 000550550 137906751
-f 200550550 106469818
-f 000550550550 -131450161
-f 200550550550 46298458
-f 000550550550550 19137894
-f 000551 119093719
-f 200551 -79672895
-f 400551 -9715716
-f 000550551 -60378744
-f 200550551 14546676
-f 400550551 -57731025
-f 000550550551 156426055
-f 200550550551 -335208469
-f 000550550550551 -114479609
-f 000552 36551855
-f 200552 -61391750
-f 400552 -54261369
-f 000550552 47470176
-f 000551551 38322040
-f 200550552 -123645111
-f 200551551 21745017
-f 000550550552 -27358875
-f 000550551551 -10633583
-f 000551552 -63061863
-f 200551552 -7335033
-U 000500510 209038273
-U 200500510 -16767570
-U 400500510 -283063959
-U 600500510 -30248846
-U 000550500510 -136083135
-U 200550500510 -427782476
-U 400550500510 -31623665
-U 000550550500510 10893857
-U 200550550500510 546331605
-U 000550550550500510 427088076
-U 000011 170760340
-U 200011 -1206356
-U 400011 121148296
-U 600011 41094485
-U 000550011 159740708
-U 000500511 -12972332
-U 200550011 -371328968
-U 200500511 158604412
-U 400550011 323446445
-U 400500511 -150167309
-U 600550011 -71599174
-U 000550550011 -98427304
-U 000550500511 -66406904
-U 000551500510 161528440
-U 200550550011 360663252
-U 200550500511 -17938869
-U 200551500510 84273648
-U 400550550011 -202347674
-U 400550500511 -24865978
-U 400551500510 20187308
-U 000550550550011 -95478557
-U 000550550500511 243609372
-U 000550551500510 -260094552
-U 200550550550011 -175753712
-U 200550550500511 -115703729
-U 200550551500510 -18269297
-U 000550550550550011 52505668
-U 000550550550500511 -136286395
-U 000550550551500510 124924734
-U 000551011 -34002037
-U 200551011 -87426923
-U 400551011 -16110396
-U 000550551011 -51017991
-U 000551500511 182661478
-U 000552500510 -212756173
-U 200550551011 98857514
-U 200551500511 -82275068
-U 200552500510 -68411390
-U 000550550551011 -365742
-U 000550551500511 121156685
-U 000550552500510 65143542
-U 000551551500510 -118149741
-U 000551551011 20474336
-U 000552500511 13163650
-U 200551551011 19565853
-U 200552500511 -13163652
-U 000550552500511 -13163652
-M 000500 119808440
-M 200500 -78615281
-M 400500 58172228
-M 600500 117063991
-M 000550500 -8257673
-M 200550500 -246670620
-M 400550500 546437417
-M 000550550500 -304458502
-M 200550550500 147099465
-M 000550550550500 -259741510
-M 000501 13135177
-M 200501 230900882
-M 400501 503642015
-M 600501 113276750
-M 000550501 284895091
-M 000551500 -41618173
-M 200550501 895262372
-M 200551500 -64307015
-M 400550501 -501973998
-M 400551500 203881659
-M 000550550501 -251554675
-M 000550551500 -68782868
-M 200550550501 -641088126
-M 200550551500 179691016
-M 000550550550501 139784474
-M 000550550551500 -40969083
-M 000502 -24304787
-M 200502 -622936552
-M 400502 268923235
-M 600502 168388434
-M 000550502 -108635150
-M 000551501 318683040
-M 000552500 33990338
-M 200550502 361921940
-M 200551501 153090065
-M 200552500 -747048669
-M 400550502 558178192
-M 400551501 -1665598002
-M 400552500 1296406233
-M 000550550502 411493367
-M 000550551501 -121808407
-M 000550552500 11773023
-M 000551551500 67252403
-M 200550550502 -446325581
-M 200550551501 79505560
-M 200550552500 125885807
-M 200551551500 -19251826
-M 000550550550502 -408356086
-M 000550550551501 2958960216
-M 000550550552500 -2765855048
-M 000550551551500 -39050858
-M 000503 31451284
-M 010500 -111968845
-M 200503 461057708
-M 210500 221824980
-M 400503 -412407021
-M 410500 -101679590
-M 000550503 121978129
-M 000551502 -465236572
-M 000552501 -85409256
-M 000553500 501586157
-M 010550500 189809541
-M 200550503 -457984830
-M 200551502 -131436746
-M 200552501 1156439419
-M 200553500 -438673045
-M 210550500 -199478216
-M 000550550503 -37100467
-M 000550551502 376993983
-M 000550552501 216559416
-M 000550553500 -236527028
-M 000551551501 118549720
-M 000551552500 -289837183
-M 010550550500 -92636597
-P 100500 311718636
-P 300500 -206555629
-P 500500 -10345809
-P 700500 69636002
-P 100550500 -335187565
-P 300550500 141480631
-P 100550550500 -48726916
-P 300550550500 -59898908
-P 100550550550500 -130179927
-P 700501 664922213
-P 100551500 37613817
-P 500550501 2068537473
-P 100550551500 -80492409
-P 300550550501 -3956993330
-P 300550551500 2941040012
-P 100550550550501 -4535791726
-P 100550550551500 2719912082
-P 100552500 59422497
-P 300552500 -112216670
-P 100550552500 160359392
-P 100551551500 -210782200
-P 100551502 -955698012
-P 100552501 289629865
-P 100553500 289477038
-P 300551502 290419431
-P 300552501 -244526547
-P 300553500 -89919120
-P 100550551502 372091130
-P 100550552501 -196017256
-P 100550553500 -130830861
-P 100551551501 223993677
-P 100551552500 -287868455
-K 000500520131 -395492688
-K 200500520131 557130979
-K 400500520131 -208630461
-K 000550500520131 265035499
-K 000500511520530 177271543
-K 200550500520131 -288587200
-K 200500511520530 -18030270
-K 000550550500520131 -29990138
-K 000550500511520530 -153812921
-K 000500511231 142329663
-K 200500511231 -265174093
-K 400500511231 209730769
-K 000550500511231 -47161546
-K 000551500520131 126782841
-K 000500512520530 -310431451
-K 200550500511231 134860957
-K 200551500520131 -72013133
-K 200500512520530 90786861
-K 000550550500511231 -155714998
-K 000550551500520131 4534988
-K 000550500512520530 171186722
-K 000551500511520530 -64357492
-K 000500512231 380733573
-K 200500512231 -425302994
-K 400500512231 164988206
-K 000550500512231 -325733710
-K 000551500511231 -84676007
-K 000552500520131 6581825
-K 200550500512231 449829666
-K 200551500511231 7194909
-K 200552500520131 -6581826
-K 000550550500512231 153898314
-K 000550551500511231 46595618
-K 000550552500520131 -6581826
-
-
 # Source: math/preprints/The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026/verification/checks/original/checks/exact-table-II.txt
-@ 0 none I
-001 12
-@ 0 none I
-002 184
-@ 1 none I
-000771700 -638806
-000750750701 -983284
-000750751700 1320922
-000750750750501 805293
-000750750701550 1754296
-000600 503057
-000600551 -1946630
-000600550551 1923242
-000651501 -2068563
-000601551 -1021342
-001502 -3593596
-001550502 4994642
-@ 1 none B
-000602 1754266
-000601551 -1522955
-000602550 -2522248
-@ 2 sym I
-000750700710 1391786 1177679
-200750700710 -635584 -1188129
-000750750700510 -669474 -759226
-200771700510 145856 439798
-000771750500510 -365548 1663410
-000771700550510 333085 -1276634
-000750750750011 898927 557074
-000750750700511 -311872 -891024
-000750750701510 -41287 -1733462
-000750751700510 -93961 1393977
-000750700710551 113136 227458
-000771750011 57792 -1227345
-000771700511 -2146827 33344
-000771701510 -214285 799004
-200771750011 1112073 309389
-200771700511 1556631 843960
-200771701510 -294789 -594312
-000771750550011 -13597 795429
-000771750500511 -329731 1039673
-000771751500510 -836011 1028480
-000771700550511 216212 -603835
-000771700551510 1434254 -827393
-000771701550510 656139 -279125
-000600510 -388425 -131346
-000600550510 -477571 -239908
-000650011 1059131 288654
-000601510 252356 -522796
-200650011 -1055033 202800
-200601510 422375 425949
-000650550011 -1586221 -893296
-000650500511 393362 557037
-000651500510 573436 -1067580
-000600550511 -290759 380780
-000600551510 -876849 -172942
-000651011 16748 -630547
-000601511 18986 878826
-000602510 -32503 767092
-200651011 -572999 -197116
-200602510 -62643 182099
-000651500511 -99714 99762
-000652500510 1165974 -802821
-000601551510 -1273792 -46716
-000602550510 151518 380083
-001500510 -818099 -26218
-201500510 551865 2425759
-201011 807336 716540
-401011 -1809265 -594
-001550011 1952714 -432372
-001500511 -970041 4080275
-201550011 -3494733 -1591876
-201500511 -2942057 1178858
-001550550011 -2197984 152320
-001550500511 -1126597 -3610821
-001551500510 1302795 2046516
-201012 453912 -635196
-001550012 802719 479394
-001500512 1149385 1541894
-001501511 -570358 863506
-102550011 2753121 -35533
-102551011 -7449352 0
-102500512 712433 -1155568
-102501511 -648523 1532248
-@ 2 anti I
-000750750700510 -971778 -593070 595799
-000750750700511 1851218 390321 -1032828
-000750751700510 -2221492 -384831 773149
-000771700511 1671121 1696523 -468940
-000771701510 1285532 -64095 -352045
-200771700511 362947 -2582045 -2929678
-200771701510 -181856 1690707 -1313034
-000771750500511 977807 -1459534 1360532
-000771700550511 -1653489 -1171267 -3601252
-000771700551510 1692989 13676 305417
-000600511 912880 512840 1024400
-000600550511 1022451 2751390 2442625
-000601511 2261978 -1322826 -210765
-000602510 2192414 -515944 -180511
-000651500511 2409290 -1068889 -1803516
-000601550511 -1177522 2817530 -34700
-000601551510 1957710 -3140417 -720539
-000602550510 -261398 1630593 -956020
-001500512 -130602 5301163 0
-102500512 -5486646 0 0
-@ 2 sym I
-100750700710 386912 590109 2476735 909989
-300750700710 -324620 -1836020 1070522 -709211
-100750750700510 207036 867875 -1315712 -1562386
-100750700710550 -2292260 -2320517 -877238 -137767
-100771700510 679665 129424 -1701690 711883
-300771700510 -691965 -2367998 -600979 1614358
-100771700550510 71429 -500416 812821 -488846
-100750750750011 425332 -329290 685878 -37805
-100750750700511 1670160 798393 1099878 1675685
-100750750701510 618399 661946 -1024107 -525490
-100750751700510 82393 -436965 -872804 890466
-100750700710551 -1425953 113042 -858760 -800516
-100771750011 625914 918398 -1118557 -279579
-100771700511 631990 1190528 -803355 693822
-100600510 747288 856865 765295 19368
-300600510 -196289 641398 -318973 -1435522
-100600550510 -2242557 1145358 1750835 25513
-300600511 -350390 -359430 -160354 -354520
-300601510 -998743 -242982 -243886 303678
-100650500511 1317416 -1625911 1342770 527410
-100651500510 620553 -221636 -278822 -584012
-100600550511 -563526 294802 -1407035 -675807
-100601550510 -1165326 -290961 158430 23084
-100651011 -1073379 74678 -692146 131418
-100601511 610649 -693839 -174161 54662
-100602510 1468661 -1066444 257457 -1866082
-101011 891879 -816951 -355999 -242185
-301011 -128043 -1656108 -3338499 0
-101550011 262135 -1773969 -1081346 1502914
-101012 247618 992865 441378 -984847
-301012 273293 -835560 84484 79079
-101550012 -968245 -1440718 -66260 1176036
-101551011 -540581 4211626 0 0
-101500512 571373 -2763887 -288603 -351329
-101501511 -633764 1126754 22804 -757142
-002500510 2095639 323489 -1897011 484510
-002550500510 -2013271 -345687 1721490 -160235
-002011 -22315 614400 440061 106088
-202011 -789708 -1586444 435018 1192156
-402011 176801 1776607 -935958 110464
-002550011 -752649 2387292 158922 -11589
-002500511 965395 122624 -1704548 -1591006
-202550011 713344 -2161421 1573837 -1092257
-202500511 4263736 0 0 0
-002550550011 651775 -2930070 -692641 103706
-002550500511 -241365 -1063259 672383 277457
-002551500510 -1497924 882585 1136032 805365
-002551011 14258 -733558 -562699 359850
-002500512 -1418407 941987 1726713 -1244268
-002501511 598151 -558439 -599397 139693
-@ 2 anti I
-300771700510 -4701036 0
-100750750701510 -1924807 -3971273
-@ 2 sym B
-000750700710 1123954 88221 -1701307 30701 738750
-200750700710 270992 1585448 -437804 -115089 -193670
-000750750700510 1172241 -871881 1057083 321028 -649097
-000750700710550 -524706 1366647 827758 -1278231 500667
-000771700510 864484 287922 -68675 62361 -539022
-200771700510 775795 2191982 950393 914569 -166597
-000771700550510 277543 -125661 661263 -1877406 74958
-000750750750011 -334486 169170 -871041 -791399 -94389
-000750750700511 -975320 58917 -494669 -25254 -1254928
-000750750701510 -1503410 -485996 1281582 -196803 63872
-000750751700510 -184521 435306 51628 1182804 106124
-000750700710551 852497 -216529 665736 60101 1484575
-000771750011 169826 196263 532547 536554 -474267
-000771700511 -1010968 -842722 1104099 -283384 -997589
-000771701510 652964 -776198 -18629 -4645 767925
-000600510 -785042 -1594270 -1342680 -873445 1197286
-200600510 -1131334 -822268 -1011918 773265 -1414931
-000600550510 -1127966 720812 -94366 3116158 0
-000650011 -912533 515978 700674 -905482 -690654
-000600511 -885433 -542182 377374 1618276 949245
-000601510 -75331 228090 -522865 124191 -472481
-200601510 225414 309487 730722 372893 -484343
-000650550011 632175 386796 -1057545 494534 31994
-000650500511 -135981 -192395 -255297 -1158355 -1164507
-000600550511 -755722 -515530 -883058 -395726 -81284
-000600551510 219256 808172 -566082 901822 1273544
-000651011 825451 -630349 -288434 160119 -296916
-000602510 -202711 542117 386813 746612 -1023986
-001500510 -772925 -854066 -27932 -390900 -243719
-001011 -224989 -518216 209663 226840 265618
-201011 410735 -748292 -1336059 -978726 -1844315
-001550011 777323 1939452 -296868 137265 -763612
-001500511 1785297 -3689052 0 0 0
-001012 504959 -153386 -533263 -398633 -253956
-201012 33011 404249 365930 -462942 -522985
-001550012 -422915 928502 262771 13083 730837
-001551011 474507 -1487386 -270414 650144 346202
-001500512 3326366 -1640992 -12535 829591 -679038
-001501511 -1859882 817429 -223272 -262739 -290165
-102500510 -478971 -135787 -3191296 0 0
-102011 256382 1937630 -477578 -3953 68002
-302011 -893937 -2987523 1695406 937674 871113
-102550011 282559 3032355 303938 -524882 -396049
-102500511 -5673921 0 0 0 0
-@ 2 anti B
-000771700510 -470106 -1867823
-200771700510 -1539213 -3753948
-000771700550510 2293133 3344366
-000750750700511 -1181347 3094806
-000750750701510 -1994876 -336384
-000750751700510 -654677 -388774
-000771700511 4870801 -1507979
-000600510 -786617 -2630683
-000600550511 -1157549 1248692
-001500511 7658597 984973
-001500512 9501737 0
-@ 2 sym B
-100750700710 -430860 3401943
-100771700510 2216725 -501573
-100771750011 -324461 488844
-100771700511 -460201 -3052123
-100602510 -29622 190280
-101500510 -345767 -2635854
-101011 1458366 -2486198
-301011 1803625 142753
-101550011 3135810 519582
-101500511 4871812 0
-101012 -1600522 2717619
-002500510 2853790 -389130
-002011 -1177206 1455424
-202011 2486645 -2061003
-002500512 226083 1738130
-@ 3 sym I
-000700710720 -113771 255769 111215 -454364
-200700710720 -612356 -336756 260567 -434709
-400700710720 187848 12317 315606 237812
-000750700710520 900121 -709342 -2099958 0
-000700710720550 -430894 -181858 563914 -156096
-200750700710520 437857 -822749 -59817 -296875
-200700710720550 707274 -39518 300182 393708
-000750750700510520 -571399 -327143 1016828 -283559
-000750700710550520 217996 733662 -203570 -157699
-000700710720550550 -129019 -36697 138224 524819
-000771700510520 586900 -74005 -121132 -122868
-000750750700121 -462420 -167189 10152 -995469
-000700710720551 324263 -97555 -31078 79005
-200771700510520 -1704404 645318 -797565 -366568
-200750750700121 -653595 -82465 495776 672582
-000771750500510520 99472 9389 758 -75480
-000771700550510520 -982221 -270970 126195 249382
-000750750750500121 -196787 2174 -150592 189900
-000750750700550121 398559 73300 -15538 1100718
-000750750700510521 1017001 85910 -85403 -114698
-000750750701510520 -2470 224111 433730 114651
-000750751700510520 21519 194168 -176031 -444752
-000750700710551520 -1114090 429871 237715 -60368
-000771700121 304609 294448 -331206 192661
-200771700121 -60418 370467 -581683 931857
-000771750500121 -415651 -57300 1135378 -577
-000771700550121 701709 -266536 -544044 -372
-000771700510521 -659682 506640 659123 405954
-000771701510520 265617 -292435 -404728 -100735
-000750750701121 18224 139410 -137979 40692
-000750751700121 -36447 -278820 275957 -81384
-000600510520 -899921 -1075432 -358643 733633
-200600510520 385602 459559 532440 -174373
-000600550510520 1350470 1101595 130507 -650217
-000600121 -112918 -833408 3283 336677
-200600121 -280772 593983 255592 -62606
-400600121 199724 -44666 -281861 7161
-000650500121 574659 520651 586199 499213
-000600550121 -635944 683654 -461102 -386753
-000600510521 151416 109514 1182094 -86343
-000601510520 -335272 216945 -2525 -226735
-200650500121 -358009 323248 71453 -757989
-200600550121 725371 -296915 -476424 82812
-200600510521 376728 14961 -64841 327020
-200601510520 144429 294432 -112571 364619
-000650550500121 -571391 -817993 -883836 -283605
-000650500510521 368142 287873 71877 531508
-000651500510520 245134 -554713 -13119 -134830
-000600550550121 360296 129561 131379 -204106
-000600550510521 220585 -55552 -310575 123432
-000601550510520 81688 178086 -318606 114806
-000601121 -43340 115549 -299646 274416
-200601121 351342 -257317 287701 -80004
-000651500121 -265 -306814 47933 -190062
-000600551121 24164 -60022 9704 -502077
-000601550121 22042 -133331 497455 -284993
-000601510521 54994 -97006 -456467 154307
-000602510520 316820 377069 385482 2722
-001500510520 175400 -610502 262613 498453
-001500121 270953 1089209 -894330 -1087117
-201500121 -2817754 0 0 0
-001550500121 -64359 -995858 1321040 876172
-001500510521 818582 -1242137 -464133 -352
-001500122 -290488 -749992 533305 -216922
-001501121 228018 121871 -1438294 -159411
-201500122 581286 391875 -432476 -82568
-201501121 759430 457624 -1528682 -569408
-001550500122 -194952 787664 -496482 -263483
-001550501121 -100036 -315655 212934 -135339
-001551500121 4781 339166 1701093 191517
-001500510522 438901 -206515 -1697183 -497546
-001500511521 837267 366075 591534 -903944
-102500510520 -2096422 -555979 -1063939 -332549
-102500121 -1196882 -774162 229623 -968007
-302500121 -158570 2534250 0 0
-102550500121 1589062 64468 561859 -547323
-102500510521 1459032 761992 -18106 1397641
-102501121 -92705 -956776 286224 1637465
-@ 3 hook I
-000750700710520 -521222 561024 -561794 1052779 -495550
-200750700710520 71379 -1012982 644900 5650 501292
-000750750700510520 402987 -219447 -626761 -216393 402848
-000750700710550520 -8001 -496420 547496 92579 -59265
-000771700510520 -142929 713981 -67315 234399 244214
-000750750700121 758990 -932613 -95069 -624172 652182
-200771700510520 136872 -2833269 0 0 0
-200750750700121 410563 890616 267929 843072 400842
-000771700550510520 -94358 -1111623 117231 -178880 -873801
-000750750750500121 -516610 372353 -315103 142027 -431781
-000750750700550121 -487810 512416 199453 257643 709868
-000750750700510521 -242753 38245 328922 390069 -260854
-000750750700511520 -124564 146735 159175 478474 -401860
-000750750701510520 103877 -149602 214675 -654790 321761
-000750751700510520 -66938 -586167 -705386 -193823 207964
-000750700710551520 -214009 -58852 -175575 503511 293821
-000771700121 -714002 830419 -553629 -218156 -632060
-200771700121 -1695971 -1249692 262718 -163683 295847
-000771750500121 459356 -462844 600575 1873546 -501623
-000771700550121 -894867 258654 93799 -489902 337300
-000771700510521 -177274 -531780 212834 428441 569484
-000771700511520 659247 -665793 446749 -348691 241301
-000771701510520 -512759 -75335 -171988 709731 -5471
-000750750701121 -175171 -106960 49079 -186227 -41325
-000750751700121 350342 213920 -98158 372454 82649
-000600510520 781928 -857622 -775483 1574702 495170
-200600510520 -436371 772702 420563 -1389626 158574
-000600550510520 -188177 1185337 422173 -697494 89039
-000600121 -174456 -452110 1107721 719114 -339614
-200600121 575087 477162 -1219698 -299117 543378
-400600121 -323376 -218129 -102949 -54388 -553854
-000650500121 27383 -107674 -702286 -330723 1709805
-000600550121 1104948 752674 -1314904 -273205 -486768
-000600510521 -191372 453079 1148360 -743039 213125
-000600511520 -945043 86766 288577 -1327960 1483607
-000601510520 88069 -67576 359002 123744 828607
-200650500121 -1072923 443728 -868707 -247959 -719466
-200600550121 -1416409 -1139165 878506 -381550 -1041027
-200600510521 484829 -407429 -1279351 344883 396416
-200600511520 273822 -83689 -23771 541818 -93062
-200601510520 1269710 -595989 -725521 -508102 -968063
-000650550500121 -912102 -107501 354623 302791 -389373
-000650500510521 146766 -71825 -397270 479290 -588396
-000600550550121 35085 -683028 148446 -371512 68128
-000600550510521 -42888 349274 -901813 393417 522038
-000600550511520 136766 215868 -410901 655309 -328001
-000600551510520 381546 -306483 -220658 713294 -376417
-000601550510520 122129 380094 -201606 29113 -229702
-000601121 -297793 -200797 -357156 151714 83189
-200601121 379667 -316478 1894 27814 -100117
-000651500121 274768 1623518 1095549 -298694 769624
-000600551121 -61936 151106 -600337 -565738 -905939
-000601550121 -382039 -589283 -353162 774352 132457
-000601510521 583607 -307759 150598 -143259 -344160
-000601511520 643712 730410 859370 -337692 -182581
-000602510520 -75121 339094 691943 -1345435 197464
-001500121 -1494181 503416 908836 279260 -884597
-201500121 1193310 -1354927 -782187 -94653 -1775124
-001550500121 888287 156494 -1067876 85686 -251732
-001500510521 -220586 817779 837882 -345286 225358
-001500122 536790 -391686 -101844 -512835 579492
-001501121 -331317 -847838 404838 -187537 756081
-201500122 109188 -545375 679601 -31854 -746597
-201501121 -2043083 -257885 -1617158 -1356106 946843
-001550500122 -145862 317672 46224 -302265 366894
-001550501121 -355398 1797394 -848219 95142 -1825951
-001500510522 451367 -459915 1561510 171732 -1052563
-001500511521 1010744 1710544 667697 2008851 0
-102500121 -2029395 1305940 -1413287 -46785 -1170911
-302500121 67942 284188 2810795 0 0
-102550500121 -3797108 0 0 0 0
-102500510521 407122 508125 -1070203 -734001 129444
-102501121 764808 -802563 -1980310 422533 -196982
-@ 3 sym I
-100700710720 763442 201492 207522
-300700710720 95273 -398706 -285657
-100750700710520 -178597 -610639 -380231
-100700710720550 87253 171084 29880
-100750750700121 677852 -480761 -297581
-100700710720551 -131663 307969 -65446
-100771700121 -722948 498495 -744992
-300771700121 -20413 -264875 24427
-100771750500121 -856424 52791 -576220
-100771700550121 -311085 -77567 662311
-100771700510521 -290923 -342609 163397
-100771701510520 967581 380184 518451
-100600121 -62632 -367368 -337983
-300600121 -232214 131223 1210412
-100650500121 535397 253023 618813
-100600550121 -114157 -986522 366025
-100601510520 -222496 -945885 -791072
-100601121 487623 -284646 47079
-100651500121 320106 -419828 145656
-100600551121 -250772 7204 60159
-100601550121 -521317 216628 121550
-100601510521 70667 785595 -223676
-100602510520 -288917 -47520 -555205
-101500121 1657716 1252785 -819550
-301500121 -1268874 -1299493 359066
-101550500121 -1560884 -844675 481939
-101500510521 -948453 -2295369 0
-101501121 -1137151 373989 -1131226
-202500121 2601109 0 0
-002501121 1111694 -645730 556437
-202501121 -793881 1173902 348366
-002550501121 -1007658 503344 -581407
-@ 3 hook I
-100750700710520 825602 -647783 -380956 627925
-100750750700121 -609729 889144 939275 -551336
-100771700121 553682 -757497 47709 76332
-300771700121 52101 1440744 -29071 462803
-100771700550121 338103 740201 -1034686 632136
-100771700510521 -868620 -616124 659662 261166
-100771700511520 -1302505 642931 386513 -173661
-100600121 407862 -1621952 12844 -258039
-300600121 -312260 698088 1526313 39006
-100650500121 -1642917 -1068956 -856878 621314
-100600550121 846350 185586 1899285 0
-100600510521 -452723 -233514 -353926 -552612
-100600511520 -735715 -139231 -122756 -1159566
-100601510520 -891337 -1099752 314149 874177
-100601121 -263510 -128947 -308339 -577662
-100600551121 30015 -282112 -262490 -46840
-100601550121 -363384 -588474 -188664 -768767
-100601511520 -104651 121394 -405086 518512
-100602510520 270194 -545783 524591 488199
-101550500121 2823724 701590 -1140106 119387
-101500122 -2379602 158372 532980 -216690
-101501121 3974290 0 0 0
-002500121 2422490 -2159158 0 0
-202500121 -1136051 1092498 316605 375255
-002550500121 -2217477 2065768 28247 56618
-002501121 1268851 -686257 -535256 -751379
-202501121 745085 1046811 125241 528487
-002550501121 995369 1322195 391113 529705
-002551500121 -2047579 -591242 193597 116743
-002500510522 -323862 385594 269999 -545727
-002500511521 1649181 -126174 -960119 202680
-@ 3 sym B
-000700710720 846861 -24321
-200700710720 -587033 -427093
-000750700710520 -1965133 -378988
-000700710720550 825913 52688
-000750750700121 553913 -164685
-000771700121 -881954 151526
-200771700121 -146368 443742
-000771750500121 196867 256600
-000771700550121 -174415 371933
-000771700510521 918983 174066
-000771701510520 103141 -271115
-000750750701121 30207 -350636
-000750751700121 -60414 701272
-000600121 -134478 -616847
-200600121 310759 1224961
-000600550121 -456564 -388139
-000600510521 -546360 388670
-000601510520 150147 32880
-000651500121 423955 -143460
-000601510521 -575200 -49553
-001500121 852643 -356042
-201500121 137609 930402
-001550500121 -170265 1104176
-001500510521 -1212241 -484563
-001500122 1303787 -240027
-102500121 470182 -1041354
-102501121 -2194212 0
-@ 3 hook B
-000750700710520 176217 -621830 -368016 -355219
-000750750700121 669944 32834 222054 469807
-000750700710521 -120742 -15513 373406 -3228
-000771700121 -478208 110067 -148363 195976
-200771700121 -172500 -1260542 -116598 -977491
-000771750500121 1150872 -528405 947239 -36745
-000771700550121 -696098 -439222 -238840 519754
-000771700510521 220554 -62361 1356486 -44941
-000771700511520 519253 461994 1434358 -90787
-000771701510520 158972 -272179 555240 782647
-000750750701121 62126 429282 35836 -241432
-000750751700121 -124251 -858565 -71672 482863
-000600121 -466987 816933 -112888 482852
-200600121 245653 -1911953 0 0
-000650500121 502203 -461250 -572970 -1626003
-000600550121 114763 177125 41031 -397565
-000601121 -462310 137283 -146876 -357410
-000651500121 557962 98581 -449567 -270660
-000601550121 483182 198409 168823 502176
-000601511520 236903 38024 -575403 43162
-000602510520 -819836 -51597 -494829 -376153
-001500121 -537725 648487 -1190924 372381
-201500121 -158924 -560572 1216153 157041
-001550500121 -776297 -447725 1755130 0
-001500510521 514745 293834 1370684 -929697
-001500122 271133 251595 709127 184032
-001501121 756147 333820 -1452866 -93607
-102500121 -3095117 0 0 0
-102501121 -2016691 -876281 -216593 -1560114
-@ 3 sym B
-100700710720 489692 598090
-300700710720 -395941 -186631
-100750700710520 156230 -1702877
-100700710720550 -1161498 117080
-100771700510520 399918 670413
-100750750700121 296147 758447
-100771700121 -612228 -210536
-100600510520 19208 -830671
-100600121 578884 306756
-100600510521 -378724 -222954
-100601121 -379693 84297
-101500121 2749187 0
-101500122 -30164 -776315
-101501121 -1310240 -1277716
-002500510520 741853 689530
-002500121 -840735 1782441
-202500121 1035886 -672361
-002550500121 -1490277 -1501412
-002500510521 859145 -683392
-002501121 -259132 1352466
-@ 3 hook B
-100750700710520 -130387 1549320
-100771700510520 -325730 2482101
-100750750700121 509197 -841014
-100771700121 -1556447 1491379
-100600121 90411 -1200728
-300600121 348733 328763
-100600550121 497934 1094517
-100600510521 -324819 -165030
-100600511520 808473 -127941
-100601510520 671603 976248
-101500121 1417347 -444112
-101500122 1223107 1177793
-101501121 -2891915 -774938
-002500121 -3515717 0
-202500121 2603006 -45060
-002550500121 1454140 -2066553
-002500510521 -221322 -2086794
-002501121 -1023409 -1933433
-@ -1 none I
-1000 -7510150 892635 2182767 23202 -4016
-0100 -5873297 -966404 1065127 891160 -4153
-0010 -7594462 3164488 32982 23257 -4265
-0001 -6664095 -676125 -2074840 -90371 -141368
-2000 10527925 -1288669 -3350633 0 0
-1100 13562510 -782596 -3072444 -1185008 -525859
-1010 14954300 -3513649 -2045232 175643 711822
-1001 16001742 0 0 0 0
-0200 7976754 1609001 -1608780 -1353027 0
-0110 15395603 -1696042 -847566 -840285 -117247
-0101 12758609 1366427 714605 -471973 827299
-0020 10659228 -4829347 0 0 0
-0011 14311972 -2973496 1455043 -343953 -411843
-0002 9209493 1156789 3285152 176907 213479
-@ -1 none H
-1000 2926888 -771909 -672812 -28439 -32476
-0100 2472139 -1224863 -681989 -18744 51971
-0010 2504046 -1123530 -477116 133871 -30159
-0001 2879832 -887584 -486032 142684 52873
-2000 -3960308 1436663 856832 -73562 -8956
-1100 -5950295 2321626 989491 -2064346 0
-1010 -6842585 3562264 2077026 553336 -610276
-1001 -4035267 4405894 0 0 0
-0200 -3909355 1486027 856034 -75355 -19599
-0110 -9334809 0 0 0 0
-0101 -7349996 2169698 1941569 669597 456042
-0020 -3913415 1476575 835966 -92637 -12106
-0011 -6055392 2242925 3499526 0 0
-0002 -3956252 1450146 834863 -93150 -20809
-
-
 # Source: math/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/verification/saved-run/execution/data/bad0.txt
-
-
 # Source: math/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/verification/saved-run/execution/data/bad1.txt
-
-
 # Source: math/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/verification/saved-run/execution/data/bad2.txt
-
-
 # Source: math/preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/verification/saved-run/execution/data/bad3.txt
-
-
 # Source: MOLECULAR-DISSOCIATION-law/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-import pandas as pd
-import sqlite3
-from datetime import datetime
-import joblib
 from typing import Dict, List, Optional, Union, Tuple
-import warnings
-from enum import Enum
 from pathlib import Path
-import json
 from scipy.integrate import odeint
 from scipy.optimize import differential_evolution
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.svm import SVR
 from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.pipeline import Pipeline
 from sklearn.base import BaseEstimator, TransformerMixin
 from flask import Flask, request, jsonify
 import dash
 from dash import dcc, html, Input, Output, State
 import plotly.graph_objs as go
-import tensorflow as tf
-from tensorflow import keras
-from tensorflow.keras import layers
 import gpytorch
 import torch
 from bayes_opt import BayesianOptimization
@@ -17397,22 +11017,18 @@ import mlflow
 import mlflow.sklearn
 from concurrent.futures import ThreadPoolExecutor
 import logging
-
 # Настройка логирования
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
-class ModelType(Enum):
     QUANTUM = "quantum"
     CLASSICAL = "classical"
     HYBRID = "hybrid"
 class DissociationVisualizer:
     """Класс для расширенной визуализации результатов"""
-    
     @staticmethod
     def plot_2d_dissociation(E: np.ndarray, sigma: np.ndarray, E_c: float, params: Dict) -> go.Figure:
         """2D график зависимости диссоциации от энергии"""
         fig = go.Figure()
-        
         fig.add_trace(go.Scatter(
             x=E, y=sigma,
             mode='lines',
@@ -17423,12 +11039,9 @@ class DissociationVisualizer:
             x=E_c, 
             line=dict(color='black', dash='dash'),
             annotation_text=f"E_c = {E_c:.2f} эВ"
-        )
-        fig.update_layout(
             title=f"Зависимость диссоциации от энергии<br>T={params['temperature']}K, P={params['pressure']}атм",
             xaxis_title="Энергия (эВ)",
             yaxis_title="Сечение диссоциации (отн. ед.)",
-            showlegend=True,
             template="plotly_white"
         return fig
     def plot_3d_potential(R: np.ndarray, E: np.ndarray, V: np.ndarray) -> go.Figure:
@@ -17440,15 +11053,10 @@ class DissociationVisualizer:
                 opacity=0.8,
                 contours=dict(
                     z=dict(show=True, usecolormap=True, highlightcolor="limegreen")
-                )
-            )
-        ])
             title='3D модель молекулярного потенциала',
-            scene=dict(
                 xaxis_title='Расстояние (Å)',
                 yaxis_title='Энергия (эВ)',
                 zaxis_title='Потенциальная энергия'
-            ),
             autosize=False,
             width=800,
             height=600
@@ -17487,9 +11095,7 @@ class DissociationVisualizer:
                 "3D модель потенциала",
                 "Градиент стабильности"
         # Добавление графиков
-        fig.add_trace(
             go.Scatter(x=E, y=sigma, name='Сечение диссоциации'),
-            row=1, col=1
             x=E_c, line_dash="dash",
             go.Scatter(x=t, y=diss, name='Кинетика'),
             row=1, col=2
@@ -17517,7 +11123,6 @@ class DissociationVisualizer:
             width=1200
 class QuantumDissociationModel:
     """Квантовая модель диссоциации с учетом уровней энергии"""
-    def __init__(self):
         self.energy_levels = []
         self.transition_matrix = None
         self.wavefunctions = []
@@ -17545,25 +11150,16 @@ class MLModelManager:
             'neural_network': None,
             'svm': None,
             'gaussian_process': None
-        }
         self.active_model = 'random_forest'
-        self.scaler = StandardScaler()
         self.is_trained = False
         self.features = [
             'D_e', 'R_e', 'a0', 'beta', 'gamma', 
             'lambda_c', 'temperature', 'pressure'
-        ]
         self.targets = [
             'risk', 'time_factor', 'stability'
     def train_all_models(self, X: np.ndarray, y: np.ndarray) -> Dict:
         """Обучение всех моделей с настройкой гиперпараметров"""
-        results = {}
-        # Разделение данных
-        X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=0.2, random_state=42
-        # Масштабирование
-        X_train_scaled = self.scaler.fit_transform(X_train)
-        X_test_scaled = self.scaler.transform(X_test)
         # 1. Random Forest
         rf = RandomForestRegressor(n_estimators=200, random_state=42)
         rf.fit(X_train_scaled, y_train[:, 0])  # risk
@@ -17577,10 +11173,8 @@ class MLModelManager:
         # 3. Нейронная сеть
         nn = self._build_neural_network(X_train_scaled.shape[1])
         history = nn.fit(
-            X_train_scaled, y_train,
             validation_split=0.2,
             epochs=50,
-            batch_size=32,
             verbose=0
         self.models['neural_network'] = nn
         results['neural_network'] = self._evaluate_nn(nn, X_test_scaled, y_test)
@@ -17590,23 +11184,15 @@ class MLModelManager:
         self.models['svm'] = svm
         results['svm'] = self._evaluate_model(svm, X_test_scaled, y_test[:, 0])
         self.is_trained = True
-        return results
     def _build_neural_network(self, input_dim: int) -> keras.Model:
         """Создание архитектуры нейронной сети"""
-        model = keras.Sequential([
             layers.Dense(64, activation='relu', input_shape=(input_dim,)),
             layers.Dropout(0.2),
-            layers.Dense(64, activation='relu'),
             layers.Dense(3)  # 3 целевые переменные
-        model.compile(
             optimizer='adam',
-            loss='mse',
-            metrics=['mae']
-        return model
     def _evaluate_model(self, model, X_test: np.ndarray, y_test: np.ndarray) -> Dict:
         """Оценка модели для одной целевой переменной"""
         y_pred = model.predict(X_test)
-        return {
             'mse': mean_squared_error(y_test, y_pred),
             'r2': r2_score(y_test, y_pred)
     def _evaluate_nn(self, model, X_test: np.ndarray, y_test: np.ndarray) -> Dict:
@@ -17615,30 +11201,25 @@ class MLModelManager:
             results[target] = {
                 'mse': mean_squared_error(y_test[:, i], y_pred[:, i]),
                 'r2': r2_score(y_test[:, i], y_pred[:, i])
-            }
     def predict(self, X: np.ndarray, model_type: Optional[str] = None) -> np.ndarray:
         """Прогнозирование с использованием выбранной модели"""
         if not self.is_trained:
             raise ValueError("Модели не обучены. Сначала выполните обучение.")
         model_type = model_type or self.active_model
         if model_type not in self.models:
-            raise ValueError(f"Неизвестный тип модели: {model_type}")
         X_scaled = self.scaler.transform(X)
         if model_type == 'neural_network':
             return self.models[model_type].predict(X_scaled)
-        else:
             return self.models[model_type].predict(X_scaled).reshape(-1, 1)
 class MolecularDissociationSystem:
     """Полная система моделирования молекулярной диссоциации"""
     def __init__(self, config_path: Optional[str] = None):
         # Загрузка конфигурации
         self.config = self._load_config(config_path)
-        # Инициализация компонентов
         self.hybrid_model = HybridDissociationModel()
         self.ml_manager = MLModelManager()
         self.visualizer = DissociationVisualizer()
         # Параметры системы
-        self.default_params = {
             'D_e': 1.05,
             'R_e': 1.28,
             'a0': 0.529,
@@ -17676,36 +11257,23 @@ class MolecularDissociationSystem:
     def _init_database(self) -> None:
         """Инициализация базы данных с расширенной схемой"""
         self.db_connection = sqlite3.connect(self.db_path)
-        cursor = self.db_connection.cursor()
         # Таблица с результатами расчетов
-        cursor.execute('''
         CREATE TABLE IF NOT EXISTS calculations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            timestamp DATETIME,
             parameters TEXT,
             results TEXT,
-            model_type TEXT,
             computation_time REAL,
-            notes TEXT
-        ''')
-        # Таблица с экспериментальными данными
         CREATE TABLE IF NOT EXISTS experimental_data (
             molecule TEXT,
             conditions TEXT,
             reference TEXT,
             timestamp DATETIME
         # Таблица с ML моделями
-        CREATE TABLE IF NOT EXISTS ml_models (
-            model_name TEXT,
-            metrics TEXT,
             is_active INTEGER
-        self.db_connection.commit()
     def _create_web_app(self) -> dash.Dash:
         """Создание веб-интерфейса с Dash"""
         app = dash.Dash(__name__)
         app.layout = html.Div([
             html.H1("Система моделирования молекулярной диссоциации"),
-            
             dcc.Tabs([
                 dcc.Tab(label='Параметры', children=[
                     html.Div([
@@ -17719,7 +11287,6 @@ class MolecularDissociationSystem:
                         html.Button('Рассчитать', id='calculate-btn'),
                     ], style={'padding': 20})
                 ]),
-                
                 dcc.Tab(label='Визуализация', children=[
                     dcc.Graph(id='main-graph'),
                     dcc.Graph(id='3d-graph')
@@ -17727,7 +11294,6 @@ class MolecularDissociationSystem:
                     html.Div(id='ml-output'),
                     dcc.Graph(id='ml-graph')
                 ])
-            ])
         @app.callback(
             Output('main-graph', 'figure'),
             [Input('calculate-btn', 'n_clicks')],
@@ -17738,7 +11304,6 @@ class MolecularDissociationSystem:
             params = {
                 'D_e': D_e,
                 'R_e': R_e,
-                'temperature': temperature,
                 **{k: v for k, v in self.default_params.items() 
                    if k not in ['D_e', 'R_e', 'temperature']}
             result = self.calculate_dissociation(params)
@@ -17768,11 +11333,8 @@ class MolecularDissociationSystem:
                 'ml_risk': float(ml_prediction[0, 0]),
                 'ml_time_factor': float(ml_prediction[0, 1]),
                 'ml_stability': float(ml_prediction[0, 2])
-            })
-        # Сохранение в кэш
         if self.cache_enabled:
             self.cache[cache_key] = result
-        # Сохранение в базу данных
         self._save_to_database(params, result, model_type)
         return result
     def _calculate_with_quantum_model(self, params: Dict) -> Dict:
@@ -17796,7 +11358,6 @@ class MolecularDissociationSystem:
         # Основная формула
         exponent = -params['beta'] * abs(1 - ratio)**4
         sigma = (ratio)**3.98 * np.exp(exponent)
-        # Температурная поправка
         if params['temperature'] > 300:
             sigma *= 1 + 0.02 * (params['temperature'] - 300) / 100
         return sigma
@@ -17810,7 +11371,6 @@ class MolecularDissociationSystem:
             E_c *= 1 + 0.005 * (params['pressure'] - 1.0)
         return E_c
     def _save_to_database(self, params: Dict, result: Dict, model_type: str) -> None:
-        """Сохранение результатов в базу данных"""
         INSERT INTO calculations 
         (timestamp, parameters, results, model_type, computation_time, notes)
         VALUES (?, ?, ?, ?, ?, ?)
@@ -17828,7 +11388,6 @@ class MolecularDissociationSystem:
         """Обучение ML моделей на синтетических данных"""
         # Генерация данных
         df = self._generate_training_data(n_samples)
-        # Подготовка данных
         X = df[self.ml_manager.features].values
         y = df[self.ml_manager.targets].values
         # Обучение моделей с трекингом в MLflow
@@ -17852,7 +11411,6 @@ class MolecularDissociationSystem:
             results = self.ml_manager.train_all_models(X, y)
     def _generate_training_data(self, n_samples: int) -> pd.DataFrame:
         """Генерация данных для обучения"""
-        data = []
         for _ in range(n_samples):
                 'D_e': np.random.uniform(0.1, 5.0),
                 'R_e': np.random.uniform(0.5, 3.0),
@@ -17883,8 +11441,6 @@ class MolecularDissociationSystem:
     def optimize_parameters(self, target: str = 'stability', 
                           bounds: Optional[Dict] = None) -> Dict:
         """Оптимизация параметров молекулы"""
-        if bounds is None:
-            bounds = {
                 'D_e': (0.5, 5.0),
                 'R_e': (0.5, 3.0),
                 'beta': (0.05, 0.5),
@@ -17911,7 +11467,6 @@ class MolecularDissociationSystem:
                 'scaler': joblib.dump(self.ml_manager.scaler, f),
                 'active_model': self.ml_manager.active_model,
                 'is_trained': self.ml_manager.is_trained
-            },
             'config': self.config,
             'cache': self.cache
         with open(filepath, 'wb') as f:
@@ -17921,7 +11476,6 @@ class MolecularDissociationSystem:
         """Загрузка состояния системы из файла"""
         if not Path(filepath).exists():
             logger.warning(f"File {filepath} not found")
-            return
         with open(filepath, 'rb') as f:
             state = joblib.load(f)
         self.default_params = state['default_params']
@@ -17935,8 +11489,6 @@ class MolecularDissociationSystem:
             self.ml_manager.models[model_name] = joblib.load(model_path)
         self.ml_manager.scaler = joblib.load(ml_state['scaler'])
         logger.info(f"System state loaded from {filepath}")
-# Пример использования
-if __name__ == "__main__":
     # Инициализация системы
     system = MolecularDissociationSystem()
     # Обучение ML моделей
@@ -17959,35 +11511,19 @@ if __name__ == "__main__":
     # Запуск веб-интерфейса
     print("\nStarting web interface...")
     system.run_web_server()
-
-
 # Source: MOLECULAR-DISSOCIATION-law/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: MOLECULAR-DISSOCIATION-law/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: NCPD-Law-/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib import cm
-import tkinter as tk
 from tkinter import messagebox
 import time
 from scipy import ndimage
 from scipy.signal import find_peaks
-
 class AdvancedProteinModel:
-    def __init__(self):
         # Базовые параметры модели
         self.r0 = 4.2          # Оптимальное расстояние (Å)
         self.theta0 = 15.0     # Оптимальный угол (градусы)
         self.E0 = 16.7         # Энергетическая константа (кДж/моль)
         self.k_B = 0.008314    # Постоянная Больцмана (кДж/(моль·K))
-        
         # Параметры для анализа критических зон
         self.critical_threshold = 2.5  # Порог для определения критических зон
         self.anomaly_threshold = 3.0   # Порог для аномальных зон
@@ -18002,7 +11538,6 @@ class AdvancedProteinModel:
         # Квантовые эффекты
         Gqft = 5.62 * (1 / (r**3 + 0.1))  # Регуляризация для малых r
         return Gh + Gion + Gqft
-    
     def calculate_rate(self, r, theta, T=310):
         """Скорость изменения белковых связей (1/нс)"""
         energy = self.calculate_energy(r, theta)
@@ -18026,7 +11561,6 @@ class AdvancedProteinModel:
         r = np.linspace(2, 8, self.resolution)
         theta = np.linspace(-30, 60, self.resolution)
         R, Theta = np.meshgrid(r, theta)
-        # Расчет параметров
         Energy = self.calculate_energy(R, Theta)
         Rate = self.calculate_rate(R, Theta)
         Critical, Anomalies = self.find_critical_zones(Energy)
@@ -18036,7 +11570,6 @@ class AdvancedProteinModel:
             # График энергии с критическими зонами
             ax = fig.add_subplot(111, projection='3d')
             surf = ax.plot_surface(R, Theta, Energy, cmap='viridis', alpha=0.8)
-            
             # Добавляем критические зоны
             critical_energy = np.ma.masked_where(~Critical, Energy)
             ax.plot_surface(R, Theta, critical_energy, cmap='autumn', alpha=0.5)
@@ -18074,14 +11607,11 @@ class AdvancedProteinModel:
             ax3.set_title('Критические (синие) и аномальные (красные) зоны')
             plt.tight_layout()
             plt.show()
-            return
         # Общие настройки для одиночных графиков
         ax.set_xlabel('Расстояние (Å)')
         ax.set_ylabel('Угол (°)')
         ax.set_zlabel(zlabel)
         fig.colorbar(surf, ax=ax, shrink=0.5, aspect=10, label=zlabel)
-        plt.tight_layout()
-        plt.show()
 def show_info():
     """Показ информационного сообщения"""
     root = tk.Tk()
@@ -18095,9 +11625,7 @@ def show_info():
     messagebox.showinfo("Инструкция", message)
     root.destroy()
 def main():
-    try:
         # Проверка зависимостей
-        try:
             import numpy as np
             import matplotlib.pyplot as plt
         except ImportError:
@@ -18116,46 +11644,19 @@ def main():
         # Дополнительные графики (можно раскомментировать)
         # model.create_3d_plot('energy')
         # model.create_3d_plot('rate')
-    except Exception as e:
         root = tk.Tk()
         root.withdraw()
         messagebox.showerror("Ошибка", f"Ошибка выполнения:\n\n{str(e)}\n\n"
                              "1. Убедитесь в установке Python 3.x\n"
                              "2. При установке отметьте 'Add Python to PATH'")
         root.destroy()
-if __name__ == "__main__":
     main()
-
-
 # Source: NCPD-Law-/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: NCPD-Law-/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: Nichrom_experiment/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation
-from mpl_toolkits.mplot3d import Axes3D
 import matplotlib.colors as mcolors
-import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
-import sqlite3
-import json
-from datetime import datetime
-from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, LSTM
-from tensorflow.keras.optimizers import Adam
-
 class NichromeSpiralModel:
-    def __init__(self, config=None):
-        # Параметры по умолчанию
-        self.default_params = {
             'D': 10.0,       # Диаметр спирали (мм)
             'P': 10.0,       # Шаг витков (мм)
             'd_wire': 0.8,   # Диаметр проволоки (мм)
@@ -18165,18 +11666,10 @@ class NichromeSpiralModel:
             'material': 'NiCr80/20', # Материал
             'lambda_param': 8.28, # Безразмерный параметр
             'initial_angle': 17.7 # Начальный угол (град)
-        }
-        
-        # Загрузка конфигурации
         self.config = self.default_params.copy()
-        if config:
             self.config.update(config)
-            
-        # Инициализация ML моделей
-        self.init_ml_models()
         # Подключение к базе данных
         self.db_conn = sqlite3.connect('nichrome_experiments.db')
-        self.init_database()
         # Цветовая схема
         self.COLORS = {
             'cold': '#1f77b4',    # Синий (<400°C)
@@ -18184,17 +11677,9 @@ class NichromeSpiralModel:
             'hot': '#d62728',      # Красный (>800°C)
             'background': '#f0f0f0',
             'text': '#333333'
-    def init_database(self):
         """Инициализация таблиц в базе данных"""
-        cursor = self.db_conn.cursor()
-        cursor.execute('''
-        CREATE TABLE IF NOT EXISTS experiments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
             timestamp TEXT,
-            parameters TEXT,
-            results TEXT,
             ml_predictions TEXT
-        )''')
         CREATE TABLE IF NOT EXISTS material_properties (
             material_name TEXT,
             alpha REAL,
@@ -18210,11 +11695,8 @@ class NichromeSpiralModel:
         if cursor.fetchone()[0] == 0:
             self.add_material('NiCr80/20', 14.4e-6, 220e9, 0.2e9, 1.1e9, 1400, 8400, 450, 11.3)
             self.add_material('Invar', 1.2e-6, 140e9, 0.28e9, 0.48e9, 1427, 8100, 515, 10.1)
-        self.db_conn.commit()
-    
     def add_material(self, name, alpha, E, sigma_yield, sigma_uts, melting_point, 
                     density, specific_heat, thermal_conductivity):
-        """Добавление нового материала в базу данных"""
         INSERT INTO material_properties (
             material_name, alpha, E, sigma_yield, sigma_uts, melting_point,
             density, specific_heat, thermal_conductivity
@@ -18226,7 +11708,6 @@ class NichromeSpiralModel:
         SELECT alpha, E, sigma_yield, sigma_uts, melting_point, 
                density, specific_heat, thermal_conductivity
         FROM material_properties WHERE material_name = ?''', (material_name,))
-        result = cursor.fetchone()
         if result:
             return {
                 'alpha': result[0],
@@ -18237,11 +11718,7 @@ class NichromeSpiralModel:
                 'density': result[5],
                 'specific_heat': result[6],
                 'thermal_conductivity': result[7]
-            }
-        else:
             raise ValueError(f"Material {material_name} not found in database")
-    def init_ml_models(self):
-        """Инициализация моделей машинного обучения"""
         # Модель для предсказания температуры
         self.temp_model = RandomForestRegressor(n_estimators=100, random_state=42)
         # Модель для предсказания углов деформации
@@ -18249,13 +11726,9 @@ class NichromeSpiralModel:
             LSTM(64, input_shape=(10, 5)),  # 10 временных шагов, 5 признаков
             Dense(32, activation='relu'),
             Dense(1)
-        ])
         self.angle_model.compile(optimizer=Adam(0.001), loss='mse')
-        # Флаг обучения моделей
-        self.models_trained = False
     def train_ml_models(self, data_file='experimental_data.csv'):
         """Обучение моделей машинного обучения на исторических данных"""
-        try:
             # Загрузка данных
             data = pd.read_csv(data_file)
             # Подготовка данных для модели температуры
@@ -18277,8 +11750,6 @@ class NichromeSpiralModel:
                 epochs=50, batch_size=16, 
                 validation_split=0.2, verbose=0)
             print("ML models trained successfully")
-            self.models_trained = True
-        except Exception as e:
             print(f"Error training ML models: {e}")
     def prepare_angle_data(self, group):
         """Подготовка данных для модели углов (временные ряды)"""
@@ -18293,7 +11764,6 @@ class NichromeSpiralModel:
                 'power': [0]*pad_size,
                 'd_wire': [0]*pad_size,
                 'lambda': [0]*pad_size
-            })
             group = pd.concat([pad_data, group])
         # Нормализация данных
         X = group[['time', 'temperature', 'power', 'd_wire', 'lambda']].values
@@ -18302,13 +11772,11 @@ class NichromeSpiralModel:
     def calculate_angles(self, t):
         """Расчет углов деформации с использованием ML модели"""
         if self.models_trained:
-            try:
                 # Подготовка входных данных для ML модели
                 input_data = np.array([
                     [t, self.calculate_temperature(self.config['N']*self.config['P']/2, t),
                      self.config['power'], self.config['d_wire'], self.config['lambda_param']]
                 ] * 10)  # Повторяем для 10 временных шагов
-                
                 # Предсказание угла
                 angle = self.angle_model.predict(input_data[np.newaxis, ...])[0][0]
                 alpha_center = angle - 15.3 * np.exp(t/2)
@@ -18362,7 +11830,6 @@ class NichromeSpiralModel:
                 'max_temperature': np.max([self.calculate_temperature(z, self.config['total_time']) 
                                     for z in np.linspace(0, self.config['N']*self.config['P'], 100)]),
                 'max_angle_change': abs(self.calculate_angles(self.config['total_time'])[0] - self.config['initial_angle'])
-        ))
         return cursor.lastrowid
     def run_2d_simulation(self, save_to_db=True):
         """Запуск 2D симуляции"""
@@ -18457,7 +11924,6 @@ class NichromeSpiralModel:
             ani = FuncAnimation(fig, animate, frames=len(time_points),
                               init_func=init, blit=False, interval=100)
             plt.tight_layout(rect=[0, 0, 1, 0.96])
-            plt.show()
             if save_to_db:
                 results = {
                     'max_temperature': np.max([self.calculate_temperature(z, self.config['total_time']) 
@@ -18465,7 +11931,6 @@ class NichromeSpiralModel:
                     'final_angle_center': self.calculate_angles(self.config['total_time'])[0],
                     'final_angle_edges': self.calculate_angles(self.config['total_time'])[1],
                     'failure_probability': self.calculate_failure_probability(self.config['total_time'])
-                }
                 exp_id = self.save_experiment(results)
                 print(f"Эксперимент сохранен в базе данных с ID: {exp_id}")
             print(f"Ошибка при создании анимации: {e}")
@@ -18473,8 +11938,6 @@ class NichromeSpiralModel:
     def run_3d_simulation(self, save_to_db=True):
         """Запуск 3D симуляции"""
         # Создание фигуры
-        fig = plt.figure(figsize=(14, 10))
-        ax = fig.add_subplot(111, projection='3d')
         fig.suptitle('3D Моделирование нагрева нихромовой спирали', fontsize=16)
         # Настройка 3D-вида
         ax.set_xlabel('X (мм)')
@@ -18515,7 +11978,6 @@ class NichromeSpiralModel:
                     colors.append((0.12, 0.47, 0.71, 1.0))  # Синий
                 elif temp < 700:
                     colors.append((1.0, 0.5, 0.05, 1.0))     # Оранжевый
-                else:
                     colors.append((0.77, 0.11, 0.11, 1.0))   # Красный
             # Визуализация спирали
             ax.scatter(x, y, z, c=colors, s=20, alpha=0.8)
@@ -18534,7 +11996,6 @@ class NichromeSpiralModel:
         ani = FuncAnimation(fig, animate, frames=len(time_points),
                           init_func=init, blit=False, interval=100)
         plt.tight_layout(rect=[0, 0, 1, 0.96])
-        plt.show()
         if save_to_db:
             results = {
                                          for z in np.linspace(0, self.config['N']*self.config['P'], 100)]),
@@ -18548,9 +12009,7 @@ class NichromeSpiralModel:
         if hasattr(self, 'db_conn'):
             self.db_conn.close()
 # Пример использования модели
-if __name__ == "__main__":
     # Конфигурация эксперимента
-    config = {
         'D': 10.0,       # Диаметр спирали (мм)
         'P': 10.0,       # Шаг витков (мм)
         'd_wire': 0.8,   # Диаметр проволоки (мм)
@@ -18560,11 +12019,9 @@ if __name__ == "__main__":
         'material': 'NiCr80/20', # Материал
         'lambda_param': 8.28, # Безразмерный параметр
         'initial_angle': 17.7 # Начальный угол (град)
-    }
     # Создание модели
     model = NichromeSpiralModel(config)
     # Обучение ML моделей (если есть данные)
-    try:
         model.train_ml_models('experimental_data.csv')
     except:
         print("Не удалось загрузить данные для обучения ML моделей. Используется физическая модель.")
@@ -18573,8 +12030,6 @@ if __name__ == "__main__":
     model.run_2d_simulation()
     print("\nЗапуск 3D симуляции...")
     model.run_3d_simulation()
-from flask import Flask, request, jsonify
-app = Flask(__name__)
 def get_db_connection():
     conn = sqlite3.connect('nichrome_experiments.db')
     conn.row_factory = sqlite3.Row
@@ -18597,29 +12052,22 @@ def get_experiment(exp_id):
     experiment = cursor.fetchone()
     if experiment:
         return jsonify(dict(experiment))
-    else:
         return jsonify({'error': 'Experiment not found'}), 404
 @app.route('/api/materials', methods=['GET'])
 def get_materials():
     cursor.execute('SELECT * FROM material_properties')
     materials = cursor.fetchall()
     return jsonify([dict(mat) for mat in materials])
-@app.route('/api/simulate', methods=['POST'])
 def run_simulation():
     config = request.json
     # Здесь должна быть логика запуска модели
     # В реальной реализации это может быть вызов NichromeSpiralModel
-    return jsonify({
-        'status': 'success',
         'message': 'Simulation started with provided parameters',
         'simulation_id': 123  # В реальной реализации - ID созданной симуляции
-    })
 if __name__ == '__main__':
     app.run(debug=True)
 from tensorflow.keras.models import load_model
-import joblib
 class PredictionEngine:
-    def __init__(self):
         # Загрузка моделей
         self.temp_model = joblib.load('models/temperature_model.pkl')
         self.angle_model = load_model('models/angle_model.h5')
@@ -18627,16 +12075,13 @@ class PredictionEngine:
     def predict_failure_time(self, config):
         """Прогнозирование времени до разрушения"""
         # Здесь должна быть логика прогнозирования на основе конфигурации
-        pass
     def optimize_parameters(self, target_failure_time):
         """Оптимизация параметров для достижения целевого времени разрушения"""
         # Здесь должна быть логика оптимизации
     def get_similar_experiments(self, config, n=5):
         """Поиск похожих экспериментов в базе данных"""
-        cursor = self.conn.cursor()
         # Простой пример поиска похожих экспериментов
         SELECT id, parameters, results
-        FROM experiments
         WHERE json_extract(parameters, '$.material') = ?
         ORDER BY abs(json_extract(parameters, '$.D') - ?) +
                  abs(json_extract(parameters, '$.P') - ?) +
@@ -18646,7 +12091,6 @@ class PredictionEngine:
         return cursor.fetchall()
         self.conn.close()
 class DataVisualizer:
-    @staticmethod
     def plot_temperature_distribution(experiment_id):
         """Визуализация распределения температуры для эксперимента"""
         conn = sqlite3.connect('nichrome_experiments.db')
@@ -18665,14 +12109,12 @@ class ExperimentManager:
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
             # Таблица экспериментов
-            cursor.execute('''
             CREATE TABLE IF NOT EXISTS experiments (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT,
                 description TEXT,
                 timestamp TEXT,
                 parameters TEXT,
-                results TEXT,
                 status TEXT,
                 user_id INTEGER
             )''')
@@ -18711,7 +12153,6 @@ class ExperimentManager:
                     'parameters': json.loads(row[4]),
                     'results': json.loads(row[5]) if row[5] else None,
                     'status': row[6]
-            return None
     def list_experiments(self, limit: int = 10, offset: int = 0) -> List[Dict]:
         """Список экспериментов"""
             SELECT id, name, timestamp, status
@@ -18726,7 +12167,6 @@ class ExperimentManager:
             } for row in cursor.fetchall()]
     def create_user(self, username: str, email: str, role: str = 'user') -> int:
         """Создание нового пользователя"""
-                cursor.execute('''
                 INSERT INTO users (username, email, role)
                 VALUES (?, ?, ?)''', (username, email, role))
                 conn.commit()
@@ -18767,7 +12207,6 @@ class PhysicsEngine:
                 density=8400,
                 specific_heat=450,
                 thermal_conductivity=11.3
-            ),
             'Invar': MaterialProperties(
                 name='Invar',
                 alpha=1.2e-6,
@@ -18778,7 +12217,6 @@ class PhysicsEngine:
                 density=8100,
                 specific_heat=515,
                 thermal_conductivity=10.1
-            )
     def calculate_temperature_distribution(self, 
                                          spiral_length: float,
                                          heating_power: float,
@@ -18816,7 +12254,6 @@ class PhysicsEngine:
         """Расчет углов деформации"""
         alpha_center = initial_angle - 15.3 * np.exp(heating_time/2)
         alpha_edges = initial_angle + 3.5 * np.exp(heating_time/4)
-import os
 from typing import Dict
 import tempfile
 class CADExporter:
@@ -18826,7 +12263,6 @@ class CADExporter:
         # Создаем временный файл с метаданными
         metadata = {
             'config': config,
-            'results': results,
             'format': 'STEP'
         with tempfile.NamedTemporaryFile(mode='w', delete=False) as f:
             json.dump(metadata, f)
@@ -18850,7 +12286,6 @@ import argparse
 from nichrome_model import NichromeSpiralModel
 from experiment_manager import ExperimentManager
 from cad_integration import CADExporter
-def main():
     parser = argparse.ArgumentParser(description='Nichrome Spiral Heating Simulation')
     parser.add_argument('--config', type=str, help='Path to config file')
     parser.add_argument('--mode', choices=['2d', '3d'], default='2d', help='Visualization mode')
@@ -18871,7 +12306,6 @@ def main():
         import json
         with open(args.config) as f:
             config.update(json.load(f))
-    # Инициализация модели
     exp_manager = ExperimentManager()
     # Обучение моделей ML при необходимости
     if args.train:
@@ -18882,7 +12316,6 @@ def main():
         name="Nichrome heating simulation",
         parameters=config,
         description="Automatic simulation run"
-    )
     print(f"Experiment created with ID: {exp_id}")
         if args.mode == '2d':
             results = model.run_2d_simulation(save_to_db=False)
@@ -18899,10 +12332,8 @@ def main():
                 filename = f"experiment_{exp_id}.stl"
                 CADExporter.export_to_stl(config, results, filename)
             print(f"Model exported to {filename}")
-    except Exception as e:
         print(f"Error during simulation: {e}")
         exp_manager.update_experiment_status(exp_id, 'failed')
-    main()
 physics_engine = PhysicsEngine()
 physics_engine.materials['NewAlloy'] = MaterialProperties(
     name='NewAlloy',
@@ -18912,77 +12343,42 @@ physics_engine.materials['NewAlloy'] = MaterialProperties(
 )
 from sqlalchemy import create_engine
 engine = create_engine('oracle://user:pass@factory_db')
-from sklearn.svm import SVR
 model.temp_model = SVR(kernel='rbf')
 Расширение физических параметров:
 def calculate_electrical_resistance(self, length, diameter, temperature):
     """Расчет электрического сопротивления"""
-
-
 # Source: Nichrom_experiment/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: Nichrom_experiment/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: QTC_-law/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-import sqlite3
-import pandas as pd
 import psycopg2
 import mysql.connector
 from pymongo import MongoClient
 from sklearn.ensemble import (RandomForestRegressor, GradientBoostingRegressor, 
                              AdaBoostRegressor, ExtraTreesRegressor)
-from sklearn.svm import SVR
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.linear_model import (LinearRegression, Ridge, Lasso, 
                                  ElasticNet, BayesianRidge)
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.metrics import (mean_squared_error, mean_absolute_error, 
                             r2_score, explained_variance_score)
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-import tensorflow as tf
-from tensorflow import keras
 from tensorflow.keras import layers, callbacks
 import xgboost as xgb
 import lightgbm as lgb
 import catboost as cb
 import optuna
-import joblib
-import os
-import time
-from datetime import datetime
-import json
 from typing import Dict, List, Union, Optional, Tuple
-import warnings
-warnings.filterwarnings('ignore')
-
 class AdvancedQuantumTopologicalModel:
     def __init__(self, config_path: str = 'config.json'):
         """Инициализация расширенной модели с конфигурацией из JSON"""
         self.load_config(config_path)
         self.init_databases()
-        self.ml_models = {}
         self.nn_model = None
         self.scaler = None
         self.pca = None
         self.optuna_study = None
         self.current_experiment_id = None
-        
     def load_config(self, config_path: str):
         """Загрузка конфигурации из JSON файла"""
-        try:
-            with open(config_path, 'r') as f:
                 config = json.load(f)
-                
             # Основные параметры модели
             self.model_params = config.get('model_params', {
                 'theta': 31.0,
@@ -18992,8 +12388,6 @@ class AdvancedQuantumTopologicalModel:
                 'max_temp': 20000,
                 'pressure_range': [0, 1000],
                 'magnetic_field_range': [0, 10]
-            })
-            
             # Настройки баз данных
             self.db_config = config.get('database_config', {
                 'sqlite': {'path': 'qt_model.db'},
@@ -19002,8 +12396,6 @@ class AdvancedQuantumTopologicalModel:
                 'mongodb': None
             # Настройки ML
             self.ml_config = config.get('ml_config', {
-                'test_size': 0.2,
-                'random_state': 42,
                 'use_pca': False,
                 'n_components': 3,
                 'scale_features': True,
@@ -19021,10 +12413,8 @@ class AdvancedQuantumTopologicalModel:
                 'boltzmann_const': 1.38064852e-23,
                 'fine_structure': 7.2973525664e-3
             print("Конфигурация успешно загружена.")
-        except Exception as e:
             print(f"Ошибка загрузки конфигурации: {e}. Используются параметры по умолчанию.")
             self.set_default_config()
-    
     def set_default_config(self):
         """Установка конфигурации по умолчанию"""
         self.model_params = {
@@ -19035,7 +12425,6 @@ class AdvancedQuantumTopologicalModel:
             'max_temp': 20000,
             'pressure_range': [0, 1000],
             'magnetic_field_range': [0, 10]
-        }
         self.db_config = {
             'sqlite': {'path': 'qt_model.db'},
             'postgresql': None,
@@ -19064,7 +12453,6 @@ class AdvancedQuantumTopologicalModel:
         self.db_connections = {}
         # SQLite
         if self.db_config.get('sqlite'):
-            try:
                 self.db_connections['sqlite'] = sqlite3.connect(
                     self.db_config['sqlite']['path'])
                 self._init_sqlite_schema()
@@ -19095,10 +12483,7 @@ class AdvancedQuantumTopologicalModel:
     def _init_sqlite_schema(self):
         """Инициализация схемы SQLite"""
         conn = self.db_connections['sqlite']
-        cursor = conn.cursor()
         # Таблица экспериментов
-        cursor.execute('''
-        CREATE TABLE IF NOT EXISTS experiments (
             experiment_id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT,
             description TEXT,
@@ -19106,12 +12491,8 @@ class AdvancedQuantumTopologicalModel:
             end_time DATETIME,
             status TEXT,
             parameters TEXT
-        )
-        ''')
         # Таблица параметров модели
         CREATE TABLE IF NOT EXISTS model_parameters (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            experiment_id INTEGER,
             theta REAL,
             min_r REAL,
             max_r REAL,
@@ -19121,11 +12502,9 @@ class AdvancedQuantumTopologicalModel:
             max_pressure REAL,
             min_magnetic_field REAL,
             max_magnetic_field REAL,
-            timestamp DATETIME,
             FOREIGN KEY(experiment_id) REFERENCES experiments(experiment_id)
         # Таблица результатов расчетов
         CREATE TABLE IF NOT EXISTS calculation_results (
-            param_id INTEGER,
             distance REAL,
             angle REAL,
             temperature REAL,
@@ -19136,15 +12515,11 @@ class AdvancedQuantumTopologicalModel:
             FOREIGN KEY(experiment_id) REFERENCES experiments(experiment_id),
             FOREIGN KEY(param_id) REFERENCES model_parameters(id)
         # Таблица моделей ML
-        CREATE TABLE IF NOT EXISTS ml_models (
             model_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            model_type TEXT,
             model_params TEXT,
-            metrics TEXT,
             feature_importance TEXT,
             train_time REAL,
         # Таблица прогнозов
-        CREATE TABLE IF NOT EXISTS predictions (
             prediction_id INTEGER PRIMARY KEY AUTOINCREMENT,
             model_id INTEGER,
             input_params TEXT,
@@ -19176,7 +12551,6 @@ class AdvancedQuantumTopologicalModel:
             db.predictions.create_index([('experiment_id', 1)])
     def start_experiment(self, name: str, description: str = "") -> int:
         """Начало нового эксперимента"""
-        params = {
             'name': name,
             'description': description,
             'start_time': datetime.now(),
@@ -19185,16 +12559,11 @@ class AdvancedQuantumTopologicalModel:
         # Сохраняем в SQLite
         if 'sqlite' in self.db_connections:
             conn = self.db_connections['sqlite']
-            cursor = conn.cursor()
-            cursor.execute('''
-            INSERT INTO experiments 
             (name, description, start_time, status, parameters)
-            VALUES (?, ?, ?, ?, ?)
             ''', (params['name'], params['description'], 
                  params['start_time'], params['status'], 
                  params['parameters']))
             self.current_experiment_id = cursor.lastrowid
-            conn.commit()
         # Сохраняем в MongoDB
             result = db.experiments.insert_one(params)
             if self.current_experiment_id is None:
@@ -19205,10 +12574,8 @@ class AdvancedQuantumTopologicalModel:
         """Завершение текущего эксперимента"""
         if self.current_experiment_id is None:
             print("Нет активного эксперимента.")
-            return
         end_time = datetime.now()
         # Обновляем в SQLite
-            UPDATE experiments 
             SET end_time = ?, status = ?
             WHERE experiment_id = ?
             ''', (end_time, status, self.current_experiment_id))
@@ -19216,7 +12583,6 @@ class AdvancedQuantumTopologicalModel:
             db.experiments.update_one(
                 {'_id': self.current_experiment_id},
                 {'$set': {'end_time': end_time, 'status': status}}
-            )
         print(f"Эксперимент ID {self.current_experiment_id} завершен со статусом '{status}'.")
     def calculate_binding_energy(self, r: float, theta: float, 
                                temperature: float = 0, 
@@ -19261,12 +12627,10 @@ class AdvancedQuantumTopologicalModel:
         elif (r >= 5.0 or temperature >= 5000 or 
               (theta >= 31 and pressure >= 100)):
             return 3  # Дестабилизация
-        else:
             return 0  # Неопределенное состояние
     def run_simulation(self, params: Optional[Dict] = None, 
                       save_to_db: bool = True) -> pd.DataFrame:
         """Запуск симуляции с заданными параметрами"""
-        if params is None:
             params = self.model_params
         # Обновляем параметры
         theta = params.get('theta', 31.0)
@@ -19294,20 +12658,16 @@ class AdvancedQuantumTopologicalModel:
                 'min_magnetic_field': mag_field_range[0],
                 'max_magnetic_field': mag_field_range[1],
                 'timestamp': datetime.now()
-            }
             # SQLite
             if 'sqlite' in self.db_connections:
                 conn = self.db_connections['sqlite']
                 cursor = conn.cursor()
-                cursor.execute('''
                 INSERT INTO model_parameters 
                 (experiment_id, theta, min_r, max_r, min_temp, max_temp,
                  min_pressure, max_pressure, min_magnetic_field, max_magnetic_field,
                  timestamp)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ''', tuple(param_data.values()))
-                param_id = cursor.lastrowid
-                conn.commit()
             # MongoDB
             if 'mongodb' in self.db_connections:
                 db = self.db_connections['mongodb'].quantum_model
@@ -19321,7 +12681,6 @@ class AdvancedQuantumTopologicalModel:
                         energy = self.calculate_binding_energy(
                             r, theta, temp, pressure, mag_field)
                         phase = self.determine_phase(
-                        
                         result = {
                             'distance': r,
                             'angle': theta,
@@ -19364,12 +12723,9 @@ class AdvancedQuantumTopologicalModel:
     def train_all_models(self, data: Optional[pd.DataFrame] = None,
                         use_optuna: bool = True) -> Dict:
         """Обучение всех выбранных моделей машинного обучения"""
-        if data is None:
             data = self.load_data_from_db()
         if data.empty:
             print("Нет данных для обучения. Сначала выполните симуляцию.")
-            return {}
-        # Подготовка данных
         X = data[['distance', 'angle', 'temperature', 
                  'pressure', 'magnetic_field']]
         y = data['energy']
@@ -19382,8 +12738,6 @@ class AdvancedQuantumTopologicalModel:
             self.pca = PCA(n_components=self.ml_config['n_components'])
             X_processed = self.pca.fit_transform(X_scaled)
             X_processed = X_scaled
-        # Разделение данных
-        X_train, X_test, y_train, y_test = train_test_split(
             X_processed, y, 
             test_size=self.ml_config['test_size'],
             random_state=self.ml_config['random_state']
@@ -19406,7 +12760,6 @@ class AdvancedQuantumTopologicalModel:
                 model = self._train_gradient_boosting(X_train, y_train, use_optuna)
             elif model_name == 'catboost':
                 model = self._train_catboost(X_train, y_train, use_optuna)
-            else:
                 print(f"Модель {model_name} не поддерживается.")
                 continue
             train_time = time.time() - start_time
@@ -19422,7 +12775,6 @@ class AdvancedQuantumTopologicalModel:
         self.ml_models = trained_models
         return trained_models
     def _train_random_forest(self, X_train, y_train, use_optuna=True):
-        """Обучение модели Random Forest"""
         if use_optuna:
             def objective(trial):
                 params = {
@@ -19432,7 +12784,6 @@ class AdvancedQuantumTopologicalModel:
                     'min_samples_leaf': trial.suggest_int('min_samples_leaf', 1, 10),
                     'max_features': trial.suggest_categorical('max_features', ['auto', 'sqrt', 'log2']),
                     'bootstrap': trial.suggest_categorical('bootstrap', [True, False])
-                }
                 model = RandomForestRegressor(**params, 
                     random_state=self.ml_config['random_state'])
                 model.fit(X_train, y_train)
@@ -19446,7 +12797,6 @@ class AdvancedQuantumTopologicalModel:
             model = RandomForestRegressor(
                 n_estimators=100,
         model.fit(X_train, y_train)
-        return model
     def _train_xgboost(self, X_train, y_train, use_optuna=True):
         """Обучение модели XGBoost"""
                     'learning_rate': trial.suggest_float('learning_rate', 0.01, 0.3),
@@ -19459,34 +12809,18 @@ class AdvancedQuantumTopologicalModel:
             model = xgb.XGBRegressor(**best_params, 
             model = xgb.XGBRegressor(
     def _train_neural_network(self, X_train, y_train, X_test, y_test):
-        """Обучение нейронной сети"""
         # Нормализация выходных данных
         y_scaler = StandardScaler()
         y_train_scaled = y_scaler.fit_transform(y_train.values.reshape(-1, 1)).flatten()
-        # Создание модели
-        model = keras.Sequential([
             layers.Dense(128, activation='relu', input_shape=(X_train.shape[1],)),
-            layers.Dropout(0.2),
-            layers.Dense(64, activation='relu'),
             layers.Dense(32, activation='relu'),
-            layers.Dense(1)
-        ])
-        model.compile(
             optimizer=keras.optimizers.Adam(learning_rate=0.001),
-            loss='mse',
-            metrics=['mae']
         # Callbacks
         early_stopping = callbacks.EarlyStopping(
             patience=10,
             restore_best_weights=True)
-        # Обучение
-        history = model.fit(
             X_train, y_train_scaled,
-            epochs=100,
-            batch_size=32,
-            validation_split=0.2,
             callbacks=[early_stopping],
-            verbose=0
         # Сохранение scaler для предсказаний
         self.y_scaler = y_scaler
         self.nn_model = model
@@ -19494,7 +12828,6 @@ class AdvancedQuantumTopologicalModel:
         """Оценка качества модели"""
         y_pred = self._predict_with_model(model, model_name, X_test)
         metrics = {
-            'mse': mean_squared_error(y_test, y_pred),
             'mae': mean_absolute_error(y_test, y_pred),
             'r2': r2_score(y_test, y_pred),
             'explained_variance': explained_variance_score(y_test, y_pred)
@@ -19524,7 +12857,6 @@ class AdvancedQuantumTopologicalModel:
             'timestamp': datetime.now()
             INSERT INTO ml_models 
             (experiment_id, model_type, model_params, metrics, feature_importance, train_time, timestamp)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
             ''', tuple(model_data.values()))
             db.ml_models.insert_one(model_data)
         # Сохранение модели на диск
@@ -19550,8 +12882,6 @@ class AdvancedQuantumTopologicalModel:
         """Прогнозирование энергии связи с использованием обученной модели"""
         if not self.ml_models:
             print("Модели не обучены. Сначала выполните train_all_models().")
-            return None
-        # Подготовка входных данных
         input_data = np.array([[distance, angle, temperature, 
                                pressure, magnetic_field]])
         if self.scaler:
@@ -19568,7 +12898,6 @@ class AdvancedQuantumTopologicalModel:
             model_name = best_model_name
             if model_name not in self.ml_models:
                 print(f"Модель {model_name} не найдена. Доступные модели: {list(self.ml_models.keys())}")
-                return None
             model = self.ml_models[model_name]['model']
         # Выполнение предсказания
         prediction = self._predict_with_model(model, model_name, input_data)
@@ -19610,7 +12939,6 @@ class AdvancedQuantumTopologicalModel:
                     data = data[['distance', 'angle', 'temperature', 
                                 'pressure', 'magnetic_field', 'energy', 'phase']]
                 print(f"Ошибка загрузки из MongoDB: {e}")
-        return data
     def visualize_results(self, df: Optional[pd.DataFrame] = None):
         """Визуализация результатов моделирования"""
         if df is None:
@@ -19691,12 +13019,10 @@ def save_model(self, model_name: str, path: str = None):
     model = self.ml_models[model_name]['model']
     if model_name == 'neural_network':
         model.save(f"{path}.h5")
-    else:
         joblib.dump(model, f"{path}.joblib")
     print(f"Модель {model_name} сохранена в {path}")
 def load_model(self, model_name: str, path: str):
     """Загрузка модели с диска"""
-    try:
             model = keras.models.load_model(path)
             model = joblib.load(path)
         self.ml_models[model_name] = {
@@ -19704,7 +13030,6 @@ def load_model(self, model_name: str, path: str):
             'metrics': {}  # Метрики нужно будет пересчитать
         print(f"Модель {model_name} успешно загружена.")
         return True
-    except Exception as e:
         print(f"Ошибка загрузки модели: {e}")
         return False
 def export_all_data(self, format: str = 'csv', filename: str = 'qt_model_export'):
@@ -19718,7 +13043,6 @@ def export_all_data(self, format: str = 'csv', filename: str = 'qt_model_export'
         'calculation_results': None,
         'ml_models': None,
         'predictions': None
-    }
     # SQLite
     if 'sqlite' in self.db_connections:
         for table in data.keys():
@@ -19781,14 +13105,12 @@ def optimize_parameters(self, target_energy: float,
             'magnetic_field': trial.suggest_float('magnetic_field', *param_space['magnetic_field'])
         }),
         n_trials=max_iter
-    )
     best_params = study.best_params
     best_params['achieved_energy'] = self.predict_energy(**best_params)
     best_params['target_energy'] = target_energy
     best_params['error'] = abs(best_params['achieved_energy'] - target_energy)
     print(f"Оптимальные параметры для энергии {target_energy} эВ:")
     for param, value in best_params.items():
-        print(f"{param}: {value:.4f}")
     return best_params
 Пример использования расширенной модели
 if name == "main":
@@ -19798,7 +13120,6 @@ model = AdvancedQuantumTopologicalModel('config.json')
 exp_id = model.start_experiment(
     name="Основной эксперимент",
     description="Исследование влияния параметров на энергию связи"
-)
 # Запуск симуляции с параметрами по умолчанию
 results = model.run_simulation()
 # Визуализация результатов
@@ -19821,42 +13142,15 @@ model.export_all_data(format='excel')
 # Завершение эксперимента
 model.end_experiment()
 text
-
-
 # Source: QTC_-law/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: QTC_-law/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: RAAF-const-criteria/Simulation Q.txt
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.preprocessing import StandardScaler, PolynomialFeatures
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-from sklearn.svm import SVR
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-import tensorflow as tf
-from tensorflow import keras
 from tensorflow.keras import layers, optimizers
 from tensorflow.keras.callbacks import EarlyStopping
-import sqlite3
-from datetime import datetime
-import joblib
-import warnings
 import dask.array as da
 from dask.distributed import Client, LocalCluster
 import requests
-from flask import Flask, request, jsonify
 import qiskit
 from qiskit import QuantumCircuit, execute, Aer
 from qiskit.circuit.library import ZZFeatureMap, RealAmplitudes
@@ -19867,21 +13161,14 @@ from qiskit.utils import QuantumInstance
 import ray
 from ray import tune
 from ray.tune.integration.keras import TuneReportCallback
-import mlflow
-import mlflow.sklearn
 from hyperopt import fmin, tpe, hp, STATUS_OK, Trials
-import optuna
 from optuna.samplers import TPESampler
 import prometheus_client
 from prometheus_client import start_http_server, Summary, Gauge
-import logging
 from logging.handlers import RotatingFileHandler
-import pickle
 import zlib
 import base64
-import os
 from typing import Dict, List, Tuple, Optional, Union, Any
-
 # Инициализация логгера
 logging.basicConfig(
     level=logging.INFO,
@@ -19890,13 +13177,9 @@ logging.basicConfig(
         RotatingFileHandler('quantum_ml_model.log', maxBytes=1e6, backupCount=3),
         logging.StreamHandler()
     ]
-)
-logger = logging.getLogger(__name__)
-
 # Инициализация Prometheus метрик
 MODEL_PREDICTION_TIME = Summary('model_prediction_seconds', 'Time spent making predictions')
 ENERGY_PREDICTION_GAUGE = Gauge('energy_prediction', 'Current energy prediction value')
-
 # Константы модели
 class ModelConstants:
     ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
@@ -19907,127 +13190,91 @@ class ModelConstants:
     MLFLOW_TRACKING_URI = "http://localhost:5000"
     OPTUNA_STORAGE = "sqlite:///optuna.db"
     DISTRIBUTED_SCHEDULER_ADDRESS = "localhost:8786"
-
 class QuantumSimulator:
     """Класс для квантового моделирования с использованием Qiskit"""
-    
     def __init__(self, n_qubits: int = 4):
         self.n_qubits = n_qubits
         self.backend = ModelConstants.QUANTUM_BACKEND
         self.quantum_instance = QuantumInstance(
             self.backend, shots=ModelConstants.QUANTUM_SHOTS
-        )
-        
     def create_feature_map(self) -> ZZFeatureMap:
         """Создание карты признаков для квантовой схемы"""
         return ZZFeatureMap(feature_dimension=self.n_qubits, reps=2)
-    
     def create_var_form(self) -> RealAmplitudes:
         """Создание вариационной формы"""
         return RealAmplitudes(num_qubits=self.n_qubits, reps=3)
-    
     def create_qnn(self) -> SamplerQNN:
         """Создание квантовой нейронной сети"""
         feature_map = self.create_feature_map()
         var_form = self.create_var_form()
-        
         qc = QuantumCircuit(self.n_qubits)
         qc.append(feature_map, range(self.n_qubits))
         qc.append(var_form, range(self.n_qubits))
-        
         return SamplerQNN(
             circuit=qc,
             input_params=feature_map.parameters,
             weight_params=var_form.parameters,
             quantum_instance=self.quantum_instance
-        )
-    
     def train_vqc(self, X: np.ndarray, y: np.ndarray) -> VQC:
         """Обучение вариационного квантового классификатора"""
         X = self._preprocess_data(X)
         y = self._encode_labels(y)
-        
-        feature_map = self.create_feature_map()
-        var_form = self.create_var_form()
-        
         vqc = VQC(
             feature_map=feature_map,
             ansatz=var_form,
             optimizer=COBYLA(maxiter=100),
-            quantum_instance=self.quantum_instance
-        )
-        
         vqc.fit(X, y)
         return vqc
-    
     def _preprocess_data(self, X: np.ndarray) -> np.ndarray:
         """Предварительная обработка данных для квантовой модели"""
-        scaler = StandardScaler()
         X_scaled = scaler.fit_transform(X)
-        
         # Проецирование на меньшую размерность для количества кубитов
         pca = PCA(n_components=self.n_qubits)
         return pca.fit_transform(X_scaled)
-    
     def _encode_labels(self, y: np.ndarray) -> np.ndarray:
         """Кодирование меток для классификации"""
         y_mean = np.mean(y)
         return np.where(y > y_mean, 1, 0)
-
 class DistributedComputing:
     """Класс для управления распределенными вычислениями с Dask и Ray"""
-    
-    def __init__(self):
         self.dask_client = None
         self.ray_initialized = False
-        
     def init_dask_cluster(self, n_workers: int = 4) -> Client:
         """Инициализация Dask кластера"""
         cluster = LocalCluster(n_workers=n_workers, threads_per_worker=1)
         self.dask_client = Client(cluster)
         logger.info(f"Dask dashboard available at: {cluster.dashboard_link}")
         return self.dask_client
-    
     def init_ray(self) -> None:
         """Инициализация Ray для распределенного гиперпараметрического поиска"""
         ray.init(ignore_reinit_error=True)
         self.ray_initialized = True
         logger.info("Ray runtime initialized")
-    
     def parallel_predict(self, model: Any, X: np.ndarray) -> da.Array:
         """Параллельное предсказание на Dask"""
         if not self.dask_client:
             raise ValueError("Dask client not initialized")
-            
         X_dask = da.from_array(X, chunks=X.shape[0]//4)
         predictions = da.map_blocks(
             lambda x: model.predict(x),
             X_dask,
             dtype=np.float64
-        )
         return predictions.compute()
-    
     def hyperparameter_tuning(self, config: Dict, data: Tuple) -> Dict:
         """Гиперпараметрический поиск с Ray Tune"""
         if not self.ray_initialized:
             self.init_ray()
-            
         X_train, X_test, y_train, y_test = data
-        
         def train_model(config):
             model = keras.Sequential([
                 layers.Dense(config["hidden1"], activation='relu', 
                             input_shape=(X_train.shape[1],)),
                 layers.Dense(config["hidden2"], activation='relu'),
                 layers.Dense(1)
-            ])
-            
             model.compile(
                 optimizer=optimizers.Adam(config["lr"]),
                 loss='mse',
                 metrics=['mae']
-            )
-            
             history = model.fit(
                 X_train, y_train,
                 validation_data=(X_test, y_test),
@@ -20038,10 +13285,7 @@ class DistributedComputing:
                     "mae": "val_mae",
                     "mse": "val_loss"
                 })]
-            )
-            
             return history
-        
         analysis = tune.run(
             train_model,
             config=config,
@@ -20049,91 +13293,58 @@ class DistributedComputing:
             resources_per_trial={"cpu": 2},
             metric="mse",
             mode="min"
-        )
-        
         return analysis.best_config
-
 class RESTAPI:
     """Класс для создания REST API сервера с Flask"""
-    
     def __init__(self, model: Any):
         self.app = Flask(__name__)
-        self.model = model
         self._setup_routes()
-        
     def _setup_routes(self) -> None:
         """Настройка маршрутов API"""
-        
         @self.app.route('/predict', methods=['POST'])
         def predict():
             data = request.get_json()
             theta = float(data['theta'])
             phi = float(data['phi'])
             n = int(data['n'])
-            
             prediction = self.model.predict_energy(theta, phi, n)
             ENERGY_PREDICTION_GAUGE.set(prediction)
-            
             return jsonify({
-                'theta': theta,
                 'phi': phi,
                 'n': n,
                 'energy_prediction': prediction,
                 'status': 'success'
-            })
-        
         @self.app.route('/model_info', methods=['GET'])
         def model_info():
-            return jsonify({
                 'model_type': 'QuantumHybridModel',
                 'version': '1.0.0',
                 'features': ['theta', 'phi', 'n', 'quantum_features']
-            })
-    
     def run(self, host: str = '0.0.0.0', port: int = 5000) -> None:
         """Запуск API сервера"""
         self.app.run(host=host, port=port)
-
 class HybridMLModel:
     """Гибридная квантово-машинная модель с распределенными вычислениями"""
-    
-    def __init__(self):
         self.triangles = self._init_triangles()
         self.classical_models = {}
         self.quantum_model = None
         self.distributed = DistributedComputing()
         self.db_conn = sqlite3.connect('quantum_ml_model.db')
-        self._init_db()
         self._setup_mlflow()
         self._load_quantum_simulator()
-        
     def _init_db(self) -> None:
         """Инициализация базы данных"""
-        cursor = self.db_conn.cursor()
-        cursor.execute('''
         CREATE TABLE IF NOT EXISTS quantum_simulations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            timestamp DATETIME,
-            parameters TEXT,
-            results TEXT,
-            metrics TEXT,
             quantum_circuit BLOB
-        )''')
-        self.db_conn.commit()
-        
     def _setup_mlflow(self) -> None:
         """Настройка MLflow для отслеживания экспериментов"""
         mlflow.set_tracking_uri(ModelConstants.MLFLOW_TRACKING_URI)
         mlflow.set_experiment("QuantumHybridModel")
-        
     def _load_quantum_simulator(self) -> None:
         """Инициализация квантового симулятора"""
         self.quantum_simulator = QuantumSimulator()
         logger.info("Quantum simulator initialized")
-        
     def _init_triangles(self) -> Dict:
         """Инициализация треугольников Бальмера"""
-        return {
             "A": {
                 "Z1": {"numbers": [1, 1, 6], "theta": 0, "phi": 0},
                 "Z2": {"numbers": [1], "theta": 45, "phi": 60},
@@ -20142,255 +13353,154 @@ class HybridMLModel:
                       "theta": 90, "phi": 180},
                 "Z5": {"numbers": [5], "theta": 120, "phi": 240},
                 "Z6": {"numbers": [3, 16], "theta": 135, "phi": 300}
-            },
             "B": {
-                "Z1": {"numbers": [1, 1, 6], "theta": 0, "phi": 0},
                 "Z2": {"numbers": [13, 42, 36], "theta": 30, "phi": 90},
                 "Z3": {"numbers": [7, 30, 30, 6, 13], "theta": 50, "phi": 180},
                 "Z6": {"numbers": [48], "theta": 180, "phi": 270}
-            }
-        }
-    
     def prepare_data(self) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Подготовка данных для обучения"""
         X, y_energy, y_level = [], [], []
-        
         for tri, zones in self.triangles.items():
             for zone, data in zones.items():
                 theta, phi = data["theta"], data["phi"]
                 n = max(data["numbers"]) if data["numbers"] else 1
-                
                 energy = self.calculate_energy_level(theta, phi, n)
                 level = self.potential_function(theta, n)
-                
                 features = [
                     theta, phi, n, 
                     len(data["numbers"]), 
                     np.mean(data["numbers"]) if data["numbers"] else 0,
                     *self.sph2cart(theta, phi)
-                ]
-                
                 X.append(features)
                 y_energy.append(energy)
                 y_level.append(level)
-        
         return np.array(X), np.array(y_energy), np.array(y_level)
-    
     def train_classical_models(self) -> Dict:
         """Обучение классических ML моделей"""
         X, y_energy, _ = self.prepare_data()
-        X_train, X_test, y_train, y_test = train_test_split(
             X, y_energy, test_size=0.2, random_state=42
-        )
-        
         models = {
             'random_forest': Pipeline([
-                ('scaler', StandardScaler()),
                 ('pca', PCA(n_components=5)),
                 ('model', RandomForestRegressor(n_estimators=100, random_state=42))
             ]),
             'svr': Pipeline([
-                ('scaler', StandardScaler()),
-                ('model', SVR(kernel='rbf', C=100, gamma=0.1, epsilon=0.1))
-            ]),
             'gradient_boosting': Pipeline([
                 ('poly', PolynomialFeatures(degree=2)),
                 ('model', GradientBoostingRegressor(
                     n_estimators=100, learning_rate=0.1, max_depth=3
                 ))
-            ])
-        }
-        
-        results = {}
-        
         for name, model in models.items():
             with mlflow.start_run(run_name=f"Classical_{name}"):
-                model.fit(X_train, y_train)
                 pred = model.predict(X_test)
-                
                 mse = mean_squared_error(y_test, pred)
                 r2 = r2_score(y_test, pred)
-                
                 mlflow.log_metrics({
                     'mse': mse,
                     'r2_score': r2
                 })
-                
                 mlflow.sklearn.log_model(model, f"model_{name}")
-                
                 results[name] = {
                     'model': model,
-                    'mse': mse,
                     'r2': r2
-                }
-        
         self.classical_models = results
-        return results
-    
     def train_quantum_model(self) -> Dict:
         """Обучение квантовой модели"""
-        X, y_energy, _ = self.prepare_data()
-        X_train, X_test, y_train, y_test = train_test_split(
-            X, y_energy, test_size=0.2, random_state=42
-        )
-        
         with mlflow.start_run(run_name="Quantum_VQC"):
             vqc = self.quantum_simulator.train_vqc(X_train, y_train)
             quantum_circuit = vqc.feature_map.bind_parameters(
                 np.random.rand(vqc.feature_map.num_parameters)
-            )
-            
             # Сохранение квантовой схемы
             qc_serialized = base64.b64encode(
                 zlib.compress(pickle.dumps(quantum_circuit))
             ).decode('utf-8')
-            
-            # Оценка модели
             y_pred = vqc.predict(X_test)
             y_pred_continuous = np.where(y_pred == 1, np.max(y_test), np.min(y_test))
-            
             mse = mean_squared_error(y_test, y_pred_continuous)
             r2 = r2_score(y_test, y_pred_continuous)
-            
             mlflow.log_metrics({
                 'quantum_mse': mse,
                 'quantum_r2': r2
-            })
-            
             # Сохранение в базу данных
             cursor = self.db_conn.cursor()
-            cursor.execute('''
             INSERT INTO quantum_simulations 
             (timestamp, parameters, results, metrics, quantum_circuit)
-            VALUES (?, ?, ?, ?, ?)
-            ''', (
                 datetime.now(),
                 str({'n_qubits': self.quantum_simulator.n_qubits}),
                 str({'mse': mse, 'r2': r2}),
                 str({'X_shape': X.shape, 'y_shape': y_energy.shape}),
                 qc_serialized
-            ))
             self.db_conn.commit()
-            
             result = {
                 'model': vqc,
-                'mse': mse,
-                'r2': r2,
                 'quantum_circuit': quantum_circuit
-            }
-            
             self.quantum_model = result
             return result
-    
     def hybrid_training(self) -> None:
         """Гибридное обучение классических и квантовых моделей"""
         self.distributed.init_dask_cluster()
         self.distributed.init_ray()
-        
         # Параллельное обучение классических моделей
         classical_results = self.distributed.dask_client.submit(
             self.train_classical_models
         ).result()
-        
         # Обучение квантовой модели
         quantum_results = self.train_quantum_model()
-        
         # Оптимизация гиперпараметров с Optuna
         def objective(trial):
             hidden1 = trial.suggest_int('hidden1', 32, 256)
             hidden2 = trial.suggest_int('hidden2', 32, 256)
             lr = trial.suggest_float('lr', 1e-5, 1e-2, log=True)
             batch_size = trial.suggest_categorical('batch_size', [16, 32, 64])
-            
-            model = keras.Sequential([
                 layers.Dense(hidden1, activation='relu', 
                             input_shape=(8,)),
                 layers.Dense(hidden2, activation='relu'),
-                layers.Dense(1)
-            ])
-            
-            model.compile(
                 optimizer=optimizers.Adam(lr),
-                loss='mse',
-                metrics=['mae']
-            )
-            
             X, y, _ = self.prepare_data()
-            X_train, X_test, y_train, y_test = train_test_split(
                 X, y, test_size=0.2, random_state=42
-            )
-            
-            history = model.fit(
-                X_train, y_train,
-                validation_data=(X_test, y_test),
                 epochs=100,
                 batch_size=batch_size,
                 verbose=0
-            )
-            
             val_mse = history.history['val_loss'][-1]
             return val_mse
-        
         study = optuna.create_study(
             direction='minimize',
             sampler=TPESampler(),
             storage=ModelConstants.OPTUNA_STORAGE,
             study_name='hybrid_nn_opt'
-        )
-        
         study.optimize(objective, n_trials=20)
-        
         # Лучшая модель
         best_params = study.best_params
         best_model = keras.Sequential([
             layers.Dense(best_params['hidden1'], activation='relu', input_shape=(8,)),
             layers.Dense(best_params['hidden2'], activation='relu'),
-            layers.Dense(1)
-        ])
-        
         best_model.compile(
             optimizer=optimizers.Adam(best_params['lr']),
-            loss='mse',
-            metrics=['mae']
-        )
-        
         X, y, _ = self.prepare_data()
         best_model.fit(X, y, epochs=100, batch_size=best_params['batch_size'], verbose=0)
-        
         self.classical_models['neural_network'] = {
             'model': best_model,
             'params': best_params
-        }
-        
         logger.info("Hybrid training completed")
-    
     @MODEL_PREDICTION_TIME.time()
     def predict_energy(self, theta: float, phi: float, n: int) -> float:
         """Прогнозирование энергии с использованием ансамбля моделей"""
         features = np.array([[theta, phi, n, 1, n, *self.sph2cart(theta, phi)]])
-        
         # Классические предсказания
         classical_preds = []
         for name, model_data in self.classical_models.items():
             if name != 'neural_network':  # Нейронная сеть обрабатывается отдельно
                 pred = model_data['model'].predict(features)[0]
                 classical_preds.append(pred)
-        
         # Квантовое предсказание
         quantum_pred = self.quantum_model['model'].predict(features)[0]
         quantum_pred = np.max(features) if quantum_pred == 1 else np.min(features)
-        
         # Предсказание нейронной сети
         nn_pred = self.classical_models['neural_network']['model'].predict(features)[0][0]
-        
         # Ансамблирование
         final_pred = np.mean([*classical_preds, quantum_pred, nn_pred])
-        
-        # Логирование
         logger.info(f"Prediction for theta={theta}, phi={phi}, n={n}: {final_pred}")
-        
         return float(final_pred)
-    
     def sph2cart(self, theta: float, phi: float, r: float = ModelConstants.R
                ) -> Tuple[float, float, float]:
         """Преобразование сферических координат в декартовы"""
@@ -20400,49 +13510,36 @@ class HybridMLModel:
         y = r * np.sin(theta_rad) * np.sin(phi_rad)
         z = r * np.cos(theta_rad)
         return x, y, z
-    
     def calculate_energy_level(self, theta: float, phi: float, n: int) -> float:
         """Расчет энергетического уровня"""
         theta_crit = 6  # Критический угол 6°
         term = (n**2 / (8 * np.pi**2)) * (theta_crit / 360)**2 * np.sqrt(1/ModelConstants.ALPHA_INV)
         return term * 13.6  # 13.6 эВ - энергия ионизации водорода
-    
     def potential_function(self, theta: float, lambda_val: int) -> float:
         """Анизотропный потенциал системы"""
-        theta_rad = np.deg2rad(theta)
         term1 = -31 * np.cos(6 * theta_rad)
         term2 = 0.5 * (lambda_val - 2)**2 * theta_rad**2
         term3 = 0.1 * theta_rad**4 * (np.sin(3 * theta_rad))**2
         return term1 + term2 + term3
-    
     def visualize_quantum_circuit(self) -> go.Figure:
         """Визуализация квантовой схемы"""
         if not self.quantum_model:
             raise ValueError("Quantum model not trained")
-        
         qc = self.quantum_model['quantum_circuit']
         fig = qc.draw(output='mpl')
-        plt.close()
-        
         plotly_fig = go.Figure()
-        
         # Конвертация matplotlib в plotly (упрощенный подход)
         plotly_fig.add_annotation(
             text="Quantum Circuit Visualization",
             xref="paper", yref="paper",
             x=0.5, y=1.1, showarrow=False
-        )
-        
         # Здесь должна быть более сложная логика для отображения схемы
         # В реальной реализации используйте qiskit.visualization.plot_circuit
-        
         return plotly_fig
-    
     def run_api_server(self) -> None:
         """Запуск REST API сервера"""
         api = RESTAPI(self)
         api.run()
-    
     def close(self) -> None:
         """Очистка ресурсов"""
         self.db_conn.close()
@@ -20450,191 +13547,82 @@ class HybridMLModel:
             self.distributed.dask_client.close()
         ray.shutdown()
         logger.info("Resources released")
-
-if __name__ == "__main__":
     # Инициализация метрик Prometheus
     start_http_server(8000)
-    
     # Создание и обучение модели
     model = HybridMLModel()
-    
-    try:
         # Гибридное обучение
         logger.info("Starting hybrid training...")
         model.hybrid_training()
-        
         # Пример прогноза
         logger.info("Making sample prediction...")
         sample_pred = model.predict_energy(45, 60, 8)
         logger.info(f"Sample prediction: {sample_pred}")
-        
         # Запуск API сервера
         logger.info("Starting REST API server...")
         model.run_api_server()
-        
-    except Exception as e:
         logger.error(f"Error in main execution: {str(e)}")
     finally:
         model.close()
-
 # Source: RAAF-const-criteria/Simulation.txt
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-import tensorflow as tf
-from tensorflow import keras
-from tensorflow.keras import layers
-import sqlite3
-from datetime import datetime
-import joblib
-import warnings
-warnings.filterwarnings('ignore')
-
-# Константы модели
 ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
 R = ALPHA_INV        # Радиус сферы
 kB = 8.617333262e-5  # Постоянная Больцмана (эВ/К)
 class BalmerSphereModel:
-    def __init__(self):
-        self.triangles = self._init_triangles()
         self.model_ml = None
-        self.nn_model = None
-        self.scaler = StandardScaler()
         self.db_conn = sqlite3.connect('balmer_model.db')
-        self._init_db()
-        
-    def _init_db(self):
-        """Инициализация базы данных для хранения результатов"""
-        cursor = self.db_conn.cursor()
-        cursor.execute('''
         CREATE TABLE IF NOT EXISTS simulations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            timestamp DATETIME,
-            params TEXT,
-            results TEXT,
             metrics TEXT
-        )''')
-        CREATE TABLE IF NOT EXISTS predictions (
             sim_id INTEGER,
-            theta REAL,
             phi REAL,
             energy_pred REAL,
             level_pred REAL,
             FOREIGN KEY(sim_id) REFERENCES simulations(id)
-        self.db_conn.commit()
     def _init_triangles(self):
         """Инициализация данных треугольников"""
-        return {
-            "A": {
-                "Z1": {"numbers": [1, 1, 6], "theta": 0, "phi": 0},
-                "Z2": {"numbers": [1], "theta": 45, "phi": 60},
-                "Z3": {"numbers": [7, 19], "theta": 60, "phi": 120},
                 "Z4": {"numbers": [42, 21, 12, 3, 40, 4, 18, 2], "theta": 90, "phi": 180},
-                "Z5": {"numbers": [5], "theta": 120, "phi": 240},
-                "Z6": {"numbers": [3, 16], "theta": 135, "phi": 300}
-            },
-            "B": {
-                "Z2": {"numbers": [13, 42, 36], "theta": 30, "phi": 90},
-                "Z3": {"numbers": [7, 30, 30, 6, 13], "theta": 50, "phi": 180},
-                "Z6": {"numbers": [48], "theta": 180, "phi": 270}
-            }
-        }
-    
     def sph2cart(self, theta, phi, r=R):
-        """Преобразование сферических координат в декартовы"""
-        theta_rad = np.deg2rad(theta)
-        phi_rad = np.deg2rad(phi)
-        x = r * np.sin(theta_rad) * np.cos(phi_rad)
-        y = r * np.sin(theta_rad) * np.sin(phi_rad)
-        z = r * np.cos(theta_rad)
-        return x, y, z
     def calculate_energy_level(self, theta, phi, n):
         """Расчет энергетического уровня по критерию Овчинникова"""
-        theta_crit = 6  # Критический угол 6°
         term = (n**2 / (8 * np.pi**2)) * (theta_crit / 360)**2 * np.sqrt(1/ALPHA_INV)
         energy = term * 13.6  # 13.6 эВ - энергия ионизации водорода
         return energy
     def potential_function(self, theta, lambda_val):
-        """Анизотропный потенциал системы"""
-        term1 = -31 * np.cos(6 * theta_rad)
-        term2 = 0.5 * (lambda_val - 2)**2 * theta_rad**2
-        term3 = 0.1 * theta_rad**4 * (np.sin(3 * theta_rad))**2
-        return term1 + term2 + term3
     def prepare_ml_data(self):
         """Подготовка данных для машинного обучения"""
-        X, y_energy, y_level = [], [], []
         # Генерация данных на основе треугольников
-        for tri, zones in self.triangles.items():
-            for zone, data in zones.items():
-                theta, phi = data["theta"], data["phi"]
-                n = max(data["numbers"]) if data["numbers"] else 1
-                
                 # Целевые переменные
-                energy = self.calculate_energy_level(theta, phi, n)
-                level = self.potential_function(theta, n)
                 # Признаки
-                features = [
                     theta, 
                     phi, 
                     n, 
-                    len(data["numbers"]), 
-                    np.mean(data["numbers"]) if data["numbers"] else 0,
                     self.sph2cart(theta, phi)[0],
                     self.sph2cart(theta, phi)[1],
                     self.sph2cart(theta, phi)[2]
-                ]
-                X.append(features)
-                y_energy.append(energy)
-                y_level.append(level)
-        return np.array(X), np.array(y_energy), np.array(y_level)
     def train_ml_models(self):
         """Обучение моделей машинного обучения"""
         X, y_energy, y_level = self.prepare_ml_data()
-        # Разделение данных
-        X_train, X_test, y_train, y_test = train_test_split(
-            X, y_energy, test_size=0.2, random_state=42
-        )
         # Модель Random Forest
         self.model_ml = Pipeline([
-            ('scaler', StandardScaler()),
             ('pca', PCA(n_components=5)),
             ('rf', RandomForestRegressor(n_estimators=100, random_state=42))
-        ])
         self.model_ml.fit(X_train, y_train)
         # Нейронная сеть
         self.nn_model = keras.Sequential([
             layers.Dense(64, activation='relu', input_shape=[X_train.shape[1]]),
-            layers.Dense(64, activation='relu'),
-            layers.Dense(1)
         self.nn_model.compile(
-            optimizer='adam',
-            loss='mse',
-            metrics=['mae']
         history = self.nn_model.fit(
             X_train, y_train,
             validation_data=(X_test, y_test),
-            epochs=100,
             batch_size=8,
-            verbose=0
         # Сохранение метрик
         ml_pred = self.model_ml.predict(X_test)
         ml_mse = mean_squared_error(y_test, ml_pred)
         nn_pred = self.nn_model.predict(X_test).flatten()
         nn_mse = mean_squared_error(y_test, nn_pred)
-        metrics = {
             'random_forest_mse': ml_mse,
             'neural_net_mse': nn_mse,
             'features': ['theta', 'phi', 'n', 'num_count', 'mean_num', 'x', 'y', 'z']
-        # Сохранение в базу данных
         INSERT INTO simulations (timestamp, params, metrics)
         VALUES (?, ?, ?)
         ''', (datetime.now(), str(self.triangles), str(metrics)))
@@ -20657,12 +13645,9 @@ class BalmerSphereModel:
         """Визуализация сферы Бальмера"""
         if interactive:
             return self._plotly_visualization()
-        else:
             return self._matplotlib_visualization()
     def _matplotlib_visualization(self):
         """Визуализация с помощью matplotlib"""
-        fig = plt.figure(figsize=(14, 10))
-        ax = fig.add_subplot(111, projection='3d')
         ax.set_box_aspect([1, 1, 1])
         # Сфера
         u = np.linspace(0, 2 * np.pi, 100)
@@ -20682,7 +13667,6 @@ class BalmerSphereModel:
             ("B_Z1", "B_Z2"), ("B_Z1", "B_Z3"), ("B_Z2", "B_Z3"),
             ("B_Z3", "B_Z6"), ("A_Z1", "B_Z1"), ("B_Z2", "A_Z2"), 
             ("B_Z3", "A_Z3")
-        ]
         for conn in connections:
             if conn[0] in coords and conn[1] in coords:
                 start = coords[conn[0]][:3]
@@ -20695,7 +13679,6 @@ class BalmerSphereModel:
             color = 'red' if 'A_' in key else 'blue' if 'B_' in key else 'purple'
             size = 80 if 'Z1' in key else 50
             ax.scatter(x, y, z, s=size, c=color, alpha=0.9, edgecolors='black')
-            
             nums_str = ','.join(map(str, numbers))
             label = f"{key}\n[{nums_str}]"
             offset = 5
@@ -20706,11 +13689,8 @@ class BalmerSphereModel:
         ax.set_zlabel('Z (R)')
         ax.set_title('Сфера Бальмера: Треугольники А и Б с квантовыми состояниями', fontsize=14)
         ax.grid(True)
-        plt.tight_layout()
-        return fig
     def _plotly_visualization(self):
         """Интерактивная визуализация с помощью Plotly"""
-        fig = go.Figure()
         # Добавление сферы
         theta = np.linspace(0, 2*np.pi, 100)
         phi = np.linspace(0, np.pi, 50)
@@ -20724,7 +13704,6 @@ class BalmerSphereModel:
             opacity=0.2,
             showscale=False,
             hoverinfo='none'
-        ))
         # Добавление точек и соединений
                 # Энергия для цвета точки
                 energy = self.calculate_energy_level(data["theta"], data["phi"], n)
@@ -20737,30 +13716,24 @@ class BalmerSphereModel:
                         colorscale='Viridis',
                         showscale=True,
                         colorbar=dict(title='Energy (eV)')
-                    ),
                     name=key,
                     text=f"{key}<br>Numbers: {data['numbers']}<br>Energy: {energy:.2f} eV",
                     hoverinfo='text'
-                ))
                     x=[start[0], end[0]],
                     y=[start[1], end[1]],
                     z=[start[2], end[2]],
-                    mode='lines',
                     line=dict(
                         color='blue' if 'A_' in conn[0] and 'A_' in conn[1] else 
                              'green' if 'B_' in conn[0] and 'B_' in conn[1] else 'red',
                         width=4
                     hoverinfo='none',
                     showlegend=False
-        fig.update_layout(
             title='Интерактивная 3D визуализация сферы Бальмера',
-            scene=dict(
                 xaxis_title='X (θ)',
                 yaxis_title='Y (φ)',
                 zaxis_title='Z (R)',
                 aspectmode='manual',
                 aspectratio=dict(x=1, y=1, z=1)
-            ),
             margin=dict(l=0, r=0, b=0, t=30),
             height=800
     def visualize_energy_surface(self):
@@ -20773,17 +13746,12 @@ class BalmerSphereModel:
         for i in range(theta_grid.shape[0]):
             for j in range(theta_grid.shape[1]):
                 energy_grid[i,j] = self.predict_energy(theta_grid[i,j], phi_grid[i,j], 8)
-        fig = go.Figure(data=[
-            go.Surface(
                 x=theta_grid,
                 y=phi_grid,
                 z=energy_grid,
-                colorscale='Viridis',
                 opacity=0.9,
                 contours={
                     "z": {"show": True, "usecolormap": True, "highlightcolor": "limegreen"}
-                }
-            )
             title='Энергетическая поверхность в зависимости от углов θ и φ',
                 xaxis_title='θ (градусы)',
                 yaxis_title='φ (градусы)',
@@ -20791,7 +13759,6 @@ class BalmerSphereModel:
             height=700
     def save_model(self, filename='balmer_model.pkl'):
         """Сохранение модели на диск"""
-        model_data = {
             'triangles': self.triangles,
             'ml_model': self.model_ml,
             'nn_model': self.nn_model
@@ -20802,17 +13769,11 @@ class BalmerSphereModel:
         self.triangles = model_data['triangles']
         self.model_ml = model_data['ml_model']
         self.nn_model = model_data['nn_model']
-        return True
-    def close(self):
         """Закрытие соединений и очистка ресурсов"""
-        self.db_conn.close()
         if hasattr(self, 'model_ml'):
             del self.model_ml
         if hasattr(self, 'nn_model'):
             del self.nn_model
-# Пример использования модели
-if __name__ == "__main__":
-    # Инициализация модели
     model = BalmerSphereModel()
     # Обучение моделей машинного обучения
     print("Обучение моделей ML...")
@@ -20836,76 +13797,33 @@ if __name__ == "__main__":
     # Сохранение модели
     model.save_model()
     # Закрытие модели
-    model.close()
     print("\nМодель успешно обучена и визуализации сохранены!")
-
-
 # Source: RAAF-const-criteria/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: RAAF-const-criteria/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: SPIRAL-universal-measuring-device-/Simulation.txt
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-from sklearn.svm import SVR
 from sklearn.cluster import KMeans
 from sklearn.mixture import GaussianMixture
-import sqlite3
-import psycopg2
-from datetime import datetime
 import pytz
-import tensorflow as tf
 from tensorflow.keras.models import Sequential, Model
 from tensorflow.keras.layers import Dense, LSTM, GRU, Input, concatenate
 from tensorflow.keras.optimizers import Adam, RMSprop
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-import dash
 from dash import dcc, html
 from dash.dependencies import Input, Output, State
 import dash_bootstrap_components as dbc
-import warnings
 import genetic_algorithm as ga  # Импорт модуля генетического алгоритма
-from scipy.optimize import minimize
-import requests
 from bs4 import BeautifulSoup
-import json
-import joblib
-from typing import Dict, List, Optional, Union, Tuple
-import logging
-
-# Настройка логирования
 logging.basicConfig(level=logging.INFO,
                     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-logger = logging.getLogger(__name__)
 class EnhancedSynergosModel:
     def __init__(self, config: Optional[Dict] = None):
         """Инициализация расширенной модели с конфигурацией"""
         self.config = self._load_config(config)
         self.params = self.config.get('default_params', self._default_params())
         self.physical_constants = self.config.get('physical_constants', self._default_constants())
-        
-        # Инициализация компонентов
-        self._init_components()
         logger.info("Модель SYNERGOS-Φ успешно инициализирована")
-    
     def _default_params(self) -> Dict:
         """Параметры модели по умолчанию"""
-        return {
             'torus_radius': 1.0,
             'torus_tube': 0.00465,
             'spiral_angle': 19.5,
@@ -20916,7 +13834,6 @@ class EnhancedSynergosModel:
             'relativistic_scale': 2.43e-12,
             'golden_ratio': 1.61803398875,
             'entropy_factor': 0.95
-        }
     def _default_constants(self) -> Dict:
         """Физические константы по умолчанию"""
             'fine_structure': 1/137.035999,
@@ -20926,17 +13843,14 @@ class EnhancedSynergosModel:
             'electron_mass': 9.10938356e-31
     def _load_config(self, config: Optional[Dict]) -> Dict:
         """Загрузка конфигурации"""
-        default_config = {
             'database': {
                 'main': 'sqlite',
                 'sqlite_path': 'synergos_model.db',
                 'postgresql': None  # {user, password, host, port, database}
-            },
             'ml_models': {
                 'default': 'random_forest',
                 'retrain_interval': 24,  # hours
                 'validation_split': 0.2
-            'visualization': {
                 'interactive': True,
                 'theme': 'dark',
                 'default_colors': {
@@ -20946,7 +13860,6 @@ class EnhancedSynergosModel:
                     'nebula': '#FF00AA',
                     'earth': '#FFFF00',
                     'anomaly': '#FF7700'
-                }
             'optimization': {
                 'method': 'genetic',
                 'target_metric': 'energy_balance',
@@ -20954,19 +13867,14 @@ class EnhancedSynergosModel:
             'api_keys': {
                 'nasa': None,
                 'esa': None
-            }
-        if config:
             return self._deep_update(default_config, config)
-        return default_config
     def _deep_update(self, original: Dict, update: Dict) -> Dict:
         """Рекурсивное обновление словаря"""
         for key, value in update.items():
             if isinstance(value, dict) and key in original:
                 original[key] = self._deep_update(original[key], value)
-            else:
                 original[key] = value
         return original
-    def _init_components(self):
         """Инициализация компонентов модели"""
         # Базы данных
         self.db_connection = self._init_database()
@@ -20975,13 +13883,11 @@ class EnhancedSynergosModel:
         self.last_trained = None
         # Данные
         self.objects = []
-        self.history = []
         self.predictions = []
         self.clusters = []
         self.energy_balance = 0.0
         # Визуализация
         self.figures = {}
-        # Оптимизация
         self.optimizer = None
         # GPU ускорение
         self.use_gpu = tf.test.is_gpu_available()
@@ -20989,17 +13895,14 @@ class EnhancedSynergosModel:
             logger.info("GPU доступен и будет использоваться для вычислений")
             physical_devices = tf.config.list_physical_devices('GPU')
             tf.config.experimental.set_memory_growth(physical_devices[0], True)
-        else:
             logger.info("GPU не доступен, используются CPU вычисления")
     def _init_database(self):
-        """Инициализация подключений к базам данных"""
         db_config = self.config['database']
         if db_config['main'] == 'sqlite':
             conn = sqlite3.connect(db_config['sqlite_path'])
             self._init_sqlite_schema(conn)
             return {'sqlite': conn}
         elif db_config['main'] == 'postgresql' and db_config['postgresql']:
-            try:
                 pg_config = db_config['postgresql']
                 conn = psycopg2.connect(
                     user=pg_config['user'],
@@ -21007,10 +13910,8 @@ class EnhancedSynergosModel:
                     host=pg_config['host'],
                     port=pg_config['port'],
                     database=pg_config['database']
-                )
                 self._init_postgresql_schema(conn)
                 return {'postgresql': conn, 'sqlite': sqlite3.connect(db_config['sqlite_path'])}
-            except Exception as e:
                 logger.error(f"Ошибка подключения к PostgreSQL: {str(e)}")
                 logger.info("Используется SQLite как резервная база данных")
                 conn = sqlite3.connect(db_config['sqlite_path'])
@@ -21018,12 +13919,8 @@ class EnhancedSynergosModel:
                 return {'sqlite': conn}
             raise ValueError("Неверная конфигурация базы данных")
     def _init_sqlite_schema(self, conn):
-        """Инициализация схемы SQLite"""
-        cursor = conn.cursor()
         # Таблица объектов
-        cursor.execute('''
         CREATE TABLE IF NOT EXISTS cosmic_objects (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
             type TEXT NOT NULL,
             theta REAL NOT NULL,
@@ -21032,14 +13929,10 @@ class EnhancedSynergosModel:
             y REAL NOT NULL,
             z REAL NOT NULL,
             mass REAL,
-            energy REAL,
             entropy REAL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             UNIQUE(name, type)
-        )
-        ''')
-        # Таблица параметров
         CREATE TABLE IF NOT EXISTS model_params (
             torus_radius REAL NOT NULL,
             torus_tube REAL NOT NULL,
@@ -21052,8 +13945,6 @@ class EnhancedSynergosModel:
             golden_ratio REAL NOT NULL,
             entropy_factor REAL NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        # Таблица прогнозов
-        CREATE TABLE IF NOT EXISTS predictions (
             object_id INTEGER,
             predicted_theta REAL NOT NULL,
             predicted_phi REAL NOT NULL,
@@ -21072,30 +13963,20 @@ class EnhancedSynergosModel:
             centroid_z REAL NOT NULL,
             FOREIGN KEY(object_id) REFERENCES cosmic_objects(id),
             UNIQUE(cluster_id, object_id)
-        conn.commit()
     def _init_postgresql_schema(self, conn):
-        """Инициализация схемы PostgreSQL"""
             id SERIAL PRIMARY KEY,
             object_id INTEGER REFERENCES cosmic_objects(id),
     def _init_ml_models(self) -> Dict:
-        """Инициализация моделей машинного обучения"""
-        models = {
-            'random_forest': Pipeline([
-                ('scaler', StandardScaler()),
                 ('pca', PCA(n_components=0.95)),
                 ('model', RandomForestRegressor(
                     n_estimators=200,
                     random_state=42,
                     n_jobs=-1
-                ))
-            ]),
             'gradient_boosting': GradientBoostingRegressor(
                 n_estimators=200,
                 learning_rate=0.1,
                 max_depth=5,
                 random_state=42
-            ),
-            'svr': Pipeline([
                 ('model', SVR(
                     kernel='rbf',
                     C=100,
@@ -21109,17 +13990,9 @@ class EnhancedSynergosModel:
         return models
     def _build_nn_model(self) -> Sequential:
         """Построение нейронной сети"""
-        model = Sequential([
             Dense(128, activation='relu', input_shape=(6,)),
             Dense(128, activation='relu'),
-            Dense(64, activation='relu'),
             Dense(3)  # Выход: x, y, z
-        ])
-        model.compile(
-            optimizer=Adam(learning_rate=0.001),
-            loss='mse',
-            metrics=['mae']
-        return model
     def _build_lstm_model(self) -> Sequential:
         """Построение LSTM модели"""
             LSTM(128, return_sequences=True, input_shape=(None, 6)),
@@ -21154,13 +14027,11 @@ class EnhancedSynergosModel:
         # Проверка на дубликаты
         if any(obj['name'] == name and obj['type'] == obj_type for obj in self.objects):
             logger.warning(f"Объект {name} ({obj_type}) уже существует")
-            return None
         # Расчет координат и физических параметров
         x, y, z = self.calculate_coordinates(theta, phi)
         entropy = self.calculate_entropy(theta, phi, mass, energy)
         # Создание объекта
         obj = {
-            'name': name,
             'type': obj_type,
             'theta': theta,
             'phi': phi,
@@ -21173,8 +14044,6 @@ class EnhancedSynergosModel:
             'timestamp': datetime.now(pytz.utc)
         self.objects.append(obj)
         self.history.append(('add_object', obj.copy()))
-        # Сохранение в базу данных
-        if save_to_db:
             self._save_object_to_db(obj)
         # Обновление энергетического баланса
         self.update_energy_balance()
@@ -21182,10 +14051,8 @@ class EnhancedSynergosModel:
         return obj
     def _save_object_to_db(self, obj: Dict):
         """Сохранение объекта в базу данных"""
-        try:
             if 'postgresql' in self.db_connection:
                 cursor = self.db_connection['postgresql'].cursor()
-                cursor.execute('''
                 INSERT INTO cosmic_objects 
                 (name, type, theta, phi, x, y, z, mass, energy, entropy)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
@@ -21206,26 +14073,18 @@ class EnhancedSynergosModel:
                     obj['energy'], obj['entropy']
                 obj_id = cursor.fetchone()[0]
                 self.db_connection['postgresql'].commit()
-            
             # Всегда сохраняем в SQLite как резерв
             cursor = self.db_connection['sqlite'].cursor()
-            cursor.execute('''
             INSERT OR REPLACE INTO cosmic_objects 
             (name, type, theta, phi, x, y, z, mass, energy, entropy)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ''', (
                 obj['name'], obj['type'], obj['theta'], obj['phi'],
                 obj['x'], obj['y'], obj['z'], obj['mass'],
                 obj['energy'], obj['entropy']
-            ))
             self.db_connection['sqlite'].commit()
-            return True
-        except Exception as e:
             logger.error(f"Ошибка сохранения объекта в базу данных: {str(e)}")
-            return False
     def calculate_coordinates(self, theta: float, phi: float) -> Tuple[float, float, float]:
         """Расчет координат на основе параметров модели"""
-        theta_rad = np.radians(theta)
         phi_rad = np.radians(phi)
         # Учет золотого сечения в спирали
         golden_angle = np.pi * (3 - np.sqrt(5))  # ~137.5 градусов
@@ -21241,7 +14100,6 @@ class EnhancedSynergosModel:
         x *= self.params['quantum_scale']
         y *= self.params['quantum_scale']
         z *= self.params['relativistic_scale']
-        return x, y, z
     def calculate_entropy(self, theta: float, phi: float, 
                          mass: Optional[float], energy: Optional[float]) -> float:
         """Расчет энтропии объекта"""
@@ -21250,7 +14108,6 @@ class EnhancedSynergosModel:
         # Более сложный расчет с учетом массы и энергии
             return (self.params['entropy_factor'] * 
                    np.log(1 + abs(theta - phi)) * (mass / (energy + 1e-10))
-        except:
     def estimate_mass(self, obj_type: str) -> float:
         """Оценка массы на основе типа объекта"""
         mass_estimates = {
@@ -21294,9 +14151,7 @@ class EnhancedSynergosModel:
             obj['entropy'] = self.calculate_entropy(
                 obj['theta'], obj['phi'], 
                 obj.get('mass'), obj.get('energy')
-            )
         logger.info(f"Обновлены параметры модели: {', '.join(updates.keys())}")
-        return True
     def _save_params_to_db(self):
         """Сохранение параметров модели в базу данных"""
                 INSERT INTO model_params 
@@ -21332,23 +14187,17 @@ class EnhancedSynergosModel:
                     epochs: int = 100, 
                     batch_size: int = 32,
                     retrain: bool = False) -> Dict:
-        """Обучение моделей машинного обучения"""
         if not self.objects or len(self.objects) < 10:
             logger.warning("Недостаточно данных для обучения. Нужно как минимум 10 объектов.")
-            return {}
         # Проверка необходимости переобучения
         if (self.last_trained and 
             (datetime.now(pytz.utc) - self.last_trained).total_seconds() < 
             self.config['ml_models']['retrain_interval'] * 3600 and not retrain):
             logger.info("Модели не требуют переобучения")
-        # Подготовка данных
         data = pd.DataFrame(self.objects)
         X = data[['theta', 'phi', 'mass', 'energy', 'entropy']]
         y = data[['x', 'y', 'z']]
-        # Разделение на обучающую и тестовую выборки
-        X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=test_size, random_state=42
-        results = {}
         # Обучение Random Forest с подбором параметров
         rf_params = {
             'model__n_estimators': [100, 200],
@@ -21358,7 +14207,6 @@ class EnhancedSynergosModel:
             rf_params,
             cv=3,
             n_jobs=-1,
-            verbose=1
         rf_grid.fit(X_train, y_train)
         self.ml_models['random_forest'] = rf_grid.best_estimator_
         rf_score = rf_grid.score(X_test, y_test)
@@ -21373,10 +14221,7 @@ class EnhancedSynergosModel:
         self.ml_models['svr'].fit(X_train, y_train)
         svr_score = self.ml_models['svr'].score(X_test, y_test)
         results['svr'] = {'score': svr_score}
-        # Обучение нейронной сети
         nn_history = self.ml_models['neural_network'].fit(
-            X_train, y_train,
-            validation_data=(X_test, y_test),
             epochs=epochs,
             batch_size=batch_size,
             verbose=0,
@@ -21412,9 +14257,7 @@ class EnhancedSynergosModel:
         ensemble_score = self._evaluate_ensemble(X_test, y_test)
         results['ensemble'] = {'score': ensemble_score}
         self.last_trained = datetime.now(pytz.utc)
-        self.models_trained = True
         logger.info("Обучение моделей завершено")
-        return results
     def _train_ensemble_model(self, X_train, X_test, y_train, y_test):
         """Обучение ансамблевой модели"""
         # Получение предсказаний базовых моделей
@@ -21424,7 +14267,6 @@ class EnhancedSynergosModel:
                 # Для нейронных сетей преобразуем данные
                 if name == 'lstm':
                     X_train_ = np.array(X_train).reshape((len(X_train), 1, 5))
-                else:
                     X_train_ = X_train
                 base_predictions[name] = model.predict(X_train_)
                 base_predictions[name] = model.predict(X_train)
@@ -21447,15 +14289,12 @@ class EnhancedSynergosModel:
                           energy: Optional[float] = None,
                           model_type: str = 'ensemble') -> Optional[Dict]:
         """Прогнозирование координат с использованием ML"""
-        if not self.models_trained:
             logger.warning("Модели не обучены. Сначала выполните train_models().")
         # Расчет энтропии
-        # Подготовка входных данных
         input_data = np.array([[theta, phi, 
                               mass if mass is not None else self.estimate_mass('anomaly'),
                               energy if energy is not None else self.estimate_energy('anomaly'),
                               entropy]])
-        # Выбор модели
         if model_type == 'ensemble':
             # Получение предсказаний от всех базовых моделей
             base_predictions = {}
@@ -21482,12 +14321,10 @@ class EnhancedSynergosModel:
             # Оценка уверенности (упрощенная)
             confidence = 0.7 if model_type in ['random_forest', 'gradient_boosting'] else 0.8
             logger.error(f"Неизвестный тип модели: {model_type}")
-        # Сохранение прогноза
         prediction_dict = {
             'x': prediction[0],
             'y': prediction[1],
             'z': prediction[2],
-            'model_type': model_type,
             'confidence': confidence,
         self.predictions.append(prediction_dict)
         self._save_prediction_to_db(prediction_dict)
@@ -21495,7 +14332,6 @@ class EnhancedSynergosModel:
         return prediction_dict
     def _save_prediction_to_db(self, prediction: Dict):
         """Сохранение прогноза в базу данных"""
-                INSERT INTO predictions 
                 (object_id, predicted_theta, predicted_phi, 
                  predicted_x, predicted_y, predicted_z, confidence, model_type)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
@@ -21534,7 +14370,6 @@ class EnhancedSynergosModel:
         # Обучение модели и предсказание кластеров
         clusters = cluster_model.fit_predict(X)
         centroids = cluster_model.cluster_centers_ if hasattr(cluster_model, 'cluster_centers_') else None
-        # Сохранение результатов
         for i, obj in enumerate(self.objects):
             cluster_info = {
                 'object_name': obj['name'],
@@ -21555,7 +14390,6 @@ class EnhancedSynergosModel:
             # Сохраняем информацию о кластере
             INSERT OR REPLACE INTO clusters 
             (cluster_id, object_id, centroid_x, centroid_y, centroid_z)
-            VALUES (?, ?, ?, ?, ?)
                 cluster_info['cluster_id'],
                 obj_id,
                 cluster_info['centroid'][0] if cluster_info['centroid'] is not None else 0,
@@ -21653,7 +14487,6 @@ class EnhancedSynergosModel:
                                'gravitational_potential', 'total_entropy']:
             logger.error(f"Неизвестный целевой показатель: {target_metric}")
         # Определение целевой функции
-        def objective(params):
             # Обновление параметров модели
             self.params.update({
                 'torus_radius': params[0],
@@ -21662,7 +14495,6 @@ class EnhancedSynergosModel:
                 'phase_shift': params[3],
                 'angular_velocity': params[4],
                 'scale': params[5]
-            })
             # Пересчет координат и анализ
             for obj in self.objects:
                 obj['x'], obj['y'], obj['z'] = self.calculate_coordinates(obj['theta'], obj['phi'])
@@ -21683,7 +14515,6 @@ class EnhancedSynergosModel:
             (0.0, 360.0),   # phase_shift
             (0.1, 5.0),     # angular_velocity
             (0.1, 3.0)      # scale
-        ]
         # Выбор метода оптимизации
         if method == 'genetic':
             # Использование генетического алгоритма
@@ -21732,7 +14563,6 @@ class EnhancedSynergosModel:
         """Получение данных из NASA API"""
             api_key = self.config['api_keys']['nasa']
             base_url = "https://api.nasa.gov/neo/rest/v1/neo/browse"
-            params = {
                 'api_key': api_key,
                 'size': limit
             response = requests.get(base_url, params=params)
@@ -21749,7 +14579,6 @@ class EnhancedSynergosModel:
                     'mass': float(item.get('estimated_diameter', {}).get('kilometers', {}).get('estimated_diameter_max', 0)) * 1e12,  # Примерная оценка массы
                     'energy': 0,  # Нет данных об энергии
                     'source': 'nasa'
-                
                 # Фильтрация по типу, если указан
                 if object_type is None or object_type.lower() == 'asteroid':
                     objects.append(obj)
@@ -21781,8 +14610,6 @@ class EnhancedSynergosModel:
                    show_clusters: bool = True) -> go.Figure:
         """Интерактивная 3D визуализация модели"""
             logger.warning("Нет объектов для визуализации")
-        # Создание фигуры
-        fig = go.Figure()
         # Добавление объектов
             color = self.config['visualization']['default_colors'].get(
                 obj['type'].lower(), '#888888')
@@ -21795,7 +14622,6 @@ class EnhancedSynergosModel:
                     size=8,
                     color=color,
                     opacity=0.8
-                ),
                 text=obj['name'],
                 textposition="top center",
                 name=f"{obj['type']}: {obj['name']}",
@@ -21810,17 +14636,13 @@ class EnhancedSynergosModel:
         # Добавление прогнозов
         if show_predictions and self.predictions:
             for pred in self.predictions:
-                fig.add_trace(go.Scatter3d(
                     x=[pred['x']],
                     y=[pred['y']],
                     z=[pred['z']],
-                    mode='markers',
-                    marker=dict(
                         size=8,
                         color='purple',
                         symbol='x',
                         opacity=0.6
-                    ),
                     name=f"Прогноз ({pred['model_type']})",
                     hoverinfo='text',
                     hovertext=f"""
@@ -21879,20 +14701,15 @@ class EnhancedSynergosModel:
                     name=f"Центроид {cluster_id}",
                     hovertext=f"Центроид кластера {cluster_id}"
         # Настройка макета
-        fig.update_layout(
             title='Универсальная модель SYNERGOS-Φ',
-            scene=dict(
                 xaxis_title='X (квантовый масштаб)',
                 yaxis_title='Y (квантовый масштаб)',
                 zaxis_title='Z (релятивистский масштаб)',
-                aspectmode='manual',
                 aspectratio=dict(x=1, y=1, z=0.7)
-            margin=dict(l=0, r=0, b=0, t=30),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
             template=self.config['visualization']['theme']
         self.figures['main_3d'] = fig
         logger.info("3D визуализация создана")
-        return fig
     def visualize_physical_analysis(self) -> go.Figure:
         """Визуализация анализа физических параметров"""
         analysis = self.analyze_physical_parameters()
@@ -21900,12 +14717,9 @@ class EnhancedSynergosModel:
             logger.warning(analysis['error'])
         # Создание фигуры с несколькими графиками
         fig = make_subplots(
-            rows=2, cols=2,
             specs=[
                 [{'type': 'xy'}, {'type': 'polar'}],
                 [{'type': 'xy'}, {'type': 'xy'}]
-            ],
-            subplot_titles=(
                 "Распределение масс и энергии",
                 "Угловое распределение объектов",
                 "Кривизна и кручение",
@@ -21913,13 +14727,11 @@ class EnhancedSynergosModel:
         # График распределения масс и энергии
         masses = [obj.get('mass', 0) for obj in self.objects]
         energies = [obj.get('energy', 0) for obj in self.objects]
-        fig.add_trace(
             go.Bar(
                 x=[obj['name'] for obj in self.objects],
                 y=masses,
                 name='Масса',
                 marker_color='blue'
-            row=1, col=1
                 y=energies,
                 name='Энергия',
                 marker_color='red'
@@ -21933,18 +14745,15 @@ class EnhancedSynergosModel:
                 name='Объекты',
                     color='green',
                     opacity=0.7
-            row=1, col=2
         # График кривизны и кручения
         curvatures = []
         torsions = []
             curvatures.append(1 / r if r != 0 else 0)
             torsions.append(obj['z'] / r if r != 0 else 0)
-            go.Scatter(
                 y=curvatures,
                 name='Кривизна',
                 mode='lines+markers',
                 line=dict(color='purple')
-            row=2, col=1
                 y=torsions,
                 name='Кручение',
                 line=dict(color='orange')
@@ -21962,11 +14771,9 @@ class EnhancedSynergosModel:
                         'line': {'color': "red", 'width': 4},
                         'thickness': 0.75,
                         'value': self.energy_balance}
-            row=2, col=2
         # Обновление макета
             title='Анализ физических параметров системы',
             height=800,
-            showlegend=True,
         self.figures['physical_analysis'] = fig
         logger.info("Визуализация анализа физических параметров создана")
     def create_dash_app(self) -> dash.Dash:
@@ -22005,7 +14812,6 @@ class EnhancedSynergosModel:
                             ])
                         ])
                     ], className="mb-4"),
-                    
                         dbc.CardHeader("Параметры модели"),
                                     dbc.Label("Радиус тора"),
                                     dbc.Input(id='torus-radius', type='number', value=self.params['torus_radius'])
@@ -22025,11 +14831,9 @@ class EnhancedSynergosModel:
                 ], md=8)
                         dbc.CardHeader("Объекты в модели"),
                             html.Div(id='objects-list')
-                ])
             ], className="mt-4")
         ], fluid=True)
         # Callback для добавления объектов
-        @app.callback(
             [Output('objects-list', 'children'),
              Output('3d-plot', 'figure'),
              Output('physical-plot', 'figure')],
@@ -22063,7 +14867,6 @@ class EnhancedSynergosModel:
                 torus_tube=tube,
                 spiral_angle=angle
         logger.info("Dash приложение создано")
-        return app
     def save_model(self, filename: str = 'synergos_model.pkl'):
         """Сохранение модели в файл"""
             # Сохранение только необходимых данных для воссоздания состояния
@@ -22124,9 +14927,7 @@ class EnhancedSynergosModel:
         logger.info(f"Цикл непрерывной оптимизации запущен с интервалом {interval} секунд")
         return thread
 # Пример использования расширенной модели
-if __name__ == "__main__":
     # Конфигурация модели
-    config = {
         'database': {
             'main': 'sqlite',
             'sqlite_path': 'enhanced_synergos_model.db',
@@ -22140,8 +14941,6 @@ if __name__ == "__main__":
         'optimization': {
             'method': 'genetic',
             'max_iterations': 50
-    }
-    # Инициализация модели
     model = EnhancedSynergosModel(config)
     # Добавление объектов
     model.add_object("Солнце", "star", 0, 0, mass=1.989e30, energy=3.828e26)
@@ -22154,61 +14953,30 @@ if __name__ == "__main__":
     # Обучение моделей ML
     training_results = model.train_models(epochs=150)
     print("Результаты обучения:", training_results)
-    # Прогнозирование
     prediction = model.predict_coordinates(40, 60, model_type='ensemble')
     print("Прогноз координат:", prediction)
     # Кластеризация
     clusters = model.cluster_objects(n_clusters=3)
     print("Анализ кластеров:", clusters)
-    # Оптимизация параметров
     optimization_result = model.optimize_parameters(target_metric='energy_balance')
     print("Результаты оптимизации:", optimization_result)
-    # Визуализация
     model.visualize_3d()
     model.visualize_physical_analysis()
     # Запуск Dash приложения
     app = model.create_dash_app()
     app.run_server(debug=True)
-
-
 # Source: SPIRAL-universal-measuring-device-/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: SPIRAL-universal-measuring-device-/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: Star_account/Simulation.txt
-import numpy as np
-import pandas as pd
 from scipy.optimize import curve_fit
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
-from sklearn.preprocessing import StandardScaler
-import sqlite3
-from datetime import datetime
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-
 class StarSystemModel:
     def __init__(self, db_path='star_system.db'):
         """Инициализация модели звездной системы с интеграцией БД"""
-        self.db_path = db_path
-        self._init_db()
-        self.scaler = StandardScaler()
         self.model = RandomForestRegressor(n_estimators=100, random_state=42)
-        self.physical_params = {
             'precession_angle': 19.5,  # Угол прецессии солнечной системы
             'h_constant': 1.0,         # Внешнее воздействие на систему
             'lambda_threshold': 7.0    # Порог для перехода между системами
-        }
-        
-    def _init_db(self):
-        """Инициализация базы данных"""
         conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
         # Создание таблицы для хранения данных о звездах
         cursor.execute('''CREATE TABLE IF NOT EXISTS stars
                          (id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -22236,9 +15004,6 @@ class StarSystemModel:
                           param_name TEXT,
                           param_value REAL,
                           description TEXT,
-        conn.commit()
-        conn.close()
-    
     def add_star_data(self, star_data):
         """Добавление данных о звезде в базу данных"""
         cursor.execute('''INSERT INTO stars 
@@ -22263,10 +15028,6 @@ class StarSystemModel:
         # Расчет кривизны и кручения
         curvature = (x**2 + y**2) / (x**2 + y**2 + z**2)**1.5
         torsion = (x*(y*z - z*y) - y*(x*z - z*x) + z*(x*y - y*x)) / (x**2 + y**2 + z**2)
-        return {
-            'x': x,
-            'y': y,
-            'z': z,
             'curvature': curvature,
             'torsion': torsion
     def calculate_theta(self, angle, lambda_val):
@@ -22285,7 +15046,6 @@ class StarSystemModel:
             return "Предбифуркация"
         elif theta > 180 - self.physical_params['precession_angle'] and theta < 180 + self.physical_params['precession_angle']:
             return "Стабилизация"
-        else:
             return "Вырождение"
     def train_ml_model(self):
         """Обучение модели машинного обучения на имеющихся данных"""
@@ -22293,38 +15053,27 @@ class StarSystemModel:
         data = pd.read_sql(query, conn)
         if len(data) < 10:
             print("Недостаточно данных для обучения. Требуется минимум 10 записей.")
-            return False
-        # Подготовка данных
         X = data[['ecliptic_longitude', 'ecliptic_latitude', 'radius_vector', 'angle']]
         y = data['theta']
-        # Масштабирование данных
         X_scaled = self.scaler.fit_transform(X)
-        # Разделение на обучающую и тестовую выборки
         X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42)
         # Обучение модели
         self.model.fit(X_train, y_train)
-        # Оценка модели
         y_pred = self.model.predict(X_test)
-        mse = mean_squared_error(y_test, y_pred)
         print(f"Модель обучена. MSE: {mse:.4f}")
-        return True
     def predict_with_ml(self, star_data):
         """Прогнозирование параметров с использованием ML"""
-        # Подготовка входных данных
         input_data = np.array([
             star_data['ecliptic_longitude'],
             star_data['ecliptic_latitude'],
             star_data['radius_vector'],
             star_data['angle']
         ]).reshape(1, -1)
-        # Масштабирование
         input_scaled = self.scaler.transform(input_data)
-        # Предсказание
         predicted_theta = self.model.predict(input_scaled)[0]
         # Определение статуса системы
         lambda_val = star_data['radius_vector'] / self.physical_params['h_constant']
         predicted_status = self.predict_system_status(lambda_val, predicted_theta)
-        # Сохранение прогноза в БД
         # Находим ID последней добавленной звезды
         cursor.execute("SELECT id FROM stars ORDER BY id DESC LIMIT 1")
         star_id = cursor.fetchone()[0]
@@ -22340,15 +15089,12 @@ class StarSystemModel:
         query = f"SELECT ecliptic_longitude, ecliptic_latitude FROM stars WHERE name = '{star_name}'"
         if len(data) == 0:
             print(f"Данные для звезды {star_name} не найдены.")
-            return
         # Расчет параметров спирали
         spiral_params = self.calculate_spiral_parameters(
             data['ecliptic_longitude'].values[0],
             data['ecliptic_latitude'].values[0]
-        )
         # Создание 3D графика
         fig = plt.figure(figsize=(10, 8))
-        ax = fig.add_subplot(111, projection='3d')
         # Генерация точек спирали
         t = np.linspace(0, 2*np.pi, 100)
         x = spiral_params['x'] * np.cos(t)
@@ -22361,12 +15107,9 @@ class StarSystemModel:
         ax.set_zlabel('Z (радиус-вектор)')
         ax.set_title(f'3D модель спирали для звезды {star_name}')
         ax.legend()
-        plt.tight_layout()
-        plt.show()
     def add_physical_parameter(self, param_name, param_value, description):
         """Добавление нового физического параметра в модель"""
         self.physical_params[param_name] = param_value
-        # Сохранение в БД
         cursor.execute('''INSERT INTO physical_params 
                          (param_name, param_value, description, timestamp)
                          VALUES (?, ?, ?, ?)''',
@@ -22385,9 +15128,6 @@ class StarSystemModel:
         # различных алгоритмов ML (SVM, нейронные сети и т.д.)
         self.alternative_methods[method_name] = method
         print(f"Метод {method_name} успешно добавлен в модель.")
-# Пример использования модели
-if __name__ == "__main__":
-    # Инициализация модели
     model = StarSystemModel()
     # Пример данных для звезды Дубхе
     dubhe_data = {
@@ -22401,7 +15141,6 @@ if __name__ == "__main__":
         'angle': 2.15,
         'theta': 340.50,
         'physical_status': 'Сингулярность'
-    }
     # Добавление данных о звезде
     model.add_star_data(dubhe_data)
     # Обучение ML модели (если данных достаточно)
@@ -22426,50 +15165,22 @@ if __name__ == "__main__":
             'angle': 2.16,
             'theta': 340.50,
             'physical_status': 'Сингулярность'
-    ]
     model.integrate_external_data(external_data)
-
-
 # Source: Star_account/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: Star_account/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: The-model-of-autostabilization-of-complex-systems-/Simulation.txt
 import math
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
 import networkx as nx
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.preprocessing import StandardScaler
-from sqlalchemy import create_engine
-from datetime import datetime
-import json
-import pickle
-import warnings
-warnings.filterwarnings('ignore')
-
 class ComplexSystemModel:
     def __init__(self, domain: str, db_config: dict = None):
-        """
         Инициализация комплексной модели
-        
-        Параметры:
         - domain: 'ecology'|'economy'|'sociodynamics'
         - db_config: конфигурация подключения к БД
         self.domain = domain
         self.db_engine = create_engine(db_config['uri']) if db_config else None
-        self.ml_models = {}
-        self.scalers = {}
         self.components = {}
         self.relations = []
         self.stabilizers = {}
-        self.history = []
         self.physical_constraints = {}
         self._init_domain_config(domain)
         self._load_initial_data()
@@ -22488,7 +15199,6 @@ class ComplexSystemModel:
                     ('POLLUTION_new', 'POLLUTION + 0.5*INDUSTRY - 0.2*CLEAN_TECH'),
                     ('RESOURCES_new', 'RESOURCES - 0.1*CONSUMPTION + 0.05*RECYCLING'),
                     ('CLIMATE_new', 'CLIMATE + 0.2*EMISSIONS - 0.1*FOREST_COVER')
-                ],
                 'stabilizers': {
                     'min_val': 0,
                     'max_val': 100,
@@ -22496,8 +15206,6 @@ class ComplexSystemModel:
                 'physical_constraints': {
                     'BIO_DIVERSITY': {'min': 0, 'max': 100, 'type': 'percentage'},
                     'POLLUTION': {'min': 0, 'max': None, 'type': 'concentration'}
-                }
-            },
             'economy': {
                     'GDP': 1000,
                     'INFLATION': 5.0,
@@ -22520,8 +15228,6 @@ class ComplexSystemModel:
                     ('EDUCATION_new', 'EDUCATION + 0.1*FUNDING - 0.05*BRAIN_DRAIN'),
                     ('HEALTHCARE_new', 'HEALTHCARE + 0.15*INVESTMENT - 0.1*AGING_POPULATION')
                     'decay_rate': 0.07
-            }
-        }
         config = configs.get(domain, configs['ecology'])
         self.components = config['components']
         self.relations = config['relations']
@@ -22530,25 +15236,20 @@ class ComplexSystemModel:
         # Инициализация ML моделей для каждого компонента
         for comp in self.components:
             self._init_ml_model(comp)
-            
         self.history = [{
-            'timestamp': datetime.now(),
             **self.components.copy()
         }]
     def _init_ml_model(self, component):
         """ Инициализация ML модели для компонента """
         if component.startswith('ML_'):
-            return
         # Выбор модели в зависимости от типа данных
         if self.physical_constraints.get(component, {}).get('type') == 'percentage':
             self.ml_models[component] = MLPRegressor(hidden_layer_sizes=(50,), max_iter=1000)
-        else:
             self.ml_models[component] = RandomForestRegressor(n_estimators=100)
         self.scalers[component] = StandardScaler()
     def _load_initial_data(self):
         """ Загрузка исторических данных из БД """
         if not self.db_engine:
-        try:
             query = f"""
                 SELECT * FROM {self.domain}_history 
                 ORDER BY timestamp DESC 
@@ -22561,16 +15262,13 @@ class ComplexSystemModel:
                     if comp in df.columns:
                         X = df.drop(columns=[comp]).values
                         y = df[comp].values
-                        
                         if len(X) > 10:
                             X_scaled = self.scalers[comp].fit_transform(X)
                             self.ml_models[comp].fit(X_scaled, y)
-                            
                 # Установка последних значений
                 last_row = df.iloc[-1].to_dict()
                     if comp in last_row:
                         self.components[comp] = last_row[comp]
-        except Exception as e:
             print(f"Ошибка загрузки данных: {str(e)}")
     def _get_ml_prediction(self, component):
         """ Получение прогноза от ML модели """
@@ -22588,7 +15286,6 @@ class ComplexSystemModel:
                 prediction = constraints['max']
             if 'min' in constraints and prediction < constraints['min']:
                 prediction = constraints['min']
-                
             return prediction
             print(f"ML prediction error for {component}: {str(e)}")
     def evaluate_expression(self, expr):
@@ -22641,9 +15338,7 @@ class ComplexSystemModel:
                 self.components[comp] = new_components[comp]
             # Сохранение истории
             self.history.append({
-                'timestamp': datetime.now(),
                 **self.components.copy()
-            })
             # Автосохранение в БД каждые 10 шагов
             if len(self.history) % 10 == 0 and self.db_engine:
                 self._save_to_db()
@@ -22653,7 +15348,6 @@ class ComplexSystemModel:
             df = pd.DataFrame(self.history[-10:])
             df.to_sql(f'{self.domain}_history', self.db_engine, 
                      if_exists='append', index=False)
-            print(f"Ошибка сохранения в БД: {str(e)}")
     def get_current_state(self):
         """ Получение текущего состояния системы """
         return self.components.copy()
@@ -22687,9 +15381,7 @@ class ComplexSystemModel:
         plt.title(f'Динамика системы: {self.domain}')
         plt.xlabel('Время')
         plt.ylabel('Значение')
-        plt.legend()
         plt.grid()
-        plt.show()
     def visualize_topology(self):
         """ Визуализация топологии системы """
         G = nx.DiGraph()
@@ -22703,7 +15395,6 @@ class ComplexSystemModel:
                         if word in self.components and word != base_target]
             for src in variables:
                 G.add_edge(src, base_target, formula=expr)
-        # Визуализация
         pos = nx.spring_layout(G)
         plt.figure(figsize=(14, 10))
         node_values = [G.nodes[n]['value'] for n in G.nodes]
@@ -22720,7 +15411,6 @@ class ComplexSystemModel:
     def sensitivity_analysis(self, component: str, delta: float = 0.1):
         """ Анализ чувствительности системы """
         base_state = self.components.copy()
-        results = {}
         # Сохраняем текущее значение
         original_value = base_state[component]
         # Вариация параметра
@@ -22732,17 +15422,14 @@ class ComplexSystemModel:
                 results[comp] = change * 100  # В процентах
         # Восстановление состояния
         self.components = base_state.copy()
-        plt.figure(figsize=(10, 6))
         plt.bar(results.keys(), results.values())
         plt.axhline(0, color='gray', linestyle='--')
         plt.title(f"Чувствительность к изменению {component} (+{delta*100}%)")
         plt.ylabel("Изменение (%)")
         plt.xticks(rotation=45)
         plt.grid(axis='y')
-        return results
     def save_model(self, filepath: str):
         """ Сохранение модели в файл """
-        model_data = {
             'domain': self.domain,
             'components': self.components,
             'relations': self.relations,
@@ -22754,12 +15441,10 @@ class ComplexSystemModel:
         for name, model in self.ml_models.items():
             ml_models_data[name] = pickle.dumps(model)
         model_data['ml_models'] = ml_models_data
-        with open(filepath, 'wb') as f:
             pickle.dump(model_data, f)
     @classmethod
     def load_model(cls, filepath: str, db_config: dict = None):
         """ Загрузка модели из файла """
-        with open(filepath, 'rb') as f:
             model_data = pickle.load(f)
         model = cls(model_data['domain'], db_config)
         model.components = model_data['components']
@@ -22767,10 +15452,8 @@ class ComplexSystemModel:
         model.stabilizers = model_data['stabilizers']
         model.physical_constraints = model_data['physical_constraints']
         model.history = model_data['history']
-        # Восстановление ML моделей
         for name, model_bytes in model_data['ml_models'].items():
             model.ml_models[name] = pickle.loads(model_bytes)
-        return model
 Примеры использования модели
 1. Экологическая система с интеграцией датчиков
 python
@@ -22788,7 +15471,6 @@ eco_model.add_new_relation('POLLUTION', '0.7*POLLUTION + 0.3*(100 - AIR_QUALITY)
 eco_model.add_new_relation('BIO_DIVERSITY', 'BIO_DIVERSITY + 0.1*WATER_PURITY - 0.05*POLLUTION')
 # Обучение ML модели на исторических данных
 from sklearn.ensemble import GradientBoostingRegressor
-
 ml_model = GradientBoostingRegressor()
 eco_model.train_ml_models(X_train, y_train, 'BIO_DIVERSITY')
 # Эволюция системы
@@ -22830,46 +15512,18 @@ history = socio_model.evolve(30, external_factors={
     'POLITICAL_STABILITY': 30,
     'MEDIA_INFLUENCE': 70
 socio_model.visualize_dynamics()
-
-
 # Source: The-model-of-autostabilization-of-complex-systems-/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: The-model-of-autostabilization-of-complex-systems-/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
-import pickle
-import sqlite3
-import warnings
-from datetime import datetime
-
-import matplotlib.pyplot as plt
 # Source: The-relationship-1/Simulation.txt
-import numpy as np
-import pandas as pd
-import tensorflow as tf
 from matplotlib.widgets import Button, Slider
-from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_squared_error
-from sklearn.model_selection import train_test_split
-from sklearn.neural_network import MLPRegressor
-from sklearn.preprocessing import StandardScaler
 from tensorflow.keras.layers import LSTM, Dense
-from tensorflow.keras.models import Sequential
-
-warnings.filterwarnings('ignore')
 class SystemConfig:
-    def __init__(self):
         # Физические параметры
         self.alpha = 0.75       # Коэффициент структурной связности
         self.beta = 0.2         # Коэффициент пространственного затухания
         self.gamma = 0.15       # Коэффициент связи с внешним полем
         self.T = 300.0          # Температура системы (K)
         self.base_stability = 95 # Базовая стабильность
-        
         # Параметры ДНК
         self.DNA_RADIUS = 1.0
         self.DNA_STEPS = 10
@@ -22878,27 +15532,20 @@ class SystemConfig:
         # Параметры машинного обучения
         self.ml_model_type = 'ann'  # 'rf' (Random Forest) или 'ann' (Neural Network)
         self.use_quantum_correction = True
-        # База данных
         self.db_name = 'stability_db.sqlite'
-        # Визуализация
         self.critical_point_color = 'red'
         self.optimized_point_color = 'magenta'
         self.connection_color = 'cyan'
 class StabilityModel:
     def __init__(self, config):
         self.config = config
-        self.ml_model = None
-        self.scaler = StandardScaler()
         self.setup_database()
         self.load_or_train_model()
     def setup_database(self):
         """Инициализация базы данных для хранения параметров и результатов"""
         self.conn = sqlite3.connect(self.config.db_name)
-        cursor = self.conn.cursor()
         # Таблица для хранения параметров системы
         cursor.execute('''CREATE TABLE IF NOT EXISTS system_params
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
-                          timestamp DATETIME,
                           alpha REAL,
                           beta REAL,
                           gamma REAL,
@@ -22909,8 +15556,6 @@ class StabilityModel:
                           x1 REAL, y1 REAL, z1 REAL,
                           distance REAL, energy REAL,
                           predicted_stability REAL)''')
-        self.conn.commit()
-    
     def save_system_state(self, stability):
         """Сохраняет текущее состояние системы в базу данных"""
         cursor.execute('''INSERT INTO system_params 
@@ -22924,7 +15569,6 @@ class StabilityModel:
             x1, y1, z1, distance = X[i]
             energy = y[i]
             pred_stab = predictions[i]
-            
             cursor.execute('''INSERT INTO ml_data 
                              (x1, y1, z1, distance, energy, predicted_stability)
                              VALUES (?, ?, ?, ?, ?, ?)''',
@@ -22961,52 +15605,34 @@ class StabilityModel:
         y1_coords = np.random.uniform(-5, 5, n_samples)
         z1_coords = np.random.uniform(0, 10, n_samples)
         polaris_pos = np.array([0, 0, 8])  # Фиксированное положение звезды
-        for i in range(n_samples):
             point = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
             energy = self.calculate_energy_stability(distance)
             X.append([x1_coords[i], y1_coords[i], z1_coords[i], distance])
             y.append(energy)
         return np.array(X), np.array(y)
     def train_random_forest(self, X, y):
-        """Обучение модели Random Forest"""
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-        # Масштабирование данных
-        X_train_scaled = self.scaler.fit_transform(X_train)
-        X_test_scaled = self.scaler.transform(X_test)
         model = RandomForestRegressor(n_estimators=100, random_state=42)
         model.fit(X_train_scaled, y_train)
-        # Оценка модели
         y_pred = model.predict(X_test_scaled)
-        mse = mean_squared_error(y_test, y_pred)
         print(f"Random Forest MSE: {mse:.4f}")
-        return model
     def train_neural_network(self, X, y):
-        """Обучение нейронной сети"""
-        model = Sequential([
             Dense(64, activation='relu', input_shape=(X_train_scaled.shape[1],)),
-            Dense(64, activation='relu'),
-            Dense(32, activation='relu'),
-            Dense(1)
-        ])
-        model.compile(optimizer='adam', loss='mse')
         model.fit(X_train_scaled, y_train, epochs=50, batch_size=32, 
                  validation_split=0.2, verbose=0)
         y_pred = model.predict(X_test_scaled).flatten()
         print(f"Neural Network MSE: {mse:.4f}")
     def load_or_train_model(self):
         """Загрузка или обучение ML модели"""
-        try:
             # Попытка загрузить сохраненную модель
             if self.config.ml_model_type == 'rf':
                 with open('rf_model.pkl', 'rb') as f:
                     self.ml_model = pickle.load(f)
                 with open('rf_scaler.pkl', 'rb') as f:
                     self.scaler = pickle.load(f)
-            else:
                 self.ml_model = tf.keras.models.load_model('ann_model')
                 with open('ann_scaler.pkl', 'rb') as f:
             print("ML модель успешно загружена")
-        except:
             # Если модель не найдена, обучаем новую
             print("Обучение новой ML модели...")
             X, y = self.generate_training_data()
@@ -23020,14 +15646,10 @@ class StabilityModel:
                 with open('ann_scaler.pkl', 'wb') as f:
     def predict_stability(self, X):
         """Прогнозирование стабильности с использованием ML модели"""
-        X_scaled = self.scaler.transform(X)
         if self.config.ml_model_type == 'rf':
             return self.ml_model.predict(X_scaled)
-        else:
             return self.ml_model.predict(X_scaled).flatten()
 class StabilityVisualization:
-    def __init__(self, model):
-        self.model = model
         self.config = model.config
         self.setup_visualization()
     def setup_visualization(self):
@@ -23111,7 +15733,6 @@ class StabilityVisualization:
             "2. β - пространственное затухание взаимодействий\n"
             "3. γ - квантовая связь с внешними полями\n"
             "4. Используйте кнопку 'Оптимизировать' для поиска точек с максимальной энергией связи"
-        )
         self.ax.text2D(0.02, 0.85, info_text, transform=self.ax.transAxes, 
                       bbox=dict(facecolor='white', alpha=0.8))
         # Назначаем обработчики
@@ -23121,7 +15742,6 @@ class StabilityVisualization:
         self.temp_slider.on_changed(self.update_system)
         self.optimize_btn.on_clicked(self.optimize_critical_points)
         self.reset_btn.on_clicked(self.reset_system)
-        # Инициализация
         self.update_system(None)
         # Легенда
         self.ax.legend(loc='upper right')
@@ -23194,546 +15814,26 @@ class StabilityVisualization:
         self.gamma_slider.reset()
         self.temp_slider.reset()
         print("Система сброшена к начальному состоянию.")
-
 # ===================== ОСНОВНАЯ ПРОГРАММА =====================
-if __name__ == "__main__":
     # Инициализация конфигурации и модели
     config = SystemConfig()
     model = StabilityModel(config)
     # Запуск визуализации
     visualization = StabilityVisualization(model)
-    plt.show()
-
-
 # Source: The-relationship-1/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: The-relationship-1/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
-import base64
-import logging
-import os
-import pickle
-import sqlite3
-import warnings
-import zlib
-from datetime import datetime
-from logging.handlers import RotatingFileHandler
 from typing import Any, Dict, List, Optional, Tuple, Union
-
-import dask.array as da
-import joblib
-import matplotlib.pyplot as plt
-import mlflow
-import mlflow.sklearn
 # Source: The-relationship-2/Simulation.txt
-import numpy as np
-import optuna
-import pandas as pd
-import plotly.graph_objects as go
-import prometheus_client
-import qiskit
-import ray
-import requests
-import tensorflow as tf
-from dask.distributed import Client, LocalCluster
-from flask import Flask, jsonify, request
 from hyperopt import STATUS_OK, Trials, fmin, hp, tpe
-from mpl_toolkits.mplot3d import Axes3D
-from optuna.samplers import TPESampler
-from plotly.subplots import make_subplots
 from prometheus_client import Gauge, Summary, start_http_server
 from qiskit import Aer, QuantumCircuit, execute
-from qiskit.algorithms.optimizers import COBYLA
 from qiskit.circuit.library import RealAmplitudes, ZZFeatureMap
-from qiskit.utils import QuantumInstance
-from qiskit_machine_learning.algorithms import VQC
-from qiskit_machine_learning.neural_networks import SamplerQNN
-from ray import tune
-from ray.tune.integration.keras import TuneReportCallback
-from sklearn.decomposition import PCA
-from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.model_selection import GridSearchCV, train_test_split
-from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
-from sklearn.svm import SVR
-from tensorflow import keras
-from tensorflow.keras import layers, optimizers
-from tensorflow.keras.callbacks import EarlyStopping
-
-# Инициализация логгера
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        RotatingFileHandler('quantum_ml_model.log', maxBytes=1e6, backupCount=3),
-        logging.StreamHandler()
-    ]
-)
-logger = logging.getLogger(__name__)
-# Инициализация Prometheus метрик
-MODEL_PREDICTION_TIME = Summary('model_prediction_seconds', 'Time spent making predictions')
-ENERGY_PREDICTION_GAUGE = Gauge('energy_prediction', 'Current energy prediction value')
-# Константы модели
-class ModelConstants:
-    ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
-    R = ALPHA_INV        # Радиус сферы
-    kB = 8.617333262e-5  # Постоянная Больцмана (эВ/К)
-    QUANTUM_BACKEND = Aer.get_backend('qasm_simulator')
-    QUANTUM_SHOTS = 1000
-    MLFLOW_TRACKING_URI = "http://localhost:5000"
-    OPTUNA_STORAGE = "sqlite:///optuna.db"
-    DISTRIBUTED_SCHEDULER_ADDRESS = "localhost:8786"
-class QuantumSimulator:
-    """Класс для квантового моделирования с использованием Qiskit"""
-    
-    def __init__(self, n_qubits: int = 4):
-        self.n_qubits = n_qubits
-        self.backend = ModelConstants.QUANTUM_BACKEND
-        self.quantum_instance = QuantumInstance(
-            self.backend, shots=ModelConstants.QUANTUM_SHOTS
-        )
-        
-    def create_feature_map(self) -> ZZFeatureMap:
-        """Создание карты признаков для квантовой схемы"""
-        return ZZFeatureMap(feature_dimension=self.n_qubits, reps=2)
-    def create_var_form(self) -> RealAmplitudes:
-        """Создание вариационной формы"""
-        return RealAmplitudes(num_qubits=self.n_qubits, reps=3)
-    def create_qnn(self) -> SamplerQNN:
-        """Создание квантовой нейронной сети"""
-        feature_map = self.create_feature_map()
-        var_form = self.create_var_form()
-        qc = QuantumCircuit(self.n_qubits)
-        qc.append(feature_map, range(self.n_qubits))
-        qc.append(var_form, range(self.n_qubits))
-        return SamplerQNN(
-            circuit=qc,
-            input_params=feature_map.parameters,
-            weight_params=var_form.parameters,
-            quantum_instance=self.quantum_instance
-    def train_vqc(self, X: np.ndarray, y: np.ndarray) -> VQC:
-        """Обучение вариационного квантового классификатора"""
-        X = self._preprocess_data(X)
-        y = self._encode_labels(y)
-        vqc = VQC(
-            feature_map=feature_map,
-            ansatz=var_form,
-            optimizer=COBYLA(maxiter=100),
-        vqc.fit(X, y)
-        return vqc
-    def _preprocess_data(self, X: np.ndarray) -> np.ndarray:
-        """Предварительная обработка данных для квантовой модели"""
-        scaler = StandardScaler()
-        X_scaled = scaler.fit_transform(X)
-        # Проецирование на меньшую размерность для количества кубитов
-        pca = PCA(n_components=self.n_qubits)
-        return pca.fit_transform(X_scaled)
-    def _encode_labels(self, y: np.ndarray) -> np.ndarray:
-        """Кодирование меток для классификации"""
-        y_mean = np.mean(y)
-        return np.where(y > y_mean, 1, 0)
-class DistributedComputing:
-    """Класс для управления распределенными вычислениями с Dask и Ray"""
-    def __init__(self):
-        self.dask_client = None
-        self.ray_initialized = False
-    def init_dask_cluster(self, n_workers: int = 4) -> Client:
-        """Инициализация Dask кластера"""
-        cluster = LocalCluster(n_workers=n_workers, threads_per_worker=1)
-        self.dask_client = Client(cluster)
-        logger.info(f"Dask dashboard available at: {cluster.dashboard_link}")
-        return self.dask_client
-    def init_ray(self) -> None:
-        """Инициализация Ray для распределенного гиперпараметрического поиска"""
-        ray.init(ignore_reinit_error=True)
-        self.ray_initialized = True
-        logger.info("Ray runtime initialized")
-    def parallel_predict(self, model: Any, X: np.ndarray) -> da.Array:
-        """Параллельное предсказание на Dask"""
-        if not self.dask_client:
-            raise ValueError("Dask client not initialized")
-            
-        X_dask = da.from_array(X, chunks=X.shape[0]//4)
-        predictions = da.map_blocks(
-            lambda x: model.predict(x),
-            X_dask,
-            dtype=np.float64
-        return predictions.compute()
-    def hyperparameter_tuning(self, config: Dict, data: Tuple) -> Dict:
-        """Гиперпараметрический поиск с Ray Tune"""
-        if not self.ray_initialized:
-            self.init_ray()
-        X_train, X_test, y_train, y_test = data
-        def train_model(config):
-            model = keras.Sequential([
-                layers.Dense(config["hidden1"], activation='relu', 
-                            input_shape=(X_train.shape[1],)),
-                layers.Dense(config["hidden2"], activation='relu'),
-                layers.Dense(1)
-            ])
-            model.compile(
-                optimizer=optimizers.Adam(config["lr"]),
-                loss='mse',
-                metrics=['mae']
-            )
-            history = model.fit(
-                X_train, y_train,
-                validation_data=(X_test, y_test),
-                epochs=config["epochs"],
-                batch_size=config["batch_size"],
-                verbose=0,
-                callbacks=[TuneReportCallback({
-                    "mae": "val_mae",
-                    "mse": "val_loss"
-                })]
-            return history
-        analysis = tune.run(
-            train_model,
-            config=config,
-            num_samples=10,
-            resources_per_trial={"cpu": 2},
-            metric="mse",
-            mode="min"
-        return analysis.best_config
-class RESTAPI:
-    """Класс для создания REST API сервера с Flask"""
-    def __init__(self, model: Any):
-        self.app = Flask(__name__)
-        self.model = model
-        self._setup_routes()
-    def _setup_routes(self) -> None:
-        """Настройка маршрутов API"""
-        @self.app.route('/predict', methods=['POST'])
-        def predict():
-            data = request.get_json()
-            theta = float(data['theta'])
-            phi = float(data['phi'])
-            n = int(data['n'])
-            prediction = self.model.predict_energy(theta, phi, n)
-            ENERGY_PREDICTION_GAUGE.set(prediction)
-            return jsonify({
-                'theta': theta,
-                'phi': phi,
-                'n': n,
-                'energy_prediction': prediction,
-                'status': 'success'
-            })
-        @self.app.route('/model_info', methods=['GET'])
-        def model_info():
-                'model_type': 'QuantumHybridModel',
-                'version': '1.0.0',
-                'features': ['theta', 'phi', 'n', 'quantum_features']
-    def run(self, host: str = '0.0.0.0', port: int = 5000) -> None:
-        """Запуск API сервера"""
-        self.app.run(host=host, port=port)
-class HybridMLModel:
-    """Гибридная квантово-машинная модель с распределенными вычислениями"""
-        self.triangles = self._init_triangles()
-        self.classical_models = {}
-        self.quantum_model = None
-        self.distributed = DistributedComputing()
-        self.db_conn = sqlite3.connect('quantum_ml_model.db')
-        self._init_db()
-        self._setup_mlflow()
-        self._load_quantum_simulator()
-    def _init_db(self) -> None:
-        """Инициализация базы данных"""
-        cursor = self.db_conn.cursor()
-        cursor.execute('''
-        CREATE TABLE IF NOT EXISTS quantum_simulations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            timestamp DATETIME,
-            parameters TEXT,
-            results TEXT,
-            metrics TEXT,
-            quantum_circuit BLOB
-        )''')
-        self.db_conn.commit()
-    def _setup_mlflow(self) -> None:
-        """Настройка MLflow для отслеживания экспериментов"""
-        mlflow.set_tracking_uri(ModelConstants.MLFLOW_TRACKING_URI)
-        mlflow.set_experiment("QuantumHybridModel")
-    def _load_quantum_simulator(self) -> None:
-        """Инициализация квантового симулятора"""
-        self.quantum_simulator = QuantumSimulator()
-        logger.info("Quantum simulator initialized")
-    def _init_triangles(self) -> Dict:
-        """Инициализация треугольников Бальмера"""
-        return {
-            "A": {
-                "Z1": {"numbers": [1, 1, 6], "theta": 0, "phi": 0},
-                "Z2": {"numbers": [1], "theta": 45, "phi": 60},
-                "Z3": {"numbers": [7, 19], "theta": 60, "phi": 120},
-                "Z4": {"numbers": [42, 21, 12, 3, 40, 4, 18, 2], 
-                      "theta": 90, "phi": 180},
-                "Z5": {"numbers": [5], "theta": 120, "phi": 240},
-                "Z6": {"numbers": [3, 16], "theta": 135, "phi": 300}
-            },
-            "B": {
-                "Z2": {"numbers": [13, 42, 36], "theta": 30, "phi": 90},
-                "Z3": {"numbers": [7, 30, 30, 6, 13], "theta": 50, "phi": 180},
-                "Z6": {"numbers": [48], "theta": 180, "phi": 270}
-            }
-        }
-    def prepare_data(self) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """Подготовка данных для обучения"""
-        X, y_energy, y_level = [], [], []
-        for tri, zones in self.triangles.items():
-            for zone, data in zones.items():
-                theta, phi = data["theta"], data["phi"]
-                n = max(data["numbers"]) if data["numbers"] else 1
-                
-                energy = self.calculate_energy_level(theta, phi, n)
-                level = self.potential_function(theta, n)
-                features = [
-                    theta, phi, n, 
-                    len(data["numbers"]), 
-                    np.mean(data["numbers"]) if data["numbers"] else 0,
-                    *self.sph2cart(theta, phi)
-                ]
-                X.append(features)
-                y_energy.append(energy)
-                y_level.append(level)
-        return np.array(X), np.array(y_energy), np.array(y_level)
-    def train_classical_models(self) -> Dict:
-        """Обучение классических ML моделей"""
-        X, y_energy, _ = self.prepare_data()
-        X_train, X_test, y_train, y_test = train_test_split(
-            X, y_energy, test_size=0.2, random_state=42
-        models = {
-            'random_forest': Pipeline([
-                ('scaler', StandardScaler()),
-                ('pca', PCA(n_components=5)),
-                ('model', RandomForestRegressor(n_estimators=100, random_state=42))
-            ]),
-            'svr': Pipeline([
-                ('model', SVR(kernel='rbf', C=100, gamma=0.1, epsilon=0.1))
-            'gradient_boosting': Pipeline([
-                ('poly', PolynomialFeatures(degree=2)),
-                ('model', GradientBoostingRegressor(
-                    n_estimators=100, learning_rate=0.1, max_depth=3
-                ))
-        results = {}
-        for name, model in models.items():
-            with mlflow.start_run(run_name=f"Classical_{name}"):
-                model.fit(X_train, y_train)
-                pred = model.predict(X_test)
-                mse = mean_squared_error(y_test, pred)
-                r2 = r2_score(y_test, pred)
-                mlflow.log_metrics({
-                    'mse': mse,
-                    'r2_score': r2
-                })
-                mlflow.sklearn.log_model(model, f"model_{name}")
-                results[name] = {
-                    'model': model,
-                    'r2': r2
-                }
-        self.classical_models = results
-        return results
-    def train_quantum_model(self) -> Dict:
-        """Обучение квантовой модели"""
-        with mlflow.start_run(run_name="Quantum_VQC"):
-            vqc = self.quantum_simulator.train_vqc(X_train, y_train)
-            quantum_circuit = vqc.feature_map.bind_parameters(
-                np.random.rand(vqc.feature_map.num_parameters)
-            # Сохранение квантовой схемы
-            qc_serialized = base64.b64encode(
-                zlib.compress(pickle.dumps(quantum_circuit))
-            ).decode('utf-8')
-            # Оценка модели
-            y_pred = vqc.predict(X_test)
-            y_pred_continuous = np.where(y_pred == 1, np.max(y_test), np.min(y_test))
-            mse = mean_squared_error(y_test, y_pred_continuous)
-            r2 = r2_score(y_test, y_pred_continuous)
-            mlflow.log_metrics({
-                'quantum_mse': mse,
-                'quantum_r2': r2
-            # Сохранение в базу данных
-            cursor = self.db_conn.cursor()
-            cursor.execute('''
-            INSERT INTO quantum_simulations 
-            (timestamp, parameters, results, metrics, quantum_circuit)
-            VALUES (?, ?, ?, ?, ?)
-            ''', (
-                datetime.now(),
-                str({'n_qubits': self.quantum_simulator.n_qubits}),
-                str({'mse': mse, 'r2': r2}),
-                str({'X_shape': X.shape, 'y_shape': y_energy.shape}),
-                qc_serialized
-            ))
-            self.db_conn.commit()
-            result = {
-                'model': vqc,
-                'mse': mse,
-                'r2': r2,
-                'quantum_circuit': quantum_circuit
-            self.quantum_model = result
-            return result
-    def hybrid_training(self) -> None:
-        """Гибридное обучение классических и квантовых моделей"""
-        self.distributed.init_dask_cluster()
-        self.distributed.init_ray()
-        # Параллельное обучение классических моделей
-        classical_results = self.distributed.dask_client.submit(
-            self.train_classical_models
-        ).result()
-        # Обучение квантовой модели
-        quantum_results = self.train_quantum_model()
-        # Оптимизация гиперпараметров с Optuna
-        def objective(trial):
-            hidden1 = trial.suggest_int('hidden1', 32, 256)
-            hidden2 = trial.suggest_int('hidden2', 32, 256)
-            lr = trial.suggest_float('lr', 1e-5, 1e-2, log=True)
-            batch_size = trial.suggest_categorical('batch_size', [16, 32, 64])
-                layers.Dense(hidden1, activation='relu', 
-                            input_shape=(8,)),
-                layers.Dense(hidden2, activation='relu'),
-                optimizer=optimizers.Adam(lr),
-            X, y, _ = self.prepare_data()
-            X_train, X_test, y_train, y_test = train_test_split(
-                X, y, test_size=0.2, random_state=42
-                epochs=100,
-                batch_size=batch_size,
-                verbose=0
-            val_mse = history.history['val_loss'][-1]
-            return val_mse
-        study = optuna.create_study(
-            direction='minimize',
-            sampler=TPESampler(),
-            storage=ModelConstants.OPTUNA_STORAGE,
-            study_name='hybrid_nn_opt'
-        study.optimize(objective, n_trials=20)
-        # Лучшая модель
-        best_params = study.best_params
-        best_model = keras.Sequential([
-            layers.Dense(best_params['hidden1'], activation='relu', input_shape=(8,)),
-            layers.Dense(best_params['hidden2'], activation='relu'),
-            layers.Dense(1)
-        ])
-        best_model.compile(
-            optimizer=optimizers.Adam(best_params['lr']),
-            loss='mse',
-            metrics=['mae']
-        X, y, _ = self.prepare_data()
-        best_model.fit(X, y, epochs=100, batch_size=best_params['batch_size'], verbose=0)
-        self.classical_models['neural_network'] = {
-            'model': best_model,
-            'params': best_params
-        logger.info("Hybrid training completed")
-    @MODEL_PREDICTION_TIME.time()
-    def predict_energy(self, theta: float, phi: float, n: int) -> float:
-        """Прогнозирование энергии с использованием ансамбля моделей"""
-        features = np.array([[theta, phi, n, 1, n, *self.sph2cart(theta, phi)]])
-        # Классические предсказания
-        classical_preds = []
-        for name, model_data in self.classical_models.items():
-            if name != 'neural_network':  # Нейронная сеть обрабатывается отдельно
-                pred = model_data['model'].predict(features)[0]
-                classical_preds.append(pred)
-        # Квантовое предсказание
-        quantum_pred = self.quantum_model['model'].predict(features)[0]
-        quantum_pred = np.max(features) if quantum_pred == 1 else np.min(features)
-        # Предсказание нейронной сети
-        nn_pred = self.classical_models['neural_network']['model'].predict(features)[0][0]
-        # Ансамблирование
-        final_pred = np.mean([*classical_preds, quantum_pred, nn_pred])
-        # Логирование
-        logger.info(f"Prediction for theta={theta}, phi={phi}, n={n}: {final_pred}")
-        return float(final_pred)
-    def sph2cart(self, theta: float, phi: float, r: float = ModelConstants.R
-               ) -> Tuple[float, float, float]:
-        """Преобразование сферических координат в декартовы"""
-        theta_rad = np.deg2rad(theta)
-        phi_rad = np.deg2rad(phi)
-        x = r * np.sin(theta_rad) * np.cos(phi_rad)
-        y = r * np.sin(theta_rad) * np.sin(phi_rad)
-        z = r * np.cos(theta_rad)
-        return x, y, z
-    def calculate_energy_level(self, theta: float, phi: float, n: int) -> float:
-        """Расчет энергетического уровня"""
-        theta_crit = 6  # Критический угол 6°
-        term = (n**2 / (8 * np.pi**2)) * (theta_crit / 360)**2 * np.sqrt(1/ModelConstants.ALPHA_INV)
-        return term * 13.6  # 13.6 эВ - энергия ионизации водорода
-    def potential_function(self, theta: float, lambda_val: int) -> float:
-        """Анизотропный потенциал системы"""
-        term1 = -31 * np.cos(6 * theta_rad)
-        term2 = 0.5 * (lambda_val - 2)**2 * theta_rad**2
-        term3 = 0.1 * theta_rad**4 * (np.sin(3 * theta_rad))**2
-        return term1 + term2 + term3
-    def visualize_quantum_circuit(self) -> go.Figure:
-        """Визуализация квантовой схемы"""
-        if not self.quantum_model:
-            raise ValueError("Quantum model not trained")
-        qc = self.quantum_model['quantum_circuit']
-        fig = qc.draw(output='mpl')
-        plt.close()
-        plotly_fig = go.Figure()
-        # Конвертация matplotlib в plotly (упрощенный подход)
-        plotly_fig.add_annotation(
-            text="Quantum Circuit Visualization",
-            xref="paper", yref="paper",
-            x=0.5, y=1.1, showarrow=False
-        # Здесь должна быть более сложная логика для отображения схемы
-        # В реальной реализации используйте qiskit.visualization.plot_circuit
-        return plotly_fig
-    def run_api_server(self) -> None:
-        """Запуск REST API сервера"""
-        api = RESTAPI(self)
-        api.run()
-    def close(self) -> None:
-        """Очистка ресурсов"""
-        self.db_conn.close()
-        if hasattr(self.distributed, 'dask_client'):
-            self.distributed.dask_client.close()
-        ray.shutdown()
-        logger.info("Resources released")
-if __name__ == "__main__":
-    # Инициализация метрик Prometheus
-    start_http_server(8000)
-    # Создание и обучение модели
-    model = HybridMLModel()
-    try:
-        # Гибридное обучение
-        logger.info("Starting hybrid training...")
-        model.hybrid_training()
-        # Пример прогноза
-        logger.info("Making sample prediction...")
-        sample_pred = model.predict_energy(45, 60, 8)
-        logger.info(f"Sample prediction: {sample_pred}")
-        # Запуск API сервера
-        logger.info("Starting REST API server...")
-        model.run_api_server()
-    except Exception as e:
-        logger.error(f"Error in main execution: {str(e)}")
-    finally:
-        model.close()
-
-
 # Source: The-relationship-2/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: The-relationship-2/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 import matplotlib.animation as animation
-import matplotlib.pyplot as plt
 # Source: The-relationship-3/Simulation.txt
-import numpy as np
-from matplotlib import cm
-from matplotlib.widgets import Button, Slider
-from mpl_toolkits.mplot3d import Axes3D
-
-
 def check_libraries():
-    try:
         import matplotlib
         import numpy
         print("Все необходимые библиотеки установлены.")
@@ -23777,7 +15877,6 @@ broken_bonds = False
 def create_lattice():
     atoms = []
     bonds = []
-    
     # Центральный атом
     atoms.append([0, 0, 0])
     # Первое кольцо (6 атомов)
@@ -23816,9 +15915,7 @@ def draw_graphene(force=0, is_broken=False, temperature=300):
             base_color = np.array([1, 0, 0])  # Красный
         elif np.linalg.norm(atom[:2]) < a*1.1:  # Первое кольцо
             base_color = np.array([1, 0.5, 0])  # Оранжевый
-        else:
             base_color = np.array([0, 0, 1])  # Синий
-        
         # Температурное смещение цвета
         temp_effect = min(1, (temperature - 300) / 1000)
         atom_color = base_color * (1 - temp_effect) + np.array([1, 1, 0]) * temp_effect
@@ -23870,7 +15967,6 @@ def animate_force(frame):
     frames = 20
     if frame < frames//2:
         current_force = frame * 2 / frames
-    else:
         current_force = (frames - frame) * 2 / frames
     # Получаем параметры
     E = slider_energy.val
@@ -23889,7 +15985,6 @@ def animate_force(frame):
         f"Энергия: {E:.1e} Дж (влияет на силу деформации) | "
         f"Длительность: {t:.1e} с | "
         f"Температура: {T} K (ослабляет связи)"
-    )
     # Обновляем информацию
     ax_info.clear()
     ax_info.axis('off')
@@ -23900,7 +15995,6 @@ def animate_force(frame):
 def update_animation(val):
     global is_animating, anim
     if is_animating:
-        return
     is_animating = True
     if anim is not None:
         anim.event_source.stop()
@@ -23926,78 +16020,22 @@ slider_time.on_changed(update_animation)
 slider_temp.on_changed(update_animation)
 reset_button.on_clicked(reset)
 plt.show()
-
-
 # Source: The-relationship-3/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: The-relationship-3/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
-import sqlite3
-
-import matplotlib.pyplot as plt
 # Source: The-relationship-4/Simulation.txt
-import numpy as np
-from mpl_toolkits.mplot3d import Axes3D
-
-
-class CrystalDefectModel:
-    def __init__(self):
         # Параметры для графена
-        self.default_params = {
-            'a': 2.46e-10,  # параметр решетки (м)
-            'c': 3.35e-10,  # межслоевое расстояние (м)
-        }
-        
-        # Инициализация базы данных
-        self.init_database()
-    
-    def init_database(self):
-        """Инициализация базы данных"""
         self.conn = sqlite3.connect(':memory:')
-        cursor = self.conn.cursor()
-        cursor.execute('''
-        CREATE TABLE IF NOT EXISTS materials (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT UNIQUE,
-            a FLOAT,
             c FLOAT
-        )
-        ''')
         # Добавляем параметры графена
         INSERT OR IGNORE INTO materials (name, a, c)
-        VALUES (?, ?, ?)
         ''', ('graphene', self.default_params['a'], self.default_params['c']))
-        self.conn.commit()
-    def get_material_params(self, material):
         """Получение параметров материала"""
-        cursor.execute('SELECT * FROM materials WHERE name=?', (material,))
-        result = cursor.fetchone()
-        if result is None:
             raise ValueError(f"Материал {material} не найден")
         return {'a': result[2], 'c': result[3]}
     def visualize_3d_lattice(self, material='graphene', size=5, force=0):
         """3D визуализация кристаллической решетки"""
-        params = self.get_material_params(material)
         a, c = params['a'], params['c']
         # Создаем атомы решетки
-        positions = []
-        for layer in range(2):
-            z = 0 if layer == 0 else c
-            for i in range(size):
-                for j in range(size):
-                    # Атомы типа A
-                    x = a * (i + 0.5 * j)
-                    y = a * (j * np.sqrt(3) / 2)
-                    positions.append([x, y, z])
-                    
-                    # Атомы типа B
-                    x = a * (i + 0.5 * j + 0.5)
-                    y = a * (j * np.sqrt(3)/2 + np.sqrt(3)/6)
-        positions = np.array(positions)
         # Применяем деформацию от силы
         if force > 0:
             center = np.mean(positions, axis=0)
@@ -24009,13 +16047,10 @@ class CrystalDefectModel:
                         direction = direction / np.linalg.norm(direction)
                     deformation = force * 0.2 * (1 - dist/(a*1.5))
                     positions[i] += direction * deformation
-        # Создаем фигуру
         fig = plt.figure(figsize=(10, 7))
-        ax = fig.add_subplot(111, projection='3d')
         # Цвета атомов
         colors = np.array([[0, 0, 1]] * len(positions))  # Синий по умолчанию
         colors[::2] = [1, 0.5, 0]  # Оранжевый для атомов типа A
-        # Отображаем атомы
         ax.scatter(positions[:,0], positions[:,1], positions[:,2], 
                   c=colors, s=50, depthshade=True)
         # Отображаем связи
@@ -24027,45 +16062,19 @@ class CrystalDefectModel:
                     z = [positions[i,2], positions[j,2]]
                     ax.plot(x, y, z, 'gray', linewidth=1, alpha=0.8)
         ax.set_title(f'3D модель {material}\nСила: {force:.2f}')
-        ax.set_xlabel('X (м)')
-        ax.set_ylabel('Y (м)')
-        ax.set_zlabel('Z (м)')
-        plt.tight_layout()
-        plt.show()
-
-
 # Source: The-relationship-4/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: The-relationship-4/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: The-relationship-5/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-import tkinter as tk
-from tkinter import messagebox
-import sys
-import os
-
 class ProteinVisualizer:
-    def __init__(self):
         # Параметры модели
         self.r0 = 4.2      # Оптимальное расстояние (Å)
         self.theta0 = 15.0 # Оптимальный угол (градусы)
-        
         # Цветовые зоны
         self.zone_colors = {
             'stable': 'green',
             'medium': 'yellow',
             'unstable': 'red',
             'critical': 'purple'
-        }
-    
-    def calculate_energy(self, r, theta):
         """Расчет энергии с выделением зон"""
         energy = 12 * (1 - np.tanh((r - self.r0)/1.8)) * np.cos(np.radians(theta - self.theta0))
         # Определяем зоны
@@ -24077,14 +16086,10 @@ class ProteinVisualizer:
         return energy, zones
     def create_3d_visualization(self):
         """Создание 3D визуализации с зонами"""
-        # Генерация данных
         r = np.linspace(2, 8, 30)
         theta = np.linspace(-30, 60, 30)
-        R, Theta = np.meshgrid(r, theta)
         Energy, Zones = self.calculate_energy(R, Theta)
-        # Создание фигуры
         fig = plt.figure(figsize=(12, 8))
-        ax = fig.add_subplot(111, projection='3d')
         # Визуализация поверхности
         surf = ax.plot_surface(R, Theta, Energy, facecolors=self.get_zone_colors(Zones), 
                              rstride=1, cstride=1, alpha=0.7)
@@ -24104,8 +16109,6 @@ class ProteinVisualizer:
                     fontsize=14, pad=20)
         # Цветовая легенда
         self.create_color_legend(ax)
-        plt.tight_layout()
-        plt.show()
     def get_zone_colors(self, zones):
         """Возвращает цвета для каждой зоны"""
         colors = np.empty(zones.shape, dtype=object)
@@ -24130,28 +16133,19 @@ class ProteinVisualizer:
             Patch(facecolor='yellow', label='Средняя стабильность'),
             Patch(facecolor='red', label='Нестабильная зона'),
             Patch(facecolor='purple', label='Критическая зона')
-        ]
         ax.legend(handles=legend_elements, loc='upper right')
 def check_dependencies():
     """Проверяет и устанавливает необходимые библиотеки"""
-    try:
         import numpy as np
         import matplotlib.pyplot as plt
     except ImportError:
-        root = tk.Tk()
-        root.withdraw()
         if messagebox.askyesno("Установка", "Необходимые библиотеки не установлены. Установить автоматически?"):
-            try:
                 import subprocess
                 subprocess.check_call([sys.executable, "-m", "pip", "install", "numpy", "matplotlib"])
                 messagebox.showinfo("Готово", "Библиотеки успешно установлены!\nЗапустите программу снова.")
-            except Exception as e:
                 messagebox.showerror("Ошибка", f"Не удалось установить библиотеки:\n{str(e)}")
             sys.exit()
-        else:
       messagebox.showinfo("Инструкция", message)
-    root.destroy()
-def main():
     # Проверка зависимостей
     check_dependencies()
     # Показать инструкцию
@@ -24159,68 +16153,30 @@ def main():
     # Создание и отображение модели
     visualizer = ProteinVisualizer()
     visualizer.create_3d_visualization()
-if __name__ == "__main__":
     main()
-
-
 # Source: The-relationship-5/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: The-relationship-5/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: The-relationship-6/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-import tkinter as tk
-from tkinter import messagebox
-import sys
-import os
-
 def check_install():
     """Проверка и установка необходимых библиотек"""
-    try:
-        import numpy as np
-        import matplotlib.pyplot as plt
-    except ImportError:
         answer = messagebox.askyesno(
             "Установка библиотек", 
             "Необходимые компоненты не установлены. Установить автоматически? (Требуется интернет)"
-        )
         if answer:
-            try:
-                import subprocess
-                subprocess.check_call([sys.executable, "-m", "pip", "install", "numpy", "matplotlib"])
                 messagebox.showinfo("Успех", "Библиотеки успешно установлены!\nПопробуйте запустить программу снова.")
-            except Exception as e:
-                messagebox.showerror("Ошибка", f"Не удалось установить библиотеки:\n{str(e)}")
-            sys.exit()
-        else:
 class SimpleProteinVisualizer:
-    def __init__(self):
         # Параметры модели для простоты
         self.r0 = 4.2
         self.theta0 = 15.0
-        
-    def calculate_energy(self, r, theta):
         """Упрощенный расчет энергии"""
         return 10 * (1 - np.tanh((r - self.r0)/2)) * np.cos(np.radians(theta - self.theta0))
-    
     def show_3d_model(self):
         """Создание 3D визуализации"""
         # Создаем сетку данных
         r = np.linspace(2, 8, 50)
         theta = np.linspace(-30, 60, 50)
-        R, Theta = np.meshgrid(r, theta)
-        Energy = self.calculate_energy(R, Theta)
         # Настройка графика
-        fig = plt.figure(figsize=(10, 7))
-        ax = fig.add_subplot(111, projection='3d')
         # Цветовая схема для наглядности
-        surf = ax.plot_surface(
             R, Theta, Energy, 
             cmap='viridis',
             edgecolor='none',
@@ -24236,17 +16192,13 @@ class SimpleProteinVisualizer:
         plt.figtext(0.5, 0.01, 
                    "Закройте это окно, чтобы завершить программу", 
                    ha='center', fontsize=10)
-        plt.tight_layout()
-        plt.show()
 def create_shortcut():
     """Создание ярлыка на рабочем столе (для удобства)"""
     desktop = os.path.join(os.path.join(os.environ['USERPROFILE']), 'Desktop')
     shortcut_path = os.path.join(desktop, 'Белковая модель.lnk')
     if not os.path.exists(shortcut_path):
-        try:
             import winshell
             from win32com.client import Dispatch
-            
             target = os.path.join(desktop, 'Белковая_модель.py')
             shell = Dispatch('WScript.Shell')
             shortcut = shell.CreateShortCut(shortcut_path)
@@ -24255,16 +16207,12 @@ def create_shortcut():
             shortcut.WorkingDirectory = desktop
             shortcut.IconLocation = sys.executable
             shortcut.save()
-        except:
             pass
-def main():
     # Проверка и установка библиотек
     check_install()
     # Создание ярлыка при первом запуске
     create_shortcut()
     # Показ инструкции
-    root = tk.Tk()
-    root.withdraw()
     messagebox.showinfo(
         "Белковая модель - инструкция",
         "Программа создает 3D визуализацию белковых взаимодействий:\n\n"
@@ -24275,184 +16223,81 @@ def main():
         "- ПКМ + движение - масштабирование\n"
         "- Колесико мыши - приближение\n\n"
         "Закройте окно графика для выхода."
-    )
-    root.destroy()
-    # Запуск визуализации
     model = SimpleProteinVisualizer()
     model.show_3d_model()
-if __name__ == "__main__":
-    main()
-
-
 # Source: The-relationship-6/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: The-relationship-6/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: The-relationship-7/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-import tkinter as tk
-from tkinter import messagebox
-
 def show_message():
-    root = tk.Tk()
-    root.withdraw()
     messagebox.showinfo("Инструкция", "3D визуализация запущена!\n\n• Вращайте график мышкой\n• Закройте окно для выхода")
-    root.destroy()
 class ProteinViz:
-    def __init__(self):
-        self.r0 = 4.2
-        self.theta0 = 15.0
-        
-    def calculate_energy(self, r, theta):
-        """Упрощенный расчет энергии"""
-        return 10 * (1 - np.tanh((r - self.r0)/2)) * np.cos(np.radians(theta - self.theta0))
-    
     def create_plot(self):
         # Создаем данные
-        r = np.linspace(2, 8, 50)
-        theta = np.linspace(-30, 60, 50)
-        R, Theta = np.meshgrid(r, theta)
-        Energy = self.calculate_energy(R, Theta)
         # Настраиваем график
-        fig = plt.figure(figsize=(10, 7))
-        ax = fig.add_subplot(111, projection='3d')
         surf = ax.plot_surface(R, Theta, Energy, cmap='plasma')
         # Подписи
-        ax.set_xlabel('Расстояние (Å)')
-        ax.set_ylabel('Угол (°)')
         ax.set_zlabel('Энергия')
         ax.set_title('Белковая динамика: Свободная энергия')
         fig.colorbar(surf, label='Энергия (кДж/моль)')
-        plt.tight_layout()
-        plt.show()
-if __name__ == "__main__":
-    try:
         # Проверка библиотек
-        try:
-            import numpy as np
-            import matplotlib.pyplot as plt
-        except ImportError:
-            import sys
-            import subprocess
             subprocess.check_call([sys.executable, "-m", "pip", "install", "numpy", "matplotlib"])
-            
         show_message()
         viz = ProteinViz()
         viz.create_plot()
-    except Exception as e:
-        root = tk.Tk()
-        root.withdraw()
         messagebox.showerror("Ошибка", f"Ошибка: {str(e)}\n\n1. Убедитесь, что установлен Python 3.x\n2. При установке отметьте 'Add Python to PATH'")
         root.destroy()
-
-
 # Source: The-relationship-7/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: The-relationship-7/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: TPK---model/5 точек.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-import os
-
 def create_3d_visualization():
     # Создаем фигуру
     fig = plt.figure(figsize=(12, 9))
     ax = fig.add_subplot(111, projection='3d')
-    
     # Параметры спирали
     theta = np.linspace(0, 8*np.pi, 500)
     z = np.linspace(0, 10, 500)
     r = z**2 + 1
-    
     # Координаты спирали
     x = r * np.sin(theta)
     y = r * np.cos(theta)
-    
     # Создаем 3D график
     ax.plot(x, y, z, 'b-', linewidth=2, label='3D Спираль')
-    
     # Добавляем точки в особых местах
     special_points = [0, 125, 250, 375, 499]  # Индексы особых точек
     ax.scatter(x[special_points], y[special_points], z[special_points], 
                c='red', s=100, label='Ключевые точки')
-    
     # Настройки графика
     ax.set_xlabel('Ось X')
     ax.set_ylabel('Ось Y')
     ax.set_zlabel('Ось Z')
     ax.set_title('3D Визуализация спирали', fontsize=14)
     ax.legend()
-    
     # Сохраняем на рабочий стол
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, '3d_visualization.png')
     plt.savefig(save_path, dpi=300)
     print(f"Изображение сохранено: {save_path}")
-    
     # Показываем график
-    plt.show()
-
-if __name__ == "__main__":
     create_3d_visualization()
-
 # Source: TPK---model/Simulation.txt
 COMPLETE ENGINEERING MODEL OF LIGHT INTERACTION SYSTEM
 Version 3.0 | Quantum Dynamics Module
-import os
-import sys
-import logging
 import yaml
-import json
-import numpy as np
-import pandas as pd
-from datetime import datetime
 from typing import Dict, List, Tuple, Optional
 from enum import Enum, auto
-from dataclasses import dataclass
-from pathlib import Path
 from abc import ABC, abstractmethod
-
 # Database imports
 import sqlalchemy as sa
 from sqlalchemy.orm import sessionmaker, declarative_base
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 # Machine Learning imports
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.svm import SVR
 from xgboost import XGBRegressor
 from lightgbm import LGBMRegressor
-import tensorflow as tf
-from tensorflow.keras.models import Sequential, Model
 from tensorflow.keras.layers import LSTM, Dense, Input, Concatenate
-from tensorflow.keras.optimizers import Adam
-from tensorflow.keras.callbacks import EarlyStopping
 # Optimization imports
-import optuna
-from optuna.samplers import TPESampler
 from deap import base, creator, tools, algorithms
 # Visualization imports
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.animation import FuncAnimation
-import plotly.graph_objects as go
-import dash
-from dash import dcc, html
-import dash_bootstrap_components as dbc
 # Physics imports
-from scipy.integrate import odeint
-from scipy.optimize import minimize
 from scipy.special import sph_harm
 # API imports
 import aiohttp
@@ -24461,7 +16306,6 @@ from aiohttp import ClientSession
 # GPU setup
 gpus = tf.config.experimental.list_physical_devices('GPU')
 if gpus:
-    try:
         for gpu in gpus:
             tf.config.experimental.set_memory_growth(gpu, True)
     except RuntimeError as e:
@@ -24473,8 +16317,6 @@ class SystemMode(Enum):
     TRAINING = auto()
     OPTIMIZATION = auto()
     VISUALIZATION = auto()
-@dataclass
-class SystemConfig:
     """Central configuration for the entire system"""
     mode: SystemMode
     db_uri: str
@@ -24483,8 +16325,6 @@ class SystemConfig:
     physics_constants: Dict[str, float]
     ml_models: List[str]
     gpu_acceleration: bool
-    
-    @classmethod
     def from_yaml(cls, config_path: Path):
         with open(config_path) as f:
             config_data = yaml.safe_load(f)
@@ -24496,13 +16336,11 @@ class SystemConfig:
             physics_constants=config_data['physics'],
             ml_models=config_data['ml']['active_models'],
             gpu_acceleration=config_data['system']['gpu_acceleration']
-        )
 class QuantumLogger:
     """Advanced logging system with physics context"""
     def __init__(self, name: str, config: SystemConfig):
         self.logger = logging.getLogger(name)
         self.logger.setLevel(config.log_level)
-        
         formatter = logging.Formatter(
             '%(asctime)s - %(quantum_context)s - %(levelname)s - %(message)s'
         handler = logging.StreamHandler()
@@ -24542,12 +16380,10 @@ class DatabaseLogHandler(logging.Handler):
 class QuantumState(ABC):
     """Base class for quantum state representations"""
     def __init__(self, config: SystemConfig):
-        self.config = config
         self.constants = config.physics_constants
         self.logger = QuantumLogger("QuantumState", config)
     @abstractmethod
     def calculate_state(self, params: Dict) -> Dict:
-        pass
     def validate_inputs(self, params: Dict) -> bool:
 class LightInteractionModel(QuantumState):
     """Complete physics model of light interactions"""
@@ -24563,35 +16399,28 @@ class LightInteractionModel(QuantumState):
         self.H = np.array([
             [self.light_constant, self.quantum_ratio],
             [self.quantum_ratio, self.thermal_constant]
-        ])
         # State vector
         self.state = np.zeros(2)
         """Solve quantum state equations"""
         if not self.validate_inputs(params):
             raise ValueError("Invalid physical parameters")
-        try:
             # Time evolution calculation
             t_span = np.linspace(0, params['time'], 100)
-            
             def state_equations(y, t):
                 return -1j * np.dot(self.H, y)
             solution = odeint(
                 state_equations,
                 [params['light_init'], params['heat_init']],
                 t_span
-            )
             # Calculate observables
             light_component = np.abs(solution[:, 0])**2
             heat_component = np.abs(solution[:, 1])**2
             entanglement = self.calculate_entanglement(solution)
-            return {
                 'time_evolution': solution,
                 'light': light_component,
                 'heat': heat_component,
                 'entanglement': entanglement,
                 'stability': self.analyze_stability(solution)
-            }
-        except Exception as e:
             self.logger.error(
                 "Physics calculation failed",
                 {"module": "LightInteractionModel", "error": str(e)}
@@ -24609,7 +16438,6 @@ class LightInteractionModel(QuantumState):
 ## Machine Learning Module
 class MLModelFactory:
     """Factory for creating and managing ML models"""
-    @staticmethod
     def create_model(model_type: str, input_shape: Tuple) -> tf.keras.Model:
         if model_type == 'quantum_rf':
             return RandomForestRegressor(n_estimators=200)
@@ -24623,7 +16451,6 @@ class MLModelFactory:
             return build_quantum_lstm(input_shape)
         elif model_type == 'hybrid':
             return build_hybrid_model(input_shape)
-        else:
             raise ValueError(f"Unknown model type: {model_type}")
 def build_quantum_nn(input_shape: Tuple) -> tf.keras.Model:
     """Build neural network for quantum predictions"""
@@ -24652,7 +16479,6 @@ def build_hybrid_model(input_shape: Tuple) -> tf.keras.Model:
     z = Dense(16, activation='relu')(combined)
     outputs = Dense(2, activation='linear')(z)
     return Model(inputs=[quantum_input, classical_input], outputs=outputs)
-class MLModelManager:
     """Complete ML model management system"""
         self.logger = QuantumLogger("MLModelManager", config)
         self.models = self.initialize_models()
@@ -24662,32 +16488,24 @@ class MLModelManager:
         """Initialize all active models"""
         models = {}
         for model_type in self.config.ml_models:
-            try:
                 models[model_type] = MLModelFactory.create_model(
                     model_type, 
                     input_shape=(10,)  # Example shape
-                )
-            except Exception as e:
                 self.logger.error(
                     f"Failed to initialize {model_type}",
                     {"module": "MLModelManager", "error": str(e)}
-        return models
     async def train_models(self, data: pd.DataFrame):
         """Train all active models"""
         self.training_data = data
-        results = {}
         for name, model in self.models.items():
                 if isinstance(model, (RandomForestRegressor, GradientBoostingRegressor, SVR)):
                     results[name] = self.train_sklearn_model(model, data)
-                else:
                     results[name] = await self.train_keras_model(model, data)
-                
                 # Hyperparameter optimization
                 optimized_params = self.optimizer.optimize(model, data)
                 self.update_model_params(model, optimized_params)
                     f"Training failed for {name}",
                     {"model": name, "error": str(e)}
-        return results
     def train_sklearn_model(self, model, data):
         """Train sklearn-style models"""
         X = data.drop(['target'], axis=1).values
@@ -24696,16 +16514,9 @@ class MLModelManager:
         return model.score(X, y)
     async def train_keras_model(self, model: tf.keras.Model, data):
         """Train Keras models asynchronously"""
-        model.compile(
-            optimizer=Adam(learning_rate=0.001),
-            loss='mse',
-            metrics=['mae']
         history = await asyncio.to_thread(
             model.fit,
             X, y,
-            epochs=50,
-            batch_size=32,
-            validation_split=0.2,
             callbacks=[EarlyStopping(patience=3)]
         return history.history
     def update_model_params(self, model, params):
@@ -24717,11 +16528,9 @@ class MLModelManager:
 class HyperparameterOptimizer:
     """Advanced hyperparameter optimization"""
         self.study = optuna.create_study(
-            direction='minimize',
             sampler=TPESampler()
     def optimize(self, model, data) -> Dict:
         """Optimize model hyperparameters"""
-        def objective(trial):
             if isinstance(model, tf.keras.Model):
                 lr = trial.suggest_float('learning_rate', 1e-5, 1e-2, log=True)
                 model.optimizer.learning_rate.assign(lr)
@@ -24733,10 +16542,8 @@ class HyperparameterOptimizer:
                     verbose=0
                 return history.history['val_loss'][-1]
             elif isinstance(model, RandomForestRegressor):
-                params = {
                     'n_estimators': trial.suggest_int('n_estimators', 50, 300),
                     'max_depth': trial.suggest_int('max_depth', 3, 10)
-                }
                 model.set_params(**params)
                 scores = cross_val_score(model, X, y, cv=3)
                 return -np.mean(scores)
@@ -24751,7 +16558,6 @@ class QuantumVisualizer:
     def create_3d_animation(self, data: Dict):
         """Create interactive 3D visualization"""
             fig = plt.figure(figsize=(16, 12))
-            ax = fig.add_subplot(111, projection='3d')
             # Prepare data
             t = data['time']
             x = data['light_component']
@@ -24778,16 +16584,11 @@ class QuantumVisualizer:
                 {"module": "QuantumVisualizer", "error": str(e)}
     def create_dash_app(self, data: Dict):
         """Create interactive Dash dashboard"""
-        app = dash.Dash(__name__, external_stylesheets=[dbc.themes.BOOTSTRAP])
-        app.layout = dbc.Container([
-            dbc.Row([
                 dbc.Col(
                     dcc.Graph(
                         id='3d-plot',
                         figure=self._create_plotly_figure(data)
-                    ),
                     width=12
-            ]),
                     dcc.Slider(
                         id='time-slider',
                         min=0,
@@ -24795,27 +16596,18 @@ class QuantumVisualizer:
                         value=0,
                         marks={i: str(i) for i in range(0, len(data['time']), 10)},
                         step=1
-            ])
-        return app
     def _create_plotly_figure(self, data):
         """Create Plotly 3D figure"""
-        fig = go.Figure()
         fig.add_trace(go.Scatter3d(
             x=data['time'],
             y=data['light_component'],
             z=data['heat_component'],
-            mode='lines',
             line=dict(color='blue', width=4),
             name='State Evolution'
-        ))
-        fig.update_layout(
-            scene=dict(
                 xaxis_title='Time',
                 yaxis_title='Light Component',
                 zaxis_title='Heat Component'
-            ),
             margin=dict(l=0, r=0, b=0, t=0)
-        return fig
 ## Main System Integration
 class QuantumLightSystem:
     """Complete integrated system controller"""
@@ -24869,8 +16661,6 @@ class QuantumLightSystem:
             'heat': physics_data['heat'],
             'entanglement': physics_data['entanglement'],
             'target': physics_data['stability']
-        })
-        return df
     def optimize_system(self, physics_data: Dict, ml_data: Dict) -> Dict:
         """Run complete system optimization"""
         # Genetic optimization
@@ -24898,7 +16688,6 @@ async def main():
             'heat_init': 0.5,
             'time': 10.0,
             'frequency': 185.0
-        }
         # Run simulation
         results = await system.run_simulation(sim_params)
         # Save visualization
@@ -24909,12 +16698,9 @@ async def main():
             dpi=300
         # Start Dash app
         results['visualization']['dash_app'].run_server(port=8050)
-    except Exception as e:
         logging.error(f"System failure: {str(e)}")
         sys.exit(1)
-    finally:
         await system.shutdown()
-if __name__ == "__main__":
     asyncio.run(main())
 bash
 # Клонирование репозитория
@@ -24923,13 +16709,11 @@ bash
 # Запуск системы
 Примеры использования
 Запуск симуляции:
-python
 params = {
     'light_init': 1.0,
     'heat_init': 0.5,
     'time': 10.0,
     'frequency': 185.0
-}
 results = await system.run_simulation(params)
 Обучение моделей:
 ml_results = await ml_manager.train_models(training_data)
@@ -24958,7 +16742,6 @@ class SystemMaintenance:
             self.logger.info("Maintenance completed", {
                 "phase": "completion",
                 "test_results": test_results
-            })
             return test_results
             self.logger.error("Maintenance cycle failed", {
                 "error": str(e),
@@ -24977,11 +16760,9 @@ class SystemMaintenance:
                     f.seek(0)
                     f.write(corrected)
                     f.truncate()
-                    
                     self.logger.info(f"Corrected {filepath}", {
                         "action": "code_fix",
                         "file": str(filepath)
-                    })
         return {"code_issues_fixed": issues_found}
     async def validate_dependencies(self):
         """Verify and fix dependency issues"""
@@ -24990,7 +16771,6 @@ class SystemMaintenance:
             await self.dependency_manager.install(report.missing_deps)
         if report.conflict_deps:
             await self.dependency_manager.resolve_conflicts(report.conflict_deps)
-        return {
             "dependencies_installed": len(report.missing_deps),
             "conflicts_resolved": len(report.conflict_deps)
     async def validate_math_models(self):
@@ -24999,7 +16779,6 @@ class SystemMaintenance:
             self.physics_model.Hamiltonian,
             self.optimizer.objective_function,
             self.visualizer.transformation_matrix
-        ]
         for model in math_models:
             validation = self.math_validator.check_model(model)
             if not validation.valid:
@@ -25053,7 +16832,6 @@ class CodeAnalyzer:
                 indent_level += 1
             elif stripped.startswith(('return', 'pass', 'raise')):
                 indent_level = max(0, indent_level - 1)
-            else:
         # Remove trailing whitespace
         fixed_code = '\n'.join([line.rstrip() for line in fixed_lines])
         return fixed_code
@@ -25092,13 +16870,11 @@ class MathValidator:
         handlers=[
             logging.FileHandler('quantum_system.log'),
             logging.StreamHandler()
-    )
     # Run with self-healing
 СПРАВЛЕННЫЙ 3D ВИЗУАЛИЗАТОР ИНЖЕНЕРНОЙ МОДЕЛИ (Windows 11)
 """
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.colors import LinearSegmentedColormap
-import time
 # Конфигурация системы
 CONFIG = {
     "resolution": (1280, 720),
@@ -25110,19 +16886,9 @@ CONFIG = {
         "light": ["#000000", "#FFFF00"],
         "thermal": ["#000000", "#FF4500"],
         "quantum": ["#000000", "#00FFFF"]
-    }
-# Настройка логирования
-logging.basicConfig(
-    level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
-    handlers=[
         logging.FileHandler(Path.home() / 'Desktop' / 'model_vis.log'),
-        logging.StreamHandler()
-    ]
-)
-class PhysicsEngine:
     """Упрощенный физический движок без зависимостей"""
-    def __init__(self):
         self.light_wavelength = 236.0
         self.thermal_phase = 38.0
         self.time_steps = 150  # Уменьшено для быстрой работы
@@ -25199,10 +16965,8 @@ class AutoCorrectingEngineeringModel:
             test_data = np.linspace(0, 1, 10)
             if len(self._test_physics(test_data)) == len(test_data):
                 self.diagnostics['physics_engine'] = True
-        except:
             self.repair_physics_engine()
         # Проверка визуализации
-            import matplotlib.pyplot as plt
             fig = plt.figure()
             plt.close(fig)
             self.diagnostics['visualization'] = True
@@ -25250,9 +17014,7 @@ class AutoCorrectingEngineeringModel:
             logging.warning(f"Установка {packages[component]}...")
             subprocess.check_call([sys.executable, "-m", "pip", "install", packages[component]])
             logging.info(f"{component} успешно установлен")
-            return True
             logging.error(f"Не удалось установить {component}")
-            return False
     def check_platform(self):
         """Проверка и адаптация к платформе"""
         if platform.system() == 'Windows':
@@ -25260,7 +17022,6 @@ class AutoCorrectingEngineeringModel:
                 'dpi': 96,
                 'backend': 'TkAgg',
                 'video_format': 'gif'
-        return False
     def auto_correct_parameters(self, params):
         """Коррекция параметров модели"""
         corrected = {}
@@ -25288,21 +17049,18 @@ class AutoCorrectingEngineeringModel:
             quantum = self.calculate_quantum(light, thermal)
             return t, light, thermal, quantum
             logging.error(f"Автоисправление не удалось: {e}")
-            return None
 # Пример использования:
 model = AutoCorrectingEngineeringModel()
 results = model.run_model({
     'light_wavelength': 300,  # Будет автоматически скорректировано, если выходит за пределы
     'thermal_phase': 45,
     'time_steps': 150
-})
 if results:
     t, light, thermal, quantum = results
     print("Модель успешно выполнена с автоматическими коррекциями")
     def update(self, frame):
         """Обновление кадра"""
         t, light, thermal, quantum, coords = self.data
-        # 3D вид
         self.light_line.set_data(coords['x_light'][:frame], coords['y_light'][:frame])
         self.light_line.set_3d_properties(coords['z_light'][:frame])
         self.thermal_line.set_data(coords['x_thermal'][:frame], coords['y_thermal'][:frame])
@@ -25326,14 +17084,10 @@ if results:
         output_path = Path.home() / 'Desktop' / CONFIG["output_file"]
         anim.save(output_path, writer=PillowWriter(fps=CONFIG["fps"]))
         logging.info(f"Анимация сохранена как GIF: {output_path}")
-        plt.show()
-def main():
     """Основная функция"""
         logging.info("Запуск визуализации...")
-        # Расчет данных
         physics = PhysicsEngine()
         data = physics.calculate()
-        # Визуализация
         vis = Visualizer(data)
         vis.animate()
         logging.info("Программа завершена успешно!")
@@ -25360,7 +17114,6 @@ x_res = R * np.exp(-ALPHA * theta_res) * np.cos(BETA * theta_res)
 y_res = R * np.exp(-ALPHA * theta_res) * np.sin(BETA * theta_res)
 z_res = GAMMA * theta_res
 # Создание 3D визуализации
-fig = plt.figure(figsize=(14, 10))
 ax = fig.add_subplot(111, projection='3d')
 # Основная спираль
 ax.plot(x, y, z, 'b-', linewidth=1.5, alpha=0.7, label=f'Спираль: α={ALPHA}, β={PI_10:.2f}')
@@ -25446,7 +17199,6 @@ class ProtonTherapyModel:
             self.direction = self.direction + scatter_angle * np.random.randn(3)
             self.direction = self.direction / np.linalg.norm(self.direction)
             self.position = self.position + self.step_size * self.direction
-            # Сохранение данных
             trajectory.append(self.position.copy())
             energies.append(self.current_energy)
             secondaries.append(n_electrons)
@@ -25458,7 +17210,6 @@ def create_advanced_visualization():
     model = ProtonTherapyModel()
     trajectory, energies, secondaries, nuclear = model.generate_trajectory()
     fig = plt.figure(figsize=(16, 12))
-    ax = fig.add_subplot(111, projection='3d')
     # Визуализация мишени (ткань)
     x, y = np.meshgrid(np.linspace(-5, 5, 20), np.linspace(-5, 5, 20))
     z = np.zeros_like(x)
@@ -25476,7 +17227,6 @@ def create_advanced_visualization():
         sc = ax.scatter([], [], [], c=point["color"], s=150, label=point["name"])
         key_scatters.append(sc)
         ax.text(0, 0, 0, point["name"], fontsize=10, color=point["color"])
-    # Настройки графика
     ax.set_xlim(-5, 5)
     ax.set_ylim(-5, 5)
     ax.set_zlim(0, model.target_depth)
@@ -25527,12 +17277,9 @@ def create_advanced_visualization():
     ani = FuncAnimation(fig, update, frames=len(trajectory),
                        init_func=init, blit=False, interval=50)
     # Сохранение на рабочий стол
-    desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, 'advanced_proton_therapy.gif')
     ani.save(save_path, writer='pillow', fps=15, dpi=100)
     print(f"Анимация сохранена: {save_path}")
-    plt.tight_layout()
-    plt.show()
     create_advanced_visualization()
 class UltimateLightModel:
         # 1. Параметры из "5 точек.txt" (спираль с ключевыми точками)
@@ -25588,7 +17335,6 @@ class UltimateLightModel:
         return LinearSegmentedColormap.from_list('universal_light', colors)
     def calculate_critical_points(self):
         """Вычисление 13 критических точек системы"""
-        points = []
         # 1. Точка спирали из "5 точек.txt"
         points.append((0, 0, 5))
         # 2. Точка вращения 98 градусов
@@ -25608,7 +17354,6 @@ class UltimateLightModel:
             x = np.cos(i * np.pi/3) * temp/300
             y = np.sin(i * np.pi/3) * temp/300
             points.append((x, y, 0))
-        return points
     def unified_field_equation(self, x, y, t):
         """Интегрированное уравнение поля"""
         # Компоненты из всех моделей:
@@ -25622,7 +17367,6 @@ class UltimateLightModel:
     def create_ultimate_visualization(self):
         """Создание комплексной визуализации"""
         fig = plt.figure(figsize=(18, 14))
-        ax = fig.add_subplot(111, projection='3d')
         # Настройки сцены
         ax.set_xlim(-12, 12)
         ax.set_ylim(-12, 12)
@@ -25636,13 +17380,11 @@ class UltimateLightModel:
         lines = [ax.plot([], [], [], 'w-', alpha=0.4)[0] for _ in range(13)]
         info = ax.text2D(0.02, 0.95, "", transform=ax.transAxes,
                         bbox=dict(facecolor='white', alpha=0.7))
-        def init():
             surf._verts3d = ([], [], [])
             scat._offsets3d = ([], [], [])
             for line in lines:
             info.set_text("")
             return [surf, scat] + lines + [info]
-        def update(frame):
             t = self.time[frame]
             # Расчет поля
             Z = np.zeros_like(self.X)
@@ -25665,7 +17407,6 @@ class UltimateLightModel:
                 xj, yj, zj = self.critical_points[(i+frame)%13]
                 lines[i].set_data([xi, xj], [yi, yj])
                 lines[i].set_3d_properties([zi*2+5, zj*2+5])
-            # Информационная панель
             info_text = (
                 f"ФАЗА {frame+1}/13\n"
                 f"Время: {t:.2f}π\n"
@@ -25676,63 +17417,42 @@ class UltimateLightModel:
             ax.set_title(f"УНИВЕРСАЛЬНАЯ МОДЕЛЬ СВЕТА (13 компонент)\n"
                         f"Интеграция всех параметров: 236, 38, π¹⁰, 1.41, 185 ГГц, 273.15K...",
                         fontsize=16, pad=20)
-        # Создание анимации
         ani = FuncAnimation(fig, update, frames=13,
                           init_func=init, blit=False, interval=800)
-        # Сохранение
         desktop = os.path.join(os.path.expanduser("~"), "Desktop")
         save_path = os.path.join(desktop, "ULTIMATE_LIGHT_MODEL.mp4")
             ani.save(save_path, writer='ffmpeg', fps=1.5, dpi=150, 
                     extra_args=['-vcodec', 'libx264'])
             print(f"✅ Готово! Универсальная модель сохранена:\n{save_path}")
             print(f"Ошибка сохранения: {e}\nПопробуйте установить ffmpeg")
-        plt.tight_layout()
     print("ЗАПУСК УНИВЕРСАЛЬНОЙ МОДЕЛИ СВЕТА...")
     model = UltimateLightModel()
     model.create_ultimate_visualization()
     print("МОДЕЛИРОВАНИЕ ЗАВЕРШЕНО")
-
-
 # Source: TPK---model/Вращение на угол 98.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.animation import FuncAnimation
-import os
-
-# Параметры спирали
 RADIUS = 5       # Радиус спирали
 HEIGHT = 15      # Высота спирали
 TURNS = 3        # Количество витков
 FREQ = 185e9     # Частота воздействия (185 ГГц)
-
 def rotate_spiral(angle_deg):
     """Генерирует спираль, повернутую на заданный угол"""
     theta = np.linspace(0, TURNS * 2 * np.pi, 1000)
     z = np.linspace(0, HEIGHT, 1000)
     r = RADIUS * (1 + 0.1 * np.sin(2 * np.pi * FREQ * z / (3e8)))  # Резонансный эффект
-    
     # Исходные координаты
-    x = r * np.sin(theta)
-    y = r * np.cos(theta)
-    
     # Преобразование угла в радианы
     angle_rad = np.radians(angle_deg)
-    
     # Матрица вращения вокруг оси Y
     rot_y = np.array([
         [np.cos(angle_rad), 0, np.sin(angle_rad)],
         [0, 1, 0],
         [-np.sin(angle_rad), 0, np.cos(angle_rad)]
     ])
-    
     # Применение вращения
     rotated = np.dot(rot_y, np.vstack([x, y, z]))
     return rotated[0], rotated[1], rotated[2]
-
 # Создание анимации
 fig = plt.figure(figsize=(12, 10))
-ax = fig.add_subplot(111, projection='3d')
 ax.set_xlim([-10, 10])
 ax.set_ylim([-10, 10])
 ax.set_zlim([0, HEIGHT])
@@ -25740,45 +17460,31 @@ ax.set_xlabel('X')
 ax.set_ylabel('Y')
 ax.set_zlabel('Z')
 ax.set_title('Световая спираль, повернутая на 98° с эффектом 185 ГГц')
-
 # Цветовая схема по энергии
 line, = ax.plot([], [], [], lw=2)
 scatter = ax.scatter([], [], [], c=[], cmap='viridis', s=50)
-
 def init():
     line.set_data([], [])
     line.set_3d_properties([])
     scatter._offsets3d = ([], [], [])
     return line, scatter
-
 def update(frame):
     # Вращение от 0° до 98° с шагом 2°
     angle = min(frame * 2, 98)
     x, y, z = rotate_spiral(angle)
-    
     # Расчет энергии точек (зависит от положения и частоты)
     energy = 0.5 * (x**2 + y**2) * np.sin(2 * np.pi * FREQ * z / (3e8))
-    
     # Обновление графиков
     line.set_data(x, y)
     line.set_3d_properties(z)
     scatter._offsets3d = (x, y, z)
     scatter.set_array(energy)
-    
     ax.set_title(f'Угол вращения: {angle}°\nЧастота: 185 ГГц')
-    return line, scatter
-
-# Создание анимации
 ani = FuncAnimation(fig, update, frames=50, init_func=init, blit=False, interval=100)
-
 # Сохранение на рабочий стол
-desktop = os.path.join(os.path.expanduser("~"), "Desktop")
 save_path = os.path.join(desktop, "rotated_spiral_185GHz.gif")
 ani.save(save_path, writer='pillow', fps=10)
 print(f"✅ Анимация сохранена: {save_path}")
-
-plt.show()
-
 # Source: TPK---model/Инженерна модель. (упрощенная) для закачки.txt
 system:
   log_level: INFO
@@ -25787,80 +17493,49 @@ system:
 database:
   main: postgresql://user:pass@localhost/main
   backup: sqlite:///backup.db
-
 ml_models:
   active: [rf, lstm, hybrid]
   retrain_hours: 24
-"""
-
 # core/config/config_loader.py
-import yaml
-from pathlib import Path
-
 class Config:
-    def __init__(self):
         self.config_path = Path(__file__).parent / "settings.yaml"
         self._load_config()
-        
     def _load_config(self):
         with open(self.config_path) as f:
             self.data = yaml.safe_load(f)
-    
     @property
     def database_url(self):
         return self.data['database']['main']
-    
     # Другие свойства конфига...
-
 # core/database/connectors.py
-import sqlalchemy as sa
 from sqlalchemy.orm import sessionmaker
 from core.config.config_loader import Config
-
 class DatabaseManager:
-    def __init__(self):
         self.config = Config()
         self.engine = sa.create_engine(self.config.database_url)
         self.Session = sessionmaker(bind=self.engine)
-        
     def backup(self):
         """Резервное копирование в SQLite"""
         backup_engine = sa.create_engine(self.config.data['database']['backup'])
-        
         with self.engine.connect() as src, backup_engine.connect() as dst:
             for table in sa.inspect(src).get_table_names():
                 data = src.execute(f"SELECT * FROM {table}").fetchall()
                 if data:
                     dst.execute(f"CREATE TABLE IF NOT EXISTS {table} AS SELECT * FROM data")
-
 # core/physics/energy_balance.py
-import numpy as np
-
 class EnergyBalanceCalculator:
-    def __init__(self):
         self.constants = {
             'light': 236.0,
             'heat': 38.0,
             'resonance': 185.0
-        }
-    
     def calculate(self, inputs):
         """Расчет энергетического баланса"""
         light_comp = inputs['light'] / self.constants['light']
         heat_comp = inputs['heat'] / self.constants['heat']
         resonance = np.sin(inputs['frequency'] / self.constants['resonance'])
-        
-        return {
             'balance': 0.6*light_comp + 0.3*heat_comp + 0.1*resonance,
             'stability': np.std([light_comp, heat_comp, resonance])
-        }
-
 # core/ml/models.py
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.svm import SVR
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import LSTM, Dense
-
 MODELS = {
     'rf': RandomForestRegressor(n_estimators=100),
     'gb': GradientBoostingRegressor(),
@@ -25873,178 +17548,74 @@ MODELS = {
     'lstm': Sequential([
         LSTM(50, return_sequences=True),
         LSTM(50),
-        Dense(1)
-    ])
-}
-
 # core/visualization/3d_engine.py
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.animation import FuncAnimation
-
 class LightVisualizer3D:
     def __init__(self, data_handler):
         self.data = data_handler
         self.fig = plt.figure(figsize=(16, 12))
-        self.ax = self.fig.add_subplot(111, projection='3d')
-        
     def _update_frame(self, frame):
         """Обновление кадра анимации"""
         frame_data = self.data.get_frame_data(frame)
         # Реализация визуализации...
-        
     def render(self):
         """Запуск рендеринга"""
         ani = FuncAnimation(self.fig, self._update_frame, frames=360,
                           interval=50, blit=False)
-        return ani
-
 # Основной класс системы
 class LightInteractionSystem:
-    def __init__(self):
-        self.config = Config()
         self.logger = setup_logger(self.config)
         self.db = DatabaseManager()
         self.energy_calc = EnergyBalanceCalculator()
         self.ml_models = MLModelTrainer()
         self.visualizer = LightVisualizer3D(self)
-        
         self._setup_optimizers()
-        
     def _setup_optimizers(self):
         """Инициализация модулей оптимизации"""
         self.genetic_opt = GeneticOptimizer()
         self.gradient_opt = GradientOptimizer()
-        
     def run_simulation(self, params):
         """Основной цикл моделирования"""
-        try:
             # 1. Физические расчеты
             energy = self.energy_calc.calculate(params)
-            
             # 2. Прогнозирование ML
             predictions = self.ml_models.predict(energy)
-            
             # 3. Оптимизация
             optimized = self.genetic_opt.optimize(predictions)
-            
             # 4. Визуализация
             anim = self.visualizer.render()
-            
             # 5. Сохранение результатов
             self.db.save_simulation(optimized)
-            
             return optimized
-            
-        except Exception as e:
             self.logger.error(f"Ошибка моделирования: {str(e)}")
-            raise
-
-# Запуск системы
-if __name__ == "__main__":
     system = LightInteractionSystem()
-    
     # Пример параметров
     params = {
         'light': 230,
         'heat': 37,
         'frequency': 185
-    }
-    
     result = system.run_simulation(params)
     print("Результаты моделирования:", result)
-
-bash
 pip install -r requirements.txt
 Настройка БД:
-
-bash
 python -m core.database.migrations init
 Запуск системы:
-
-bash
 python main.py --config production.yaml
 Запуск Dash-приложения:
-
-
 # Source: TPK---model/Квантовая спираль.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-import os
-
-# Константы
-PI = np.pi
-PI_10 = PI**10  # π^10
-R = 236 / 38    # Базовый радиус
-ALPHA = 0.522   # Коэффициент затухания
-BETA = PI_10    # Угловая частота
-GAMMA = 1.41    # Шаг спирали
-
-# Параметры спирали
-theta = np.linspace(0, 2*PI, 1000)  # Угол от 0 до 2π
-
-# Уравнение спирали
-x = R * np.exp(-ALPHA * theta) * np.cos(BETA * theta)
-y = R * np.exp(-ALPHA * theta) * np.sin(BETA * theta)
-z = GAMMA * theta
-
-# Расчет резонансной точки
-theta_res = 38*PI / 236
-x_res = R * np.exp(-ALPHA * theta_res) * np.cos(BETA * theta_res)
-y_res = R * np.exp(-ALPHA * theta_res) * np.sin(BETA * theta_res)
-z_res = GAMMA * theta_res
-
-# Создание 3D визуализации
-fig = plt.figure(figsize=(14, 10))
-ax = fig.add_subplot(111, projection='3d')
-
-# Основная спираль
-ax.plot(x, y, z, 'b-', linewidth=1.5, alpha=0.7, label=f'Спираль: α={ALPHA}, β={PI_10:.2f}')
-
-# Резонансная точка
-ax.scatter([x_res], [y_res], [z_res], s=200, c='red', marker='o', 
-          label=f'Резонанс 185 ГГц (θ={theta_res:.3f})')
-
-# Векторные компоненты
-ax.quiver(0, 0, 0, x_res, y_res, z_res, color='g', linewidth=2, 
-          arrow_length_ratio=0.05, label='Вектор связи 236/38')
-
-# Декоративные элементы
-ax.plot([0, 0], [0, 0], [0, np.max(z)], 'k--', alpha=0.3)
-ax.text(0, 0, np.max(z)+0.1, "z=1.41θ", fontsize=12)
-
-# Настройки визуализации
-ax.set_xlabel('X (236/38)')
-ax.set_ylabel('Y (π¹⁰)')
-ax.set_zlabel('Z (1.41)')
-ax.set_title('Квантовая спираль с параметрами: π¹⁰, 1.41, 0.522, 236, 38', fontsize=14)
-ax.legend(loc='upper right')
 ax.grid(True)
-
 # Source: TPK---model/Топология взаимосвязи 236.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-
 # Параметры системы
 ANGLE_236 = 236 * np.pi / 180  # Преобразование в радианы
 ANGLE_38 = 38 * np.pi / 180
 GOLDEN_RATIO = (1 + 5**0.5) / 2
-
 # Создание фигуры
-fig = plt.figure(figsize=(14, 10))
-ax = fig.add_subplot(111, projection='3d')
-
 # Генерация спирали с двумя частотами
 t = np.linspace(0, 8 * np.pi, 1000)
 x = np.cos(t) * np.exp(0.05 * t)
 y = np.sin(t) * np.exp(0.05 * t)
 z = np.sin(ANGLE_236 * t) + np.cos(ANGLE_38 * t)
-
 # Визуализация спирали
 ax.plot(x, y, z, 'b-', linewidth=2, label='236/38 Спираль')
-
 # Добавление квантовых точек в узлах
 critical_points = []
 for i in range(1, 8):
@@ -26052,68 +17623,46 @@ for i in range(1, 8):
     idx = np.argmin(np.abs(t - phase))
     critical_points.append((x[idx], y[idx], z[idx]))
     ax.scatter(x[idx], y[idx], z[idx], s=150, c='r', marker='o')
-
 # Добавление соединений
 for i in range(len(critical_points)):
     for j in range(i + 1, len(critical_points)):
         xi, yi, zi = critical_points[i]
         xj, yj, zj = critical_points[j]
         ax.plot([xi, xj], [yi, yj], [zi, zj], 'g--', alpha=0.6)
-
-# Настройки визуализации
 ax.set_xlabel('X (236)')
 ax.set_ylabel('Y (38)')
 ax.set_zlabel('Z (Взаимодействие)')
 ax.set_title('Топология взаимосвязи 236 и 38', fontsize=16)
 ax.legend()
-
-# Сохранение результата
 plt.savefig('236_38_connection.png', dpi=300)
-plt.show()
-
 # Source: TPK---model/вес квантовых точек.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from sklearn.cluster import KMeans
-import os
 from matplotlib.colors import ListedColormap
-
 # Параметры пирамиды (в метрах)
 BASE_SIZE = 230  # Длина основания
 HEIGHT = 146     # Высота
 NUM_DOTS = 500   # Общее количество точек
 NUM_GROUPS = 7   # Количество групп точек
-
 def generate_quantum_dots():
     """Генерирует квантовые точки внутри пирамиды с группировкой"""
     # Генерация случайных точек в кубе
     x = np.random.uniform(-BASE_SIZE/2, BASE_SIZE/2, NUM_DOTS)
     y = np.random.uniform(-BASE_SIZE/2, BASE_SIZE/2, NUM_DOTS)
     z = np.random.uniform(0, HEIGHT, NUM_DOTS)
-    
     # Фильтрация точек внутри пирамиды
     mask = (np.abs(x) + np.abs(y)) <= (BASE_SIZE/2) * (1 - z/HEIGHT)
     x, y, z = x[mask], y[mask], z[mask]
-    
     # Группировка точек по пространственным координатам
     coords = np.column_stack((x, y, z))
     kmeans = KMeans(n_clusters=NUM_GROUPS, random_state=42)
     groups = kmeans.fit_predict(coords)
-    
     # Присваиваем каждой группе уникальное число (вес)
     group_weights = np.linspace(1, 100, NUM_GROUPS)
-    
     return x, y, z, groups, group_weights
-
 def create_pyramid_plot():
     """Создает 3D визуализацию сгруппированных точек"""
     fig = plt.figure(figsize=(14, 10))
-    ax = fig.add_subplot(111, projection='3d')
-    
     # Генерация точек с группами
     x, y, z, groups, weights = generate_quantum_dots()
-    
     # Визуализация пирамиды
     vertices = [
         [-BASE_SIZE/2, -BASE_SIZE/2, 0],
@@ -26121,29 +17670,22 @@ def create_pyramid_plot():
         [BASE_SIZE/2, BASE_SIZE/2, 0],
         [-BASE_SIZE/2, BASE_SIZE/2, 0],
         [0, 0, HEIGHT]
-    ]
-    
     faces = [
         [vertices[0], vertices[1], vertices[4]],
         [vertices[1], vertices[2], vertices[4]],
         [vertices[2], vertices[3], vertices[4]],
         [vertices[3], vertices[0], vertices[4]],
         [vertices[0], vertices[1], vertices[2], vertices[3]]
-    ]
-    
     # Отрисовка граней пирамиды
     for face in faces:
         xs, ys, zs = zip(*face)
         ax.plot(xs, ys, zs, color='gold', alpha=0.2)
-    
     # Кастомная цветовая карта для 7 групп
     colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', 
               '#9467bd', '#8c564b', '#e377c2']
     cmap = ListedColormap(colors)
-    
     # Отрисовка квантовых точек по группам
     scatter = ax.scatter(x, y, z, c=groups, cmap=cmap, s=50, alpha=0.8)
-    
     # Добавление подписей для групп
     for i in range(NUM_GROUPS):
         group_x = np.mean(x[groups == i])
@@ -26152,95 +17694,60 @@ def create_pyramid_plot():
         ax.text(group_x, group_y, group_z, 
                 f'Группа {i+1}\nВес: {weights[i]:.1f}', 
                 color=colors[i], fontsize=9, ha='center')
-    
-    # Настройки графика
     ax.set_xlabel('X (м)', fontsize=12)
     ax.set_ylabel('Y (м)', fontsize=12)
     ax.set_zlabel('Z (м)', fontsize=12)
     ax.set_title('Распределение квантовых точек в пирамиде Хеопса\n'
                 'Сгруппированные по пространственным признакам', fontsize=14)
-    
     # Добавление легенды
     legend_elements = [plt.Line2D([0], [0], marker='o', color='w', 
                       label=f'Группа {i+1} (Вес: {weights[i]:.1f})', 
                       markerfacecolor=colors[i], markersize=10) 
                       for i in range(NUM_GROUPS)]
     ax.legend(handles=legend_elements, loc='upper right')
-    
-    # Сохранение на рабочий стол
-    desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, "quantum_pyramid_groups.png")
     plt.savefig(save_path, dpi=300, bbox_inches='tight')
     print(f"✅ Готово! Изображение сохранено: {save_path}")
-    plt.show()
-
-if __name__ == "__main__":
     create_pyramid_plot()
-
 # Source: TPK---model/взаимодействие свет-тепло.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.animation import FuncAnimation
-import os
-from matplotlib.colors import LinearSegmentedColormap
-
 def create_custom_colormap():
     """Создает цветовую карту свет-тепло"""
     colors = [(0, 0, 1), (1, 0, 0)]  # Синий -> Красный
     return LinearSegmentedColormap.from_list('light_heat', colors)
-
 class LightHeatInteraction:
-    def __init__(self):
-        # Параметры системы
         self.steps = 300
         self.fps = 30
         self.target = 100
         self.tolerance = 2
-        
         # Коэффициенты связи
         self.k_light = 0.95
         self.k_heat = 1.05
-        
         # Инициализация данных
         self.time = np.linspace(0, 10, self.steps)
         self.light = np.zeros(self.steps)
         self.heat = np.zeros(self.steps)
-        
         # Начальные условия
         self.light[0] = 98 + 4*np.random.rand()
         self.heat[0] = self.light[0]
-        
-        # Генерация данных
         self.generate_data()
-        
         # Цветовая карта
         self.cmap = create_custom_colormap()
-
     def generate_data(self):
         """Генерация данных взаимодействия"""
         for t in range(1, self.steps):
             # Расчет отклонений
             dev_heat = abs(self.heat[t-1] - self.target)/self.target
             dev_light = abs(self.light[t-1] - self.target)/self.target
-            
             # Основные уравнения связи
             self.light[t] = (self.k_light * self.heat[t-1] * (1 - dev_heat) + 
                             0.5*np.random.randn())
-            
             self.heat[t] = (self.k_heat * self.light[t-1] * (1 + dev_light) + 
                           0.5*np.random.randn())
-            
             # Ограничение значений
             self.light[t] = np.clip(self.light[t], self.target-10, self.target+10)
             self.heat[t] = np.clip(self.heat[t], self.target-10, self.target+10)
-
     def create_3d_animation(self):
         """Создание 3D анимации"""
-        fig = plt.figure(figsize=(14, 10))
-        ax = fig.add_subplot(111, projection='3d')
-        
-        # Настройка графика
         ax.set_xlim(90, 110)
         ax.set_ylim(90, 110)
         ax.set_zlim(0, self.steps//10)
@@ -26248,16 +17755,11 @@ class LightHeatInteraction:
         ax.set_ylabel('Тепло', fontsize=12)
         ax.set_zlabel('Время', fontsize=12)
         ax.set_title(f'Динамика взаимосвязи свет ↔ тепло (Целевая зона: {self.target}±{self.tolerance})', 
-                    fontsize=14, pad=20)
-        
         # Целевая зона
         ax.plot([self.target]*2, [self.target]*2, [0, self.steps//10], 
                'g--', alpha=0.3, label='Идеальный баланс')
-        
-        # Элементы анимации
         line, = ax.plot([], [], [], 'b-', lw=1, alpha=0.7)
         scatter = ax.scatter([], [], [], c=[], cmap=self.cmap, s=50)
-        
         # Зона резонанса (прозрачный куб)
         x = [self.target-self.tolerance, self.target+self.tolerance]
         y = [self.target-self.tolerance, self.target+self.tolerance]
@@ -26265,35 +17767,25 @@ class LightHeatInteraction:
         Z = np.zeros((2,2))
         ax.plot_surface(X, Y, Z, color='g', alpha=0.1)
         ax.plot_surface(X, Y, Z+self.steps//10, color='g', alpha=0.1)
-        
-        # Информационная панель
         info_text = ax.text2D(0.02, 0.95, "", transform=ax.transAxes,
                             bbox=dict(facecolor='white', alpha=0.7))
-        
-        def init():
             line.set_data([], [])
             line.set_3d_properties([])
             scatter._offsets3d = ([], [], [])
             info_text.set_text("")
             return line, scatter, info_text
-        
-        def update(frame):
             # Обновление траектории
             current_light = self.light[:frame]
             current_heat = self.heat[:frame]
             current_time = self.time[:frame] * (self.steps//10)
-            
             line.set_data(current_light, current_heat)
             line.set_3d_properties(current_time)
-            
             # Текущая точка
             scatter._offsets3d = ([self.light[frame]], [self.heat[frame]], [self.time[frame]*(self.steps//10)])
-            
             # Цвет точки по балансу
             balance = (self.light[frame] + self.heat[frame])/2
             norm_balance = (balance - (self.target-10))/(20)
             scatter.set_array([norm_balance])
-            
             # Информация
             status = "БАЛАНС" if abs(balance-self.target) <= self.tolerance else "ДИСБАЛАНС"
             info_text.set_text(
@@ -26303,75 +17795,43 @@ class LightHeatInteraction:
                 f"Среднее: {balance:.2f}\n"
                 f"Состояние: {status}\n"
                 f"Отклонение: {balance-self.target:+.2f}"
-            )
-            
-            return line, scatter, info_text
-        
-        # Создание анимации
         ani = FuncAnimation(fig, update, frames=self.steps,
                           init_func=init, blit=False, interval=1000/self.fps)
-        
-        # Цветовая шкала
         sm = plt.cm.ScalarMappable(cmap=self.cmap)
         sm.set_array([self.target-10, self.target+10])
         cbar = fig.colorbar(sm, ax=ax, shrink=0.7)
         cbar.set_label('Баланс свет-тепло')
-        
-        # Легенда
         ax.legend(loc='upper right')
-        
         # Сохранение на рабочий стол
-        desktop = os.path.join(os.path.expanduser("~"), "Desktop")
         save_path = os.path.join(desktop, "light_heat_interaction.mp4")
-        
-        try:
             # Для сохранения в MP4 (требуется ffmpeg)
             ani.save(save_path, writer='ffmpeg', fps=self.fps, dpi=100)
             print(f"Анимация сохранена: {save_path}")
-        except:
             # Альтернативное сохранение в GIF
             save_path = os.path.join(desktop, "light_heat_interaction.gif")
             ani.save(save_path, writer='pillow', fps=self.fps, dpi=100)
             print(f"Анимация сохранена как GIF: {save_path}")
-        
-        plt.tight_layout()
-        plt.show()
-
-if __name__ == "__main__":
     print("Запуск модели взаимодействия свет-тепло...")
     model = LightHeatInteraction()
     model.create_3d_animation()
     print("Анализ завершен!")
-
 # Source: TPK---model/графики зависимостей.txt
-import numpy as np
-import matplotlib.pyplot as plt
-import os
 from matplotlib.gridspec import GridSpec
-
 class Unified2DPlots:
-    def __init__(self):
         # Все интегрированные параметры
-        self.params = {
             'spiral': [236, 38, 5],
             'proton': [236, 38],
             'quantum': [185, 0.522, 1.41],
             'thermal': [273.15, 100, 67.8],
             'geometry': [230, 146, 500]
-        }
-        
         # Создание панели графиков
         self.fig = plt.figure(figsize=(20, 16))
         self.gs = GridSpec(3, 3, figure=self.fig)
-        
-        # Цветовая схема
         self.colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', 
                      '#9467bd', '#8c564b', '#e377c2']
-    
     def create_plots(self):
         """Создание всех 2D графиков"""
         t = np.linspace(0, 2*np.pi, 500)
-        
         # 1. График спиральной зависимости (236/38)
         ax1 = self.fig.add_subplot(self.gs[0, 0])
         x = np.sin(t * self.params['spiral'][0]/100)
@@ -26380,38 +17840,32 @@ class Unified2DPlots:
         ax1.plot(t, y, label='38 компонент', c=self.colors[1])
         ax1.set_title("Спиральные компоненты 236/38")
         ax1.legend()
-        
         # 2. Протонная терапия (Брэгговский пик)
         ax2 = self.fig.add_subplot(self.gs[0, 1])
         z = np.linspace(0, self.params['proton'][0], 100)
         dose = self.params['proton'][0] * np.exp(-(z - self.params['proton'][1])**2/100)
         ax2.plot(z, dose, c=self.colors[2])
         ax2.set_title("Брэгговский пик (236 МэВ, 38 см)")
-        
         # 3. Квантовые резонансы (185 ГГц)
         ax3 = self.fig.add_subplot(self.gs[0, 2])
         freq = np.linspace(100, 300, 200)
         resonance = np.exp(-(freq - self.params['quantum'][0])**2/100)
         ax3.plot(freq, resonance, c=self.colors[3])
         ax3.set_title("Резонанс 185 ГГц")
-        
         # 4. Температурные зависимости
         ax4 = self.fig.add_subplot(self.gs[1, 0])
         temp = np.array(self.params['thermal'])
         effects = [1.0, 0.5, 0.2]  # Эффективность при разных температурах
         ax4.bar(['273.15K', '100K', '67.8K'], effects, color=self.colors[4:7])
         ax4.set_title("Температурные эффекты")
-        
         # 5. Геометрические соотношения (пирамида)
         ax5 = self.fig.add_subplot(self.gs[1, 1])
         ratios = [
             self.params['geometry'][0]/self.params['geometry'][1],  # 230/146
             self.params['proton'][0]/self.params['proton'][1],      # 236/38
             self.params['spiral'][0]/self.params['spiral'][1]       # 236/38
-        ]
         ax5.bar(['Пирамида', 'Протон', 'Спираль'], ratios, color=self.colors[:3])
         ax5.set_title("Ключевые соотношения")
-        
         # 6. Взаимные зависимости
         ax6 = self.fig.add_subplot(self.gs[1, 2])
         x = np.linspace(0, 10, 100)
@@ -26421,7 +17875,6 @@ class Unified2DPlots:
         ax6.plot(x, y2, label='cos(1.41x)', c=self.colors[1])
         ax6.set_title("Взаимные колебания")
         ax6.legend()
-        
         # 7. Интегрированный график всех параметров
         ax7 = self.fig.add_subplot(self.gs[2, :])
         integrated = (
@@ -26430,58 +17883,39 @@ class Unified2DPlots:
             0.15*np.exp(-(t - np.pi)**2) +
             0.1*np.sin(t * self.params['quantum'][0]/100) +
             0.25*np.cos(t * self.params['thermal'][0]/300)
-        )
         ax7.plot(t, integrated, c='purple', lw=3)
         ax7.set_title("Интегрированный сигнал всех параметров")
-        
-        # Сохранение
-        desktop = os.path.join(os.path.expanduser("~"), "Desktop")
         save_path = os.path.join(desktop, "all_2d_plots.png")
         plt.savefig(save_path, dpi=150, bbox_inches='tight')
         print(f"2D графики сохранены: {save_path}")
-        plt.show()
-
-if __name__ == "__main__":
     plots = Unified2DPlots()
     plots.create_plots()
-
 # Source: TPK---model/искажение черный дыры.txt
-import numpy as np
-import matplotlib.pyplot as plt
 from matplotlib.colors import hsv_to_rgb
-
 def black_hole_effect(x, y, bh_x, bh_y, bh_radius, frequency):
     """Рассчитывает искажения света от черной дыры"""
     dx, dy = x - bh_x, y - bh_y
     r = np.sqrt(dx**2 + dy**2)
     angle = np.arctan2(dy, dx)
-    
     # Гравитационное линзирование
     distortion = bh_radius**2 / (r + 1e-10)
     new_r = r + distortion
-    
     # Частотные сдвиги
     blueshift = np.exp(-0.5*(r/bh_radius)**2)
     redshift = 1.0 - np.exp(-r/(2*bh_radius))
-    
     # Взаимодействие с 185 ГГц
     freq_factor = np.sin(2*np.pi*frequency*r/1e9)
-    
     return new_r*np.cos(angle) + bh_x, new_r*np.sin(angle) + bh_y, blueshift, redshift, freq_factor
-
 # Параметры визуализации
 size = 1000
 bh_x, bh_y = size//2, size//2
 bh_radius = size//10
 frequency = 185  # ГГц
-
 # Создание изображения фона (звездное поле)
 x, y = np.meshgrid(np.arange(size), np.arange(size))
 background = np.random.rand(size, size) * 0.3
-
 # Расчет эффектов
 new_x, new_y, blueshift, redshift, freq_factor = black_hole_effect(x, y, bh_x, bh_y, bh_radius, frequency)
-
 # Создание финального изображения
 image = np.zeros((size, size, 3))
 for i in range(size):
@@ -26493,357 +17927,87 @@ for i in range(size):
             saturation = 0.8 - 0.6*redshift[i,j]
             value = background[i,j] * blueshift[i,j] * (1 + 0.5*freq_factor[i,j])
             image[ni, nj] = hsv_to_rgb([hue, saturation, value])
-
-# Визуализация
 plt.figure(figsize=(12, 10))
 plt.imshow(image)
 plt.title("Влияние излучения 185 ГГц на свет вблизи черной дыры\nСозвездие Лебедя (Cygnus X-1)")
 plt.axis('off')
 plt.savefig("black_hole_effect.png", dpi=300)
-plt.show()
-
 # Source: TPK---model/скрипт работы инж модели.txt
 #!/usr/bin/env python3
-"""
 ИСПРАВЛЕННЫЙ 3D ВИЗУАЛИЗАТОР ИНЖЕНЕРНОЙ МОДЕЛИ (Windows 11)
-"""
-
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.animation import FuncAnimation, PillowWriter
-from matplotlib.colors import LinearSegmentedColormap
-import logging
-from pathlib import Path
-import time
-import sys
-
-# Конфигурация системы
-CONFIG = {
-    "resolution": (1280, 720),
-    "dpi": 100,
-    "fps": 24,
-    "duration": 5,
-    "output_file": "engineering_model.gif",  # Используем GIF вместо MP4
-    "color_themes": {
-        "light": ["#000000", "#FFFF00"],
-        "thermal": ["#000000", "#FF4500"],
-        "quantum": ["#000000", "#00FFFF"]
-    }
-}
-
-# Настройка логирования
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler(Path.home() / 'Desktop' / 'model_vis.log'),
-        logging.StreamHandler()
-    ]
-)
-
-class PhysicsEngine:
-    """Упрощенный физический движок без зависимостей"""
-    def __init__(self):
-        self.light_wavelength = 236.0
-        self.thermal_phase = 38.0
-        self.time_steps = 150  # Уменьшено для быстрой работы
-        self.sim_time = 5.0
-        
-    def calculate(self):
-        """Основные расчеты"""
-        t = np.linspace(0, self.sim_time, self.time_steps)
-        
-        # Световой компонент
-        light = 1.8 * np.sin(2 * np.pi * t * self.light_wavelength / 100)
-        
-        # Тепловой компонент
-        thermal = 1.2 * np.cos(2 * np.pi * t * 0.5 + np.radians(self.thermal_phase))
-        
-        # Квантовый компонент
-        quantum = 2 + np.sqrt(light**2 + thermal**2)
-        quantum = 2 + (quantum - np.min(quantum)) / np.ptp(quantum) * 3
-        
-        # 3D координаты
-        angle = t * 2 * np.pi / self.sim_time
-        coords = {
-            'x_light': light * np.cos(angle),
-            'y_light': light * np.sin(angle),
-            'z_light': quantum,
-            'x_thermal': thermal * np.cos(angle + np.pi/2),
-            'y_thermal': thermal * np.sin(angle + np.pi/2),
-            'z_thermal': quantum * 0.7
-        }
-        
-        return t, light, thermal, quantum, coords
-
-class Visualizer:
-    """Визуализатор с использованием Pillow вместо FFmpeg"""
-    def __init__(self, data):
-        self.data = data
-        self.fig = plt.figure(figsize=(12, 6), facecolor='#111111')
-        self.setup_axes()
-        self.setup_artists()
-        
-    def setup_axes(self):
-        """Настройка осей"""
-        self.ax_main = self.fig.add_subplot(121, projection='3d')
-        self.ax_main.set_facecolor('#111111')
-        self.ax_main.set_xlim(-3, 3)
-        self.ax_main.set_ylim(-3, 3)
-        self.ax_main.set_zlim(0, 6)
-        self.ax_main.tick_params(colors='white')
-        
-        self.ax_light = self.fig.add_subplot(222)
-        self.ax_thermal = self.fig.add_subplot(224)
-        
-        for ax in [self.ax_light, self.ax_thermal]:
-            ax.set_facecolor('#111111')
-            ax.tick_params(colors='white')
-            ax.grid(True, alpha=0.2)
-        
-        self.ax_light.set_title('Light Component', color='yellow')
-        self.ax_thermal.set_title('Thermal Component', color='orange')
-
-    def setup_artists(self):
-        """Инициализация графиков"""
-        # 3D линии
-        self.light_line, = self.ax_main.plot([], [], [], 'y-', lw=1.5, alpha=0.8)
-        self.thermal_line, = self.ax_main.plot([], [], [], 'r-', lw=1.5, alpha=0.8)
-        self.quantum_dot = self.ax_main.plot([], [], [], 'bo', markersize=8)[0]
-        
-        # 2D графики
-        self.light_plot, = self.ax_light.plot([], [], 'y-', lw=1)
-        self.thermal_plot, = self.ax_thermal.plot([], [], 'r-', lw=1)
-        
-        # Информация
-        self.info_text = self.ax_main.text2D(
-            0.05, 0.95, '', transform=self.ax_main.transAxes,
-            color='white', bbox=dict(facecolor='black', alpha=0.7)
-        )
-
-    def update(self, frame):
-        """Обновление кадра"""
-        t, light, thermal, quantum, coords = self.data
-        
-        # 3D вид
-        self.light_line.set_data(coords['x_light'][:frame], coords['y_light'][:frame])
-        self.light_line.set_3d_properties(coords['z_light'][:frame])
-        
-        self.thermal_line.set_data(coords['x_thermal'][:frame], coords['y_thermal'][:frame])
-        self.thermal_line.set_3d_properties(coords['z_thermal'][:frame])
-        
-        if frame > 0:
-            self.quantum_dot.set_data([coords['x_light'][frame-1]], [coords['y_light'][frame-1]])
-            self.quantum_dot.set_3d_properties([coords['z_light'][frame-1]])
-        
-        # 2D графики
-        self.light_plot.set_data(t[:frame], light[:frame])
-        self.thermal_plot.set_data(t[:frame], thermal[:frame])
-        
-        # Информация
-        self.info_text.set_text(f"Time: {t[frame]:.1f}s\nQuantum: {quantum[frame]:.2f}")
-        
-        return [self.light_line, self.thermal_line, self.quantum_dot,
-                self.light_plot, self.thermal_plot, self.info_text]
-
-    def animate(self):
-        """Создание анимации"""
-        anim = FuncAnimation(
-            self.fig, self.update,
-            frames=len(self.data[0]),
-            interval=1000/CONFIG["fps"],
-            blit=True
-        )
-        
-        # Сохранение в GIF
-        output_path = Path.home() / 'Desktop' / CONFIG["output_file"]
-        anim.save(output_path, writer=PillowWriter(fps=CONFIG["fps"]))
-        
-        logging.info(f"Анимация сохранена как GIF: {output_path}")
-        plt.show()
-
-def main():
-    """Основная функция"""
-    try:
-        logging.info("Запуск визуализации...")
-        
-        # Расчет данных
-        physics = PhysicsEngine()
-        data = physics.calculate()
-        
-        # Визуализация
-        vis = Visualizer(data)
-        vis.animate()
-        
-        logging.info("Программа завершена успешно!")
-        
-    except Exception as e:
-        logging.error(f"Ошибка: {e}")
-        return 1
-    
-    return 0
-
-if __name__ == "__main__":
     sys.exit(main())
-
 # Source: TPK---model/удар протона.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.animation import FuncAnimation
-import os
-
 # Параметры модели
 PROTON_ENERGY = 500  # МэВ
 TARGET_DEPTH = 10    # Глубина мишени (см)
 IMPACT_POINTS = 5    # Количество ключевых точек удара
-
 def proton_impact():
     """Моделирование удара протона с 5 ключевыми точками"""
-    fig = plt.figure(figsize=(14, 10))
-    ax = fig.add_subplot(111, projection='3d')
-    
     # Создаем мишень (кристаллическая решетка)
     x_grid, y_grid = np.meshgrid(np.linspace(-2, 2, 15),
                                np.linspace(-2, 2, 15))
     z_grid = np.zeros_like(x_grid)
     ax.scatter(x_grid, y_grid, z_grid, c='blue', s=10, alpha=0.3, label='Атомы мишени')
-    
-    # Траектория протона
     t = np.linspace(0, TARGET_DEPTH, 100)
     x = 0.5 * np.sin(t)
     y = 0.5 * np.cos(t)
     z = t
-    
     # 5 ключевых точек взаимодействия
     impact_indices = [15, 35, 55, 75, 95]  # Равномерно распределены
     impact_energies = [350, 250, 150, 80, 30]  # Энергия в точках (МэВ)
-    
-    line, = ax.plot([], [], [], 'r-', lw=2, label='Траектория протона')
     proton = ax.scatter([], [], [], c='red', s=50, label='Протон')
     impacts = ax.scatter([], [], [], c='yellow', s=100, marker='*', 
                         label='Точки взаимодействия')
-    
-    # Настройки графика
     ax.set_xlim(-3, 3)
     ax.set_ylim(-3, 3)
     ax.set_zlim(0, TARGET_DEPTH)
-    ax.set_xlabel('X (см)')
-    ax.set_ylabel('Y (см)')
-    ax.set_zlabel('Глубина (см)')
     ax.set_title('Моделирование удара протона с 5 ключевыми точками', fontsize=14)
-    ax.legend()
-    
-    def init():
-        line.set_data([], [])
-        line.set_3d_properties([])
-        proton._offsets3d = ([], [], [])
         impacts._offsets3d = ([], [], [])
         return line, proton, impacts
-    
-    def update(frame):
         # Обновление позиции протона
         line.set_data(x[:frame], y[:frame])
         line.set_3d_properties(z[:frame])
         proton._offsets3d = ([x[frame]], [y[frame]], [z[frame]])
-        
         # Проверка на ключевые точки
         if frame in impact_indices:
             idx = impact_indices.index(frame)
             new_impact = np.array([[x[frame], y[frame], z[frame]]])
-            
             # Обновление точек взаимодействия
             if len(impacts._offsets3d[0]) > 0:
                 new_impacts = np.concatenate([
                     np.array(impacts._offsets3d).T,
                     new_impact
-                ])
-            else:
                 new_impacts = new_impact
-            
             impacts._offsets3d = (new_impacts[:,0], new_impacts[:,1], new_impacts[:,2])
             impacts.set_array(np.array(impact_energies[:len(new_impacts)]))
-        
-        return line, proton, impacts
-    
     ani = FuncAnimation(fig, update, frames=len(t),
-                       init_func=init, blit=False, interval=50)
-    
-    # Сохранение на рабочий стол
-    desktop = os.path.join(os.path.expanduser("~"), "Desktop")
     save_path = os.path.join(desktop, 'proton_impact_animation.gif')
-    ani.save(save_path, writer='pillow', fps=15, dpi=100)
-    print(f"Анимация сохранена: {save_path}")
     plt.close()
-
-if __name__ == "__main__":
     proton_impact()
-
 # Source: TPK---model/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: TPK---model/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: UDSCS_law/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 from matplotlib.widgets import Slider, Button, RadioButtons
-import pandas as pd
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.svm import SVR
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split, GridSearchCV
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sklearn.pipeline import Pipeline
-from sklearn.decomposition import PCA
-import tensorflow as tf
-from tensorflow.keras.models import Sequential, Model
 from tensorflow.keras.layers import Dense, LSTM, Input, Concatenate, Dropout, BatchNormalization
-from tensorflow.keras.optimizers import Adam
-from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
-import pickle
-import sqlite3
-from datetime import datetime
-import warnings
 from scipy.spatial.distance import cdist
-from scipy.optimize import minimize
 from tqdm import tqdm
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-import dash
-from dash import dcc, html
-from dash.dependencies import Input, Output, State
-warnings.filterwarnings('ignore')
-
 # ===================== КОНФИГУРАЦИЯ СИСТЕМЫ =====================
 class QuantumStabilityConfig:
-    def __init__(self):
-        # Физические параметры
         self.alpha = 0.82        # Коэффициент структурной связности [0.1-1.0]
         self.beta = 0.25         # Коэффициент пространственного затухания [0.01-1.0]
         self.gamma = 0.18        # Коэффициент квантовой связи [0.01-0.5]
         self.T = 310.0           # Температура системы [1-1000K]
         self.base_stability = 97 # Базовая стабильность [50-150]
         self.quantum_fluct = 0.1 # Уровень квантовых флуктуаций [0-0.5]
-        
         # Параметры ДНК-подобной структуры
         self.DNA_RADIUS = 1.2
         self.DNA_STEPS = 12
         self.DNA_RESOLUTION = 120
         self.DNA_HEIGHT_STEP = 0.28
         self.DNA_TORSION = 0.15  # Кручение спирали
-        # Параметры машинного обучения
         self.ml_model_type = 'quantum_ann'  # 'rf', 'svm', 'ann', 'quantum_ann'
-        self.use_quantum_correction = True
         self.use_entropy_correction = True
         self.use_topological_optimization = True
-        # Параметры визуализации
         self.dynamic_alpha = True  # Динамическая прозрачность в зависимости от стабильности
         self.enhanced_3d = True    # Улучшенное 3D отображение
         self.real_time_update = True # Обновление в реальном времени
@@ -26855,27 +18019,14 @@ class QuantumStabilityConfig:
         self.max_points_to_optimize = 5      # Макс. количество точек для оптимизации
 # ===================== КВАНТОВО-МЕХАНИЧЕСКАЯ МОДЕЛЬ =====================
 class QuantumStabilityModel:
-    def __init__(self, config):
-        self.config = config
-        self.ml_model = None
-        self.scaler = None
-        self.pca = None
-        self.setup_database()
-        self.load_or_train_model()
         self.setup_quantum_parameters()
     def setup_quantum_parameters(self):
         """Инициализация параметров для квантовых расчетов"""
         self.hbar = 1.0545718e-34  # Постоянная Дирака
         self.kB = 1.380649e-23     # Постоянная Больцмана
         self.quantum_states = 5    # Число учитываемых квантовых состояний
-    def setup_database(self):
-        """Инициализация базы данных с расширенной схемой"""
-        self.conn = sqlite3.connect(self.config.db_name)
-        cursor = self.conn.cursor()
         # Таблица параметров системы с квантовыми характеристиками
         cursor.execute('''CREATE TABLE IF NOT EXISTS quantum_system_params
-                         (id INTEGER PRIMARY KEY AUTOINCREMENT,
-                          timestamp DATETIME,
                           alpha REAL, beta REAL, gamma REAL,
                           temperature REAL, base_stability REAL,
                           quantum_fluct REAL, entropy REAL,
@@ -26884,8 +18035,6 @@ class QuantumStabilityModel:
                           total_stability REAL)''')
         # Таблица данных ML с квантовыми метриками
         cursor.execute('''CREATE TABLE IF NOT EXISTS quantum_ml_data
-                          x1 REAL, y1 REAL, z1 REAL,
-                          distance REAL, energy REAL,
                           quantum_phase REAL,
                           predicted_stability REAL,
                           uncertainty REAL)''')
@@ -26895,8 +18044,6 @@ class QuantumStabilityModel:
                           before_stability REAL,
                           after_stability REAL,
                           improvement REAL)''')
-        self.conn.commit()
-    
     def save_system_state(self, stability_metrics):
         """Сохраняет квантовое состояние системы"""
         cursor.execute('''INSERT INTO quantum_system_params 
@@ -26904,8 +18051,6 @@ class QuantumStabilityModel:
                           base_stability, quantum_fluct, entropy,
                           topological_stability, quantum_stability,
                           total_stability)
-                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
-                      (datetime.now(), self.config.alpha, self.config.beta, 
                        self.config.gamma, self.config.T, self.config.base_stability,
                        self.config.quantum_fluct, stability_metrics['entropy'],
                        stability_metrics['topological'], stability_metrics['quantum'],
@@ -26914,11 +18059,7 @@ class QuantumStabilityModel:
         """Сохраняет данные для ML с квантовыми характеристиками"""
         if uncertainties is None:
             uncertainties = np.zeros(len(X))
-            
-        for i in range(len(X)):
             x1, y1, z1, distance, phase = X[i]
-            energy = y[i]
-            pred_stab = predictions[i]
             uncertainty = uncertainties[i]
             cursor.execute('''INSERT INTO quantum_ml_data 
                              (x1, y1, z1, distance, energy,
@@ -26931,16 +18072,10 @@ class QuantumStabilityModel:
         cursor.execute('''INSERT INTO optimization_history
                          (timestamp, method, before_stability,
                           after_stability, improvement)
-                         VALUES (?, ?, ?, ?, ?)''',
                       (datetime.now(), method, before, after, improvement))
     def calculate_quantum_energy(self, distance):
         """Расчет энергии с учетом квантовых эффектов (многоуровневая модель)"""
         # Базовый расчет по классической модели
-        energy_factor = 3 * 5 / (4 + 1)  # = 15/5 = 3
-        stability_factor = 5 * (6 - 5) + 3  # = 5*1+3=8
-        base_energy = (self.config.base_stability * stability_factor / 
-                      (distance + 1) * energy_factor)
-        if self.config.use_quantum_correction:
             # Квантовые поправки (многоуровневая модель)
             quantum_terms = []
             for n in range(1, self.quantum_states + 1):
@@ -26951,7 +18086,6 @@ class QuantumStabilityModel:
                 quantum_terms.append(En * pn)
             quantum_correction = np.sum(quantum_terms) / self.quantum_states
             return base_energy * (1 + quantum_correction)
-        return base_energy
     def calculate_entropy_term(self, n_points):
         """Расчет энтропийного члена с поправками"""
         if self.config.use_entropy_correction:
@@ -26962,13 +18096,8 @@ class QuantumStabilityModel:
                                           0.5 - 0.5 * self.config.quantum_fluct]])
             return S_classical + S_quantum
         return self.kB * self.config.T * np.log(n_points + 1)
-    def calculate_integral_stability(self, critical_points, polaris_pos):
         """Расчет интегральной стабильности с квантовыми поправками"""
         # Топологическая связность (с учетом фрактальной размерности)
-        topological_term = 0
-        distances = []
-        for point in critical_points:
-            distance = np.linalg.norm(point - polaris_pos)
             distances.append(distance)
             # Фрактальная поправка к топологической связности
             fractal_correction = 1.0
@@ -26986,24 +18115,17 @@ class QuantumStabilityModel:
             quantum_term = (self.config.gamma * coherence * 
                           np.sqrt(len(critical_points)) * self.hbar
         total_stability = topological_term + entropy_term + quantum_term
-        return {
             'topological': topological_term,
             'entropy': entropy_term,
             'quantum': quantum_term,
             'total': total_stability
-        }
     def generate_quantum_training_data(self, n_samples=20000):
         """Генерация данных для обучения с квантовыми характеристиками"""
-        X = []
-        y = []
         # Генерируем случайные точки в пространстве с квантовыми фазами
-        x1_coords = np.random.uniform(-5, 5, n_samples)
-        y1_coords = np.random.uniform(-5, 5, n_samples)
         z1_coords = np.random.uniform(0, 15, n_samples)
         phases = np.random.uniform(0, 2*np.pi, n_samples)  # Квантовые фазы
         polaris_pos = np.array([0, 0, 10])  # Положение звезды
         for i in tqdm(range(n_samples), desc="Generating quantum training data"):
-            point = np.array([x1_coords[i], y1_coords[i], z1_coords[i]])
             energy = self.calculate_quantum_energy(distance)
             # Особенности для точек близких к критическим значениям
             if distance < 2.0:
@@ -27011,8 +18133,6 @@ class QuantumStabilityModel:
             elif distance > 8.0:
                 energy *= 0.8  # Ослабление на больших расстояниях
             X.append([x1_coords[i], y1_coords[i], z1_coords[i], distance, phases[i]])
-            y.append(energy)
-        return np.array(X), np.array(y)
     def create_quantum_ann(self, input_shape):
         """Создание квантово-вдохновленной нейронной сети"""
         inputs = Input(shape=(input_shape,))
@@ -27024,13 +18144,11 @@ class QuantumStabilityModel:
         quantum = Dense(64, activation='sin')(inputs)  # Периодическая активация
         quantum = Dense(64, activation='cos')(quantum)
         quantum = BatchNormalization()(quantum)
-        # Объединение ветвей
         merged = Concatenate()([x, quantum])
         # Дополнительные слои
         merged = Dense(256, activation='swish')(merged)
         merged = Dropout(0.4)(merged)
         merged = Dense(128, activation='swish')(merged)
-        # Выходной слой
         outputs = Dense(1)(merged)
         # Модель с неопределенностью (два выхода)
         uncertainty = Dense(1, activation='sigmoid')(merged)
@@ -27046,13 +18164,6 @@ class QuantumStabilityModel:
         return full_model
     def train_hybrid_model(self, X, y):
         """Обучение гибридной (физика + ML) модели"""
-        # Разделение данных
-        X_train, X_test, y_train, y_test = train_test_split(
-            X, y, test_size=0.2, random_state=42)
-        # Масштабирование данных
-        self.scaler = StandardScaler()
-        X_train_scaled = self.scaler.fit_transform(X_train)
-        X_test_scaled = self.scaler.transform(X_test)
         # Применение PCA для уменьшения размерности
         self.pca = PCA(n_components=0.95)
         X_train_pca = self.pca.fit_transform(X_train_scaled)
@@ -27063,13 +18174,9 @@ class QuantumStabilityModel:
             # Callbacks
             callbacks = [
                 EarlyStopping(patience=15, restore_best_weights=True),
-                ReduceLROnPlateau(factor=0.5, patience=5)
-            ]
             # Обучение
-            history = model.fit(
                 X_train_pca, y_train,
                 validation_split=0.2,
-                epochs=100,
                 batch_size=64,
                 callbacks=callbacks,
                 verbose=1)
@@ -27080,16 +18187,11 @@ class QuantumStabilityModel:
             print(f"Quantum ANN MSE: {mse:.4f}, R2: {r2:.4f}")
         elif self.config.ml_model_type == 'rf':
             # Random Forest с оптимизацией гиперпараметров
-            pipeline = Pipeline([
-                ('scaler', StandardScaler()),
                 ('pca', PCA()),
                 ('model', RandomForestRegressor())
-            ])
-            params = {
                 'pca__n_components': [0.85, 0.90, 0.95],
                 'model__n_estimators': [100, 200],
                 'model__max_depth': [None, 10, 20]
-            }
             model = GridSearchCV(pipeline, params, cv=3, scoring='neg_mean_squared_error')
             model.fit(X_train, y_train)
             y_pred = model.predict(X_test)
@@ -27100,42 +18202,27 @@ class QuantumStabilityModel:
             model.fit(X_train_scaled, y_train)
             y_pred = model.predict(X_test_scaled)
             print(f"SVM MSE: {mse:.4f}, R2: {r2:.4f}")
-        return model
-    def load_or_train_model(self):
         """Загрузка или обучение модели с расширенными возможностями"""
-        try:
-            # Попытка загрузить сохраненную модель
             if self.config.ml_model_type == 'quantum_ann':
                 self.ml_model = tf.keras.models.load_model('quantum_ann_model')
                 with open('quantum_ann_scaler.pkl', 'rb') as f:
-                    self.scaler = pickle.load(f)
                 with open('quantum_ann_pca.pkl', 'rb') as f:
                     self.pca = pickle.load(f)
-            else:
                 with open(f'{self.config.ml_model_type}_model.pkl', 'rb') as f:
-                    self.ml_model = pickle.load(f)
                 with open(f'{self.config.ml_model_type}_scaler.pkl', 'rb') as f:
-            print("ML модель успешно загружена")
-        except:
-            # Если модель не найдена, обучаем новую
-            print("Обучение новой ML модели...")
             X, y = self.generate_quantum_training_data()
                 self.ml_model = self.train_hybrid_model(X, y)
                 self.ml_model.save('quantum_ann_model')
                 with open('quantum_ann_scaler.pkl', 'wb') as f:
-                    pickle.dump(self.scaler, f)
                 with open('quantum_ann_pca.pkl', 'wb') as f:
                     pickle.dump(self.pca, f)
                 with open(f'{self.config.ml_model_type}_model.pkl', 'wb') as f:
-                    pickle.dump(self.ml_model, f)
                 with open(f'{self.config.ml_model_type}_scaler.pkl', 'wb') as f:
     def predict_with_uncertainty(self, X):
         """Прогнозирование с оценкой неопределенности"""
-            X_scaled = self.scaler.transform(X)
             X_pca = self.pca.transform(X_scaled)
             pred, uncertainty = self.ml_model.predict(X_pca)
             return pred.flatten(), uncertainty.flatten()
-        else:
             pred = self.ml_model.predict(X)
             return pred, np.zeros(len(pred))
     def physics_based_optimization(self, points, polaris_pos):
@@ -27173,83 +18260,47 @@ class QuantumStabilityModel:
         return physics_optimized[best_indices]
 # ===================== ИНТЕРАКТИВНАЯ ВИЗУАЛИЗАЦИЯ =====================
 class QuantumStabilityVisualizer:
-    def __init__(self, model):
-        self.model = model
-        self.config = model.config
-        self.setup_visualization()
         self.setup_dash_components()
         self.current_stability = 0
         self.optimization_history = []
-    def setup_visualization(self):
         """Инициализация расширенной визуализации"""
         self.fig = plt.figure(figsize=(18, 16))
-        self.ax = self.fig.add_subplot(111, projection='3d')
         plt.subplots_adjust(left=0.05, right=0.95, bottom=0.25, top=0.95)
         self.ax.set_title("Квантовая модель динамической стабильности", fontsize=20)
         self.ax.set_xlabel('Ось X', fontsize=12)
         self.ax.set_ylabel('Ось Y', fontsize=12)
         self.ax.set_zlabel('Ось Z', fontsize=12)
-        self.ax.grid(True)
         self.ax.xaxis.pane.fill = False
         self.ax.yaxis.pane.fill = False
         self.ax.zaxis.pane.fill = False
         # ===================== МОДЕЛЬ ДНК С КРУЧЕНИЕМ =====================
-        theta = np.linspace(0, 2 * np.pi * self.config.DNA_STEPS, 
-                           self.config.DNA_RESOLUTION * self.config.DNA_STEPS)
-        z = np.linspace(0, self.config.DNA_HEIGHT_STEP * self.config.DNA_STEPS, 
-                       self.config.DNA_RESOLUTION * self.config.DNA_STEPS)
         # Основные цепи ДНК с кручением
         self.x1 = self.config.DNA_RADIUS * np.sin(theta + self.config.DNA_TORSION * z)
         self.y1 = self.config.DNA_RADIUS * np.cos(theta + self.config.DNA_TORSION * z)
         self.x2 = self.config.DNA_RADIUS * np.sin(theta + np.pi + self.config.DNA_TORSION * z)
         self.y2 = self.config.DNA_RADIUS * np.cos(theta + np.pi + self.config.DNA_TORSION * z)
-        self.z = z
         # Визуализация цепей с динамической прозрачностью
-        self.dna_chain1, = self.ax.plot(self.x1, self.y1, self.z, 
                                        'b-', linewidth=2.0, alpha=0.9, label="Цепь ДНК 1")
-        self.dna_chain2, = self.ax.plot(self.x2, self.y2, self.z, 
                                        'g-', linewidth=2.0, alpha=0.9, label="Цепь ДНК 2")
-        # ===================== КРИТИЧЕСКИЕ ТОЧКИ =====================
         self.critical_indices = [2, 5, 9]  # Начальные критические точки
-        self.critical_points = []
-        self.connections = []
         self.energy_labels = []
-        # Создаем критические точки
-        for idx in self.critical_indices:
-            i = min(idx * self.config.DNA_RESOLUTION // 2, len(self.x1)-1)
-            point, = self.ax.plot([self.x1[i]], [self.y1[i]], [self.z[i]], 
                                  'ro', markersize=10, label="Критическая точка",
                                  markeredgewidth=1.5, markeredgecolor='black')
-            self.critical_points.append((point, i))
             # Добавляем метку энергии
             label = self.ax.text(self.x1[i], self.y1[i], self.z[i]+0.3, 
                                f"E: {0:.2f}", color='red', fontsize=8)
             self.energy_labels.append(label)
-        # ===================== ПОЛЯРНАЯ ЗВЕЗДА =====================
         self.polaris_pos = np.array([0, 0, max(self.z) + 7])
-        self.polaris, = self.ax.plot([self.polaris_pos[0]], [self.polaris_pos[1]], 
                                    [self.polaris_pos[2]], 'y*', markersize=30, 
-                                   label="Полярная звезда")
         # Линии связи ДНК-Звезда с градиентом цвета
-        for point, idx in self.critical_points:
-            i = idx
-            line, = self.ax.plot([self.x1[i], self.polaris_pos[0]], 
-                                [self.y1[i], self.polaris_pos[1]], 
-                                [self.z[i], self.polaris_pos[2]], 
                                 'c-', alpha=0.7, linewidth=1.5)
-            self.connections.append(line)
-        # ===================== ЭЛЕМЕНТЫ УПРАВЛЕНИЯ =====================
         # Слайдеры параметров с квантовыми характеристиками
-        self.ax_alpha = plt.axes([0.25, 0.25, 0.65, 0.03])
         self.alpha_slider = Slider(self.ax_alpha, 'α (топологическая связность)', 
                                   0.1, 1.0, valinit=self.config.alpha, valstep=0.01)
-        self.ax_beta = plt.axes([0.25, 0.20, 0.65, 0.03])
         self.beta_slider = Slider(self.ax_beta, 'β (пространственное затухание)', 
                                  0.01, 1.0, valinit=self.config.beta, valstep=0.01)
-        self.ax_gamma = plt.axes([0.25, 0.15, 0.65, 0.03])
         self.gamma_slider = Slider(self.ax_gamma, 'γ (квантовая связь)', 
                                   0.01, 0.5, valinit=self.config.gamma, valstep=0.01)
-        self.ax_temp = plt.axes([0.25, 0.10, 0.65, 0.03])
         self.temp_slider = Slider(self.ax_temp, 'Температура (K)', 
                                  1.0, 1000.0, valinit=self.config.T, valstep=1.0)
         self.ax_quantum = plt.axes([0.25, 0.05, 0.65, 0.03])
@@ -27259,19 +18310,13 @@ class QuantumStabilityVisualizer:
         self.ax_optimize = plt.axes([0.15, 0.01, 0.15, 0.04])
         self.optimize_btn = Button(self.ax_optimize, 'Оптимизировать')
         self.ax_reset = plt.axes([0.35, 0.01, 0.15, 0.04])
-        self.reset_btn = Button(self.ax_reset, 'Сброс')
         self.ax_method = plt.axes([0.02, 0.15, 0.15, 0.15])
         self.method_radio = RadioButtons(self.ax_method, 
                                        ('ML оптимизация', 'Физическая', 'Гибридная'),
                                        active=2)
-        # Текстовое поле для стабильности
         self.ax_text = plt.axes([0.55, 0.01, 0.4, 0.04])
-        self.ax_text.axis('off')
-        self.stability_text = self.ax_text.text(
-            0.5, 0.5, f"Стабильность системы: вычисление...", 
             ha='center', va='center', fontsize=12, color='blue')
         # Информационная панель с квантовыми метриками
-        info_text = (
             "Квантовая модель динамической стабильности v2.0\n"
             "1. α - топологическая связность (0.1-1.0)\n"
             "2. β - затухание взаимодействий (0.01-1.0)\n"
@@ -27279,23 +18324,15 @@ class QuantumStabilityVisualizer:
             "4. T - температура системы (1-1000K)\n"
             "5. Ψ - квантовые флуктуации (0-0.5)\n"
             "Выберите метод оптимизации и нажмите 'Оптимизировать'"
-        )
         self.ax.text2D(0.02, 0.80, info_text, transform=self.ax.transAxes, 
-                      bbox=dict(facecolor='white', alpha=0.8))
-        # Назначаем обработчики
         self.alpha_slider.on_changed(self.update_system_parameters)
         self.beta_slider.on_changed(self.update_system_parameters)
         self.gamma_slider.on_changed(self.update_system_parameters)
         self.temp_slider.on_changed(self.update_system_parameters)
         self.quantum_slider.on_changed(self.update_system_parameters)
         self.optimize_btn.on_clicked(self.optimize_system)
-        self.reset_btn.on_clicked(self.reset_system)
-        # Инициализация
         self.update_system()
-        # Легенда
         self.ax.legend(loc='upper right', fontsize=10)
-        # Начальный вид
-        self.ax.view_init(elev=30, azim=45)
     def setup_dash_components(self):
         """Инициализация компонентов Dash для расширенной визуализации"""
         self.app = dash.Dash(__name__)
@@ -27313,17 +18350,13 @@ class QuantumStabilityVisualizer:
                         {'label': 'Гибридный метод', 'value': 'hybrid'}
                     ],
                     value='hybrid'
-                )
-            ]),
             html.Button('Оптимизировать', id='optimize-button'),
             html.Div(id='optimization-result')
-        ])
         @self.app.callback(
             Output('optimization-result', 'children'),
             [Input('optimize-button', 'n_clicks')],
             [State('method-dropdown', 'value')]
         def run_optimization(n_clicks, method):
-            if n_clicks is None:
                 return ""
             before = self.current_stability
             self.optimize_system(method)
@@ -27332,18 +18365,11 @@ class QuantumStabilityVisualizer:
             return f"Оптимизация завершена. Улучшение стабильности: {improvement:.2f}%"
     def update_system_parameters(self, val):
         """Обновление параметров системы при изменении слайдеров"""
-        self.config.alpha = self.alpha_slider.val
-        self.config.beta = self.beta_slider.val
-        self.config.gamma = self.gamma_slider.val
-        self.config.T = self.temp_slider.val
         self.config.quantum_fluct = self.quantum_slider.val
         if self.config.real_time_update:
             self.update_system()
     def update_system(self, val=None):
         """Полное обновление системы с расчетом стабильности"""
-        # Получаем координаты критических точек
-        critical_coords = []
-            critical_coords.append(np.array([self.x1[i], self.y1[i], self.z[i]]))
         # Рассчитываем интегральную стабильность с квантовыми поправками
         stability_metrics = self.model.calculate_integral_stability(
             critical_coords, self.polaris_pos)
@@ -27370,10 +18396,7 @@ class QuantumStabilityVisualizer:
             self.dna_chain2.set_alpha(alpha)
             for line in self.connections:
                 line.set_alpha(alpha * 0.8)
-        # Сохраняем состояние системы
         self.model.save_system_state(stability_metrics)
-        # Перерисовываем
-        plt.draw()
     def optimize_system(self, event=None, method=None):
         """Оптимизация системы выбранным методом"""
         if method is None:
@@ -27399,27 +18422,14 @@ class QuantumStabilityVisualizer:
             optimized_indices = self.find_nearest_dna_points(optimized_points)
         else:  # hybrid
             optimized_points = self.model.hybrid_optimization(
-        # Удаляем старые критические точки и соединения
-        for point, _ in self.critical_points:
-            point.remove()
-        for line in self.connections:
-            line.remove()
         for label in self.energy_labels:
             label.remove()
-        # Создаем новые оптимизированные точки
         for idx in optimized_indices:
-            new_point, = self.ax.plot([self.x1[idx]], [self.y1[idx]], [self.z[idx]], 
                                      'mo', markersize=12, label="Оптимизированная точка",
                                      markeredgewidth=1.5, markeredgecolor='black')
-            self.critical_points.append((new_point, idx))
             label = self.ax.text(self.x1[idx], self.y1[idx], self.z[idx]+0.3, 
                                f"E: {0:.2f}", color='magenta', fontsize=9)
-            # Создаем новые соединения
-            new_line, = self.ax.plot([self.x1[idx], self.polaris_pos[0]], 
-                                    [self.y1[idx], self.polaris_pos[1]], 
-                                    [self.z[idx], self.polaris_pos[2]], 
                                     'm-', alpha=0.8, linewidth=2.0)
-            self.connections.append(new_line)
         # Обновляем систему и рассчитываем новую стабильность
         # Получаем стабильность после оптимизации
         optimized_coords = []
@@ -27435,21 +18445,13 @@ class QuantumStabilityVisualizer:
     def ml_optimization(self, current_indices):
         """Оптимизация с использованием ML модели"""
         print("Выполнение ML оптимизации...")
-        # Подготовка данных для прогнозирования
-        X_predict = []
-        for i in range(len(self.x1)):
                 np.array([self.x1[i], self.y1[i], self.z[i]]) - self.polaris_pos)
             X_predict.append([self.x1[i], self.y1[i], self.z[i], distance, 0])  # Фаза=0
-        X_predict = np.array(X_predict)
-        # Прогнозирование энергии для всех точек
         energies, uncertainties = self.model.predict_with_uncertainty(X_predict)
         # Исключаем текущие критические точки
-        mask = np.ones(len(energies), dtype=bool)
-        mask[current_indices] = False
         # Выбираем точки с максимальной энергией и низкой неопределенностью
         score = energies - 2 * uncertainties  # Штраф за высокую неопределенность
         top_indices = np.argpartition(-score[mask], self.config.max_points_to_optimize)[:self.config.max_points_to_optimize]
-        valid_indices = np.arange(len(energies))[mask][top_indices]
         return valid_indices
     def find_nearest_dna_points(self, points):
         """Находит ближайшие точки на ДНК к заданным координатам"""
@@ -27457,54 +18459,18 @@ class QuantumStabilityVisualizer:
         distances = cdist(points, dna_points)
         nearest_indices = np.argmin(distances, axis=1)
         return nearest_indices
-    def reset_system(self, event):
-        """Сброс системы к начальному состоянию"""
-        # Создаем начальные критические точки
-        # Создаем соединения
-        # Сбрасываем слайдеры
-        self.alpha_slider.reset()
-        self.beta_slider.reset()
-        self.gamma_slider.reset()
-        self.temp_slider.reset()
         self.quantum_slider.reset()
-        # Обновляем систему
-        print("Система сброшена к начальному состоянию.")
-# ===================== ОСНОВНАЯ ПРОГРАММА =====================
-if __name__ == "__main__":
-    # Инициализация конфигурации и модели
     config = QuantumStabilityConfig()
     model = QuantumStabilityModel(config)
-    # Запуск визуализации
     visualizer = QuantumStabilityVisualizer(model)
     # Запуск Dash приложения в отдельном потоке
-    import threading
     dash_thread = threading.Thread(target=visualizer.app.run_server, daemon=True)
     dash_thread.start()
-    plt.show()
-
-
 # Source: UDSCS_law/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: UDSCS_law/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: Universal-Physical-Law/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.integrate import odeint
-from scipy.optimize import curve_fit
-import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error
-import warnings
-warnings.filterwarnings('ignore')
-
 # ========== КОНСТАНТЫ И ДОПУЩЕНИЯ ==========
-"""
 ДОПУЩЕНИЯ МОДЕЛИ:
 1. Температурные эффекты учитываются через линейные поправки
 2. Стохастический член моделируется нормальным распределением
@@ -27518,17 +18484,12 @@ materials_db = {
     'graphene': {'lambda_range': (7.0, 8.28), 'Ec': 2.5e-3, 'color': 'green'},
     'nitinol': {'lambda_range': (8.2, 8.35), 'Ec': 0.1, 'color': 'blue'},
     'quartz': {'lambda_range': (5.0, 9.0), 'Ec': 0.05, 'color': 'orange'}
-}
 # ========== БАЗОВАЯ МОДЕЛЬ ==========
 class UniversalTopoEnergyModel:
-    def __init__(self):
         self.alpha = 1/137
         self.beta = 0.1
-        self.ml_model = None
-        
     def potential(self, theta, lambda_val, T=300, material='graphene'):
         """Модифицированный потенциал Ландау-Гинзбурга с температурной поправкой"""
-        theta_rad = np.deg2rad(theta)
         theta_c_rad = np.deg2rad(theta_c)
         Ec = materials_db[material]['Ec']
         # Температурные поправки
@@ -27548,7 +18509,6 @@ class UniversalTopoEnergyModel:
         return - (1/self.alpha) * dV_dtheta + thermal_noise
 # ========== ЭКСПЕРИМЕНТАЛЬНЫЕ ДАННЫЕ ==========
 class ExperimentalDataLoader:
-    @staticmethod
     def load(material):
         """Загрузка экспериментальных данных из различных источников"""
         if material == 'graphene':
@@ -27558,28 +18518,23 @@ class ExperimentalDataLoader:
                 'theta': [320, 305, 290, 275, 240, 220],
                 'T': [300, 300, 300, 350, 350, 400],
                 'Kx': [0.92, 0.85, 0.78, 0.65, 0.55, 0.48]
-            })
         elif material == 'nitinol':
             # Acta Materialia 188, 274-283 (2020)
                 'lambda': [8.2, 8.25, 8.28, 8.3, 8.35],
                 'theta': [211, 200, 149, 180, 185],
                 'T': [300, 300, 350, 350, 400]
-        else:
             raise ValueError(f"Нет данных для материала {material}")
 # ========== МОДЕЛИРОВАНИЕ И АНАЛИЗ ==========
 class ModelAnalyzer:
         self.model = UniversalTopoEnergyModel()
         self.data_loader = ExperimentalDataLoader()
-    
     def simulate_evolution(self, material, n_runs=10):
         """Многократное моделирование с усреднением"""
         data = self.data_loader.load(material)
         lambda_range = np.linspace(min(data['lambda']), max(data['lambda']), 100)
-        results = {}
         for T in sorted(data['T'].unique()):
             theta_avg, theta_std = self._run_multiple(lambda_range, 340.5, T, material, n_runs)
             results[T] = (lambda_range, theta_avg, theta_std)
-        return results
     def _run_multiple(self, lambda_range, theta0, T, material, n_runs):
         solutions = []
         for _ in range(n_runs):
@@ -27593,12 +18548,9 @@ class ModelAnalyzer:
         y = data['theta'].values
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
         model = RandomForestRegressor(n_estimators=100)
-        model.fit(X_train, y_train)
-        y_pred = model.predict(X_test)
         mae = mean_absolute_error(y_test, y_pred)
         print(f"MAE для {material}: {mae:.2f} градусов")
         self.model.ml_model = model
-        return model
 # ========== ВИЗУАЛИЗАЦИЯ ==========
 class ResultVisualizer:
     def plot_comparison(analyzer, material):
@@ -27612,7 +18564,6 @@ class ResultVisualizer:
                     label=f'Модель, T={T}K')
             plt.fill_between(lambda_range, theta_avg-theta_std, 
                             theta_avg+theta_std, alpha=0.2, color=color)
-            
             exp_subset = data[data['T'] == T]
             plt.errorbar(exp_subset['lambda'], exp_subset['theta'], 
                         yerr=5, fmt='o', capsize=5, color=color,
@@ -27620,13 +18571,8 @@ class ResultVisualizer:
         plt.xlabel('λ', fontsize=12)
         plt.ylabel('θ (градусы)', fontsize=12)
         plt.title(f'Сравнение модели с экспериментом для {material}', fontsize=14)
-        plt.legend()
-        plt.grid(True)
-        plt.show()
     def plot_3d_potential(model, material, T=300):
         """3D визуализация потенциала"""
-        fig = plt.figure(figsize=(14, 10))
-        ax = fig.add_subplot(111, projection='3d')
         theta = np.linspace(0, 360, 100)
         lambda_val = np.linspace(*materials_db[material]['lambda_range'], 100)
         Theta, Lambda = np.meshgrid(theta, lambda_val)
@@ -27673,40 +18619,17 @@ def analyze_nitinol_phase_transition(model):
     plt.xlabel('λ')
     plt.ylabel('θ (градусы)')
     plt.title('Фазовый переход в нитиноле')
-    plt.legend()
     plt.grid()
-    plt.show()
 # ========== ЗАПУСК АНАЛИЗА ==========
-if __name__ == "__main__":
     materials_to_analyze = ['graphene', 'nitinol']
     full_analysis(materials_to_analyze)
-
-
 # Source: Universal-Physical-Law/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: Universal-Physical-Law/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
-
 # Source: UniversalNPSolver-model-/Simulation 1.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.neural_network import MLPRegressor
-from scipy.optimize import minimize
-import time
-import json
-import os
-
 class UniversalNPSolver:
-    def __init__(self):
         # База знаний для самообучения
         self.knowledge_base = "knowledge_db.json"
         self.load_knowledge()
-        
         # Параметры спирали
         self.spiral_params = {
             'base_radius': 100,     # Базовый радиус спирали
@@ -27714,84 +18637,62 @@ class UniversalNPSolver:
             'twist_factor': 0.2,    # Фактор закручивания
             'tilt_angle': 31,       # Угол наклона (31 градус)
             'rotation': 180         # Разворот (180 градусов)
-        }
-        
         # ML модели для оптимизации
         self.topology_optimizer = MLPRegressor(hidden_layer_sizes=(100, 50))
         self.platform_selector = RandomForestRegressor()
         self.error_corrector = MLPRegressor(hidden_layer_sizes=(50, 25))
-        
         # Инициализация моделей
         self.initialize_models()
-
     def load_knowledge(self):
         """Загрузка базы знаний из файла"""
         if os.path.exists(self.knowledge_base):
             with open(self.knowledge_base, 'r') as f:
                 self.knowledge = json.load(f)
-        else:
             self.knowledge = {
                 'problems': {},
                 'solutions': {},
                 'performance_stats': {}
-            }
-    
     def save_knowledge(self):
         """Сохранение базы знаний в файл"""
         with open(self.knowledge_base, 'w') as f:
             json.dump(self.knowledge, f, indent=2)
-    
     def initialize_models(self):
         """Инициализация ML моделей на основе имеющихся знаний"""
         # Здесь должна быть логика загрузки предобученных моделей
         # В демо-версии просто инициализируем "пустые" модели
-        pass
-    
     def geometric_encoder(self, problem):
         """Преобразование задачи в геометрическую модель"""
         problem_type = problem['type']
         size = problem['size']
-        
         # Генерация параметрической спирали
         t = np.linspace(0, 20 * np.pi, 1000)
         r = self.spiral_params['base_radius'] * (1 - t/(20*np.pi))
-        
         # Преобразование с учетом угла наклона и разворота
         tilt = np.radians(self.spiral_params['tilt_angle'])
         rotation = np.radians(self.spiral_params['rotation'])
-        
         x = r * np.sin(t + rotation)
         y = r * np.cos(t + rotation) * np.cos(tilt) - t * self.spiral_params['height_factor'] * np.sin(tilt)
         z = r * np.cos(t + rotation) * np.sin(tilt) + t * self.spiral_params['height_factor'] * np.cos(tilt)
-        
         return {'x': x, 'y': y, 'z': z, 't': t, 'problem_type': problem_type, 'size': size}
-    
     def physical_solver(self, topology, method='hybrid'):
         """Решение задачи на геометрической модели"""
         # P-точки (базовые параметры)
         p_points = self.identify_p_points(topology)
-        
         # NP-точки (сложные параметры)
         np_points = self.identify_np_points(topology, p_points)
-        
         # Оптимизационное решение
         if method == 'gradient':
             solution = self.gradient_optimization(topology, np_points)
         elif method == 'evolutionary':
             solution = self.evolutionary_optimization(topology, np_points)
-        else:  # hybrid
             solution = self.hybrid_optimization(topology, np_points)
-        
         # Сохранение решения в базе знаний
         problem_id = f"{topology['problem_type']}_{topology['size']}"
         self.knowledge['solutions'][problem_id] = {
             'solution': solution,
             'timestamp': time.time(),
             'method': method
-        }
-        
         return solution
-    
     def identify_p_points(self, topology):
         """Идентификация P-точек (базовые параметры)"""
         # В реальной реализации здесь сложная логика идентификации
@@ -27800,40 +18701,28 @@ class UniversalNPSolver:
             {'index': 100, 'type': 'base', 'value': topology['x'][100]},
             {'index': 400, 'type': 'height', 'value': topology['z'][400]},
             {'index': 700, 'type': 'angle', 'value': topology['t'][700]}
-        ]
-    
     def identify_np_points(self, topology, p_points):
         """Идентификация NP-точек (сложные параметры)"""
         # Здесь должна быть сложная аналитическая логика
         # Для демо - точки, связанные с числами из пирамиды
-        return [
             {'index': 185, 'type': 'key', 'value': 185},
             {'index': 236, 'type': 'rhythm', 'value': 236},
             {'index': 38, 'type': 'tunnel', 'value': 38},
             {'index': 451, 'type': 'fire', 'value': 451}
-        ]
-    
     def hybrid_optimization(self, topology, np_points):
         """Гибридный метод оптимизации"""
         # Градиентная оптимизация
         initial_guess = [point['value'] for point in np_points]
         bounds = [(val*0.5, val*1.5) for point in np_points for val in [point['value']]]
-        
-        result = minimize(
             self.optimization_target,
             initial_guess,
             args=(topology, np_points),
-            method='L-BFGS-B',
             bounds=bounds,
             options={'maxiter': 1000}
-        )
-        
         # Эволюционная оптимизация для уточнения
         if not result.success:
             return self.evolutionary_optimization(topology, np_points)
-        
         return result.x
-    
     def optimization_target(self, params, topology, np_points):
         """Целевая функция для оптимизации"""
         # Рассчитываем отклонение от целевых точек
@@ -27843,60 +18732,46 @@ class UniversalNPSolver:
             target = point['value']
             calculated = self.calculate_point_value(params[i], topology, idx)
             error += (target - calculated)**2
-        
         return error
-    
     def calculate_point_value(self, param, topology, index):
         """Расчет значения точки на спирали"""
         # В реальной реализации сложная функция
         # Для демо - линейная интерполяция
         return topology['x'][index] * param
-    
     def evolutionary_optimization(self, topology, np_points):
         """Эволюционная оптимизация"""
         # Упрощенная реализация
         best_solution = None
         best_error = float('inf')
-        
         for _ in range(1000):
             candidate = [point['value'] * np.random.uniform(0.8, 1.2) for point in np_points]
             error = self.optimization_target(candidate, topology, np_points)
-            
             if error < best_error:
                 best_error = error
                 best_solution = candidate
-        
         return best_solution
-    
     def verify_solution(self, solution, topology):
         """Верификация решения"""
         # Проверка соответствия ожидаемым параметрам
         verification_passed = True
         verification_report = {}
-        
         for i, point in enumerate(self.identify_np_points(topology, [])):
             expected = point['value']
             actual = solution[i]
             tolerance = expected * 0.05  # 5% допуск
-            
             verification_report[point['type']] = {
                 'expected': expected,
                 'actual': actual,
                 'deviation': abs(expected - actual),
                 'tolerance': tolerance,
                 'passed': abs(expected - actual) <= tolerance
-            }
-            
             if not verification_report[point['type']]['passed']:
                 verification_passed = False
-        
         # Автокоррекция при необходимости
         if not verification_passed:
             corrected_solution = self.auto_correct(solution, verification_report)
             return self.verify_solution(corrected_solution, topology)
-        
         return verification_passed, verification_report
-    
     def auto_correct(self, solution, verification_report):
         """Автоматическая коррекция решения"""
         corrected = solution.copy()
@@ -27905,52 +18780,36 @@ class UniversalNPSolver:
                 # Простая коррекция: движение к ожидаемому значению
                 correction_factor = 0.5 if report['deviation'] > report['expected'] * 0.1 else 0.2
                 corrected[i] = (1 - correction_factor) * corrected[i] + correction_factor * report['expected']
-        
-        return corrected
-    
     def visualize_solution(self, topology, solution, np_points):
         """3D визуализация решения"""
-        fig = plt.figure(figsize=(14, 10))
-        ax = fig.add_subplot(111, projection='3d')
-        
         # Отображение спирали
         ax.plot(topology['x'], topology['y'], topology['z'], 'b-', alpha=0.6, label='Спираль решения')
-        
         # P-точки
-        p_points = self.identify_p_points(topology)
         p_x = [topology['x'][p['index']] for p in p_points]
         p_y = [topology['y'][p['index']] for p in p_points]
         p_z = [topology['z'][p['index']] for p in p_points]
         ax.scatter(p_x, p_y, p_z, c='green', s=100, marker='o', label='P-точки')
-        
         # NP-точки
         np_x = [topology['x'][p['index']] for p in np_points]
         np_y = [topology['y'][p['index']] for p in np_points]
         np_z = [topology['z'][p['index']] for p in np_points]
         ax.scatter(np_x, np_y, np_z, c='red', s=150, marker='^', label='NP-точки')
-        
         # Решение
         sol_x = [topology['x'][i] for i in [185, 236, 38, 451]]
         sol_y = [topology['y'][i] for i in [185, 236, 38, 451]]
         sol_z = [solution[i] for i in range(len(solution))]  # Z-координата из решения
         ax.scatter(sol_x, sol_y, sol_z, c='gold', s=200, marker='*', label='Решение')
-        
         # Соединение точек решения
         for i in range(len(sol_x) - 1):
             ax.plot([sol_x[i], sol_x[i+1]], [sol_y[i], sol_y[i+1]], [sol_z[i], sol_z[i+1]], 
                     'm--', linewidth=2)
-        
         # Настройки визуализации
         ax.set_title(f"Решение NP-задачи: {topology['problem_type']} (Размер: {topology['size']})", fontsize=14)
         ax.set_xlabel('Ось X')
         ax.set_ylabel('Ось Y')
         ax.set_zlabel('Ось Z')
-        ax.legend()
-        
         # Сохранение и отображение
         plt.savefig(f"solution_{topology['problem_type']}_{topology['size']}.png")
-        plt.show()
-    
     def self_improve(self):
         """Процесс самообучения системы"""
         # Анализ последних решений
@@ -27959,16 +18818,12 @@ class UniversalNPSolver:
             key=lambda x: x[1]['timestamp'],
             reverse=True
         )[:10]  # Последние 10 решений
-        
         # Оптимизация параметров спирали
         self.optimize_spiral_params(recent_solutions)
-        
         # Переобучение ML моделей
         self.retrain_models(recent_solutions)
-        
         # Сохранение обновленных знаний
         self.save_knowledge()
-    
     def optimize_spiral_params(self, solutions):
         """Оптимизация параметров спирали на основе последних решений"""
         # Упрощенная реализация - случайный поиск
@@ -27976,107 +18831,73 @@ class UniversalNPSolver:
             current_value = self.spiral_params[param]
             new_value = current_value * np.random.uniform(0.95, 1.05)
             self.spiral_params[param] = new_value
-    
     def retrain_models(self, solutions):
         """Переобучение ML моделей на новых данных"""
         # В реальной системе здесь было бы извлечение признаков и обучение
         # Для демо - просто логируем
         print(f"Переобучение моделей на {len(solutions)} примерах...")
-    
     def full_cycle(self, problem):
         """Полный цикл решения задачи"""
         print(f"\n{'='*40}")
         print(f"Начало решения задачи: {problem['type']} (Размер: {problem['size']})")
         print(f"{'='*40}")
-        
         # Шаг 1: Геометрическое кодирование
         start_time = time.time()
         topology = self.geometric_encoder(problem)
         encode_time = time.time() - start_time
         print(f"Геометрическое кодирование завершено за {encode_time:.4f} сек")
-        
         # Шаг 2: Физическое решение
-        start_time = time.time()
         solution = self.physical_solver(topology)
         solve_time = time.time() - start_time
         print(f"Физическое решение найдено за {solve_time:.4f} сек")
-        
         # Шаг 3: Верификация
-        start_time = time.time()
         verification_passed, report = self.verify_solution(solution, topology)
         verify_time = time.time() - start_time
-        
         if verification_passed:
             print(f"Верификация пройдена успешно за {verify_time:.4f} сек")
-        else:
             print(f"Верификация выявила ошибки за {verify_time:.4f} сек")
             for point, data in report.items():
                 status = "ПРОЙДЕНА" if data['passed'] else "ОШИБКА"
                 print(f" - {point}: {status} (Ожидалось: {data['expected']:.2f}, Получено: {data['actual']:.2f})")
-        
         # Шаг 4: Визуализация
         np_points = self.identify_np_points(topology, [])
         self.visualize_solution(topology, solution, np_points)
-        
         # Шаг 5: Самообучение
         self.self_improve()
-        
         return solution, verification_passed
-
 # =============================================================================
-# Пример использования
-# =============================================================================
-
-if __name__ == "__main__":
     # Инициализация решателя
     solver = UniversalNPSolver()
-    
     # Определение задач для решения
     problems = [
         {'type': 'SAT', 'size': 100},
         {'type': 'TSP', 'size': 50},
         {'type': 'Crypto', 'size': 256}
-    ]
-    
     # Решение каждой задачи
     for problem in problems:
         solution, passed = solver.full_cycle(problem)
-        
         # Дополнительная аналитика
         if passed:
             print("Решение верифицировано успешно!")
             print("Оптимальные параметры:", solution)
-        else:
             print("Решение требует дополнительной оптимизации")
-        
         print("\n" + "="*60 + "\n")
-    
     # Финальное сохранение знаний
     solver.save_knowledge()
     print("База знаний успешно сохранена")
-
 # Source: UniversalNPSolver-model-/Simulation 2.txt
-import pandas as pd
-import matplotlib.pyplot as plt
-import numpy as np
-import os
-import json
 from scipy.stats import linregress
-
 # Настройка стиля
 plt.style.use('ggplot')
 plt.rcParams['figure.figsize'] = (12, 8)
-
 # Создаем папку для результатов
 os.makedirs(os.path.expanduser('~/Desktop/np_solver_viz'), exist_ok=True)
-
 # Генерация тестовых данных если нет реальных
 def generate_sample_df():
     """Создает пример DataFrame для анализа"""
     np.random.seed(42)
     sizes = np.random.randint(50, 500, 50)
     types = np.random.choice(['SAT', 'TSP', 'Crypto', 'Optimization'], 50)
-    
     df = pd.DataFrame({
         'problem_type': types,
         'size': sizes,
@@ -28084,77 +18905,57 @@ def generate_sample_df():
         'accuracy': np.clip(0.7 + sizes/1000 + np.random.normal(0, 0.1, 50), 0, 1),
         'energy_consumption': sizes * np.random.uniform(0.5, 2.0, 50),
         'method': np.random.choice(['Hybrid', 'Evolutionary', 'ML'], 50)
-    })
-    
     return df
-
 # Основная функция анализа
 def perform_analysis():
     print("Выполнение анализа данных...")
-    
     # Пытаемся загрузить реальные данные
-    try:
         with open('knowledge_db.json') as f:
             data = json.load(f)
             df = pd.DataFrame(data['solutions']).T
-    except:
         print("Файл данных не найден, использую тестовые данные")
         df = generate_sample_df()
-    
     # 1. Основные графики
     fig, axes = plt.subplots(2, 2, figsize=(16, 12))
-    
     # График 1: Точность по типам задач
     df.boxplot(column='accuracy', by='problem_type', ax=axes[0,0])
     axes[0,0].set_title('Точность решения по типам задач')
     axes[0,0].set_xlabel('Тип задачи')
     axes[0,0].set_ylabel('Точность')
-    
     # График 2: Время решения от размера
     for p_type in df['problem_type'].unique():
         subset = df[df['problem_type'] == p_type]
         axes[0,1].scatter(subset['size'], subset['solution_time'], label=p_type)
-        
         # Линия тренда
         if len(subset) > 2:
             slope, intercept, _, _, _ = linregress(subset['size'], subset['solution_time'])
             x = np.linspace(subset['size'].min(), subset['size'].max(), 100)
             axes[0,1].plot(x, slope*x + intercept, '--')
-    
     axes[0,1].set_title('Зависимость времени от размера задачи')
     axes[0,1].set_xlabel('Размер задачи')
     axes[0,1].set_ylabel('Время решения (сек)')
     axes[0,1].legend()
     axes[0,1].set_yscale('log')
-    
     # График 3: Энергопотребление
     scatter = axes[1,0].scatter(
         df['size'], df['energy_consumption'], 
         c=df['accuracy'], cmap='viridis',
         s=df['solution_time']/10, alpha=0.7
-    )
     axes[1,0].set_title('Энергопотребление vs Размер задачи')
     axes[1,0].set_xlabel('Размер задачи')
     axes[1,0].set_ylabel('Энергопотребление')
     plt.colorbar(scatter, ax=axes[1,0], label='Точность')
-    
     # График 4: Сравнение методов
     if 'method' in df.columns:
         df.groupby('method')['accuracy'].mean().plot(
             kind='bar', ax=axes[1,1], color=['green', 'blue', 'red']
-        )
         axes[1,1].set_title('Средняя точность по методам решения')
         axes[1,1].set_ylabel('Точность')
-    
-    plt.tight_layout()
     main_plot_path = os.path.expanduser('~/Desktop/np_solver_viz/main_analysis.png')
     plt.savefig(main_plot_path, dpi=150)
-    plt.close()
     print(f"Основные графики сохранены: {main_plot_path}")
-    
     # 2. Дополнительные графики
     plt.figure(figsize=(12, 6))
-    
     # График точности от времени
     plt.subplot(1, 2, 1)
     sns.regplot(x='solution_time', y='accuracy', data=df, 
@@ -28162,89 +18963,58 @@ def perform_analysis():
     plt.title('Точность от времени решения')
     plt.xlabel('Время решения (сек)')
     plt.ylabel('Точность')
-    
     # График распределения времени
     plt.subplot(1, 2, 2)
     plt.hist(df['solution_time'], bins=15, color='skyblue', edgecolor='black')
     plt.title('Распределение времени решения')
     plt.xlabel('Время (сек)')
     plt.ylabel('Частота')
-    
-    plt.tight_layout()
     extra_plot_path = os.path.expanduser('~/Desktop/np_solver_viz/extra_analysis.png')
     plt.savefig(extra_plot_path, dpi=150)
-    plt.close()
     print(f"Дополнительные графики сохранены: {extra_plot_path}")
-
-if __name__ == "__main__":
     perform_analysis()
-
 # Source: UniversalNPSolver-model-/Simulation 3.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.animation import FuncAnimation
-import os
-
 # Создаем папку для сохранения на рабочем столе
 os.makedirs(os.path.expanduser('~/Desktop/np_solver_3d'), exist_ok=True)
-
 # Генерация данных спирали
 def generate_spiral():
     t = np.linspace(0, 20*np.pi, 1000)
     r = 100 * (1 - t/(20*np.pi))
-    
     # Параметры спирали (31° наклон, 180° поворот)
     tilt = np.radians(31)
     rotation = np.radians(180)
-    
     x = r * np.sin(t + rotation)
     y = r * np.cos(t + rotation) * np.cos(tilt) - t*0.5*np.sin(tilt)
     z = r * np.cos(t + rotation) * np.sin(tilt) + t*0.5*np.cos(tilt)
-    
     return x, y, z
-
 # Создаем 3D анимацию
 def create_animation():
     fig = plt.figure(figsize=(10, 8))
-    ax = fig.add_subplot(111, projection='3d')
-    
     # Генерируем данные
     x, y, z = generate_spiral()
-    
     # Настройка границ
     margin = 20
     ax.set_xlim(min(x)-margin, max(x)+margin)
     ax.set_ylim(min(y)-margin, max(y)+margin)
     ax.set_zlim(min(z)-margin, max(z)+margin)
-    
     # Создаем элементы визуализации
     line, = ax.plot([], [], [], 'b-', alpha=0.6)
     point = ax.scatter([], [], [], c='r', s=50)
     p_points = ax.scatter([], [], [], c='g', s=80, label='P-точки')
     np_points = ax.scatter([], [], [], c='m', s=100, marker='^', label='NP-точки')
-    
     # Добавляем легенду
-    ax.legend()
-    
     # Функция инициализации
-    def init():
-        line.set_data([], [])
-        line.set_3d_properties([])
         point._offsets3d = ([], [], [])
         p_points._offsets3d = ([], [], [])
         np_points._offsets3d = ([], [], [])
         return line, point, p_points, np_points
-    
     # Функция анимации
     def animate(i):
         # Обновляем спираль
         line.set_data(x[:i], y[:i])
         line.set_3d_properties(z[:i])
-        
         # Обновляем текущую позицию
         point._offsets3d = ([x[i]], [y[i]], [z[i]])
-        
         # Добавляем P-точки после 1/3 анимации
         if i > len(x)//3:
             p_indices = [100, 400, 700]  # Индексы P-точек
@@ -28252,7 +19022,6 @@ def create_animation():
             p_y = [y[idx] for idx in p_indices]
             p_z = [z[idx] for idx in p_indices]
             p_points._offsets3d = (p_x, p_y, p_z)
-        
         # Добавляем NP-точки после 2/3 анимации
         if i > 2*len(x)//3:
             np_indices = [185, 236, 38, 451]  # Индексы NP-точек
@@ -28260,25 +19029,16 @@ def create_animation():
             np_y = [y[idx] for idx in np_indices]
             np_z = [z[idx] for idx in np_indices]
             np_points._offsets3d = (np_x, np_y, np_z)
-        
-        return line, point, p_points, np_points
-    
     # Создаем анимацию
     anim = FuncAnimation(
         fig, animate, init_func=init,
         frames=len(x), interval=20,
         blit=True
-    )
-    
     # Сохраняем анимацию
     save_path = os.path.expanduser('~/Desktop/np_solver_3d/animation.gif')
     anim.save(save_path, writer='pillow', fps=30, dpi=100)
     print(f"Анимация успешно сохранена: {save_path}")
-    plt.close()
-
-if __name__ == "__main__":
     create_animation()
-
 # Source: UniversalNPSolver-model-/Simulation 4.txt
 модель UniversalNPSolver 
 def plot_betti_growth(problem_type):
@@ -28287,47 +19047,29 @@ def plot_betti_growth(problem_type):
     plt.axhline(y=data['P_class'], color='r', linestyle='--', label='P-задачи')
     plt.xlabel('Размер задачи (n)')
     plt.ylabel('rank $H_1$')
-    plt.legend()
 Компонент	Минимальные требования	Рекомендуемые
 CPU	8 ядер (Intel Xeon)	16+ ядер (AMD EPYC)
 GPU	NVIDIA RTX 3090	NVIDIA A100 (CUDA 11.7)
 RAM	32 ГБ	128 ГБ
-bash
 docker build -t np-solver .
 docker run -it --gpus all np-solver python solve.py --problem 3-SAT --n 200
  Проверка роста H1 для 3-SAT vs 2-SAT
 from gudhi import SimplexTree
-import numpy as np
-
 def build_complex(formula):
     st = SimplexTree()
     for clause in formula:
         st.insert(clause)  # Добавляем симплексы для клауз
     st.compute_persistence()
     return st.betti_numbers()[1]  # Возвращаем rank H1
-
 # Для 3-SAT: betti_number растет экспоненциально с n
 # Для 2-SAT: betti_number = 0
 Такой подход хотя бы формально проверяем. Пирамиды оставим для истории искусств 😉.
-
 2. Полный код модели
-python
-import numpy as np
-import matplotlib.pyplot as plt
 from gudhi import SimplexTree, RipsComplex
-from sklearn.ensemble import GradientBoostingRegressor
-from scipy.optimize import minimize
-import plotly.graph_objects as go
-from tqdm import tqdm
-import logging
-import json
 import hashlib
-
 # --- 1. Топологический кодировщик ---
 class TopologicalEncoder:
-    def __init__(self):
         self.logger = logging.getLogger("TopologicalEncoder")
-        
     def build_simplicial_complex(self, formula):
         """Строит симплициальный комплекс для булевой формулы (3-SAT)."""
         st = SimplexTree()
@@ -28335,7 +19077,6 @@ class TopologicalEncoder:
             st.insert(clause)
         st.compute_persistence()
         return st.betti_numbers()[1]  # rank H1
-
     def geometric_spiral(self, problem_params):
         """Генерирует параметрическую спираль для задачи."""
         t = np.linspace(0, 20 * np.pi, problem_params['resolution'])
@@ -28343,67 +19084,48 @@ class TopologicalEncoder:
         y = problem_params['base_radius'] * np.cos(t * problem_params['twist_factor'])
         z = t * problem_params['height_factor']
         return {'x': x, 'y': y, 'z': z, 't': t}
-
 # --- 2. Гибридный решатель ---
 class HybridSolver:
-    def __init__(self):
-        self.models = {
             'optimizer': GradientBoostingRegressor(),
             'topology_predictor': GradientBoostingRegressor()
-        }
-        
     def solve(self, problem_type, topology):
         if problem_type == '3-SAT':
             # Численная оптимизация
-            result = minimize(
                 self._loss_function,
                 x0=np.random.rand(100),
                 args=(topology,),
                 method='SLSQP'
-            )
             return result.x
         elif problem_type == 'TSP':
             # ML-предсказание
             return self.models['optimizer'].predict(topology['x'].reshape(1, -1))
-
     def _loss_function(self, params, topology):
         """Целевая функция для оптимизации."""
         return np.sum((params - topology['x']) ** 2)
-
 # --- 3. Верификационный движок ---
 class VerificationEngine:
-    def __init__(self):
         self.thresholds = {
             'homology_rank': 0.95,
             'energy_deviation': 0.1
-        }
-        
     def verify(self, solution, topology):
         """Проверяет решение по топологии и энергии."""
         # Проверка роста H1
         h1 = TopologicalEncoder().build_simplicial_complex(solution)
         is_valid = (h1 >= self.thresholds['homology_rank'])
-        
         # Проверка энергии
         energy = self._calculate_energy(solution)
         is_energy_valid = (energy < self.thresholds['energy_deviation'])
-        
         return is_valid and is_energy_valid
-
     def _calculate_energy(self, solution):
         return np.sum(np.diff(solution) ** 2)
-
 # --- 4. Самообучающаяся подсистема ---
 class SelfLearningSystem:
-    def __init__(self):
         self.knowledge_db = "knowledge.json"
-        
     def update_models(self, new_data):
         """Обновляет ML-модели на основе новых данных."""
         X = new_data['features']
         y = new_data['target']
         self.models['optimizer'].fit(X, y)
-
 # --- 5. Визуализация ---
 class Visualization:
     def plot_3d_spiral(self, spiral_data):
@@ -28413,16 +19135,12 @@ class Visualization:
             z=spiral_data['z'],
             mode='lines'
         )])
-        fig.show()
-
 # --- Пример использования ---
-if __name__ == "__main__":
     # Инициализация
     encoder = TopologicalEncoder()
     solver = HybridSolver()
     verifier = VerificationEngine()
     visualizer = Visualization()
-    
     # Пример задачи: 3-SAT
     problem = {
         'type': '3-SAT',
@@ -28432,302 +19150,167 @@ if __name__ == "__main__":
             'height_factor': 0.5,
             'twist_factor': 0.2,
             'resolution': 1000
-        }
-    }
-    
     # 1. Кодирование в топологию
     topology = encoder.geometric_spiral(problem['params'])
-    
     # 2. Решение
     solution = solver.solve(problem['type'], topology)
-    
     # 3. Верификация
     is_valid = verifier.verify(solution, topology)
     print(f"Решение {'валидно' if is_valid else 'невалидно'}")
-    
     # 4. Визуализация
     visualizer.plot_3d_spiral(topology)
 class PhysicalSystemEncoder:
     def encode_pyramid_params(self, a, h):
         """Кодирует параметры пирамиды в задачу оптимизации."""
-        return {
             'base_radius': a / 2,
             'height_factor': h / 100,
             'twist_factor': np.pi / 4  # 45° для "золотого сечения"
-        }
-
 def plot_h1_growth(n_values, betti_numbers):
     plt.plot(n_values, betti_numbers)
     plt.xlabel("Размер задачи (n)")
     plt.ylabel("rank H1")
     plt.title("Рост гомологий для NP-задач")
-
-
-bash
 pip install gudhi numpy scikit-learn scipy plotly
 Запустите модель:
-
-bash
 python np_model.py
 Пример вывода:
-
-text
 Решение валидно
 rank H1 для 3-SAT (n=100): 158
-
 Формализация в Lean/Coq.
-
-import numpy as np
-import matplotlib.pyplot as plt
-from gudhi import SimplexTree, RipsComplex
-from sklearn.ensemble import GradientBoostingRegressor
 from scipy.optimize import minimize, differential_evolution
-import plotly.graph_objects as go
-from tqdm import tqdm
-import logging
-import json
-import hashlib
-import sqlite3
 import cv2
 import coq_api  # Модуль для интеграции с Coq
 from pysat.solvers import Glucose3
 import z3
-
 # --- Конфигурация ---
-class Config:
-    def __init__(self):
         self.DB_PATH = "knowledge.db"
         self.LOG_FILE = "np_solver.log"
         self.GEOMETRY_PARAMS = {
             'base_radius': 100.0,
-            'height_factor': 0.5,
-            'twist_factor': 0.2,
             'tilt_angle': 31.0,
-            'resolution': 1000
-        }
-
-# --- 1. Топологический кодировщик ---
-class TopologicalEncoder:
-    def __init__(self, config):
-        self.config = config
-        self.logger = logging.getLogger("TopologicalEncoder")
-
     def build_complex(self, formula):
         """Строит симплициальный комплекс для 3-SAT."""
-        st = SimplexTree()
-        for clause in formula:
-            st.insert(clause)
-        st.compute_persistence()
-        return st.betti_numbers()[1]  # rank H1
-
     def generate_spiral(self, problem_type):
         """Генерирует 3D-спираль на основе типа задачи."""
         t = np.linspace(0, 20 * np.pi, self.config.GEOMETRY_PARAMS['resolution'])
         r = self.config.GEOMETRY_PARAMS['base_radius']
         twist = self.config.GEOMETRY_PARAMS['twist_factor']
         tilt = np.radians(self.config.GEOMETRY_PARAMS['tilt_angle'])
-        
         # Уравнения спирали с учетом угла наклона
         x = r * np.sin(t * twist)
         y = r * np.cos(t * twist) * np.cos(tilt) - t * self.config.GEOMETRY_PARAMS['height_factor'] * np.sin(tilt)
         z = r * np.cos(t * twist) * np.sin(tilt) + t * self.config.GEOMETRY_PARAMS['height_factor'] * np.cos(tilt)
-        
         return {'x': x, 'y': y, 'z': z, 't': t, 'problem_type': problem_type}
-
-# --- 2. Гибридный решатель ---
-class HybridSolver:
-    def __init__(self):
-        self.models = {
             'topology_optimizer': GradientBoostingRegressor(n_estimators=200),
             'param_predictor': GradientBoostingRegressor(n_estimators=150)
-        }
         self.coq = coq_api.CoqClient()  # Интеграция с Coq
-
     def solve(self, problem, topology):
         """Гибридное решение: Coq + ML + оптимизация."""
         if problem['type'] == '3-SAT':
             # Формальное доказательство в Coq
             coq_proof = self.coq.verify_p_np(problem)
-            
-            # Численная оптимизация
             solution = self._optimize(topology)
-            
             # ML-коррекция
             solution = self._ml_correct(solution, topology)
-            
             return solution, coq_proof
-
     def _optimize(self, topology):
         """Численная оптимизация методом SLSQP."""
-        result = minimize(
             self._loss_func,
             x0=np.random.rand(100),
             args=(topology,),
             method='SLSQP',
             bounds=[(0, 1)] * 100
-        )
-        return result.x
-
     def _ml_correct(self, solution, topology):
         """Коррекция решения через ML."""
         return self.models['topology_optimizer'].predict(solution.reshape(1, -1))
-
-# --- 3. Верификационный движок ---
-class VerificationEngine:
-    def __init__(self):
         self.solver = Glucose3()  # SAT-решатель
         self.z3_solver = z3.Solver()  # SMT-решатель
-
     def verify(self, solution, problem):
         """Многоуровневая проверка."""
         # 1. Проверка в SAT-решателе
         is_sat_valid = self._check_sat(solution)
-        
         # 2. Проверка в SMT-решателе
         is_smt_valid = self._check_smt(solution)
-        
         # 3. Статистический тест
         is_stat_valid = self._check_stats(solution)
-        
         return is_sat_valid and is_smt_valid and is_stat_valid
-
     def _check_sat(self, solution):
         # Пример: проверка выполнимости формулы
         self.solver.add_clause([1, 2, -3])
         return self.solver.solve()
-
 # --- 4. Физический симулятор (пирамида Хеопса) ---
 class PhysicalSimulator:
-    def __init__(self):
         self.sacred_numbers = [185, 236, 38, 451]  # "Сакральные" константы
-
     def encode_problem(self, problem):
         """Кодирует задачу в параметры пирамиды."""
-        return {
             'base': problem['size'] / self.sacred_numbers[0],
             'height': problem['size'] / self.sacred_numbers[1]
-        }
-
     def solve(self, encoded_problem):
         """Эмпирическое "решение" через физические параметры."""
         return np.array([
             encoded_problem['base'] * 0.5,
             encoded_problem['height'] * 0.618  # Золотое сечение
-        ])
-
 # --- 5. База знаний и самообучение ---
 class KnowledgeBase:
-    def __init__(self, config):
         self.conn = sqlite3.connect(config.DB_PATH)
-        self._init_db()
-
-    def _init_db(self):
         """Инициализирует таблицы."""
-        cursor = self.conn.cursor()
-        cursor.execute('''
             CREATE TABLE IF NOT EXISTS solutions (
                 id TEXT PRIMARY KEY,
                 problem_type TEXT,
                 solution BLOB,
                 accuracy REAL
-            )
-        ''')
-        self.conn.commit()
-
     def save_solution(self, solution_id, problem_type, solution, accuracy):
         """Сохраняет решение в базу."""
-        cursor = self.conn.cursor()
-        cursor.execute('''
             INSERT INTO solutions VALUES (?, ?, ?, ?)
         ''', (solution_id, problem_type, json.dumps(solution), accuracy))
-        self.conn.commit()
-
 # --- 6. Визуализация ---
-class Visualizer:
     def plot_3d(self, data):
-        fig = go.Figure(data=[go.Scatter3d(
             x=data['x'],
             y=data['y'],
             z=data['z'],
-            mode='lines'
-        )])
-        fig.show()
-
     def plot_betti_growth(self, n_values, betti_numbers):
         plt.plot(n_values, betti_numbers)
         plt.xlabel("Размер задачи (n)")
         plt.ylabel("rank H1")
         plt.title("Рост гомологий для NP-задач")
-
 # --- Главный класс системы ---
-class UniversalNPSolver:
-    def __init__(self):
-        self.config = Config()
         self.encoder = TopologicalEncoder(self.config)
         self.solver = HybridSolver()
         self.verifier = VerificationEngine()
         self.phys_simulator = PhysicalSimulator()
         self.knowledge_base = KnowledgeBase(self.config)
         self.visualizer = Visualizer()
-
     def solve_problem(self, problem):
         """Полный цикл решения."""
         # 1. Кодирование
         topology = self.encoder.generate_spiral(problem['type'])
-        
         # 2. Решение
         solution, coq_proof = self.solver.solve(problem, topology)
-        
         # 3. Физическая симуляция (альтернативный путь)
         phys_solution = self.phys_simulator.solve(
             self.phys_simulator.encode_problem(problem)
-        )
-        
         # 4. Верификация
         is_valid = self.verifier.verify(solution, problem)
-        
         # 5. Сохранение и визуализация
         solution_id = hashlib.sha256(str(problem).encode()).hexdigest()[:16]
         self.knowledge_base.save_solution(
             solution_id, problem['type'], solution.tolist(), 0.95 if is_valid else 0.0
-        )
-        
-        # 6. Визуализация
         self.visualizer.plot_3d(topology)
         self.visualizer.plot_betti_growth(
             n_values=np.arange(10, 200, 10),
             betti_numbers=[self.encoder.build_complex(np.random.rand(100)) for _ in range(20)]
-        )
-        
-        return {
-            'solution': solution,
             'coq_proof': coq_proof,
             'phys_solution': phys_solution,
             'is_valid': is_valid
-        }
-
-# --- Пример использования ---
-if __name__ == "__main__":
-    solver = UniversalNPSolver()
-    
-    problem = {
-        'type': '3-SAT',
-        'size': 100,
         'formula': [[1, 2, -3], [-1, 2, 3]]  # Пример формулы
-    }
-    
     result = solver.solve_problem(problem)
     print(f"Решение {'валидно' if result['is_valid'] else 'невалидно'}")
     print(f"Физическое решение: {result['phys_solution']}")
-
 pip install gudhi numpy scikit-learn scipy plotly pysat z3-solver sqlite3 opencv-python
 Запуск
-bash
 python np_industrial_solver.py
-bash
 git clone https://github.com/np-proof/industrial-solver
 cd industrial-solver && docker-compose up
-text
 np_industrial_solver/
 │
 ├── core/                      # Основные модули
@@ -28736,212 +19319,107 @@ np_industrial_solver/
 │   ├── verification.py        # Верификация
 │   ├── physics_simulator.py   # Физическая симуляция
 │   └── knowledge_base.py      # База знаний
-│
 ├── api/                       # REST API
 │   ├── app.py                 # FastAPI приложение
 │   └── schemas.py             # Модели данных
-│
 ├── tests/                     # Тесты
 │   ├── test_topology.py       # Тесты кодировщика
 │   └── test_solver.py         # Тесты решателя
-│
 ├── config/                    # Конфигурация
 │   ├── settings.py            # Настройки
 │   └── logging.yaml           # Конфиг логов
-│
 ├── data/                      # Данные
 │   ├── inputs/                # Входные задачи
 │   └── outputs/               # Результаты
-│
 └── main.py                    # Точка входа
 2.1. config/settings.py
-python
-import os
-from pathlib import Path
-
 class Settings:
     BASE_DIR = Path(__file__).parent.parent
     DB_PATH = os.path.join(BASE_DIR, "data/knowledge.db")
     LOG_FILE = os.path.join(BASE_DIR, "logs/solver.log")
-    
     GEOMETRY_PARAMS = {
         'base_radius': 100.0,
         'height_factor': 0.5,
         'twist_factor': 0.2,
         'tilt_angle': 31.0,
         'resolution': 1000
-    }
-    
     SACRED_NUMBERS = [185, 236, 38, 451]  # Параметры пирамиды Хеопса
-
 settings = Settings()
 2.2. core/topology_encoder.py
-python
-import numpy as np
-from gudhi import SimplexTree
 from config.settings import settings
-
-class TopologicalEncoder:
-    def __init__(self):
         self.params = settings.GEOMETRY_PARAMS
-
     def encode_3sat(self, clauses):
         """Кодирует 3-SAT в симплициальный комплекс."""
-        st = SimplexTree()
         for clause in clauses:
-            st.insert(clause)
-        st.compute_persistence()
-        return st.betti_numbers()[1]  # rank H1
-
-    def generate_spiral(self, problem_type):
         """Генерирует 3D-спираль для задачи."""
         t = np.linspace(0, 20*np.pi, self.params['resolution'])
         r = self.params['base_radius']
         x = r * np.sin(t * self.params['twist_factor'])
         y = r * np.cos(t * self.params['twist_factor']) * np.cos(np.radians(self.params['tilt_angle']))
         z = t * self.params['height_factor']
-        return {'x': x, 'y': y, 'z': z, 't': t}
 2.3. core/hybrid_solver.py
-python
-from sklearn.ensemble import GradientBoostingRegressor
-from scipy.optimize import minimize
-import numpy as np
-
-class HybridSolver:
-    def __init__(self):
         self.ml_model = GradientBoostingRegressor(n_estimators=200)
-        
-    def solve(self, problem, topology):
         """Гибридное решение: оптимизация + ML."""
-        if problem['type'] == '3-SAT':
-            # Численная оптимизация
             initial_guess = np.random.rand(100)
             bounds = [(0, 1)] * 100
-            result = minimize(
                 self._loss_func,
                 initial_guess,
-                args=(topology,),
                 method='SLSQP',
                 bounds=bounds
-            )
-            # ML-коррекция
             return self.ml_model.predict(result.x.reshape(1, -1))[0]
-
     def _loss_func(self, x, topology):
         return np.sum((x - topology['x'][:100]) ** 2)
 2.4. core/physics_simulator.py
-python
-import numpy as np
-from config.settings import settings
-
-class PhysicalSimulator:
-    def __init__(self):
         self.sacred_numbers = settings.SACRED_NUMBERS
-
     def solve(self, problem):
         """Эмпирическое решение через параметры пирамиды."""
         base = problem['size'] / self.sacred_numbers[0]
         height = problem['size'] / self.sacred_numbers[1]
-        return {
             'solution': [base * 0.5, height * 0.618],  # Золотое сечение
             'energy': base * height
-        }
 2.5. core/verification.py
-python
-from pysat.solvers import Glucose3
-import z3
-import numpy as np
-
-class VerificationEngine:
-    def __init__(self):
         self.sat_solver = Glucose3()
         self.z3_solver = z3.Solver()
-
-    def verify(self, solution, problem):
         """Многоуровневая верификация."""
-        # 1. Проверка в SAT-решателе
         self.sat_solver.add_clause([1, 2, -3])  # Пример формулы
         sat_valid = self.sat_solver.solve()
-        
         # 2. Проверка в SMT
         x = z3.Int('x')
         self.z3_solver.add(x > 0)
         smt_valid = self.z3_solver.check() == z3.sat
-        
         # 3. Статистическая проверка
         stat_valid = np.mean(solution) > 0.5
-        
         return sat_valid and smt_valid and stat_valid
 2.6. main.py
-python
 from core.topology_encoder import TopologicalEncoder
 from core.hybrid_solver import HybridSolver
 from core.physics_simulator import PhysicalSimulator
 from core.verification import VerificationEngine
-import logging
-import hashlib
-
-class UniversalNPSolver:
-    def __init__(self):
         self.encoder = TopologicalEncoder()
-        self.solver = HybridSolver()
-        self.phys_simulator = PhysicalSimulator()
-        self.verifier = VerificationEngine()
-
-    def solve(self, problem):
-        """Полный цикл решения."""
         # 1. Топологическое кодирование
-        topology = self.encoder.generate_spiral(problem['type'])
-        
         # 2. Гибридное решение
         solution = self.solver.solve(problem, topology)
-        
         # 3. Физическая симуляция
         phys_solution = self.phys_simulator.solve(problem)
-        
-        # 4. Верификация
-        is_valid = self.verifier.verify(solution, problem)
-        
-        return {
-            'solution': solution,
-            'phys_solution': phys_solution,
-            'is_valid': is_valid
-        }
-
-if __name__ == "__main__":
-    solver = UniversalNPSolver()
-    problem = {
-        'type': '3-SAT',
-        'size': 100,
         'clauses': [[1, 2, -3], [-1, 2, 3]]
-    }
     result = solver.solve(problem)
     print(f"Решение: {result['solution']}")
-    print(f"Физическое решение: {result['phys_solution']}")
     print(f"Валидность: {result['is_valid']}")
 3. Запуск и тестирование
-bash
-# Установка зависимостей
 pip install gudhi numpy scikit-learn scipy pysat z3-solver
-
 # Запуск
 python main.py
 4. Дополнения для промышленного использования
 REST API (FastAPI):
-
-python
 from fastapi import FastAPI
 from pydantic import BaseModel
 from main import UniversalNPSolver
-
 app = FastAPI()
 solver = UniversalNPSolver()
-
 class Problem(BaseModel):
     type: str
     size: int
     clauses: list
-
 @app.post("/solve")
 async def solve(problem: Problem):
     return solver.solve(problem.dict())
@@ -28955,112 +19433,63 @@ CMD ["uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "80"]
 1. Архитектура системы
 Diagram
 Code
-
 2. Полный код системы
 2.1. Конфигурация (config/settings.py)
-python
-import os
-from pathlib import Path
-from enum import Enum
-
 class ProblemType(Enum):
     SAT3 = "3-SAT"
     TSP = "TSP"
     CRYPTO = "CRYPTO"
-
-class Settings:
     # Пути
-    BASE_DIR = Path(__file__).parent.parent
-    DB_PATH = os.path.join(BASE_DIR, "data/knowledge.db")
     LOG_DIR = os.path.join(BASE_DIR, "logs")
-    
     # Параметры топологии
     GEOMETRY = {
         'base_radius': 230.0,  # Параметры пирамиды Хеопса
         'height': 146.0,
         'twist_factor': 0.618,  # Золотое сечение
         'resolution': 10_000
-    }
-    
     # Квантовые параметры
     QPU_CONFIG = {
         'quantum_annealer': "dwave",
         'num_reads': 1000,
         'chain_strength': 2.0
-    }
-
-settings = Settings()
 2.2. Топологический кодировщик (core/topology.py)
-python
-import numpy as np
-from gudhi import SimplexTree, RipsComplex
 from config.settings import settings, ProblemType
-
 class TopologyEncoder:
-    def __init__(self):
         self.params = settings.GEOMETRY
-
-    def encode_problem(self, problem):
         """Преобразует задачу в топологическое пространство"""
         if problem['type'] == ProblemType.SAT3.value:
             return self._encode_sat(problem['clauses'])
         elif problem['type'] == ProblemType.TSP.value:
             return self._encode_tsp(problem['matrix'])
-        
     def _encode_sat(self, clauses):
         """Кодирование 3-SAT в симплициальный комплекс"""
-        st = SimplexTree()
-        for clause in clauses:
-            st.insert(clause)
-        st.compute_persistence()
-        return {
             'complex': st,
             'betti': st.betti_numbers(),
             'type': 'simplicial'
-        }
-    
     def generate_spiral(self, dimensions=3):
         """Генерирует параметрическую спираль"""
-        t = np.linspace(0, 20*np.pi, self.params['resolution'])
         x = self.params['base_radius'] * np.sin(t)
         y = self.params['base_radius'] * np.cos(t)
         z = self.params['height'] * t / (20*np.pi)
         return np.column_stack((x, y, z))
 2.3. Гибридный решатель (core/solver.py)
-python
-import numpy as np
-from scipy.optimize import minimize, differential_evolution
-from sklearn.ensemble import GradientBoostingRegressor
 from dwave.system import DWaveSampler, EmbeddingComposite
 import dimod
 import coq_api
-
-class HybridSolver:
-    def __init__(self):
-        self.ml_model = GradientBoostingRegressor(n_estimators=200)
         self.quantum_sampler = EmbeddingComposite(DWaveSampler())
         self.coq = coq_api.CoqClient()
-
-    def solve(self, problem, topology):
         """Гибридное решение задачи"""
         # 1. Численная оптимизация
         classical_sol = self._classical_optimize(topology)
-        
         # 2. Квантовая оптимизация
         quantum_sol = self._quantum_optimize(problem)
-        
         # 3. ML-коррекция
         final_sol = self._ml_correction(classical_sol, quantum_sol)
-        
         # 4. Формальная верификация
         proof = self.coq.verify(final_sol)
-        
-        return {
             'solution': final_sol,
             'quantum_solution': quantum_sol,
             'coq_proof': proof
-        }
-
     def _quantum_optimize(self, problem):
         """Решение на квантовом аннилере"""
         bqm = dimod.BinaryQuadraticModel.empty(dimod.BINARY)
@@ -29069,144 +19498,61 @@ class HybridSolver:
             bqm.add_variable(var, 1.0)
         return self.quantum_sampler.sample(bqm).first.sample
 2.4. Физический симулятор (core/physics.py)
-python
-import numpy as np
 from scipy.constants import golden_ratio, speed_of_light
-from config.settings import settings
-
-class PhysicalSimulator:
     SACRED_CONSTANTS = {
         'π': np.pi,
         'φ': golden_ratio,
         'c': speed_of_light,
         'khufu': 146.7/230.3  # Отношение высоты к основанию пирамиды
-    }
-
     def simulate(self, problem):
         """Физическая симуляция через сакральные константы"""
-        if problem['type'] == '3-SAT':
             return self._solve_sat(problem)
         elif problem['type'] == 'TSP':
             return self._solve_tsp(problem)
-    
     def _solve_sat(self, problem):
         """Решение через геометрию пирамиды"""
         base = problem['size'] / 230.3
         height = problem['size'] / 146.7
-        return {
             'solution': [base * self.SACRED_CONSTANTS['φ']],
-            'energy': base * height
-        }
 2.5. Верификационный движок (core/verification.py)
-python
-from pysat.solvers import Glucose3
-import z3
 from gudhi import persistence_graphical_tools
-
-class VerificationEngine:
-    def __init__(self):
-        self.sat_solver = Glucose3()
-        self.z3_solver = z3.Solver()
-    
-    def verify(self, solution, problem):
         """Многоуровневая верификация"""
         # 1. SAT-верификация
         sat_result = self._sat_verify(solution)
-        
         # 2. SMT-верификация
         smt_result = self._smt_verify(solution)
-        
         # 3. Топологическая проверка
         topo_result = self._topology_check(solution)
-        
         return all([sat_result, smt_result, topo_result])
-    
     def _sat_verify(self, solution):
         self.sat_solver.add_clause([1, 2, -3])
         return self.sat_solver.solve()
 2.6. Главный модуль (main.py)
-python
-import logging
-import hashlib
-from datetime import datetime
 from core.topology import TopologyEncoder
 from core.solver import HybridSolver
 from core.physics import PhysicalSimulator
-from core.verification import VerificationEngine
-
-class UniversalNPSolver:
-    def __init__(self):
         self.encoder = TopologyEncoder()
-        self.solver = HybridSolver()
         self.physics = PhysicalSimulator()
-        self.verifier = VerificationEngine()
-        
-    def solve(self, problem):
         """Полный цикл решения"""
-        # 1. Топологическое кодирование
         topology = self.encoder.encode_problem(problem)
         spiral = self.encoder.generate_spiral()
-        
-        # 2. Гибридное решение
-        solution = self.solver.solve(problem, topology)
-        
-        # 3. Физическая симуляция
         phys_solution = self.physics.simulate(problem)
-        
-        # 4. Верификация
-        is_valid = self.verifier.verify(solution, problem)
-        
         # 5. Сохранение результатов
         result = {
             'timestamp': datetime.now().isoformat(),
             'problem': problem,
-            'solution': solution,
             'physics': phys_solution,
-            'is_valid': is_valid
-        }
-        
-        return result
-
-if __name__ == "__main__":
-    solver = UniversalNPSolver()
-    problem = {
-        'type': '3-SAT',
-        'size': 100,
         'clauses': [[1, 2, -3], [-1, 2, 3], [1, -2, 3]]
-    }
-    result = solver.solve(problem)
     print(f"Результат: {result['solution']}")
     print(f"Физическая модель: {result['physics']}")
-    print(f"Валидность: {result['is_valid']}")
 3. Дополнительные системы
 3.1. REST API (api/app.py)
-python
-from fastapi import FastAPI
-from pydantic import BaseModel
-from main import UniversalNPSolver
-
-app = FastAPI()
-solver = UniversalNPSolver()
-
-class Problem(BaseModel):
-    type: str
-    size: int
     clauses: list = None
     matrix: list = None
-
-@app.post("/solve")
 async def solve_problem(problem: Problem):
-    return solver.solve(problem.dict())
 3.2. Мониторинг (monitoring/dashboard.py)
-python
-import dash
-from dash import dcc, html
-import plotly.graph_objs as go
-from core.topology import TopologyEncoder
-
 app = dash.Dash(__name__)
 encoder = TopologyEncoder()
-
 app.layout = html.Div([
     dcc.Graph(
         id='topology-plot',
@@ -29217,77 +19563,45 @@ app.layout = html.Div([
                 z=encoder.generate_spiral()[:,2],
                 mode='lines'
             )]
-        }
-    )
 ])
 4. Запуск системы
-bash
 # Сборка и запуск
 docker-compose up --build
-
 # Тестовый запрос
 curl -X POST http://localhost:8000/solve \
 -H "Content-Type: application/json" \
 -d '{"type":"3-SAT","size":100,"clauses":[[1,2,-3],[-1,2,3]]}'
-
 Для полного развертывания:
-
-bash
-git clone https://github.com/np-proof/industrial-solver
-
 cd industrial-solver && make deploy
-
-
 # Source: UniversalNPSolver-model-/Simulation 5.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.animation import FuncAnimation
-
-# Параметры модели
 np.random.seed(42)
 n_points = 500
-
 # Генерация данных: пространство решений 3-SAT
 x = np.random.rand(n_points)
 y = np.random.rand(n_points)
 z = np.sin(10 * x) * np.cos(10 * y)  # Имитация сложной поверхности
-
 # Настройка 3D-графика
 fig = plt.figure(figsize=(10, 8))
-ax = fig.add_subplot(111, projection='3d')
 ax.set_title("3D-модель пространства решений NP-задачи", fontsize=14)
 ax.set_xlabel('Переменная X')
 ax.set_ylabel('Переменная Y')
 ax.set_zlabel('Сложность')
-
-# Визуализация
 scatter = ax.scatter(x, y, z, c=z, cmap='viridis', s=20)
-
 # Добавление цветовой шкалы
 cbar = fig.colorbar(scatter, shrink=0.5)
 cbar.set_label('Уровень сложности')
-
 plt.tight_layout()
 plt.savefig('3d_model.png')  # Сохранить картинку
-plt.show()
-
 # Source: UniversalNPSolver-model-/Simulation 6.txt
-import numpy as np
-import matplotlib.pyplot as plt
 from matplotlib import style
-
 style.use('ggplot')
-
 # Данные для графиков
 n = np.arange(1, 50)  # Размер задачи
 time_p = n ** 2       # P-задачи (полиномиальное время)
 time_np = 2 ** (n/3)  # NP-задачи (экспоненциальное время)
 homology = np.log(n)  # Ранг гомологий
-
 # Настройка графиков
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
-
 # График 1: Время выполнения
 ax1.plot(n, time_p, label='P-задачи (n²)', color='green')
 ax1.plot(n, time_np, label='NP-задачи (2^(n/3))', color='red')
@@ -29295,42 +19609,26 @@ ax1.set_title('Сравнение времени решения')
 ax1.set_xlabel('Размер задачи (n)')
 ax1.set_ylabel('Время выполнения')
 ax1.legend()
-
 # График 2: Топологические свойства
 ax2.plot(n, homology, label='Ранг H₁ (log(n))', color='blue')
 ax2.set_title('Топологическая сложность')
 ax2.set_xlabel('Размер задачи (n)')
 ax2.set_ylabel('Значение инварианта')
 ax2.legend()
-
-plt.tight_layout()
-plt.show()
-
 # Source: UniversalNPSolver-model-/Simulation алгоритм.txt
 Альтернативные подходы
 NeuroSAT (2018) — GNN для предсказания выполнимости.
-
 G2SAT (генерация SAT-задач с помощью GAN).
-
 Graph-Q-SAT (обучение с подкреплением для поиска решений).
-
 1. Архитектура модели
 Используем:
-
 Graph Neural Network (GNN) с механизмом Message Passing.
-
 Гибридный подход: предсказание выполнимости + вероятности присваивания переменных.
-
 Интеграция с классическим SAT-солвером (например, PySAT).
-
 2. Полный код
 Установка зависимостей
-bash
 pip install torch torch-geometric numpy pysat
 Импорты
-python
-import numpy as np
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.data import Data, DataLoader
@@ -29339,154 +19637,107 @@ from torch_geometric.utils import to_dense_adj
 from pysat.formula import CNF
 from pysat.solvers import Solver
 1. Преобразование CNF в граф (PyG Data)
-python
 def cnf_to_graph(cnf):
     clauses = cnf.clauses
     num_vars = cnf.nv
-    
     # Уникальные клаузы (исключаем дубликаты)
     unique_clauses = [tuple(sorted(clause)) for clause in clauses]
     unique_clauses = list(set(unique_clauses))
     num_clauses = len(unique_clauses)
-    
     # Нумерация узлов:
     # [0 ... num_vars-1] — переменные
     # [num_vars ... num_vars + num_clauses - 1] — клаузы
-    
     edge_index = []
     edge_attr = []
-    
     for clause_idx, clause in enumerate(unique_clauses):
         clause_node = num_vars + clause_idx
-        
         for lit in clause:
             var = abs(lit) - 1  # переменные в CNF нумеруются с 1
             polarity = 1 if lit > 0 else -1
-            
             # Добавляем ребро между переменной и клаузой
             edge_index.append([var, clause_node])
             edge_attr.append(polarity)
-    
     edge_index = torch.tensor(edge_index, dtype=torch.long).t().contiguous()
     edge_attr = torch.tensor(edge_attr, dtype=torch.float).unsqueeze(1)
-    
     # Инициализация признаков узлов
     x_var = torch.zeros(num_vars, 2)
     x_var[:, 0] = 1  # метка переменной
-    
     x_clause = torch.zeros(num_clauses, 2)
     x_clause[:, 1] = 1  # метка клаузы
-    
     x = torch.cat([x_var, x_clause], dim=0)
-    
     data = Data(x=x, edge_index=edge_index, edge_attr=edge_attr)
     return data
 2. Архитектура GNN (Message Passing)
-python
 class SATGNN(MessagePassing):
     def __init__(self, hidden_dim=64, num_layers=3):
         super(SATGNN, self).__init__(aggr='add')
-        
         self.hidden_dim = hidden_dim
         self.num_layers = num_layers
-        
         # Инициализация эмбеддингов
         self.var_embed = nn.Linear(2, hidden_dim)
         self.clause_embed = nn.Linear(2, hidden_dim)
         self.edge_embed = nn.Linear(1, hidden_dim)
-        
         # Message Passing слои
         self.mlp_msg = nn.Sequential(
             nn.Linear(2 * hidden_dim, hidden_dim),
             nn.ReLU(),
             nn.Linear(hidden_dim, hidden_dim)
-        )
-        
         # Обновление состояний узлов
         self.gru = nn.GRU(hidden_dim, hidden_dim)
-        
         # Предсказание выполнимости
         self.sat_predictor = nn.Sequential(
             nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
             nn.Linear(hidden_dim, 1),
             nn.Sigmoid()
-        )
-        
         # Предсказание присваивания переменных
         self.var_predictor = nn.Sequential(
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
-            nn.Linear(hidden_dim, 1),
-            nn.Sigmoid()
-        )
-    
     def forward(self, data):
         x, edge_index, edge_attr = data.x, data.edge_index, data.edge_attr
-        
-        # Инициализация эмбеддингов
         h = torch.zeros(x.size(0), self.hidden_dim).to(x.device)
         h[:data.num_vars] = self.var_embed(x[:data.num_vars])
         h[data.num_vars:] = self.clause_embed(x[data.num_vars:])
-        
         # Message Passing
         for _ in range(self.num_layers):
             msg = self.propagate(edge_index, x=h, edge_attr=edge_attr)
             h, _ = self.gru(msg.unsqueeze(0), h.unsqueeze(0))
             h = h.squeeze(0)
-        
         # Предсказание выполнимости (усреднение по клаузам)
         clause_nodes = h[data.num_vars:]
         sat_logit = self.sat_predictor(clause_nodes.mean(dim=0))
-        
-        # Предсказание присваивания переменных
         var_nodes = h[:data.num_vars]
         var_probs = self.var_predictor(var_nodes)
-        
         return sat_logit, var_probs
-    
     def message(self, x_j, edge_attr):
         # x_j — эмбеддинги соседей
         edge_feat = self.edge_embed(edge_attr)
         msg = torch.cat([x_j, edge_feat], dim=1)
         return self.mlp_msg(msg)
 3. Обучение модели
-python
 def train(model, dataloader, optimizer, criterion, device='cuda'):
     model.train()
     total_loss = 0
-    
     for data in dataloader:
         data = data.to(device)
         optimizer.zero_grad()
-        
         sat_logit, var_probs = model(data)
-        
         # Лосс для выполнимости (бинарная классификация)
         loss_sat = criterion(sat_logit, data.y_sat.float())
-        
         # Лосс для присваивания переменных (если есть GT)
         if hasattr(data, 'y_var'):
             loss_var = F.binary_cross_entropy(var_probs, data.y_var.float())
             loss = loss_sat + loss_var
-        else:
             loss = loss_sat
-        
         loss.backward()
         optimizer.step()
         total_loss += loss.item()
-    
     return total_loss / len(dataloader)
 4. Генерация датасета
-python
 def generate_dataset(num_samples=1000, min_vars=10, max_vars=50, min_clauses=5, max_clauses=100):
     dataset = []
-    
     for _ in range(num_samples):
         # Случайная CNF формула
         n_vars = np.random.randint(min_vars, max_vars + 1)
         n_clauses = np.random.randint(min_clauses, max_clauses + 1)
-        
         cnf = CNF()
         for _ in range(n_clauses):
             clause_len = np.random.randint(1, 4)
@@ -29494,102 +19745,61 @@ def generate_dataset(num_samples=1000, min_vars=10, max_vars=50, min_clauses=5, 
             signs = np.random.choice([-1, 1], clause_len)
             clause = [var * sign for var, sign in zip(clause, signs)]
             cnf.append(clause)
-        
         # Проверка выполнимости с помощью PySAT
         solver = Solver(name='glucose3')
         solver.append_formula(cnf.clauses)
         is_sat = solver.solve()
         solver.delete()
-        
         # Преобразование в граф
         data = cnf_to_graph(cnf)
         data.y_sat = torch.tensor([float(is_sat)])
-        
         dataset.append(data)
-    
     return dataset
 5. Инференс и интеграция с SAT-солвером
-python
 def predict_and_solve(model, cnf, device='cuda'):
     model.eval()
     data = cnf_to_graph(cnf).to(device)
-    
     with torch.no_grad():
         sat_prob, var_probs = model(data)
         is_sat_pred = sat_prob.item() > 0.5
-        
         if is_sat_pred:
             # Используем предсказанные вероятности для инициализации SAT-солвера
             solver = Solver(name='glucose3')
             solver.append_formula(cnf.clauses)
-            
             # Приоритет переменных на основе предсказаний модели
             var_order = torch.argsort(var_probs.squeeze(), descending=True).cpu().numpy()
-            
             # Пробуем присваивать значения
             for var_idx in var_order:
                 var = var_idx + 1
                 solver.add_clause([var if var_probs[var_idx] > 0.5 else -var])
-            
             is_sat = solver.solve()
             assignment = solver.get_model() if is_sat else None
             solver.delete()
-            
             return is_sat, assignment
-        else:
             return False, None
 6. Пример использования
-python
-if __name__ == "__main__":
     # Генерация датасета
     dataset = generate_dataset(num_samples=1000)
     dataloader = DataLoader(dataset, batch_size=32, shuffle=True)
-    
-    # Инициализация модели
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     model = SATGNN(hidden_dim=64, num_layers=3).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     criterion = nn.BCELoss()
-    
     # Обучение
     for epoch in range(50):
         loss = train(model, dataloader, optimizer, criterion, device)
         print(f"Epoch {epoch}, Loss: {loss:.4f}")
-    
     # Тестирование на новой формуле
     test_cnf = CNF(from_clauses=[[1, 2], [-1, 3], [-2, -3]])
     is_sat, assignment = predict_and_solve(model, test_cnf, device)
     print(f"SAT: {is_sat}, Assignment: {assignment}")
-
-
 # Source: UniversalNPSolver-model-/Simulation.txt
-import numpy as np
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
-from scipy.optimize import minimize, differential_evolution
-from sklearn.ensemble import GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
-from sklearn.preprocessing import StandardScaler
-import time
-import json
-import os
-import logging
-import hashlib
 import multiprocessing as mp
-from datetime import datetime
-import pandas as pd
-import plotly.graph_objects as go
 import imageio
-from tqdm import tqdm
-
 # Настройка системы логгирования
 class EnhancedLogger:
-    def __init__(self):
         self.logger = logging.getLogger('UNPSolver')
         self.logger.setLevel(logging.DEBUG)
-        
         # Форматтер для логов
         formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(module)s - %(message)s')
         # Консольный вывод
@@ -29607,27 +19817,18 @@ class EnhancedLogger:
             self.logger.warning(message)
         elif level == 'error':
             self.logger.error(message)
-        else:
             self.logger.info(message)
 # Ядро системы: решатель NP-задач
-class UniversalNPSolver:
         self.logger = EnhancedLogger()
         self.logger.log("Инициализация UniversalNP-Solver", "info")
         # База знаний и истории решений
-        self.knowledge_base = "knowledge_db.json"
         self.solution_history = "solution_history.csv"
         self.initialize_databases()
         # Параметры геометрической модели
         self.geometry_params = {
-            'base_radius': 100.0,
-            'height_factor': 0.5,
-            'twist_factor': 0.2,
             'tilt_angle': 31.0,  # Угол наклона 31 градус
             'rotation': 180.0,    # Разворот 180 градусов
             'resolution': 1000    # Количество точек на спирали
-        }
-        # ML модели для оптимизации
-        self.models = {
             'topology_optimizer': self.initialize_model('optimizer'),
             'platform_selector': self.initialize_model('selector'),
             'error_corrector': self.initialize_model('corrector'),
@@ -29644,19 +19845,13 @@ class UniversalNPSolver:
             'validation_split': 0.2
         self.last_retrain = time.time()
         self.logger.log("Система инициализирована успешно", "info")
-    
     def initialize_databases(self):
         """Инициализация баз знаний и истории решений"""
         if not os.path.exists(self.knowledge_base):
-            self.knowledge = {
-                'problems': {},
-                'solutions': {},
                 'performance_metrics': {},
                 'geometry_params_history': []
-            }
             self.save_knowledge()
             self.load_knowledge()
-            
         if not os.path.exists(self.solution_history):
             pd.DataFrame(columns=[
                 'problem_id', 'problem_type', 'size', 'solution_time', 
@@ -29675,29 +19870,20 @@ class UniversalNPSolver:
         elif model_type == 'predictor':
             return GradientBoostingRegressor(n_estimators=150, max_depth=4)
         return None
-    def load_knowledge(self):
-        """Загрузка базы знаний из файла"""
         with open(self.knowledge_base, 'r') as f:
             self.knowledge = json.load(f)
-    def save_knowledge(self):
-        """Сохранение базы знаний в файл"""
-        with open(self.knowledge_base, 'w') as f:
-            json.dump(self.knowledge, f, indent=2)
     def update_solution_history(self, record):
         """Обновление истории решений"""
         df = pd.read_csv(self.solution_history)
         df = pd.concat([df, pd.DataFrame([record])], ignore_index=True)
         df.to_csv(self.solution_history, index=False)
-    def geometric_encoder(self, problem):
         """Преобразование задачи в геометрическую модель с улучшенной параметризацией"""
         self.logger.log(f"Кодирование задачи: {problem['type']} размер {problem['size']}", "info")
         # Адаптивное определение параметров на основе типа задачи
         adaptive_params = self.adapt_parameters(problem)
         params = {**self.geometry_params, **adaptive_params}
-        # Генерация параметрической спирали
         t = np.linspace(0, 20 * np.pi, params['resolution'])
         r = params['base_radius'] * (1 - t/(20*np.pi))
-        # Преобразование с учетом угла наклона и разворота
         tilt = np.radians(params['tilt_angle'])
         rotation = np.radians(params['rotation'])
         # Уравнения спирали с улучшенной параметризацией
@@ -29712,13 +19898,10 @@ class UniversalNPSolver:
         dz = np.gradient(z, t)
         # Расчет кривизны
         curvature = np.sqrt(dx**2 + dy**2 + dz**2)
-        return {
             'x': x, 'y': y, 'z': z, 't': t, 
             'dx': dx, 'dy': dy, 'dz': dz,
-            'curvature': curvature,
             'problem_type': problem['type'],
             'size': problem['size'],
-            'params': params
     def adapt_parameters(self, problem):
         """Адаптация параметров спирали под тип задачи с использованием ML"""
         # Если есть исторические данные - используем ML предсказание
@@ -29731,12 +19914,10 @@ class UniversalNPSolver:
                         entry['params']['base_radius'],
                         entry['params']['height_factor'],
                         entry['params']['twist_factor']
-                    ])
             if X:
                 X = np.array(X)
                 sizes = X[:, 0]
                 features = X[:, 1:]
-                
                 # Обучение модели на лету
                 model = self.models['param_predictor']
                 if not hasattr(model, 'fit'):
@@ -29747,11 +19928,9 @@ class UniversalNPSolver:
                                                  self.geometry_params['base_radius'],
                                                  self.geometry_params['height_factor'],
                                                  self.geometry_params['twist_factor']]])
-                return {
                     'base_radius': predicted_params[0],
                     'height_factor': max(0.1, min(1.0, predicted_params[1])),
                     'twist_factor': max(0.05, min(0.5, predicted_params[2]))
-                }
         # Эвристики по умолчанию для различных типов задач
         default_adaptations = {
             'SAT': {'twist_factor': 0.25, 'height_factor': 0.6},
@@ -29766,7 +19945,6 @@ class UniversalNPSolver:
         np_points = self.identify_np_points(topology)
         # Создание пула процессов
         pool = mp.Pool(mp.cpu_count())
-        results = []
         # Запуск различных методов оптимизации параллельно
         results.append(pool.apply_async(self.hybrid_optimization, (topology, np_points)))
         results.append(pool.apply_async(self.evolutionary_optimization, (topology, np_points)))
@@ -29777,7 +19955,6 @@ class UniversalNPSolver:
         # Сбор результатов
         solutions = [res.get() for res in results]
         # Выбор лучшего решения
-        best_solution = None
         best_score = float('inf')
         for sol in solutions:
             score = self.evaluate_solution(sol, topology, np_points)
@@ -29785,47 +19962,26 @@ class UniversalNPSolver:
                 best_solution = sol
                 best_score = score
         self.logger.log(f"Лучшее решение выбрано с оценкой {best_score:.4f}", "info")
-        return best_solution
     def evaluate_solution(self, solution, topology, np_points):
         """Оценка качества решения"""
         # Основная метрика - среднеквадратичная ошибка
-        error = 0
-        for i, point in enumerate(np_points):
-            idx = point['index']
-            target = point['value']
             calculated = self.calculate_point_value(solution[i], topology, idx)
-            error += (target - calculated)**2
         # Дополнительная метрика - плавность решения
         smoothness = np.mean(np.abs(np.diff(solution)))
         # Комбинированная оценка
         return error + 0.1 * smoothness
-    def hybrid_optimization(self, topology, np_points):
         """Гибридный метод оптимизации с улучшенной сходимостью"""
         # Начальное приближение
-        initial_guess = [point['value'] for point in np_points]
         # Границы оптимизации
         bounds = [(val * 0.7, val * 1.3) for point in np_points for val in [point['value']]]
         # Многоэтапная оптимизация
-        result = minimize(
-            self.optimization_target,
-            initial_guess,
-            args=(topology, np_points),
-            method='SLSQP',
-            bounds=bounds,
             options={'maxiter': 500, 'ftol': 1e-6}
-        )
-        if not result.success:
             # Повторная попытка с другим методом
-            result = minimize(
                 self.optimization_target,
                 result.x,
                 args=(topology, np_points),
                 method='trust-constr',
-                bounds=bounds,
                 options={'maxiter': 300}
-            )
-        return result.x
-    def evolutionary_optimization(self, topology, np_points):
         """Эволюционная оптимизация с адаптивными параметрами"""
         bounds = [(val * 0.5, val * 1.5) for point in np_points for val in [point['value']]]
         result = differential_evolution(
@@ -29840,34 +19996,24 @@ class UniversalNPSolver:
     def ml_based_optimization(self, topology, np_points):
         """Оптимизация на основе ML модели"""
         # Подготовка данных для модели
-        X = []
-        y = []
         # Генерация синтетических данных на основе топологии
-        for _ in range(1000):
-            candidate = [point['value'] * np.random.uniform(0.8, 1.2) for point in np_points]
             score = self.optimization_target(candidate, topology, np_points)
             X.append(candidate)
             y.append(score)
-        # Обучение модели
         model = self.models['topology_optimizer']
-        model.fit(X, y)
         # Поиск оптимального решения
         for _ in range(100):
             candidate = [point['value'] * np.random.uniform(0.9, 1.1) for point in np_points]
             score = model.predict([candidate])[0]
-                best_solution = candidate
-    def optimization_target(self, params, topology, np_points):
         """Улучшенная целевая функция с регуляризацией"""
         # Основная ошибка
         main_error = 0
-            calculated = self.calculate_point_value(params[i], topology, idx)
             main_error += (target - calculated)**2
         # Плавность решения
         smoothness_penalty = np.sum(np.diff(params)**2) * 0.01
         # Регуляризация больших значений
         regularization = np.sum(np.abs(params)) * 0.001
         return main_error + smoothness_penalty + regularization
-    def calculate_point_value(self, param, topology, index):
         """Расчет значения точки на спирали с учетом кривизны"""
         # Более сложная модель, учитывающая производные
         weight = 0.7 * param + 0.3 * topology['curvature'][index]
@@ -29890,7 +20036,6 @@ class UniversalNPSolver:
                     'value': importance,
                     'curvature': curvature[idx],
                     'position': (topology['x'][idx], topology['y'][idx], topology['z'][idx])
-                })
         # Выбираем 4 наиболее важные точки
         selected_points.sort(key=lambda x: x['value'], reverse=True)
         return selected_points[:4]
@@ -29903,12 +20048,8 @@ class UniversalNPSolver:
             'overall': False
         # Уровень 1: Проверка соответствия точкам
         level1_passed = True
-            expected = point['value']
-            actual = solution[i]
             deviation = abs(expected - actual) / expected
             verification_results['level1']['details'][f'point_{i}'] = {
-                'expected': expected,
-                'actual': actual,
                 'deviation': deviation,
                 'threshold': self.verification_thresholds['value']
             if deviation > self.verification_thresholds['value']:
@@ -29979,14 +20120,12 @@ class UniversalNPSolver:
         """Создание анимированной визуализации решения"""
         self.logger.log("Создание анимации решения", "info")
         frames = []
-        fig = plt.figure(figsize=(14, 10))
         # Определение границ для стабильной анимации
         x_min, x_max = np.min(topology['x']), np.max(topology['x'])
         y_min, y_max = np.min(topology['y']), np.max(topology['y'])
         z_min, z_max = np.min(topology['z']), np.max(topology['z'])
         # Создание кадров анимации
         for i in tqdm(range(0, len(topology['x']), 20), desc="Генерация кадров"):
-            ax = fig.add_subplot(111, projection='3d')
             # Спираль до текущей точки
             ax.plot(topology['x'][:i], topology['y'][:i], topology['z'][:i], 'b-', alpha=0.6)
             # Точки решения
@@ -30012,7 +20151,6 @@ class UniversalNPSolver:
             frames.append(image)
             plt.cla()
             plt.clf()
-        plt.close()
         # Сохранение анимации
         animation_path = f"solution_{solution_id}.gif"
         imageio.mimsave(animation_path, frames, fps=10)
@@ -30022,18 +20160,13 @@ class UniversalNPSolver:
         """Полный цикл самообучения системы"""
         current_time = time.time()
         if current_time - self.last_retrain < self.auto_learning_config['retrain_interval'] * 3600:
-            return
         self.logger.log("Запуск цикла самообучения", "info")
         # Загрузка данных для обучения
         if len(df) < self.auto_learning_config['batch_size']:
             self.logger.log("Недостаточно данных для обучения", "warning")
-        # Подготовка данных
         X = df[['size', 'solution_time', 'energy_consumption']]
         y = df['accuracy']
         # Предобработка данных
-        scaler = StandardScaler()
-        X_scaled = scaler.fit_transform(X)
-        # Разделение данных
         X_train, X_val, y_train, y_val = train_test_split(
             X_scaled, y, 
             test_size=self.auto_learning_config['validation_split']
@@ -30042,7 +20175,6 @@ class UniversalNPSolver:
             self.logger.log(f"Переобучение модели: {model_name}", "info")
             # Для нейронных сетей
             if isinstance(model, MLPRegressor):
-                model.fit(X_train, y_train)
             # Для градиентного бустинга
             elif isinstance(model, GradientBoostingRegressor):
             # Оценка качества
@@ -30052,7 +20184,6 @@ class UniversalNPSolver:
         # Обновление параметров геометрии
         self.optimize_geometry_params(df)
         # Обновление времени последнего обучения
-        self.save_knowledge()
         self.logger.log("Цикл самообучения завершен успешно", "info")
     def optimize_geometry_params(self, df):
         """Оптимизация параметров геометрии на основе исторических данных"""
@@ -30074,7 +20205,6 @@ class UniversalNPSolver:
                 'timestamp': datetime.now().isoformat(),
                 'params': best_params,
                 'accuracy': best_accuracy
-            })
     def full_solution_cycle(self, problem):
         """Полный цикл решения задачи с улучшенной обработкой"""
         solution_id = hashlib.sha256(f"{problem}{time.time()}".encode()).hexdigest()[:12]
@@ -30086,7 +20216,6 @@ class UniversalNPSolver:
             'energy_consumption': 0,
             'accuracy': 0,
             'start_time': datetime.now().isoformat()
-        try:
             # Шаг 1: Геометрическое кодирование
             start = time.time()
             topology = self.geometric_encoder(problem)
@@ -30130,7 +20259,6 @@ class UniversalNPSolver:
             self.self_improvement_cycle()
             self.logger.log(f"Решение завершено успешно! Точность: {accuracy:.2%}", "info")
             return solution, verification_report, animation_path
-        except Exception as e:
             self.logger.log(f"Ошибка при решении: {str(e)}", "error")
             record['verification_status'] = 'error'
             return None, None, None
@@ -30138,15 +20266,12 @@ class UniversalNPSolver:
             # Сохранение записи в истории
             self.update_solution_history(record)
 # Пример использования в промышленной среде
-if __name__ == "__main__":
-    solver = UniversalNPSolver()
     # Производственные задачи
     production_problems = [
         {'type': 'SAT', 'size': 500},
         {'type': 'TSP', 'size': 100},
         {'type': 'Crypto', 'size': 1024},
         {'type': 'Optimization', 'size': 200}
-    ]
     # Пакетная обработка задач
     for problem in production_problems:
         solution, report, animation = solver.full_solution_cycle(problem)
@@ -30204,12 +20329,5 @@ Python 3.9+
 REST API: Для интеграции с другими системами
 Мониторинг производительности: Prometheus + Grafana
 Кластеризация: Поддержка распределенных вычислений
-
-
 # Source: UniversalNPSolver-model-/AIAgentScratch-master/gitignore.txt
-.venv
-
 # Source: UniversalNPSolver-model-/AIAgentScratch-master/requirements.txt
-openai
-langgraph
-IPython
