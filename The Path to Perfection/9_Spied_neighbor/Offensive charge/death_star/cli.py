@@ -1,12 +1,14 @@
 """CLI: demo, optimize, agents"""
 
 import typer
-from rich import
 
 from .config import ModelConfig
 from .core.model import BlitzkriegModel
 from .ml.agents import CommanderAgent, ScoutAgent, SniperAgent
 from .ml.recommender import Recommender
+
+from rich import
+
 
 app = typer.Typer(help="Death Star CLI")
 

@@ -16,9 +16,7 @@ class LLMScout:
         self.fallback = ScoutAgent()
 
     def act(self, context: dict) -> str:
-        prompt = (
-            f"n={context.get('n')}, q={context.get('q')}, " f"={context.get('strong')}, g={context.get('g')}"
-        )
+        prompt = f"n={context.get('n')}, q={context.get('q')}, " f"={context.get('strong')}, g={context.get('g')}"
         return self.client.chat(SCOUT_SYSTEM, prompt)
 
 

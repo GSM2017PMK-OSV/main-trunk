@@ -5,8 +5,7 @@
 
 import gradio as gr
 import numpy as np
-from thermal_radiation import (, planck, rayleigh_jeans,
-                               stefan_boltzmann)
+from thermal_radiation import planck, rayleigh_jeans, stefan_boltzmann
 
 
 def plot_spectrum(T, lam_min, lam_max, log_y):

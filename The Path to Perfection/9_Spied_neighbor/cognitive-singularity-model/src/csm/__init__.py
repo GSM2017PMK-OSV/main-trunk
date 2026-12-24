@@ -1,7 +1,7 @@
 """Cognitive Singularity Model (CSM)."""
 
-from .analysis import eta_series, lambda_of
 from . import simulate
+from .analysis import eta_series, lambda_of
 from .model import State, derivatives, regime
 from .parameters import DEFAULT, Params
 from .singularity import critical_surface, find_critical_time

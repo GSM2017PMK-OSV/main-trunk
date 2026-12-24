@@ -9,8 +9,8 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import (cosmology, , inverse, planck, quantum_optics,
-               rayleigh_jeans, statistics, stefan_boltzmann, stellar, wien)
+from . import (cosmology, inverse, planck, quantum_optics, rayleigh_jeans,
+               statistics, stefan_boltzmann, stellar, wien)
 from .errors import ConvergenceError, InvalidTemperatrueError
 from .limits import (regime, relative_error_planck_vs_rj,
                      relative_error_planck_vs_wien)

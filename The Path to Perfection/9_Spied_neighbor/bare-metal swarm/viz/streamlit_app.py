@@ -1,4 +1,4 @@
-""" dashboard for the swarm organism."""
+"""dashboard for the swarm organism."""
 
 import numpy as np
 import pandas as pd

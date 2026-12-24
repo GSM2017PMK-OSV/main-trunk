@@ -15,8 +15,8 @@ def test_model_matches_nist():
     """Сверка модели с эталонными линиями NIST ASD."""
     tol_nm = 1.0  # допуск, нм
     for row in _load():
-        k = (row["k"])
-        n = (row["n"])
+        k = row["k"]
+        n = row["n"]
         lam_nist = float(row["wavelength_nm"])
         lam_model = wavelength_nm(k, n)
         assert abs(lam_model - lam_nist) < tol_nm, f"{row['name']}: model={lam_model:.2f}, NIST={lam_nist:.2f}"

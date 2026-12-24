@@ -6,7 +6,7 @@
 
 import os
 
-from . import , planck, stefan_boltzmann
+from . import planck, stefan_boltzmann
 
 
 def _format_number(x, unit="", digits=3):

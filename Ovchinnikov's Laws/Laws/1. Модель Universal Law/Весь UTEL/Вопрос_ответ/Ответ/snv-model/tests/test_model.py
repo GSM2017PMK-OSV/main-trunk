@@ -1,6 +1,6 @@
 import pytest
-from snv import (Char, Params, difficulty, error_prob, featrues, ,
-                 is_feasible, time_needed)
+from snv import (Char, Params, difficulty, error_prob, featrues, is_feasible,
+                 time_needed)
 
 
 def test_difficulty_in_range():

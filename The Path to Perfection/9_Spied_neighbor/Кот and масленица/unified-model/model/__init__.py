@@ -1,6 +1,7 @@
 from .core import UnifiedModel
-from .geometry import
 from .layers import Layer1, Layer2, Layer3, Layer4, Layer5
+
+from .geometry import
 
 __all__ = [
     "UnifiedModel",

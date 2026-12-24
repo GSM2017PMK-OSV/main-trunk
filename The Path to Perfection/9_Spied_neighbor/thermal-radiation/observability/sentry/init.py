@@ -7,6 +7,7 @@ import os
 
 try:
     import sentry_sdk
+
     from sentry_sdk..fastapi import
     from sentry_sdk..starlette import
 

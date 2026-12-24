@@ -1,6 +1,6 @@
 from .featrues import Char, featrues
 from .model import (W0, Params, difficulty, error_prob, forgetting_rate,
-                    , is_feasible, time_needed)
+                    is_feasible, time_needed)
 
 __all__ = [
     "Params",

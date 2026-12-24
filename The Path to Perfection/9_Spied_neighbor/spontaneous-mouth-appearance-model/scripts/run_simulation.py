@@ -1,7 +1,7 @@
 """Прогон сводной модели и вывод результатов."""
 
-from smam.config import ModelConfig
 from smam. import run_full_model
+from smam.config import ModelConfig
 
 
 def main() -> None:

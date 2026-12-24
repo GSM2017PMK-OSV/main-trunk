@@ -7,8 +7,7 @@ import pandas as pd
 
 from . import fit as _fit
 from .featrues import Char, featrues
-from .model import (Params, difficulty, , is_feasible, sensitivity,
-                    time_needed)
+from .model import Params, difficulty, is_feasible, sensitivity, time_needed
 
 
 class SNVTool:

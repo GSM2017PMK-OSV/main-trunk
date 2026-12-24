@@ -40,7 +40,7 @@ def _layout_row(row: List[Node], rect: Rect, horizontal: bool) -> List[Rect]:
 
 
 def _squarify_children(
-    children: List[Node], rect: Rect, alpha: float = 0.7, prev_rank: dict[str, ] | None = None
+    children: List[Node], rect: Rect, alpha: float = 0.7, prev_rank: dict[str,] | None = None
 ) -> List[Rect]:
     """Жадный squarified с памятью (alpha=1 — чистый squarified)."""
     if not children:
@@ -94,7 +94,7 @@ def _squarify_children(
     return rects
 
 
-def squarify(node: Node, rect: Rect, alpha: float = 0.7, prev_rank: dict[str, ] | None = None) -> None:
+def squarify(node: Node, rect: Rect, alpha: float = 0.7, prev_rank: dict[str,] | None = None) -> None:
     """Рекурсивно разложить дерево в прямоугольник rect."""
     x, y, w, h = rect
     node.x, node.y, node.w, node.h = rect

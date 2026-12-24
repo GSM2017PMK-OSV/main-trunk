@@ -46,7 +46,7 @@ class CoupledBBBSolver:
 
     def time_series(self, t_end: float = 10.0, dt: float = 0.01, glutamate_func=None) -> dict:
         """Euler  of Ca2+ ODE; returns arrays."""
-        n = (t_end / dt)
+        n = t_end / dt
         t = np.linspace(0, t_end, n + 1)
         Ca = np.zeros(n + 1)
         Ca[0] = self.p.Ca_basal

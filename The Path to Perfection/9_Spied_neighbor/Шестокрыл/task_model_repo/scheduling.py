@@ -29,5 +29,5 @@ def critical_path_finish_day(task: Task, current_day: float = 0.0) -> float:
 def routine_workload(task: Task, horizon_days: float) -> float:
     if not task.is_routine or not task.period_days:
         return 0.0
-    repeats = (horizon_days // task.period_days)
+    repeats = horizon_days // task.period_days
     return repeats * task.remaining_hours

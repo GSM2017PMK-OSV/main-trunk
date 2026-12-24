@@ -198,7 +198,7 @@ class GlobalTideModel:
                 f"Reduce --dt to at most about {0.65*dx_min/wave_speed:.0f} s."
             )
 
-        nsteps = (self.cfg.hours * 3600 / self.cfg.dt)
+        nsteps = self.cfg.hours * 3600 / self.cfg.dt
         save_every = max(1, (1800 / self.cfg.dt))  # every ~30 min
         for n in range(nsteps + 1):
             if n % save_every == 0:

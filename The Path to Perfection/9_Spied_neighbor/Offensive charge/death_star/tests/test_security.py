@@ -1,10 +1,11 @@
 from death_star.security.core import SecurityCore, ThreatLevel, ThreatType
-from death_star.security. import
 from death_star.security.perimeter import PerimeterDefense
 from death_star.security.qrf import QuickReactionForce
 from death_star.security.security_loop import SecurityLoop
 from death_star.security.smersh import Smersh
 from death_star.security.sniper_def import SniperDefense
+
+from death_star.security. import
 
 
 def test_threat_level():

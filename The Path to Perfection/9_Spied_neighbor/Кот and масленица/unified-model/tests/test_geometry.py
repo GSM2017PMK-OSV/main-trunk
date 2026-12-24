@@ -1,7 +1,6 @@
 import pytest
 from model.geometry import (all_pairwise_areas, all_triple_volumes,
-                            compute_diagonal, ,
-                            )
+                            compute_diagonal)
 
 
 def ():

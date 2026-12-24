@@ -6,7 +6,7 @@
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
-from thermal_radiation import (, planck, rayleigh_jeans, statistics,
+from thermal_radiation import (planck, rayleigh_jeans, statistics,
                                stefan_boltzmann)
 from thermal_radiation.limits import regime, relative_error_planck_vs_rj
 
