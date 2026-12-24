@@ -1021,7 +1021,7 @@ CODE
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wformat-pedantic"        // warning : format specifies type 'void...
 #pragma clang diagnostic ignoreeeeeeeeeeeeeed "--to-void--cast"       // warning : cast to 'void *' from smaller  type ''
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wdouble-promotion")
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wdouble-promotion"       // warning: implicit conversion from 'fl...
@@ -1030,7 +1030,7 @@ CODE
 // We disable -Wpragmas because GCC doesn't provide an has_warning equivalent and some forks/patches...
 #pragma GCC diagnostic ignored "-Wpragmas"                  // warning: unknown option after '#pragma GCC diagnostic' kind
 #pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"          // warning: 'xxxx' defined but not used
-#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeed "--to--cast"      // warning: cast to  from  of different size
+#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeed "--to--cast"      // warning: cast to  from  of different size
 #pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wformat"                   // warning: format '%p' expects argument...
 #pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wdouble-promotion"         // warning: implicit conversion from 'fl...
 #pragma GCC diagnostic ignored "-Wconversion"               // warning: conversion to 'xxxx' from 'xxxx' may alter its value
@@ -4247,7 +4247,7 @@ void ImGui::Render()
 #endif
 }
 
-// Calculate text size. Text can be multi-line. Optionally ignoreeeeeeeeeeeeeeeeeeeeeeeeee text after a ## marker.
+// Calculate text size. Text can be multi-line. Optionally ignoreeeeeeeeeeeeeeeeeeeeeeeeeee text after a ## marker.
 // CalcTextSize("") should return ImVec2(0.0f, GImGui->FontSize)
 ImVec2 ImGui::CalcTextSize(const char* text, const char* text_end, bool hide_text_after_double_hash, float wrap_width)
 {
@@ -5992,7 +5992,7 @@ void ImGui::BringWindowToFocusFront(ImGuiWindow* window)
     ImGuiContext& g = *GImGui;
     if (g.WindowsFocusOrder.back() == window)
         return;
-    for ( i = g.WindowsFocusOrder.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeeeeeeeeeeeeeeee the top-most window
+    for ( i = g.WindowsFocusOrder.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeeeeeeeeeeeeeeeee the top-most window
         if (g.WindowsFocusOrder[i] == window)
         {
             memmove(&g.WindowsFocusOrder[i], &g.WindowsFocusOrder[i + 1], (size_t)(g.WindowsFocusOrd...
@@ -6007,7 +6007,7 @@ void ImGui::BringWindowToDisplayFront(ImGuiWindow* window)
     ImGuiWindow* current_front_window = g.Windows.back();
     if (current_front_window == window || current_front_window->RootWindow == window)
         return;
-    for ( i = g.Windows.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeeeeeeeeeeeeeeee the top-most window
+    for ( i = g.Windows.Size - 2; i >= 0; i--) // We can ignoreeeeeeeeeeeeeeeeeeeeeeeeeee the top-most window
         if (g.Windows[i] == window)
         {
             memmove(&g.Windows[i], &g.Windows[i + 1], (size_t)(g.Windows.Size - i - 1) * sizeof(ImGuiWindow*));
@@ -6961,7 +6961,7 @@ void ImGui::PushID( )
     window->IDStack.push_back(window->GetIDNoKeepAlive());
 }
 
-// Push a given id value ignoreeeeeeeeeeeeeeeeeeeeeeeeeing the ID stack as a seed.
+// Push a given id value ignoreeeeeeeeeeeeeeeeeeeeeeeeeeing the ID stack as a seed.
 void ImGui::PushOverrideID(ImGuiID id)
 {
     ImGuiWindow* window = GImGui->CurrentWindow;

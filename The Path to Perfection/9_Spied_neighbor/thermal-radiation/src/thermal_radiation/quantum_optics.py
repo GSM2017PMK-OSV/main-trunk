@@ -8,7 +8,7 @@ from .constants import h, k
 def mean_photon_number(nu, T):
     """Среднее число фотонов в моде: n̄ = 1/(exp(hν/kT) − 1)."""
     x = h * np.asarray(nu) / (k * np.asarray(T))
-    with np.errstate(over="ignoreeeeeeee", invalid="ignoreeeeeeee"):
+    with np.errstate(over="ignoreeeeeeeee", invalid="ignoreeeeeeeee"):
         return 1.0 / np.expm1(x)
 
 

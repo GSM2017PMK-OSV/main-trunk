@@ -1689,7 +1689,7 @@ var require_defaults = __commonJS({
         return;
       const childData = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(prop)}`;
       if (compositeRule) {
-        (0, util_1.checkStrictMode)(it, `default is ignoreeeeeeeeeeed for: ${childData}`);
+        (0, util_1.checkStrictMode)(it, `default is ignoreeeeeeeeeeeed for: ${childData}`);
         return;
       }
       let condition = (0, codegen_1._)`${childData} === undefined`;
@@ -2443,14 +2443,14 @@ var require_validate = __commonJS({
     }
     function checkRefsAndKeywords(it) {
       const { schema, errSchemaPath, opts, self } = it;
-      if (schema.$ref && opts.ignoreeeeeeeeeeeKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES)) {
-        self.logger.warn(`$ref: keywords ignoreeeeeeeeeeed in schema at path "${errSchemaPath}"`);
+      if (schema.$ref && opts.ignoreeeeeeeeeeeeKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES)) {
+        self.logger.warn(`$ref: keywords ignoreeeeeeeeeeeed in schema at path "${errSchemaPath}"`);
       }
     }
     function checkNoDefault(it) {
       const { schema, opts } = it;
       if (schema.default !== void 0 && opts.useDefaults && opts.strictSchema) {
-        (0, util_1.checkStrictMode)(it, "default is ignoreeeeeeeeeeed in the schema root");
+        (0, util_1.checkStrictMode)(it, "default is ignoreeeeeeeeeeeed in the schema root");
       }
     }
     function updateContext(it) {
@@ -2492,7 +2492,7 @@ var require_validate = __commonJS({
     function schemaKeywords(it, types, typeErrors, errsCount) {
       const { gen, schema, data, allErrors, opts, self } = it;
       const { RULES } = self;
-      if (schema.$ref && (opts.ignoreeeeeeeeeeeKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES))) {
+      if (schema.$ref && (opts.ignoreeeeeeeeeeeeKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES))) {
         gen.block(() => keywordCode(it, "$ref", RULES.all.$ref.definition));
         return;
       }
@@ -4346,8 +4346,8 @@ var require_core = __commonJS({
       format: "`validateFormats: false` can be used instead",
       nullable: '"nullable" keyword is supported by default',
       : "Deprecated jsPropertySyntax can be used instead",
-      extendRefs: "Deprecated ignoreeeeeeeeeeeKeywordsWithRef can be used instead",
-      missingRefs: "Pass empty schema with $id that should be ignoreeeeeeeeeeed to ajv.addSchema",
+      extendRefs: "Deprecated ignoreeeeeeeeeeeeKeywordsWithRef can be used instead",
+      missingRefs: "Pass empty schema with $id that should be ignoreeeeeeeeeeeed to ajv.addSchema",
       processCode: "Use option `code: {process: (code, schemaEnv: object) => string}`",
       sourceCode: "Use option `code: {source: true}`",
       strictDefaults: "It is default now, see option `strict`",
@@ -4359,7 +4359,7 @@ var require_core = __commonJS({
       ajvErrors: "It is default now"
     };
     var deprecatedOptions = {
-      ignoreeeeeeeeeeeKeywordsWithRef: "",
+      ignoreeeeeeeeeeeeKeywordsWithRef: "",
       jsPropertySyntax: "",
       unicode: '"minLength"/"maxLength" account for unicode characters by default'
     };
@@ -6325,7 +6325,7 @@ var require_if = __commonJS({
       code(cxt) {
         const { gen, parentSchema, it } = cxt;
         if (parentSchema.then === void 0 && parentSchema.else === void 0) {
-          (0, util_1.checkStrictMode)(it, '"if" without "then" and "else" is ignoreeeeeeeeeeed');
+          (0, util_1.checkStrictMode)(it, '"if" without "then" and "else" is ignoreeeeeeeeeeeed');
         }
         const hasThen = hasSchema(it, "then");
         const hasElse = hasSchema(it, "else");
@@ -6386,7 +6386,7 @@ var require_thenElse = __commonJS({
       schemaType: ["object", "boolean"],
       code({ keyword, parentSchema, it }) {
         if (parentSchema.if === void 0)
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignoreeeeeeeeeeed`);
+          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignoreeeeeeeeeeeed`);
       }
     };
     exports.default = def;
@@ -6536,7 +6536,7 @@ var require_recursiveAnchor = __commonJS({
         if (cxt.schema)
           (0, dynamicAnchor_1.dynamicAnchor)(cxt, "");
         else
-          (0, util_1.checkStrictMode)(cxt.it, "$recursiveAnchor: false is ignoreeeeeeeeeeed");
+          (0, util_1.checkStrictMode)(cxt.it, "$recursiveAnchor: false is ignoreeeeeeeeeeeed");
       }
     };
     exports.default = def;
@@ -6617,7 +6617,7 @@ var require_limitContains = __commonJS({
       schemaType: "number",
       code({ keyword, parentSchema, it }) {
         if (parentSchema.contains === void 0) {
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignoreeeeeeeeeeed`);
+          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignoreeeeeeeeeeeed`);
         }
       }
     };
@@ -6824,7 +6824,7 @@ var require_format = __commonJS({
             }
             throw new Error(unknownMsg());
             function unknownMsg() {
-              return `unknown format "${schema}" ignoreeeeeeeeeeed in schema at path "${errSchemaPath}"`;
+              return `unknown format "${schema}" ignoreeeeeeeeeeeed in schema at path "${errSchemaPath}"`;
             }
           }
           function getFormat(fmtDef) {
@@ -9283,10 +9283,10 @@ var setupWebSocket = (options) => {
   };
   server.on("upgrade", async (request, socket, head) => {
     if (request.headers.upgrade?.toLowerCase() !== "websocket") return;
-    const ignoreeeeeeeeeeeSocketError = () => {
+    const ignoreeeeeeeeeeeeSocketError = () => {
     };
     const reclaimWaiterOnClose = () => rejectWaiter(request);
-    socket.on("error", ignoreeeeeeeeeeeSocketError);
+    socket.on("error", ignoreeeeeeeeeeeeSocketError);
     socket.once("close", reclaimWaiterOnClose);
     const env = {
       incoming: request,
@@ -9323,7 +9323,7 @@ var setupWebSocket = (options) => {
     try {
       wss.handleUpgrade(request, socket, head, (ws) => {
         socket.off("close", reclaimWaiterOnClose);
-        socket.off("error", ignoreeeeeeeeeeeSocketError);
+        socket.off("error", ignoreeeeeeeeeeeeSocketError);
         wss.emit("connection", ws, request);
       });
     } finally {
@@ -11795,10 +11795,10 @@ var createStreamBody = (stream, useNativeReadableToWeb = useReadableToWeb) => {
     },
     cancel() {
       settle();
-      const ignoreeeeeeeeeeeError = () => {
+      const ignoreeeeeeeeeeeeError = () => {
       };
-      stream.on("error", ignoreeeeeeeeeeeError);
-      stream.once("close", () => stream.off("error", ignoreeeeeeeeeeeError));
+      stream.on("error", ignoreeeeeeeeeeeeError);
+      stream.once("close", () => stream.off("error", ignoreeeeeeeeeeeeError));
       stream.destroy();
     }
   });

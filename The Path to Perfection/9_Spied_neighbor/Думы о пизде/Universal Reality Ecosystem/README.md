@@ -49,7 +49,7 @@ URE_Universal_Reality_Ecosystem/
 ├── README.md
 ├── pyproject.toml
 ├── LICENSE
-├── .gitignoreeeeeeee
+├── .gitignoreeeeeeeee
 ├── config/default.yaml
 ├── docs/
 │   ├── 00_VISION_AND_PRINCIPLES.md

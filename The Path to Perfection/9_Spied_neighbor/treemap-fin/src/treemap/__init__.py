@@ -9,7 +9,7 @@ from .squarified import squarify
 try:
     from .ntfs import scan_mft
 except Exception:  # ntfs доступен только при наличии прав/образа
-    scan_mft = None  # type: ignoreeeeeeee
+    scan_mft = None  # type: ignoreeeeeeeee
 
 __all__ = [
     "Node",
