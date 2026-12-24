@@ -68,7 +68,7 @@
       "mistakes": [
         "Including revenue from customers acquired after the start date",
         "Mixing a monthly figure with the annual benchmark",
-        "Ignoreeeeeeeeing that a few large accounts can drive the whole number"
+        "Ignoreeeeeeeeeing that a few large accounts can drive the whole number"
       ],
       "sanity": "Can exceed 100%. Typical software 90-115%; above 130% is exceptional; above 200% is...
     },
@@ -93,7 +93,7 @@
       "mistakes": [
         "Counting only ad spend and leaving out salaries, tools and agency fees (say which you used)",
         "Mixing blended CAC (all new customers) with paid CAC (only ad-driven customers)",
-        "Ignoreeeeeeeeing the lag between spend and the sale for long sales cycles",
+        "Ignoreeeeeeeeeing the lag between spend and the sale for long sales cycles",
         "Dividing by leads or trials instead of paying customers"
       ],
       "sanity": "Compare with first-year gross profit per customer. CAC above the gross profit a cus...
@@ -120,7 +120,7 @@
       "unit": "ratio, like 3.2x",
       "mistakes": [
         "Using LTV built on revenue rather than gross profit",
-        "Comparing an LTV over 5 years to a CAC that ignoreeeeeeeees half the costs",
+        "Comparing an LTV over 5 years to a CAC that ignoreeeeeeeeees half the costs",
         "Reading it without payback time: 3x that takes 6 years to earn back can still starve cash"
       ],
       "sanity": "Around 3x is a common target. Below 1x loses money; above 5x may mean under-investi...
@@ -134,7 +134,7 @@
       "mistakes": [
         "Using revenue rather than gross profit",
         "Using annual revenue with monthly CAC or the reverse",
-        "Ignoreeeeeeeeing churn during the payback window"
+        "Ignoreeeeeeeeeing churn during the payback window"
       ],
       "sanity": "SMB software 6-18 months; enterprise 18-30 months. Under 3 months is rare and worth...
     },
@@ -294,7 +294,7 @@
       "unit": " from -100 to +100 (not a percent)",
       "mistakes": [
         "Averaging the 0-10 scores instead",
-        "Ignoreeeeeeeeing the response count and response bias (unhappy or delighted customers answer more)",
+        "Ignoreeeeeeeeeing the response count and response bias (unhappy or delighted customers answer more)",
         "Treating 7s and 8s as promoters",
         "Comparing scores across industries"
       ],
@@ -307,7 +307,7 @@
       "denominator": "ad spend",
       "unit": "ratio, like 3.5x (not a percent)",
       "mistakes": [
-        "Ignoreeeeeeeeing margin: break-even ROAS is 1 / gross margin (a 40% margin needs 2.5x)",
+        "Ignoreeeeeeeeeing margin: break-even ROAS is 1 / gross margin (a 40% margin needs 2.5x)",
         "Attributing revenue to ads that would have happened anyway",
         "Comparing platform-reported ROAS (self-attributed, often overlapping) with your own totals"
       ],
@@ -321,7 +321,7 @@
       "unit": "percent",
       "mistakes": [
         "Leaving out staff time, tools or opportunity cost",
-        "Ignoreeeeeeeeing how long the return took (10% in a month versus 10% in ten years)",
+        "Ignoreeeeeeeeeing how long the return took (10% in a month versus 10% in ten years)",
         "Counting revenue as gain instead of profit"
       ],
       "sanity": "Cannot go below -100%. ROI above 1000% deserves a check of the cost side."
@@ -386,7 +386,7 @@
       "unit": "times per year (or days)",
       "mistakes": [
         "Using sales instead of cost of goods, or year-end inventory instead of the average",
-        "Ignoreeeeeeeeing seasonality when comparing a peak-season snapshot"
+        "Ignoreeeeeeeeeing seasonality when comparing a peak-season snapshot"
       ],
       "sanity": "Grocery 10-20 a year, apparel 3-6, furniture 2-4. Under 1 means slow stock or an error in the inventory value."
     },
@@ -436,7 +436,7 @@
       "mistakes": [
         "Counting open deals as losses",
         "Mixing deals created in the period with deals closed in it",
-        "Ignoreeeeeeeeing deals that went silent and were never marked lost"
+        "Ignoreeeeeeeeeing deals that went silent and were never marked lost"
       ],
       "sanity": "B2B 15-30% is typical; 5% for cold outbound; above 60% suggests deals are qualified...
     },
@@ -502,7 +502,7 @@
         "Calling a seasonal December-to-January fall a decline; compare with the same month last year",
         "Comparing periods of different length (28 vs 31 days, or different weekday counts)",
         "Comparing a partial current month with a full previous month",
-        "Ignoreeeeeeeeing one-off events (a promotion, a holiday shift) in the base period"
+        "Ignoreeeeeeeeeing one-off events (a promotion, a holiday shift) in the base period"
       ],
       "sanity": "If MoM swings repeat the same way every year, the pattern is seasonal. Check at lea...
     }

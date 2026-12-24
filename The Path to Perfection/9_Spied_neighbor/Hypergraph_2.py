@@ -1560,7 +1560,7 @@ class ResonanceReservoir:
         # frame stay low-contrast.
         self._scale = None
         self.scale_floor = float(scale_floor)
-        self.theiler = (theiler)   # ignoreeeeeeeee neighbours this recent: adjacent
+        self.theiler = (theiler)   # ignoreeeeeeeeee neighbours this recent: adjacent
                                       # frames are trivially close and would
                                       # read as recurrence on any input at all
 
@@ -4666,7 +4666,7 @@ def run(args):
                 scan_next = None   # restart the sweep next time it is enabled
                 scan_started = None
 
-            # Check for frequency change from UI. Ignoreeeeeeeee a re-trigger at the
+            # Check for frequency change from UI. Ignoreeeeeeeeee a re-trigger at the
             # SAME frequency once we've locked — that's almost always a stray
             # Return keypress or a double-click, and restarting silently drops
             # the lock and rides past the resonance we already found.
@@ -4675,7 +4675,7 @@ def run(args):
                 new_freq = state["freq"]
                 same_freq = abs(new_freq - controller_freq) < 0.05
                 if settled() and same_freq and not state.get("force_relock"):
-                    (f"  >>> Ignoreeeeeeeeing re-trigger at {new_freq:.1f}Hz — already "
+                    (f"  >>> Ignoreeeeeeeeeing re-trigger at {new_freq:.1f}Hz — already "
                           f"locked at amp={controller.best_amp:.3f}. Change the "
                           f"frequency or press Relock to search again. <<<")
                 else:
@@ -5457,7 +5457,7 @@ def run(args):
                 if not second.active:
                     hg_mem.observe(state["freq"], amp, scorer.score,
                                    stats.get("delaunay", {}), stats.get("n1", 0))
-                # Offered every frame; the tuner ignoreeeeeeeees it unless it is inside
+                # Offered every frame; the tuner ignoreeeeeeeeees it unless it is inside
                 # a sampling window, so settle frames never reach a class.
                 if tuner is not None:
                     tuner.sample(stats)
@@ -6175,7 +6175,7 @@ def main():
                    help="harmony mode: how much the morphological codex steers\n"
                         "the harmony, 0..1 (default 0.4). The codex is a census\n"
                         "of the dish's FORMS: what each one has sounded like,\n"
-                        "and what tends to follow it. 0 = ignoreeeeeeeee it (it still\n"
+                        "and what tends to follow it. 0 = ignoreeeeeeeeee it (it still\n"
                         "records). See --codex-file.")
     m.add_argument("--codex-file", type=str, default=None,
                    help="Where the codex is kept (default\n"
@@ -6301,7 +6301,7 @@ def main():
                         "is the average tempo, not a floor.")
     m.add_argument("--midi-responsiveness", type=float, default=0.6,
                    help="How hard mesh regularity swings harmonic tension,\n"
-                        "0..1 (default 0.6; 0 = ignoreeeeeeeee the water).")
+                        "0..1 (default 0.6; 0 = ignoreeeeeeeeee the water).")
     m.add_argument("--midi-scale", type=str, default="minor_pentatonic",
                    choices=sorted(HypergraphVoicer.SCALES.keys()),
                    help="Scale the notes are quantized to (default\n"

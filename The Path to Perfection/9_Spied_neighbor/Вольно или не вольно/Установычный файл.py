@@ -32,7 +32,7 @@ requires-python = ">=3.9"
 dependencies = ["numpy>=1.24","scipy>=1.10","matplotlib>=3.7","pytest>=7.4"]
 """
 
-FILES["gitignoreeeeeeeeeeeeeeeeeeee"] = "__pycache__/\n*.pyc\n.venv/\n*.png\n*.jsonl\n.pytest_cache/\nlogs/\nexports/\n"
+FILES["gitignoreeeeeeeeeeeeeeeeeeeee"] = "__pycache__/\n*.pyc\n.venv/\n*.png\n*.jsonl\n.pytest_cache/\nlogs/\nexports/\n"
 
 FILES["config.json"] = """{
   "u_min": 0.2,

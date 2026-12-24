@@ -79,9 +79,9 @@ Index of this file:
 // Warnings
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wold-style-cast"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wold-style-cast"
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic push

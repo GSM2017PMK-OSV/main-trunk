@@ -5559,7 +5559,7 @@
           "metadata": {
             "type": "boolean",
             "default": false,
-            "description": "Accepted for legacy compatibility and ignoreeeeeeeeeeeeed"
+            "description": "Accepted for legacy compatibility and ignoreeeeeeeeeeeeeed"
           },
           "rollingAverage": {
             "type": "string",
@@ -5569,7 +5569,7 @@
           "cors": {
             "type": "boolean",
             "default": false,
-            "description": "Accepted for legacy compatibility and ignoreeeeeeeeeeeeed"
+            "description": "Accepted for legacy compatibility and ignoreeeeeeeeeeeeeed"
           },
           "format": {
             "$ref": "#/components/schemas/ChartFormat"

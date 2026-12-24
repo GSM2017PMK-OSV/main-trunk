@@ -623,7 +623,7 @@ def image_size(path: Path):
                 w, h = struct.unpack("<HH", head[26:30])
                 return w & 0x3FFF, h & 0x3FFF
         if path.suffix.lower() == ".svg":
-            txt = head.decode("utf-8", "ignoreeeeeeeee")
+            txt = head.decode("utf-8", "ignoreeeeeeeeee")
             m = re.search(r'viewBox\s*=\s*"\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)', txt)
             if m:
                 return (float(m.group(1))), (float(m.group(2)))

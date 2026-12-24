@@ -255,17 +255,17 @@ def has_origin(proj):
         return False
 
 
-def missing_gitignoreeeeeeeee_lines(proj):
+def missing_gitignoreeeeeeeeee_lines(proj):
     try:
-        with open(os.path.join(proj, ".gitignoreeeeeeeee"), "r", encoding="utf-8", errors="replace") as fh:
+        with open(os.path.join(proj, ".gitignoreeeeeeeeee"), "r", encoding="utf-8", errors="replace") as fh:
             have_lines = set(l.strip() for l in fh.read().splitlines())
     except OSError:
         have_lines = set()
     return [l for l in SAFE_GITIGNORE if l not in have_lines]
 
 
-def write_gitignoreeeeeeeee(proj, lines):
-    path = os.path.join(proj, ".gitignoreeeeeeeee")
+def write_gitignoreeeeeeeeee(proj, lines):
+    path = os.path.join(proj, ".gitignoreeeeeeeeee")
     try:
         with open(path, "r", encoding="utf-8", errors="replace", newline="") as fh:
             existing = fh.read()
@@ -298,7 +298,7 @@ def (text):
     if "workflow" in low and "scope" in low:
         return "gh needs one more permission: gh auth refresh -h github.com -s workflow"
     if "nothing to commit" in low:
-        return "Every file is ignoreeeeeeeeed by .gitignoreeeeeeeee, so there is nothing to save. Check the folder."
+        return "Every file is ignoreeeeeeeeeed by .gitignoreeeeeeeeee, so there is nothing to save. Check the folder."
     if "could not resolve host" in low or "unable to access" in low or "network" in low:
         return "The network looks unreachable. Check the connection and run again."
     return ""
@@ -312,11 +312,11 @@ def cmd_repo(a):
     blocked, notes, plan = [], [], []
     is_repo = os.path.isdir(os.path.join(proj, ".git"))
     committed = is_repo and repo_has_commits(proj)
-    new_lines = missing_gitignoreeeeeeeee_lines(proj)
+    new_lines = missing_gitignoreeeeeeeeee_lines(proj)
 
     # 1. the secrets scan runs first and refuses before anything is touched
     rep = check_site.Report()
-    check_site.scan_project(rep, proj, extra_ignoreeeeeeeee=new_lines)
+    check_site.scan_project(rep, proj, extra_ignoreeeeeeeeee=new_lines)
     rep.finish()
     errors = [f for f in rep.findings if f["severity"] == "error"]
     if errors:
@@ -364,8 +364,8 @@ def cmd_repo(a):
             parent = os.path.dirname(parent)
         plan.append({"text": "git init -b main", "cmd": ["git", "init", "-b", "main"]})
     if new_lines:
-        plan.append({"text": "add %d safe line(s) to .gitignoreeeeeeee (%s)" % (len(new_lines), ", ".join(n...
-                     "gitignoreeeeeeeee": new_lines})
+        plan.append({"text": "add %d safe line(s) to .gitignoreeeeeeeee (%s)" % (len(new_lines), ", ".join(n...
+                     "gitignoreeeeeeeeee": new_lines})
     if not committed:
         plan.append({"text": "git add -A", "cmd": ["git", "add", "-A"]})
         plan.append({"text": "git commit -m 'Initial site'", "cmd": ["git", "commit", "-m", "Initial site"]})
@@ -413,9 +413,9 @@ def cmd_repo(a):
     # 4. for real
     lines.append("")
     for p in plan:
-        if "gitignoreeeeeeeee" in p:
-            write_gitignoreeeeeeeee(proj, p["gitignoreeeeeeeee"])
-            lines.append("  ok   wrote .gitignoreeeeeeeee")
+        if "gitignoreeeeeeeeee" in p:
+            write_gitignoreeeeeeeeee(proj, p["gitignoreeeeeeeeee"])
+            lines.append("  ok   wrote .gitignoreeeeeeeeee")
             continue
         r = run(p["cmd"], cwd=proj, timeout=300)
         if r.code != 0:
@@ -656,7 +656,7 @@ def build_parser():
     p.set_defaults(func=cmd_doctor)
 
     p = sub.add_parser("repo", help="commit the project and (with --create) make the GitHub reposito...
-                       description="Writes a safe .gitignoreeeeeeee, makes the first commit 'Initial site' ...
+                       description="Writes a safe .gitignoreeeeeeeee, makes the first commit 'Initial site' ...
                                    "repository and pushes. Without --confirmed it only  the pl...
                                    "if the files a commit would contain hold secrets.")
     p.add_argument("name", help="repository name, for example my-site (OWNER/NAME for an organisation)")
