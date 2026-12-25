@@ -9,6 +9,8 @@ from .projections import (
 from .attention import attention_report, attention_from_payload, AttentionReport
 from .schema import FARKAS_RESPONSE_SCHEMA, validate_response
 
+from .erosion import erode_certificate, ErosionResult, ErosionStep
+
 __all__ = [
     "farkas_certificate",
     "verify_certificate",
