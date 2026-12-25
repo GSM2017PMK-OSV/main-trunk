@@ -47,3 +47,36 @@ RECOMMENDATIONS = """
 4. Для визуализации в 2D используйте geometry.plot_farkas_2d.
 5. Для агента: фиксируйте в логе kind, residual и проверку сертификата.
 """
+
+AGENT_PROTOCOL = """
+Протокол агента (расширенный):
+
+ШАГ 1. Нормализация.
+  scale = max(|A|, |b|, 1); A/=scale; b/=scale.
+
+ШАГ 2. Извлечение сертификата.
+  res = farkas_certificate(A, b).
+
+ШАГ 3. Проверка.
+  chk = verify_certificate(A, b, res).
+  Если not chk['ok'] — повторить с ослабленным tol / большим max_y_norm.
+
+ШАГ 4. Объяснение.
+  out = extract_and_explain(A, b).
+  Вернуть out['human'] пользователю.
+
+ШАГ 5. Визуализация (опционально).
+  plot_all_coordinate_projections(A, b, res).
+
+ШАГ 6. Связь с двойственностью (опционально).
+  Если есть целевая функция c: solve_primal_dual(A, b, c).
+  Если игра: minimax_value(M).
+
+ЗАПРЕТЫ:
+  - Не возвращать x и y одновременно.
+  - Не принимать сертификат без verify_certificate.
+  - Не путать «несовместна» и «вырождена».
+
+ЛОГИРОВАТЬ:
+  kind, residual, chk['ok'], gap (если есть).
+"""
