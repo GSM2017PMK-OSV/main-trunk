@@ -6,6 +6,8 @@ from .projections import (
     random_orthonormal_basis, coordinate_basis,
     plot_projection, plot_all_coordinate_projections,
 )
+from .attention import attention_report, attention_from_payload, AttentionReport
+from .schema import FARKAS_RESPONSE_SCHEMA, validate_response
 
 __all__ = [
     "farkas_certificate",
@@ -17,4 +19,9 @@ __all__ = [
     "coordinate_basis",
     "plot_projection",
     "plot_all_coordinate_projections",
-]Lins 
+    "attention_report",
+    "attention_from_payload",
+    "AttentionReport",
+    "FARKAS_RESPONSE_SCHEMA",
+    "validate_response",
+]
