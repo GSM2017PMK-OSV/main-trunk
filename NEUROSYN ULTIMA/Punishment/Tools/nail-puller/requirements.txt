@@ -1,0 +1,5 @@
+pyyaml>=6.0
+requests>=2.31
+pytest>=8.0
+black>=24.0
+autopep8>=2.0
