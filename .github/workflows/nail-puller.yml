@@ -1,0 +1,158 @@
+name: Nail Puller (Гвоздодёр)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Режим: scan | pull | furnace | full'
+        required: true
+        default: 'full'
+        type: choice
+        options: [scan, pull, furnace, full]
+      target_path:
+        description: 'Путь для сканирования (пусто = весь репо)'
+        required: false
+        default: ''
+
+  schedule:
+    - cron: '*/28 * * * *'
+
+concurrency:
+  group: nail-puller
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  pull-nails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Scan for nails
+        id: scan
+        run: |
+          python scripts/nail_puller.py scan \
+            --repo "${{ github.repository }}" \
+            --token "${{ secrets.GITHUB_TOKEN }}" \
+            --output nails.json \
+            --target_path "${{ inputs.target_path }}"
+
+      - name: Pull nails (quarantine)
+        if: inputs.mode == 'pull' || inputs.mode == 'full' || github.event_name == 'schedule'
+        run: |
+          python scripts/nail_puller.py pull \
+            --nails nails.json \
+            --quarantine _nails/ \
+            --output pulled.json
+
+      - name: Redirect energy to working workflows
+        if: inputs.mode == 'full' || github.event_name == 'schedule'
+        run: |
+          python scripts/nail_puller.py energize \
+            --pulled pulled.json \
+            --token "${{ secrets.GITHUB_TOKEN }}" \
+            --repo "${{ github.repository }}"
+
+      - name: Furnace (archive old nails)
+        if: inputs.mode == 'furnace' || inputs.mode == 'full' || github.event_name == 'schedule'
+        run: |
+          python scripts/nail_puller.py furnace \
+            --quarantine _nails/ \
+            --furnace _furnace/ \
+            --output jewelry.json
+
+      - name: AI Mother — generate jewelry report and toy
+        if: inputs.mode == 'full' || github.event_name == 'schedule'
+        run: |
+          python scripts/ai_mother.py \
+            --jewelry jewelry.json \
+            --pulled pulled.json \
+            --output jewelry_report.md \
+            --toy-output toy.json
+
+      - name: Visualize
+        if: inputs.mode == 'full' || github.event_name == 'schedule'
+        run: |
+          python scripts/visualize.py \
+            --jewelry jewelry.json \
+            --output jewelry_chart.svg
+
+      - name: Generate dashboard
+        if: inputs.mode == 'full' || github.event_name == 'schedule'
+        run: |
+          python scripts/dashboard.py \
+            --jewelry jewelry.json \
+            --toy toy.json \
+            --repaired repaired.json \
+            --nails nails.json \
+            --output dashboard.html
+
+      - name: Telegram notify
+        if: inputs.mode == 'full' || github.event_name == 'schedule'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python scripts/telegram_notify.py \
+            --jewelry jewelry.json \
+            --toy toy.json \
+            --repaired repaired.json \
+            --nails nails.json
+        continue-on-error: true
+
+      - name: Commit changes
+        run: |
+          git config user.name "nail-puller[bot]"
+          git config user.email "nail-puller@users.noreply.github.com"
+          git add _nails/ _furnace/ jewelry.json nails.json pulled.json jewelry_report.md jewelry_chart.svg dashboard.html toy.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "🔨 Nail Puller: pulled $(jq length pulled.json 2>/dev/null || echo 0) nails, furnace $(jq length jewelry.json 2>/dev/null || echo 0) relics"
+          git push
+
+      - name: Upload artifacts (jewelry for AI mother)
+        uses: actions/upload-artifact@v4
+        with:
+          name: jewelry-${{ github.run_id }}
+          path: |
+            jewelry.json
+            nails.json
+            pulled.json
+            jewelry_report.md
+            jewelry_chart.svg
+            dashboard.html
+            toy.json
+          retention-days: 90
+
+      - name: Create issue with report
+        if: inputs.mode == 'full' || github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('jewelry_report.md', 'utf8');
+            const pulled = JSON.parse(fs.readFileSync('pulled.json', 'utf8') || '[]');
+            const title = `🔨 Nail Puller: ${pulled.length} nails pulled`;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body: report,
+              labels: ['nail-puller', 'auto']
+            });
