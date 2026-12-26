@@ -1,0 +1,15 @@
+Компонент,Файл,Что делает
+Гвоздодёр,.github/workflows/nail-puller.yml,"Сканирует, выдирает, переплавляет"
+AI-мама,.github/workflows/ai-mother.yml,"Читает артефакт, генерирует toy.json"
+Patch Pilot,.github/workflows/patch-pilot.yml,Пытается починить выдернутые гвозди
+Сканер,scripts/nail_puller.py,Классифицирует гвозди
+AI-мама,scripts/ai_mother.py,Генерирует отчёт и игрушку
+Patch Pilot,scripts/patch_pilot.py,Починка файлов
+Визуализация,scripts/visualize.py,SVG-график энергии
+Дашборд,scripts/dashboard.py,HTML-дашборд всех метрик
+Telegram,scripts/telegram_notify.py,Уведомления в Telegram
+Тесты,tests/test_nail_puller.py,Покрытие всех модулей
+Модель,docs/MODEL.md,Математическая модель
+Рекомендации,docs/RECOMMENDATIONS.md,Для нейросети и агента
+Конфиг,config.yaml,"Веса, исключения, retention"
+Зависимости,requirements.txt,"pyyaml, requests, pytest, black, autopep8"
