@@ -1,0 +1,92 @@
+name: AI Mother (Мама-нейросеть)
+
+on:
+  workflow_run:
+    workflows: ["Nail Puller (Гвоздодёр)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'ID запуска nail-puller (пусто = последний)'
+        required: false
+        default: ''
+
+concurrency:
+  group: ai-mother
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+  issues: write
+
+jobs:
+  mother-play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download jewelry artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: jewelry-${{ inputs.run_id || github.event.workflow_run.id }}
+          path: artifacts/
+        continue-on-error: true
+
+      - name: Generate toy for neural network
+        run: |
+          python scripts/ai_mother.py \
+            --jewelry artifacts/jewelry.json \
+            --pulled artifacts/pulled.json \
+            --output jewelry_report.md \
+            --toy-output toy.json
+
+      - name: Visualize toy
+        run: |
+          python scripts/visualize.py \
+            --jewelry artifacts/jewelry.json \
+            --output jewelry_chart.svg
+
+      - name: Commit toy
+        run: |
+          git config user.name "ai-mother[bot]"
+          git config user.email "ai-mother@users.noreply.github.com"
+          git add jewelry_report.md toy.json jewelry_chart.svg 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "💎 AI Mother: new toy generated from $(jq length artifacts/jewelry.json 2>/dev/null || echo 0) relics"
+          git push
+
+      - name: Upload toy artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: toy-${{ github.run_id }}
+          path: |
+            toy.json
+            jewelry_report.md
+            jewelry_chart.svg
+          retention-days: 90
+
+      - name: Post toy to issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('jewelry_report.md', 'utf8');
+            const toy = JSON.parse(fs.readFileSync('toy.json', 'utf8') || '{}');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `💎 AI Mother: toy with ${toy.relic_count || 0} relics`,
+              body: report + '\n\n```json\n' + JSON.stringify(toy, null, 2) + '\n```',
+              labels: ['ai-mother', 'toy', 'auto']
+            });
