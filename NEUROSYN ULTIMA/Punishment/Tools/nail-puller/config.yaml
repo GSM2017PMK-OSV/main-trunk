@@ -1,0 +1,22 @@
+scan:
+  exclude_dirs:
+    - .git
+    - node_modules
+    - _nails
+    - _furnace
+  max_file_size: 500000
+
+energize:
+  working_workflows:
+    - ci.yml
+    - test.yml
+    - build.yml
+    - fix.yml
+  weights:
+    syntax_error: 3
+    broken_workflow: 5
+    orphan_file: 1
+    duplicate: 2
+
+furnace:
+  retention_days: 90
