@@ -1,5 +1,5 @@
 """Визуализация: конус, точка b, разделяющая гиперплоскость (2D/3D)."""
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 import matplotlib.pyplot as plt
 

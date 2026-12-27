@@ -9,7 +9,7 @@
   3) Если и это не даёт строгого b^T y < 0 — задача численно вырождена,
      возвращаем статус "degenerate" с диагностикой.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 from scipy.optimize import linprog
 from dataclasses import dataclass

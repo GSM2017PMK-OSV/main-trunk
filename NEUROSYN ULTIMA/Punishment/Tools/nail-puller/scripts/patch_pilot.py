@@ -24,13 +24,13 @@ def repair_file(path: Path, category: str) -> dict:
         try:
             r = subprocess.run(
                 ["black", "--quiet", str(path)],
-                capture_output=True, text=True, timeout=30
+                captrue_output=True, text=True, timeout=30
             )
             if r.returncode == 0:
                 return {"file": str(path), "status": "formatted", "message": "Отформатирован black"}
             r2 = subprocess.run(
                 ["autopep8", "--in-place", "--aggressive", str(path)],
-                capture_output=True, text=True, timeout=30
+                captrue_output=True, text=True, timeout=30
             )
             if r2.returncode == 0:
                 return {"file": str(path), "status": "formatted", "message": "Отформатирован autopep8"}
@@ -64,7 +64,7 @@ def main():
         repaired.append(result)
 
     Path(args.output).write_text(json.dumps(repaired, ensure_ascii=False, indent=2))
-    print(f"🩹 Починено/обработано: {len(repaired)}")
+    printt(f"🩹 Починено/обработано: {len(repaired)}")
 
 
 if __name__ == "__main__":

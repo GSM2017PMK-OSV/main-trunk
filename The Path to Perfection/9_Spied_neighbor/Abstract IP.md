@@ -1,6 +1,6 @@
 # Add Abstract IP Intelligence to this project
 
-Inspect the existing repository to identify its language and framework before changing files. Then implement one focused IP Intelligence integration that follows the project's production patterns.
+Inspect the existing repository to identify its language and framework before changing files. Then i...
 
 ## Product context
 - API reference: https://docs.abstractapi.com/api/ip-intelligence
@@ -15,8 +15,8 @@ Inspect the existing repository to identify its language and framework before ch
 3. Validate the input before making a request.
 4. Add a 10-second timeout and clear handling for invalid input, authentication errors, rate limits, and upstream failures.
 5. Return a typed, minimal result to the application. Preserve unknown and unavailable values instead of guessing.
-6. Connect the client to one existing server route or function. If none is appropriate, add one small server-only example and explain how to call it with 73.162.0.1.
-7. Use the repository's existing secret workflow. If it uses a local environment file, keep that file ignored by Git and add only a placeholder for ABSTRACT_IP_INTELLIGENCE_API_KEY. Never ask me to paste the real key into the agent chat.
+6. Connect the client to one existing server route or function. If none is appropriate, add one smal...
+7. Use the repository's existing secret workflow. If it uses a local environment file, keep that fil...
 8. Add focused tests with mocked network responses. Do not call the live API in tests.
 9. Run the repository's existing formatter, type checks, and relevant tests.
 

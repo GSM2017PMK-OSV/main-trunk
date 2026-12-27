@@ -10,7 +10,7 @@
   max_x min_y x^T M y = min_y max_x x^T M y = V
 сводится к паре двойственных LP.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 from scipy.optimize import linprog
 from dataclasses import dataclass

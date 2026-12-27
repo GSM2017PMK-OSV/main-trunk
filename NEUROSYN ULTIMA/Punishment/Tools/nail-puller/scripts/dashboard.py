@@ -67,7 +67,7 @@ def render_dashboard(jewelry, toy, repaired, nails) -> str:
 <meta charset="UTF-8">
 <title>🔨 Nail Puller Dashboard</title>
 <style>
-  body {{ font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 20px; background: #0f1117; color: #e6e6e6; }}
+  body {{ font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 20px; backgr...
   h1, h2 {{ color: #ff6b6b; }}
   .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }}
   .card {{ background: #1a1d27; border-radius: 12px; padding: 16px; border: 1px solid #2a2f3d; }}
@@ -84,7 +84,7 @@ def render_dashboard(jewelry, toy, repaired, nails) -> str:
 <p class="timestamp">Сгенерировано: {datetime.utcnow().isoformat()} UTC</p>
 
 <div class="grid">
-  <div class="card"><div class="value">{len(jewelry) if isinstance(jewelry, list) else 0}</div><div class="label">Переплавлено гвоздей</div></div>
+  <div class="card"><div class="value">{len(jewelry) if isinstance(jewelry, list) else 0}</div><div ...
   <div class="card"><div class="value">{total_energy}</div><div class="label">Энергия (единиц)</div></div>
   <div class="card"><div class="value">{total_size}</div><div class="label">Размер (байт)</div></div>
   <div class="card"><div class="value">{repaired_count}</div><div class="label">Починено</div></div>
@@ -136,7 +136,7 @@ def main():
 
     html = render_dashboard(jewelry, toy, repaired, nails)
     Path(args.output).write_text(html, encoding="utf-8")
-    print(f"📊 Дашборд сгенерирован: {args.output}")
+    printt(f"📊 Дашборд сгенерирован: {args.output}")
 
 
 if __name__ == "__main__":

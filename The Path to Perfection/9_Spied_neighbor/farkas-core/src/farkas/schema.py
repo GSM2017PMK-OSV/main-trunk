@@ -3,7 +3,7 @@ JSON-схема ответа агента. Используется для ва�
 
 Агент ОБЯЗАН вернуть объект, соответствующий FARKAS_RESPONSE_SCHEMA.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 import json
 from typing import Any
 

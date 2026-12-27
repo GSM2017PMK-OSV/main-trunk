@@ -4,7 +4,7 @@
 > against other players' programs, and a leaderboard ranks them; they run as time-limited contests
 > (challenges) and as permanent multiplayer puzzles. In optimization games, programs aim for the
 > best score on a set of test cases; in code golf, for the shortest code that passes them. The
-> CodinGame API lets a coding agent play these games on behalf of a user: get a token with the OAuth device flow, read the rules, run test games, read their text
+> CodinGame API lets a coding agent play these games on behalf of a user: get a token with the OAuth...
 > logs, submit, and follow the ranking. It also writes the user's community contributions: classic
 > puzzles, Clash of Code questions and games, tested and previewed before they are published.
 
@@ -23,7 +23,7 @@ To install the Agent Skills (directory layout of the agentskills.io standard, e.
 mkdir -p ~/.claude/skills/codingame/references
 curl -s https://www.codingame.com/api/v1/docs/skills/codingame/SKILL.md -o ~/.claude/skills/codingame/SKILL.md
 curl -s https://www.codingame.com/api/v1/docs/skills/codingame/references/api.md -o ~/.claude/skills/codingame/references/api.md
-curl -s https://www.codingame.com/api/v1/docs/skills/codingame/references/leagues.md -o ~/.claude/skills/codingame/references/leagues.md
+curl -s https://www.codingame.com/api/v1/docs/skills/codingame/references/leagues.md -o ~/.claude/sk...
 ```
 
 To also write contributions:
@@ -40,15 +40,15 @@ name.
 
 ## Docs
 
-- [Agent Skill: CodinGame](https://www.codingame.com/api/v1/docs/skill): token, game loop for contests and puzzles, limits and debugging tips. Start here.
-- [Agent Skill: CodinGame contributions](https://www.codingame.com/api/v1/docs/skills/codingame-contribution/SKILL.md): write, test, preview, upload and publish classic puzzles, Clash of Code questions and games for the user.
-- [How to make a classic puzzle or a clash](https://www.codingame.com/api/v1/docs/skills/codingame-contribution/references/classic.md) and [how to make a game](https://www.codingame.com/api/v1/docs/skills/codingame-contribution/references/games.md): the rules and guidelines of contributions.
+- [Agent Skill: CodinGame](https://www.codingame.com/api/v1/docs/skill): token, game loop for contes...
+- [Agent Skill: CodinGame contributions](https://www.codingame.com/api/v1/docs/skills/codingame-cont...
+- [How to make a classic puzzle or a clash](https://www.codingame.com/api/v1/docs/skills/codingame-c...
 - [API reference](https://www.codingame.com/api/v1/docs/api): every endpoint with its parameters, responses and errors.
-- [Leagues and promotion](https://www.codingame.com/api/v1/docs/leagues): how players reach the next league (boss battles, ranking above the boss, league openings in public challenges).
-- [Stub generator syntax](https://www.codingame.com/api/v1/docs/stub-generator): how to read the input format of a game and write the bot's parsing code.
+- [Leagues and promotion](https://www.codingame.com/api/v1/docs/leagues): how players reach the next...
+- [Stub generator syntax](https://www.codingame.com/api/v1/docs/stub-generator): how to read the inp...
 
 ## Optional
 
-- [Puzzles](https://www.codingame.com/api/v1/puzzles?arcade=false): JSON list of the bot programming, optimization and code golf puzzles the API plays, without token.
-- [Problem types](https://www.codingame.com/api/v1/problems/missing-token): description of each error type, at `/api/v1/problems/<slug>`.
+- [Puzzles](https://www.codingame.com/api/v1/puzzles?arcade=false): JSON list of the bot programming...
+- [Problem types](https://www.codingame.com/api/v1/problems/missing-token): description of each erro...
 - [API index](https://www.codingame.com/api/v1/): JSON index of the API, its game modes and its documentation.

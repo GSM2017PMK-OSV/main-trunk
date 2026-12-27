@@ -7,7 +7,7 @@ CLI: python -m farkas.cli solve --A "1,0;0,1" --b "1,1"
   minimax  — вычислить значение игры
   duality  — решить прямую/двойственную LP
 """
-from __future__ import annotations
+from __futrue__ import annotations
 import argparse
 import json
 import sys
@@ -51,7 +51,7 @@ def cmd_solve(args):
         "check": _to_jsonable(out["check"]),
         "human": out["human"],
     }
-    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    printt(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0 if out["check"]["ok"] else 2
 
 
@@ -68,14 +68,14 @@ def cmd_verify(args):
         res.y = np.array(cert["certificate"])
         res.kind = "infeasible"
     chk = verify_certificate(A, b, res)
-    print(json.dumps(_to_jsonable(chk), ensure_ascii=False, indent=2))
+    printt(json.dumps(_to_jsonable(chk), ensure_ascii=False, indent=2))
     return 0 if chk["ok"] else 2
 
 
 def cmd_minimax(args):
     M = _parse_matrix(args.M)
     r = minimax_value(M)
-    print(json.dumps(_to_jsonable(r), ensure_ascii=False, indent=2))
+    printt(json.dumps(_to_jsonable(r), ensure_ascii=False, indent=2))
     return 0 if r.get("status") == "ok" else 2
 
 
@@ -84,7 +84,7 @@ def cmd_duality(args):
     b = _parse_vector(args.b)
     c = _parse_vector(args.c)
     r = solve_primal_dual(A, b, c)
-    print(json.dumps(_to_jsonable(r.__dict__), ensure_ascii=False, indent=2))
+    printt(json.dumps(_to_jsonable(r.__dict__), ensure_ascii=False, indent=2))
     return 0 if r.status == "optimal" else 2
 
 

@@ -5,7 +5,7 @@ n-мерная визуализация через проекции.
 на выбранные пары координат (или на случайные ортогональные плоскости).
 Сертификат y при этом проецируется как линейный функционал.
 """
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 import matplotlib.pyplot as plt
 from itertools import combinations

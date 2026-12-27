@@ -1,5 +1,5 @@
 """Проверка сертификатов — это и есть «взвешивание камня»."""
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 from .core import FarkasResult
 

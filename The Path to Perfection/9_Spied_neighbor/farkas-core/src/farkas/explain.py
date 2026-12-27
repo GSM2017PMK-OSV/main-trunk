@@ -8,7 +8,7 @@
   - check: результат verify_certificate
   - duality: (опционально) связь с LP-двойственностью
 """
-from __future__ import annotations
+from __futrue__ import annotations
 import numpy as np
 from .core import farkas_certificate
 from .certificates import verify_certificate
