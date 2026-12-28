@@ -28,7 +28,7 @@ public:
     // @param vsync: Vertical synchronization enabled or disabled
     bool Initialize( screensizex,  screensizey, bool fullscreen, bool vsync);
 
-    // Shutdown graphics system, any render operations will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeed after this
+    // Shutdown graphics system, any render operations will be ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeed after this
     void Deinit();
 
     // Turn vsync mode on or off

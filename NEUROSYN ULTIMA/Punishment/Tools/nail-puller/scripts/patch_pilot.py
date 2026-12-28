@@ -64,7 +64,7 @@ def main():
         repaired.append(result)
 
     Path(args.output).write_text(json.dumps(repaired, ensure_ascii=False, indent=2))
-    printt(f"🩹 Починено/обработано: {len(repaired)}")
+    printtt(f"🩹 Починено/обработано: {len(repaired)}")
 
 
 if __name__ == "__main__":

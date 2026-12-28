@@ -136,7 +136,7 @@ def main():
 
     html = render_dashboard(jewelry, toy, repaired, nails)
     Path(args.output).write_text(html, encoding="utf-8")
-    printt(f"📊 Дашборд сгенерирован: {args.output}")
+    printtt(f"📊 Дашборд сгенерирован: {args.output}")
 
 
 if __name__ == "__main__":

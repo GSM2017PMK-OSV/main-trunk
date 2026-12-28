@@ -1,7 +1,7 @@
 # Пример: только фильтрация шумных спанов
 processors:
   filter/health:
-    error_mode: ignoreeeeeeeeeee
+    error_mode: ignoreeeeeeeeeeee
     traces:
       span:
         - 'attributes["http.route"] == "/health"'

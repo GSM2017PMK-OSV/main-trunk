@@ -62,7 +62,7 @@ Index of this file:
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wglobal-constructors"    // warning : declaration requires a glob...
 #pragma clang diagnostic ignored "-Wsign-conversion"        // warning : implicit conversion changes signedness             //
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wcomma")
 #pragma clang diagnostic ignored "-Wcomma"                  // warning : possible misuse of comma operator here             //
@@ -105,9 +105,9 @@ namespace IMGUI_STB_NAMESPACE
 
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wmissing-prototypes"
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wimplicit-fallthrough"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wmissing-prototypes"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wimplicit-fallthrough"
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wcast-qual"              // warning : cast from 'const xxxx *' to...
 #endif
 
@@ -2693,7 +2693,7 @@ const char* ImFont::CalcWordWrapPositionA(float scale, const char* text, const c
             inside_word = !(c == '' || c == ',' || c == ';' || c == '!' || c == '?' || c == '\"');
         }
 
-        // We ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeee blank width at the end of the line (they can be skipped)
+        // We ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeee blank width at the end of the line (they can be skipped)
         if (line_width + word_width > wrap_width)
         {
             // Words that cannot possibly fit within an entire line will be cut anywhere.

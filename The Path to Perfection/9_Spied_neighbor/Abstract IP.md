@@ -1,6 +1,6 @@
 # Add Abstract IP Intelligence to this project
 
-Inspect the existing repository to identify its language and framework before changing files. Then i...
+Inspect the existing repository to identify its langauge and framework before changing files. Then i...
 
 ## Product context
 - API reference: https://docs.abstractapi.com/api/ip-intelligence
