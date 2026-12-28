@@ -60,7 +60,7 @@ Index of this file:
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wformat-nonliteral"      // warning : format string is not a stri...
 #pragma clang diagnostic ignored "-Wsign-conversion"        // warning : implicit conversion changes signedness             //
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"  // warning : zero as null ...
 #endif
 #if __has_warning("-Wdouble-promotion")
 #pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeed "-Wdouble-promotion"       // warning: implicit conversion from 'fl...
@@ -2753,13 +2753,13 @@ const char* ImParseFormatFindEnd(const char* fmt)
     // /scanf types modifiers: I/L/h/j/l/t/w/z. Other uppercase letters qualify as types aka end of the format.
     if (fmt[0] != '%')
         return fmt;
-    const unsigned  ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeed_uppercase_mask = (1 << ('I'-'A')) | (1 << ('L'-'A'));
+    const unsigned  ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed_uppercase_mask = (1 << ('I'-'A')) | (1 << ('L'-'A'));
     const unsigned  ignoreeeeeeeeeeeeeeeeeeeeeeeeed_lowercase_mask = (1 << ('h'-'a')) | (1 << ('j'-'a')) | (1 << ('l'-'a'
     for (char c; (c = *fmt) != 0; fmt++)
     {
-        if (c >= 'A' && c <= 'Z' && ((1 << (c - 'A')) & ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeed_uppercase_mask) == 0)
+        if (c >= 'A' && c <= 'Z' && ((1 << (c - 'A')) & ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed_uppercase_mask) == 0)
             return fmt + 1;
-        if (c >= 'a' && c <= 'z' && ((1 << (c - 'a')) & ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeed_lowercase_mask) == 0)
+        if (c >= 'a' && c <= 'z' && ((1 << (c - 'a')) & ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed_lowercase_mask) == 0)
             return fmt + 1;
     }
     return fmt;
@@ -3064,7 +3064,7 @@ static  InputTextCalcTextLenAndLineCount(const char* text_begin, const char** ou
 {
      line_count = 0;
     const char* s = text_begin;
-    while (char c = *s++) // We are only matching for \n so we can ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeee UTF-8 decoding
+    while (char c = *s++) // We are only matching for \n so we can ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeee UTF-8 decoding
         if (c == '\n')
             line_count++;
     s--;
@@ -3602,7 +3602,7 @@ bool ImGui::InputTextEx(const char* label, const char* , char* buf,  buf_size, c
         // We ignoreeeeeeeeeeeeeeeeeee CTRL inputs, but need to allow ALT+CTRL as some keyboards (e.g. German) use Alt...
         if (io.InputQueueCharacters.Size > 0)
         {
-            if (!ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeee_char_inputs && !is_readonly && !user_nav_input_start)
+            if (!ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeee_char_inputs && !is_readonly && !user_nav_input_start)
                 for ( n = 0; n < io.InputQueueCharacters.Size; n++)
                 {
                     // Insert character if they pass filtering
@@ -5703,7 +5703,7 @@ void ImGui::PlotEx(ImGuiPlotType plot_type, const char* label, float (*values_ge
         for ( i = 0; i < values_count; i++)
         {
             const float v = values_getter(data, i);
-            if (v != v) // Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeee NaN values
+            if (v != v) // Ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeee NaN values
                 continue;
             v_min = ImMin(v_min, v);
             v_max = ImMax(v_max, v);
@@ -7402,7 +7402,7 @@ void ImGui::NextColumn()
     columns->LineMaxY = ImMax(columns->LineMaxY, window->DC.CursorPos.y);
     if (++columns->Current < columns->Count)
     {
-        // Columns 1+ ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeee IndentX (by canceling it out)
+        // Columns 1+ ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeee IndentX (by canceling it out)
         // FIXME-COLUMNS: Unnecessary, could be locked?
         window->DC.ColumnsOffset.x = GetColumnOffset(columns->Current) - window->DC.Indent.x + column_padding;
         window->DrawList->ChannelsSetCurrent(columns->Current + 1);

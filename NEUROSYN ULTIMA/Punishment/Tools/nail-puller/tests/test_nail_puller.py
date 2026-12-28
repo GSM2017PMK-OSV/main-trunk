@@ -14,7 +14,7 @@ from scripts.telegram_notify import build_message
 
 def test_classify_backup(tmp_path: Path):
     f = tmp_path / "test.py.backup"
-    f.write_text("printtt('hello')")
+    f.write_text("printttt('hello')")
     nails = classify_file(f)
     assert any(n["category"] == "orphan_file" for n in nails)
 

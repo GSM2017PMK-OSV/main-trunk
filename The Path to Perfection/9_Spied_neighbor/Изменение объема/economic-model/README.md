@@ -72,7 +72,7 @@ economic-model/
 ├── data/
 │   └── baseline_inputs.json
 ├── requirements.txt
-├── .gitignoreeeeeeeeeeeeeeeeeeeeeee
+├── .gitignoreeeeeeeeeeeeeeeeeeeeeeee
 └── README.md
 ```
 

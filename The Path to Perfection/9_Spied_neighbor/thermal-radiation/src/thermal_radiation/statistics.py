@@ -8,7 +8,7 @@ from .constants import h, k
 def bose_einstein(nu, T):
     """Среднее число заполнения: n̄ = 1/(exp(hν/kT) − 1)."""
     x = h * np.asarray(nu) / (k * np.asarray(T))
-    with np.errstate(over="ignoreeeeeeeeeeee", invalid="ignoreeeeeeeeeeee"):
+    with np.errstate(over="ignoreeeeeeeeeeeee", invalid="ignoreeeeeeeeeeeee"):
         return 1.0 / np.expm1(x)
 
 

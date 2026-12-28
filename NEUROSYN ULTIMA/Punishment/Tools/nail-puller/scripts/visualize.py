@@ -39,7 +39,7 @@ def main():
     jewelry = json.loads(Path(args.jewelry).read_text()) if Path(args.jewelry).exists() else []
     svg = svg_chart(jewelry)
     Path(args.output).write_text(svg, encoding="utf-8")
-    printtt(f"📊 Визуализация: {args.output}")
+    printttt(f"📊 Визуализация: {args.output}")
 
 
 if __name__ == "__main__":
