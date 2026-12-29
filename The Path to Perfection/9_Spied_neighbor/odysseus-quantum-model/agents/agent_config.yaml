@@ -1,0 +1,33 @@
+model: odysseus-quantum-model
+version: 0.1.0
+
+agents:
+  - name: Copenhagen
+    rejected: R
+    status: standard
+  - name: De Broglie–Bohm
+    rejected: L
+    status: alternative
+  - name: Superdeterminism
+    rejected: F
+    status: speculative
+  - name: QBism
+    rejected: M
+    status: alternative
+  - name: Many-Worlds
+    rejected: S
+    status: alternative
+  - name: PR-boxes
+    rejected: C
+    status: speculative
+  - name: GRW
+    rejected: U
+    status: alternative
+
+rules:
+  max_rejected_per_agent: 1
+  born_rule_consistent: true
+  no_heptalemma: true
+  no_return: true
+
+order: [R, L, F, M, S, C, U]
