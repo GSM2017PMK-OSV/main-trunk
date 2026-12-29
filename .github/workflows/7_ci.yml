@@ -16,13 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install
-        run: |
+      - run: |
           pip install -e .
           pip install pytest pytest-cov
-      - name: Test
+      - name: All tests
         run: pytest tests/ -v --cov=odysseus
-      - name: Theorems
+      - name: Theorems 6/7
         run: python -m odysseus.cli theorems
+      - name: Compare models
+        run: python examples/compare_models.py
       - name: Benchmark
         run: python scripts/benchmark.py
