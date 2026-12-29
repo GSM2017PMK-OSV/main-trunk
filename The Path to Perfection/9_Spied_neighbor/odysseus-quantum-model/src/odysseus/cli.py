@@ -1,52 +1,71 @@
-"""CLI for the Odysseus Quantum Model."""
+"""CLI for Odysseus models: 6/7, 5/9, 4/11, general k/n."""
 
 import argparse
 import json
 import sys
 
-from .basis import Axiom, BASIS, AXIOM_DESCRIPTIONS
+from .basis import Axiom, AXIOM_DESCRIPTIONS
 from .order import ODYSSEUS_ORDER, rank
 from .interpretations import ALL_INTERPRETATIONS
 from .model import OdysseusModel
+from .model9 import OdysseusModel9
+from .model11 import OdysseusModel11
 from .theorems import verify_all_theorems
+from .compare import compare_as_dicts
 
 
 def cmd_list(args):
-    print("Axioms (Odysseus order):")
-    for i, a in enumerate(ODYSSEUS_ORDER):
-        info = AXIOM_DESCRIPTIONS[a]
-        print(f"  {i+1}. {a.value:1s} | {info.name:20s} | {info.empirical_status}")
-    print("\nInterpretations:")
-    for interp in ALL_INTERPRETATIONS:
-        print(f"  - {interp.name:25s} rejects {interp.rejected.value} "
-              f"| {interp.physical_status}")
+    if args.model == "7":
+        for i, a in enumerate(ODYSSEUS_ORDER):
+            info = AXIOM_DESCRIPTIONS[a]
+            print(f"{i+1}. {a.value} | {info.name} | {info.empirical_status}")
+    else:
+        from .basis9 import ODYSSEUS_ORDER9, AXIOM9_DESCRIPTIONS
+        from .basis11 import ODYSSEUS_ORDER11, AXIOM11_DESCRIPTIONS
+        if args.model == "9":
+            order, desc = ODYSSEUS_ORDER9, AXIOM9_DESCRIPTIONS
+        else:
+            order, desc = ODYSSEUS_ORDER11, AXIOM11_DESCRIPTIONS
+        for i, a in enumerate(order):
+            name, d, status = desc[a]
+            print(f"{i+1}. {a.value} | {name} | {status}")
 
 
 def cmd_select(args):
-    m = OdysseusModel()
-    candidates = [Axiom(c.upper()) for c in args.reject] if args.reject else []
-    result = m.select(candidates)
-    out = {
-        "interpretation": result.interpretation.name,
-        "rejected": result.interpretation.rejected.value,
-        "rank": result.rank,
-        "automatic": result.is_automatic,
-        "minimal": result.is_minimal,
-        "reason": result.reason,
-    }
-    print(json.dumps(out, indent=2, ensure_ascii=False))
+    if args.model == "7":
+        from .basis import Axiom
+        m = OdysseusModel()
+        r = m.select([Axiom(c.upper()) for c in args.reject] if args.reject else [])
+        print(json.dumps({
+            "model": "6 of 7",
+            "interpretation": r.interpretation.name,
+            "rejected": r.interpretation.rejected.value,
+            "automatic": r.is_automatic,
+        }, indent=2))
+    elif args.model == "9":
+        from .basis9 import Axiom9
+        m = OdysseusModel9()
+        r = m.select([Axiom9(c.upper()) for c in args.reject] if args.reject else [])
+        print(json.dumps({
+            "model": "5 of 9",
+            "rejected": sorted(a.value for a in r.rejected),
+            "accepted": sorted(a.value for a in r.accepted),
+            "class": r.class_label,
+        }, indent=2))
+    else:
+        from .basis11 import Axiom11
+        m = OdysseusModel11()
+        r = m.select([Axiom11(c.upper()) for c in args.reject] if args.reject else [])
+        print(json.dumps({
+            "model": "4 of 11",
+            "rejected": sorted(a.value for a in r.rejected),
+            "accepted": sorted(a.value for a in r.accepted),
+            "class": r.class_label,
+        }, indent=2))
 
 
-def cmd_two(args):
-    m = OdysseusModel()
-    a, b = Axiom(args.a.upper()), Axiom(args.b.upper())
-    result = m.select_two(a, b)
-    out = {
-        "forbidden": result.forbidden,
-        "reason": result.reason,
-    }
-    print(json.dumps(out, indent=2, ensure_ascii=False))
-    sys.exit(0 if result.forbidden else 1)
+def cmd_compare(args):
+    print(json.dumps(compare_as_dicts(), indent=2, ensure_ascii=False))
 
 
 def cmd_theorems(args):
@@ -57,47 +76,24 @@ def cmd_theorems(args):
     sys.exit(0 if all(r.passed for r in reports) else 1)
 
 
-def cmd_info(args):
-    info = AXIOM_DESCRIPTIONS[Axiom(args.axiom.upper())]
-    print(json.dumps({
-        "axiom": info.axiom.value,
-        "name": info.name,
-        "description": info.description,
-        "empirical_status": info.empirical_status,
-        "rank": rank(info.axiom),
-    }, indent=2, ensure_ascii=False))
-
-
 def main():
-    parser = argparse.ArgumentParser(
-        prog="odysseus",
-        description="Odysseus Quantum Model CLI (6 of 7)",
-    )
-    sub = parser.add_subparsers(dest="cmd", required=True)
+    p = argparse.ArgumentParser(prog="odysseus")
+    sub = p.add_subparsers(dest="cmd", required=True)
 
-    p_list = sub.add_parser("list", help="List axioms and interpretations")
-    p_list.set_defaults(func=cmd_list)
+    pl = sub.add_parser("list")
+    pl.add_argument("--model", choices=["7", "9", "11"], default="7")
+    pl.set_defaults(func=cmd_list)
 
-    p_sel = sub.add_parser("select", help="Select interpretation")
-    p_sel.add_argument("--reject", "-r", nargs="*", default=[],
-                       help="Candidate axioms to reject (e.g. R U)")
-    p_sel.set_defaults(func=cmd_select)
+    ps = sub.add_parser("select")
+    ps.add_argument("--model", choices=["7", "9", "11"], default="7")
+    ps.add_argument("--reject", "-r", nargs="*", default=[])
+    ps.set_defaults(func=cmd_select)
 
-    p_two = sub.add_parser("two", help="Check two-rejection forbiddance")
-    p_two.add_argument("a", help="First axiom")
-    p_two.add_argument("b", help="Second axiom")
-    p_two.set_defaults(func=cmd_two)
+    pc = sub.add_parser("compare")
+    pc.set_defaults(func=cmd_compare)
 
-    p_th = sub.add_parser("theorems", help="Verify all theorems")
-    p_th.set_defaults(func=cmd_theorems)
+    pt = sub.add_parser("theorems")
+    pt.set_defaults(func=cmd_theorems)
 
-    p_info = sub.add_parser("info", help="Show axiom info")
-    p_info.add_argument("axiom", help="Axiom letter (R,L,F,M,S,C,U)")
-    p_info.set_defaults(func=cmd_info)
-
-    args = parser.parse_args()
+    args = p.parse_args()
     args.func(args)
-
-
-if __name__ == "__main__":
-    main()
