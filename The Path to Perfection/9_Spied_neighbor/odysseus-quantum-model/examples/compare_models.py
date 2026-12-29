@@ -1,19 +1,10 @@
 import json
-from odysseus.compare import compare_models
+from odysseus.compare import compare_as_dicts
 
 
 def main():
-    for c in compare_models():
-        print(json.dumps({
-            "model": c.model,
-            "basis": c.basis_size,
-            "accept": c.accept,
-            "reject": c.reject,
-            "n_interpretations": c.n_interpretations,
-            "has_copenhagen": c.has_copenhagen,
-            "has_bijection": c.has_bijection,
-            "class_distribution": c.class_distribution,
-        }, indent=2, ensure_ascii=False))
+    for row in compare_as_dicts():
+        print(json.dumps(row, indent=2, ensure_ascii=False))
         print("-" * 40)
 
 
