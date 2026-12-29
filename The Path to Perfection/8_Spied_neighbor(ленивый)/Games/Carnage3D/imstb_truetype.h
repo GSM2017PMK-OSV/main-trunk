@@ -1985,7 +1985,7 @@ static  stbtt__run_charstring(const stbtt_fontinfo *info,  glyph_index, stbtt__c
 
 #define STBTT__CSERR(s) (0)
 
-   // this currently ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeees the initial width value, which isn't needed if we have hmtx
+   // this currently ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeees the initial width value, which isn't needed if we have hmtx
    b = stbtt__cff_index_get(info->charstrings, glyph_index);
    while (b.cursor < b.size) {
       i = 0;
@@ -2134,7 +2134,7 @@ static  stbtt__run_charstring(const stbtt_fontinfo *info,  glyph_index, stbtt__c
          float dx, dy;
           b1 = stbtt__buf_get8(&b);
          switch (b1) {
-         // @TODO These "flex" implementations ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the flex-depth and resolution,
+         // @TODO These "flex" implementations ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee the flex-depth and resolution,
          // and always draw beziers.
          case 0x22: // hflex
             if (sp < 7) return STBTT__CSERR("hflex stack");
@@ -4761,7 +4761,7 @@ static  (unsigned char *font_collection, char *name_utf8,  flags)
 
 #if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic push
-#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wcast-qual"
+#pragma GCC diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wcast-qual"
 #endif
 
 STBTT_DEF  stbtt_BakeFontBitmap(const unsigned char *data,  offset,

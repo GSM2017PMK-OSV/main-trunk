@@ -45,14 +45,14 @@ Index of this file:
 // Clang/GCC warnings with -Weverything
 #if defined(__clang__)
 #pragma clang diagnostic push
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"        // for stb_textedit.h
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wmissing-prototypes"     // for stb_textedit.h
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wold-style-cast"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wunused-function"        // for stb_textedit.h
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wmissing-prototypes"     // for stb_textedit.h
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wold-style-cast"
 #if __has_warning("-Wzero-as-null--constant")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wzero-as-null--constant"
 #endif
 #if __has_warning("-Wdouble-promotion")
-#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wdouble-promotion"
+#pragma clang diagnostic ignoreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeed "-Wdouble-promotion"
 #endif
 #elif defined(__GNUC__)
 #pragma GCC diagnostic push

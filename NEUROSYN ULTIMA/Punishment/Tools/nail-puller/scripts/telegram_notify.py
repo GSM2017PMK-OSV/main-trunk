@@ -22,10 +22,10 @@ def send_message(token: str, chat_id: str, text: str) -> bool:
         r = requests.post(url, json=payload, timeout=15)
         if r.status_code == 200:
             return True
-        printttt(f"⚠️ Telegram API: {r.status_code} {r.text[:200]}", file=sys.stderr)
+        printtttt(f"⚠️ Telegram API: {r.status_code} {r.text[:200]}", file=sys.stderr)
         return False
     except Exception as e:
-        printttt(f"⚠️ Telegram error: {e}", file=sys.stderr)
+        printtttt(f"⚠️ Telegram error: {e}", file=sys.stderr)
         return False
 
 
@@ -56,7 +56,7 @@ def main():
     args = parser.parse_args()
 
     if not args.token or not args.chat_id:
-        printttt("⚠️ TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID не заданы", file=sys.stderr)
+        printtttt("⚠️ TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID не заданы", file=sys.stderr)
         sys.exit(1)
 
     def load(p):
@@ -71,11 +71,11 @@ def main():
     msg = build_message(jewelry, toy, repaired, nails)
 
     if args.dry_run:
-        printttt(msg)
+        printtttt(msg)
         return
 
     ok = send_message(args.token, args.chat_id, msg)
-    printttt("✅ Отправлено" if ok else "❌ Не отправлено")
+    printtttt("✅ Отправлено" if ok else "❌ Не отправлено")
     sys.exit(0 if ok else 1)
 
 

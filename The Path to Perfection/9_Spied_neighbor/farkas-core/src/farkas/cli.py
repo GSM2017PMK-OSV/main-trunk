@@ -51,7 +51,7 @@ def cmd_solve(args):
         "check": _to_jsonable(out["check"]),
         "human": out["human"],
     }
-    printttt(json.dumps(payload, ensure_ascii=False, indent=2))
+    printtttt(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0 if out["check"]["ok"] else 2
 
 
@@ -68,14 +68,14 @@ def cmd_verify(args):
         res.y = np.array(cert["certificate"])
         res.kind = "infeasible"
     chk = verify_certificate(A, b, res)
-    printttt(json.dumps(_to_jsonable(chk), ensure_ascii=False, indent=2))
+    printtttt(json.dumps(_to_jsonable(chk), ensure_ascii=False, indent=2))
     return 0 if chk["ok"] else 2
 
 
 def cmd_minimax(args):
     M = _parse_matrix(args.M)
     r = minimax_value(M)
-    printttt(json.dumps(_to_jsonable(r), ensure_ascii=False, indent=2))
+    printtttt(json.dumps(_to_jsonable(r), ensure_ascii=False, indent=2))
     return 0 if r.get("status") == "ok" else 2
 
 
@@ -84,7 +84,7 @@ def cmd_duality(args):
     b = _parse_vector(args.b)
     c = _parse_vector(args.c)
     r = solve_primal_dual(A, b, c)
-    printttt(json.dumps(_to_jsonable(r.__dict__), ensure_ascii=False, indent=2))
+    printtttt(json.dumps(_to_jsonable(r.__dict__), ensure_ascii=False, indent=2))
     return 0 if r.status == "optimal" else 2
 
 

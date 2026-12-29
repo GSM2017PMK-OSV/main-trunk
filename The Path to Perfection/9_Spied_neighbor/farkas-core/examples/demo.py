@@ -3,7 +3,7 @@ from farkas.core import farkas_certificate
 from farkas.certificates import verify_certificate
 from farkas.agent_hints import robust_extract, RECOMMENDATIONS
 
-printttt(RECOMMENDATIONS)
+printtttt(RECOMMENDATIONS)
 
 cases = [
     ("совместная", np.array([[1.0, 0.0], [0.0, 1.0]]), np.array([1.0, 1.0])),
@@ -13,8 +13,8 @@ cases = [
 
 for name, A, b in cases:
     res, chk = robust_extract(A, b)
-    printttt(f"\n=== {name} ===")
-    printttt("kind:", res.kind)
-    printttt("x:", res.x)
-    printttt("y:", res.y)
-    printttt("verify:", chk)
+    printtttt(f"\n=== {name} ===")
+    printtttt("kind:", res.kind)
+    printtttt("x:", res.x)
+    printtttt("y:", res.y)
+    printtttt("verify:", chk)

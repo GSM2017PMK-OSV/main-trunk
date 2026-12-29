@@ -39,7 +39,7 @@ def classify_file(path: Path) -> list[dict]:
     nails = []
     name = path.name.lower()
     try:
-        text = path.read_text(errors="ignoreeee")[:50000]
+        text = path.read_text(errors="ignoreeeee")[:50000]
     except Exception:
         text = ""
 
@@ -70,9 +70,9 @@ def cmd_scan(args):
     unique = list(seen.values())
 
     Path(args.output).write_text(json.dumps(unique, ensure_ascii=False, indent=2))
-    printttt(f"🔍 Найдено гвоздей: {len(unique)}")
+    printtttt(f"🔍 Найдено гвоздей: {len(unique)}")
     for n in unique[:20]:
-        printttt(f"  - {n['file']} [{n['category']}] {n['description']}")
+        printtttt(f"  - {n['file']} [{n['category']}] {n['description']}")
 
 
 def cmd_pull(args):
@@ -94,18 +94,18 @@ def cmd_pull(args):
         pulled.append({**n, "quarantined_to": str(dst)})
 
     Path(args.output).write_text(json.dumps(pulled, ensure_ascii=False, indent=2))
-    printttt(f"🔨 Выдернуто гвоздей: {len(pulled)}")
+    printtttt(f"🔨 Выдернуто гвоздей: {len(pulled)}")
 
 
 def cmd_energize(args):
     pulled = json.loads(Path(args.pulled).read_text())
     if not pulled:
-        printttt("⚡ Энергии нет: гвоздей не выдернуто")
+        printtttt("⚡ Энергии нет: гвоздей не выдернуто")
         return
 
     weights = {"syntax_error": 3, "broken_workflow": 5, "orphan_file": 1, "duplicate": 2}
     energy = sum(weights.get(p["category"], 1) for p in pulled)
-    printttt(f"⚡ Высвобождено энергии: {energy} единиц")
+    printtttt(f"⚡ Высвобождено энергии: {energy} единиц")
 
     headers = {
         "Authorization": f"Bearer {args.token}",
@@ -116,9 +116,9 @@ def cmd_energize(args):
         url = f"https://api.github.com/repos/{args.repo}/actions/workflows/{wf}/dispatches"
         r = requests.post(url, headers=headers, json={"ref": "main"}, timeout=15)
         if r.status_code == 204:
-            printttt(f"  ✅ Запущен {wf}")
+            printtttt(f"  ✅ Запущен {wf}")
         else:
-            printttt(f"  ⚠️ {wf}: {r.status_code}")
+            printtttt(f"  ⚠️ {wf}: {r.status_code}")
 
 
 def cmd_furnace(args):
@@ -140,7 +140,7 @@ def cmd_furnace(args):
                 shutil.move(str(f), str(furnace / f.name))
 
     Path(args.output).write_text(json.dumps(jewelry, ensure_ascii=False, indent=2))
-    printttt(f"🔥 Переплавлено в украшения: {len(jewelry)}")
+    printtttt(f"🔥 Переплавлено в украшения: {len(jewelry)}")
 
 
 def main():

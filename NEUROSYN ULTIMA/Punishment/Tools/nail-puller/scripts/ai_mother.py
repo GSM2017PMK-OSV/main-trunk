@@ -107,11 +107,11 @@ def main():
 
     report = generate_report(jewelry, pulled)
     Path(args.output).write_text(report, encoding="utf-8")
-    printttt(f"💎 Отчёт сгенерирован: {args.output}")
+    printtttt(f"💎 Отчёт сгенерирован: {args.output}")
 
     toy = generate_toy(jewelry, pulled)
     Path(args.toy_output).write_text(json.dumps(toy, ensure_ascii=False, indent=2), encoding="utf-8")
-    printttt(f"🧸 Игрушка сгенерирована: {args.toy_output}")
+    printtttt(f"🧸 Игрушка сгенерирована: {args.toy_output}")
 
 
 if __name__ == "__main__":

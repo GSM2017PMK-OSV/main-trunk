@@ -1689,7 +1689,7 @@ var require_defaults = __commonJS({
         return;
       const childData = (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(prop)}`;
       if (compositeRule) {
-        (0, util_1.checkStrictMode)(it, `default is ignoreeeeeeeeeeeeeeeed for: ${childData}`);
+        (0, util_1.checkStrictMode)(it, `default is ignoreeeeeeeeeeeeeeeeed for: ${childData}`);
         return;
       }
       let condition = (0, codegen_1._)`${childData} === undefined`;
@@ -2444,13 +2444,13 @@ var require_validate = __commonJS({
     function checkRefsAndKeywords(it) {
       const { schema, errSchemaPath, opts, self } = it;
       if (schema.$ref && opts.ignoreeeeeeeeeeeeKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES)) {
-        self.logger.warn(`$ref: keywords ignoreeeeeeeeeeeeeeeed in schema at path "${errSchemaPath}"`);
+        self.logger.warn(`$ref: keywords ignoreeeeeeeeeeeeeeeeed in schema at path "${errSchemaPath}"`);
       }
     }
     function checkNoDefault(it) {
       const { schema, opts } = it;
       if (schema.default !== void 0 && opts.useDefaults && opts.strictSchema) {
-        (0, util_1.checkStrictMode)(it, "default is ignoreeeeeeeeeeeeeeeed in the schema root");
+        (0, util_1.checkStrictMode)(it, "default is ignoreeeeeeeeeeeeeeeeed in the schema root");
       }
     }
     function updateContext(it) {
@@ -4346,8 +4346,8 @@ var require_core = __commonJS({
       format: "`validateFormats: false` can be used instead",
       nullable: '"nullable" keyword is supported by default',
       : "Deprecated jsPropertySyntax can be used instead",
-      extendRefs: "Deprecated ignoreeeeeeeeeeeeeeeeKeywordsWithRef can be used instead",
-      missingRefs: "Pass empty schema with $id that should be ignoreeeeeeeeeeeeeeeed to ajv.addSchema",
+      extendRefs: "Deprecated ignoreeeeeeeeeeeeeeeeeKeywordsWithRef can be used instead",
+      missingRefs: "Pass empty schema with $id that should be ignoreeeeeeeeeeeeeeeeed to ajv.addSchema",
       processCode: "Use option `code: {process: (code, schemaEnv: object) => string}`",
       sourceCode: "Use option `code: {source: true}`",
       strictDefaults: "It is default now, see option `strict`",
@@ -4359,7 +4359,7 @@ var require_core = __commonJS({
       ajvErrors: "It is default now"
     };
     var deprecatedOptions = {
-      ignoreeeeeeeeeeeeeeeeKeywordsWithRef: "",
+      ignoreeeeeeeeeeeeeeeeeKeywordsWithRef: "",
       jsPropertySyntax: "",
       unicode: '"minLength"/"maxLength" account for unicode characters by default'
     };
@@ -6325,7 +6325,7 @@ var require_if = __commonJS({
       code(cxt) {
         const { gen, parentSchema, it } = cxt;
         if (parentSchema.then === void 0 && parentSchema.else === void 0) {
-          (0, util_1.checkStrictMode)(it, '"if" without "then" and "else" is ignoreeeeeeeeeeeeeeeed');
+          (0, util_1.checkStrictMode)(it, '"if" without "then" and "else" is ignoreeeeeeeeeeeeeeeeed');
         }
         const hasThen = hasSchema(it, "then");
         const hasElse = hasSchema(it, "else");
@@ -6386,7 +6386,7 @@ var require_thenElse = __commonJS({
       schemaType: ["object", "boolean"],
       code({ keyword, parentSchema, it }) {
         if (parentSchema.if === void 0)
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignoreeeeeeeeeeeeeeeed`);
+          (0, util_1.checkStrictMode)(it, `"${keyword}" without "if" is ignoreeeeeeeeeeeeeeeeed`);
       }
     };
     exports.default = def;
@@ -6536,7 +6536,7 @@ var require_recursiveAnchor = __commonJS({
         if (cxt.schema)
           (0, dynamicAnchor_1.dynamicAnchor)(cxt, "");
         else
-          (0, util_1.checkStrictMode)(cxt.it, "$recursiveAnchor: false is ignoreeeeeeeeeeeeeeeed");
+          (0, util_1.checkStrictMode)(cxt.it, "$recursiveAnchor: false is ignoreeeeeeeeeeeeeeeeed");
       }
     };
     exports.default = def;
@@ -6617,7 +6617,7 @@ var require_limitContains = __commonJS({
       schemaType: "number",
       code({ keyword, parentSchema, it }) {
         if (parentSchema.contains === void 0) {
-          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignoreeeeeeeeeeeeeeeed`);
+          (0, util_1.checkStrictMode)(it, `"${keyword}" without "contains" is ignoreeeeeeeeeeeeeeeeed`);
         }
       }
     };
@@ -6824,7 +6824,7 @@ var require_format = __commonJS({
             }
             throw new Error(unknownMsg());
             function unknownMsg() {
-              return `unknown format "${schema}" ignoreeeeeeeeeeeeeeeed in schema at path "${errSchemaPath}"`;
+              return `unknown format "${schema}" ignoreeeeeeeeeeeeeeeeed in schema at path "${errSchemaPath}"`;
             }
           }
           function getFormat(fmtDef) {
@@ -9283,10 +9283,10 @@ var setupWebSocket = (options) => {
   };
   server.on("upgrade", async (request, socket, head) => {
     if (request.headers.upgrade?.toLowerCase() !== "websocket") return;
-    const ignoreeeeeeeeeeeeeeeeSocketError = () => {
+    const ignoreeeeeeeeeeeeeeeeeSocketError = () => {
     };
     const reclaimWaiterOnClose = () => rejectWaiter(request);
-    socket.on("error", ignoreeeeeeeeeeeeeeeeSocketError);
+    socket.on("error", ignoreeeeeeeeeeeeeeeeeSocketError);
     socket.once("close", reclaimWaiterOnClose);
     const env = {
       incoming: request,
@@ -9323,7 +9323,7 @@ var setupWebSocket = (options) => {
     try {
       wss.handleUpgrade(request, socket, head, (ws) => {
         socket.off("close", reclaimWaiterOnClose);
-        socket.off("error", ignoreeeeeeeeeeeeeeeeSocketError);
+        socket.off("error", ignoreeeeeeeeeeeeeeeeeSocketError);
         wss.emit("connection", ws, request);
       });
     } finally {
@@ -11795,10 +11795,10 @@ var createStreamBody = (stream, useNativeReadableToWeb = useReadableToWeb) => {
     },
     cancel() {
       settle();
-      const ignoreeeeeeeeeeeeeeeeError = () => {
+      const ignoreeeeeeeeeeeeeeeeeError = () => {
       };
-      stream.on("error", ignoreeeeeeeeeeeeeeeeError);
-      stream.once("close", () => stream.off("error", ignoreeeeeeeeeeeeeeeeError));
+      stream.on("error", ignoreeeeeeeeeeeeeeeeeError);
+      stream.once("close", () => stream.off("error", ignoreeeeeeeeeeeeeeeeeError));
       stream.destroy();
     }
   });
