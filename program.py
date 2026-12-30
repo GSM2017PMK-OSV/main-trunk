@@ -1,48 +1,4 @@
-
-
-PHYSICAL_CONSTANTS = {
-    'C': 10,
-    'E0': 3e-20,
-    'Y': -1,
-    'T0': 2000,
-    'E': 200000000000,
-    'T': 300,
-    'K': -1,
-    'BP': 144,
-    'M': 38,
-    'OMP_MAX_THREADS': 32,
-    'OMP_NUM_THREADS': 32,
-    'D': 10,
-    'ALPHA_INV': 137.036,
-    'QUANTUM_SHOTS': 1000,
-    'DNA_RADIUS': 1.2,
-    'DNA_STEPS': 12,
-    'DNA_RESOLUTION': 120,
-    'DNA_HEIGHT_STEP': 0.28,
-    'KG': 0.201,
-    'R': 236,
-    'ALPHA': 0.522,
-    'GAMMA': 1.41,
-    'PROTON_MASS': 938.27,
-    'ELECTRON_MASS': 0.511,
-    'DENSITY_WATER': 1,
-    'IONIZATION_POTENTIAL': 75,
-    'RADIUS': 5,
-    'HEIGHT': 146,
-    'TURNS': 3,
-    'FREQ': 185000000000,
-    'ANGLE_236': 236,
-    'ANGLE_38': 38,
-    'BASE_SIZE': 230,
-    'NUM_DOTS': 500,
-    'NUM_GROUPS': 7,
-    'PROTON_ENERGY': 500,
-    'TARGET_DEPTH': 10,
-    'IMPACT_POINTS': 5,
-    'DNA_TORSION': 0.15,
-}
-
-# Last processed: 2026-12-29 04:50:17
+# Last processed: 2026-12-30 12:32:11
 # Repositories: 27
 # Cloud Processed File
 
@@ -727,7 +683,7 @@ class CrystalDefectModel:
         # Модель для прогнозирования критического параметра Λ
         self.rf_model = RandomForestRegressor(n_estimators=100, random_state=42)
         self.nn_model = self.build_nn_model()
-        self.svm_model = SVR(kernel='rbf', , gamma=0.1, epsilon=0.1)
+        self.svm_model = SVR(kernel='rbf', C=100, gamma=0.1, epsilon=0.1)
         # Флаг обучения моделей
         self.models_trained = False
     def build_nn_model(self):
@@ -917,9 +873,9 @@ class CrystalDefectModel:
         for i in range(n_samples):
             # Используем случайный Kx для генерации разнообразных данных
             a = 2.46e-10  # фиксированное значение для простоты
-              # фиксированное значение для простоты
-                # фиксированное значение для простоты
-                 # фиксированное значение для простоты
+            E0 = 3.0e-20  # фиксированное значение для простоты
+            Y = 1.0e12    # фиксированное значение для простоты
+            T0 = 2000     # фиксированное значение для простоты
             
             # Расчет Λ
             tau = t[i] * f[i]
@@ -1165,10 +1121,10 @@ if __name__ == "__main__":
             name="silicon",
             a=5.43e-10,
             c=5.43e-10,
-            ,
-            ,
+            E0=4.63e-20,
+            Y=1.69e11,
             Kx=0.118,
-            ,
+            T0=1687,
             crit_2D=0.32,
             crit_3D=0.64
         print("Материал silicon успешно добавлен")
@@ -1185,10 +1141,10 @@ if __name__ == "__main__":
     result = model.simulate_defect_formation(
         t=1e-12,       # время воздействия (с)
         f=1e12,        # частота (Гц)
-        ,       # энергия (Дж)
+        E=1e-19,       # энергия (Дж)
         n=50,          # число импульсов
         d=5e-10,       # расстояние до эпицентра (м)
-        ,         # температура (K)
+        T=300,         # температура (K)
         material='graphene',
         dimension='2D'
     )
@@ -1200,10 +1156,10 @@ if __name__ == "__main__":
     prediction = model.predict_defect(
         t=1e-12,
         f=1e12,
-        ,
+        E=1e-19,
         n=50,
         d=5e-10,
-        ,
+        T=300,
         Kx=0.201,
         model_type='rf'
     print(f"Прогнозируемая разница Λ - Λ_crit: {prediction:.4f}")
@@ -1884,7 +1840,7 @@ class QuantumPhysicsMLModel:
                 'model__epsilon': [0.01, 0.1, 0.5]
                 ('model', SVR(kernel='rbf'))
                               scoring='r2', n_jobs=-1)
-                ('model', SVR(kernel='rbf', , gamma=0.1, epsilon=0.1))
+                ('model', SVR(kernel='rbf', C=100, gamma=0.1, epsilon=0.1))
     def _train_neural_net(self, X_train, y_train, X_test, y_test, 
                          model_name, optimize):
         """Обучение нейронной сети"""
@@ -3034,7 +2990,7 @@ class IceCrystalModel:
         z_rot = x * np.sin(theta) + z * np.cos(theta)
         y_rot = y + 31  # Shift
         # Calculate order parameter
-         + 31 * np.exp(-0.15 * (y_rot/params['k'] - params['lambda_crit']))
+        T = 180 + 31 * np.exp(-0.15 * (y_rot/params['k'] - params['lambda_crit']))
         # Save to database
             INSERT INTO simulations (params, results)
             VALUES (?, ?)
@@ -4524,7 +4480,7 @@ under artifacts/checks/.
      for(int i=0;i<S(d);i++)for(int j=0;j<S(d);j++)r(i,j)=x(i,0)*y(0,j);
      r.den=x.den*y.den;return r;};
      vector<R>&c=mode?g:f;
-     P *(tensor(hL,dot(c,M,one))+tensor(dot(c,L,one),hM));
+     P K=-1*(tensor(hL,dot(c,M,one))+tensor(dot(c,L,one),hM));
      if(!mode)K=K+L[1]+M[1]-divi(tensor(L[1],M[3])+tensor(L[3],M[1]),1000);// strict 
      P Taylor=K; dat r={a,a,24*K,{},{},24*K};int k=mode?5:1;r.k=k;
      v idx={0,1,2,3};do{
@@ -4635,7 +4591,7 @@ The documented wrapper was invoked with isolated Python and a fresh `--output-di
 
 The raw executable, logs and receipt are retained with the revision delivery as `evidence/certificate-baseline-run`; they are not embedded in this README. This is a fresh run of the baseline computation, not a second run from the revised source directory. The receipt binds the computation only, not the TeX article.
 
-The wrapper records Python 3.12.13, g++ 13.3.0 (Ubuntu `13.3.0-6ubuntu2~24.04.1`), and the platform `Linux-5.15.0-1118-azure-x86_64-with-glibc2.39`. The binary header reports Boost `1_83`, ``, `` and ``; the wrapper sets ``. A separate pre-run observation found CPU affinity and effective cpuset `0-63` and quota `6100000/100000`. These observations do not establish dedicated cores or the actual team size in each region. Active assertions follow from the conforming compile without `NDEBUG`, which the source rejects; no separate runtime assertion or integer-width probe was performed. The runtime and source-custody assumptions stated in the historical record remain necessary, but its selected executable/library hashes and CPU quota are not asserted to describe this new run.
+The wrapper records Python 3.12.13, g++ 13.3.0 (Ubuntu `13.3.0-6ubuntu2~24.04.1`), and the platform `Linux-5.15.0-1118-azure-x86_64-with-glibc2.39`. The binary header reports Boost `1_83`, `BP=144`, `M=38` and `OMP_MAX_THREADS=32`; the wrapper sets `OMP_NUM_THREADS=32`. A separate pre-run observation found CPU affinity and effective cpuset `0-63` and quota `6100000/100000`. These observations do not establish dedicated cores or the actual team size in each region. Active assertions follow from the conforming compile without `NDEBUG`, which the source rejects; no separate runtime assertion or integer-width probe was performed. The runtime and source-custody assumptions stated in the historical record remain necessary, but its selected executable/library hashes and CPU quota are not asserted to describe this new run.
 
 | Current formula source | SHA-256 |
 | --- | --- |
@@ -12091,7 +12047,7 @@ from collections import namedtuple,Counter,defaultdict
 from functools import lru_cache
 import itertools
 cache=lru_cache(None)
-P,L,X,,-2,-3,-4
+P,L,X,Y=-1,-2,-3,-4
 m=5
 class Term(namedtuple('Term','r g w z sig e')):
  __slots__=()
@@ -12416,7 +12372,7 @@ def evaluate(Vtable,Gtable,qv,den,n=m,d=5,a=Fraction(14,25)):
        if val:out[ix][t]=val
  return out
 from math import isqrt
-def upperroot(x,):
+def upperroot(x,D=100000):
  s=Fraction(x)*D*D
  n=isqrt(int(s))
  return Fraction(n+(n*n<s),D)
@@ -12435,7 +12391,7 @@ def bound2(t):
     if a==b1 and a in (X,Y):c*=Fraction(m,m+2) if k==1 else ar**(k-1)
     else:c*=ar**k
  return i,j,upperroot(c)
-def magnitudes(out,dg,db,d=5,**7):
+def magnitudes(out,dg,db,d=5,D=10**7):
  E,H=map(defaultdict_from,out)
  for val,t in zip(dg,[w,z,l,b]):
     fc,t=inner(t,t);E[t]+=fc*val
@@ -17623,7 +17579,7 @@ class MLModelManager:
         self.models['neural_network'] = nn
         results['neural_network'] = self._evaluate_nn(nn, X_test_scaled, y_test)
         # 4. SVM (для сравнения)
-        svm = SVR(kernel='rbf', , gamma=0.1)
+        svm = SVR(kernel='rbf', C=100, gamma=0.1)
         svm.fit(X_train_scaled, y_train[:, 0])
         self.models['svm'] = svm
         results['svm'] = self._evaluate_model(svm, X_test_scaled, y_test[:, 0])
@@ -18023,7 +17979,7 @@ class AdvancedProteinModel:
         # Базовые параметры модели
         self.r0 = 4.2          # Оптимальное расстояние (Å)
         self.theta0 = 15.0     # Оптимальный угол (градусы)
-        self.         # Энергетическая константа (кДж/моль)
+        self.E0 = 16.7         # Энергетическая константа (кДж/моль)
         self.k_B = 0.008314    # Постоянная Больцмана (кДж/(моль·K))
         
         # Параметры для анализа критических зон
@@ -18041,7 +17997,7 @@ class AdvancedProteinModel:
         Gqft = 5.62 * (1 / (r**3 + 0.1))  # Регуляризация для малых r
         return Gh + Gion + Gqft
     
-    def calculate_rate(self, r, theta, ):
+    def calculate_rate(self, r, theta, T=310):
         """Скорость изменения белковых связей (1/нс)"""
         energy = self.calculate_energy(r, theta)
         return np.exp(-energy / (self.k_B * T))
@@ -18798,7 +18754,7 @@ class PhysicsEngine:
             'NiCr80/20': MaterialProperties(
                 name='NiCr80/20',
                 alpha=14.4e-6,
-                ,
+                E=220e9,
                 sigma_yield=0.2e9,
                 sigma_uts=1.1e9,
                 melting_point=1673,
@@ -18809,7 +18765,7 @@ class PhysicsEngine:
             'Invar': MaterialProperties(
                 name='Invar',
                 alpha=1.2e-6,
-                ,
+                E=140e9,
                 sigma_yield=0.28e9,
                 sigma_uts=0.48e9,
                 melting_point=1700,
@@ -18945,7 +18901,7 @@ physics_engine = PhysicsEngine()
 physics_engine.materials['NewAlloy'] = MaterialProperties(
     name='NewAlloy',
     alpha=12.5e-6,
-    ,
+    E=200e9,
     ...
 )
 from sqlalchemy import create_engine
@@ -19937,11 +19893,11 @@ ENERGY_PREDICTION_GAUGE = Gauge('energy_prediction', 'Current energy prediction 
 
 # Константы модели
 class ModelConstants:
-      # 1/постоянной тонкой структуры
+    ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
     R = ALPHA_INV        # Радиус сферы
     kB = 8.617333262e-5  # Постоянная Больцмана (эВ/К)
     QUANTUM_BACKEND = Aer.get_backend('qasm_simulator')
-    
+    QUANTUM_SHOTS = 1000
     MLFLOW_TRACKING_URI = "http://localhost:5000"
     OPTUNA_STORAGE = "sqlite:///optuna.db"
     DISTRIBUTED_SCHEDULER_ADDRESS = "localhost:8786"
@@ -20229,7 +20185,7 @@ class HybridMLModel:
             ]),
             'svr': Pipeline([
                 ('scaler', StandardScaler()),
-                ('model', SVR(kernel='rbf', , gamma=0.1, epsilon=0.1))
+                ('model', SVR(kernel='rbf', C=100, gamma=0.1, epsilon=0.1))
             ]),
             'gradient_boosting': Pipeline([
                 ('poly', PolynomialFeatures(degree=2)),
@@ -20538,7 +20494,7 @@ import warnings
 warnings.filterwarnings('ignore')
 
 # Константы модели
-  # 1/постоянной тонкой структуры
+ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
 R = ALPHA_INV        # Радиус сферы
 kB = 8.617333262e-5  # Постоянная Больцмана (эВ/К)
 class BalmerSphereModel:
@@ -21136,7 +21092,7 @@ class EnhancedSynergosModel:
             'svr': Pipeline([
                 ('model', SVR(
                     kernel='rbf',
-                    ,
+                    C=100,
                     gamma='scale',
                     epsilon=0.1
             'neural_network': self._build_nn_model(),
@@ -22902,14 +22858,14 @@ class SystemConfig:
         self.alpha = 0.75       # Коэффициент структурной связности
         self.beta = 0.2         # Коэффициент пространственного затухания
         self.gamma = 0.15       # Коэффициент связи с внешним полем
-        self.          # Температура системы (K)
+        self.T = 300.0          # Температура системы (K)
         self.base_stability = 95 # Базовая стабильность
         
         # Параметры ДНК
-        self.
-        self.
-        self.
-        self.
+        self.DNA_RADIUS = 1.0
+        self.DNA_STEPS = 10
+        self.DNA_RESOLUTION = 100
+        self.DNA_HEIGHT_STEP = 0.3
         # Параметры машинного обучения
         self.ml_model_type = 'ann'  # 'rf' (Random Forest) или 'ann' (Neural Network)
         self.use_quantum_correction = True
@@ -23314,11 +23270,11 @@ MODEL_PREDICTION_TIME = Summary('model_prediction_seconds', 'Time spent making p
 ENERGY_PREDICTION_GAUGE = Gauge('energy_prediction', 'Current energy prediction value')
 # Константы модели
 class ModelConstants:
-      # 1/постоянной тонкой структуры
+    ALPHA_INV = 137.036  # 1/постоянной тонкой структуры
     R = ALPHA_INV        # Радиус сферы
     kB = 8.617333262e-5  # Постоянная Больцмана (эВ/К)
     QUANTUM_BACKEND = Aer.get_backend('qasm_simulator')
-    
+    QUANTUM_SHOTS = 1000
     MLFLOW_TRACKING_URI = "http://localhost:5000"
     OPTUNA_STORAGE = "sqlite:///optuna.db"
     DISTRIBUTED_SCHEDULER_ADDRESS = "localhost:8786"
@@ -23546,7 +23502,7 @@ class HybridMLModel:
                 ('model', RandomForestRegressor(n_estimators=100, random_state=42))
             ]),
             'svr': Pipeline([
-                ('model', SVR(kernel='rbf', , gamma=0.1, epsilon=0.1))
+                ('model', SVR(kernel='rbf', C=100, gamma=0.1, epsilon=0.1))
             'gradient_boosting': Pipeline([
                 ('poly', PolynomialFeatures(degree=2)),
                 ('model', GradientBoostingRegressor(
@@ -23779,9 +23735,9 @@ def check_libraries():
 check_libraries()
 # Параметры графена
 a = 2.46  # Å (ангстремы)
-  # Дж
-
-  # K
+E0 = 3.0e-20  # Дж
+KG = 0.201
+T0 = 2000  # K
 # Создаем 3D фигуру
 fig = plt.figure(figsize=(14, 10))
 plt.subplots_adjust(left=0.1, right=0.9, bottom=0.3, top=0.9)
@@ -24647,7 +24603,7 @@ class MLModelFactory:
         elif model_type == 'quantum_gb':
             return GradientBoostingRegressor(n_estimators=150)
         elif model_type == 'quantum_svr':
-            return SVR(kernel='rbf', )
+            return SVR(kernel='rbf', C=2.0)
         elif model_type == 'quantum_nn':
             return build_quantum_nn(input_shape)
         elif model_type == 'quantum_lstm':
@@ -25375,10 +25331,10 @@ def main():
 # Константы
 PI = np.pi
 PI_10 = PI**10  # π^10
- / 38    # Базовый радиус
-   # Коэффициент затухания
+R = 236 / 38    # Базовый радиус
+ALPHA = 0.522   # Коэффициент затухания
 BETA = PI_10    # Угловая частота
-    # Шаг спирали
+GAMMA = 1.41    # Шаг спирали
 # Параметры спирали
 theta = np.linspace(0, 2*PI, 1000)  # Угол от 0 до 2π
 # Уравнение спирали
@@ -25419,10 +25375,10 @@ print( Изображение сохранено: {save_path}")
 plt.show()
 from matplotlib.colors import LogNorm
 # Физические константы (MeV, cm, ns)
-      # MeV/c²
-     # MeV/c²
-       # g/cm³
- # eV для воды
+PROTON_MASS = 938.27      # MeV/c²
+ELECTRON_MASS = 0.511     # MeV/c²
+DENSITY_WATER = 1.0       # g/cm³
+IONIZATION_POTENTIAL = 75 # eV для воды
 class ProtonTherapyModel:
         # Параметры пучка
         self.energy = 236  # Начальная энергия (МэВ)
@@ -25732,10 +25688,10 @@ from matplotlib.animation import FuncAnimation
 import os
 
 # Параметры спирали
-       # Радиус спирали
-      # Высота спирали
-        # Количество витков
-     # Частота воздействия (185 ГГц)
+RADIUS = 5       # Радиус спирали
+HEIGHT = 15      # Высота спирали
+TURNS = 3        # Количество витков
+FREQ = 185e9     # Частота воздействия (185 ГГц)
 
 def rotate_spiral(angle_deg):
     """Генерирует спираль, повернутую на заданный угол"""
@@ -26007,10 +25963,10 @@ import os
 # Константы
 PI = np.pi
 PI_10 = PI**10  # π^10
- / 38    # Базовый радиус
-   # Коэффициент затухания
+R = 236 / 38    # Базовый радиус
+ALPHA = 0.522   # Коэффициент затухания
 BETA = PI_10    # Угловая частота
-    # Шаг спирали
+GAMMA = 1.41    # Шаг спирали
 
 # Параметры спирали
 theta = np.linspace(0, 2*PI, 1000)  # Угол от 0 до 2π
@@ -26059,8 +26015,8 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 
 # Параметры системы
- * np.pi / 180  # Преобразование в радианы
- * np.pi / 180
+ANGLE_236 = 236 * np.pi / 180  # Преобразование в радианы
+ANGLE_38 = 38 * np.pi / 180
 GOLDEN_RATIO = (1 + 5**0.5) / 2
 
 # Создание фигуры
@@ -26111,10 +26067,10 @@ import os
 from matplotlib.colors import ListedColormap
 
 # Параметры пирамиды (в метрах)
-  # Длина основания
-     # Высота
-   # Общее количество точек
-   # Количество групп точек
+BASE_SIZE = 230  # Длина основания
+HEIGHT = 146     # Высота
+NUM_DOTS = 500   # Общее количество точек
+NUM_GROUPS = 7   # Количество групп точек
 
 def generate_quantum_dots():
     """Генерирует квантовые точки внутри пирамиды с группировкой"""
@@ -26726,9 +26682,9 @@ from matplotlib.animation import FuncAnimation
 import os
 
 # Параметры модели
-  # МэВ
-    # Глубина мишени (см)
-    # Количество ключевых точек удара
+PROTON_ENERGY = 500  # МэВ
+TARGET_DEPTH = 10    # Глубина мишени (см)
+IMPACT_POINTS = 5    # Количество ключевых точек удара
 
 def proton_impact():
     """Моделирование удара протона с 5 ключевыми точками"""
@@ -26859,16 +26815,16 @@ class QuantumStabilityConfig:
         self.alpha = 0.82        # Коэффициент структурной связности [0.1-1.0]
         self.beta = 0.25         # Коэффициент пространственного затухания [0.01-1.0]
         self.gamma = 0.18        # Коэффициент квантовой связи [0.01-0.5]
-        self.           # Температура системы [1-1000K]
+        self.T = 310.0           # Температура системы [1-1000K]
         self.base_stability = 97 # Базовая стабильность [50-150]
         self.quantum_fluct = 0.1 # Уровень квантовых флуктуаций [0-0.5]
         
         # Параметры ДНК-подобной структуры
-        self.
-        self.
-        self.
-        self.
-        self.  # Кручение спирали
+        self.DNA_RADIUS = 1.2
+        self.DNA_STEPS = 12
+        self.DNA_RESOLUTION = 120
+        self.DNA_HEIGHT_STEP = 0.28
+        self.DNA_TORSION = 0.15  # Кручение спирали
         # Параметры машинного обучения
         self.ml_model_type = 'quantum_ann'  # 'rf', 'svm', 'ann', 'quantum_ann'
         self.use_quantum_correction = True
@@ -27127,7 +27083,7 @@ class QuantumStabilityModel:
             print(f"Optimized Random Forest MSE: {mse:.4f}, R2: {r2:.4f}")
         elif self.config.ml_model_type == 'svm':
             # SVM с ядром
-            model = SVR(kernel='rbf', , gamma='scale')
+            model = SVR(kernel='rbf', C=10, gamma='scale')
             model.fit(X_train_scaled, y_train)
             y_pred = model.predict(X_test_scaled)
             print(f"SVM MSE: {mse:.4f}, R2: {r2:.4f}")
@@ -27557,7 +27513,7 @@ class UniversalTopoEnergyModel:
         self.beta = 0.1
         self.ml_model = None
         
-    def potential(self, theta, lambda_val, , material='graphene'):
+    def potential(self, theta, lambda_val, T=300, material='graphene'):
         """Модифицированный потенциал Ландау-Гинзбурга с температурной поправкой"""
         theta_rad = np.deg2rad(theta)
         theta_c_rad = np.deg2rad(theta_c)
@@ -27569,7 +27525,7 @@ class UniversalTopoEnergyModel:
                 0.5*(lambda_eff - lambda_c)*theta_rad**2 + 
                 (beta_eff/24)*theta_rad**4 + 
                 0.5*kB*T*np.log(theta_rad**2))
-    def dtheta_dlambda(self, theta, lambda_val, , material='graphene'):
+    def dtheta_dlambda(self, theta, lambda_val, T=300, material='graphene'):
         """Уравнение эволюции с температурными и материальными параметрами"""
         thermal_noise = np.sqrt(2*kB*T/materials_db[material]['Ec']) * np.random.normal(0, 0.1)
         dV_dtheta = (2*np.pi/theta_c)*np.sin(2*np.pi*theta_rad/theta_c) + \
@@ -27654,7 +27610,7 @@ class ResultVisualizer:
         plt.legend()
         plt.grid(True)
         plt.show()
-    def plot_3d_potential(model, material, ):
+    def plot_3d_potential(model, material, T=300):
         """3D визуализация потенциала"""
         fig = plt.figure(figsize=(14, 10))
         ax = fig.add_subplot(111, projection='3d')
