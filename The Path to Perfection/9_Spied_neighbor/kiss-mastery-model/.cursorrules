@@ -1,0 +1,12 @@
+# Cursor rules for kiss-mastery-model
+
+Ты работаешь в научном Python-репозитории.
+- Python 3.10+, numpy/scipy/matplotlib.
+- Стиль: ruff, line-length 100, type hints обязательны.
+- Численные методы: scipy.integrate.solve_ivp, scipy.signal.
+- Не добавляй зависимости без явного запроса.
+- Не меняй физический смысл параметров: zeta, omega0, K, Kp, Kd.
+- Каждая новая функция — с тестом в tests/.
+- Не используй random без np.random.default_rng(seed).
+- Публичный API описан в docs/MODEL.md — обновляй при изменениях.
+- Запускай pytest перед ответом.
