@@ -56,3 +56,11 @@ The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+## Дополнительно
+- `make install` — установка
+- `make test` — тесты
+- `make demo` — демо и график
+- `make lint` — pre-commit
+- `docker build -t taipan-model . && docker run --rm taipan-model` — запуск в Docker
+- `python scripts/calibrate.py` — подбор дозы под целевое N
