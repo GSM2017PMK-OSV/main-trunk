@@ -33,3 +33,17 @@ pytest -q
 
 · docs/MODEL.md — уравнения и допущения
 · docs/AI_AGENTS.md — рекомендации для нейросети и агентов
+
+markdown
+## CI и Docker
+- GitHub Actions: `.github/workflows/ci.yml`
+- Сборка: `docker build -t river-house . && docker run --rm river-house`
+
+## Бифуркация и чувствительность
+```bash
+python examples/bifurcation_demo.py
+python examples/sensitivity_demo.py
+```
+
+· bifurcation.png — график λ_max от силы хищничества новичка
+· Точка пересечения нуля — порог вписывания новичка
