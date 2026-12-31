@@ -47,3 +47,9 @@ python examples/sensitivity_demo.py
 
 · bifurcation.png — график λ_max от силы хищничества новичка
 · Точка пересечения нуля — порог вписывания новичка
+
+## YAML-конфиги
+```python
+from river_house.io_yaml import load_config, save_config
+cfg = load_config("configs/default.yaml")
+save_config(cfg, "configs/my.yaml")
