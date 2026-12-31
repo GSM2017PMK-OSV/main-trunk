@@ -1,0 +1,104 @@
+zones: [basement, pantry, kitchen, veranda, stove]
+zone_positions: [0.0, 1.0, 2.0, 3.0, 4.0]
+sigma: 1.0
+dt: 0.01
+t_end: 50.0
+seed: 42
+
+agents:
+  som:
+    r: 0.05
+    K: 20
+    gamma: 0.6
+    delta: 0.02
+    lam: 0.01
+    mu: 0.05
+    nu: 0.02
+    chi: 0.0
+    eta: 0.5
+    w_e: 1.0
+    w_p: 1.0
+    w_c: 0.5
+    w_h: 2.0
+    home: 0
+    discount: 0.95
+  shchuka:
+    r: 0.15
+    K: 30
+    gamma: 0.7
+    delta: 0.03
+    lam: 0.02
+    mu: 0.2
+    nu: 0.05
+    chi: 0.1
+    eta: 1.0
+    w_e: 1.0
+    w_p: 1.0
+    w_c: 0.5
+    w_h: 2.0
+    home: 1
+    discount: 0.8
+  okun:
+    r: 0.25
+    K: 40
+    gamma: 0.7
+    delta: 0.04
+    lam: 0.03
+    mu: 0.3
+    nu: 0.08
+    chi: 0.2
+    eta: 1.5
+    w_e: 1.0
+    w_p: 1.0
+    w_c: 0.5
+    w_h: 2.0
+    home: 2
+    discount: 0.6
+  ukleika:
+    r: 0.6
+    K: 200
+    gamma: 0.6
+    delta: 0.05
+    lam: 0.05
+    mu: 0.5
+    nu: 0.1
+    chi: 0.8
+    eta: 1.0
+    w_e: 1.0
+    w_p: 1.0
+    w_c: 0.5
+    w_h: 2.0
+    home: 3
+    discount: 0.3
+  mirnye:
+    r: 0.3
+    K: 120
+    gamma: 0.5
+    delta: 0.03
+    lam: 0.02
+    mu: 0.2
+    nu: 0.05
+    chi: 0.1
+    eta: 0.8
+    w_e: 1.0
+    w_p: 1.0
+    w_c: 0.5
+    w_h: 2.0
+    home: 4
+    discount: 0.7
+
+alpha:
+  - {prey: ukleika, predator: shchuka, value: 0.02}
+  - {prey: ukleika, predator: okun, value: 0.015}
+  - {prey: ukleika, predator: som, value: 0.005}
+  - {prey: mirnye, predator: shchuka, value: 0.01}
+  - {prey: mirnye, predator: som, value: 0.008}
+  - {prey: okun, predator: shchuka, value: 0.01}
+  - {prey: okun, predator: som, value: 0.005}
+  - {prey: shchuka, predator: som, value: 0.004}
+
+beta:
+  - {eater: ukleika, source: mirnye, value: 0.002}
+  - {eater: mirnye, source: mirnye, value: 0.004}
+  - {eater: okun, source: ukleika, value: 0.001}
+  - {eater: som, source: mirnye, value: 0.002}
